@@ -1,7 +1,11 @@
+//! Python bindings. All state is kept per symbol; unavailable values are NaN.
+
+use crate::features::{valid_ohlcv, warm_macd};
+use crate::indicators::{calculate_momentum_simd, calculate_returns_simd, EMA, MACD, RSI, SMA};
+use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 use pyo3::types::PyList;
-use crate::features::FeatureEngine;
-use crate::indicators::{RSI, MACD, EMA, SMA, calculate_returns_simd, calculate_momentum_simd};
+use std::collections::HashMap;
 
 #[pyclass]
 #[derive(Clone)]
@@ -25,7 +29,15 @@ pub struct Bar {
 #[pymethods]
 impl Bar {
     #[new]
-    fn new(symbol: String, open: f64, high: f64, low: f64, close: f64, volume: f64, timestamp: i64) -> Self {
+    pub fn new(
+        symbol: String,
+        open: f64,
+        high: f64,
+        low: f64,
+        close: f64,
+        volume: f64,
+        timestamp: i64,
+    ) -> Self {
         Self {
             symbol,
             open,
@@ -38,14 +50,79 @@ impl Bar {
     }
 }
 
-#[pyclass]
-pub struct FeatureComputer {
-    engine: FeatureEngine,
+impl Bar {
+    fn validate(&self, previous_timestamp: Option<i64>) -> PyResult<()> {
+        if !valid_ohlcv(self.open, self.high, self.low, self.close, self.volume) {
+            return Err(PyValueError::new_err(format!(
+                "invalid bar for {} at {}",
+                self.symbol, self.timestamp
+            )));
+        }
+        if previous_timestamp.is_some_and(|t| self.timestamp <= t) {
+            return Err(PyValueError::new_err(format!(
+                "bars for {} must have strictly increasing timestamps (got {})",
+                self.symbol, self.timestamp
+            )));
+        }
+        Ok(())
+    }
+}
+
+/// Indicator state of one symbol.
+struct Stream {
     rsi: RSI,
     macd: MACD,
     ema_fast: EMA,
     ema_slow: EMA,
     sma: SMA,
+    bars_seen: usize,
+    last_timestamp: Option<i64>,
+}
+
+impl Stream {
+    fn new() -> Self {
+        Self {
+            rsi: RSI::new(14),
+            macd: MACD::new(12, 26, 9),
+            ema_fast: EMA::new(12),
+            ema_slow: EMA::new(26),
+            sma: SMA::new(20),
+            bars_seen: 0,
+            last_timestamp: None,
+        }
+    }
+
+    fn push(&mut self, bar: &Bar) -> Vec<f64> {
+        let close = bar.close;
+        self.bars_seen += 1;
+        self.last_timestamp = Some(bar.timestamp);
+
+        let mut features = vec![close, self.rsi.update(close).unwrap_or(f64::NAN)];
+        features.extend(warm_macd(self.macd.update(close), self.bars_seen));
+
+        let fast = self.ema_fast.update(close);
+        let slow = self.ema_slow.update(close);
+        let warm = |period, v| {
+            if self.bars_seen >= period {
+                v
+            } else {
+                f64::NAN
+            }
+        };
+        features.extend([warm(12, fast), warm(26, slow), warm(26, fast - slow)]);
+
+        let sma = self.sma.update(close).unwrap_or(f64::NAN);
+        features.extend([sma, (close - sma) / sma * 100.0]); // Distance from SMA
+
+        features.push(bar.volume);
+        features.push((bar.high - bar.low) / close * 100.0); // Range %
+        features
+    }
+}
+
+#[pyclass]
+pub struct FeatureComputer {
+    streams: HashMap<String, Stream>,
 }
 
 #[pymethods]
@@ -53,113 +130,56 @@ impl FeatureComputer {
     #[new]
     pub fn new() -> Self {
         Self {
-            engine: FeatureEngine::new(),
-            rsi: RSI::new(14),
-            macd: MACD::new(12, 26, 9),
-            ema_fast: EMA::new(12),
-            ema_slow: EMA::new(26),
-            sma: SMA::new(20),
+            streams: HashMap::new(),
         }
     }
 
-    /// Compute features from a single bar (streaming mode)
+    /// Compute features from a single completed bar (streaming mode).
+    /// Invalid, replayed or out-of-order bars raise `ValueError`.
     pub fn compute_streaming(&mut self, bar: &Bar) -> PyResult<Vec<f64>> {
-        let close = bar.close;
-
-        let mut features = Vec::with_capacity(10);
-
-        // Price-based features
-        features.push(close);
-
-        // RSI
-        if let Some(rsi_value) = self.rsi.update(close) {
-            features.push(rsi_value);
-        } else {
-            features.push(50.0); // Neutral value when not enough data
-        }
-
-        // MACD
-        let (macd_line, signal_line, histogram) = self.macd.update(close);
-        features.push(macd_line);
-        features.push(signal_line);
-        features.push(histogram);
-
-        // EMAs
-        let ema_fast = self.ema_fast.update(close);
-        let ema_slow = self.ema_slow.update(close);
-        features.push(ema_fast);
-        features.push(ema_slow);
-        features.push(ema_fast - ema_slow); // EMA spread
-
-        // SMA
-        if let Some(sma_value) = self.sma.update(close) {
-            features.push(sma_value);
-            features.push((close - sma_value) / sma_value * 100.0); // Distance from SMA
-        } else {
-            features.push(close);
-            features.push(0.0);
-        }
-
-        // Volume features
-        features.push(bar.volume);
-        features.push((bar.high - bar.low) / close * 100.0); // Range %
-
-        Ok(features)
+        let previous = self.streams.get(&bar.symbol).and_then(|s| s.last_timestamp);
+        bar.validate(previous)?;
+        let stream = self
+            .streams
+            .entry(bar.symbol.clone())
+            .or_insert_with(Stream::new);
+        Ok(stream.push(bar))
     }
 
-    /// Compute features from a list of bars (batch mode)
-    pub fn compute_batch(&self, py: Python, bars: &PyList) -> PyResult<Vec<Vec<f64>>> {
-        let bar_count = bars.len();
-        let mut all_features = Vec::with_capacity(bar_count);
-
-        // Extract prices
-        let mut closes = Vec::with_capacity(bar_count);
-        let mut highs = Vec::with_capacity(bar_count);
-        let mut lows = Vec::with_capacity(bar_count);
-        let mut volumes = Vec::with_capacity(bar_count);
-
-        for item in bars.iter() {
+    /// Compute features from a list of bars (batch mode). Rows follow the input
+    /// order; each uses only earlier bars of the same symbol.
+    pub fn compute_batch(&self, bars: &Bound<'_, PyList>) -> PyResult<Vec<Vec<f64>>> {
+        let mut history: HashMap<String, Vec<(usize, Bar)>> = HashMap::new();
+        for (index, item) in bars.iter().enumerate() {
             let bar: Bar = item.extract()?;
-            closes.push(bar.close);
-            highs.push(bar.high);
-            lows.push(bar.low);
-            volumes.push(bar.volume);
+            let series = history.entry(bar.symbol.clone()).or_default();
+            bar.validate(series.last().map(|(_, b)| b.timestamp))?;
+            series.push((index, bar));
         }
 
-        // SIMD-accelerated calculations
-        let returns = calculate_returns_simd(&closes);
-        let momentum_10 = calculate_momentum_simd(&closes, 10);
+        let mut rows = vec![Vec::new(); bars.len()];
+        for series in history.values() {
+            let closes: Vec<f64> = series.iter().map(|(_, b)| b.close).collect();
+            // SIMD-accelerated calculations
+            let returns = calculate_returns_simd(&closes);
+            let momentum = calculate_momentum_simd(&closes, 10);
 
-        for i in 0..bar_count {
-            let mut features = Vec::with_capacity(15);
-
-            features.push(closes[i]);
-
-            // Returns
-            if i > 0 && i <= returns.len() {
-                features.push(returns[i - 1]);
-            } else {
-                features.push(0.0);
+            for (i, (index, bar)) in series.iter().enumerate() {
+                let lagged = |values: &[f64], lag: usize| {
+                    i.checked_sub(lag)
+                        .and_then(|j| values.get(j).copied())
+                        .unwrap_or(f64::NAN)
+                };
+                rows[*index] = vec![
+                    bar.close,
+                    lagged(&returns, 1),
+                    lagged(&momentum, 10),
+                    bar.volume,
+                    (bar.high - bar.low) / bar.close * 100.0,
+                ];
             }
-
-            // Momentum
-            if i >= 10 && (i - 10) < momentum_10.len() {
-                features.push(momentum_10[i - 10]);
-            } else {
-                features.push(0.0);
-            }
-
-            // Volume
-            features.push(volumes[i]);
-
-            // Range
-            let range_pct = (highs[i] - lows[i]) / closes[i] * 100.0;
-            features.push(range_pct);
-
-            all_features.push(features);
         }
-
-        Ok(all_features)
+        Ok(rows)
     }
 
     /// Compute market microstructure features
@@ -170,6 +190,15 @@ impl FeatureComputer {
         bid_depth: f64,
         ask_depth: f64,
     ) -> PyResult<Vec<f64>> {
+        let depths_ok = [bid_depth, ask_depth]
+            .iter()
+            .all(|d| d.is_finite() && *d >= 0.0);
+        let quote_ok = bid_price > 0.0 && ask_price >= bid_price && ask_price.is_finite();
+        if !depths_ok || !quote_ok {
+            return Err(PyValueError::new_err(format!(
+                "invalid or crossed quote: {bid_price}/{ask_price} depth {bid_depth}/{ask_depth}"
+            )));
+        }
         let mid_price = (bid_price + ask_price) / 2.0;
         let spread = ask_price - bid_price;
         let spread_bps = (spread / mid_price) * 10000.0;
@@ -192,9 +221,15 @@ impl FeatureComputer {
     }
 }
 
+impl Default for FeatureComputer {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 /// Python module initialization
 #[pymodule]
-fn signal_bridge(_py: Python, m: &PyModule) -> PyResult<()> {
+fn signal_bridge(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<FeatureComputer>()?;
     m.add_class::<Bar>()?;
     Ok(())
