@@ -202,12 +202,12 @@ class TestRiskManagement:
 
         stop_loss, take_profit, _ = strategy.calculate_risk_metrics(
             entry_price=row['close'],
-            signal_type=SignalType.BUY,
+            signal_type=SignalType.LONG,
             atr=row['atr']
         )
 
-        # For BUY, stop loss should be below entry
-        assert stop_loss < row['close'], "Stop loss should be below entry for BUY"
+        # For LONG, stop loss should be below entry
+        assert stop_loss < row['close'], "Stop loss should be below entry for LONG"
 
         # Stop loss should be approximately ATR * multiple away
         expected_distance = row['atr'] * strategy.risk_params.stop_loss_atr_multiple
@@ -223,7 +223,7 @@ class TestRiskManagement:
 
         stop_loss, take_profit, risk_reward = strategy.calculate_risk_metrics(
             entry_price=row['close'],
-            signal_type=SignalType.BUY,
+            signal_type=SignalType.LONG,
             atr=row['atr']
         )
 
@@ -270,7 +270,7 @@ class TestPositionSizing:
         signal = Signal(
             timestamp=datetime.now(),
             symbol='TEST',
-            signal_type=SignalType.BUY,
+            signal_type=SignalType.LONG,
             price=100.0,
             confidence=1.0,
             metadata={
@@ -290,25 +290,26 @@ class TestPositionSizing:
         from src.strategies.base import Signal
 
         account_value = 100000
+        # A wide stop keeps both sizes below the max-position cap, so confidence shows
 
         # High confidence signal
         high_conf_signal = Signal(
             timestamp=datetime.now(),
             symbol='TEST',
-            signal_type=SignalType.BUY,
+            signal_type=SignalType.LONG,
             price=100.0,
             confidence=0.9,
-            metadata={'stop_loss': 95.0}
+            metadata={'stop_loss': 80.0}
         )
 
         # Low confidence signal
         low_conf_signal = Signal(
             timestamp=datetime.now(),
             symbol='TEST',
-            signal_type=SignalType.BUY,
+            signal_type=SignalType.LONG,
             price=100.0,
             confidence=0.5,
-            metadata={'stop_loss': 95.0}
+            metadata={'stop_loss': 80.0}
         )
 
         high_size = strategy.calculate_position_size(high_conf_signal, account_value)
@@ -325,7 +326,7 @@ class TestPositionSizing:
         signal = Signal(
             timestamp=datetime.now(),
             symbol='TEST',
-            signal_type=SignalType.BUY,
+            signal_type=SignalType.LONG,
             price=100.0,
             confidence=1.0,
             metadata={'stop_loss': 95.0}
