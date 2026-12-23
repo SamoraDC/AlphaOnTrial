@@ -59,15 +59,14 @@ class MeanReversion(Strategy):
             take_profit_pct: Take profit as percentage (0.03 = 3%)
             touch_threshold: Multiplier for band touch detection (1.001 = 0.1% tolerance)
         """
-        params = parameters or {}
-        params.update({
+        params = self._merge_parameters({
             'bb_period': bb_period,
             'bb_std': bb_std,
             'position_size': position_size,
             'stop_loss_pct': stop_loss_pct,
             'take_profit_pct': take_profit_pct,
             'touch_threshold': touch_threshold,
-        })
+        }, parameters)
 
         super().__init__(name="MeanReversion", parameters=params)
 
@@ -85,10 +84,7 @@ class MeanReversion(Strategy):
         Returns:
             List of Signal objects
         """
-        # Set symbol attribute on dataframe
-        data = data.copy()
-        data.attrs['symbol'] = symbol
-        return self.generate_signals(data)
+        return self._signals_for_latest_bar(symbol, data)
 
     def generate_signals(self, data: pd.DataFrame, latest_only: bool = True) -> list[Signal]:
         """
@@ -146,7 +142,7 @@ class MeanReversion(Strategy):
                 position_type = position['type']
 
                 # Calculate holding period
-                bars_held = i - data.index.get_loc(entry_time)
+                bars_held = self._bars_held(data, i, entry_time)
 
                 # Calculate P&L
                 if position_type == 'long':
