@@ -29,6 +29,7 @@ mod performance_load_tests {
             api_key: Some("test_key".to_string()),
             api_secret: Some("test_secret".to_string()),
             paper_trading: true,
+            max_slippage_bps: 50.0,
             rate_limit_per_second: 100, // High limit for throughput test
             retry_attempts: 3,
             retry_delay_ms: 1000,
@@ -89,6 +90,7 @@ mod performance_load_tests {
             api_key: Some("test_key".to_string()),
             api_secret: Some("test_secret".to_string()),
             paper_trading: true,
+            max_slippage_bps: 50.0,
             rate_limit_per_second: 50,
             retry_attempts: 3,
             retry_delay_ms: 1000,
@@ -151,7 +153,8 @@ mod performance_load_tests {
     #[tokio::test]
     async fn test_database_write_performance_1000() {
         // Test: Database write performance with 1000 metrics
-        let db_path = format!("test_perf_{}.duckdb", uuid::Uuid::new_v4());
+        let db_dir = tempfile::TempDir::new().unwrap();
+        let db_path = db_dir.path().join("test_perf.duckdb");
         let db = DatabaseManager::new(&db_path).await.unwrap();
         db.initialize().await.unwrap();
 
@@ -178,7 +181,8 @@ mod performance_load_tests {
     #[tokio::test]
     async fn test_concurrent_database_writes() {
         // Test: Concurrent database writes
-        let db_path = format!("test_concurrent_{}.duckdb", uuid::Uuid::new_v4());
+        let db_dir = tempfile::TempDir::new().unwrap();
+        let db_path = db_dir.path().join("test_concurrent.duckdb");
         let db = Arc::new(DatabaseManager::new(&db_path).await.unwrap());
         db.initialize().await.unwrap();
 
@@ -271,7 +275,8 @@ mod performance_load_tests {
     #[tokio::test]
     async fn test_market_data_processing_rate() {
         // Test: Process high-frequency market data updates
-        let db_path = format!("test_market_data_{}.duckdb", uuid::Uuid::new_v4());
+        let db_dir = tempfile::TempDir::new().unwrap();
+        let db_path = db_dir.path().join("test_market_data.duckdb");
         let db = DatabaseManager::new(&db_path).await.unwrap();
         db.initialize().await.unwrap();
 
@@ -301,6 +306,7 @@ mod performance_load_tests {
             api_key: Some("test_key".to_string()),
             api_secret: Some("test_secret".to_string()),
             paper_trading: true,
+            max_slippage_bps: 50.0,
             rate_limit_per_second: 50,
             retry_attempts: 3,
             retry_delay_ms: 1000,
@@ -355,6 +361,7 @@ mod performance_load_tests {
             api_key: Some("test_key".to_string()),
             api_secret: Some("test_secret".to_string()),
             paper_trading: true,
+            max_slippage_bps: 50.0,
             rate_limit_per_second: 10,
             retry_attempts: 3,
             retry_delay_ms: 1000,
@@ -410,6 +417,7 @@ mod performance_load_tests {
             api_key: Some("test_key".to_string()),
             api_secret: Some("test_secret".to_string()),
             paper_trading: true,
+            max_slippage_bps: 50.0,
             rate_limit_per_second: 100,
             retry_attempts: 3,
             retry_delay_ms: 1000,
@@ -499,7 +507,8 @@ mod performance_load_tests {
     #[tokio::test]
     async fn test_database_query_performance_large_dataset() {
         // Test: Query performance with large dataset
-        let db_path = format!("test_query_perf_{}.duckdb", uuid::Uuid::new_v4());
+        let db_dir = tempfile::TempDir::new().unwrap();
+        let db_path = db_dir.path().join("test_query_perf.duckdb");
         let db = DatabaseManager::new(&db_path).await.unwrap();
         db.initialize().await.unwrap();
 
