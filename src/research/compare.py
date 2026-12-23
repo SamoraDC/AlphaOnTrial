@@ -1,7 +1,7 @@
 """
 Compare the independent Python implementation with the files of the Rust binary.
 
-    python -m src.research.compare results FOLDER [--rounds-papers R] [--rounds-strategies R]
+    python -m src.research.compare results FOLDER [--earlier-papers K] [--earlier-strategies K]
     python -m src.research.compare series SERIES.json
 
 Only differences are ever printed, never a value: the files hold sealed results.
@@ -92,17 +92,17 @@ def simulate_all(protocol: Dict, panels: Path) -> Tuple[simulator.Market, evalua
     return market, evaluate.Simulations(protocol, market)
 
 
-def expected_results(protocol: Dict, panels: Path, names: List[str], rounds_papers: int = 1,
-                     rounds_strategies: int = 1, simulated: Optional[Tuple] = None) -> Dict[str, List[Dict]]:
+def expected_results(protocol: Dict, panels: Path, names: List[str], earlier_papers: int = 0,
+                     earlier_strategies: int = 0, simulated: Optional[Tuple] = None) -> Dict[str, List[Dict]]:
     """My own version of the result files that are asked for."""
     out: Dict[str, List[Dict]] = {}
     for name in names:
         final = not name.endswith("_in_sample")
         if name.startswith("papers"):
-            out[name] = papers.replicate(protocol, panels, final, rounds_papers)
+            out[name] = papers.replicate(protocol, panels, final, earlier_papers)
         else:
             simulated = simulated or simulate_all(protocol, panels)
-            out[name] = evaluate.evaluate(protocol, *simulated, final, rounds_strategies)
+            out[name] = evaluate.evaluate(protocol, *simulated, final, earlier_strategies)
     return out
 
 
@@ -153,8 +153,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("path", type=Path, help="results folder, or series file")
     parser.add_argument("--panels", type=Path)
     parser.add_argument("--protocol", type=Path)
-    parser.add_argument("--rounds-papers", type=int, default=1)
-    parser.add_argument("--rounds-strategies", type=int, default=1)
+    parser.add_argument("--earlier-papers", type=int, default=0, help="K: tests of earlier final results")
+    parser.add_argument("--earlier-strategies", type=int, default=0)
     args = parser.parse_args(argv)
 
     # A results folder is <root>/data/research/results.
@@ -166,7 +166,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         panels = args.panels or args.path.resolve().parent / "panels"
         names = [n for n in RESULT_FILES if (args.path / f"{n}.json").exists()]
         passed = compare_results(args.path, expected_results(
-            protocol, panels, names, args.rounds_papers, args.rounds_strategies))
+            protocol, panels, names, args.earlier_papers, args.earlier_strategies))
     else:
         panels = args.panels or root / "data" / "research" / "panels"
         passed = compare_series(args.path, expected_series(protocol, panels))
