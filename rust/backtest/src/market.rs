@@ -135,8 +135,9 @@ impl Market {
         })
     }
 
-    /// Load the panels written by `src/research/build.py`.
-    pub fn load(folder: &Path) -> Result<Self> {
+    /// Load the panels written by `src/research/build.py`: everything, or up to
+    /// and including `last`, which must be a session in them.
+    pub fn load(folder: &Path, last: Option<NaiveDate>) -> Result<Self> {
         let read = |name: &str| Table::read(&folder.join(format!("{name}.csv")));
         let (overnight, intraday, volume) = (
             read("etf_overnight")?,
@@ -154,14 +155,28 @@ impl Market {
                 && overnight.dates == bills.dates,
             "ETF panels have different sessions"
         );
-        let (dates, symbols) = (overnight.dates.clone(), overnight.columns.clone());
-        let bills = bills.column("rf")?.to_vec();
+        let (mut dates, symbols) = (overnight.dates.clone(), overnight.columns.clone());
+        let mut bills = bills.column("rf")?.to_vec();
+        let keep = match last {
+            None => dates.len(),
+            Some(day) => {
+                let found = dates.binary_search(&day).ok();
+                1 + found.with_context(|| format!("{day} is not a session of the ETF panels"))?
+            }
+        };
+        dates.truncate(keep);
+        bills.truncate(keep);
+        let columns = |table: Table| {
+            let mut columns = table.into_columns();
+            columns.iter_mut().for_each(|c| c.truncate(keep));
+            columns
+        };
         Self::new(
             dates,
             symbols,
-            overnight.into_columns(),
-            intraday.into_columns(),
-            volume.into_columns(),
+            columns(overnight),
+            columns(intraday),
+            columns(volume),
             bills,
         )
     }
@@ -397,6 +412,30 @@ mod tests {
             .map(|r| 1.0 + r)
             .product();
         assert!((view.growth(0, 10, 50).unwrap() / direct - 1.0).abs() < 1e-13);
+    }
+
+    #[test]
+    fn loading_stops_at_the_last_evaluated_session() {
+        let folder = std::env::temp_dir().join(format!("quant-panels-{}", std::process::id()));
+        std::fs::create_dir_all(&folder).unwrap();
+        for (name, column) in [
+            ("etf_overnight", "SPY"),
+            ("etf_intraday", "SPY"),
+            ("etf_volume", "SPY"),
+            ("bills_daily", "rf"),
+        ] {
+            let rows = "2024-01-02,0.01\n2024-01-03,0.02\n2024-01-04,0.03\n";
+            std::fs::write(
+                folder.join(format!("{name}.csv")),
+                format!("date,{column}\n{rows}"),
+            )
+            .unwrap();
+        }
+        let day = |d| NaiveDate::from_ymd_opt(2024, 1, d);
+        assert_eq!(Market::load(&folder, None).unwrap().sessions(), 3);
+        assert_eq!(Market::load(&folder, day(3)).unwrap().sessions(), 2);
+        assert!(Market::load(&folder, day(6)).is_err(), "not a session");
+        std::fs::remove_dir_all(folder).unwrap();
     }
 
     #[test]
