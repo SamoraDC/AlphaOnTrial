@@ -5,13 +5,7 @@ Monte Carlo Simulation for risk analysis and strategy validation
 from typing import Dict, Any, List, Optional, Callable
 import pandas as pd
 import numpy as np
-from datetime import datetime, timedelta
 from loguru import logger
-import matplotlib.pyplot as plt
-import seaborn as sns
-
-from src.strategies.base import Strategy
-from src.backtesting.engine import BacktestEngine
 
 
 class MonteCarloSimulator:
@@ -39,8 +33,8 @@ class MonteCarloSimulator:
         self.num_simulations = num_simulations
         self.confidence_level = confidence_level
 
-        if random_seed is not None:
-            np.random.seed(random_seed)
+        # Private generator: global NumPy state neither affects nor is affected
+        self.rng = np.random.default_rng(random_seed)
 
         self.simulation_results: List[Dict[str, Any]] = []
 
@@ -76,7 +70,7 @@ class MonteCarloSimulator:
         dt = 1/252  # Daily time step
 
         # Generate random returns
-        random_returns = np.random.normal(
+        random_returns = self.rng.normal(
             (mu - 0.5 * sigma**2) * dt,
             sigma * np.sqrt(dt),
             size=(num_paths, num_days)
@@ -92,62 +86,106 @@ class MonteCarloSimulator:
         logger.info(f"Generated {num_paths} price paths for {num_days} days")
         return price_paths
 
-    def simulate_strategy(
+    def bootstrap_indices(
         self,
-        strategy: Strategy,
-        base_data: pd.DataFrame,
-        initial_capital: float = 100000.0,
-        resample_method: str = 'bootstrap',
-        block_size: Optional[int] = None
-    ) -> Dict[str, Any]:
+        n_obs: int,
+        method: str = 'stationary',
+        block_size: Optional[int] = None,
+        num_paths: Optional[int] = None
+    ) -> np.ndarray:
         """
-        Run Monte Carlo simulation on a trading strategy
+        Row indices for dependent-data bootstraps, shape [num_paths, n_obs]
 
-        Args:
-            strategy: Trading strategy to simulate
-            base_data: Historical data for resampling
-            initial_capital: Starting capital
-            resample_method: Resampling method ('bootstrap', 'block_bootstrap', 'parametric')
-            block_size: Block size for block bootstrap
+        'stationary' is Politis and Romano (1994): blocks have geometric length
+        with mean ``block_size``. 'block' uses fixed-length blocks. Both wrap
+        around the sample so that every observation is equally likely.
+        """
+        if n_obs < 2:
+            raise ValueError("At least two observations are required")
+        if method not in ('stationary', 'block'):
+            raise ValueError(f"Unknown bootstrap method: {method}")
+        paths = self.num_simulations if num_paths is None else num_paths
+        length = block_size or max(1, round(n_obs ** (1 / 3)))
+
+        starts = self.rng.integers(0, n_obs, size=(paths, n_obs))
+        if method == 'stationary':
+            new_block = self.rng.random((paths, n_obs)) < 1.0 / length
+        else:
+            new_block = np.zeros((paths, n_obs), dtype=bool)
+            new_block[:, ::length] = True
+        new_block[:, 0] = True
+
+        position = np.arange(n_obs)
+        block_begin = np.maximum.accumulate(np.where(new_block, position, 0), axis=1)
+        first = np.take_along_axis(starts, block_begin, axis=1)
+        return (first + position - block_begin) % n_obs
+
+    def bootstrap_returns(
+        self,
+        returns: np.ndarray,
+        method: str = 'stationary',
+        block_size: Optional[int] = None,
+        num_paths: Optional[int] = None
+    ) -> np.ndarray:
+        """
+        Resample returns of shape [T] or [T, assets]
+
+        Whole rows are drawn, which keeps the cross-correlation between assets;
+        drawing blocks keeps short-range autocorrelation.
 
         Returns:
-            Dictionary with simulation results and statistics
+            Array of shape [num_paths, T] or [num_paths, T, assets]
         """
-        logger.info(f"Starting Monte Carlo simulation for {strategy.name}")
+        values = np.asarray(returns, dtype=float)
+        if not np.isfinite(values).all():
+            raise ValueError("returns must not contain NaN or infinite values")
+        indices = self.bootstrap_indices(len(values), method, block_size, num_paths)
+        return values[indices]
 
+    def simulate_strategy(
+        self,
+        returns: np.ndarray,
+        initial_capital: float = 100000.0,
+        method: str = 'stationary',
+        block_size: Optional[int] = None,
+        strategy_fn: Optional[Callable[[np.ndarray], np.ndarray]] = None,
+        periods_per_year: int = 252
+    ) -> Dict[str, Any]:
+        """
+        Sampling uncertainty of a strategy's performance
+
+        Args:
+            returns: Without ``strategy_fn``, the strategy's own per-period
+                returns net of costs. With it, market returns [T] or [T, assets].
+            initial_capital: Starting capital
+            method: 'stationary' or 'block'
+            block_size: (Mean) block length, default T**(1/3)
+            strategy_fn: Maps one resampled market path to net strategy returns.
+                It must itself be free of look-ahead.
+            periods_per_year: Used to annualise the Sharpe ratio
+
+        Returns:
+            Dictionary with simulation results and statistics. The intervals do
+            not correct for having selected the strategy on the same data.
+        """
         results = []
-
-        for i in range(self.num_simulations):
-            # Generate synthetic data
-            if resample_method == 'bootstrap':
-                synthetic_data = self._bootstrap_resample(base_data)
-            elif resample_method == 'block_bootstrap':
-                synthetic_data = self._block_bootstrap_resample(base_data, block_size)
-            elif resample_method == 'parametric':
-                synthetic_data = self._parametric_resample(base_data)
-            else:
-                raise ValueError(f"Unknown resample method: {resample_method}")
-
-            # Run backtest on synthetic data
-            engine = BacktestEngine(initial_capital=initial_capital)
-            backtest_results = engine.run(strategy, synthetic_data)
-
+        for i, path in enumerate(self.bootstrap_returns(returns, method, block_size)):
+            net = strategy_fn(path) if strategy_fn else path
+            net = np.asarray(net, dtype=float)
+            if net.ndim != 1:
+                raise ValueError("strategy returns must be one-dimensional")
+            equity = np.cumprod(1 + net)
+            peak = np.maximum.accumulate(np.maximum(equity, 1.0))
+            std = net.std(ddof=1)
             results.append({
                 'simulation_id': i,
-                'final_equity': backtest_results['final_equity'],
-                'total_return': backtest_results['total_return'],
-                'sharpe_ratio': backtest_results['sharpe_ratio'],
-                'max_drawdown_pct': backtest_results['max_drawdown_pct'],
-                'num_trades': backtest_results['total_trades'],
-                'win_rate': backtest_results['win_rate'],
+                'final_equity': initial_capital * equity[-1],
+                'total_return': equity[-1] - 1,
+                'sharpe_ratio': net.mean() / std * np.sqrt(periods_per_year) if std > 0 else 0.0,
+                'max_drawdown_pct': float((1 - equity / peak).max() * 100),
             })
 
-            if (i + 1) % 100 == 0:
-                logger.info(f"Completed {i + 1}/{self.num_simulations} simulations")
-
         self.simulation_results = results
-
-        # Calculate statistics
         stats = self._calculate_statistics(results, initial_capital)
 
         logger.info(
@@ -157,82 +195,61 @@ class MonteCarloSimulator:
 
         return stats
 
+    def _rebuild_bars(self, data: pd.DataFrame, indices: np.ndarray) -> pd.DataFrame:
+        """
+        Synthetic OHLCV from resampled bars expressed relative to the prior close
+
+        Resampling price levels would splice unrelated levels together and
+        inflate volatility many times over, so returns are resampled instead.
+        """
+        previous = data['close'].shift(1)
+        prices = [c for c in ('open', 'high', 'low', 'close') if c in data.columns]
+        ratios = data[prices].div(previous, axis=0).iloc[1:]
+
+        synthetic = data.copy()
+        closes = data['close'].iloc[0] * np.cumprod(ratios['close'].to_numpy()[indices])
+        base = np.r_[data['close'].iloc[0], closes[:-1]]
+        for column in prices:
+            values = base * ratios[column].to_numpy()[indices]
+            synthetic.iloc[1:, synthetic.columns.get_loc(column)] = values
+        for column in synthetic.columns.difference(prices):
+            synthetic.iloc[1:, synthetic.columns.get_loc(column)] = (
+                data[column].iloc[1:].to_numpy()[indices]
+            )
+        return synthetic
+
     def _bootstrap_resample(self, data: pd.DataFrame) -> pd.DataFrame:
-        """
-        Resample data using bootstrap method (random sampling with replacement)
-
-        Args:
-            data: Original data
-
-        Returns:
-            Resampled data
-        """
-        indices = np.random.choice(len(data), size=len(data), replace=True)
-        resampled = data.iloc[indices].copy()
-        resampled.index = data.index  # Preserve original index
-        return resampled
+        """One synthetic price history from the stationary bootstrap"""
+        indices = self.bootstrap_indices(len(data) - 1, 'stationary', num_paths=1)[0]
+        return self._rebuild_bars(data, indices)
 
     def _block_bootstrap_resample(
         self,
         data: pd.DataFrame,
         block_size: Optional[int] = None
     ) -> pd.DataFrame:
-        """
-        Resample data using block bootstrap to preserve time dependencies
-
-        Args:
-            data: Original data
-            block_size: Size of blocks (default: sqrt(n))
-
-        Returns:
-            Resampled data
-        """
-        if block_size is None:
-            block_size = int(np.sqrt(len(data)))
-
-        n = len(data)
-        num_blocks = int(np.ceil(n / block_size))
-
-        resampled_indices = []
-        for _ in range(num_blocks):
-            start_idx = np.random.randint(0, n - block_size + 1)
-            block_indices = list(range(start_idx, min(start_idx + block_size, n)))
-            resampled_indices.extend(block_indices)
-
-        resampled_indices = resampled_indices[:n]
-        resampled = data.iloc[resampled_indices].copy()
-        resampled.index = data.index
-        return resampled
+        """One synthetic price history from the fixed-block bootstrap"""
+        indices = self.bootstrap_indices(len(data) - 1, 'block', block_size, 1)[0]
+        return self._rebuild_bars(data, indices)
 
     def _parametric_resample(self, data: pd.DataFrame) -> pd.DataFrame:
         """
-        Resample data using parametric approach (fit distribution and sample)
+        Gaussian i.i.d. returns with the sample mean and volatility
 
-        Args:
-            data: Original data
-
-        Returns:
-            Synthetic data
+        Ignores fat tails and volatility clustering; prefer the bootstraps.
         """
-        # Calculate returns
         returns = data['close'].pct_change().dropna()
+        synthetic_returns = np.r_[
+            0.0, self.rng.normal(returns.mean(), returns.std(), size=len(data) - 1)
+        ]
 
-        # Estimate parameters
-        mu = returns.mean()
-        sigma = returns.std()
-
-        # Generate synthetic returns
-        synthetic_returns = np.random.normal(mu, sigma, size=len(data))
-
-        # Create synthetic prices
         synthetic_data = data.copy()
         synthetic_data['close'] = data['close'].iloc[0] * (1 + synthetic_returns).cumprod()
 
-        # Adjust OHLV proportionally
+        # Adjust OHL proportionally
         price_ratio = synthetic_data['close'] / data['close']
-        synthetic_data['open'] = data['open'] * price_ratio
-        synthetic_data['high'] = data['high'] * price_ratio
-        synthetic_data['low'] = data['low'] * price_ratio
+        for column in ('open', 'high', 'low'):
+            synthetic_data[column] = data[column] * price_ratio
 
         return synthetic_data
 
@@ -256,17 +273,10 @@ class MonteCarloSimulator:
         sharpe_ratios = [r['sharpe_ratio'] for r in results]
         max_drawdowns = [r['max_drawdown_pct'] for r in results]
 
-        # Sort returns for percentile calculations
-        sorted_returns = sorted(returns)
-        sorted_equities = sorted(final_equities)
-
-        # Calculate percentile indices
-        alpha = 1 - self.confidence_level
-        var_idx = int(alpha * len(sorted_returns))
-
         # Value at Risk (VaR) and Conditional Value at Risk (CVaR)
-        var_95 = sorted_returns[var_idx]
-        cvar_95 = np.mean(sorted_returns[:var_idx]) if var_idx > 0 else sorted_returns[0]
+        alpha = 1 - self.confidence_level
+        var_95 = np.quantile(returns, alpha, method='lower')
+        cvar_95 = np.mean([r for r in returns if r <= var_95])
 
         # Probability of profit
         prob_profit = sum(1 for r in returns if r > 0) / len(returns)
@@ -329,6 +339,8 @@ class MonteCarloSimulator:
             logger.warning("No simulation results to plot")
             return
 
+        import matplotlib.pyplot as plt
+
         returns = [r['total_return'] for r in self.simulation_results]
 
         fig, axes = plt.subplots(2, 2, figsize=(15, 10))
@@ -347,7 +359,8 @@ class MonteCarloSimulator:
 
         # 2. Box plot
         sharpe_ratios = [r['sharpe_ratio'] for r in self.simulation_results]
-        axes[0, 1].boxplot([returns, sharpe_ratios], labels=['Returns', 'Sharpe Ratio'])
+        axes[0, 1].boxplot([returns, sharpe_ratios])
+        axes[0, 1].set_xticklabels(['Returns', 'Sharpe Ratio'])
         axes[0, 1].set_ylabel('Value')
         axes[0, 1].set_title('Performance Metrics Distribution')
         axes[0, 1].grid(True, alpha=0.3)
