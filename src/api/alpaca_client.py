@@ -5,9 +5,11 @@ Alpaca API Client for market data and trading operations
 import os
 from typing import Optional, List, Dict, Any
 from datetime import datetime, timedelta
+import pandas as pd
 from dotenv import load_dotenv
 from alpaca.trading.client import TradingClient
 from alpaca.data.historical import StockHistoricalDataClient
+from alpaca.data.enums import Adjustment
 from alpaca.data.requests import StockBarsRequest
 from alpaca.data.timeframe import TimeFrame
 from alpaca.trading.requests import MarketOrderRequest
@@ -116,7 +118,8 @@ class AlpacaClient:
         symbol: str,
         start: datetime,
         end: datetime,
-        timeframe: TimeFrame = TimeFrame.Day
+        timeframe: TimeFrame = TimeFrame.Day,
+        adjustment: str = "all"
     ) -> Any:
         """
         Fetch historical price bars
@@ -126,20 +129,28 @@ class AlpacaClient:
             start: Start date
             end: End date
             timeframe: Bar timeframe (default: Day)
+            adjustment: 'raw', 'split', 'dividend' or 'all'. Returns computed
+                from raw prices are wrong across splits and dividends.
 
         Returns:
-            DataFrame with OHLCV data
+            DataFrame with OHLCV data indexed by timestamp;
+            ``df.attrs['adjustment']`` records the adjustment
         """
         try:
             request_params = StockBarsRequest(
                 symbol_or_symbols=symbol,
                 timeframe=timeframe,
                 start=start,
-                end=end
+                end=end,
+                adjustment=Adjustment(adjustment)
             )
 
             bars = self.data_client.get_stock_bars(request_params)
             df = bars.df
+            if isinstance(df.index, pd.MultiIndex):
+                df = df.droplevel("symbol")
+            df.attrs["adjustment"] = adjustment
+            df.attrs["symbol"] = symbol
 
             logger.info(f"Fetched {len(df)} bars for {symbol}")
             return df
