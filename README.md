@@ -74,7 +74,8 @@ Power: chance of approval if the published effect were real, after costs. Files 
 
 ## Quick start
 
-Requirements: Rust (stable), Python 3.12, `libzmq3-dev` and `pkg-config` for the full Rust workspace.
+Requirements: Rust (the results were computed with 1.97.0), Python 3.12, and `libzmq3-dev` and `pkg-config` for the full
+Rust workspace.
 
 ```bash
 # Python environment
