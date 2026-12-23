@@ -3,8 +3,10 @@
 # Written and committed BEFORE any out-of-sample result was computed. Every
 # parameter comes from the cited paper or is an explicit cost assumption; none was
 # chosen by looking at our results. Conventions and formulas are in conventions.md.
-# Final runs are logged in data/research/ledger.jsonl. Changing anything after a
-# final run makes a new round of trials, and every round raises the hurdles.
+# Final runs are logged in data/research/ledger.jsonl. A final run with another
+# result, or with another rule for the verdict, adds its tests to all earlier ones
+# and raises the hurdles. The ledger documents honest use, it is not a lock: anyone
+# can compute the same numbers outside these commands or remove its lines.
 #
 # Two independent implementations (Rust: rust/backtest, Python: src/research)
 # must agree on every number, verdicts included, before the out-of-sample run.
@@ -21,6 +23,15 @@
 #   - borrow fees (0.50 to 0.81 and 3.50), industry-momentum costs (10 to 34 basis
 #     points) and country-ETF costs (10 to 20) were too low
 #   - the size factor joined the papers: the source of the value factor introduced it
+# Amendment 3, after a second adversarial review, still before anything after a
+# paper's sample was seen:
+#   - the power of the strategies is computed after costs
+#   - tests of earlier final runs are added up, so dropping failed strategies or
+#     loosening the rule cannot lower a later hurdle
+#   - approval also needs a positive return above T-bills, so that beating a worse
+#     benchmark is not enough
+#   - the turn-of-month paper pays a little more (3.0 instead of 2.5 basis points a day)
+#   - the borrow fees are called what they are, assumptions by analogy
 #
 # Known limits:
 #   - These papers are famous because they worked. Choosing them is hindsight, which
@@ -30,7 +41,7 @@
 #   - value_minus_growth starts in June 2000, just after the peak of growth stocks,
 #     which flatters it. The value paper covers the same idea since 1926.
 
-version = 2
+version = 3
 
 [data]
 french_end = "2026-10"      # last month used from the Kenneth French library
@@ -259,10 +270,11 @@ cost_bps_one_way = 5.0
 # Country funds: a daily-price estimator (Abdi and Ranaldo, 2017) gives half-spreads near
 # 40 basis points before 2005; quotes today are a few basis points.
 one_way_bps = { default = 5.0, countries = 20.0, commodities = 10.0, currencies = 10.0, PRF = 10.0 }
-# Large liquid funds: 0.81 was the average US ETF loan in the first half of 2025
-# (Securities Finance Times, 15 October 2025); the cheapest tenth of US equity ETFs cost
-# up to 0.78 in 2006-2021 (Bhojraj, Du, Genc and Zhao, 2024, Table 1). Smaller funds:
-# 3.50, the median ETF in that table.
+# Fees to borrow a share are assumptions by analogy: no public history covers these funds.
+# Large liquid funds: 0.81, the average US ETF loan in the first half of 2025 (Securities
+# Finance Times, 15 October 2025); the cheapest tenth of US equity ETFs cost up to 0.78 in
+# 2006-2021 (Bhojraj, Du, Genc and Zhao, 2024, Table 1). Smaller funds: 3.50, the median
+# ETF in that table, which leaves out bond, country, commodity and currency funds.
 borrow_pct_year = { default = 0.81, countries = 3.50, commodities = 3.50, currencies = 3.50 }
 borrow_stress_pct_year = 3.50          # sensitivity run: no short pays less than this
 cash_spread_pct_year = 0.50            # free cash earns T-bill minus this, never below zero
@@ -418,9 +430,10 @@ weights = { SPY = 0.6, IEF = 0.4 }
 #   survives costs    the tradable version is positive after its trading costs. It is the
 #                     value-weighted portfolio where the paper used equal weights. Borrow
 #                     fees and financing are not included, so this is still generous.
-# Strategies are "approved" only if, net of all costs, both hold:
+# Strategies are "approved" only if, net of all costs, all three hold:
 #   1. the Holm-adjusted one-sided p-value of the hypothesis is below the significance level
 #   2. the deflated Sharpe ratio of the test series is above the minimum
+#   3. the average return above T-bills is positive
 # The test series is:
 #   mean_excess_positive    return minus T-bill
 #   mean_above_benchmark    return minus benchmark return
