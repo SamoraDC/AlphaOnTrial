@@ -39,8 +39,10 @@ jobs:
           # pyo3 0.21 (signal-bridge) supports Python 3.12 at most
           python-version: '3.12'
 
-      - uses: dtolnay/rust-toolchain@stable
+      # The version behind the published results; newer ones add lints
+      - uses: dtolnay/rust-toolchain@master
         with:
+          toolchain: 1.97.0
           components: rustfmt, clippy
 
       - name: Install ZeroMQ
@@ -76,7 +78,10 @@ jobs:
         with:
           python-version: '3.12'
 
-      - uses: dtolnay/rust-toolchain@stable
+      # The version behind the published results; newer ones add lints
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.97.0
 
       - name: Install ZeroMQ
         run: |
@@ -107,7 +112,10 @@ jobs:
         with:
           python-version: '3.12'
 
-      - uses: dtolnay/rust-toolchain@stable
+      # The version behind the published results; newer ones add lints
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.97.0
 
       - name: Install ZeroMQ
         run: |
