@@ -33,11 +33,13 @@ class TestMarketDataDownloader:
         return data_dir
 
     @pytest.fixture
-    def downloader(self, temp_data_dir):
+    def downloader(self, temp_data_dir, monkeypatch):
         """Create downloader instance"""
-        # Skip if no API credentials
-        if not os.getenv('ALPACA_API_KEY'):
-            pytest.skip("No Alpaca API credentials available")
+        # Offline tests only need the constructor to accept a key; the live
+        # download test is opt-in and uses the real environment
+        if os.environ.get("RUN_EXTERNAL_TESTS") != "1":
+            monkeypatch.setenv("ALPACA_API_KEY", "test-key")
+            monkeypatch.setenv("ALPACA_SECRET_KEY", "test-secret")
 
         return MarketDataDownloader(
             symbols=['AAPL'],
@@ -124,6 +126,10 @@ class TestMarketDataDownloader:
         assert (temp_data_dir / 'AAPL.parquet').exists()
 
     @pytest.mark.integration
+    @pytest.mark.skipif(
+        os.environ.get("RUN_EXTERNAL_TESTS") != "1",
+        reason="Calls the Alpaca API"
+    )
     def test_download_symbol_integration(self, downloader):
         """Integration test for downloading a symbol"""
         success = downloader.download_symbol('AAPL')
