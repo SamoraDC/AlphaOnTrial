@@ -68,7 +68,7 @@ def main():
     print("=" * 80)
 
     total_returns = [r['total_return'] for r in results]
-    sharpe_ratios = [r['sharpe_ratio'] for r in results if r['sharpe_ratio'] != 0]
+    sharpe_ratios = [r['sharpe_ratio'] for r in results]
     win_rates = [r['win_rate'] for r in results]
     total_trades = sum(r['total_trades'] for r in results)
     winning_trades = sum(r['winning_trades'] for r in results)
