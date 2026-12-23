@@ -313,8 +313,9 @@ class SQLiteClient:
         logger.info("Database vacuumed")
 
     async def get_db_size(self) -> int:
-        """Get database file size in bytes"""
-        return self.db_path.stat().st_size if self.db_path.exists() else 0
+        """Get database size in bytes, including the write-ahead log"""
+        wal = self.db_path.with_name(self.db_path.name + "-wal")
+        return sum(p.stat().st_size for p in (self.db_path, wal) if p.exists())
 
 
 # Context manager for automatic connection handling
