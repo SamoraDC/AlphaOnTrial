@@ -19,6 +19,13 @@ from src.strategies.simple_momentum import SimpleMomentumStrategy
 from src.strategies.base import SignalType
 
 
+def replay(strategy, symbol, df):
+    """Signals bar by bar on expanding history, as the engine calls the strategy"""
+    return [signal
+            for end in range(1, len(df) + 1)
+            for signal in strategy.generate_signals_for_symbol(symbol, df.iloc[:end])]
+
+
 class TestMomentumSignalGeneration:
     """Integration tests for momentum signal generation"""
 
@@ -147,11 +154,9 @@ class TestMomentumSignalGeneration:
             df.set_index('timestamp', inplace=True)
 
         # Generate signals
-        signals = strategy.generate_signals_for_symbol(symbol, df)
+        signals = replay(strategy, symbol, df)
 
-        # A spread in time is undefined for fewer than two signals
-        if len(signals) < 2:
-            pytest.skip("Fewer than two signals, cannot test distribution")
+        assert len(signals) >= 2, "A year of bars should produce several signals"
 
         # Get signal timestamps
         signal_dates = [s.timestamp for s in signals]
@@ -250,14 +255,12 @@ class TestMomentumSignalGeneration:
                 df['timestamp'] = pd.to_datetime(df['timestamp'])
                 df.set_index('timestamp', inplace=True)
 
-            signals = strategy.generate_signals_for_symbol(symbol, df)
+            signals = replay(strategy, symbol, df)
 
             for signal in signals:
                 all_confidences.append(signal.confidence)
 
-        # Variation is undefined for fewer than two signals
-        if len(all_confidences) < 2:
-            pytest.skip("Fewer than two signals, cannot test confidence")
+        assert len(all_confidences) >= 2
 
         # All confidences should be in valid range
         assert all(0 <= c <= 1 for c in all_confidences), "All confidences should be 0-1"
@@ -331,12 +334,13 @@ class TestMomentumStrategyDiagnostics:
             rsi_overbought=65
         )
 
-        signals = strategy.generate_signals_for_symbol('TEST', df)
+        signals = replay(strategy, 'TEST', df)
 
         logger.info(f"Generated {len(signals)} signals on synthetic data")
 
-        # Should generate at least some signals
-        assert len(signals) >= 0, "Strategy should execute without error"
+        assert signals
+        assert all(s.signal_type in SignalType for s in signals)
+        assert all(s.timestamp in df.index for s in signals)
 
         # Log any signals generated
         for signal in signals:
