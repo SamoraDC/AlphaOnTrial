@@ -243,9 +243,8 @@ fn turn_of_month<'a>(data: &'a FrenchData, spec: &'a MonthTurn) -> Result<Study<
     let mut months = days.clone();
     months.dedup();
     let known = months.clone();
-    // Each window pays one round trip, spread over its days.
     let window_days = (spec.days_before + spec.days_after) as f64;
-    let cost = 2.0 * spec.cost_bps_one_way * BASIS_POINT / window_days;
+    let round_trip = 2.0 * spec.cost_bps_one_way * BASIS_POINT;
     Ok(Study {
         id: "turn_of_month_market",
         family: "timing",
@@ -268,6 +267,9 @@ fn turn_of_month<'a>(data: &'a FrenchData, spec: &'a MonthTurn) -> Result<Study<
             };
             let (market, cash, window) = (select(excess), select(bills), select(&dummy));
             let slope = regress(&market, &window).slope;
+            // Against holding the average position all the time, one round trip per
+            // window costs this much of the slope.
+            let cost = round_trip / (window_days * (1.0 - mean(&window)));
             let (mut inside, mut month) = (0.0, 0.0);
             for day in 0..market.len() {
                 let total = market[day] + cash[day];
