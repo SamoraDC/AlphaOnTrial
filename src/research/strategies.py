@@ -1,5 +1,5 @@
 """
-The ETF strategies and benchmarks, written from the specification.
+The ETF strategies and benchmarks, written from the conventions of the protocol.
 
 Each rule maps session numbers to target weights over all symbols, using data up
 to the close of that session only.
