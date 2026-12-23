@@ -1,58 +1,80 @@
 //! Plain-text tables.
 
 use crate::evaluate::{Performance, StrategyResult};
-use crate::papers::{PaperResult, Window};
+use crate::papers::PaperResult;
 use crate::robustness::Neighbourhood;
+use crate::stats::basic::Test;
 use crate::validate::Calibration;
 
-fn estimate(window: Option<&Window>) -> String {
-    window.map_or("-".into(), |w| {
-        format!("{:+.2} ({:+.1})", w.test.estimate, w.test.t)
-    })
+fn estimate(test: Option<Test>) -> String {
+    test.map_or("-".into(), |t| format!("{:+.2} ({:+.1})", t.estimate, t.t))
 }
 
-pub fn papers(results: &[PaperResult], revealed: bool) -> String {
+fn percent(probability: Option<f64>) -> String {
+    probability.map_or("-".into(), |p| format!("{:.0}%", p * 100.0))
+}
+
+/// Replications inside each paper's sample and, after a final run, what
+/// happened later.
+pub fn papers(results: &[PaperResult]) -> String {
     let mut out = format!(
-        "{:<26}{:<20}{:>15}{:>15}{:>15}{:>15}{:>9}{:>9}  {}\n",
-        "Paper (estimate, t)",
-        "Unit",
-        "Published",
-        "Replicated",
-        "Before sample",
-        "After sample",
-        "Net",
-        "Holm p",
-        "Verdict"
+        "Inside each paper's own sample: estimate (t). \"Tradable\" is after trading costs.\n\
+         {:<26}{:<20}{:<11}{:>14}{:>14}{:>14}{:>14}\n",
+        "", "unit", "comparable", "published", "replicated", "earlier data", "tradable"
     );
     for r in results {
-        let published = match (r.published, r.published_t) {
-            (Some(value), Some(t)) => format!("{value:+.2} ({t:+.1})"),
-            (Some(value), None) => format!("{value:+.2}"),
-            _ => "-".into(),
+        // A number that measures something else must not sit beside ours.
+        let published = match (r.construction.as_str(), r.published, r.published_t) {
+            ("different", _, _) | (_, None, _) => "-".into(),
+            (_, Some(value), Some(t)) => format!("{value:+.2} ({t:+.1})"),
+            (_, Some(value), None) => format!("{value:+.2}"),
+        };
+        let comparable = match r.construction.as_str() {
+            "same" => "yes",
+            "similar" => "roughly",
+            _ => "no",
         };
         let unit: String = r.unit.chars().take(18).collect();
         out += &format!(
-            "{:<26}{:<20}{:>15}{:>15}{:>15}{:>15}{:>9}{:>9}  {}\n",
+            "{:<26}{unit:<20}{comparable:<11}{published:>14}{:>14}{:>14}{:>14}{}\n",
             r.id,
-            unit,
-            published,
-            estimate(Some(&r.in_sample)),
-            estimate(r.before_sample.as_ref()),
-            estimate(r.after_sample.as_ref()),
-            r.after_sample_net
-                .map_or("-".into(), |v| format!("{v:+.2}")),
-            r.holm_p.map_or("-".into(), |p| format!("{p:.3}")),
-            match r.survives {
-                Some(true) => "survives",
-                Some(false) => "not proven",
-                None => "",
-            }
+            estimate(Some(r.in_sample.test)),
+            estimate(r.before_sample.as_ref().map(|w| w.test)),
+            estimate(Some(r.in_sample.tradable)),
+            if r.cost_is_assumption { " *" } else { "" }
         );
     }
-    if !revealed {
-        out += "\nOnly each paper's own sample and earlier data were computed. Use --final for the rest.\n";
+    out += "* the cost is our assumption, not a published number\n";
+    if results.iter().all(|r| r.verdict.is_none()) {
+        out += "\nNothing after each paper's sample was computed. Use --final for that.\n";
+        return out;
     }
-    out
+    out += &format!(
+        "\nAfter each paper's sample: estimate (t), Holm-adjusted p-value.\n\
+         {:<26}{:<20}{:>14}{:>8}  {:<10}{:>14}{:>8}  {:<10}{:>7}{:>7}\n",
+        "", "period", "effect", "p", "persists", "tradable", "p", "survives", "power", "half"
+    );
+    for r in results {
+        let (Some(after), Some(v)) = (&r.after_sample, &r.verdict) else {
+            continue;
+        };
+        let word = |yes: bool| if yes { "YES" } else { "not shown" };
+        out += &format!(
+            "{:<26}{:<20}{:>14}{:>8.3}  {:<10}{:>14}{:>8.3}  {:<10}{:>7}{:>7}\n",
+            r.id,
+            format!("{} {}", after.from, after.to),
+            estimate(Some(after.test)),
+            v.effect_p,
+            word(v.effect_persists),
+            estimate(Some(after.tradable)),
+            v.tradable_p,
+            word(v.survives_costs),
+            percent(Some(v.power)),
+            percent(Some(v.power_half)),
+        );
+    }
+    out + "Power: chance of \"survives\" if the effect inside the sample were real (half: if half of it were).\n\
+           With low power, \"not shown\" says little about whether the effect exists.\n"
 }
 
 fn row(name: &str, p: &Performance) -> String {
@@ -76,6 +98,9 @@ pub fn strategies(results: &[StrategyResult]) -> String {
         out += &row("gross", &r.gross);
         out += &row("net", &r.net);
         out += &row("net, costs doubled", &r.stressed);
+        if r.expensive_borrow.annual_return != r.net.annual_return {
+            out += &row("net, dear borrowing", &r.expensive_borrow);
+        }
         if let Some(p) = &r.benchmark_net {
             out += &row(
                 &format!("benchmark {}", r.benchmark.as_deref().unwrap_or("")),
@@ -83,15 +108,19 @@ pub fn strategies(results: &[StrategyResult]) -> String {
             );
         }
         out += &format!(
-            "  Sharpe 95% interval [{:.2}, {:.2}] | test t = {:.2}, p = {:.3}, Holm p = {:.3} | deflated Sharpe {:.2} | {}\n",
-            r.sharpe_interval.0,
-            r.sharpe_interval.1,
-            r.test.t,
-            r.test.p_one_sided,
-            r.holm_p,
-            r.deflated_sharpe,
-            if r.approved { "APPROVED" } else { "not approved" }
+            "  Sharpe 95% interval [{:.2}, {:.2}] | test t = {:.2}, p = {:.3}\n",
+            r.sharpe_interval.0, r.sharpe_interval.1, r.test.t, r.test.p_one_sided
         );
+        if let Some(v) = &r.verdict {
+            out += &format!(
+                "  {} | Holm p = {:.3}, deflated Sharpe {:.2} | power {}, or {} if half the published effect is real\n",
+                if v.approved { "APPROVED" } else { "not approved" },
+                v.holm_p,
+                v.deflated_sharpe,
+                percent(v.power),
+                percent(v.power_half)
+            );
+        }
         out += &format!(
             "  beta to SPY {:+.2}, alpha {:+.2}%/yr (t = {:.2}) | turnover {:.1}x/yr, trading cost {:.2}%/yr | gross exposure {:.2}, max {:.2}\n",
             r.market_beta,
@@ -119,9 +148,11 @@ pub fn calibration(c: &Calibration) -> String {
         out += &format!("  {id:<22}{:>6.1}%\n", rate * 100.0);
     }
     out += &format!(
-        "  {:<22}{:>6.1}%  (any false discovery after the Holm correction)\n{}\n",
+        "  {:<22}{:>6.1}%  (any false discovery after the Holm correction)\n  {:<22}{:>6.1}%  (any false approval)\n{}\n",
         "whole family",
         c.family_error * 100.0,
+        "approval",
+        c.approval_error * 100.0,
         if c.passed() { "PASS" } else { "FAIL" }
     );
     out
