@@ -54,7 +54,9 @@ class ModelValidator:
         self,
         X: np.ndarray,
         y: np.ndarray,
-        test_size: Optional[float] = None
+        test_size: Optional[float] = None,
+        *,
+        label_horizon: int
     ) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
         """
         Split data into train and test sets (time-aware).
@@ -63,53 +65,50 @@ class ModelValidator:
             X: Feature array
             y: Target array
             test_size: Proportion of data for testing
+            label_horizon: Bars ahead a label reaches; that many training
+                samples before the boundary are purged
 
         Returns:
             Tuple of (X_train, X_test, y_train, y_test)
         """
-        test_size = test_size or self.config.test_size
+        test_size = self.config.test_size if test_size is None else test_size
         split_idx = int(len(X) * (1 - test_size))
+        train_end = max(split_idx - label_horizon, 0)
 
-        X_train = X[:split_idx]
-        X_test = X[split_idx:]
-        y_train = y[:split_idx]
-        y_test = y[split_idx:]
-
-        return X_train, X_test, y_train, y_test
+        return X[:train_end], X[split_idx:], y[:train_end], y[split_idx:]
 
     def train_val_test_split(
         self,
         X: np.ndarray,
         y: np.ndarray,
         test_size: Optional[float] = None,
-        val_size: Optional[float] = None
+        val_size: Optional[float] = None,
+        *,
+        label_horizon: int
     ) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
         """
-        Split data into train, validation, and test sets.
+        Split data into train, validation, and test sets, purging both borders.
 
         Args:
             X: Feature array
             y: Target array
             test_size: Proportion for testing
             val_size: Proportion for validation
+            label_horizon: Bars ahead a label reaches
 
         Returns:
             Tuple of (X_train, X_val, X_test, y_train, y_val, y_test)
         """
-        test_size = test_size or self.config.test_size
-        val_size = val_size or self.config.validation_size
+        test_size = self.config.test_size if test_size is None else test_size
+        val_size = self.config.validation_size if val_size is None else val_size
 
-        # Split off test set
         test_idx = int(len(X) * (1 - test_size))
-        X_temp, X_test = X[:test_idx], X[test_idx:]
-        y_temp, y_test = y[:test_idx], y[test_idx:]
+        val_end = max(test_idx - label_horizon, 0)
+        val_idx = int(test_idx * (1 - val_size / (1 - test_size)))
+        train_end = max(val_idx - label_horizon, 0)
 
-        # Split train and validation
-        val_idx = int(len(X_temp) * (1 - val_size / (1 - test_size)))
-        X_train, X_val = X_temp[:val_idx], X_temp[val_idx:]
-        y_train, y_val = y_temp[:val_idx], y_temp[val_idx:]
-
-        return X_train, X_val, X_test, y_train, y_val, y_test
+        return (X[:train_end], X[val_idx:val_end], X[test_idx:],
+                y[:train_end], y[val_idx:val_end], y[test_idx:])
 
     def validate_model(
         self,
@@ -117,6 +116,8 @@ class ModelValidator:
         X: np.ndarray,
         y: np.ndarray,
         method: str = 'train_test',
+        *,
+        label_horizon: int,
         **kwargs
     ) -> Dict:
         """
@@ -127,24 +128,33 @@ class ModelValidator:
             X: Feature array
             y: Target array
             method: Validation method ('train_test', 'train_val_test', 'walk_forward')
+            label_horizon: Bars ahead a sample's label reaches
             **kwargs: Additional parameters for validation method
 
         Returns:
             Dictionary with validation results
         """
         if method == 'train_test':
-            return self._validate_train_test(model, X, y, **kwargs)
+            return self._validate_train_test(
+                model, X, y, label_horizon=label_horizon, **kwargs
+            )
         elif method == 'train_val_test':
-            return self._validate_train_val_test(model, X, y, **kwargs)
+            return self._validate_train_val_test(
+                model, X, y, label_horizon=label_horizon, **kwargs
+            )
         elif method == 'walk_forward':
-            return self._validate_walk_forward(model, X, y, **kwargs)
+            return self._validate_walk_forward(
+                model, X, y, label_horizon=label_horizon, **kwargs
+            )
         else:
             raise ValueError(f"Unknown validation method: {method}")
 
-    def _validate_train_test(self, model, X: np.ndarray, y: np.ndarray, **kwargs) -> Dict:
+    def _validate_train_test(
+        self, model, X: np.ndarray, y: np.ndarray, label_horizon: int, **kwargs
+    ) -> Dict:
         """Validate using simple train/test split."""
         X_train, X_test, y_train, y_test = self.train_test_split(
-            X, y, test_size=kwargs.get('test_size')
+            X, y, test_size=kwargs.get('test_size'), label_horizon=label_horizon
         )
 
         # Train model
@@ -165,12 +175,15 @@ class ModelValidator:
         self.validation_results = results
         return results
 
-    def _validate_train_val_test(self, model, X: np.ndarray, y: np.ndarray, **kwargs) -> Dict:
+    def _validate_train_val_test(
+        self, model, X: np.ndarray, y: np.ndarray, label_horizon: int, **kwargs
+    ) -> Dict:
         """Validate using train/validation/test split."""
         X_train, X_val, X_test, y_train, y_val, y_test = self.train_val_test_split(
             X, y,
             test_size=kwargs.get('test_size'),
-            val_size=kwargs.get('val_size')
+            val_size=kwargs.get('val_size'),
+            label_horizon=label_horizon
         )
 
         # Train model
@@ -203,6 +216,8 @@ class ModelValidator:
         y: np.ndarray,
         n_splits: int = 5,
         min_train_size: int = 100,
+        *,
+        label_horizon: int,
         **kwargs
     ) -> Dict:
         """
@@ -223,9 +238,10 @@ class ModelValidator:
 
         for i in range(n_splits):
             # Expanding window
-            train_end = min_train_size + (i * step_size)
-            test_start = train_end
-            test_end = test_start + step_size
+            test_start = min_train_size + (i * step_size)
+            train_end = test_start - label_horizon
+            # The last fold also takes the remainder
+            test_end = len(X) if i == n_splits - 1 else test_start + step_size
 
             if test_end > len(X):
                 break
