@@ -675,8 +675,8 @@ data_client = StockHistoricalDataClient(
    ```python
    # ❌ NEVER DO THIS
    client = TradingClient(
-       api_key="REMOVED",
-       secret_key="REMOVED"
+       api_key="YOUR_ALPACA_API_KEY",
+       secret_key="YOUR_ALPACA_SECRET_KEY"
    )
 
    # ✅ USE ENVIRONMENT VARIABLES
