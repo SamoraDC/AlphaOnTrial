@@ -1,5 +1,5 @@
+use crate::types::{Bar, Order, OrderBook, Position, Signal, Trade};
 use serde::{Deserialize, Serialize};
-use crate::types::{Order, OrderBook, Trade, Bar, Signal, Position};
 
 /// Message types for inter-component communication via ZMQ
 #[derive(Debug, Clone, Serialize, Deserialize)]
