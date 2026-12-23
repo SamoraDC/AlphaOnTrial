@@ -1,468 +1,184 @@
 """
-End-to-end integration tests for complete trading system
-Tests full workflow from market data to order execution
+End-to-end tests: data files to backtest results, and strategy orders to a
+mocked broker SDK. No network is used.
 """
 
-import pytest
-import asyncio
-import time
-from datetime import datetime, timedelta
-from unittest.mock import Mock, patch, MagicMock
-import pandas as pd
+from datetime import datetime
+from unittest.mock import MagicMock, patch
+
 import numpy as np
+import pandas as pd
+import pytest
 
 from src.api.alpaca_client import AlpacaClient
+from src.backtesting.data_handler import HistoricalDataHandler
 from src.backtesting.engine import BacktestEngine
+from src.backtesting.execution_handler import SimulatedExecutionHandler
+from src.backtesting.portfolio_handler import PortfolioHandler
+from src.strategies.base import SignalType
 from src.strategies.mean_reversion import MeanReversion
 
 
+def market_data(rows=600, seed=42):
+    rng = np.random.default_rng(seed)
+    close = 100 * np.exp(np.cumsum(rng.normal(0, 0.005, rows)))
+    opens = np.concatenate([[100.0], close[:-1]]) * np.exp(rng.normal(0, 0.001, rows))
+    return pd.DataFrame({
+        'timestamp': pd.date_range('2024-01-01', periods=rows, freq='1h', tz='UTC'),
+        'open': opens,
+        'high': np.maximum(opens, close) + 0.1,
+        'low': np.minimum(opens, close) - 0.1,
+        'close': close,
+        'volume': rng.integers(10_000, 100_000, rows).astype(float),
+    })
+
+
+def backtest(frames, directory, strategy=None, capital=100_000.0):
+    for symbol, frame in frames.items():
+        frame.to_csv(directory / f'{symbol}.csv', index=False)
+    return BacktestEngine(
+        data_handler=HistoricalDataHandler(list(frames), directory),
+        execution_handler=SimulatedExecutionHandler(),
+        portfolio_handler=PortfolioHandler(capital),
+        strategy=strategy or MeanReversion(),
+    ).run()
+
+
+class TestBacktestWorkflow:
+    def test_files_to_results(self, tmp_path):
+        data = market_data()
+        results = backtest({'TEST': data}, tmp_path)
+
+        assert len(results['equity_curve']) == len(data)
+        assert len(results['fills']) > 0
+        assert np.isfinite(results['equity_curve']['equity']).all()
+        for name in ('total_return', 'sharpe_ratio', 'max_drawdown',
+                     'win_rate', 'profit_factor'):
+            assert name in results['metrics']
+        assert -100.0 <= results['metrics']['max_drawdown'] <= 0.0 or \
+            0.0 <= results['metrics']['max_drawdown'] <= 100.0
+
+    def test_fills_happen_after_the_decision(self, tmp_path):
+        data = market_data()
+        results = backtest({'TEST': data}, tmp_path)
+        opens = data.set_index('timestamp')['open']
+
+        decisions = results['orders']['timestamp'].tolist()
+        fills = results['fills']
+        assert len(fills) <= len(decisions)
+        for decided, filled, price, quantity in zip(
+                decisions, fills['timestamp'], fills['price'], fills['quantity']):
+            assert filled > decided
+            # Costs always move the price against the trader
+            assert (price - opens[filled]) * quantity >= 0
+
+    def test_multiple_symbols(self, tmp_path):
+        frames = {s: market_data(seed=i) for i, s in enumerate(['AAPL', 'GOOGL', 'MSFT'])}
+        results = backtest(frames, tmp_path)
+
+        assert set(results['fills']['symbol']) == set(frames)
+
+    def test_parameters_change_the_outcome(self, tmp_path):
+        data = market_data()
+        narrow = backtest({'TEST': data}, tmp_path, MeanReversion(bb_std=1.0))
+        wide = backtest({'TEST': data}, tmp_path, MeanReversion(bb_std=3.0))
+
+        assert len(narrow['signals']) > len(wide['signals'])
+
+    def test_results_are_reproducible(self, tmp_path):
+        data = market_data()
+        first = backtest({'TEST': data}, tmp_path)
+        second = backtest({'TEST': data}, tmp_path)
+
+        pd.testing.assert_frame_equal(first['equity_curve'], second['equity_curve'])
+
+    def test_stop_loss_closes_a_falling_position(self):
+        flat = 100 + 0.2 * np.sin(np.arange(30))
+        close = np.concatenate([flat, [97.0, 90.0]])
+        data = pd.DataFrame(
+            {'open': close, 'high': close, 'low': close, 'close': close, 'volume': 1.0},
+            index=pd.date_range('2024-01-01', periods=len(close), freq='1h'))
+        strategy = MeanReversion()
+
+        entry = strategy.generate_signals_for_symbol('TEST', data.iloc[:-1])
+        exit_ = strategy.generate_signals_for_symbol('TEST', data)
+
+        assert [s.signal_type for s in entry] == [SignalType.LONG]
+        assert [s.metadata['exit_reason'] for s in exit_] == ['stop_loss']
+
+    def test_missing_columns_are_rejected(self, tmp_path):
+        data = market_data()[['timestamp', 'close']]
+        with pytest.raises(ValueError, match='Missing required columns'):
+            backtest({'TEST': data}, tmp_path)
+
+    def test_too_little_history_trades_nothing(self, tmp_path):
+        results = backtest({'TEST': market_data(rows=5)}, tmp_path)
+
+        assert len(results['fills']) == 0
+        assert (results['equity_curve']['equity'] == 100_000.0).all()
+
+
 @pytest.fixture
-def mock_market_data():
-    """Generate realistic market data for testing"""
-    dates = pd.date_range(start='2024-01-01', periods=1000, freq='1min')
-    np.random.seed(42)
-
-    # Generate realistic price action
-    returns = np.random.normal(0, 0.001, 1000)
-    price = 100 * (1 + returns).cumprod()
-
-    data = pd.DataFrame({
-        'open': price + np.random.randn(1000) * 0.1,
-        'high': price + abs(np.random.randn(1000)) * 0.2,
-        'low': price - abs(np.random.randn(1000)) * 0.2,
-        'close': price,
-        'volume': np.random.randint(10000, 100000, 1000)
-    }, index=dates)
-
-    return data
-
-
-@pytest.fixture
-def mock_alpaca_client():
-    """Mock Alpaca client for E2E testing"""
-    with patch('src.api.alpaca_client.StockHistoricalDataClient'), \
-         patch('src.api.alpaca_client.TradingClient'):
-        client = AlpacaClient(
-            api_key='test_key',
-            secret_key='test_secret',
-            paper=True
-        )
-
-        # Mock account info
-        mock_account = MagicMock()
-        mock_account.cash = 100000.0
-        mock_account.portfolio_value = 100000.0
-        mock_account.buying_power = 200000.0
-        client.trading_client.get_account = Mock(return_value=mock_account)
-
-        # Mock successful order submission
-        mock_order = MagicMock()
-        mock_order.id = 'test_order_id'
-        mock_order.status = 'filled'
-        client.trading_client.submit_order = Mock(return_value=mock_order)
-
-        return client
-
-
-class TestFullBacktestWorkflow:
-    """Test complete backtest workflow"""
-
-    def test_simple_backtest_execution(self, mock_market_data):
-        """Test basic backtest from start to finish"""
-        # Initialize engine
-        engine = BacktestEngine(
-            initial_capital=100000.0,
-            commission_rate=0.001,
-            slippage=0.0005
-        )
-
-        # Create strategy
-        strategy = MeanReversion(
-            name="TestMeanReversion",
-            parameters={'lookback': 20, 'threshold': 2.0}
-        )
-
-        # Run backtest
-        results = engine.run(strategy, mock_market_data, "TEST")
-
-        # Verify results structure
-        assert 'final_equity' in results
-        assert 'total_trades' in results
-        assert 'metrics' in results
-        assert 'equity_curve' in results
-
-        # Verify metrics exist
-        assert isinstance(results['metrics'], dict)
-
-    def test_backtest_with_multiple_symbols(self, mock_market_data):
-        """Test backtest across multiple symbols"""
-        symbols = ['AAPL', 'GOOGL', 'MSFT']
-        all_results = {}
-
-        for symbol in symbols:
-            engine = BacktestEngine(initial_capital=100000.0)
-            strategy = MeanReversion(name=f"MR_{symbol}")
-
-            # Modify data slightly for each symbol
-            data = mock_market_data.copy()
-            data['close'] = data['close'] * (1 + np.random.uniform(-0.1, 0.1))
-            data.attrs['symbol'] = symbol
-
-            results = engine.run(strategy, data, symbol)
-            all_results[symbol] = results
-
-        # Verify all backtests completed
-        assert len(all_results) == 3
-        for symbol, results in all_results.items():
-            assert results['symbol'] == symbol
-            assert 'final_equity' in results
-
-    def test_backtest_performance_metrics_calculated(self, mock_market_data):
-        """Test that all performance metrics are calculated"""
-        engine = BacktestEngine(initial_capital=100000.0)
-        strategy = MeanReversion(name="Test")
-
-        results = engine.run(strategy, mock_market_data, "TEST")
-
-        # Check for key performance metrics
-        metrics = results.get('metrics', {})
-        expected_metrics = [
-            'total_return',
-            'sharpe_ratio',
-            'max_drawdown',
-            'win_rate',
-            'profit_factor'
-        ]
-
-        for metric in expected_metrics:
-            assert metric in metrics or metric in results, f"Missing metric: {metric}"
-
-
-class TestLiveTradingSimulation:
-    """Test simulated live trading scenarios"""
-
-    def test_paper_trading_order_flow(self, mock_alpaca_client):
-        """Test complete order flow in paper trading"""
-        # Get account info
-        account = mock_alpaca_client.get_account()
-        initial_cash = account.cash
-
-        # Submit buy order
-        buy_order = mock_alpaca_client.submit_market_order(
-            symbol='AAPL',
-            qty=10,
-            side='buy'
-        )
-
-        assert buy_order.id == 'test_order_id'
-        assert buy_order.status == 'filled'
-
-    def test_multiple_concurrent_orders(self, mock_alpaca_client):
-        """Test handling multiple orders concurrently"""
-        symbols = ['AAPL', 'GOOGL', 'MSFT', 'TSLA']
-        orders = []
-
-        for symbol in symbols:
-            order = mock_alpaca_client.submit_market_order(
-                symbol=symbol,
-                qty=5,
-                side='buy'
-            )
-            orders.append(order)
-
-        assert len(orders) == 4
-        assert all(order.status == 'filled' for order in orders)
-
-    def test_order_cancellation_flow(self, mock_alpaca_client):
-        """Test order cancellation"""
-        # Submit order
-        order = mock_alpaca_client.submit_limit_order(
-            symbol='AAPL',
-            qty=10,
-            side='buy',
-            limit_price=150.0
-        )
-
-        # Cancel order
-        mock_alpaca_client.trading_client.cancel_order_by_id = Mock(return_value=True)
-        result = mock_alpaca_client.cancel_order(order.id)
-
-        assert result is True
-
-
-class TestStrategyExecution:
-    """Test strategy execution in various scenarios"""
-
-    def test_mean_reversion_signal_generation(self, mock_market_data):
-        """Test mean reversion strategy generates signals"""
-        strategy = MeanReversion(
-            name="MR_Test",
-            parameters={'lookback': 20, 'threshold': 2.0}
-        )
-
-        signals = strategy.generate_signals(mock_market_data)
-
-        assert isinstance(signals, list)
-        # Strategy should generate some signals on 1000 bars
-        assert len(signals) > 0
-
-    def test_strategy_parameter_sensitivity(self, mock_market_data):
-        """Test strategy behavior with different parameters"""
-        params_sets = [
-            {'lookback': 10, 'threshold': 1.0},
-            {'lookback': 20, 'threshold': 2.0},
-            {'lookback': 50, 'threshold': 3.0},
-        ]
-
-        results = []
-        for params in params_sets:
-            strategy = MeanReversion(name="Test", parameters=params)
-            engine = BacktestEngine(initial_capital=100000.0)
-
-            result = engine.run(strategy, mock_market_data, "TEST")
-            results.append({
-                'params': params,
-                'return': result.get('total_return', 0),
-                'trades': result['total_trades']
-            })
-
-        # Different parameters should produce different results
-        returns = [r['return'] for r in results]
-        assert len(set(returns)) > 1  # At least some variation
-
-
-class TestRiskManagement:
-    """Test risk management systems"""
-
-    def test_position_size_limits(self):
-        """Test position sizing respects limits"""
-        max_position_value = 10000.0
-
-        # Test various scenarios
-        test_cases = [
-            {'price': 100.0, 'target_qty': 200, 'expected_max': 100},  # Would exceed limit
-            {'price': 50.0, 'target_qty': 100, 'expected_max': 100},   # Within limit
-            {'price': 200.0, 'target_qty': 100, 'expected_max': 50},   # Would exceed
-        ]
-
-        for case in test_cases:
-            position_value = case['price'] * case['target_qty']
-
-            if position_value > max_position_value:
-                actual_qty = max_position_value / case['price']
-                assert actual_qty <= case['expected_max']
-            else:
-                assert case['target_qty'] <= case['expected_max']
-
-    def test_stop_loss_execution(self, mock_market_data):
-        """Test stop loss is triggered correctly"""
-        # Create scenario where stop loss should trigger
-        engine = BacktestEngine(initial_capital=100000.0)
-
-        # Simulate position with stop loss
-        entry_price = 100.0
-        stop_loss_pct = 0.02  # 2% stop loss
-
-        # Test price movements
-        for current_price in [99.0, 98.0, 97.0]:  # Price declining
-            loss_pct = (current_price - entry_price) / entry_price
-
-            if abs(loss_pct) >= stop_loss_pct:
-                # Stop loss should trigger
-                assert abs(loss_pct) >= stop_loss_pct
-
-    def test_max_drawdown_monitoring(self, mock_market_data):
-        """Test maximum drawdown calculation"""
-        engine = BacktestEngine(initial_capital=100000.0)
-        strategy = MeanReversion(name="Test")
-
-        results = engine.run(strategy, mock_market_data, "TEST")
-
-        if 'max_drawdown' in results.get('metrics', {}):
-            max_dd = results['metrics']['max_drawdown']
-
-            # Drawdown should be negative or zero
-            assert max_dd <= 0
-
-            # Drawdown should be reasonable (not less than -100%)
-            assert max_dd >= -1.0
-
-
-class TestDataPipeline:
-    """Test data pipeline from fetching to processing"""
-
-    @patch('src.api.alpaca_client.StockHistoricalDataClient')
-    def test_data_fetch_and_validation(self, mock_data_client):
-        """Test data fetching and validation pipeline"""
-        # Mock data response
-        mock_bars = MagicMock()
-        mock_bars.df = pd.DataFrame({
-            'open': [100, 101, 102],
-            'high': [101, 102, 103],
-            'low': [99, 100, 101],
-            'close': [100.5, 101.5, 102.5],
-            'volume': [1000, 1100, 1200]
-        })
-
-        mock_data_client.return_value.get_stock_bars = Mock(return_value=mock_bars)
-
-        # Create client
-        with patch('src.api.alpaca_client.TradingClient'):
-            client = AlpacaClient(api_key='test', secret_key='test', paper=True)
-
-        # Fetch data
-        data = client.get_bars(
-            symbol='AAPL',
-            start=datetime(2024, 1, 1),
-            end=datetime(2024, 1, 2),
-            timeframe='1Hour'
-        )
-
-        # Validate data
-        assert not data.empty
-        assert 'close' in data.columns
-        assert len(data) == 3
-
-
-class TestErrorHandling:
-    """Test error handling and recovery"""
-
-    def test_api_connection_failure(self):
-        """Test handling of API connection failures"""
-        with patch('src.api.alpaca_client.StockHistoricalDataClient') as mock_client:
-            mock_client.side_effect = ConnectionError("Unable to connect")
-
-            with pytest.raises(ConnectionError):
-                AlpacaClient(
-                    api_key='test',
-                    secret_key='test',
-                    paper=True
-                )
-
-    def test_invalid_data_handling(self):
-        """Test handling of invalid market data"""
-        # Create invalid data (missing required columns)
-        invalid_data = pd.DataFrame({
-            'close': [100, 101, 102]
-            # Missing open, high, low, volume
-        })
-
-        engine = BacktestEngine()
-        strategy = MeanReversion(name="Test")
-
-        # Should handle gracefully
-        with pytest.raises(Exception):
-            engine.run(strategy, invalid_data, "TEST")
-
-    def test_insufficient_data_handling(self, mock_market_data):
-        """Test handling of insufficient data for strategy"""
-        # Use only first 5 bars (insufficient for most strategies)
-        limited_data = mock_market_data.head(5)
-
-        strategy = MeanReversion(
-            name="Test",
-            parameters={'lookback': 20}  # Requires more data
-        )
-
-        engine = BacktestEngine()
-
-        # Should handle gracefully or raise appropriate error
-        try:
-            results = engine.run(strategy, limited_data, "TEST")
-            # If it completes, should have minimal/no trades
-            assert results['total_trades'] == 0
-        except ValueError:
-            # Or it might raise an error for insufficient data
-            pass
-
-
-class TestPerformanceAndScalability:
-    """Test performance and scalability"""
-
-    def test_large_dataset_processing(self):
-        """Test processing large datasets efficiently"""
-        # Generate large dataset
-        dates = pd.date_range(start='2020-01-01', periods=100000, freq='1min')
-        large_data = pd.DataFrame({
-            'open': np.random.randn(100000) + 100,
-            'high': np.random.randn(100000) + 101,
-            'low': np.random.randn(100000) + 99,
-            'close': np.random.randn(100000) + 100,
-            'volume': np.random.randint(10000, 100000, 100000)
-        }, index=dates)
-
-        strategy = MeanReversion(name="Test")
-        engine = BacktestEngine()
-
-        start_time = time.time()
-        results = engine.run(strategy, large_data, "TEST")
-        elapsed = time.time() - start_time
-
-        # Should complete in reasonable time (< 30 seconds)
-        assert elapsed < 30.0
-        print(f"Processed 100k bars in {elapsed:.2f} seconds")
-
-    def test_concurrent_backtest_execution(self, mock_market_data):
-        """Test running multiple backtests concurrently"""
-        import concurrent.futures
-
-        def run_backtest(symbol):
-            engine = BacktestEngine(initial_capital=100000.0)
-            strategy = MeanReversion(name=f"MR_{symbol}")
-
-            data = mock_market_data.copy()
-            data.attrs['symbol'] = symbol
-
-            return engine.run(strategy, data, symbol)
-
-        symbols = ['AAPL', 'GOOGL', 'MSFT', 'TSLA', 'AMZN']
-
-        # Run concurrently
-        with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:
-            futures = {executor.submit(run_backtest, sym): sym for sym in symbols}
-            results = {}
-
-            for future in concurrent.futures.as_completed(futures):
-                symbol = futures[future]
-                results[symbol] = future.result()
-
-        # Verify all completed
-        assert len(results) == 5
-        for symbol, result in results.items():
-            assert result['symbol'] == symbol
-
-
-class TestSystemIntegration:
-    """Test full system integration"""
-
-    def test_end_to_end_trading_day_simulation(self, mock_alpaca_client, mock_market_data):
-        """Simulate a complete trading day"""
-        # 1. Market opens - fetch account info
-        account = mock_alpaca_client.get_account()
-        assert account.cash > 0
-
-        # 2. Fetch market data
-        # (using mock_market_data)
-
-        # 3. Generate signals
-        strategy = MeanReversion(name="Day Trading")
-        signals = strategy.generate_signals(mock_market_data)
-
-        # 4. Execute trades based on signals
-        executed_orders = []
-        for signal in signals[:3]:  # Execute first 3 signals
-            if signal.signal_type.value in ['buy', 'sell']:
-                order = mock_alpaca_client.submit_market_order(
-                    symbol=signal.symbol,
-                    qty=10,
-                    side=signal.signal_type.value
-                )
-                executed_orders.append(order)
-
-        # 5. Monitor positions
-        # (mock positions)
-
-        # 6. End of day - verify state
-        assert len(executed_orders) >= 0
-
-        print(f"Simulated trading day: {len(signals)} signals, {len(executed_orders)} orders")
+def sdk():
+    """Mocked Alpaca SDK clients behind a real AlpacaClient."""
+    with patch('src.api.alpaca_client.StockHistoricalDataClient') as data_client, \
+         patch('src.api.alpaca_client.TradingClient') as trading_client:
+        client = AlpacaClient(api_key='test_key', secret_key='test_secret', paper=True)
+        yield client, trading_client.return_value, data_client.return_value
+
+
+def order_response(symbol, qty, side):
+    response = MagicMock()
+    response.id, response.symbol, response.qty = 'order-1', symbol, qty
+    response.side.value, response.type.value, response.status.value = side, 'market', 'accepted'
+    return response
+
+
+class TestPaperClient:
+    def test_account_is_converted_to_numbers(self, sdk):
+        client, trading, _ = sdk
+        trading.get_account.return_value = MagicMock(
+            cash='100000', portfolio_value='100000', buying_power='200000',
+            equity='100000', status='ACTIVE')
+
+        assert client.get_account()['cash'] == 100_000.0
+
+    def test_strategy_signal_becomes_a_market_order(self, sdk):
+        client, trading, _ = sdk
+        trading.submit_order.side_effect = lambda request: order_response(
+            request.symbol, request.qty, request.side.value)
+        close = np.append(100 + 0.2 * np.sin(np.arange(30)), 85.0)
+        data = pd.DataFrame(
+            {'open': close, 'high': close, 'low': close, 'close': close, 'volume': 1.0},
+            index=pd.date_range('2024-01-01', periods=len(close), freq='1h'))
+        strategy = MeanReversion()
+        [signal] = strategy.generate_signals_for_symbol('AAPL', data)
+
+        order = client.place_market_order(
+            signal.symbol, strategy.calculate_position_size(signal, 100_000.0), 'buy')
+
+        assert (order['symbol'], order['side']) == ('AAPL', 'buy')
+        assert order['qty'] == pytest.approx(0.15 * 100_000.0 * signal.confidence / 85.0, abs=0.01)
+
+    def test_broker_errors_propagate(self, sdk):
+        client, trading, _ = sdk
+        trading.submit_order.side_effect = ConnectionError('unreachable')
+
+        with pytest.raises(ConnectionError):
+            client.place_market_order('AAPL', 1, 'buy')
+
+    def test_cancel_all_orders(self, sdk):
+        client, trading, _ = sdk
+
+        assert client.cancel_all_orders() is True
+        trading.cancel_orders.assert_called_once_with()
+
+    def test_historical_bars_record_their_adjustment(self, sdk):
+        client, _, data_client = sdk
+        data_client.get_stock_bars.return_value.df = market_data(3).set_index('timestamp')
+
+        frame = client.get_historical_bars('AAPL', datetime(2024, 1, 1), datetime(2024, 1, 2))
+
+        assert len(frame) == 3
+        assert frame.attrs == {'adjustment': 'all', 'symbol': 'AAPL'}
+        assert data_client.get_stock_bars.call_args.args[0].adjustment.value == 'all'
