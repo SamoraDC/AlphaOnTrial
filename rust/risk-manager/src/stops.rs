@@ -95,7 +95,7 @@ impl StopManager {
         if self
             .stops
             .get(symbol)
-            .is_some_and(|s| !s.protects(position) || s.outgrown_by(position))
+            .is_some_and(|s| !s.protects(position))
         {
             self.stops.remove(symbol);
         }
@@ -105,7 +105,7 @@ impl StopManager {
         }
 
         let state = self.stops.get_mut(symbol)?;
-        if state.fired {
+        if !state.armed_for(position) {
             return None;
         }
         if let Err(e) = state.sync(position) {
