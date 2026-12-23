@@ -13,7 +13,7 @@ import numpy as np
 
 from src.api.alpaca_client import AlpacaClient
 from src.backtesting.engine import BacktestEngine
-from src.strategies.mean_reversion import MeanReversionStrategy
+from src.strategies.mean_reversion import MeanReversion
 
 
 @pytest.fixture
@@ -77,7 +77,7 @@ class TestFullBacktestWorkflow:
         )
 
         # Create strategy
-        strategy = MeanReversionStrategy(
+        strategy = MeanReversion(
             name="TestMeanReversion",
             parameters={'lookback': 20, 'threshold': 2.0}
         )
@@ -101,7 +101,7 @@ class TestFullBacktestWorkflow:
 
         for symbol in symbols:
             engine = BacktestEngine(initial_capital=100000.0)
-            strategy = MeanReversionStrategy(name=f"MR_{symbol}")
+            strategy = MeanReversion(name=f"MR_{symbol}")
 
             # Modify data slightly for each symbol
             data = mock_market_data.copy()
@@ -120,7 +120,7 @@ class TestFullBacktestWorkflow:
     def test_backtest_performance_metrics_calculated(self, mock_market_data):
         """Test that all performance metrics are calculated"""
         engine = BacktestEngine(initial_capital=100000.0)
-        strategy = MeanReversionStrategy(name="Test")
+        strategy = MeanReversion(name="Test")
 
         results = engine.run(strategy, mock_market_data, "TEST")
 
@@ -195,7 +195,7 @@ class TestStrategyExecution:
 
     def test_mean_reversion_signal_generation(self, mock_market_data):
         """Test mean reversion strategy generates signals"""
-        strategy = MeanReversionStrategy(
+        strategy = MeanReversion(
             name="MR_Test",
             parameters={'lookback': 20, 'threshold': 2.0}
         )
@@ -216,7 +216,7 @@ class TestStrategyExecution:
 
         results = []
         for params in params_sets:
-            strategy = MeanReversionStrategy(name="Test", parameters=params)
+            strategy = MeanReversion(name="Test", parameters=params)
             engine = BacktestEngine(initial_capital=100000.0)
 
             result = engine.run(strategy, mock_market_data, "TEST")
@@ -274,7 +274,7 @@ class TestRiskManagement:
     def test_max_drawdown_monitoring(self, mock_market_data):
         """Test maximum drawdown calculation"""
         engine = BacktestEngine(initial_capital=100000.0)
-        strategy = MeanReversionStrategy(name="Test")
+        strategy = MeanReversion(name="Test")
 
         results = engine.run(strategy, mock_market_data, "TEST")
 
@@ -348,7 +348,7 @@ class TestErrorHandling:
         })
 
         engine = BacktestEngine()
-        strategy = MeanReversionStrategy(name="Test")
+        strategy = MeanReversion(name="Test")
 
         # Should handle gracefully
         with pytest.raises(Exception):
@@ -359,7 +359,7 @@ class TestErrorHandling:
         # Use only first 5 bars (insufficient for most strategies)
         limited_data = mock_market_data.head(5)
 
-        strategy = MeanReversionStrategy(
+        strategy = MeanReversion(
             name="Test",
             parameters={'lookback': 20}  # Requires more data
         )
@@ -391,7 +391,7 @@ class TestPerformanceAndScalability:
             'volume': np.random.randint(10000, 100000, 100000)
         }, index=dates)
 
-        strategy = MeanReversionStrategy(name="Test")
+        strategy = MeanReversion(name="Test")
         engine = BacktestEngine()
 
         start_time = time.time()
@@ -408,7 +408,7 @@ class TestPerformanceAndScalability:
 
         def run_backtest(symbol):
             engine = BacktestEngine(initial_capital=100000.0)
-            strategy = MeanReversionStrategy(name=f"MR_{symbol}")
+            strategy = MeanReversion(name=f"MR_{symbol}")
 
             data = mock_market_data.copy()
             data.attrs['symbol'] = symbol
@@ -445,7 +445,7 @@ class TestSystemIntegration:
         # (using mock_market_data)
 
         # 3. Generate signals
-        strategy = MeanReversionStrategy(name="Day Trading")
+        strategy = MeanReversion(name="Day Trading")
         signals = strategy.generate_signals(mock_market_data)
 
         # 4. Execute trades based on signals
