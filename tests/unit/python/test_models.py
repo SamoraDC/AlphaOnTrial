@@ -10,7 +10,12 @@ Tests cover:
 import pytest
 import pandas as pd
 import numpy as np
-from sklearn.ensemble import RandomForestClassifier
+
+pytest.skip(
+    "Exercises scikit-learn only, no project code; project models are tested in tests/ml",
+    allow_module_level=True)
+
+from sklearn.ensemble import RandomForestClassifier  # noqa: E402
 
 
 @pytest.mark.unit
