@@ -169,10 +169,10 @@ pub fn simple_t(x: &[f64]) -> f64 {
     mean(x) / (variance(x) / x.len() as f64).sqrt()
 }
 
-/// Holm step-down adjusted p-values, in the input order. `rounds` is how many
-/// times the whole family has been tested. A test without a p-value proves
-/// nothing, so it counts as 1.
-pub fn holm(p: &[f64], rounds: usize) -> Vec<f64> {
+/// Holm step-down adjusted p-values, in the input order. `earlier` tests outside
+/// this family count as hypotheses that were never rejected. A test without a
+/// p-value proves nothing, so it counts as 1.
+pub fn holm(p: &[f64], earlier: usize) -> Vec<f64> {
     let p: Vec<f64> = p
         .iter()
         .map(|&v| if v.is_nan() { 1.0 } else { v })
@@ -182,7 +182,7 @@ pub fn holm(p: &[f64], rounds: usize) -> Vec<f64> {
     let mut adjusted = vec![0.0; p.len()];
     let mut running: f64 = 0.0;
     for (rank, &i) in order.iter().enumerate() {
-        let tests = ((p.len() - rank) * rounds) as f64;
+        let tests = (p.len() - rank + earlier) as f64;
         running = running.max(tests * p[i]).min(1.0);
         adjusted[i] = running;
     }
@@ -227,24 +227,25 @@ mod tests {
 
     #[test]
     fn holm_matches_a_worked_example() {
-        let adjusted = holm(&[0.01, 0.04, 0.03, 0.005], 1);
+        let adjusted = holm(&[0.01, 0.04, 0.03, 0.005], 0);
         for (a, b) in adjusted.iter().zip([0.03, 0.06, 0.06, 0.02]) {
             assert!((a - b).abs() < 1e-12);
         }
-        assert_eq!(holm(&[0.9, 0.8], 1), [1.0, 1.0]);
+        assert_eq!(holm(&[0.9, 0.8], 0), [1.0, 1.0]);
     }
 
     #[test]
-    fn a_second_round_of_tests_doubles_the_adjustment() {
-        for (a, b) in holm(&[0.01, 0.04], 2).iter().zip([0.04, 0.08]) {
+    fn earlier_tests_raise_every_adjusted_p_value() {
+        // Two tests now and two before: factors 4 and 3 instead of 2 and 1.
+        for (a, b) in holm(&[0.01, 0.04], 2).iter().zip([0.04, 0.12]) {
             assert!((a - b).abs() < 1e-12);
         }
     }
 
     #[test]
     fn a_missing_p_value_proves_nothing() {
-        assert_eq!(holm(&[f64::NAN, 0.01], 1), [1.0, 0.02]);
-        assert_eq!(holm(&[f64::NAN], 1), [1.0]);
+        assert_eq!(holm(&[f64::NAN, 0.01], 0), [1.0, 0.02]);
+        assert_eq!(holm(&[f64::NAN], 0), [1.0]);
     }
 
     #[test]
