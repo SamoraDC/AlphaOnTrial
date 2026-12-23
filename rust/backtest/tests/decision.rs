@@ -289,6 +289,31 @@ fn papers_survive_on_the_tradable_version_after_costs() {
 }
 
 #[test]
+fn earlier_papers_raise_both_adjusted_p_values_and_lower_the_power() {
+    let (data, protocol) = (french(), protocol());
+    let verdicts = |earlier: usize| -> Vec<papers::Verdict> {
+        let mut results = papers::evaluate(&data, &protocol, true).unwrap();
+        papers::decide(&mut results, &protocol, earlier).unwrap();
+        results.into_iter().map(|r| r.verdict.unwrap()).collect()
+    };
+    let (first, second) = (verdicts(0), verdicts(14));
+    let smallest = |pick: fn(&papers::Verdict) -> f64, from: &[papers::Verdict]| {
+        from.iter().map(pick).fold(1.0, f64::min)
+    };
+    // Fourteen papers now and fourteen before: the best p-value counts double.
+    let effect: fn(&papers::Verdict) -> f64 = |v| v.effect_p;
+    for pick in [effect, |v| v.tradable_p] {
+        let (now, later) = (smallest(pick, &first), smallest(pick, &second));
+        assert!(
+            now > 0.0 && (later / now - 2.0).abs() < 1e-9,
+            "{now} {later}"
+        );
+    }
+    assert!(first.iter().zip(&second).all(|(a, b)| b.power <= a.power));
+    assert!(first.iter().zip(&second).any(|(a, b)| b.power < a.power));
+}
+
+#[test]
 fn turn_of_month_pays_one_round_trip_per_window() {
     let (data, protocol) = (french(), protocol());
     let results = papers::evaluate(&data, &protocol, false).unwrap();
