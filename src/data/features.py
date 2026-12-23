@@ -78,7 +78,14 @@ class FeatureEngine:
 
         # Remove NaN rows created by indicators
         original_len = len(df)
-        df = df.dropna()
+        df = df.replace([np.inf, -np.inf], np.nan)
+        complete = df.notna().all(axis=1)
+        if complete.any():
+            interior = int((~complete.loc[complete.idxmax():]).sum())
+            if interior:
+                logger.warning(f"Dropping {interior} bars with undefined features "
+                               "after warm-up")
+        df = df[complete]
 
         logger.info(
             f"Created features: {original_len} -> {len(df)} rows, "
@@ -179,7 +186,9 @@ class FeatureEngine:
         df['obv'] = (np.sign(df['close'].diff()) * df['volume']).cumsum()
 
         # Volume-weighted price
-        df['vwap'] = (df['close'] * df['volume']).cumsum() / df['volume'].cumsum()
+        df['vwap'] = self.indicators.vwap(
+            df['close'], df['close'], df['close'], df['volume']
+        )
 
         # Money Flow Index (MFI)
         typical_price = (df['high'] + df['low'] + df['close']) / 3
@@ -191,7 +200,8 @@ class FeatureEngine:
         positive_mf = positive_flow.rolling(14).sum()
         negative_mf = negative_flow.rolling(14).sum()
 
-        mfi = 100 - (100 / (1 + positive_mf / negative_mf))
+        total_mf = positive_mf + negative_mf
+        mfi = (100 * positive_mf / total_mf).where(total_mf != 0, 50.0)
         df['mfi'] = mfi
 
         logger.debug(f"Added volume features: {len(df.columns)} columns")
@@ -202,12 +212,15 @@ class FeatureEngine:
         if not isinstance(df.index, pd.DatetimeIndex):
             return df
 
-        # Time components
-        df['hour'] = df.index.hour
-        df['day_of_week'] = df.index.dayofweek
-        df['day_of_month'] = df.index.day
-        df['month'] = df.index.month
-        df['quarter'] = df.index.quarter
+        # Exchange-local time, so that daylight saving does not shift the hour
+        local = df.index
+        if local.tz is not None:
+            local = local.tz_convert('America/New_York')
+        df['hour'] = local.hour
+        df['day_of_week'] = local.dayofweek
+        df['day_of_month'] = local.day
+        df['month'] = local.month
+        df['quarter'] = local.quarter
 
         # Cyclical encoding
         df['hour_sin'] = np.sin(2 * np.pi * df['hour'] / 24)
@@ -225,33 +238,49 @@ class FeatureEngine:
     def select_features(
         self,
         df: pd.DataFrame,
+        train_end: int,
         target: str = 'returns',
         method: str = 'correlation',
         top_k: int = 20,
+        horizon: int = 1,
     ) -> List[str]:
         """
-        Select top features based on correlation with target.
+        Select the features most correlated with the *future* target.
+
+        Only the first ``train_end`` rows are read. A feature observed at bar t
+        is compared with ``target`` at bar ``t + horizon``, and the label is
+        built inside the training slice so it cannot reach past it.
 
         Args:
             df: DataFrame with features
-            target: Target variable
-            method: Selection method (correlation, mutual_info)
+            train_end: Number of leading rows that form the training set
+            target: Per-bar return column to predict
+            method: Selection method (only 'correlation')
             top_k: Number of features to select
+            horizon: How many bars ahead the target is (at least 1)
 
         Returns:
             List of selected feature names
         """
-        # Remove target and non-numeric columns
-        feature_cols = [col for col in df.columns
-                       if col != target and pd.api.types.is_numeric_dtype(df[col])]
+        if horizon < 1:
+            raise ValueError("horizon must be at least 1")
+        if method != 'correlation':
+            raise NotImplementedError(f"Unknown selection method: {method}")
+        if not horizon < train_end <= len(df):
+            raise ValueError("train_end must be in (horizon, len(df)]")
 
-        if method == 'correlation':
-            # Calculate correlation with target
-            correlations = df[feature_cols].corrwith(df[target]).abs()
-            selected = correlations.nlargest(top_k).index.tolist()
-        else:
-            # Could implement mutual information or other methods
-            selected = feature_cols[:top_k]
+        train = df.iloc[:train_end]
+        label = train[target].shift(-horizon)
+        forward_prefixes = ('next_', 'forward_', 'target')
+        feature_cols = [
+            col for col in train.columns
+            if col != target
+            and not str(col).startswith(forward_prefixes)
+            and pd.api.types.is_numeric_dtype(train[col])
+        ]
+
+        correlations = train[feature_cols].corrwith(label).abs()
+        selected = correlations.nlargest(top_k).index.tolist()
 
         logger.info(f"Selected {len(selected)} features using {method}")
         return selected
