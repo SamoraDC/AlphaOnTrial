@@ -56,6 +56,14 @@ impl Costs {
         }
     }
 
+    /// The same costs with no borrow fee below `rate` a year.
+    pub fn with_minimum_borrow(&self, rate: f64) -> Self {
+        Self {
+            borrow: self.borrow.iter().map(|r| r.max(rate)).collect(),
+            ..self.clone()
+        }
+    }
+
     /// Interest minus borrow fees earned over one period.
     fn carry(&self, holdings: &[f64], cash: f64, bill: f64, days: f64) -> f64 {
         let years = days / 365.0;
