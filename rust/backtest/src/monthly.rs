@@ -20,6 +20,13 @@ pub struct Series {
 }
 
 impl Series {
+    pub fn map(&self, change: impl Fn(f64) -> f64) -> Self {
+        Self {
+            months: self.months.clone(),
+            values: self.values.iter().map(|&v| change(v)).collect(),
+        }
+    }
+
     pub fn between(&self, from: i32, to: i32) -> Vec<f64> {
         self.months
             .iter()
@@ -87,14 +94,33 @@ pub fn industry_momentum(
     Ok((returns, turnover))
 }
 
-/// Excess return of holding the market only while its total-return index is above
-/// the average of its last `months` month-end values.
+/// Returns after paying `cost` per unit of position traded, starting from none.
+pub fn after_trading(returns: &Series, position: &Series, cost: f64) -> Series {
+    let mut previous = 0.0;
+    let values = returns
+        .values
+        .iter()
+        .zip(&position.values)
+        .map(|(r, &held)| {
+            let traded: f64 = held - previous;
+            previous = held;
+            r - traded.abs() * cost
+        })
+        .collect();
+    Series {
+        months: returns.months.clone(),
+        values,
+    }
+}
+
+/// Holding the market only while its total-return index is above the average of
+/// its last `length` month-end values: excess return and position (1 or 0).
 pub fn moving_average_timing(
     months: &[i32],
     excess: &[f64],
     bills: &[f64],
     length: usize,
-) -> Series {
+) -> (Series, Series) {
     let mut level = 1.0;
     let index: Vec<f64> = excess
         .iter()
@@ -104,39 +130,47 @@ pub fn moving_average_timing(
             level
         })
         .collect();
-    let mut series = Series::default();
+    let (mut returns, mut position) = (Series::default(), Series::default());
     for month in length..index.len() {
         let known = &index[month - length..month];
         let average = known.iter().sum::<f64>() / length as f64;
-        let invested = known[length - 1] > average;
-        series.months.push(months[month]);
-        series
-            .values
-            .push(if invested { excess[month] } else { 0.0 });
+        let held = if known[length - 1] > average {
+            1.0
+        } else {
+            0.0
+        };
+        returns.months.push(months[month]);
+        returns.values.push(held * excess[month]);
+        position.months.push(months[month]);
+        position.values.push(held);
     }
-    series
+    (returns, position)
 }
 
-/// Market excess return of month t + 1 divided by the realised variance of month
-/// t. Multiply by [`volatility_scale`] to get the paper's portfolio.
-pub fn inverse_variance_returns(
+/// Holding 1 / (realised variance of month t) of the market in month t + 1:
+/// excess return and position. Multiply both by [`volatility_scale`] to get the
+/// paper's portfolio.
+pub fn inverse_variance_timing(
     months: &[i32],
     excess: &[f64],
     days: &[NaiveDate],
     daily_excess: &[f64],
-) -> Series {
+) -> (Series, Series) {
     let mut by_month: std::collections::BTreeMap<i32, Vec<f64>> = Default::default();
     for (day, r) in days.iter().zip(daily_excess) {
         by_month.entry(month_number(*day)).or_default().push(*r);
     }
-    let mut series = Series::default();
+    let (mut returns, mut position) = (Series::default(), Series::default());
     for (month, r) in months.iter().zip(excess) {
         if let Some(previous) = by_month.get(&(month - 1)) {
-            series.months.push(*month);
-            series.values.push(r / realised_variance(previous));
+            let held = 1.0 / realised_variance(previous);
+            returns.months.push(*month);
+            returns.values.push(r * held);
+            position.months.push(*month);
+            position.values.push(held);
         }
     }
-    series
+    (returns, position)
 }
 
 /// Constant that gives the managed series the volatility of the original one.
@@ -219,9 +253,27 @@ mod tests {
         // Rising for three months, then a crash: the crash month is still held.
         let months = [0, 1, 2, 3, 4];
         let excess = [0.1, 0.1, 0.1, -0.5, 0.2];
-        let series = moving_average_timing(&months, &excess, &[0.0; 5], 2);
-        assert_eq!(series.months, [2, 3, 4]);
-        assert_eq!(series.values, [0.1, -0.5, 0.0]);
+        let (returns, position) = moving_average_timing(&months, &excess, &[0.0; 5], 2);
+        assert_eq!(returns.months, [2, 3, 4]);
+        assert_eq!(returns.values, [0.1, -0.5, 0.0]);
+        assert_eq!(position.values, [1.0, 1.0, 0.0]);
+        // Buying costs 1 percent, holding nothing, selling 1 percent.
+        let net = after_trading(&returns, &position, 0.01);
+        assert_eq!(net.values, [0.1 - 0.01, -0.5, -0.01]);
+    }
+
+    #[test]
+    fn volatility_timing_divides_by_the_variance_of_the_previous_month() {
+        let day = |m, d| NaiveDate::from_ymd_opt(2024, m, d).unwrap();
+        let days = [day(1, 2), day(1, 3), day(2, 1), day(2, 2)];
+        // January: deviations of 0.01 around its mean, so a variance of 0.0002.
+        let daily = [0.03, 0.01, 0.0, 0.5];
+        let january = month_number(days[0]);
+        let (returns, position) =
+            inverse_variance_timing(&[january, january + 1], &[0.9, 0.02], &days, &daily);
+        assert_eq!(returns.months, [january + 1]);
+        assert!((position.values[0] - 5000.0).abs() < 1e-6);
+        assert!((returns.values[0] - 100.0).abs() < 1e-8);
     }
 
     #[test]
