@@ -4,8 +4,8 @@
 
 1. **Environment Variables**: Set up your `.env` file (already configured):
    ```bash
-   ALPACA_API_KEY=REMOVED
-   ALPACA_SECRET_KEY=REMOVED
+   ALPACA_API_KEY=YOUR_ALPACA_API_KEY
+   ALPACA_SECRET_KEY=YOUR_ALPACA_SECRET_KEY
    ALPACA_BASE_URL=https://paper-api.alpaca.markets/v2
    ```
 
