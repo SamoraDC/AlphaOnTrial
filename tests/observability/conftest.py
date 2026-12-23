@@ -13,7 +13,12 @@ from unittest.mock import AsyncMock, MagicMock, Mock
 
 import pytest
 import websockets
-from fastapi.testclient import TestClient
+
+
+@pytest.fixture(autouse=True)
+def run_in_tmp_dir(tmp_path, monkeypatch):
+    """Logging defaults create directories under the working directory."""
+    monkeypatch.chdir(tmp_path)
 
 
 # ============================================================================
