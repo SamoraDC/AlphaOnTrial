@@ -1,7 +1,6 @@
 // Integration tests for common types and messaging
-use common::types::*;
-use common::messaging::*;
 use chrono::Utc;
+use common::types::*;
 
 #[cfg(test)]
 mod type_tests {
@@ -69,7 +68,7 @@ mod type_tests {
 
     #[test]
     fn test_order_status_enum() {
-        let statuses = vec![
+        let statuses = [
             OrderStatus::Pending,
             OrderStatus::PartiallyFilled,
             OrderStatus::Filled,
@@ -240,20 +239,16 @@ mod orderbook_tests {
     fn test_orderbook_creation() {
         let orderbook = OrderBook {
             symbol: Symbol("AAPL".to_string()),
-            bids: vec![
-                Level {
-                    price: Price(150.0),
-                    quantity: Quantity(100.0),
-                    timestamp: Utc::now(),
-                },
-            ],
-            asks: vec![
-                Level {
-                    price: Price(150.5),
-                    quantity: Quantity(50.0),
-                    timestamp: Utc::now(),
-                },
-            ],
+            bids: vec![Level {
+                price: Price(150.0),
+                quantity: Quantity(100.0),
+                timestamp: Utc::now(),
+            }],
+            asks: vec![Level {
+                price: Price(150.5),
+                quantity: Quantity(50.0),
+                timestamp: Utc::now(),
+            }],
             timestamp: Utc::now(),
             sequence: 1,
         };
