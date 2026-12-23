@@ -2,14 +2,35 @@
 #
 # Written and committed BEFORE any out-of-sample result was computed. Every
 # parameter comes from the cited paper or is an explicit cost assumption; none was
-# chosen by looking at our results. Changing anything here after the final run
-# makes it a new trial: it must be logged in data/research/ledger.jsonl and it
-# raises the multiple-testing hurdle.
+# chosen by looking at our results. Conventions and formulas are in conventions.md.
+# Final runs are logged in data/research/ledger.jsonl. Changing anything after a
+# final run makes a new round of trials, and every round raises the hurdles.
 #
 # Two independent implementations (Rust: rust/backtest, Python: src/research)
-# must agree on every number before the out-of-sample run.
+# must agree on every number, verdicts included, before the out-of-sample run.
+#
+# Amendment 1, before any result was computed: spelled out the test series and
+# listed the cost groups explicitly.
+# Amendment 2, after the in-sample replications and an adversarial review, before
+# anything after a paper's sample was seen:
+#   - a paper survives only if its tradable version beats its trading costs; the
+#     effect before costs gets its own verdict
+#   - the deflated Sharpe hurdle uses the variance of worthless strategies and counts
+#     every round of trials; before, a good strategy raised its own hurdle
+#   - power is reported beside every verdict
+#   - borrow fees (0.50 to 0.81 and 3.50), industry-momentum costs (10 to 34 basis
+#     points) and country-ETF costs (10 to 20) were too low
+#   - the size factor joined the papers: the source of the value factor introduced it
+#
+# Known limits:
+#   - These papers are famous because they worked. Choosing them is hindsight, which
+#     flatters the in-sample numbers; only later data can test them.
+#   - Every ETF below is alive today. Closed ones are missing, for example the Swedish
+#     krona fund FXS (closed in February 2020). The sign of the effect is unknown.
+#   - value_minus_growth starts in June 2000, just after the peak of growth stocks,
+#     which flatters it. The value paper covers the same idea since 1926.
 
-version = 1
+version = 2
 
 [data]
 french_end = "2026-10"      # last month used from the Kenneth French library
@@ -20,7 +41,6 @@ etf_end = "2026-11-30"      # last ETF session used
 significance = 0.05         # after Holm correction inside each family
 bootstrap_samples = 5000    # stationary bootstrap (Politis and Romano, 1994)
 bootstrap_block_days = 21
-bootstrap_block_months = 6
 seed = 20261223
 
 # ---------------------------------------------------------------- family 1: papers
@@ -31,6 +51,20 @@ seed = 20261223
 # source: "paper" the number was read in the paper; "secondary" in a source quoting it.
 # cost_pct_month: average trading cost of the value-weighted version, from Novy-Marx
 # and Velikov (2016), Table 3. It is a 1963-2013 average, so it overstates today's cost.
+# The timing rules pay cost_bps_one_way of the amount traded, as an index fund would.
+
+[[paper]]
+id = "size"
+family = "size"
+citation = "Fama and French (1993), JFE 33"
+rule = "Long small, short big companies (SMB)"
+in_sample = ["1963-07", "1991-12"]
+long = "smb"
+published_mean_pct = 0.27
+published_t = 1.73
+construction = "same"
+source = "paper"
+cost_pct_month = 0.04
 
 [[paper]]
 id = "value"
@@ -129,6 +163,10 @@ published_mean_pct = 0.68   # 24.6 percent cumulative over 36 months / 36
 published_t = 2.20
 construction = "similar"
 source = "paper"
+# Not in the cost table. Turnover of a sort on J months falls with the square root of J:
+# 0.65 (momentum, J = 11) x sqrt(11 / 48) = 0.31.
+cost_pct_month = 0.31
+cost_is_assumption = true
 
 [[paper]]
 id = "short_term_reversal"
@@ -171,7 +209,7 @@ published_mean_pct = 0.43
 published_t = 4.24
 construction = "similar"    # the paper uses 20 industries
 source = "paper"
-cost_bps_one_way = 10.0     # applied to our own turnover
+cost_bps_one_way = 34.0     # 1.22 percent a month / (4 x 90.1 percent turnover), same cost table
 
 [volatility_managed]
 citation = "Moreira and Muir (2017), JF 72"
@@ -181,6 +219,7 @@ published_alpha_pct_year = 4.86
 published_se = 1.56
 construction = "same"
 source = "paper"
+cost_bps_one_way = 5.0
 # c equalises volatility in the paper's sample and stays fixed afterwards.
 
 [moving_average_timing]
@@ -190,8 +229,9 @@ in_sample = ["1927-05", "2005-12"]
 months = 10
 published_sharpe = [0.29, 0.43]        # buy and hold, timing; S&P 500 1900-2005, 4 percent risk-free rate
 published_max_drawdown_pct = [-83.66, -49.98]
-construction = "similar"
+construction = "different"  # the paper uses calendar-year returns for its Sharpe ratios
 source = "paper"
+cost_bps_one_way = 5.0
 
 [turn_of_month]
 citation = "Lakonishok and Smidt (1988), RFS 1"
@@ -203,16 +243,28 @@ published_window_pct = 0.473           # four-day return, Dow Jones price index 
 published_month_pct = 0.349            # full month
 construction = "similar"
 source = "secondary"
+cost_bps_one_way = 5.0
 
 # ------------------------------------------------- family 2: tradable ETF strategies
 # Decisions use data up to the close of session t and fill at the open of the next
 # session. An ETF with zero volume that day is filled at its next traded open.
 # "gross": no trading cost, all cash earns the T-bill rate (what papers report).
 # "net":   trading costs, borrow fees and retail financing below. Approval uses net.
+#
+# published_effect: size of the effect in the paper, before costs, used only to compute
+# power. Unit: annual Sharpe ratio for mean_excess_positive, gain in annual Sharpe ratio
+# for sharpe_above_benchmark, percent a year for mean_above_benchmark.
 
 [costs]
-one_way_bps = { default = 5.0, countries = 10.0, commodities = 10.0, currencies = 10.0, PRF = 10.0 }
-borrow_pct_year = { default = 0.50, countries = 1.00 }
+# Country funds: a daily-price estimator (Abdi and Ranaldo, 2017) gives half-spreads near
+# 40 basis points before 2005; quotes today are a few basis points.
+one_way_bps = { default = 5.0, countries = 20.0, commodities = 10.0, currencies = 10.0, PRF = 10.0 }
+# Large liquid funds: 0.81 was the average US ETF loan in the first half of 2025
+# (Securities Finance Times, 15 October 2025); the cheapest tenth of US equity ETFs cost
+# up to 0.78 in 2006-2021 (Bhojraj, Du, Genc and Zhao, 2024, Table 1). Smaller funds:
+# 3.50, the median ETF in that table.
+borrow_pct_year = { default = 0.81, countries = 3.50, commodities = 3.50, currencies = 3.50 }
+borrow_stress_pct_year = 3.50          # sensitivity run: no short pays less than this
 cash_spread_pct_year = 0.50            # free cash earns T-bill minus this, never below zero
 margin_spread_pct_year = 2.50          # borrowed cash pays T-bill plus this
 short_proceeds_earn_interest = false
@@ -247,6 +299,7 @@ volatility_center_of_mass_days = 60
 volatility_window_days = 252
 minimum_assets = 10
 hypothesis = "mean_excess_positive"
+published_effect = 1.0      # "a Sharpe ratio greater than one"
 
 [[strategy]]
 id = "sector_momentum"
@@ -260,6 +313,7 @@ holding_months = 6
 names_per_side = 3
 direction = "winners"
 hypothesis = "mean_excess_positive"
+published_effect = 0.75     # t of 4.24 over 385 months
 
 [[strategy]]
 id = "country_reversal"
@@ -273,6 +327,7 @@ holding_months = 36
 names_per_side = 3
 direction = "losers"
 hypothesis = "mean_excess_positive"
+published_effect = 0.32     # t of 2.20 over 48 years
 
 [[strategy]]
 id = "value_minus_growth"
@@ -282,6 +337,7 @@ rule = "Long the Russell 1000 Value ETF, short the Russell 1000 Growth ETF, reba
 weights = { IWD = 1.0, IWF = -1.0 }
 out_of_sample_from = "2000-05"
 hypothesis = "mean_excess_positive"
+published_effect = 0.55     # t of 2.91 over 28.5 years
 
 [[strategy]]
 id = "style_mix"
@@ -301,6 +357,7 @@ months = 10
 out_of_sample_from = "2006-01"
 benchmark = "five_assets"
 hypothesis = "sharpe_above_benchmark"
+published_effect = 0.45     # 0.75 to 1.20, Table 7, calendar-year returns
 
 [[strategy]]
 id = "volatility_managed"
@@ -313,6 +370,7 @@ max_exposure = 1.5
 out_of_sample_from = "2016-01"
 benchmark = "spy"
 hypothesis = "sharpe_above_benchmark"
+published_effect = 0.11     # 0.42 to 0.53, Table V, exposure capped at 1.5
 
 [[strategy]]
 id = "turn_of_month"
@@ -324,6 +382,7 @@ days_after = 3
 out_of_sample_from = "1993-02"
 benchmark = "spy"
 hypothesis = "sharpe_above_benchmark"
+published_effect = 0.60     # no published ratio; our replication inside the paper's sample
 
 [[strategy]]
 id = "fundamental_index"
@@ -334,6 +393,7 @@ weights = { PRF = 1.0 }
 out_of_sample_from = "2005-12"
 benchmark = "large_cap"
 hypothesis = "mean_above_benchmark"
+published_effect = 2.12     # composite against the reference portfolio, Table 1, t of 3.26
 
 [[benchmark]]
 id = "spy"
@@ -353,17 +413,20 @@ weights = { SPY = 0.6, IEF = 0.4 }
 
 # ---------------------------------------------------------------------- decision rule
 [decision]
-# A paper "survives" if its post-sample estimate is positive with a Holm-adjusted
-# one-sided p-value below the significance level.
-# A strategy is "approved" only if, net of costs, its hypothesis holds with a
-# Holm-adjusted one-sided p-value below the significance level AND the deflated
-# Sharpe ratio of its test series is above the minimum. The test series is:
+# Papers, on the months after each sample, with a Holm correction over all papers:
+#   effect persists   the paper's own portfolio is positive before costs
+#   survives costs    the tradable version is positive after its trading costs. It is the
+#                     value-weighted portfolio where the paper used equal weights. Borrow
+#                     fees and financing are not included, so this is still generous.
+# Strategies are "approved" only if, net of all costs, both hold:
+#   1. the Holm-adjusted one-sided p-value of the hypothesis is below the significance level
+#   2. the deflated Sharpe ratio of the test series is above the minimum
+# The test series is:
 #   mean_excess_positive    return minus T-bill
 #   mean_above_benchmark    return minus benchmark return
 #   sharpe_above_benchmark  excess return / its volatility minus benchmark excess
 #                           return / its volatility (mean = difference in Sharpe)
-# The number of trials is the number of strategies in this file.
-#
-# Amendment 1 (before any result was computed): spelled out the test series and
-# listed the cost groups explicitly.
+# The deflated Sharpe ratio is the probability that the true ratio beats the best one
+# expected from as many worthless strategies as were tried. In practice it asks for a
+# t-statistic near 3.2, in line with Harvey, Liu and Zhu (2016), who ask for 3.0.
 deflated_sharpe_minimum = 0.95
