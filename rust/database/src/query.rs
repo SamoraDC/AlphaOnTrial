@@ -1,5 +1,6 @@
 //! Type-safe query builder for DuckDB
 
+use crate::error::{DatabaseError, Result};
 use chrono::{DateTime, Utc};
 
 /// Time interval for aggregation and bucketing
@@ -79,7 +80,7 @@ impl QueryBuilder {
         }
 
         if let Some(start) = start_time {
-            query.push_str(&format!(" AND timestamp >= '{}'", start.to_rfc3339()));
+            query.push_str(&format!(" AND timestamp >= '{}'", start.naive_utc()));
         }
 
         query.push_str(&format!(" ORDER BY timestamp DESC LIMIT {}", limit));
@@ -105,12 +106,12 @@ impl QueryBuilder {
             "SELECT \
                 time_bucket(INTERVAL '{}', timestamp) AS bucket, \
                 symbol, \
-                FIRST(open) AS open, \
+                FIRST(open ORDER BY timestamp) AS open, \
                 MAX(high) AS high, \
                 MIN(low) AS low, \
-                LAST(close) AS close, \
-                SUM(volume) AS volume, \
-                SUM(trade_count) AS trade_count \
+                LAST(close ORDER BY timestamp) AS close, \
+                CAST(SUM(volume) AS BIGINT) AS volume, \
+                CAST(SUM(trade_count) AS INTEGER) AS trade_count \
             FROM trading_candles \
             WHERE symbol = '{}'",
             interval.as_str(),
@@ -118,7 +119,7 @@ impl QueryBuilder {
         );
 
         if let Some(start) = start_time {
-            query.push_str(&format!(" AND timestamp >= '{}'", start.to_rfc3339()));
+            query.push_str(&format!(" AND timestamp >= '{}'", start.naive_utc()));
         }
 
         query.push_str(&format!(
@@ -157,7 +158,7 @@ impl QueryBuilder {
                 time_bucket(INTERVAL '{}', timestamp) AS bucket, \
                 metric_name, \
                 symbol, \
-                {} AS value, \
+                CAST({} AS DOUBLE) AS value, \
                 COUNT(*) AS count \
             FROM trading_metrics \
             WHERE metric_name = '{}'",
@@ -167,7 +168,7 @@ impl QueryBuilder {
         );
 
         if let Some(start) = start_time {
-            query.push_str(&format!(" AND timestamp >= '{}'", start.to_rfc3339()));
+            query.push_str(&format!(" AND timestamp >= '{}'", start.naive_utc()));
         }
 
         query.push_str(" GROUP BY bucket, metric_name, symbol ORDER BY bucket DESC");
@@ -196,17 +197,18 @@ impl QueryBuilder {
     /// * `start_time` - Start time for the summary period
     pub fn performance_summary(&self, start_time: Option<DateTime<Utc>>) -> String {
         let mut query = "SELECT \
-            FIRST(value) AS start_value, \
-            LAST(value) AS end_value, \
-            LAST(value) - FIRST(value) AS total_pnl, \
-            ((LAST(value) - FIRST(value)) / FIRST(value)) * 100 AS return_pct, \
+            FIRST(value ORDER BY timestamp) AS start_value, \
+            LAST(value ORDER BY timestamp) AS end_value, \
+            LAST(value ORDER BY timestamp) - FIRST(value ORDER BY timestamp) AS total_pnl, \
+            ((LAST(value ORDER BY timestamp) - FIRST(value ORDER BY timestamp)) \
+                / FIRST(value ORDER BY timestamp)) * 100 AS return_pct, \
             COUNT(*) AS trade_count \
         FROM trading_metrics \
         WHERE metric_name = 'portfolio_value'"
             .to_string();
 
         if let Some(start) = start_time {
-            query.push_str(&format!(" AND timestamp >= '{}'", start.to_rfc3339()));
+            query.push_str(&format!(" AND timestamp >= '{}'", start.naive_utc()));
         }
 
         query
@@ -235,14 +237,18 @@ impl QueryBuilder {
     ///
     /// # Arguments
     ///
-    /// * `table` - Table name
+    /// * `table` - One of the tables of this schema
     /// * `older_than` - Delete records older than this timestamp
-    pub fn delete_old_records(&self, table: &str, older_than: DateTime<Utc>) -> String {
-        format!(
-            "DELETE FROM {} WHERE timestamp < '{}'",
-            table.replace('\'', "''"),
-            older_than.to_rfc3339()
-        )
+    pub fn delete_old_records(&self, table: &str, older_than: DateTime<Utc>) -> Result<String> {
+        if !["trading_metrics", "trading_candles", "system_events"].contains(&table) {
+            return Err(DatabaseError::invalid_param(format!(
+                "unknown table: {table:?}"
+            )));
+        }
+        Ok(format!(
+            "DELETE FROM {table} WHERE timestamp < '{}'",
+            older_than.naive_utc()
+        ))
     }
 }
 
@@ -296,8 +302,16 @@ mod tests {
         let qb = QueryBuilder::new();
         let malicious_input = "'; DROP TABLE trading_metrics; --";
         let query = qb.select_metrics(malicious_input, None, None, 10);
-        // Should escape single quotes
-        assert!(query.contains("''"));
-        assert!(!query.contains("DROP TABLE"));
+        // The quote is doubled, so the payload stays inside the string literal.
+        assert!(query.contains("metric_name = '''; DROP TABLE"));
+    }
+
+    #[test]
+    fn delete_rejects_unknown_tables() {
+        let qb = QueryBuilder::new();
+        assert!(qb.delete_old_records("trading_metrics", Utc::now()).is_ok());
+        assert!(qb
+            .delete_old_records("trading_metrics; DROP TABLE x", Utc::now())
+            .is_err());
     }
 }
