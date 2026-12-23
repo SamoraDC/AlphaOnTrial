@@ -29,45 +29,27 @@ impl RetryPolicy {
         self
     }
 
+    /// Total tries allowed, the first one included.
+    pub fn max_attempts(&self) -> u32 {
+        self.max_attempts
+    }
+
+    /// Jittered, capped exponential backoff after `failed_attempts` failures.
+    pub fn delay(&self, failed_attempts: u32) -> Duration {
+        let exponent = failed_attempts.saturating_sub(1).min(31) as i32;
+        let base = self.initial_delay_ms as f64 * self.backoff_multiplier.powi(exponent);
+        let jitter = (rand::random::<f64>() * 0.3) + 0.85; // 85-115% of delay
+        Duration::from_millis(((base * jitter) as u64).min(self.max_delay_ms))
+    }
+
     /// Execute with exponential backoff retry
-    pub async fn execute<F, Fut, T, E>(&self, mut f: F) -> Result<T, E>
+    pub async fn execute<F, Fut, T, E>(&self, f: F) -> Result<T, E>
     where
         F: FnMut() -> Fut,
         Fut: Future<Output = Result<T, E>>,
         E: std::fmt::Debug,
     {
-        let mut attempts = 0;
-        let mut delay = self.initial_delay_ms;
-
-        loop {
-            match f().await {
-                Ok(result) => return Ok(result),
-                Err(e) => {
-                    attempts += 1;
-                    if attempts >= self.max_attempts {
-                        return Err(e);
-                    }
-
-                    // Exponential backoff with jitter
-                    let jitter = (rand::random::<f64>() * 0.3) + 0.85; // 85-115% of delay
-                    let backoff_delay = (delay as f64 * jitter) as u64;
-                    let capped_delay = backoff_delay.min(self.max_delay_ms);
-
-                    tracing::warn!(
-                        "Retry attempt {}/{} after {:?}, error: {:?}",
-                        attempts,
-                        self.max_attempts,
-                        Duration::from_millis(capped_delay),
-                        e
-                    );
-
-                    sleep(Duration::from_millis(capped_delay)).await;
-
-                    // Increase delay for next attempt
-                    delay = (delay as f64 * self.backoff_multiplier) as u64;
-                }
-            }
-        }
+        self.execute_with_condition(f, |_| true).await
     }
 
     /// Execute with custom retry condition
@@ -83,36 +65,25 @@ impl RetryPolicy {
         E: std::fmt::Debug,
     {
         let mut attempts = 0;
-        let mut delay = self.initial_delay_ms;
 
         loop {
             match f().await {
                 Ok(result) => return Ok(result),
                 Err(e) => {
-                    if !should_retry(&e) {
-                        return Err(e);
-                    }
-
                     attempts += 1;
-                    if attempts >= self.max_attempts {
+                    if !should_retry(&e) || attempts >= self.max_attempts {
                         return Err(e);
                     }
 
-                    let jitter = (rand::random::<f64>() * 0.3) + 0.85;
-                    let backoff_delay = (delay as f64 * jitter) as u64;
-                    let capped_delay = backoff_delay.min(self.max_delay_ms);
-
+                    let delay = self.delay(attempts);
                     tracing::warn!(
                         "Retry attempt {}/{} after {:?}, error: {:?}",
                         attempts,
                         self.max_attempts,
-                        Duration::from_millis(capped_delay),
+                        delay,
                         e
                     );
-
-                    sleep(Duration::from_millis(capped_delay)).await;
-
-                    delay = (delay as f64 * self.backoff_multiplier) as u64;
+                    sleep(delay).await;
                 }
             }
         }
