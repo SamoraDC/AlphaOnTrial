@@ -7,6 +7,8 @@ import numpy as np
 from typing import Optional, List
 from loguru import logger
 
+from .indicators import TechnicalIndicators
+
 
 class DataPreprocessor:
     """
@@ -41,25 +43,14 @@ class DataPreprocessor:
         df['macd_histogram'] = df['macd'] - df['macd_signal']
 
         # RSI (Relative Strength Index)
-        delta = df['close'].diff()
-        gain = (delta.where(delta > 0, 0)).rolling(window=14).mean()
-        loss = (-delta.where(delta < 0, 0)).rolling(window=14).mean()
-        rs = gain / loss
-        df['rsi'] = 100 - (100 / (1 + rs))
+        df['rsi'] = TechnicalIndicators.rsi(df['close'], 14)
 
         # Bollinger Bands
-        df['bb_middle'] = df['close'].rolling(window=20).mean()
-        bb_std = df['close'].rolling(window=20).std()
-        df['bb_upper'] = df['bb_middle'] + (bb_std * 2)
-        df['bb_lower'] = df['bb_middle'] - (bb_std * 2)
+        upper, middle, lower = TechnicalIndicators.bollinger_bands(df['close'], 20, 2)
+        df['bb_upper'], df['bb_middle'], df['bb_lower'] = upper, middle, lower
 
         # Average True Range (ATR)
-        high_low = df['high'] - df['low']
-        high_close = np.abs(df['high'] - df['close'].shift())
-        low_close = np.abs(df['low'] - df['close'].shift())
-        ranges = pd.concat([high_low, high_close, low_close], axis=1)
-        true_range = np.max(ranges, axis=1)
-        df['atr'] = true_range.rolling(14).mean()
+        df['atr'] = TechnicalIndicators.atr(df['high'], df['low'], df['close'], 14)
 
         # Volume indicators
         df['volume_sma'] = df['volume'].rolling(window=20).mean()
@@ -80,6 +71,8 @@ class DataPreprocessor:
         Returns:
             DataFrame with returns column
         """
+        if periods < 1:
+            raise ValueError("periods must be at least 1; negative values look ahead")
         df = df.copy()
         df['returns'] = df['close'].pct_change(periods)
         df['log_returns'] = np.log(df['close'] / df['close'].shift(periods))
@@ -89,19 +82,23 @@ class DataPreprocessor:
     def normalize_data(
         df: pd.DataFrame,
         columns: Optional[List[str]] = None,
-        method: str = 'minmax'
+        method: str = 'minmax',
+        window: Optional[int] = None
     ) -> pd.DataFrame:
         """
-        Normalize specified columns
+        Normalize columns using only the data available at each bar.
 
         Args:
             df: Input DataFrame
             columns: Columns to normalize (default: all numeric)
             method: Normalization method ('minmax' or 'zscore')
+            window: Trailing window length; None uses an expanding window
 
         Returns:
-            DataFrame with normalized columns
+            DataFrame with normalized columns (NaN until two observations exist)
         """
+        if method not in ('minmax', 'zscore'):
+            raise ValueError(f"Unknown normalization method: {method}")
         df = df.copy()
 
         if columns is None:
@@ -109,14 +106,13 @@ class DataPreprocessor:
 
         for col in columns:
             if col in df.columns:
+                past = (df[col].expanding(min_periods=2) if window is None
+                        else df[col].rolling(window, min_periods=2))
                 if method == 'minmax':
-                    min_val = df[col].min()
-                    max_val = df[col].max()
-                    df[f'{col}_norm'] = (df[col] - min_val) / (max_val - min_val)
-                elif method == 'zscore':
-                    mean = df[col].mean()
-                    std = df[col].std()
-                    df[f'{col}_norm'] = (df[col] - mean) / std
+                    low = past.min()
+                    df[f'{col}_norm'] = (df[col] - low) / (past.max() - low)
+                else:
+                    df[f'{col}_norm'] = (df[col] - past.mean()) / past.std()
 
         logger.info(f"Normalized {len(columns)} columns using {method} method")
         return df
@@ -131,44 +127,42 @@ class DataPreprocessor:
 
         Args:
             df: Input DataFrame
-            method: Method to handle missing data
-                   ('forward_fill', 'backward_fill', 'drop', 'interpolate')
+            method: 'forward_fill' or 'drop'. Back-filling and interpolation are
+                   refused because they write future values into past bars.
 
         Returns:
             DataFrame with missing data handled
         """
-        df = df.copy()
+        if method not in ('forward_fill', 'drop'):
+            raise ValueError(f"Unsupported missing-data method: {method}")
 
-        if method == 'forward_fill':
-            df = df.fillna(method='ffill')
-        elif method == 'backward_fill':
-            df = df.fillna(method='bfill')
-        elif method == 'drop':
-            df = df.dropna()
-        elif method == 'interpolate':
-            df = df.interpolate()
+        missing = int(df.isna().any(axis=1).sum())
+        df = df.ffill() if method == 'forward_fill' else df.dropna()
 
-        logger.info(f"Missing data handled using {method} method")
+        logger.info(f"Handled {missing} rows with missing data using {method}")
         return df
 
     @staticmethod
     def detect_outliers(
         df: pd.DataFrame,
         column: str,
-        threshold: float = 3.0
+        threshold: float = 3.0,
+        min_periods: int = 20
     ) -> pd.Series:
         """
-        Detect outliers using z-score method
+        Detect outliers with a z-score against strictly earlier observations
 
         Args:
             df: Input DataFrame
             column: Column to check for outliers
             threshold: Z-score threshold for outlier detection
+            min_periods: Earlier observations required before flagging anything
 
         Returns:
             Boolean series indicating outliers
         """
-        z_scores = np.abs((df[column] - df[column].mean()) / df[column].std())
+        past = df[column].expanding(min_periods=min_periods)
+        z_scores = (df[column] - past.mean().shift(1)).abs() / past.std().shift(1)
         outliers = z_scores > threshold
 
         logger.info(f"Found {outliers.sum()} outliers in {column}")
