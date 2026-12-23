@@ -5,7 +5,7 @@ Tests:
 - Missing data directory
 - No internet connection
 - Invalid API credentials
-- Partial data availability
+- Partial data availability (must raise)
 - Corrupted files
 - Empty files
 - Malformed data
@@ -28,29 +28,22 @@ from src.backtesting.data_handler import HistoricalDataHandler
 class TestMissingDataDirectory:
     """Test handling of missing data directory"""
 
-    def test_missing_directory_created(self, tmp_path):
-        """Test that missing directory is created automatically"""
+    def test_missing_directory_raises(self, tmp_path):
+        """A mistyped data directory is an error and is not created"""
         missing_dir = tmp_path / "nonexistent" / "nested" / "path"
 
-        handler = HistoricalDataHandler(
-            symbols=['AAPL'],
-            data_dir=missing_dir,
-        )
+        with pytest.raises(FileNotFoundError, match="does not exist"):
+            HistoricalDataHandler(symbols=['AAPL'], data_dir=missing_dir)
 
-        assert missing_dir.exists()
+        assert not missing_dir.exists()
 
     def test_no_data_files_in_directory(self, tmp_path):
-        """Test loading with empty data directory"""
+        """An empty data directory is an error naming the symbol and the fix"""
         empty_dir = tmp_path / "empty"
         empty_dir.mkdir()
 
-        handler = HistoricalDataHandler(
-            symbols=['AAPL', 'MSFT'],
-            data_dir=empty_dir,
-        )
-
-        # Should not raise error, but have no loaded data
-        assert len(handler.symbol_data) == 0
+        with pytest.raises(FileNotFoundError, match="AAPL.*download_market_data"):
+            HistoricalDataHandler(symbols=['AAPL', 'MSFT'], data_dir=empty_dir)
 
 
 class TestInvalidAPICredentials:
@@ -110,16 +103,9 @@ class TestPartialDataAvailability:
         })
         df.to_csv(data_dir / "AAPL.csv", index=False)
 
-        # Request AAPL and MSFT, but only AAPL exists
-        handler = HistoricalDataHandler(
-            symbols=['AAPL', 'MSFT', 'GOOGL'],
-            data_dir=data_dir,
-        )
-
-        # Should load AAPL but skip others
-        assert 'AAPL' in handler.symbol_data
-        assert 'MSFT' not in handler.symbol_data
-        assert 'GOOGL' not in handler.symbol_data
+        # A silently reduced universe would bias results, so loading must fail
+        with pytest.raises(FileNotFoundError, match="MSFT"):
+            HistoricalDataHandler(symbols=['AAPL', 'MSFT', 'GOOGL'], data_dir=data_dir)
 
     def test_partial_date_range(self, tmp_path):
         """Test when data only covers part of requested range"""
@@ -274,13 +260,8 @@ class TestMalformedData:
         })
         df.to_csv(data_dir / "AAPL.csv", index=False)
 
-        handler = HistoricalDataHandler(
-            symbols=['AAPL'],
-            data_dir=data_dir,
-        )
-
-        # Should handle duplicates (may deduplicate)
-        assert 'AAPL' in handler.symbol_data
+        with pytest.raises(ValueError, match="Duplicate timestamps"):
+            HistoricalDataHandler(symbols=['AAPL'], data_dir=data_dir)
 
     def test_invalid_price_relationships(self, tmp_path):
         """Test data where high < low or negative prices"""
