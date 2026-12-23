@@ -39,14 +39,17 @@ class MovingAverageCrossover(Strategy):
             position_size: Position size fraction
             parameters: Additional parameters
         """
-        params = parameters or {}
-        params.update({
+        params = self._merge_parameters({
             'fast_period': fast_period,
             'slow_period': slow_period,
             'position_size': position_size,
-        })
+        }, parameters)
 
         super().__init__(name="MovingAverageCrossover", parameters=params)
+
+    def generate_signals_for_symbol(self, symbol: str, data: pd.DataFrame) -> list[Signal]:
+        """Signals for the last bar of a symbol's history (backtest engine entry point)."""
+        return self._signals_for_latest_bar(symbol, data)
 
     def generate_signals(self, data: pd.DataFrame) -> list[Signal]:
         """
@@ -135,9 +138,6 @@ class MovingAverageCrossover(Strategy):
         position_value = account_value * position_size_pct
 
         # Calculate number of shares
-        shares = position_value / signal.price
-
-        # Adjust for signal confidence
-        shares *= signal.confidence
-
-        return round(shares, 2)
+        # Not scaled by confidence: the MA gap relative to price is close to zero
+        # at a crossover, which would silently discard position_size.
+        return round(position_value / signal.price, 2)
