@@ -100,7 +100,7 @@ fn test_auth_response_with_extra_fields() {
 
 #[test]
 fn test_credential_validation_length() {
-    let valid_key = "PK" + &"A".repeat(18); // Typical Alpaca key format
+    let valid_key = "PK".to_owned() + &"A".repeat(18); // Typical Alpaca key format
     let valid_secret = &"a".repeat(40); // Typical secret length
 
     assert!(valid_key.len() >= 20);
