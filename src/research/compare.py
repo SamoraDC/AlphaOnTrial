@@ -21,6 +21,8 @@ from src.research import papers, simulator, strategies
 ROOT = Path(__file__).resolve().parents[2]
 RETURN_TOLERANCE = 1e-9
 STATISTIC_TOLERANCE = 1e-6
+# Descriptive fields of a paper that are copied from the protocol, not computed.
+DESCRIPTIVE = ("id", "citation", "construction", "family", "published", "published_t", "rule", "source", "unit")
 # Rust name of a series -> (run of the strategy or its benchmark, scenario)
 SERIES = {
     "gross": ("strategy", "gross"),
@@ -50,7 +52,7 @@ def run_etf(protocol: Dict, panels: Path) -> Dict[str, Dict[str, Any]]:
             run = simulator.simulate(market, chosen, costs[scenario])
             entry[series] = run.returns
             if series == "net":
-                entry["start"] = None if run.first_fill is None else dates[run.first_fill]
+                entry["start"] = run.first_fill
         entry["decisions"] = [(dates[t], w) for t, w in sorted(decisions[name].items())]
         out[name] = entry
     return out
@@ -95,8 +97,6 @@ def tree_difference(theirs: Any, mine: Any, path: str = "") -> Tuple[float, str]
             return math.inf, f"{path}: not an object here"
         worst = (0.0, path)
         for key, value in theirs.items():
-            if key == "id":
-                continue
             child = f"{path}.{key}" if path else key
             if key not in mine:
                 found = (math.inf, f"{child}: not computed here")
@@ -112,6 +112,8 @@ def tree_difference(theirs: Any, mine: Any, path: str = "") -> Tuple[float, str]
             return math.inf, f"{path}: length differs"
         found = [tree_difference(a, b, f"{path}[{i}]") for i, (a, b) in enumerate(zip(theirs, mine))]
         return max(found, key=lambda f: f[0], default=(0.0, path))
+    if isinstance(mine, (dict, list)):
+        return math.inf, f"{path}: shape differs"
     gap = abs(float(theirs) - float(mine))
     return (math.inf, path) if math.isnan(gap) else (gap, path)
 
@@ -139,6 +141,7 @@ def compare(rust: Dict, protocol: Dict, panels: Path) -> bool:
         note = f"  {where}" if gap > RETURN_TOLERANCE else ""
         print(f"{name:20} {'decisions':16} {gap:.3e}{note}")
         passed &= gap <= RETURN_TOLERANCE
+        # The Rust file gives the session number of the first net fill.
         same_start = mine.get("start") == theirs.get("start")
         print(f"{name:20} {'start':16} {'same' if same_start else 'DIFFERS'}")
         passed &= same_start
@@ -149,7 +152,8 @@ def compare(rust: Dict, protocol: Dict, panels: Path) -> bool:
         print(f"paper ids differ: {sorted(set(results) ^ set(theirs_by_id))}")
         passed = False
     for name in (n for n in results if n in theirs_by_id):
-        gap, where = tree_difference(theirs_by_id[name], results[name])
+        computed = {k: v for k, v in theirs_by_id[name].items() if k not in DESCRIPTIVE}
+        gap, where = tree_difference(computed, results[name])
         note = f"  {where}" if gap > STATISTIC_TOLERANCE else ""
         print(f"paper {name:28} {gap:.3e}{note}")
         passed &= gap <= STATISTIC_TOLERANCE
