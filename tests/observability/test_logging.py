@@ -14,6 +14,11 @@ from typing import List
 
 import pytest
 
+pytest.skip(
+    "Imports tests.observability.fixtures.sample_logs, which never existed; the project's "
+    "loggers are tested in test_structured_logger.py and test_log_streams.py",
+    allow_module_level=True)
+
 from tests.observability.fixtures.sample_logs import LogDataGenerator, StructuredLogValidator
 
 
