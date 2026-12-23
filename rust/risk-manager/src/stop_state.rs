@@ -204,9 +204,17 @@ impl StopLossState {
         self.side == position.side && self.opened_at == position.opened_at
     }
 
-    /// Whether the position grew after this stop already fired.
-    pub(crate) fn outgrown_by(&self, position: &Position) -> bool {
-        self.fired && position.quantity.0 > self.quantity.0
+    /// Whether this stop may act. After firing it stays latched while the
+    /// position only shrinks, and re-arms (same configuration) if it grows.
+    pub(crate) fn armed_for(&mut self, position: &Position) -> bool {
+        if self.fired {
+            if position.quantity.0 > self.quantity.0 {
+                self.fired = false;
+            } else {
+                self.quantity = position.quantity;
+            }
+        }
+        !self.fired
     }
 
     /// Follow adds and reductions of the position.
@@ -215,8 +223,14 @@ impl StopLossState {
         if position.entry_price != self.entry_price {
             self.entry_price = position.entry_price;
             let from_entry = Self::entry_trigger(position, &self.config)?;
-            if self.trailing_percent.is_none() {
+            let tighter = match self.side {
+                Side::Bid => from_entry.0 > self.trigger_price.0,
+                Side::Ask => from_entry.0 < self.trigger_price.0,
+            };
+            // A trailing stop never loosens; a plain stop follows the entry.
+            if tighter || self.trailing_percent.is_none() {
                 self.trigger_price = from_entry;
+                self.binding = self.config.stop_type;
             }
         }
         Ok(())
