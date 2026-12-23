@@ -202,6 +202,18 @@ mod tests {
         assert_eq!(series.values.len(), 40 - 11);
     }
 
+    /// Cutting the future cannot reveal weights that use the very month they
+    /// earn, so this example has a known answer: the winner of the first month
+    /// loses in the second.
+    #[test]
+    fn industry_winners_are_picked_before_the_month_they_earn() {
+        let text = "date,a,b,c\n2000-01-31,0.10,0.0,-0.10\n2000-02-29,-0.05,0.0,0.03\n";
+        let (returns, turnover) = industry_momentum(&Table::parse(text).unwrap(), 1, 1, 1).unwrap();
+        assert_eq!(returns.values.len(), 1);
+        assert!((returns.values[0] - (-0.05 - 0.03)).abs() < 1e-15);
+        assert!((turnover.values[0] - 2.0).abs() < 1e-15);
+    }
+
     #[test]
     fn timing_uses_the_signal_of_the_previous_month() {
         // Rising for three months, then a crash: the crash month is still held.
