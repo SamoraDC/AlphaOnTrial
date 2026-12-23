@@ -148,7 +148,9 @@ A benchmark is simulated on its own from its first possible month end.
 ## Verdicts
 
 Only final runs have verdicts. R = number of distinct final results in the ledger for the same command, this one included
-(1 for the first run). m = number of papers (14) or strategies (9). a = `significance`.
+(1 for the first run). Two results are the same if every test behind the verdicts has the same n and, to seven
+significant digits, the same estimate and t-statistic: `after_sample` and its `tradable` version for papers, `test` for
+strategies. m = number of papers (14) or strategies (9). a = `significance`.
 
 - Holm p-values: step-down over the m one-sided p-values, times R, capped at 1. A p-value that is not a number counts as 1.
 - Papers: `effect_persists` if the Holm p-value of `after_sample` is below a; `survives_costs` if the Holm p-value of
@@ -177,6 +179,14 @@ Lists in protocol order; papers first, then `industry_momentum`, `volatility_man
 - `strategies.json` (`strategies_in_sample.json`): `id`, `from`, `to`, `sessions`; `gross`, `net`, `stressed`,
   `expensive_borrow` and `benchmark_net` (null without benchmark), each `{annual_return, annual_excess, volatility, sharpe,
   max_drawdown}`; `sharpe_interval` = 95 percent percentile interval of the annual net Sharpe ratio from a stationary
-  bootstrap (random, so implementations agree only within simulation error); `test`, `gross_test`; `verdict`, null or
+  bootstrap (random, so two implementations agree within about 6 percent of its width); `test`, `gross_test`; `verdict`,
+  null or
   `{holm_p, deflated_sharpe, approved, power, power_half}`; `years_needed`; `market_beta`; `market_alpha_year` (a test);
   `turnover_year`, `trading_cost_year`, `average_gross_exposure`, `maximum_gross_exposure`.
+
+Both also carry descriptive fields copied from the protocol.
+
+`quant series FILE` writes no estimate: `dates`; per strategy `gross`, `net`, `stressed`, `expensive_borrow`,
+`benchmark_gross` and `benchmark_net` returns per session, `start` = session number of the first net fill, `decisions` =
+[date, target weights in panel order]; under `papers`, `industry_momentum_return`, `industry_momentum_turnover`,
+`inverse_variance` = 1 / RV(t-1), `moving_average_position` and `turn_of_month` = the dummy.
