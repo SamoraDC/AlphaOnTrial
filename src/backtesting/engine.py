@@ -1,26 +1,42 @@
 """
 Event-driven backtesting engine.
+
+Timing: a decision taken at the close of bar t uses data up to t. Its order
+fills at the open of that symbol's next bar. Orders with no next bar expire.
 """
 
-from collections import deque
 from datetime import datetime
+from math import isfinite
 from typing import Dict, List, Optional
+
 import pandas as pd
 from loguru import logger
 
-from src.models.events import Event, EventType, MarketEvent, SignalEvent
+from src.models.events import OrderEvent, SignalEvent
 from .data_handler import HistoricalDataHandler
 from .execution_handler import SimulatedExecutionHandler
 from .portfolio_handler import PortfolioHandler
 from .performance import PerformanceAnalyzer
 
 
+class BacktestError(RuntimeError):
+    """The backtest cannot produce a valid result."""
+
+
+class StrategyError(BacktestError):
+    """A strategy raised or returned something invalid."""
+
+
+def _utc(value) -> pd.Timestamp:
+    stamp = pd.Timestamp(value)
+    return stamp.tz_localize('UTC') if stamp.tzinfo is None else stamp.tz_convert('UTC')
+
+
 class BacktestEngine:
     """
-    Event-driven backtesting engine that processes events in chronological order.
-
-    This engine implements a queue-based event processing system where market data,
-    signals, orders, and fills are processed sequentially, mimicking live trading.
+    Replays bars in timestamp order. For each timestamp:
+    financing accrual, fill of pending orders at the open, mark to market at the
+    close, then strategy decisions on the close.
     """
 
     def __init__(
@@ -31,250 +47,267 @@ class BacktestEngine:
         strategy,
         start_date: Optional[datetime] = None,
         end_date: Optional[datetime] = None,
+        periods_per_year: Optional[float] = None,
+        risk_free_rate: float = 0.02,
     ):
         """
-        Initialize backtesting engine.
-
         Args:
             data_handler: Historical data provider
             execution_handler: Order execution simulator
             portfolio_handler: Portfolio and position tracker
-            strategy: Trading strategy instance
-            start_date: Backtest start date
-            end_date: Backtest end date
+            strategy: Object with generate_signals_for_symbol(symbol, history)
+            start_date: First bar traded; earlier bars are warm-up history only
+            end_date: Last bar processed
+            periods_per_year: Annualisation factor (inferred if None)
+            risk_free_rate: Annual risk-free rate for the ratios
+
+        Raises:
+            TypeError: If the strategy lacks generate_signals_for_symbol
         """
+        if not callable(getattr(strategy, 'generate_signals_for_symbol', None)):
+            raise TypeError(
+                f"Strategy {type(strategy).__name__} has no generate_signals_for_symbol method")
         self.data_handler = data_handler
         self.execution_handler = execution_handler
         self.portfolio_handler = portfolio_handler
         self.strategy = strategy
-        self.start_date = start_date
-        self.end_date = end_date
+        self.strategy_name = getattr(strategy, 'name', type(strategy).__name__)
+        self.start_date = _utc(start_date) if start_date is not None else None
+        self.end_date = _utc(end_date) if end_date is not None else None
+        self.performance_analyzer = PerformanceAnalyzer(risk_free_rate, periods_per_year)
 
-        # CRITICAL FIX: Connect data handler to execution handler for accurate pricing
-        if hasattr(execution_handler, 'set_data_handler'):
-            execution_handler.set_data_handler(data_handler)
+        execution_handler.set_data_handler(data_handler)
+        if portfolio_handler.data_handler is None:
+            portfolio_handler.data_handler = data_handler
+        portfolio_handler.cost_rate = execution_handler.cost_rate_estimate
 
-        self.events: deque[Event] = deque()
-        self.continue_backtest = True
-        self.performance_analyzer = PerformanceAnalyzer()
-
-        # Metrics
+        self.pending: Dict[str, List[OrderEvent]] = {}
+        self.signal_log: List[Dict] = []
+        self.order_log: List[Dict] = []
+        self.unfilled_orders: List[Dict] = []
+        self.reduced_orders: List[Dict] = []
+        self.sizing_sources: Dict[str, int] = {}
+        self.stale_signals_ignored = 0
         self.events_processed = 0
         self.signals_generated = 0
         self.orders_placed = 0
         self.fills_executed = 0
-
-        logger.info(
-            f"Initialized BacktestEngine from {start_date} to {end_date}"
-        )
+        self._has_run = False
 
     def run(self) -> Dict:
         """
-        Execute backtest and return performance metrics.
+        Execute the backtest.
 
         Returns:
-            Dictionary containing performance metrics and equity curve
+            Metrics, equity curve, fills, signals, orders and unfilled orders
         """
-        logger.info("Starting backtest execution")
-        start_time = datetime.utcnow()
+        if self._has_run:
+            raise BacktestError("An engine instance can only be run once")
+        self._has_run = True
+        started = datetime.now()
+        seen: Dict[str, datetime] = {}
+        previous = None
 
-        # Process all market data events
-        while self.continue_backtest:
-            # Update market data bars
-            if self.data_handler.continue_backtest:
-                self.data_handler.update_bars()
+        while self.data_handler.continue_backtest:
+            self.data_handler.update_bars()
+            bars = {}
+            for symbol in self.data_handler.symbols:
+                latest = self.data_handler.get_latest_bars(symbol, n=1)
+                if latest and latest[-1].timestamp != seen.get(symbol):
+                    bars[symbol] = latest[-1]
+                    seen[symbol] = latest[-1].timestamp
+            if not bars:
+                continue
+            now = max(bar.timestamp for bar in bars.values())
+            if previous is not None and now <= previous:
+                raise BacktestError(f"Bars are not in time order at {now}")
+            previous = now
+            if self.end_date is not None and _utc(now) > self.end_date:
+                break
+            if self.start_date is not None and _utc(now) < self.start_date:
+                continue
+            self._process_bar(now, bars)
 
-                # FIXED: Create MarketEvent after updating bars
-                # Get latest bar from first symbol to trigger signal generation for all symbols
-                if self.data_handler.symbols:
-                    symbol = self.data_handler.symbols[0]
-                    latest_bars = self.data_handler.get_latest_bars(symbol, n=1)
-                    if latest_bars:
-                        bar = latest_bars[0]
-                        market_event = MarketEvent(
-                            timestamp=bar.timestamp,
-                            symbol=symbol,
-                            price=bar.close,
-                            volume=bar.volume
-                        )
-                        self.events.append(market_event)
-            else:
-                self.continue_backtest = False
+        for symbol, orders in self.pending.items():
+            for order in orders:
+                self._unfilled(order, 'no next bar')
+        self.pending = {}
+        self.portfolio_handler.clear_reserved_cash()
+        return self._generate_results((datetime.now() - started).total_seconds())
 
-            # Process event queue for this bar
-            while self.events:
-                event = self.events.popleft()
-                self._dispatch_event(event)
-                self.events_processed += 1
+    def _process_bar(self, now: datetime, bars: Dict):
+        portfolio = self.portfolio_handler
+        for symbol, fee in portfolio.accrue_financing(now).items():
+            self.performance_analyzer.record_financing(symbol, fee)
 
-            # RACE FIX: Clear reserved cash after all events in bar are processed
-            # This resets the cash reservation system for the next bar
-            self.portfolio_handler.clear_reserved_cash()
+        portfolio.mark_to_market({s: b.open for s, b in bars.items()})
+        self._fill_pending(bars)
+        portfolio.mark_to_market({s: b.close for s, b in bars.items()})
+        portfolio.update_timeindex(now)
+        self.events_processed += 1
+        if portfolio.portfolio.equity <= 0:
+            raise BacktestError(f"Equity is non-positive at {now}: the account is ruined")
 
-        # Calculate final performance metrics
-        end_time = datetime.utcnow()
-        duration = (end_time - start_time).total_seconds()
+        for symbol, bar in bars.items():
+            for signal in self._signals_for(symbol, bar):
+                self._submit(signal)
 
-        results = self._generate_results(duration)
-
-        logger.info(
-            f"Backtest completed in {duration:.2f}s. "
-            f"Processed {self.events_processed} events, "
-            f"Generated {self.signals_generated} signals, "
-            f"Placed {self.orders_placed} orders, "
-            f"Executed {self.fills_executed} fills"
-        )
-
-        return results
-
-    def _dispatch_event(self, event: Event):
-        """
-        Dispatch event to appropriate handler.
-
-        Args:
-            event: Event to process
-        """
-        if event.event_type == EventType.MARKET:
-            self._handle_market_event(event)
-        elif event.event_type == EventType.SIGNAL:
-            self._handle_signal_event(event)
-            self.signals_generated += 1
-        elif event.event_type == EventType.ORDER:
-            self._handle_order_event(event)
-            self.orders_placed += 1
-        elif event.event_type == EventType.FILL:
-            self._handle_fill_event(event)
+    def _fill_pending(self, bars: Dict):
+        portfolio = self.portfolio_handler
+        due = [o for s in bars for o in self.pending.pop(s, [])]
+        # Orders that reduce positions go first so their cash can be reused
+        due.sort(key=lambda o: portfolio.quantity(o.symbol) * (1 if o.direction == 'BUY' else -1) >= 0)
+        for order in due:
+            bar = bars[order.symbol]
+            price = self.execution_handler.quote(order, bar)
+            if price is None:
+                self._unfilled(order, 'limit not reached')
+                continue
+            quantity = portfolio.fundable_quantity(
+                order, price, self.execution_handler.commission_rate)
+            if quantity < order.quantity:
+                self.reduced_orders.append({
+                    'timestamp': bar.timestamp, 'symbol': order.symbol,
+                    'requested': order.quantity, 'allowed': quantity,
+                })
+            if quantity == 0:
+                self._unfilled(order, 'cash or exposure limit at the open')
+                continue
+            fill = self.execution_handler.execute_order(
+                order.model_copy(update={'quantity': quantity}), bar)
+            if fill is None:
+                self._unfilled(order, 'not filled')
+                continue
+            portfolio.update_fill(fill)
+            self.performance_analyzer.record_fill(fill)
             self.fills_executed += 1
 
-    def _handle_market_event(self, event: MarketEvent):
-        """
-        Handle market data update.
+    def _unfilled(self, order: OrderEvent, reason: str):
+        self.portfolio_handler.release(order.symbol, order.direction)
+        self.unfilled_orders.append({
+            'decision_time': order.timestamp, 'symbol': order.symbol,
+            'direction': order.direction, 'quantity': order.quantity, 'reason': reason,
+        })
+        logger.warning(f"Order not filled ({reason}): {order.direction} {order.quantity} {order.symbol}")
 
-        Args:
-            event: Market event
-        """
-        # Update portfolio with latest prices
-        self.portfolio_handler.update_timeindex(event.timestamp)
+    def _history(self, symbol: str) -> pd.DataFrame:
+        if hasattr(self.data_handler, 'get_history'):
+            return self.data_handler.get_history(symbol)
+        bars = self.data_handler.get_latest_bars(symbol, n=10 ** 9)
+        fields = ['open', 'high', 'low', 'close', 'volume']
+        return pd.DataFrame(
+            [[getattr(b, f) for f in fields] for b in bars], columns=fields,
+            index=pd.Index([b.timestamp for b in bars], name='timestamp'))
 
-        # FIXED: Convert MarketEvent to format strategy expects
+    def _signals_for(self, symbol: str, bar) -> List[SignalEvent]:
+        """Ask the strategy for decisions at this close and size them."""
+        portfolio = self.portfolio_handler
         try:
-            # Get latest bars for all symbols from data handler
-            bars_data = {}
-            for symbol in self.data_handler.symbols:
-                # Get last N bars for technical indicators
-                bars = self.data_handler.get_latest_bars(symbol, n=50)
-                if bars:
-                    # Convert to DataFrame format
-                    df = pd.DataFrame([
-                        {
-                            'timestamp': bar.timestamp,
-                            'open': bar.open,
-                            'high': bar.high,
-                            'low': bar.low,
-                            'close': bar.close,
-                            'volume': bar.volume
-                        }
-                        for bar in bars
-                    ])
-                    df.set_index('timestamp', inplace=True)
-                    bars_data[symbol] = df
-
-            # Generate signals for each symbol with enough data
-            all_signals = []
-            for symbol, df in bars_data.items():
-                if len(df) >= 20:  # Minimum bars for indicators
-                    # Call strategy's per-symbol signal generation
-                    if hasattr(self.strategy, 'generate_signals_for_symbol'):
-                        signals = self.strategy.generate_signals_for_symbol(symbol, df)
-                        all_signals.extend(signals)
-                    else:
-                        logger.warning(f"Strategy {self.strategy} doesn't support per-symbol signals")
-
-            # Add signal events to queue
-            if all_signals:
-                for signal in all_signals:
-                    # Convert Strategy Signal to SignalEvent
-                    # FIXED: Use signal_type.value instead of action attribute
-                    signal_event = SignalEvent(
-                        timestamp=event.timestamp,
-                        symbol=signal.symbol,
-                        signal_type=signal.signal_type.value,  # 'BUY', 'SELL', 'HOLD'
-                        strength=getattr(signal, 'confidence', 0.8),
-                        strategy_id=self.strategy.name
-                    )
-                    self.events.append(signal_event)
-
+            if hasattr(self.strategy, 'sync_position'):
+                position = portfolio.portfolio.positions.get(symbol)
+                self.strategy.sync_position(
+                    symbol, position.quantity if position else 0,
+                    position.average_price if position else None,
+                    portfolio.entry_times.get(symbol))
+            history = self._history(symbol)
+            stamps = history.index
+            signals = self.strategy.generate_signals_for_symbol(symbol, history) or []
+            events = []
+            for signal in signals:
+                kind = signal.signal_type.value
+                if kind == 'HOLD':
+                    continue
+                if signal.symbol != symbol:
+                    raise ValueError(f"signal for {signal.symbol!r} while processing {symbol!r}")
+                stamp = _utc(signal.timestamp)
+                if stamp != _utc(bar.timestamp):
+                    if stamp < _utc(bar.timestamp) and signal.timestamp in stamps:
+                        self.stale_signals_ignored += 1
+                        continue
+                    raise ValueError(f"signal stamped {signal.timestamp}, current bar is {bar.timestamp}")
+                events.append(SignalEvent(
+                    timestamp=bar.timestamp, symbol=symbol, signal_type=kind,
+                    strength=float(getattr(signal, 'confidence', 1.0)),
+                    strategy_id=self.strategy_name,
+                    metadata=self._sized_metadata(signal, kind),
+                ))
+            return events
         except Exception as e:
-            logger.error(f"Error generating signals from market event: {e}", exc_info=True)
+            raise StrategyError(
+                f"Strategy {self.strategy_name} failed for {symbol} at {bar.timestamp}: "
+                f"{type(e).__name__}: {e}") from e
 
-    def _handle_signal_event(self, event):
+    def _sized_metadata(self, signal, kind: str) -> Dict:
         """
-        Handle trading signal.
-
-        Args:
-            event: Signal event
+        Attach the requested size. Precedence: the signal's own request, then an
+        explicitly configured sizer, then the strategy's calculate_position_size,
+        then the default sizer.
         """
-        # Convert signal to orders
-        orders = self.portfolio_handler.generate_orders(event)
+        metadata = dict(signal.metadata or {})
+        if kind == 'EXIT':
+            return metadata
+        portfolio = self.portfolio_handler
+        method = getattr(self.strategy, 'calculate_position_size', None)
+        if metadata.get('quantity') is not None or metadata.get('target_weight') is not None:
+            source, requested = 'signal', metadata.get('quantity', metadata.get('target_weight'))
+        elif getattr(signal, 'quantity', 0):
+            source, requested = 'signal', signal.quantity
+            metadata['quantity'] = requested
+        elif method is not None and not portfolio.sizer_is_explicit:
+            source = 'strategy'
+            requested = method(signal, portfolio.portfolio.equity, portfolio.quantity(signal.symbol))
+            metadata['quantity'] = requested
+        else:
+            source, requested = type(portfolio.position_sizer).__name__, 0
+        if not isfinite(requested):
+            raise ValueError(f"non-finite position size {requested}")
+        self.sizing_sources[source] = self.sizing_sources.get(source, 0) + 1
+        return metadata
 
-        # Add order events to queue
-        for order in orders:
-            self.events.append(order)
-
-    def _handle_order_event(self, event):
-        """
-        Handle order placement.
-
-        Args:
-            event: Order event
-        """
-        # Execute order through simulated execution
-        fill_event = self.execution_handler.execute_order(event)
-
-        if fill_event:
-            self.events.append(fill_event)
-
-    def _handle_fill_event(self, event):
-        """
-        Handle order fill.
-
-        Args:
-            event: Fill event
-        """
-        # Update portfolio with fill
-        self.portfolio_handler.update_fill(event)
-
-        # Record for performance analysis
-        self.performance_analyzer.record_fill(event)
+    def _submit(self, signal: SignalEvent):
+        self.signals_generated += 1
+        self.signal_log.append({
+            'timestamp': signal.timestamp, 'symbol': signal.symbol,
+            'signal_type': signal.signal_type, 'strength': signal.strength,
+        })
+        for order in self.portfolio_handler.generate_orders(signal):
+            self.pending.setdefault(order.symbol, []).append(order)
+            self.orders_placed += 1
+            self.order_log.append({
+                'timestamp': order.timestamp, 'symbol': order.symbol,
+                'direction': order.direction, 'quantity': order.quantity,
+            })
 
     def _generate_results(self, duration: float) -> Dict:
-        """
-        Generate backtest results and performance metrics.
-
-        Args:
-            duration: Backtest duration in seconds
-
-        Returns:
-            Results dictionary
-        """
-        equity_curve = self.portfolio_handler.get_equity_curve()
-        holdings = self.portfolio_handler.get_holdings()
-
+        portfolio = self.portfolio_handler
+        equity_curve = portfolio.get_equity_curve()
         metrics = self.performance_analyzer.calculate_performance_metrics(
-            equity_curve=equity_curve,
-            initial_capital=self.portfolio_handler.initial_capital
-        )
-
+            equity_curve=equity_curve, initial_capital=portfolio.initial_capital)
+        fills = portfolio.get_holdings()
         return {
-            'metrics': metrics.to_dict(),
+            'metrics': metrics.to_dict() | {
+                k: v for k, v in metrics.model_dump().items() if isinstance(v, float)},
             'equity_curve': equity_curve,
-            'holdings': holdings,
+            'holdings': fills,
+            'fills': fills,
+            'signals': pd.DataFrame(self.signal_log),
+            'orders': pd.DataFrame(self.order_log),
+            'trades': pd.DataFrame(self.performance_analyzer.trades),
+            'unfilled_orders': self.unfilled_orders,
+            'reduced_orders': self.reduced_orders,
+            'sizing_sources': self.sizing_sources,
+            'costs': {
+                'commission': float(fills['commission'].sum()) if len(fills) else 0.0,
+                'borrow_fees': portfolio.borrow_fees_paid,
+                'margin_interest': portfolio.margin_interest_paid,
+            },
             'execution_stats': {
                 'duration_seconds': duration,
                 'events_processed': self.events_processed,
                 'signals_generated': self.signals_generated,
                 'orders_placed': self.orders_placed,
                 'fills_executed': self.fills_executed,
+                'stale_signals_ignored': self.stale_signals_ignored,
                 'events_per_second': self.events_processed / duration if duration > 0 else 0,
-            }
+            },
         }
