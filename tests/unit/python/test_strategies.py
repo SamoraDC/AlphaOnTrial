@@ -168,13 +168,8 @@ class TestStrategyInvariants:
         assert len(signals) == len(data)
 
     def test_parameter_bounds(self):
-        """Test strategy respects parameter boundaries."""
-        # Lookback period should be positive
-        with pytest.raises(ValueError):
-            # MomentumStrategy(lookback=-5)
-            pass
+        """Unknown parameters are rejected instead of being ignored."""
+        from src.strategies.momentum import MomentumStrategy
 
-        # Window size should be reasonable
         with pytest.raises(ValueError):
-            # MeanReversionStrategy(window=0)
-            pass
+            MomentumStrategy(parameters={'lookback': -5})
