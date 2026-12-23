@@ -257,7 +257,9 @@ def main():
         print(f"Score: {best['score']:.4f}")
         print(f"Description: {best['description']}")
         print()
-        print("This strategy should be used for live trading based on historical performance.")
+        print("This ranking picks the best of several strategies on one sample, so the")
+        print("winner's figures are biased upwards. Do not trade on it without an")
+        print("untouched out-of-sample test.")
         print("="*80)
     else:
         print("⚠️  WARNING: No strategy performed successfully!")
