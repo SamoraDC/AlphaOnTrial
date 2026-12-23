@@ -11,7 +11,7 @@ Provides comprehensive paper trading functionality with:
 
 import os
 from typing import Optional, List, Dict, Any, Callable
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 from dataclasses import dataclass, field
 from enum import Enum
@@ -26,6 +26,7 @@ from alpaca.trading.requests import (
 )
 from alpaca.trading.enums import OrderSide, TimeInForce, OrderStatus, QueryOrderStatus
 from alpaca.data.historical import StockHistoricalDataClient
+from alpaca.data.enums import Adjustment
 from alpaca.data.requests import StockBarsRequest, StockLatestQuoteRequest
 from alpaca.data.timeframe import TimeFrame
 from alpaca.data.live import StockDataStream
@@ -53,7 +54,7 @@ class PortfolioMetrics:
     day_pl: Decimal = Decimal("0.0")
     day_pl_pct: Decimal = Decimal("0.0")
     positions_count: int = 0
-    timestamp: datetime = field(default_factory=datetime.now)
+    timestamp: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
 
 
 @dataclass
@@ -68,7 +69,7 @@ class PositionInfo:
     unrealized_pl: Decimal
     unrealized_pl_pct: Decimal
     side: str  # "long" or "short"
-    timestamp: datetime = field(default_factory=datetime.now)
+    timestamp: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
 
 
 class AlpacaPaperTrading:
@@ -127,8 +128,7 @@ class AlpacaPaperTrading:
         self._connected = False
 
         logger.info(f"AlpacaPaperTrading initialized (paper={paper})")
-        logger.info(f"API Key: {self.api_key[:8]}...")
-
+        
         if validate_credentials:
             self.connect()
 
@@ -594,7 +594,8 @@ class AlpacaPaperTrading:
                 symbol_or_symbols=symbol,
                 timeframe=timeframe,
                 start=start,
-                end=end
+                end=end,
+                adjustment=Adjustment.ALL
             )
 
             bars = self.data_client.get_stock_bars(request_params)
