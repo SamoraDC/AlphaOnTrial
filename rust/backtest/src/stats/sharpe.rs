@@ -76,27 +76,26 @@ pub fn probabilistic_sharpe(excess: &[f64], threshold: f64) -> f64 {
     normal_cdf((sr - threshold) * (n - 1.0).sqrt() / shape(excess, sr).sqrt())
 }
 
-/// Best Sharpe ratio expected from `trials` worthless strategies whose estimates
-/// have this variance.
-pub fn expected_maximum_sharpe(variance: f64, trials: usize) -> f64 {
+/// Approximate expected maximum of `trials` independent standard normal values.
+pub fn expected_maximum(trials: usize) -> f64 {
     if trials < 2 {
         return 0.0;
     }
     let n = trials as f64;
-    variance.sqrt()
-        * ((1.0 - EULER_MASCHERONI) * normal_quantile(1.0 - 1.0 / n)
-            + EULER_MASCHERONI * normal_quantile(1.0 - 1.0 / (n * std::f64::consts::E)))
+    (1.0 - EULER_MASCHERONI) * normal_quantile(1.0 - 1.0 / n)
+        + EULER_MASCHERONI * normal_quantile(1.0 - 1.0 / (n * std::f64::consts::E))
 }
 
-/// Probability that the true Sharpe ratio is positive after accounting for the
-/// number of strategies tried (Bailey and Lopez de Prado, 2014).
-pub fn deflated_sharpe(excess: &[f64], all_sharpes: &[f64]) -> f64 {
-    let spread = if all_sharpes.len() < 2 {
-        0.0
-    } else {
-        variance(all_sharpes)
-    };
-    probabilistic_sharpe(excess, expected_maximum_sharpe(spread, all_sharpes.len()))
+/// Probability that the true Sharpe ratio beats the best one expected from
+/// `trials` worthless strategies (Bailey and Lopez de Prado, 2014).
+///
+/// The estimate of a worthless strategy has variance 1 / (n - 1). The original
+/// formula uses the spread of the trials' own Sharpe ratios instead. With a few
+/// different strategies that spread is mostly real differences, so a good
+/// strategy would raise its own hurdle.
+pub fn deflated_sharpe(excess: &[f64], trials: usize) -> f64 {
+    let error = 1.0 / (excess.len() as f64 - 1.0).sqrt();
+    probabilistic_sharpe(excess, expected_maximum(trials) * error)
 }
 
 /// Observations needed for the observed Sharpe ratio to be significant.
@@ -107,4 +106,30 @@ pub fn minimum_track_record(excess: &[f64], significance: f64) -> f64 {
         return f64::INFINITY;
     }
     1.0 + shape(excess, sr) * (normal_quantile(1.0 - significance) / sr).powi(2)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn series(shift: f64) -> Vec<f64> {
+        (0..2000)
+            .map(|i| shift + 0.01 * (i as f64 * 0.7).sin())
+            .collect()
+    }
+
+    #[test]
+    fn the_hurdle_grows_with_the_number_of_trials_only() {
+        let x = series(0.0006);
+        let one = deflated_sharpe(&x, 1);
+        assert!((one - probabilistic_sharpe(&x, 0.0)).abs() < 1e-15);
+        assert!(deflated_sharpe(&x, 9) < one);
+        assert!(deflated_sharpe(&x, 18) < deflated_sharpe(&x, 9));
+    }
+
+    #[test]
+    fn nine_trials_need_a_t_statistic_near_three() {
+        // The hurdle stated in the protocol: E(9) + z(0.95) is about 3.2.
+        assert!((expected_maximum(9) + normal_quantile(0.95) - 3.17).abs() < 0.01);
+    }
 }
