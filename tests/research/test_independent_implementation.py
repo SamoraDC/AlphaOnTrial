@@ -208,29 +208,12 @@ def final_runs(root: Path) -> None:
         synthetic.commit(root)
 
 
-def lengthen_short_windows(file: Path) -> None:
-    """
-    Start the later period in 2012 where the in-sample window would be short.
-
-    Two correct bootstraps of 5000 samples differ by about 0.06 at one end of the
-    interval on a window of 252 sessions, which is the whole tolerance.
-    """
-    short = ("trend", "style_mix", "moving_average", "fundamental_index")
-    head, *blocks = file.read_text().split("[[strategy]]")
-    for i, block in enumerate(blocks):
-        if any(f'id = "{name}"' in block for name in short):
-            blocks[i] = re.sub(r'out_of_sample_from = "[0-9-]+"', 'out_of_sample_from = "2012-01"', block, count=1)
-    file.write_text("[[strategy]]".join([head, *blocks]))
-
-
 class Project:
     """Invented data, the binary's files on it, and my version of them."""
 
     def __init__(self, root: Path, seed: int, second_round: bool) -> None:
         self.root = synthetic.create(root, seed)
         file = self.root / "config" / "research" / "protocol.toml"
-        lengthen_short_windows(file)
-        synthetic.commit(self.root)
         final_runs(self.root)
         self.rounds = 1
         if second_round:  # other estimates from each command, so a second round: the hurdles rise
