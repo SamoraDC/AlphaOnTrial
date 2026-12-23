@@ -1,9 +1,9 @@
+use chrono::Utc;
 use common::{
     types::{Order, OrderStatus, OrderType, Price, Quantity, Side, Symbol},
     Result, TradingError,
 };
-use chrono::Utc;
-use tracing::{info, warn};
+use tracing::info;
 
 /// Handles execution of stop-loss triggered orders
 pub struct StopLossExecutor {
@@ -44,7 +44,10 @@ impl StopLossExecutor {
         };
 
         let order_id = format!("stop-{}-{}", symbol.0, Utc::now().timestamp_millis());
-        let client_order_id = format!("stop-loss-{}", Utc::now().timestamp_nanos_opt().unwrap_or(0));
+        let client_order_id = format!(
+            "stop-loss-{}",
+            Utc::now().timestamp_nanos_opt().unwrap_or(0)
+        );
 
         info!(
             "Creating stop-loss order: {} {} {} @ {:?} (trigger: {:.8})",
@@ -95,33 +98,37 @@ impl StopLossExecutor {
         Ok(())
     }
 
-    /// Execute the stop-loss order (to be integrated with actual execution engine)
+    /// Sending stop-loss orders is not implemented: this always fails, so that
+    /// no caller can believe a position is being closed.
     pub async fn execute_stop_order(&self, order: Order) -> Result<Order> {
         self.validate_stop_order(&order)?;
-
-        info!(
-            "Executing stop-loss order: {} for {} {}",
-            order.order_id, order.quantity.0, order.symbol.0
-        );
-
-        // TODO: Integrate with actual order router/execution engine
-        // For now, return the order as-is (would be filled by actual execution)
-
-        warn!(
-            "Stop-loss execution stub - integrate with OrderRouter for live execution"
-        );
-
-        let mut executed_order = order;
-        executed_order.status = OrderStatus::Pending;
-        executed_order.updated_at = Utc::now();
-
-        Ok(executed_order)
+        Err(TradingError::Execution(format!(
+            "not implemented: stop-loss order '{}' for {} was NOT sent",
+            order.order_id, order.symbol.0
+        )))
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[tokio::test]
+    async fn execute_stop_order_reports_not_implemented() {
+        let executor = StopLossExecutor::new(true, 0.5);
+        let order = executor.create_stop_loss_order(
+            Symbol("AAPL".to_string()),
+            Side::Ask,
+            Quantity(1.0),
+            Price(100.0),
+            Price(95.0),
+        );
+        assert!(order.is_ok());
+        if let Ok(order) = order {
+            let result = executor.execute_stop_order(order).await;
+            assert!(matches!(result, Err(TradingError::Execution(_))));
+        }
+    }
 
     #[test]
     fn test_create_market_order() {
