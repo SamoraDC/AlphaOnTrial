@@ -7,6 +7,36 @@ import numpy as np
 import pandas as pd
 
 
+def wilder_smooth(values: pd.Series, period: int) -> pd.Series:
+    """
+    Wilder's (1978) smoothing: seed with the mean of the first ``period`` valid
+    observations, then ``s[t] = s[t-1] + (x[t] - s[t-1]) / period``.
+    """
+    out = pd.Series(np.nan, index=values.index, dtype=float)
+    valid = np.flatnonzero(values.notna().to_numpy())
+    if len(valid) < period:
+        return out
+    first = valid[0]
+    seed_at = first + period - 1
+    tail = values.iloc[seed_at:].astype(float).copy()
+    tail.iloc[0] = values.iloc[first : seed_at + 1].mean()
+    out.iloc[seed_at:] = tail.ewm(alpha=1.0 / period, adjust=False).mean().to_numpy()
+    return out
+
+
+def true_range(high: pd.Series, low: pd.Series, close: pd.Series) -> pd.Series:
+    """True range; undefined on the first bar, which has no previous close."""
+    prev = close.shift()
+    ranges = pd.concat([high - low, (high - prev).abs(), (low - prev).abs()], axis=1)
+    return ranges.max(axis=1).where(prev.notna())
+
+
+def session_dates(index: pd.DatetimeIndex) -> np.ndarray:
+    """Trading-session date of each bar (US/Eastern for timezone-aware data)."""
+    local = index.tz_convert("America/New_York") if index.tz is not None else index
+    return np.asarray(local.date)
+
+
 class TechnicalIndicators:
     """
     Collection of technical indicators implemented with NumPy vectorization.
@@ -55,13 +85,12 @@ class TechnicalIndicators:
             RSI values (0-100)
         """
         delta = prices.diff()
-        gain = (delta.where(delta > 0, 0)).rolling(window=period).mean()
-        loss = (-delta.where(delta < 0, 0)).rolling(window=period).mean()
+        avg_gain = wilder_smooth(delta.clip(lower=0), period)
+        avg_loss = wilder_smooth((-delta).clip(lower=0), period)
 
-        rs = gain / loss
-        rsi = 100 - (100 / (1 + rs))
-
-        return rsi
+        total = avg_gain + avg_loss
+        # No movement at all is neutral; only gains is 100.
+        return (100 * avg_gain / total).where(total != 0, 50.0)
 
     @staticmethod
     def macd(
@@ -109,7 +138,8 @@ class TechnicalIndicators:
             Tuple of (upper_band, middle_band, lower_band)
         """
         middle = prices.rolling(window=period).mean()
-        std = prices.rolling(window=period).std()
+        # Bollinger's definition uses the population standard deviation.
+        std = prices.rolling(window=period).std(ddof=0)
 
         upper = middle + (std * num_std)
         lower = middle - (std * num_std)
@@ -135,14 +165,7 @@ class TechnicalIndicators:
         Returns:
             ATR values
         """
-        tr1 = high - low
-        tr2 = abs(high - close.shift())
-        tr3 = abs(low - close.shift())
-
-        tr = pd.concat([tr1, tr2, tr3], axis=1).max(axis=1)
-        atr = tr.rolling(window=period).mean()
-
-        return atr
+        return wilder_smooth(true_range(high, low, close), period)
 
     @staticmethod
     def stochastic(
@@ -195,29 +218,22 @@ class TechnicalIndicators:
         Returns:
             ADX values
         """
-        # True Range
-        tr1 = high - low
-        tr2 = abs(high - close.shift())
-        tr3 = abs(low - close.shift())
-        tr = pd.concat([tr1, tr2, tr3], axis=1).max(axis=1)
-
-        # Directional Movement
         up_move = high - high.shift()
         down_move = low.shift() - low
 
-        plus_dm = up_move.where((up_move > down_move) & (up_move > 0), 0)
-        minus_dm = down_move.where((down_move > up_move) & (down_move > 0), 0)
+        plus_dm = up_move.where((up_move > down_move) & (up_move > 0), 0.0)
+        minus_dm = down_move.where((down_move > up_move) & (down_move > 0), 0.0)
+        plus_dm = plus_dm.where(up_move.notna())
+        minus_dm = minus_dm.where(down_move.notna())
 
-        # Smoothed values
-        atr_smooth = tr.rolling(window=period).mean()
-        plus_di = 100 * (plus_dm.rolling(window=period).mean() / atr_smooth)
-        minus_di = 100 * (minus_dm.rolling(window=period).mean() / atr_smooth)
+        atr_smooth = wilder_smooth(true_range(high, low, close), period)
+        plus_di = 100 * wilder_smooth(plus_dm, period) / atr_smooth
+        minus_di = 100 * wilder_smooth(minus_dm, period) / atr_smooth
 
-        # ADX
-        dx = 100 * abs(plus_di - minus_di) / (plus_di + minus_di)
-        adx = dx.rolling(window=period).mean()
-
-        return adx
+        total = plus_di + minus_di
+        dx = (100 * (plus_di - minus_di).abs() / total).where(total != 0, 0.0)
+        dx = dx.where(atr_smooth.notna())
+        return wilder_smooth(dx, period)
 
     @staticmethod
     def vwap(
@@ -227,7 +243,7 @@ class TechnicalIndicators:
         volume: pd.Series,
     ) -> pd.Series:
         """
-        Volume Weighted Average Price.
+        Volume Weighted Average Price, restarted at each trading session.
 
         Args:
             high: High prices
@@ -236,9 +252,11 @@ class TechnicalIndicators:
             volume: Volume
 
         Returns:
-            VWAP values
+            VWAP values (anchored to the first bar if the index has no dates)
         """
         typical_price = (high + low + close) / 3
-        vwap = (typical_price * volume).cumsum() / volume.cumsum()
-
-        return vwap
+        traded = typical_price * volume
+        if isinstance(close.index, pd.DatetimeIndex):
+            day = session_dates(close.index)
+            return traded.groupby(day).cumsum() / volume.groupby(day).cumsum()
+        return traded.cumsum() / volume.cumsum()
