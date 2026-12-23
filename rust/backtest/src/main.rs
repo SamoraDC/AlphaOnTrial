@@ -6,7 +6,7 @@ use backtest::evaluate::{self, Period};
 use backtest::market::Market;
 use backtest::papers::{self, FrenchData};
 use backtest::protocol::Protocol;
-use backtest::provenance::Project;
+use backtest::provenance::{fingerprint, Project};
 use backtest::stats::{basic, bootstrap, overfitting, regression, sharpe};
 use backtest::{report, robustness, validate};
 use serde::Deserialize;
@@ -22,10 +22,11 @@ Usage: quant [--root DIR] COMMAND
   validate [--simulations N] false-discovery rate on data without predictability
   robustness                 nearby parameters and probability of overfitting (after --final)
   targets                    target weights decided at the last session of the data
-  series FILE                write every return series, for the independent implementation
+  series FILE                write return series without estimates, for the independent implementation
   statistics FILE            apply the statistics to the series in a JSON file (for tests)
 
-Final runs need a clean commit and are recorded in data/research/ledger.jsonl.";
+Final runs need a clean commit and a binary built from it. They are recorded in
+data/research/ledger.jsonl before anything is shown.";
 
 struct Arguments {
     root: PathBuf,
@@ -61,7 +62,7 @@ fn main() -> Result<()> {
     project.verify_panels()?;
     let last = args.rest.iter().any(|a| a == "--final");
     match args.command.as_str() {
-        "check" => check(&project),
+        "check" => check(&project, &protocol),
         "papers" => run_papers(&project, &protocol, last),
         "strategies" => run_strategies(&project, &protocol, last),
         "validate" => {
@@ -69,7 +70,7 @@ fn main() -> Result<()> {
                 None => 1000,
                 Some(k) => args.rest.get(k + 1).context("missing number")?.parse()?,
             };
-            let market = Market::load(&project.panels())?;
+            let market = load(&project, &protocol)?;
             let result = validate::calibrate(&market, &protocol, count)?;
             print!("{}", report::calibration(&result));
             project.save("calibration", &result)?;
@@ -86,7 +87,7 @@ fn main() -> Result<()> {
             {
                 bail!("run `quant strategies --final` first: nearby parameters must not influence the choice");
             }
-            let market = Market::load(&project.panels())?;
+            let market = load(&project, &protocol)?;
             let result = robustness::neighbourhoods(&market, &protocol)?;
             print!("{}", report::robustness(&result));
             project.save("robustness", &result)?;
@@ -102,9 +103,14 @@ fn main() -> Result<()> {
     }
 }
 
-fn check(project: &Project) -> Result<()> {
+/// The ETF history that the protocol evaluates.
+fn load(project: &Project, protocol: &Protocol) -> Result<Market> {
+    Market::load(&project.panels(), Some(protocol.data.etf_end))
+}
+
+fn check(project: &Project, protocol: &Protocol) -> Result<()> {
     println!("{} panels match the manifest", project.verify_panels()?);
-    let market = Market::load(&project.panels())?;
+    let market = load(project, protocol)?;
     let (unexpected, closed) = project.calendar_exceptions(&market);
     println!(
         "{} sessions, {} ETFs, {} to {}",
@@ -122,59 +128,71 @@ fn check(project: &Project) -> Result<()> {
 }
 
 fn run_papers(project: &Project, protocol: &Protocol, last: bool) -> Result<()> {
-    let commit = if last {
-        Some(project.require_committed()?)
-    } else {
-        None
-    };
+    let commit = last.then(|| project.require_committed()).transpose()?;
     let data = FrenchData::load(&project.panels())?;
-    let results = papers::evaluate(&data, protocol, last)?;
-    print!("{}", report::papers(&results, last));
-    if let Some(commit) = commit {
-        let summary: Map<String, Value> = results
-            .iter()
-            .map(|r| {
-                let after = r.after_sample.as_ref().map(|w| w.test);
-                let value = json!({"estimate": after.map(|t| t.estimate), "t": after.map(|t| t.t), "survives": r.survives});
-                (r.id.clone(), value)
-            })
-            .collect();
-        project.save("papers", &results)?;
-        let run = project.log("papers --final", &commit, summary.into())?;
-        println!("\nRecorded as run {run} in data/research/ledger.jsonl");
-    }
+    let mut results = papers::evaluate(&data, protocol, last)?;
+    let Some(commit) = commit else {
+        project.save("papers_in_sample", &results)?;
+        print!("{}", report::papers(&results));
+        return Ok(());
+    };
+    let after = results
+        .iter()
+        .filter_map(|r| Some((&r.id[..], r.after_sample.as_ref()?)));
+    let print = fingerprint(after.flat_map(|(id, w)| [(id, w.test), (id, w.tradable)]));
+    let rounds = project.rounds("papers --final", &print)?;
+    papers::decide(&mut results, protocol, rounds)?;
+    let summary: Map<String, Value> = results
+        .iter()
+        .map(|r| {
+            let after = r.after_sample.as_ref();
+            let value = json!({
+                "effect": after.map(|w| w.test.estimate),
+                "tradable": after.map(|w| w.tradable.estimate),
+                "verdict": r.verdict,
+            });
+            (r.id.clone(), value)
+        })
+        .collect();
+    let run = project.log("papers --final", &commit, &print, summary.into())?;
+    project.save("papers", &results)?;
+    print!("{}", report::papers(&results));
+    println!("\nRecorded as run {run} in data/research/ledger.jsonl");
     Ok(())
 }
 
 fn run_strategies(project: &Project, protocol: &Protocol, last: bool) -> Result<()> {
-    let market = Market::load(&project.panels())?;
     if !last {
+        let market = load(project, protocol)?;
         let results = evaluate::evaluate(&market, protocol, Period::InSample)?;
-        println!(
-            "In-sample period only (dates the paper already covered). Use --final for the rest."
-        );
+        project.save("strategies_in_sample", &results)?;
+        println!("Only dates that the papers already covered. Use --final for the rest.");
         print!("{}", report::strategies(&results));
         return Ok(());
     }
     let commit = project.require_committed()?;
-    let results = evaluate::evaluate(&market, protocol, Period::OutOfSample)?;
-    print!("{}", report::strategies(&results));
+    let market = load(project, protocol)?;
+    let mut results = evaluate::evaluate(&market, protocol, Period::OutOfSample)?;
+    let print = fingerprint(results.iter().map(|r| (&r.id[..], r.test)));
+    let rounds = project.rounds("strategies --final", &print)?;
+    evaluate::decide(&mut results, protocol, rounds)?;
     let summary: Map<String, Value> = results
         .iter()
         .map(|r| {
-            let value =
-                json!({"net_sharpe": r.net.sharpe, "holm_p": r.holm_p, "approved": r.approved});
+            let value = json!({"net_sharpe": r.net.sharpe, "verdict": r.verdict});
             (r.id.clone(), value)
         })
         .collect();
+    let run = project.log("strategies --final", &commit, &print, summary.into())?;
     project.save("strategies", &results)?;
-    let run = project.log("strategies --final", &commit, summary.into())?;
+    print!("{}", report::strategies(&results));
     println!("\nRecorded as run {run} in data/research/ledger.jsonl");
     Ok(())
 }
 
 fn targets(project: &Project, protocol: &Protocol) -> Result<()> {
-    let market = Market::load(&project.panels())?;
+    // Decisions for tomorrow need every session there is, not only the evaluated ones.
+    let market = Market::load(&project.panels(), None)?;
     println!(
         "Research output, not advice: only strategies marked APPROVED passed the protocol.\nData up to {}",
         market.dates()[market.sessions() - 1]
@@ -204,10 +222,10 @@ fn targets(project: &Project, protocol: &Protocol) -> Result<()> {
     Ok(())
 }
 
-/// Raw series only, no performance: the independent implementation is compared
-/// on these without anyone seeing an out-of-sample result.
+/// Series only, without a single estimate: the independent implementation is
+/// compared on these before anyone sees an out-of-sample result.
 fn series(project: &Project, protocol: &Protocol, file: &str) -> Result<()> {
-    let market = Market::load(&project.panels())?;
+    let market = load(project, protocol)?;
     let mut out = Map::new();
     let dates: Vec<String> = market.dates().iter().map(|d| d.to_string()).collect();
     out.insert("dates".into(), json!(dates));
@@ -226,6 +244,7 @@ fn series(project: &Project, protocol: &Protocol, file: &str) -> Result<()> {
                 "gross": runs.gross.returns,
                 "net": runs.net.returns,
                 "stressed": runs.stressed.returns,
+                "expensive_borrow": runs.expensive_borrow.returns,
                 "benchmark_gross": runs.benchmark_gross.map(|r| r.returns),
                 "benchmark_net": runs.benchmark_net.map(|r| r.returns),
                 "decisions": decisions,
@@ -233,10 +252,7 @@ fn series(project: &Project, protocol: &Protocol, file: &str) -> Result<()> {
         );
     }
     let data = FrenchData::load(&project.panels())?;
-    out.insert(
-        "papers".into(),
-        json!(papers::evaluate(&data, protocol, true)?),
-    );
+    out.insert("papers".into(), papers::computed_series(&data, protocol)?);
     std::fs::write(file, serde_json::to_string(&out)?)?;
     println!("wrote {file}");
     Ok(())
@@ -257,7 +273,7 @@ struct Sample {
 /// statsmodels, scipy and arch.
 fn statistics(file: &str) -> Result<()> {
     let x: Sample = serde_json::from_str(&std::fs::read_to_string(file)?)?;
-    let sharpes: Vec<f64> = x.trials.iter().map(|t| sharpe::sharpe(t)).collect();
+    let trials = x.trials.len();
     let (skewness, kurtosis) = basic::skewness_kurtosis(&x.a);
     let interval = bootstrap::interval(
         &x.a,
@@ -277,12 +293,12 @@ fn statistics(file: &str) -> Result<()> {
             "sharpe": sharpe::sharpe_test(&x.a),
             "sharpe_difference": sharpe::sharpe_difference_test(&x.a, &x.b),
             "regression": regression::regress(&x.a, &x.b),
-            "holm": basic::holm(&x.p_values),
+            "holm": basic::holm(&x.p_values, 1),
             "max_drawdown": basic::max_drawdown(&x.a),
             "annual_growth": basic::annual_growth(&x.a, 252.0),
             "probabilistic_sharpe": sharpe::probabilistic_sharpe(&x.a, 0.01),
-            "expected_maximum_sharpe": sharpe::expected_maximum_sharpe(1.0, x.trials.len()),
-            "deflated_sharpe": sharpe::deflated_sharpe(&x.a, &sharpes),
+            "expected_maximum": sharpe::expected_maximum(trials),
+            "deflated_sharpe": sharpe::deflated_sharpe(&x.a, trials),
             "minimum_track_record": sharpe::minimum_track_record(&x.a, 0.05),
             "bootstrap_interval": interval,
             "overfitting": overfitting::overfitting_probability(&x.trials, x.blocks),
