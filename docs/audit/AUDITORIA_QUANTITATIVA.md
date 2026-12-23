@@ -96,6 +96,9 @@ divulgados então saíram do motor com defeito.
 | "Paper" fingia que a ordem tinha sido executada | Desempenho simulado falso (medido) | Agora é `dry_run`: nada é enviado e nada é dado como executado | `dry_run_sends_nothing_and_is_never_filled` |
 | Credenciais apareciam ao imprimir a configuração | Vazamento em log (medido) | Ocultas | `credentials_never_appear_in_debug_or_json` |
 
+Os testes da trava de dinheiro real (`tests/unit/test_router_security.rs`) existiam, mas não estavam declarados e nunca
+tinham rodado. Agora rodam.
+
 ### 3.3 Sinais, dados de mercado e banco
 
 | Defeito | Efeito | Correção | Teste |
@@ -110,6 +113,16 @@ divulgados então saíram do motor com defeito.
 
 O workspace também não compilava no Rust atual (`ethnum` 1.5.2). As latências anunciadas no README não tinham medição que
 as sustentasse, e o texto descrevia partes que não existem (inferência ONNX, memória compartilhada). Tudo isso saiu.
+
+### 3.4 Integração contínua
+
+Os dois workflows do GitHub sempre falhavam: rodavam `cargo` em uma pasta sem projeto e testes que chamavam APIs
+inexistentes. Agora verificam formatação, `clippy` sem avisos e testes no Rust, a suíte Python, a comparação entre as duas
+linguagens e a presença de credenciais. O detector de credenciais foi conferido contra os arquivos antigos: ele acusa os
+sete documentos em que a chave da Alpaca estava publicada.
+
+Um dos workflows publicaria imagens Docker a cada push assim que os testes passassem. A publicação agora exige iniciar o
+workflow à mão e marcar uma opção.
 
 ## 4. O novo núcleo de pesquisa
 
@@ -262,7 +275,9 @@ O que isso mostra:
 4. **Ordens simuladas na Alpaca.** `paper_trading: true` agora não envia nada. Enviar ordens de papel exige uma decisão.
 5. **Circuit breaker.** Depois de disparar, ele ainda deixa passar ordens que reduzem risco.
 6. **Estratégia antiga de momentum.** Compra com 3 de 5 condições, então pode comprar com RSI perto de 10. Mantida assim.
-7. **Arquivos sem uso**, não apagados:
+7. **Docker.** O `docker/Dockerfile` não constrói: espera o projeto Rust na raiz e nomes de programas que não existem.
+8. **Estilo do código Python antigo.** `black`, `flake8` e `mypy` apontam centenas de problemas nele e ficaram fora do CI.
+9. **Arquivos sem uso**, não apagados:
    - Python: `tests/test_alpaca_quick.py` (contata a corretora ao ser importado), `src/utils/market_regime.py.week3`,
      `scripts/verify_mean_reversion_disabled.py`, `tests/pytest.ini`, `tests/unit/test_race_condition_simple.py`,
      `tests/unit/python/test_models.py`, `tests/observability/test_logging.py`, `tests/observability/test_databases.py` e
