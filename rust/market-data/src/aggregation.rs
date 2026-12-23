@@ -1,5 +1,5 @@
-use common::types::{Bar, Price, Quantity, Symbol, Trade};
 use chrono::{DateTime, Duration, Utc};
+use common::types::{Bar, Price, Quantity, Symbol, Trade};
 use std::collections::HashMap;
 
 /// Time window for bar aggregation
@@ -39,7 +39,8 @@ impl TimeWindow {
         let duration = self.duration();
         let seconds = duration.num_seconds();
         let ts_seconds = timestamp.timestamp();
-        let floored = (ts_seconds / seconds) * seconds;
+        // Euclidean division also floors timestamps before 1970.
+        let floored = ts_seconds.div_euclid(seconds) * seconds;
         DateTime::from_timestamp(floored, 0).unwrap_or(timestamp)
     }
 }
@@ -56,6 +57,9 @@ struct BarAccumulator {
     close: Price,
     volume: Quantity,
     trade_count: u64,
+    /// Event times of the open and close: trades can arrive out of order.
+    first_trade: DateTime<Utc>,
+    last_trade: DateTime<Utc>,
 }
 
 impl BarAccumulator {
@@ -72,19 +76,22 @@ impl BarAccumulator {
             close: Price(0.0),
             volume: Quantity(0.0),
             trade_count: 0,
+            first_trade: timestamp,
+            last_trade: timestamp,
         }
     }
 
     fn update(&mut self, trade: &Trade) {
-        // Set open price on first trade
-        if self.open.is_none() {
+        if self.open.is_none() || trade.timestamp < self.first_trade {
             self.open = Some(trade.price);
+            self.first_trade = trade.timestamp;
         }
-
-        // Update OHLC
+        if self.trade_count == 0 || trade.timestamp >= self.last_trade {
+            self.close = trade.price;
+            self.last_trade = trade.timestamp;
+        }
         self.high = Price(self.high.0.max(trade.price.0));
         self.low = Price(self.low.0.min(trade.price.0));
-        self.close = trade.price;
 
         // Update volume
         self.volume = Quantity(self.volume.0 + trade.quantity.0);
@@ -113,6 +120,9 @@ impl BarAccumulator {
 pub struct BarAggregator {
     accumulators: HashMap<(String, TimeWindow), BarAccumulator>,
     windows: Vec<TimeWindow>,
+    /// Start of the newest bar already emitted by `flush`, per key.
+    flushed: HashMap<(String, TimeWindow), DateTime<Utc>>,
+    late_trades: u64,
 }
 
 impl BarAggregator {
@@ -120,40 +130,58 @@ impl BarAggregator {
         Self {
             accumulators: HashMap::new(),
             windows,
+            flushed: HashMap::new(),
+            late_trades: 0,
         }
     }
 
-    /// Process a trade and emit completed bars
+    /// Process a trade and emit completed bars.
+    ///
+    /// A trade for a window that is already closed is dropped and counted:
+    /// reopening it would publish a second, different bar for the same period.
     pub fn process_trade(&mut self, trade: &Trade) -> Vec<Bar> {
         let mut completed_bars = Vec::new();
+        let (price, quantity) = (trade.price.0, trade.quantity.0);
+        if !(price.is_finite() && price > 0.0 && quantity.is_finite() && quantity >= 0.0) {
+            tracing::warn!("{}: ignored invalid trade {}", trade.symbol, trade.trade_id);
+            return completed_bars;
+        }
 
         for &window in &self.windows {
             let key = (trade.symbol.0.clone(), window);
-
-            // Get or create accumulator
-            let accumulator = self
+            let start = window.floor_timestamp(trade.timestamp);
+            let closed = self.flushed.get(&key).is_some_and(|last| start <= *last);
+            let older = self
                 .accumulators
-                .entry(key.clone())
-                .or_insert_with(|| {
-                    BarAccumulator::new(trade.symbol.clone(), window, trade.timestamp)
-                });
+                .get(&key)
+                .is_some_and(|current| start < current.window_start);
+            if closed || older {
+                self.late_trades += 1;
+                continue;
+            }
 
-            // Check if trade is in current window
+            let accumulator = self.accumulators.entry(key).or_insert_with(|| {
+                BarAccumulator::new(trade.symbol.clone(), window, trade.timestamp)
+            });
+
+            // A trade in a newer window completes the current bar.
             if !accumulator.is_in_window(trade.timestamp) {
-                // Complete the current bar
                 if let Some(bar) = accumulator.to_bar() {
                     completed_bars.push(bar);
                 }
-
-                // Start new accumulator for new window
                 *accumulator = BarAccumulator::new(trade.symbol.clone(), window, trade.timestamp);
             }
 
-            // Update accumulator
             accumulator.update(trade);
         }
 
         completed_bars
+    }
+
+    /// Trades dropped because their window had already closed (one count per
+    /// time window).
+    pub fn late_trades(&self) -> u64 {
+        self.late_trades
     }
 
     /// Get current (incomplete) bar for a symbol and window
@@ -166,13 +194,12 @@ impl BarAggregator {
     pub fn flush(&mut self) -> Vec<Bar> {
         let mut completed_bars = Vec::new();
 
-        for accumulator in self.accumulators.values() {
+        for (key, accumulator) in self.accumulators.drain() {
             if let Some(bar) = accumulator.to_bar() {
                 completed_bars.push(bar);
+                self.flushed.insert(key, accumulator.window_start);
             }
         }
-
-        self.accumulators.clear();
 
         completed_bars
     }
@@ -258,5 +285,72 @@ impl MicrostructureFeatures {
             mid_price,
             vwap,
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use common::types::Side;
+
+    fn trade(second: i64, price: f64) -> Trade {
+        Trade {
+            symbol: Symbol("AAPL".to_string()),
+            price: Price(price),
+            quantity: Quantity(1.0),
+            side: Side::Bid,
+            timestamp: DateTime::from_timestamp(second, 0).unwrap_or_default(),
+            trade_id: second.to_string(),
+        }
+    }
+
+    fn minute_bars() -> BarAggregator {
+        BarAggregator::new(vec![TimeWindow::Minutes1])
+    }
+
+    #[test]
+    fn late_trade_does_not_close_the_current_bar() {
+        let mut aggregator = minute_bars();
+        aggregator.process_trade(&trade(120, 10.0));
+        assert!(aggregator.process_trade(&trade(30, 99.0)).is_empty());
+        assert_eq!(aggregator.late_trades(), 1);
+
+        let bars = aggregator.process_trade(&trade(180, 11.0));
+        assert_eq!(bars.len(), 1);
+        assert_eq!(bars[0].timestamp.timestamp(), 120);
+        assert_eq!((bars[0].high.0, bars[0].volume.0), (10.0, 1.0));
+    }
+
+    #[test]
+    fn open_and_close_follow_event_time_not_arrival_order() {
+        let mut aggregator = minute_bars();
+        aggregator.process_trade(&trade(150, 10.0));
+        aggregator.process_trade(&trade(130, 9.0));
+        let bar = aggregator.get_current_bar("AAPL", TimeWindow::Minutes1);
+        assert!(matches!(bar, Some(b) if (b.open.0, b.close.0) == (9.0, 10.0)));
+    }
+
+    #[test]
+    fn flushed_window_is_not_emitted_twice() {
+        let mut aggregator = minute_bars();
+        aggregator.process_trade(&trade(120, 10.0));
+        assert_eq!(aggregator.flush().len(), 1);
+        aggregator.process_trade(&trade(125, 12.0));
+        assert!(aggregator.flush().is_empty());
+    }
+
+    #[test]
+    fn invalid_trades_are_ignored() {
+        let mut aggregator = minute_bars();
+        aggregator.process_trade(&trade(120, f64::NAN));
+        aggregator.process_trade(&trade(121, -1.0));
+        assert!(aggregator.flush().is_empty());
+    }
+
+    #[test]
+    fn timestamps_before_1970_floor_downwards() {
+        let stamp = trade(-30, 1.0).timestamp;
+        let floored = TimeWindow::Minutes1.floor_timestamp(stamp);
+        assert_eq!(floored.timestamp(), -60);
     }
 }
