@@ -89,6 +89,9 @@ class OrderBookImbalanceStrategy(Strategy):
         threshold = self.get_parameter('imbalance_threshold', 0.6)
         holding_period = self.get_parameter('holding_period', 5)
 
+        # Each call replays the whole history, so no state may carry over
+        self.entry_bars.pop(symbol, None)
+
         for i in range(len(data)):
             current_time = data.index[i]
             current_price = data.iloc[i]['close']
