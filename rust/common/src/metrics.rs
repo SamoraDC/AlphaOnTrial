@@ -50,18 +50,18 @@ pub fn start_metrics_server(config: MetricsConfig) -> Result<JoinHandle<()>, any
         .map_err(|e| anyhow::anyhow!("Invalid metrics address: {}", e))?;
 
     info!("Starting metrics server on {}", addr);
+    PROCESS_START.get_or_init(unix_seconds);
+
+    // Bind before spawning so that a busy port is reported to the caller.
+    let std_listener = std::net::TcpListener::bind(addr)
+        .map_err(|e| anyhow::anyhow!("Failed to bind metrics server to {}: {}", addr, e))?;
+    std_listener.set_nonblocking(true)?;
+    let listener = tokio::net::TcpListener::from_std(std_listener)?;
 
     let app = Router::new().route("/metrics", get(metrics_handler));
 
     let handle = tokio::spawn(async move {
-        match axum::serve(
-            tokio::net::TcpListener::bind(&addr).await.unwrap_or_else(|e| {
-                panic!("Failed to bind metrics server to {}: {}", addr, e)
-            }),
-            app,
-        )
-        .await
-        {
+        match axum::serve(listener, app).await {
             Ok(_) => info!("Metrics server stopped gracefully"),
             Err(e) => error!("Metrics server error: {}", e),
         }
@@ -69,6 +69,15 @@ pub fn start_metrics_server(config: MetricsConfig) -> Result<JoinHandle<()>, any
 
     info!("Metrics server started successfully on {}", addr);
     Ok(handle)
+}
+
+static PROCESS_START: std::sync::OnceLock<u64> = std::sync::OnceLock::new();
+
+fn unix_seconds() -> u64 {
+    std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_secs())
+        .unwrap_or(0)
 }
 
 /// Metrics endpoint handler
@@ -82,10 +91,7 @@ async fn metrics_handler() -> String {
     output.push_str("# TYPE process_start_time_seconds gauge\n");
     output.push_str(&format!(
         "process_start_time_seconds {}\n",
-        std::time::SystemTime::now()
-            .duration_since(std::time::UNIX_EPOCH)
-            .map(|d| d.as_secs())
-            .unwrap_or(0)
+        PROCESS_START.get_or_init(unix_seconds)
     ));
 
     output.push('\n');
@@ -139,7 +145,8 @@ pub mod market_data {
     /// Record price update
     pub fn record_price_update(symbol: &str, price: f64, volume: f64) {
         gauge!("market_data_price", "symbol" => symbol.to_string()).set(price);
-        counter!("market_data_volume_total", "symbol" => symbol.to_string()).increment(volume as u64);
+        counter!("market_data_volume_total", "symbol" => symbol.to_string())
+            .increment(volume as u64);
     }
 }
 
@@ -282,6 +289,22 @@ pub mod risk {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[tokio::test]
+    async fn busy_port_is_reported_to_the_caller() {
+        let taken = std::net::TcpListener::bind("127.0.0.1:0");
+        let port = taken
+            .as_ref()
+            .ok()
+            .and_then(|l| l.local_addr().ok())
+            .map_or(0, |a| a.port());
+        assert_ne!(port, 0);
+        let config = MetricsConfig {
+            port,
+            host: "127.0.0.1".to_string(),
+        };
+        assert!(start_metrics_server(config).is_err());
+    }
 
     #[test]
     fn test_metrics_config_creation() {
