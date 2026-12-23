@@ -43,7 +43,7 @@ def main():
     print(f'Return Statistics:')
     print(f'  Mean daily return: {df["returns"].mean():.4%}')
     print(f'  Std daily return: {df["returns"].std():.4%}')
-    print(f'  Annualized Sharpe: {(df["returns"].mean() / df["returns"].std()) * np.sqrt(252):.2f}')
+    print(f'  Annualized Sharpe (buy and hold, gross, zero risk-free rate): {(df["returns"].mean() / df["returns"].std()) * np.sqrt(252):.2f}')
     print(f'  Max daily gain: {df["returns"].max():.2%}')
     print(f'  Max daily loss: {df["returns"].min():.2%}\n')
 
