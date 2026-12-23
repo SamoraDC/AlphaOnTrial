@@ -67,7 +67,7 @@ def test_rsi_fix_momentum_strategy():
     )
 
     # Generate signals
-    signals = strategy.generate_signals(data)
+    signals = strategy.generate_signals(data, latest_only=False)
 
     # Count entry signals (LONG/SHORT)
     from src.strategies.base import SignalType
@@ -106,7 +106,7 @@ def test_rsi_fix_simplified_strategy():
     )
 
     # Generate signals
-    signals = strategy.generate_signals(data)
+    signals = strategy.generate_signals(data, latest_only=False)
 
     # Count entry signals
     from src.strategies.base import SignalType
