@@ -19,6 +19,8 @@ impl Schema {
     /// Create trading_metrics table
     ///
     /// Stores time-series metrics for market data, strategy performance, execution, and system metrics.
+    /// There is no primary key: `symbol` is optional (key columns cannot be NULL) and
+    /// several samples may share a timestamp.
     fn create_metrics_table(conn: &Connection) -> Result<()> {
         conn.execute_batch(
             "CREATE TABLE IF NOT EXISTS trading_metrics (
@@ -26,8 +28,7 @@ impl Schema {
                 metric_name VARCHAR NOT NULL,
                 value DOUBLE NOT NULL,
                 symbol VARCHAR,
-                labels JSON,
-                PRIMARY KEY (timestamp, metric_name, symbol)
+                labels JSON
             )",
         )?;
 
@@ -83,7 +84,7 @@ impl Schema {
         conn.execute_batch(
             "CREATE INDEX IF NOT EXISTS idx_metrics_timestamp ON trading_metrics(timestamp DESC);
             CREATE INDEX IF NOT EXISTS idx_metrics_name_symbol ON trading_metrics(metric_name, symbol);
-            CREATE INDEX IF NOT EXISTS idx_metrics_symbol ON trading_metrics(symbol) WHERE symbol IS NOT NULL;",
+            CREATE INDEX IF NOT EXISTS idx_metrics_symbol ON trading_metrics(symbol);",
         )?;
 
         // Candles indexes
