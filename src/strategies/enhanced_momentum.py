@@ -1,7 +1,7 @@
 """
 Enhanced Momentum Strategy with Multi-Indicator Confirmation and Risk Management
 
-This professional-grade quantitative momentum strategy implements:
+This momentum strategy implements:
 - Multi-indicator signal confirmation (RSI + MACD + EMA trend)
 - Advanced risk management with position sizing
 - Stop-loss and take-profit mechanisms
@@ -74,10 +74,10 @@ class RiskParameters:
 @dataclass
 class IndicatorThresholds:
     """
-    Optimized indicator thresholds based on empirical analysis
+    Indicator thresholds.
 
-    These values are derived from backtesting and statistical analysis
-    to maximize risk-adjusted returns while minimizing false signals.
+    These are conventional textbook values. They have not been validated out of
+    sample and no performance is claimed for them.
     """
     # RSI thresholds
     rsi_period: int = 14
@@ -166,10 +166,10 @@ class TradeRationale:
 
 class EnhancedMomentumStrategy(Strategy):
     """
-    Professional-grade momentum strategy with multi-indicator confirmation.
+    Momentum strategy with multi-indicator confirmation.
 
     This strategy combines multiple technical indicators with strict risk management
-    to generate high-quality trading signals with favorable risk-adjusted returns.
+    to filter trading signals.
 
     Signal Generation Logic:
         1. Calculate all technical indicators (RSI, MACD, EMA, ATR, Volume)
@@ -680,6 +680,14 @@ class EnhancedMomentumStrategy(Strategy):
             elif rsi_signal == SignalType.SHORT or macd_signal == SignalType.SHORT:
                 final_signal_type = SignalType.SHORT
             else:
+                continue
+
+            # The trend filter applies to the final direction, whichever
+            # indicator produced it
+            if self.enable_trend_filter and (
+                (final_signal_type == SignalType.LONG and trend_direction == "bearish")
+                or (final_signal_type == SignalType.SHORT and trend_direction == "bullish")
+            ):
                 continue
 
             # Calculate risk metrics
