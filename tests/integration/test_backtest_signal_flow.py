@@ -465,13 +465,9 @@ class TestSignalExecutionBottlenecks:
             strength=0.8,
         )
 
-        orders = portfolio_handler.generate_orders(signal)
-
-        logger.info(f"Position sizer test: {len(orders)} orders with $10 target position")
-
-        # This might generate 0 orders if position size rounds to 0
-        if len(orders) == 0:
-            logger.warning("⚠️ Position sizer returned 0 shares - potential bottleneck!")
+        # $10 buys no whole share at $200, so there must be no order
+        assert portfolio_handler.generate_orders(signal) == []
+        assert portfolio_handler.reserved_cash == 0.0
 
 
 if __name__ == '__main__':
