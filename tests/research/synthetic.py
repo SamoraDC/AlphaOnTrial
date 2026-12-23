@@ -114,6 +114,7 @@ def create(root: Path, seed: int = 5) -> Path:
         frame.to_csv(path, index_label="date", date_format="%Y-%m-%d", float_format="%.17g")
         hashes[name] = {"sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
     (panels.parent / "manifest.json").write_text(json.dumps({"panels": hashes}))
+    (panels.parent / "ledger.jsonl").touch()
     shutil.copytree(ROOT / "config" / "research", root / "config" / "research")
     shutil.copytree(ROOT / "rust" / "backtest", root / "rust" / "backtest")
     for name in ("Cargo.toml", "Cargo.lock"):
