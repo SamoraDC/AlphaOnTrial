@@ -7,3 +7,8 @@ This package contains comprehensive tests for both Python and Rust components:
 - Property-based tests: Invariant validation
 - Performance tests: Benchmarking and profiling
 """
+
+import sys
+
+# Imported before conftest.py and the tests: a test run writes no __pycache__
+sys.dont_write_bytecode = True
