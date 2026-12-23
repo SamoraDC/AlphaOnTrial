@@ -113,7 +113,7 @@ class TestImmediateStopLossExit:
         data.loc[data.index[33], 'close'] = 97.80  # -2.2% loss
 
         # Generate signals with stop-loss trigger
-        exit_signals = strategy.generate_signals(data.iloc[30:35])
+        exit_signals = strategy.generate_signals(data.iloc[:34])
 
         # Find EXIT signals
         exit_exits = [s for s in exit_signals if s.signal_type == SignalType.EXIT]
@@ -179,7 +179,7 @@ class TestImmediateStopLossExit:
         data.loc[data.index[33], 'close'] = 103.20
 
         # Try to exit early (should be blocked)
-        early_signals = strategy.generate_signals(data.iloc[30:35])
+        early_signals = strategy.generate_signals(data.iloc[:34])
         early_exits = [s for s in early_signals if s.signal_type == SignalType.EXIT]
 
         assert len(early_exits) == 0, \
@@ -189,7 +189,7 @@ class TestImmediateStopLossExit:
         data.loc[data.index[40], 'close'] = 103.20
 
         # Should trigger take-profit now
-        late_signals = strategy.generate_signals(data.iloc[30:42])
+        late_signals = strategy.generate_signals(data.iloc[:41])
         late_exits = [s for s in late_signals if s.signal_type == SignalType.EXIT]
 
         assert len(late_exits) > 0, \
@@ -247,12 +247,12 @@ class TestImmediateStopLossExit:
         data.loc[data.index[33], 'close'] = 102.0
 
         # Update highest price
-        signals = strategy.generate_signals(data.iloc[30:34])
+        signals = strategy.generate_signals(data.iloc[:34])
 
         # Price drops to trigger trailing stop at bar 35
         data.loc[data.index[35], 'close'] = 100.47  # 1.5% below peak ($102 * 0.985)
 
-        trailing_signals = strategy.generate_signals(data.iloc[30:37])
+        trailing_signals = strategy.generate_signals(data.iloc[:36])
         trailing_exits = [s for s in trailing_signals if s.signal_type == SignalType.EXIT]
 
         assert len(trailing_exits) > 0, \
@@ -298,7 +298,7 @@ class TestImmediateStopLossExit:
         # Simulate catastrophic drop to -5.2%
         data.loc[data.index[32], 'close'] = 94.80  # -5.2% loss after just 2 bars
 
-        catastrophic_signals = strategy.generate_signals(data.iloc[30:34])
+        catastrophic_signals = strategy.generate_signals(data.iloc[:34])
         catastrophic_exits = [s for s in catastrophic_signals if s.signal_type == SignalType.EXIT]
 
         assert len(catastrophic_exits) > 0, \
@@ -346,7 +346,7 @@ class TestImmediateStopLossExit:
         # Price drops to -2.2%
         data.loc[data.index[33], 'close'] = 97.80
 
-        exit_signals = strategy.generate_signals(data.iloc[30:35])
+        exit_signals = strategy.generate_signals(data.iloc[:34])
         exits = [s for s in exit_signals if s.signal_type == SignalType.EXIT]
 
         assert len(exits) > 0, \
