@@ -35,7 +35,13 @@ common = { path = "../common" }
 
 [dev-dependencies]
 mockall.workspace = true
+tempfile = "3"
+tracing-subscriber.workspace = true
 tokio = { workspace = true, features = ["test-util"] }
+
+[[example]]
+name = "migration_example"
+required-features = ["migration-tools"]
 
 [features]
 default = []
