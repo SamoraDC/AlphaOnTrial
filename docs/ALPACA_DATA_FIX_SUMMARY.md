@@ -58,8 +58,8 @@ from alpaca.trading.client import TradingClient
 from alpaca.data.historical import StockHistoricalDataClient
 
 # Paper trading credentials
-API_KEY = "REMOVED"
-SECRET_KEY = "REMOVED"
+API_KEY = "YOUR_ALPACA_API_KEY"
+SECRET_KEY = "YOUR_ALPACA_SECRET_KEY"
 
 # Initialize clients
 trading_client = TradingClient(API_KEY, SECRET_KEY, paper=True)
@@ -398,7 +398,7 @@ dos2unix .env 2>/dev/null || sed -i 's/\r$//' .env
 
 # 2. Check credentials are set
 source .env
-echo $ALPACA_API_KEY  # Should show REMOVED
+echo $ALPACA_API_KEY  # Should show YOUR_ALPACA_API_KEY
 
 # 3. Test connection
 bash -c "source activate_env.sh && set -a && source .env && set +a && python tests/test_alpaca_quick.py"
