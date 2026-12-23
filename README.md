@@ -121,9 +121,10 @@ short sales. Extra runs double every cost and make all borrowing expensive.
 **Many tests, one error rate.** Holm correction inside each family, a deflated Sharpe ratio, standard errors that allow
 for autocorrelation, and the power of every test beside its verdict: with little power, "not shown" says little.
 
-**Checked by others.** The statistics match `statsmodels`, `scipy`, `arch` or a brute-force count. The independent
-Python implementation agrees on every return, statistic and verdict. Bugs are injected on purpose to see whether the
-tests notice.
+**Checked twice.** The statistics match `statsmodels`, `scipy`, `arch` or a brute-force count. The Python
+implementation, written from the conventions without reading the Rust code, agrees on every return, statistic and
+verdict. Bugs are injected on purpose to see whether the tests notice. The second implementation and the two
+adversarial reviews are the work of separate AI agents; no person outside the project has reviewed it yet.
 
 **Survivorship.** The paper replications use portfolios of all US stocks since 1926, delisted ones included. The ETF
 list contains only funds that exist today, which is a limitation.
