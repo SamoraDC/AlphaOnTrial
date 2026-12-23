@@ -18,4 +18,8 @@ if os.environ.get("RUN_EXTERNAL_TESTS") != "1":
         "test_alpaca_api_limits.py",  # calls the Alpaca API
         "integration/test_autonomous_system.py",  # runs scripts/autonomous_trading_system.sh
         "integration/test_observability_integration.py",  # scrapes live local services
+        "observability/test_api.py",  # starts a server on port 8000
+        "observability/test_integration.py",  # starts servers and websockets
+        "observability/test_performance.py",  # needs the running services
+        "observability/test_startup.py",  # runs the start script against live services
     ]
