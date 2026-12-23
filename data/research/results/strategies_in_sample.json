@@ -1,0 +1,221 @@
+[
+  {
+    "id": "trend",
+    "rule": "Long ETFs with a positive 12-month excess return, short the others, each sized to 40 percent volatility divided by the number of ETFs",
+    "citation": "Moskowitz, Ooi and Pedersen (2012), JFE 104",
+    "hypothesis": "mean_excess_positive",
+    "benchmark": null,
+    "from": "2005-12-01",
+    "to": "2009-12-31",
+    "sessions": 1028,
+    "gross": {
+      "annual_return": 0.08040760486578953,
+      "annual_excess": 0.06101184079849919,
+      "volatility": 0.14718845004679135,
+      "sharpe": 0.4145151387836713,
+      "max_drawdown": -0.2396613402532709
+    },
+    "net": {
+      "annual_return": 0.03002537343776801,
+      "annual_excess": 0.013288076272472268,
+      "volatility": 0.14748221117941565,
+      "sharpe": 0.09009951889253279,
+      "max_drawdown": -0.25368837375146835
+    },
+    "stressed": {
+      "annual_return": 0.004533399697627739,
+      "annual_excess": -0.011740030777072344,
+      "volatility": 0.14770522549229126,
+      "sharpe": -0.07948283981114167,
+      "max_drawdown": -0.27089970893773874
+    },
+    "expensive_borrow": {
+      "annual_return": 0.013701332977782872,
+      "annual_excess": -0.002674549205220973,
+      "volatility": 0.14758171567501646,
+      "sharpe": -0.018122497038254297,
+      "max_drawdown": -0.2596660940701452
+    },
+    "benchmark_net": null,
+    "sharpe_interval": [
+      -0.8152806313102993,
+      0.9163550416424324
+    ],
+    "test": {
+      "estimate": 0.00005273046139869948,
+      "std_error": 0.00027312811651638224,
+      "t": 0.19306127128635145,
+      "p_one_sided": 0.42345549151826356,
+      "n": 1028
+    },
+    "gross_test": {
+      "estimate": 0.00024211047935912376,
+      "std_error": 0.00027206174739316963,
+      "t": 0.8899100357877147,
+      "p_one_sided": 0.18675709736209228,
+      "n": 1028
+    },
+    "verdict": null,
+    "years_needed": 333.23188798472995,
+    "market_beta": -0.2910982510771001,
+    "market_alpha_year": {
+      "estimate": 0.01315164924283191,
+      "std_error": 0.060624718549435457,
+      "t": 0.21693542761947188,
+      "p_one_sided": 0.4141293338613842,
+      "n": 1028
+    },
+    "turnover_year": 7.393248043741592,
+    "trading_cost_year": 0.004863386742165858,
+    "average_gross_exposure": 1.9013698254683213,
+    "maximum_gross_exposure": 2.103074406963799
+  },
+  {
+    "id": "style_mix",
+    "rule": "Equal-weighted average of the four long/short strategies above, traded as one portfolio",
+    "citation": null,
+    "hypothesis": "mean_excess_positive",
+    "benchmark": null,
+    "from": "2005-12-01",
+    "to": "2009-12-31",
+    "sessions": 1028,
+    "gross": {
+      "annual_return": 0.0345600906346276,
+      "annual_excess": 0.009468395729220886,
+      "volatility": 0.07276555116590439,
+      "sharpe": 0.13012195437966356,
+      "max_drawdown": -0.16531664291558668
+    },
+    "net": {
+      "annual_return": -0.009456906783888072,
+      "annual_excess": -0.03401310291244322,
+      "volatility": 0.07279599365287237,
+      "sharpe": -0.46723866528472263,
+      "max_drawdown": -0.1857727031380907
+    },
+    "stressed": {
+      "annual_return": -0.02845059567890379,
+      "annual_excess": -0.053368838072151384,
+      "volatility": 0.07285656763955999,
+      "sharpe": -0.7325192470798326,
+      "max_drawdown": -0.20453985233443994
+    },
+    "expensive_borrow": {
+      "annual_return": -0.025329673504836878,
+      "annual_excess": -0.050165264352132526,
+      "volatility": 0.072815259743842,
+      "sharpe": -0.6889388917736439,
+      "max_drawdown": -0.19898735759932862
+    },
+    "benchmark_net": null,
+    "sharpe_interval": [
+      -1.4243704886901924,
+      0.49895284376674204
+    ],
+    "test": {
+      "estimate": -0.00013497263060493342,
+      "std_error": 0.00013380355908142966,
+      "t": -1.008737222922391,
+      "p_one_sided": 0.8434496624373026,
+      "n": 1028
+    },
+    "gross_test": {
+      "estimate": 0.000037572998925479706,
+      "std_error": 0.0001336373705510689,
+      "t": 0.2811563769216887,
+      "p_one_sided": 0.38929523088660456,
+      "n": 1028
+    },
+    "verdict": null,
+    "years_needed": null,
+    "market_beta": -0.13368358872647484,
+    "market_alpha_year": {
+      "estimate": -0.03407575548714655,
+      "std_error": 0.028236368735142833,
+      "t": -1.206803743313355,
+      "p_one_sided": 0.8862461329377711,
+      "n": 1028
+    },
+    "turnover_year": 4.333808061672425,
+    "trading_cost_year": 0.003303465061422755,
+    "average_gross_exposure": 1.8227594907013212,
+    "maximum_gross_exposure": 2.1076323270951693
+  },
+  {
+    "id": "volatility_managed",
+    "rule": "SPY exposure = average past variance / last month's variance, between 0 and 1.5",
+    "citation": "Moreira and Muir (2017), JF 72",
+    "hypothesis": "sharpe_above_benchmark",
+    "benchmark": "spy",
+    "from": "1995-03-01",
+    "to": "2015-12-31",
+    "sessions": 5248,
+    "gross": {
+      "annual_return": 0.09828886461194498,
+      "annual_excess": 0.08408364503970041,
+      "volatility": 0.17500444952783345,
+      "sharpe": 0.48046575539399294,
+      "max_drawdown": -0.44577987812712405
+    },
+    "net": {
+      "annual_return": 0.08897211461533253,
+      "annual_excess": 0.07557415434185598,
+      "volatility": 0.1750731293060078,
+      "sharpe": 0.4316719227070021,
+      "max_drawdown": -0.4533194169955289
+    },
+    "stressed": {
+      "annual_return": 0.07976954388022725,
+      "annual_excess": 0.06709812258452907,
+      "volatility": 0.17514527325580118,
+      "sharpe": 0.3830998195796679,
+      "max_drawdown": -0.46077020817496595
+    },
+    "expensive_borrow": {
+      "annual_return": 0.08897211461533253,
+      "annual_excess": 0.07557415434185598,
+      "volatility": 0.1750731293060078,
+      "sharpe": 0.4316719227070021,
+      "max_drawdown": -0.4533194169955289
+    },
+    "benchmark_net": {
+      "annual_return": 0.09046026395570919,
+      "annual_excess": 0.08074728117738202,
+      "volatility": 0.19582793755014336,
+      "sharpe": 0.41233790330200465,
+      "max_drawdown": -0.5518943335028317
+    },
+    "sharpe_interval": [
+      0.06745440752991634,
+      0.814072048341588
+    ],
+    "test": {
+      "estimate": 0.0012179287425933376,
+      "std_error": 0.00729483357379584,
+      "t": 0.16695771469939003,
+      "p_one_sided": 0.4337016603126237,
+      "n": 5248
+    },
+    "gross_test": {
+      "estimate": 0.00429165128553324,
+      "std_error": 0.007318115370734821,
+      "t": 0.5864421463886145,
+      "p_one_sided": 0.2787892143569092,
+      "n": 5248
+    },
+    "verdict": null,
+    "years_needed": 2783.307017815109,
+    "market_beta": 0.7223995179081659,
+    "market_alpha_year": {
+      "estimate": 0.01724235734692007,
+      "std_error": 0.020054232643157886,
+      "t": 0.8597864427788429,
+      "p_one_sided": 0.1949533869237692,
+      "n": 5248
+    },
+    "turnover_year": 2.8473913169111524,
+    "trading_cost_year": 0.0014236956584555772,
+    "average_gross_exposure": 1.066379449688917,
+    "maximum_gross_exposure": 1.6269007042118138
+  }
+]
