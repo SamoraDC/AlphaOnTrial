@@ -154,7 +154,8 @@ class PricePredictor(BaseMLModel):
             'test_mae': mean_absolute_error(y, y_pred),
             'test_r2': r2_score(y, y_pred),
             'test_rmse': np.sqrt(mean_squared_error(y, y_pred)),
-            'mape': np.mean(np.abs((y - y_pred) / y)) * 100  # Mean Absolute Percentage Error
+            # Undefined where the actual value is zero (common for returns)
+            'mape': np.mean(np.abs((y - y_pred)[y != 0] / y[y != 0])) * 100
         }
 
         # Store in metadata
@@ -183,7 +184,7 @@ class PricePredictor(BaseMLModel):
         n_estimators: Optional[int] = None
     ) -> tuple:
         """
-        Predict with confidence intervals (for ensemble models).
+        Predict with the dispersion of a random forest's trees.
 
         Args:
             X: Features to predict on
@@ -195,17 +196,16 @@ class PricePredictor(BaseMLModel):
         if not self.is_trained:
             raise ValueError("Model must be trained first")
 
-        if self.model_type in ['random_forest', 'gradient_boosting']:
-            # Get predictions from individual estimators
+        if self.model_type == 'random_forest':
+            # Spread across the forest's trees; not a calibrated interval
             predictions = np.array([
                 tree.predict(X) for tree in self.model.estimators_
             ])
 
-            mean_pred = predictions.mean(axis=0)
-            std_pred = predictions.std(axis=0)
+            return predictions.mean(axis=0), predictions.std(axis=0)
 
-            return mean_pred, std_pred
-        else:
-            # For non-ensemble models, return predictions with zero std
-            predictions = self.predict(X)
-            return predictions, np.zeros_like(predictions)
+        # Boosting stages are additive corrections, not alternative forecasts,
+        # and linear models have no ensemble at all
+        raise NotImplementedError(
+            f"No ensemble spread is defined for {self.model_type}"
+        )
