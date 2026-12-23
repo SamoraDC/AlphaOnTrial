@@ -14,7 +14,7 @@ def sample_data():
     np.random.seed(42)
     n = 200
 
-    dates = pd.date_range('2024-01-01', periods=n, freq='1H')
+    dates = pd.date_range('2024-01-01', periods=n, freq='1h')
     close = 100 + np.random.randn(n).cumsum()
     high = close + np.random.uniform(0, 2, n)
     low = close - np.random.uniform(0, 2, n)
@@ -85,7 +85,7 @@ def test_feature_scaling(sample_data):
     """Test feature scaling."""
     fe = FeatureEngineer()
     features = fe.engineer_features(sample_data)
-    X, y = fe.prepare_ml_dataset(features, scale_features=True)
+    X, y = fe.prepare_ml_dataset(features, scale_features=True, train_size=100)
 
     # Check that features are scaled (approximately zero mean, unit variance)
     assert np.abs(X.mean()) < 0.5
