@@ -83,7 +83,8 @@ class TestAsymmetricHoldingPeriod:
         }
 
         # Generate signals
-        signals = strategy.generate_signals(data)
+        # the exit is decided at the close of the trigger bar, on history up to it
+        signals = strategy.generate_signals(data.iloc[:stop_loss_idx + 1])
 
         # Filter exit signals
         exit_signals = [s for s in signals if s.signal_type == SignalType.EXIT]
@@ -139,7 +140,8 @@ class TestAsymmetricHoldingPeriod:
             'lowest_price': 100.0,
         }
 
-        signals = strategy.generate_signals(data)
+        # the exit is decided at the close of the trigger bar, on history up to it
+        signals = strategy.generate_signals(data.iloc[:take_profit_idx + 1])
 
         # At bar 25 (5 bars held), should NOT exit
         early_exits = [s for s in signals
@@ -182,7 +184,8 @@ class TestAsymmetricHoldingPeriod:
             'lowest_price': 95.0,
         }
 
-        signals = strategy.generate_signals(data)
+        # the exit is decided at the close of the trigger bar, on history up to it
+        signals = strategy.generate_signals(data.iloc[:crash_idx + 1])
 
         catastrophic_exits = [s for s in signals
                              if s.signal_type == SignalType.EXIT
@@ -229,7 +232,8 @@ class TestAsymmetricHoldingPeriod:
             'lowest_price': 100.0,
         }
 
-        signals = strategy.generate_signals(data)
+        # the exit is decided at the close of the trigger bar, on history up to it
+        signals = strategy.generate_signals(data.iloc[:trail_stop_idx + 1])
 
         trailing_exits = [s for s in signals
                          if s.signal_type == SignalType.EXIT
