@@ -39,6 +39,10 @@ futures = "0.3"
 
 # Unit tests
 [[test]]
+name = "test_router_security"
+path = "unit/test_router_security.rs"
+
+[[test]]
 name = "test_alpaca_client"
 path = "unit/test_alpaca_client.rs"
 
