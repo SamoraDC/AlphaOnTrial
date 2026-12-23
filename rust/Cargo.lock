@@ -3423,6 +3423,7 @@ dependencies = [
  "anyhow",
  "chrono",
  "common",
+ "execution-engine",
  "indexmap",
  "metrics",
  "mockall",
