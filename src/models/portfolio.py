@@ -48,7 +48,7 @@ class Position(BaseModel):
 class Portfolio(BaseModel):
     """Portfolio tracking with positions and cash."""
     initial_capital: float = Field(gt=0)
-    cash: float = Field(ge=0)  # Changed from gt=0 to ge=0 to allow zero cash
+    cash: float  # may go negative (short cover after a squeeze, borrow fees)
     positions: Dict[str, Position] = Field(default_factory=dict)
     timestamp: datetime = Field(default_factory=datetime.utcnow)
 
@@ -62,8 +62,8 @@ class Portfolio(BaseModel):
     @computed_field
     @property
     def total_pnl(self) -> float:
-        """Calculate total P&L across all positions."""
-        return sum(pos.total_pnl for pos in self.positions.values())
+        """Total P&L, realised and unrealised, net of all costs paid from cash."""
+        return self.equity - self.initial_capital
 
     @computed_field
     @property
@@ -73,25 +73,16 @@ class Portfolio(BaseModel):
 
     def update_position(self, symbol: str, quantity: int, price: float):
         """
-        Update position with new fill.
+        Update position and cash with a fill, excluding commission.
+
+        Cash sufficiency is the caller's responsibility (PortfolioHandler), since
+        covering a short must be possible even when cash does not suffice.
 
         Args:
             symbol: Symbol being traded
             quantity: Quantity (positive for buy, negative for sell)
             price: Fill price
-
-        Raises:
-            ValueError: If updating would result in negative cash
         """
-        # CRITICAL FIX: Check if we have enough cash BEFORE updating
-        cash_impact = quantity * price
-
-        if quantity > 0:  # BUY
-            if cash_impact > self.cash:
-                raise ValueError(
-                    f"Insufficient cash: need ${cash_impact:,.2f} but only have ${self.cash:,.2f}"
-                )
-
         if symbol in self.positions:
             pos = self.positions[symbol]
             new_quantity = pos.quantity + quantity
@@ -124,12 +115,7 @@ class Portfolio(BaseModel):
                 current_price=price
             )
 
-        # Update cash
         self.cash -= quantity * price
-
-        # Final validation
-        if self.cash < 0:
-            raise ValueError(f"Cash went negative: ${self.cash:,.2f}")
 
 
 class PerformanceMetrics(BaseModel):
@@ -150,6 +136,12 @@ class PerformanceMetrics(BaseModel):
     largest_loss: float = 0.0
     volatility: float = 0.0
     calmar_ratio: float = 0.0
+    annual_return: float = 0.0
+    sharpe_std_error: float = float('nan')
+    sharpe_ci_low: float = float('nan')
+    sharpe_ci_high: float = float('nan')
+    n_periods: int = 0
+    periods_per_year: float = 252.0
 
     @computed_field
     @property
