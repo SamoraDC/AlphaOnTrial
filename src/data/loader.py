@@ -9,6 +9,8 @@ import pandas as pd
 import numpy as np
 from loguru import logger
 
+from .metadata import read_price_metadata, write_price_metadata
+
 
 class DataLoader:
     """
@@ -75,9 +77,9 @@ class DataLoader:
 
         # Filter by date range
         if start_date:
-            df = df[df.index >= start_date]
+            df = df[df.index >= self._match_timezone(start_date, df.index)]
         if end_date:
-            df = df[df.index <= end_date]
+            df = df[df.index <= self._match_timezone(end_date, df.index)]
 
         # Resample if needed
         if timeframe != '1D':
@@ -148,6 +150,11 @@ class DataLoader:
         # Validate and clean data
         df = self._validate_data(df)
 
+        record = read_price_metadata(file_path)
+        df.attrs['adjustment'] = record['adjustment'] if record else 'unknown'
+        if record is None:
+            logger.warning(f"{file_path.name}: price adjustment is not recorded")
+
         return df
 
     def _validate_data(self, df: pd.DataFrame) -> pd.DataFrame:
@@ -166,6 +173,8 @@ class DataLoader:
 
         if missing:
             raise ValueError(f"Missing required columns: {missing}")
+
+        original_len = len(df)
 
         # Remove duplicates
         df = df[~df.index.duplicated(keep='first')]
@@ -191,8 +200,10 @@ class DataLoader:
         # Remove negative volume
         df = df[df['volume'] >= 0]
 
-        # Forward fill missing values (conservative)
-        df = df.ffill()
+        # Missing values are never filled in: bars without a usable price or
+        # volume were dropped above, and the number is reported.
+        if len(df) < original_len:
+            logger.warning(f"Dropped {original_len - len(df)} duplicate or unusable bars")
 
         return df
 
@@ -209,32 +220,48 @@ class DataLoader:
         """
         # Convert timeframe to pandas offset
         timeframe_map = {
-            '1min': '1T',
-            '5min': '5T',
-            '15min': '15T',
-            '1H': '1H',
-            '4H': '4H',
+            '1min': '1min',
+            '5min': '5min',
+            '15min': '15min',
+            '1H': '1h',
+            '4H': '4h',
             '1D': '1D',
             '1W': '1W',
         }
 
         freq = timeframe_map.get(timeframe, timeframe)
 
-        # Resample OHLCV
-        resampled = df.resample(freq).agg({
+        # Stamp every aggregate with its last input bar. pandas' default left
+        # label would expose a period's close at the start of that period.
+        frame = df.assign(_stamp=df.index)
+        resampled = frame.resample(freq).agg({
             'open': 'first',
             'high': 'max',
             'low': 'min',
             'close': 'last',
             'volume': 'sum',
+            '_stamp': 'last',
         })
 
-        # Remove NaN rows
-        resampled = resampled.dropna()
+        # Periods with no input bars are not bars
+        resampled = resampled.dropna().set_index('_stamp')
+        resampled.index.name = df.index.name
+        resampled.attrs = dict(df.attrs)
 
         logger.debug(f"Resampled to {timeframe}: {len(df)} -> {len(resampled)} bars")
 
         return resampled
+
+    @staticmethod
+    def _match_timezone(bound: datetime, index: pd.Index) -> pd.Timestamp:
+        """Express a date bound in the index's timezone (naive means UTC)."""
+        stamp = pd.Timestamp(bound)
+        tz = getattr(index, 'tz', None)
+        if tz is not None and stamp.tzinfo is None:
+            return stamp.tz_localize('UTC').tz_convert(tz)
+        if tz is None and stamp.tzinfo is not None:
+            return stamp.tz_convert('UTC').tz_localize(None)
+        return stamp
 
     def save_data(
         self,
@@ -258,6 +285,8 @@ class DataLoader:
         else:
             file_path = self.data_dir / f"{symbol}.csv"
             data.to_csv(file_path)
+
+        write_price_metadata(file_path, data.attrs.get('adjustment', 'unknown'))
 
         logger.info(f"Saved {len(data)} bars for {symbol} to {file_path}")
 
