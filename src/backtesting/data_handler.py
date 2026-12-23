@@ -127,60 +127,6 @@ class HistoricalDataHandler:
 
         return False
 
-    def _attempt_auto_download(self) -> bool:
-        """
-        Attempt to automatically download missing data.
-
-        Returns:
-            True if download was attempted
-        """
-        try:
-            import subprocess
-            from datetime import datetime, timedelta
-
-            logger.info("Attempting to auto-download missing data...")
-
-            # Calculate date range
-            if self.start_date and self.end_date:
-                days_back = (self.end_date - self.start_date).days
-            else:
-                days_back = 365
-
-            # Run download script
-            download_script = Path(__file__).parent.parent.parent / "scripts" / "download_market_data.py"
-
-            if not download_script.exists():
-                logger.warning(f"Download script not found: {download_script}")
-                return False
-
-            cmd = [
-                sys.executable,
-                str(download_script),
-                "--symbols",
-                *self.symbols,
-                "--days",
-                str(days_back),
-                "--output-dir",
-                str(self.data_dir.parent)
-            ]
-
-            logger.info(f"Running: {' '.join(cmd)}")
-            result = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
-
-            if result.returncode == 0:
-                logger.info("Auto-download completed successfully")
-                return True
-            else:
-                logger.error(f"Auto-download failed: {result.stderr}")
-                return False
-
-        except subprocess.TimeoutExpired:
-            logger.error("Auto-download timed out after 5 minutes")
-            return False
-        except Exception as e:
-            logger.error(f"Error during auto-download: {e}")
-            return False
-
     def _load_data(self):
         """
         Load historical data for all symbols.
@@ -191,26 +137,6 @@ class HistoricalDataHandler:
             Exception: If file reading fails
         """
         required_columns = ['timestamp', 'open', 'high', 'low', 'close', 'volume']
-
-        # Check data availability
-        missing_symbols = [s for s in self.symbols if not self._check_data_availability(s)]
-
-        if missing_symbols:
-            logger.warning(f"Missing data for {len(missing_symbols)} symbols: {missing_symbols}")
-            logger.info("Attempting automatic data download...")
-
-            if self._attempt_auto_download():
-                # Re-check availability after download
-                still_missing = [s for s in missing_symbols if not self._check_data_availability(s)]
-                if still_missing:
-                    logger.error(
-                        f"Still missing data for {len(still_missing)} symbols after auto-download: {still_missing}"
-                    )
-            else:
-                logger.error(
-                    "Auto-download failed. Please run manually:\n"
-                    f"  python scripts/download_market_data.py --symbols {' '.join(missing_symbols)}"
-                )
 
         for symbol in self.symbols:
             try:
