@@ -10,6 +10,13 @@ import numpy as np
 from typing import Dict, List, Optional, Union
 from dataclasses import dataclass
 from sklearn.preprocessing import StandardScaler, MinMaxScaler
+from loguru import logger
+
+from src.data.indicators import TechnicalIndicators
+
+PRICE_COLUMNS = ['open', 'high', 'low', 'close', 'volume']
+# Columns with these prefixes hold future values and are never features
+LABEL_PREFIXES = ('next_', 'forward_', 'target')
 
 
 @dataclass
@@ -19,7 +26,7 @@ class FeatureConfig:
     technical_indicators: List[str] = None
     statistical_features: List[str] = None
     scaling_method: str = 'standard'  # 'standard', 'minmax', 'robust'
-    fill_na_method: str = 'forward'  # 'forward', 'backward', 'mean', 'zero'
+    fill_na_method: str = 'forward'  # 'forward', 'mean' (expanding), 'zero', 'drop'
 
     def __post_init__(self):
         if self.lookback_periods is None:
@@ -47,7 +54,8 @@ class FeatureEngineer:
     Example:
         >>> fe = FeatureEngineer()
         >>> features_df = fe.engineer_features(ohlcv_data)
-        >>> X, y = fe.prepare_ml_dataset(features_df, target_col='next_return')
+        >>> X, y = fe.prepare_ml_dataset(features_df, scale_features=True,
+        ...                              train_size=500)
     """
 
     def __init__(self, config: Optional[FeatureConfig] = None):
@@ -113,8 +121,10 @@ class FeatureEngineer:
         df = self._handle_missing_values(df)
 
         # Store feature names
-        self.feature_names = [col for col in df.columns
-                            if col not in ['open', 'high', 'low', 'close', 'volume']]
+        self.feature_names = [
+            col for col in df.columns
+            if col not in PRICE_COLUMNS and not col.startswith(LABEL_PREFIXES)
+        ]
 
         return df
 
@@ -135,11 +145,7 @@ class FeatureEngineer:
     def _add_rsi_features(self, df: pd.DataFrame) -> pd.DataFrame:
         """Add Relative Strength Index features."""
         for period in [14, 28]:  # Standard RSI periods
-            delta = df['close'].diff()
-            gain = (delta.where(delta > 0, 0)).rolling(window=period).mean()
-            loss = (-delta.where(delta < 0, 0)).rolling(window=period).mean()
-            rs = gain / loss
-            df[f'rsi_{period}'] = 100 - (100 / (1 + rs))
+            df[f'rsi_{period}'] = TechnicalIndicators.rsi(df['close'], period)
         return df
 
     def _add_macd_features(self, df: pd.DataFrame) -> pd.DataFrame:
@@ -155,7 +161,7 @@ class FeatureEngineer:
         """Add Bollinger Bands features."""
         for period in [20, 50]:
             sma = df['close'].rolling(window=period).mean()
-            std = df['close'].rolling(window=period).std()
+            std = df['close'].rolling(window=period).std(ddof=0)
             df[f'bb_upper_{period}'] = sma + (2 * std)
             df[f'bb_lower_{period}'] = sma - (2 * std)
             df[f'bb_position_{period}'] = (df['close'] - df[f'bb_lower_{period}']) / \
@@ -178,9 +184,10 @@ class FeatureEngineer:
 
     def _add_volatility_features(self, df: pd.DataFrame) -> pd.DataFrame:
         """Add volatility-based features."""
+        returns = df['close'].pct_change()
         for period in self.config.lookback_periods:
             # Historical volatility
-            df[f'volatility_{period}d'] = df['returns'].rolling(window=period).std()
+            df[f'volatility_{period}d'] = returns.rolling(window=period).std()
 
             # Parkinson volatility (uses high/low)
             df[f'parkinson_vol_{period}d'] = np.sqrt(
@@ -205,11 +212,15 @@ class FeatureEngineer:
     def _add_temporal_features(self, df: pd.DataFrame) -> pd.DataFrame:
         """Add time-based features."""
         if isinstance(df.index, pd.DatetimeIndex):
-            df['hour'] = df.index.hour
-            df['day_of_week'] = df.index.dayofweek
-            df['day_of_month'] = df.index.day
-            df['month'] = df.index.month
-            df['quarter'] = df.index.quarter
+            # Exchange-local time, so that daylight saving does not shift the hour
+            local = df.index
+            if local.tz is not None:
+                local = local.tz_convert('America/New_York')
+            df['hour'] = local.hour
+            df['day_of_week'] = local.dayofweek
+            df['day_of_month'] = local.day
+            df['month'] = local.month
+            df['quarter'] = local.quarter
 
             # Cyclical encoding for temporal features
             df['hour_sin'] = np.sin(2 * np.pi * df['hour'] / 24)
@@ -226,68 +237,101 @@ class FeatureEngineer:
         for lag in lag_periods:
             df[f'close_lag_{lag}'] = df['close'].shift(lag)
             df[f'volume_lag_{lag}'] = df['volume'].shift(lag)
-            df[f'returns_lag_{lag}'] = df['returns'].shift(lag)
+            if 'returns' in df.columns:
+                df[f'returns_lag_{lag}'] = df['returns'].shift(lag)
 
         return df
 
     def _handle_missing_values(self, df: pd.DataFrame) -> pd.DataFrame:
-        """Handle missing values based on config."""
-        if self.config.fill_na_method == 'forward':
-            df = df.fillna(method='ffill')
-        elif self.config.fill_na_method == 'backward':
-            df = df.fillna(method='bfill')
-        elif self.config.fill_na_method == 'mean':
-            df = df.fillna(df.mean())
-        elif self.config.fill_na_method == 'zero':
-            df = df.fillna(0)
+        """
+        Handle undefined feature values without using later rows.
 
-        # Drop remaining NaN values
-        df = df.dropna()
+        Only feature columns are filled; prices and volume are never invented.
+        """
+        df = df.replace([np.inf, -np.inf], np.nan)
+        features = [c for c in df.columns
+                    if c not in PRICE_COLUMNS and not c.startswith(LABEL_PREFIXES)]
+        method = self.config.fill_na_method
+        if method == 'forward':
+            df[features] = df[features].ffill()
+        elif method == 'mean':
+            df[features] = df[features].fillna(df[features].expanding().mean())
+        elif method == 'zero':
+            df[features] = df[features].fillna(0)
+        elif method != 'drop':
+            raise ValueError(
+                f"Unsupported fill_na_method: {method} "
+                "(back-filling would copy future values into the past)"
+            )
 
-        return df
+        complete = df.notna().all(axis=1)
+        if complete.any():
+            interior = int((~complete.loc[complete.idxmax():]).sum())
+            if interior:
+                logger.warning(f"Dropping {interior} bars with undefined values "
+                               "after warm-up")
+        return df[complete]
 
     def prepare_ml_dataset(
         self,
         df: pd.DataFrame,
         target_col: str = 'next_return',
         feature_cols: Optional[List[str]] = None,
-        scale_features: bool = True
+        scale_features: bool = False,
+        train_size: Optional[int] = None
     ) -> tuple:
         """
         Prepare dataset for ML training.
 
+        Row t of X is known at the close of bar t; y[t] is realised at t+1.
+
         Args:
-            df: DataFrame with features
+            df: DataFrame with features (not modified)
             target_col: Name of target column
             feature_cols: List of feature columns (if None, use all engineered features)
             scale_features: Whether to scale features
+            train_size: Number of leading rows the scaler is fitted on.
+                Required when scaling.
 
         Returns:
             Tuple of (X, y) arrays
         """
-        # Create target variable if not exists
-        if target_col not in df.columns:
-            if target_col == 'next_return':
-                df['next_return'] = df['close'].pct_change().shift(-1)
-            elif target_col == 'next_close':
-                df['next_close'] = df['close'].shift(-1)
+        if scale_features and train_size is None:
+            raise ValueError(
+                "train_size is required to scale: fitting on all rows would "
+                "leak validation and test data into training"
+            )
 
         # Select features
         if feature_cols is None:
             feature_cols = self.feature_names
+        if target_col in feature_cols:
+            raise ValueError("The target cannot also be a feature")
 
-        # Prepare X and y
-        X = df[feature_cols].values
-        y = df[target_col].values
+        # Create target variable if not exists
+        if target_col in df.columns:
+            target = df[target_col]
+        elif target_col == 'next_return':
+            target = df['close'].pct_change().shift(-1)
+        elif target_col == 'next_close':
+            target = df['close'].shift(-1)
+        else:
+            raise ValueError(f"Unknown target column: {target_col}")
 
-        # Remove rows with NaN in target
+        X = df[feature_cols].to_numpy(dtype=float)
+        y = target.to_numpy(dtype=float)
+
+        # Remove rows with NaN in target (the last bar has no future yet)
         mask = ~np.isnan(y)
         X = X[mask]
         y = y[mask]
 
         # Scale features
         if scale_features:
-            X = self.scaler.fit_transform(X)
+            if not 0 < train_size <= len(X):
+                raise ValueError(f"train_size must be in (0, {len(X)}]")
+            self.scaler.fit(X[:train_size])
+            X = self.scaler.transform(X)
 
         return X, y
 
