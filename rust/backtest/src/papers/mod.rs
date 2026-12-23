@@ -188,11 +188,10 @@ pub fn evaluate(data: &FrenchData, protocol: &Protocol, reveal: bool) -> Result<
         .collect()
 }
 
-/// Apply the decision rule. `rounds` counts the distinct final results so far,
-/// this one included.
-pub fn decide(results: &mut [PaperResult], protocol: &Protocol, rounds: usize) -> Result<()> {
+/// Apply the decision rule. `earlier` counts the papers in earlier final results.
+pub fn decide(results: &mut [PaperResult], protocol: &Protocol, earlier: usize) -> Result<()> {
     let level = protocol.statistics.significance;
-    let hurdle = normal_quantile(1.0 - level / (results.len() * rounds) as f64);
+    let hurdle = normal_quantile(1.0 - level / (results.len() + earlier) as f64);
     let (mut effect, mut tradable) = (Vec::new(), Vec::new());
     for result in results.iter() {
         let after = result.after_sample.as_ref();
@@ -200,9 +199,9 @@ pub fn decide(results: &mut [PaperResult], protocol: &Protocol, rounds: usize) -
         effect.push(after.test.p_one_sided);
         tradable.push(after.tradable);
     }
-    let effect = holm(&effect, rounds);
+    let effect = holm(&effect, earlier);
     let net: Vec<f64> = tradable.iter().map(|test| test.p_one_sided).collect();
-    let net = holm(&net, rounds);
+    let net = holm(&net, earlier);
     for (k, result) in results.iter_mut().enumerate() {
         let real = result.in_sample.tradable.estimate;
         let error = tradable[k].std_error;
