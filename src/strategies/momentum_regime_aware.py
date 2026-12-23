@@ -118,67 +118,18 @@ class RegimeAwareMomentumStrategy(Strategy):
         data = data.copy()
         symbol = data.attrs.get('symbol', 'UNKNOWN')
 
-        # PHASE 4: Detect market regime
-        use_regime_detection = self.get_parameter('use_regime_detection', True)
-        current_regime = MarketRegime.UNKNOWN
-        regime_config = None
-        regime_stop_loss = self.get_parameter('stop_loss_pct', 0.02)
-        regime_position_size = self.get_parameter('position_size', 0.15)
+        # Each call replays the whole history, so no state may carry over
+        self.active_positions.pop(symbol, None)
 
-        if use_regime_detection and self.regime_detector:
-            regimes = self.regime_detector.detect_regime(data)
-            data['market_regime'] = regimes
-            current_regime = regimes.iloc[-1] if len(regimes) > 0 else MarketRegime.UNKNOWN
-            regime_config = select_strategy_for_regime(current_regime)
-
-            logger.info(f"🔍 Market regime: {get_regime_display_name(current_regime)}")
-            logger.info(f"📊 Strategy config: {regime_config}")
-
-            # Override stop-loss and position size based on regime
-            regime_stop_loss = regime_config.get('stop_loss', 0.02)
-            regime_position_size = regime_config.get('position_size', 1.0) * self.get_parameter('position_size', 0.15)
-
-            # If regime says trading is disabled, exit any positions and return
-            if not regime_config.get('enabled', False):
-                logger.warning(f"⛔ Trading disabled for regime: {current_regime.value}")
-
-                # Generate exit signals for any active positions
-                signals = []
-                if symbol in self.active_positions:
-                    position = self.active_positions[symbol]
-                    current_price = float(data.iloc[-1]['close'])
-
-                    signal = Signal(
-                        timestamp=data.iloc[-1].name,
-                        symbol=symbol,
-                        signal_type=SignalType.EXIT,
-                        price=current_price,
-                        confidence=1.0,
-                        metadata={
-                            'exit_reason': 'regime_disabled',
-                            'regime': current_regime.value,
-                            'entry_price': position['entry_price'],
-                            'position_type': position['type']
-                        }
-                    )
-                    signals.append(signal)
-                    del self.active_positions[symbol]
-
-                return signals
-
-            # Check if regime allows the specific direction
-            direction = regime_config.get('direction', 'neutral')
-            if direction == 'neutral':
-                logger.warning(f"⚠️ Neutral direction for regime: {current_regime.value}")
-                return []
+        # The regime of every bar is used only for decisions on that bar
+        if self.get_parameter('use_regime_detection', True) and self.regime_detector:
+            data['market_regime'] = self.regime_detector.detect_regime(data)
 
         # Calculate technical indicators
         data = self._calculate_indicators(data)
 
         # Generate signals with regime awareness
         signals = []
-        rsi_oversold = self.get_parameter('rsi_oversold', 30)
-        rsi_overbought = self.get_parameter('rsi_overbought', 70)
 
         for i in range(50, len(data)):  # Start after enough data for indicators
             current = data.iloc[i]
@@ -187,34 +138,56 @@ class RegimeAwareMomentumStrategy(Strategy):
             if pd.isna(current.get('rsi')) or pd.isna(current.get('macd')):
                 continue
 
-            current_price = float(current['close'])
-            signal_type = SignalType.HOLD
-
-            # Check regime for this bar
             bar_regime = current.get('market_regime', MarketRegime.UNKNOWN)
-            bar_regime_config = select_strategy_for_regime(bar_regime) if bar_regime != MarketRegime.UNKNOWN else regime_config
+            if 'market_regime' in data.columns:
+                bar_config = select_strategy_for_regime(bar_regime)
+            else:
+                bar_config = {'enabled': True, 'direction': 'both',
+                              'stop_loss': self.get_parameter('stop_loss_pct', 0.02)}
+            enabled = bar_config.get('enabled', False)
 
             # Handle EXIT signals first
             if symbol in self.active_positions:
+                if not enabled:
+                    signals.append(self._regime_exit(symbol, current, bar_regime))
+                    continue
                 exit_signal = self._check_exit_conditions(
                     symbol, i, current, previous, data,
-                    regime_stop_loss, bar_regime_config
+                    bar_config.get('stop_loss', 0.02), bar_config
                 )
                 if exit_signal:
                     signals.append(exit_signal)
                     continue
 
             # Generate ENTRY signals if no active position
-            if symbol not in self.active_positions and bar_regime_config and bar_regime_config.get('enabled', False):
+            if symbol not in self.active_positions and enabled:
                 entry_signal = self._check_entry_conditions(
-                    symbol, i, current, previous, data,
-                    bar_regime_config, current_regime
+                    symbol, i, current, previous, data, bar_config, bar_regime
                 )
                 if entry_signal:
                     signals.append(entry_signal)
 
         logger.info(f"📈 Generated {len(signals)} signals ({sum(1 for s in signals if s.signal_type == SignalType.EXIT)} exits)")
         return signals
+
+    def _regime_exit(
+        self, symbol: str, current: pd.Series, regime: MarketRegime
+    ) -> Signal:
+        """Close the open position because the regime at this bar forbids trading"""
+        position = self.active_positions.pop(symbol)
+        return Signal(
+            timestamp=current.name,
+            symbol=symbol,
+            signal_type=SignalType.EXIT,
+            price=float(current['close']),
+            confidence=1.0,
+            metadata={
+                'exit_reason': 'regime_disabled',
+                'regime': regime.value,
+                'entry_price': position['entry_price'],
+                'position_type': position['type']
+            }
+        )
 
     def _calculate_indicators(self, data: pd.DataFrame) -> pd.DataFrame:
         """Calculate all technical indicators"""
