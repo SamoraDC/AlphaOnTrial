@@ -61,7 +61,7 @@ class TestExitSignals:
         data.attrs['symbol'] = 'TEST'
 
         strategy = MomentumStrategy(stop_loss_pct=0.02)
-        signals = strategy.generate_signals(data)
+        signals = strategy.generate_signals(data, latest_only=False)
 
         # Should have at least one EXIT signal
         exit_signals = [s for s in signals if s.signal_type == SignalType.EXIT]
@@ -92,7 +92,7 @@ class TestExitSignals:
         data.attrs['symbol'] = 'TEST'
 
         strategy = MomentumStrategy(take_profit_pct=0.03)
-        signals = strategy.generate_signals(data)
+        signals = strategy.generate_signals(data, latest_only=False)
 
         # Should have EXIT signals
         exit_signals = [s for s in signals if s.signal_type == SignalType.EXIT]
@@ -119,7 +119,7 @@ class TestExitSignals:
         data.attrs['symbol'] = 'TEST'
 
         strategy = MomentumStrategy()
-        signals = strategy.generate_signals(data)
+        signals = strategy.generate_signals(data, latest_only=False)
 
         # Check for technical exits
         exit_signals = [s for s in signals if s.signal_type == SignalType.EXIT]
@@ -200,7 +200,7 @@ class TestPositionTracking:
         data.attrs['symbol'] = 'TEST'
 
         strategy = MomentumStrategy()
-        signals = strategy.generate_signals(data)
+        signals = strategy.generate_signals(data, latest_only=False)
 
         # Check that positions are tracked
         entry_signals = [s for s in signals if s.signal_type in [SignalType.LONG, SignalType.SHORT]]
@@ -299,7 +299,7 @@ class TestSignalBalance:
         data.attrs['symbol'] = 'TEST'
 
         strategy = MomentumStrategy()
-        signals = strategy.generate_signals(data)
+        signals = strategy.generate_signals(data, latest_only=False)
 
         long_signals = [s for s in signals if s.signal_type == SignalType.LONG]
         short_signals = [s for s in signals if s.signal_type == SignalType.SHORT]
@@ -337,7 +337,7 @@ class TestMetadataAndLogging:
         data.attrs['symbol'] = 'TEST'
 
         strategy = MomentumStrategy()
-        signals = strategy.generate_signals(data)
+        signals = strategy.generate_signals(data, latest_only=False)
 
         exit_signals = [s for s in signals if s.signal_type == SignalType.EXIT]
 
