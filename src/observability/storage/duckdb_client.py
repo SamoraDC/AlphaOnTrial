@@ -60,7 +60,9 @@ class DuckDBClient:
         self.db_path = Path(db_path)
         self.read_only = read_only
         self.threads = threads
-        self._executor = ThreadPoolExecutor(max_workers=threads)
+        # One connection is shared and DuckDB refuses concurrent calls on it, so
+        # calls run one at a time; `threads` still applies inside each query
+        self._executor = ThreadPoolExecutor(max_workers=1)
         self._conn: Optional[duckdb.DuckDBPyConnection] = None
 
         # Ensure data directory exists
