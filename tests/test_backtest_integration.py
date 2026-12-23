@@ -6,6 +6,7 @@ with the fixed $1,000 initial capital.
 """
 
 import pytest
+import pandas as pd
 import sys
 from pathlib import Path
 from datetime import datetime, timedelta
@@ -51,8 +52,10 @@ class TestBacktestingIntegration:
                 pytest.skip("Required historical data files not found")
 
         # Setup backtest parameters
-        start_date = datetime.now() - timedelta(days=90)
-        end_date = datetime.now() - timedelta(days=1)
+        # The last 90 days present in the data, whatever today's date is
+        stamps = pd.to_datetime(pd.read_csv(data_dir / 'AAPL.csv')['timestamp'], utc=True)
+        end_date = stamps.max().to_pydatetime()
+        start_date = end_date - timedelta(days=90)
         initial_capital = 1000.0
 
         print(f"\n{'='*60}")
@@ -108,8 +111,7 @@ class TestBacktestingIntegration:
             if 'profit_factor' in metrics:
                 print(f"Profit Factor: {metrics['profit_factor']:.2f}")
 
-            equity = results.get('equity_curve', {}).get('equity', [initial_capital])
-            final_value = equity[-1] if equity else initial_capital
+            final_value = results['equity_curve']['equity'].iloc[-1]
             total_return = ((final_value - initial_capital) / initial_capital) * 100
 
             print(f"\nInitial Capital: ${initial_capital:,.2f}")
@@ -137,9 +139,10 @@ class TestBacktestingIntegration:
         if not data_dir.exists():
             pytest.skip("Historical data directory not found")
 
-        # Use timezone-aware dates
-        start_date = datetime(2024, 1, 1, 0, 0, 0)  # Naive
-        end_date = datetime(2024, 1, 31, 23, 59, 59)  # Naive
+        # Naive datetimes around the first month present in the data
+        stamps = pd.to_datetime(pd.read_csv(data_dir / 'AAPL.csv')['timestamp'], utc=True)
+        start_date = stamps.min().to_pydatetime().replace(tzinfo=None)
+        end_date = start_date + timedelta(days=30)
 
         try:
             # Should not raise timezone comparison errors
