@@ -2,7 +2,9 @@
 
 mod support;
 
-use backtest::evaluate::{decide, evaluate, judge, run_strategy, Period, StrategyResult};
+use backtest::evaluate::{
+    decide, evaluate, judge, run_strategy, Evidence, Period, StrategyResult, Verdict,
+};
 use backtest::market::Market;
 use backtest::papers::{self, FrenchData};
 use backtest::protocol::Protocol;
@@ -103,43 +105,72 @@ fn series(t: f64) -> Vec<f64> {
         .collect()
 }
 
-#[test]
-fn approval_needs_both_conditions() {
+/// Nothing to see in any strategy except the first one.
+fn verdict(p: f64, t: f64, excess: f64, drag: f64, earlier: usize) -> Verdict {
     let protocol = protocol();
-    let verdict = |p: f64, t: f64, rounds: usize| {
-        let data = series(t);
-        let nothing = series(0.0);
-        let mut tests: Vec<(Test, &[f64])> = protocol
-            .strategy
-            .iter()
-            .map(|_| (Test::new(0.0, 1.0, 2500), &nothing[..]))
-            .collect();
-        tests[0] = (
-            Test {
-                p_one_sided: p,
-                ..Test::new(t, 1.0, 2500)
-            },
-            &data[..],
-        );
-        judge(&protocol, &tests, rounds).remove(0)
+    let mut evidence: Vec<Evidence> = protocol
+        .strategy
+        .iter()
+        .map(|_| Evidence {
+            test: Test::new(0.0, 1.0, 2500),
+            series: series(0.0),
+            excess: 0.0,
+            drag: 0.0,
+        })
+        .collect();
+    evidence[0] = Evidence {
+        test: Test {
+            p_one_sided: p,
+            ..Test::new(t, 1.0, 2500)
+        },
+        series: series(t),
+        excess,
+        drag,
     };
-    let good = verdict(1e-6, 6.0, 1);
+    judge(&protocol, &evidence, earlier).remove(0)
+}
+
+#[test]
+fn approval_needs_all_three_conditions() {
+    let good = verdict(1e-6, 6.0, 1e-4, 0.0, 0);
     assert!(good.approved && good.holm_p < 1e-5 && good.deflated_sharpe > 0.99);
-    let weak_sharpe = verdict(1e-6, 2.0, 1);
+    let weak_sharpe = verdict(1e-6, 2.0, 1e-4, 0.0, 0);
     assert!(weak_sharpe.holm_p < 0.05 && !weak_sharpe.approved);
-    let weak_test = verdict(0.02, 6.0, 1);
+    let weak_test = verdict(0.02, 6.0, 1e-4, 0.0, 0);
     assert!(weak_test.deflated_sharpe > 0.95 && !weak_test.approved);
-    // The same evidence is worth less after more rounds of trials.
-    let again = verdict(1e-6, 6.0, 3);
-    assert!((again.holm_p / good.holm_p - 3.0).abs() < 1e-9);
-    assert!(again.deflated_sharpe < good.deflated_sharpe);
+    // Beating a benchmark that did even worse is not enough.
+    let loses_to_cash = verdict(1e-6, 6.0, -1e-6, 0.0, 0);
+    assert!(loses_to_cash.deflated_sharpe > 0.99 && !loses_to_cash.approved);
+}
+
+#[test]
+fn earlier_tests_make_the_same_evidence_worth_less() {
+    let first = verdict(1e-6, 6.0, 1e-4, 0.0, 0);
+    let again = verdict(1e-6, 6.0, 1e-4, 0.0, 18);
+    assert!((again.holm_p / first.holm_p - 3.0).abs() < 1e-9);
+    assert!(again.deflated_sharpe < first.deflated_sharpe);
+    assert!(again.power < first.power);
+}
+
+#[test]
+fn costs_lower_the_power() {
+    let free = verdict(0.5, 0.0, 0.0, 0.0, 0);
+    let costly = verdict(0.5, 0.0, 0.0, 0.5, 0);
+    assert!(costly.power < free.power && costly.power_half < free.power_half);
+    // The cost is subtracted in full, the published effect is halved.
+    let normal = |x: f64| backtest::stats::basic::normal_quantile(x);
+    let shift = |v: &Verdict, w: &Verdict, pick: fn(&Verdict) -> Option<f64>| {
+        normal(pick(v).unwrap()) - normal(pick(w).unwrap())
+    };
+    assert!((shift(&free, &costly, |v| v.power) - 0.5).abs() < 1e-6);
+    assert!((shift(&free, &costly, |v| v.power_half) - 0.5).abs() < 1e-6);
 }
 
 #[test]
 fn power_answers_for_the_published_effect() {
     let (market, protocol) = setup("2030-11");
     let mut results = evaluate(&market, &protocol, Period::OutOfSample).unwrap();
-    decide(&mut results, &protocol, 1).unwrap();
+    decide(&mut results, &protocol, 0).unwrap();
     let power = |id: &str| find(&results, id).verdict.as_ref().unwrap().power;
     // Under four years of data: a Sharpe ratio of 0.32 is hopeless, 1.0 is better.
     assert!(power("country_reversal").unwrap() < power("trend").unwrap());
@@ -150,7 +181,7 @@ fn power_answers_for_the_published_effect() {
     }
     results.pop();
     assert!(
-        decide(&mut results, &protocol, 1).is_err(),
+        decide(&mut results, &protocol, 0).is_err(),
         "a missing strategy"
     );
 }
@@ -221,7 +252,7 @@ fn papers_survive_on_the_tradable_version_after_costs() {
     assert_eq!(hidden.len(), protocol.paper.len() + 4);
     assert!(hidden.iter().all(|r| r.after_sample.is_none()));
     let mut results = papers::evaluate(&data, &protocol, true).unwrap();
-    papers::decide(&mut results, &protocol, 1).unwrap();
+    papers::decide(&mut results, &protocol, 0).unwrap();
 
     for (result, paper) in results.iter().zip(&protocol.paper) {
         let after = result.after_sample.as_ref().unwrap();
@@ -255,4 +286,15 @@ fn papers_survive_on_the_tradable_version_after_costs() {
             );
         }
     }
+}
+
+#[test]
+fn turn_of_month_pays_one_round_trip_per_window() {
+    let (data, protocol) = (french(), protocol());
+    let results = papers::evaluate(&data, &protocol, false).unwrap();
+    let window = &results.last().unwrap().in_sample;
+    // About 4 of 21 sessions: 10 basis points over 4 days, divided by 1 - 4/21.
+    let paid = window.test.estimate - window.tradable.estimate;
+    assert!((paid - 0.0309).abs() < 0.0003, "{paid}");
+    assert_eq!(window.test.std_error, window.tradable.std_error);
 }
