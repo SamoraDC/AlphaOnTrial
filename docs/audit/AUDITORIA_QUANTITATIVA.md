@@ -145,8 +145,9 @@ rodada em `data/research/ledger.jsonl` antes de mostrar o resultado.
 
 ### 4.1 Revisões adversariais
 
-Um revisor independente tentou derrubar o núcleo novo duas vezes, sempre antes de qualquer resultado fora da amostra. Não
-achou look-ahead nem erro de conta nas simulações. Na primeira vez, achou estes problemas, corrigidos na Emenda 2:
+Um agente de IA separado, sem participação no código, tentou derrubar o núcleo novo duas vezes, sempre antes de qualquer
+resultado fora da amostra. Não achou look-ahead nem erro de conta nas simulações. Na primeira vez, achou estes problemas,
+corrigidos na Emenda 2:
 
 | Achado | Sentido | Correção |
 |---|---|---|
@@ -176,8 +177,9 @@ dele.
 
 ### 4.2 Verificação
 
-- **Duas implementações.** O Python foi escrito só a partir de `conventions.md`, sem ler o Rust. As duas concordam em cada
-  retorno, estatística e veredito, em mercados inventados e nos dados reais. O comparador acusa cada erro proposital.
+- **Duas implementações.** O Python foi escrito por outro agente de IA, só a partir de `conventions.md`, sem ler o Rust. As
+  duas concordam em cada retorno, estatística e veredito, em mercados inventados e nos dados reais. O comparador acusa cada
+  erro proposital.
 - **Bugs de propósito.** 42 erros injetados no Rust (futuro visível, custo com sinal trocado, regra de aprovação frouxa,
   registro esquecido) e 38 no construtor de dados. Todos são detectados. Cinco escaparam das primeiras versões dos testes
   do Rust e dois das do construtor; os testes foram reforçados.
@@ -258,6 +260,8 @@ O que isso mostra:
 
 ## 6. Limitações
 
+- Esta auditoria, as revisões e as duas implementações foram feitas por agentes de IA. Nenhum especialista humano de fora as
+  revisou.
 - Os papers são famosos porque funcionaram: escolhê-los é olhar para trás. Isso favorece os números dentro da amostra;
   só os dados posteriores testam de verdade.
 - Todos os ETFs usados existem hoje. Fundos encerrados não entram, como o FXS, fechado em fevereiro de 2020.
