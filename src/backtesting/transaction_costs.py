@@ -8,7 +8,7 @@ Includes:
 - Commission structures
 """
 
-from typing import Dict, Any, Optional
+from typing import Dict, Any, List, Optional
 from dataclasses import dataclass
 import pandas as pd
 import numpy as np
@@ -92,6 +92,7 @@ class TransactionCostModel:
             TransactionCost object with breakdown
         """
         market_data = market_data or {}
+        quantity = abs(quantity)
 
         # Calculate commission
         commission = self._calculate_commission(price, quantity)
@@ -128,7 +129,9 @@ class TransactionCostModel:
         Returns:
             Commission cost in dollars
         """
-        notional = price * quantity
+        if quantity == 0:
+            return 0.0
+        notional = price * abs(quantity)
         variable = notional * self.variable_commission_rate
         total = self.fixed_commission + variable
 
@@ -269,6 +272,9 @@ class OrderBookSlippageModel:
         """
         # Select appropriate side
         levels = order_book['asks'] if side == 'buy' else order_book['bids']
+
+        if not levels and order_quantity > 0:
+            raise ValueError(f"No liquidity on the {side} side of the order book")
 
         remaining = order_quantity
         total_cost = 0.0
