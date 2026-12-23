@@ -48,28 +48,27 @@ impl MigrationManager {
 
     /// Apply a migration
     pub async fn apply(&self, migration: &Migration) -> Result<()> {
-        let conn = self.db.get_connection()?;
-
         // Check if already applied
         if self.is_applied(&migration.version).await? {
             tracing::info!("Migration {} already applied, skipping", migration.version);
             return Ok(());
         }
 
-        tracing::info!("Applying migration {}: {}", migration.version, migration.name);
+        tracing::info!(
+            "Applying migration {}: {}",
+            migration.version,
+            migration.name
+        );
 
         // Apply migration in a transaction
+        let mut conn = self.db.get_connection()?;
         let tx = conn.transaction()?;
         tx.execute_batch(&migration.up_sql)?;
 
         // Record migration
         tx.execute(
             "INSERT INTO schema_migrations (version, name, applied_at) VALUES (?, ?, ?)",
-            duckdb::params![
-                &migration.version,
-                &migration.name,
-                Utc::now().to_rfc3339()
-            ],
+            duckdb::params![&migration.version, &migration.name, Utc::now().naive_utc()],
         )?;
 
         tx.commit()?;
@@ -85,7 +84,7 @@ impl MigrationManager {
             .as_ref()
             .ok_or_else(|| DatabaseError::migration("No rollback SQL provided"))?;
 
-        let conn = self.db.get_connection()?;
+        let mut conn = self.db.get_connection()?;
 
         tracing::info!("Rolling back migration {}", migration.version);
 
@@ -117,21 +116,11 @@ impl MigrationManager {
     /// Get all applied migrations
     pub async fn get_applied_migrations(&self) -> Result<Vec<(String, String, DateTime<Utc>)>> {
         let conn = self.db.get_connection()?;
-        let mut stmt = conn.prepare("SELECT version, name, applied_at FROM schema_migrations ORDER BY version")?;
+        let mut stmt = conn
+            .prepare("SELECT version, name, applied_at FROM schema_migrations ORDER BY version")?;
 
         let rows = stmt.query_map([], |row| {
-            let timestamp_str: String = row.get(2)?;
-            let timestamp = timestamp_str
-                .parse()
-                .map_err(|e| duckdb::Error::InvalidParameterType(
-                    2,
-                    format!("Invalid timestamp format in migration record: {}", e)
-                ))?;
-            Ok((
-                row.get(0)?,
-                row.get(1)?,
-                timestamp,
-            ))
+            Ok((row.get(0)?, row.get(1)?, row.get::<_, DateTime<Utc>>(2)?))
         })?;
 
         rows.collect::<std::result::Result<Vec<_>, _>>()
@@ -155,29 +144,7 @@ impl TimescaleMigrator {
         target_table: &str,
         conn: &Connection,
     ) -> Result<usize> {
-        let path_str = csv_path.as_ref().to_str().ok_or_else(|| {
-            DatabaseError::migration("Invalid path encoding")
-        })?;
-
-        tracing::info!("Migrating data from {} to {}", path_str, target_table);
-
-        // Use DuckDB's native CSV reader (very fast)
-        let query = format!(
-            "INSERT INTO {} SELECT * FROM read_csv_auto('{}')",
-            target_table, path_str
-        );
-
-        conn.execute(&query, [])?;
-
-        // Get count
-        let count: usize = conn.query_row(
-            &format!("SELECT COUNT(*) FROM {}", target_table),
-            [],
-            |row| row.get(0),
-        )?;
-
-        tracing::info!("Migrated {} records to {}", count, target_table);
-        Ok(count)
+        Self::import(csv_path.as_ref(), "read_csv_auto", target_table, conn)
     }
 
     /// Migrate from Parquet files (high performance)
@@ -186,27 +153,26 @@ impl TimescaleMigrator {
         target_table: &str,
         conn: &Connection,
     ) -> Result<usize> {
-        let path_str = parquet_path.as_ref().to_str().ok_or_else(|| {
-            DatabaseError::migration("Invalid path encoding")
-        })?;
+        Self::import(parquet_path.as_ref(), "read_parquet", target_table, conn)
+    }
 
-        tracing::info!("Migrating data from {} to {}", path_str, target_table);
+    /// Returns the number of rows inserted by this call.
+    fn import(source: &Path, reader: &str, table: &str, conn: &Connection) -> Result<usize> {
+        // Table names cannot be bound as parameters, so restrict them.
+        if table.is_empty() || !table.chars().all(|c| c.is_ascii_alphanumeric() || c == '_') {
+            return Err(DatabaseError::invalid_param(format!(
+                "invalid table name: {table:?}"
+            )));
+        }
+        let path = source
+            .to_str()
+            .ok_or_else(|| DatabaseError::migration("Invalid path encoding"))?;
 
-        let query = format!(
-            "INSERT INTO {} SELECT * FROM read_parquet('{}')",
-            target_table, path_str
-        );
-
-        conn.execute(&query, [])?;
-
-        let count: usize = conn.query_row(
-            &format!("SELECT COUNT(*) FROM {}", target_table),
-            [],
-            |row| row.get(0),
-        )?;
-
-        tracing::info!("Migrated {} records from Parquet", count);
-        Ok(count)
+        tracing::info!("Migrating data from {} to {}", path, table);
+        let query = format!("INSERT INTO {table} SELECT * FROM {reader}(?)");
+        let inserted = conn.execute(&query, duckdb::params![path])?;
+        tracing::info!("Migrated {} records to {}", inserted, table);
+        Ok(inserted)
     }
 }
 
@@ -222,8 +188,7 @@ pub fn get_builtin_migrations() -> Vec<Migration> {
                     metric_name VARCHAR NOT NULL,
                     value DOUBLE NOT NULL,
                     symbol VARCHAR,
-                    labels JSON,
-                    PRIMARY KEY (timestamp, metric_name, symbol)
+                    labels JSON
                 );
 
                 CREATE TABLE IF NOT EXISTS trading_candles (
@@ -277,12 +242,14 @@ pub fn get_builtin_migrations() -> Vec<Migration> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use tempfile::NamedTempFile;
+    use tempfile::TempDir;
 
     #[tokio::test]
     async fn test_migration_workflow() {
-        let temp_file = NamedTempFile::new().unwrap();
-        let db = DatabaseManager::new(temp_file.path()).await.unwrap();
+        let dir = TempDir::new().unwrap();
+        let db = DatabaseManager::new(dir.path().join("test.duckdb"))
+            .await
+            .unwrap();
 
         let manager = MigrationManager::new(db);
         manager.init_migrations_table().await.unwrap();
@@ -299,8 +266,10 @@ mod tests {
 
     #[tokio::test]
     async fn test_rollback() {
-        let temp_file = NamedTempFile::new().unwrap();
-        let db = DatabaseManager::new(temp_file.path()).await.unwrap();
+        let dir = TempDir::new().unwrap();
+        let db = DatabaseManager::new(dir.path().join("test.duckdb"))
+            .await
+            .unwrap();
 
         let manager = MigrationManager::new(db);
         manager.init_migrations_table().await.unwrap();
