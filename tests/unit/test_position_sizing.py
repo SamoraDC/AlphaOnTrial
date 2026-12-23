@@ -80,7 +80,8 @@ class TestBasicPositionSizing:
             timestamp=datetime.now(),
             symbol='EXPENSIVE',
             signal_type='LONG',
-            strength=1.0
+            strength=1.0,
+            strategy_id='test_strategy'
         )
 
         # 10% of $1,000 = $100
@@ -106,7 +107,8 @@ class TestBasicPositionSizing:
             timestamp=datetime.now(),
             symbol='CHEAP',
             signal_type='LONG',
-            strength=1.0
+            strength=1.0,
+            strategy_id='test_strategy'
         )
 
         # 10% of $10,000 = $1,000
@@ -142,7 +144,8 @@ class TestCommissionImpact:
             timestamp=datetime.now(),
             symbol='TEST',
             signal_type='LONG',
-            strength=1.0
+            strength=1.0,
+            strategy_id='test_strategy'
         )
 
         # Calculate position size (95% of equity)
@@ -188,7 +191,8 @@ class TestCommissionImpact:
             timestamp=datetime.now(),
             symbol='TEST',
             signal_type='LONG',
-            strength=1.0
+            strength=1.0,
+            strategy_id='test_strategy'
         )
 
         position_size = portfolio_handler.position_sizer.calculate_position_size(
@@ -233,7 +237,8 @@ class TestEdgeCases:
             timestamp=datetime.now(),
             symbol='TEST',
             signal_type='LONG',
-            strength=1.0
+            strength=1.0,
+            strategy_id='test_strategy'
         )
 
         # 1% of $10,000 = $100
@@ -262,7 +267,8 @@ class TestEdgeCases:
             timestamp=datetime.now(),
             symbol='TEST',
             signal_type='LONG',
-            strength=1.0
+            strength=1.0,
+            strategy_id='test_strategy'
         )
 
         position_size = portfolio_handler.position_sizer.calculate_position_size(
@@ -291,7 +297,8 @@ class TestEdgeCases:
             timestamp=datetime.now(),
             symbol='TEST',
             signal_type='LONG',
-            strength=1.0
+            strength=1.0,
+            strategy_id='test_strategy'
         )
 
         # Position sizing should still work (based on equity, not just cash)
@@ -327,7 +334,8 @@ class TestMultipleConcurrentPositions:
                 timestamp=datetime.now(),
                 symbol=symbol,
                 signal_type='LONG',
-                strength=1.0
+                strength=1.0,
+                strategy_id='test_strategy'
             )
 
             position_size = portfolio_handler.position_sizer.calculate_position_size(
@@ -375,7 +383,8 @@ class TestMultipleConcurrentPositions:
             timestamp=datetime.now(),
             symbol='STOCK1',
             signal_type='LONG',
-            strength=1.0
+            strength=1.0,
+            strategy_id='test_strategy'
         )
 
         size1 = portfolio_handler.position_sizer.calculate_position_size(
@@ -400,7 +409,8 @@ class TestMultipleConcurrentPositions:
             timestamp=datetime.now(),
             symbol='STOCK2',
             signal_type='LONG',
-            strength=1.0
+            strength=1.0,
+            strategy_id='test_strategy'
         )
 
         size2 = portfolio_handler.position_sizer.calculate_position_size(
@@ -431,7 +441,8 @@ class TestOrderValidation:
             timestamp=datetime.now(),
             symbol='EXPENSIVE',
             signal_type='LONG',
-            strength=1.0
+            strength=1.0,
+            strategy_id='test_strategy'
         )
 
         position_size = portfolio_handler.position_sizer.calculate_position_size(
@@ -463,7 +474,8 @@ class TestOrderValidation:
             timestamp=datetime.now(),
             symbol='STOCK1',
             signal_type='LONG',
-            strength=1.0
+            strength=1.0,
+            strategy_id='test_strategy'
         )
 
         size1 = portfolio_handler.position_sizer.calculate_position_size(
@@ -490,7 +502,8 @@ class TestOrderValidation:
             timestamp=datetime.now(),
             symbol='STOCK2',
             signal_type='LONG',
-            strength=1.0
+            strength=1.0,
+            strategy_id='test_strategy'
         )
 
         size2 = portfolio_handler.position_sizer.calculate_position_size(
@@ -525,7 +538,8 @@ class TestFixedAmountSizer:
             timestamp=datetime.now(),
             symbol='TEST',
             signal_type='LONG',
-            strength=1.0
+            strength=1.0,
+            strategy_id='test_strategy'
         )
 
         position_size = portfolio_handler.position_sizer.calculate_position_size(
@@ -616,7 +630,8 @@ class TestPositionSizerEdgeCases:
             timestamp=datetime.now(),
             symbol='TEST',
             signal_type='EXIT',
-            strength=1.0
+            strength=1.0,
+            strategy_id='test_strategy'
         )
 
         position_size = portfolio_handler.position_sizer.calculate_position_size(
@@ -637,7 +652,8 @@ class TestPositionSizerEdgeCases:
             timestamp=datetime.now(),
             symbol='TEST',
             signal_type='SHORT',
-            strength=1.0
+            strength=1.0,
+            strategy_id='test_strategy'
         )
 
         position_size = portfolio_handler.position_sizer.calculate_position_size(
@@ -675,7 +691,8 @@ class TestBacktestIntegration:
                 timestamp=datetime.now(),
                 symbol=symbol,
                 signal_type='LONG',
-                strength=0.8
+                strength=0.8,
+                strategy_id='test_strategy'
             )
 
             position_size = portfolio_handler.position_sizer.calculate_position_size(
