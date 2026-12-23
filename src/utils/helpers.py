@@ -64,7 +64,7 @@ def calculate_kelly_criterion(
     Returns:
         Optimal position size fraction (0-1)
     """
-    if avg_loss == 0:
+    if avg_loss == 0 or avg_win == 0:
         return 0
 
     win_loss_ratio = abs(avg_win / avg_loss)
@@ -107,7 +107,10 @@ def annualize_metric(
     periods_per_year: int = 252
 ) -> float:
     """
-    Annualize a metric (like volatility or return)
+    Annualize a volatility by the square-root-of-time rule
+
+    Do not use this for returns, which compound (see CAGR above). The rule also
+    assumes returns are not autocorrelated.
 
     Args:
         metric_value: Metric value for the period
