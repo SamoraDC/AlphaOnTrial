@@ -1,170 +1,85 @@
+//! The live-trading gate as seen from outside the crate. Behaviour that needs a
+//! broker is tested in `execution-engine` against a loopback mock.
+
 use common::{config::ExecutionConfig, TradingError};
 use execution_engine::router::OrderRouter;
+use execution_engine::{LIVE_OPT_IN_VALUE, LIVE_OPT_IN_VAR};
 
-#[cfg(test)]
-mod router_security_tests {
-    use super::*;
+const LIVE: &str = "https://api.alpaca.markets/v2";
+const PAPER: &str = "https://paper-api.alpaca.markets/v2";
 
-    /// Test OrderRouter rejects HTTP URLs in live trading
-    #[test]
-    fn test_router_rejects_http_live_trading() {
-        let config = ExecutionConfig {
-            exchange_api_url: "http://api.alpaca.markets".to_string(),
-            api_key: Some("test_key".to_string()),
-            api_secret: Some("test_secret".to_string()),
-            rate_limit_per_second: 10,
-            retry_attempts: 3,
-            retry_delay_ms: 1000,
-            paper_trading: false,
-        };
-
-        let result = OrderRouter::new(config);
-        assert!(result.is_err());
-        match result.unwrap_err() {
-            TradingError::Configuration(msg) => {
-                assert!(msg.contains("must use HTTPS"));
-            }
-            _ => panic!("Expected Configuration error"),
-        }
+fn config(url: &str, paper_trading: bool) -> ExecutionConfig {
+    ExecutionConfig {
+        exchange_api_url: url.to_string(),
+        api_key: Some("test_key".to_string()),
+        api_secret: Some("test_secret".to_string()),
+        rate_limit_per_second: 10,
+        retry_attempts: 3,
+        retry_delay_ms: 1000,
+        paper_trading,
+        max_slippage_bps: 50.0,
     }
+}
 
-    /// Test OrderRouter accepts HTTPS URLs in live trading
-    #[test]
-    fn test_router_accepts_https_live_trading() {
-        let config = ExecutionConfig {
-            exchange_api_url: "https://api.alpaca.markets".to_string(),
-            api_key: Some("PKABCDEF123456".to_string()),
-            api_secret: Some("secret123".to_string()),
-            rate_limit_per_second: 10,
-            retry_attempts: 3,
-            retry_delay_ms: 1000,
-            paper_trading: false,
-        };
-
-        let result = OrderRouter::new(config);
-        assert!(result.is_ok());
+fn refusal(config: ExecutionConfig) -> String {
+    match OrderRouter::new(config) {
+        Err(TradingError::Configuration(message)) => message,
+        Err(other) => panic!("unexpected error: {other}"),
+        Ok(_) => panic!("router must have been refused"),
     }
+}
 
-    /// Test OrderRouter allows HTTP in paper trading mode
-    #[test]
-    fn test_router_allows_http_paper_trading() {
-        let config = ExecutionConfig {
-            exchange_api_url: "http://paper-api.alpaca.markets".to_string(),
-            api_key: None,
-            api_secret: None,
-            rate_limit_per_second: 10,
-            retry_attempts: 3,
-            retry_delay_ms: 1000,
-            paper_trading: true,
-        };
+/// One test, because the environment is shared by every test in the process.
+#[test]
+fn live_host_needs_flag_and_exact_opt_in() {
+    std::env::remove_var(LIVE_OPT_IN_VAR);
+    assert!(refusal(config(LIVE, false)).contains(LIVE_OPT_IN_VAR));
 
-        let result = OrderRouter::new(config);
-        assert!(result.is_ok());
+    std::env::set_var(LIVE_OPT_IN_VAR, "true");
+    assert!(refusal(config(LIVE, false)).contains(LIVE_OPT_IN_VAR));
+
+    std::env::set_var(LIVE_OPT_IN_VAR, LIVE_OPT_IN_VALUE);
+    assert!(refusal(config(LIVE, true)).contains("paper_trading = true"));
+    assert!(OrderRouter::new(config(LIVE, false)).is_ok());
+
+    let mut no_key = config(LIVE, false);
+    no_key.api_key = None;
+    assert!(refusal(no_key).contains("API key not configured"));
+    let mut empty_key = config(LIVE, false);
+    empty_key.api_key = Some(String::new());
+    assert!(refusal(empty_key).contains("cannot be empty"));
+    std::env::remove_var(LIVE_OPT_IN_VAR);
+}
+
+#[test]
+fn flag_and_host_must_agree() {
+    assert!(refusal(config(PAPER, false)).contains("paper_trading = false"));
+    assert!(OrderRouter::new(config(PAPER, true)).is_ok());
+}
+
+#[test]
+fn plain_http_and_other_hosts_are_refused_even_in_paper_mode() {
+    for url in [
+        "http://paper-api.alpaca.markets",
+        "http://localhost:8080",
+        "http://127.0.0.1:8080",
+        "https://example.com",
+    ] {
+        refusal(config(url, true));
     }
+}
 
-    /// Test OrderRouter rejects missing credentials in live trading
-    #[test]
-    fn test_router_rejects_missing_credentials() {
-        let config = ExecutionConfig {
-            exchange_api_url: "https://api.alpaca.markets".to_string(),
-            api_key: None,
-            api_secret: Some("secret".to_string()),
-            rate_limit_per_second: 10,
-            retry_attempts: 3,
-            retry_delay_ms: 1000,
-            paper_trading: false,
-        };
+#[test]
+fn dry_run_needs_no_credentials() {
+    let mut paper = config(PAPER, true);
+    paper.api_key = None;
+    paper.api_secret = None;
+    assert!(OrderRouter::new(paper).is_ok());
+}
 
-        let result = OrderRouter::new(config);
-        assert!(result.is_err());
-        match result.unwrap_err() {
-            TradingError::Configuration(msg) => {
-                assert!(msg.contains("API key not configured"));
-            }
-            _ => panic!("Expected Configuration error"),
-        }
-    }
-
-    /// Test OrderRouter rejects empty credentials in live trading
-    #[test]
-    fn test_router_rejects_empty_credentials() {
-        let config = ExecutionConfig {
-            exchange_api_url: "https://api.alpaca.markets".to_string(),
-            api_key: Some("".to_string()),
-            api_secret: Some("secret".to_string()),
-            rate_limit_per_second: 10,
-            retry_attempts: 3,
-            retry_delay_ms: 1000,
-            paper_trading: false,
-        };
-
-        let result = OrderRouter::new(config);
-        assert!(result.is_err());
-        match result.unwrap_err() {
-            TradingError::Configuration(msg) => {
-                assert!(msg.contains("cannot be empty"));
-            }
-            _ => panic!("Expected Configuration error"),
-        }
-    }
-
-    /// Test OrderRouter rejects zero rate limit
-    #[test]
-    fn test_router_rejects_zero_rate_limit() {
-        let config = ExecutionConfig {
-            exchange_api_url: "https://api.alpaca.markets".to_string(),
-            api_key: Some("key".to_string()),
-            api_secret: Some("secret".to_string()),
-            rate_limit_per_second: 0,
-            retry_attempts: 3,
-            retry_delay_ms: 1000,
-            paper_trading: false,
-        };
-
-        let result = OrderRouter::new(config);
-        assert!(result.is_err());
-        match result.unwrap_err() {
-            TradingError::Configuration(msg) => {
-                assert!(msg.contains("rate_limit_per_second must be greater than 0"));
-            }
-            _ => panic!("Expected Configuration error"),
-        }
-    }
-
-    /// Test OrderRouter enforces TLS 1.2 minimum
-    #[test]
-    fn test_router_enforces_tls_version() {
-        // This test verifies the router is configured with min_tls_version
-        // The actual TLS negotiation happens at runtime, but we can verify
-        // the router was created successfully with TLS requirements
-        let config = ExecutionConfig {
-            exchange_api_url: "https://api.alpaca.markets".to_string(),
-            api_key: Some("PKABCDEF123456".to_string()),
-            api_secret: Some("secret123".to_string()),
-            rate_limit_per_second: 10,
-            retry_attempts: 3,
-            retry_delay_ms: 1000,
-            paper_trading: false,
-        };
-
-        let router = OrderRouter::new(config);
-        assert!(router.is_ok(), "Router should be created with TLS requirements");
-    }
-
-    /// Test that paper trading mode doesn't require credentials
-    #[test]
-    fn test_paper_trading_no_credentials_required() {
-        let config = ExecutionConfig {
-            exchange_api_url: "http://localhost:8080".to_string(),
-            api_key: None,
-            api_secret: None,
-            rate_limit_per_second: 10,
-            retry_attempts: 3,
-            retry_delay_ms: 1000,
-            paper_trading: true,
-        };
-
-        let result = OrderRouter::new(config);
-        assert!(result.is_ok());
-    }
+#[test]
+fn zero_rate_limit_is_rejected() {
+    let mut paper = config(PAPER, true);
+    paper.rate_limit_per_second = 0;
+    assert!(refusal(paper).contains("rate_limit_per_second"));
 }
