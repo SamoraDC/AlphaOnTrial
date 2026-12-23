@@ -147,7 +147,8 @@ class RegimeDetector:
         coeffs = np.polyfit(x, recent_prices, 1)
         poly = np.poly1d(coeffs)
         fitted = poly(x)
-        r_squared = 1 - (np.sum((recent_prices - fitted) ** 2) / np.sum((recent_prices - np.mean(recent_prices)) ** 2))
+        total_ss = np.sum((recent_prices - np.mean(recent_prices)) ** 2)
+        r_squared = 1 - np.sum((recent_prices - fitted) ** 2) / total_ss if total_ss > 0 else 0.0
 
         # Regime detection logic
         regime = MarketRegime.UNKNOWN
