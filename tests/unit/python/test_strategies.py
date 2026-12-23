@@ -1,175 +1,102 @@
 """
-Unit tests for trading strategies.
-
-Tests cover:
-- Signal generation correctness
-- Strategy parameter sensitivity
-- Edge case handling
-- Strategy invariants
+Behaviour and invariants of the momentum and mean reversion strategies.
 """
-import pytest
-import pandas as pd
+
 import numpy as np
+import pandas as pd
+import pytest
+
+from src.strategies.base import SignalType
+from src.strategies.mean_reversion import MeanReversion
+from src.strategies.momentum import MomentumStrategy
 
 
-@pytest.mark.unit
+def ohlcv(close):
+    close = np.asarray(close, float)
+    data = pd.DataFrame(
+        {'open': close, 'high': close + 0.5, 'low': close - 0.5,
+         'close': close, 'volume': 1_000_000.0},
+        index=pd.date_range('2023-01-01', periods=len(close), freq='1h'))
+    data.attrs['symbol'] = 'TEST'
+    return data
+
+
+def noisy(n=400, seed=42):
+    rng = np.random.default_rng(seed)
+    drift = np.repeat(rng.choice([-0.006, 0.006], n // 40 + 1), 40)[:n]
+    return ohlcv(100 * np.exp(np.cumsum(drift + rng.normal(0, 0.008, n))))
+
+
+def momentum():
+    return MomentumStrategy(use_adx_filter=False, volume_confirmation=False)
+
+
+def key(signals):
+    return [(s.timestamp, s.signal_type, s.price) for s in signals]
+
+
 class TestMomentumStrategy:
-    """Test suite for momentum-based strategies."""
+    def test_uptrend_generates_long_entry(self):
+        signals = momentum().generate_signals(ohlcv(np.linspace(100, 130, 80) +
+                                              np.sin(np.arange(80))), latest_only=False)
+        assert signals and signals[0].signal_type == SignalType.LONG
 
-    def test_signal_generation(self, simple_momentum_strategy, sample_ohlcv_data):
-        """Test that momentum strategy generates valid signals."""
-        signals = simple_momentum_strategy.generate_signals(sample_ohlcv_data)
+    def test_downtrend_generates_no_long_entry(self):
+        # Short entries are disabled in this strategy, so it stays flat
+        signals = momentum().generate_signals(ohlcv(np.linspace(130, 100, 80)),
+                                              latest_only=False)
+        assert signals == []
 
-        # Signals should be -1, 0, or 1
-        assert signals['signal'].isin([-1, 0, 1]).all()
-
-        # Should have same length as input data
-        assert len(signals) == len(sample_ohlcv_data)
-
-    def test_uptrend_generates_buy_signal(self, simple_momentum_strategy):
-        """Test that strong uptrend generates buy signals."""
-        # Create data with clear uptrend
-        dates = pd.date_range('2023-01-01', periods=50, freq='1h')
-        uptrend_data = pd.DataFrame({
-            'timestamp': dates,
-            'close': np.linspace(100, 120, 50)  # Steady 20% increase
-        })
-
-        signals = simple_momentum_strategy.generate_signals(uptrend_data)
-
-        # Should generate buy signals in the uptrend
-        assert (signals['signal'] == 1).sum() > 0
-
-    def test_downtrend_generates_sell_signal(self, simple_momentum_strategy):
-        """Test that strong downtrend generates sell signals."""
-        dates = pd.date_range('2023-01-01', periods=50, freq='1h')
-        downtrend_data = pd.DataFrame({
-            'timestamp': dates,
-            'close': np.linspace(120, 100, 50)  # 20% decrease
-        })
-
-        signals = simple_momentum_strategy.generate_signals(downtrend_data)
-
-        # Should generate sell signals in the downtrend
-        assert (signals['signal'] == -1).sum() > 0
-
-    def test_sideways_market_minimal_signals(self, simple_momentum_strategy):
-        """Test that sideways market generates few signals."""
-        dates = pd.date_range('2023-01-01', periods=100, freq='1h')
-        np.random.seed(42)
-        sideways_data = pd.DataFrame({
-            'timestamp': dates,
-            'close': 100 + np.random.normal(0, 0.5, 100)  # Tight range
-        })
-
-        signals = simple_momentum_strategy.generate_signals(sideways_data)
-
-        # Most signals should be neutral (0)
-        neutral_ratio = (signals['signal'] == 0).sum() / len(signals)
-        assert neutral_ratio > 0.8
+    def test_flat_market_generates_nothing(self):
+        assert momentum().generate_signals(ohlcv(np.full(100, 100.0)), latest_only=False) == []
 
 
-@pytest.mark.unit
 class TestMeanReversionStrategy:
-    """Test suite for mean reversion strategies."""
+    @staticmethod
+    def shock(level):
+        base = 100 + 0.2 * np.sin(np.arange(30))
+        return ohlcv(np.append(base, level))
 
-    def test_signal_generation(self, simple_mean_reversion_strategy, sample_ohlcv_data):
-        """Test mean reversion strategy generates valid signals."""
-        signals = simple_mean_reversion_strategy.generate_signals(sample_ohlcv_data)
+    def test_oversold_generates_long(self):
+        signals = MeanReversion().generate_signals(self.shock(85.0))
+        assert [s.signal_type for s in signals] == [SignalType.LONG]
 
-        assert signals['signal'].isin([-1, 0, 1]).all()
-        assert len(signals) == len(sample_ohlcv_data)
-
-    def test_oversold_generates_buy(self, simple_mean_reversion_strategy):
-        """Test that oversold conditions generate buy signals."""
-        dates = pd.date_range('2023-01-01', periods=50, freq='1h')
-
-        # Create mean reversion scenario: spike down then recovery
-        prices = np.concatenate([
-            np.ones(20) * 100,  # Stable at 100
-            np.ones(10) * 85,   # Sharp drop (oversold)
-            np.ones(20) * 100   # Return to mean
-        ])
-
-        data = pd.DataFrame({
-            'timestamp': dates,
-            'close': prices
-        })
-
-        signals = simple_mean_reversion_strategy.generate_signals(data)
-
-        # Should generate buy signals during the drop
-        buy_signals = signals.loc[20:30, 'signal']
-        assert (buy_signals == 1).sum() > 0
-
-    def test_overbought_generates_sell(self, simple_mean_reversion_strategy):
-        """Test that overbought conditions generate sell signals."""
-        dates = pd.date_range('2023-01-01', periods=50, freq='1h')
-
-        # Create mean reversion scenario: spike up then reversion
-        prices = np.concatenate([
-            np.ones(20) * 100,  # Stable at 100
-            np.ones(10) * 115,  # Sharp rise (overbought)
-            np.ones(20) * 100   # Return to mean
-        ])
-
-        data = pd.DataFrame({
-            'timestamp': dates,
-            'close': prices
-        })
-
-        signals = simple_mean_reversion_strategy.generate_signals(data)
-
-        # Should generate sell signals during the spike
-        sell_signals = signals.loc[20:30, 'signal']
-        assert (sell_signals == -1).sum() > 0
+    def test_overbought_generates_short(self):
+        signals = MeanReversion().generate_signals(self.shock(115.0))
+        assert [s.signal_type for s in signals] == [SignalType.SHORT]
 
 
-@pytest.mark.unit
+@pytest.mark.parametrize('factory', [momentum, MeanReversion])
 class TestStrategyInvariants:
-    """Test strategy invariants that should always hold."""
+    def test_signals_are_well_formed(self, factory):
+        data = noisy()
+        signals = factory().generate_signals(data, latest_only=False)
+        assert signals
+        for signal in signals:
+            assert signal.symbol == 'TEST'
+            assert signal.timestamp in data.index
+            assert signal.price == data.loc[signal.timestamp, 'close']
+            assert 0.0 <= signal.confidence <= 1.0
 
-    def test_no_future_data_leakage(self, simple_momentum_strategy, sample_ohlcv_data):
-        """Critical: Strategy should not use future data."""
-        # Signal at time T should only depend on data up to T
+    def test_no_future_data_leakage(self, factory):
+        data = noisy()
+        full = factory().generate_signals(data, latest_only=False)
+        for end in (100, 200, 333):
+            partial = factory().generate_signals(data.iloc[:end], latest_only=False)
+            assert key(partial) == key([s for s in full if s.timestamp <= data.index[end - 1]])
 
-        full_signals = simple_momentum_strategy.generate_signals(sample_ohlcv_data)
+    def test_deterministic(self, factory):
+        data = noisy()
+        assert key(factory().generate_signals(data, latest_only=False)) == \
+            key(factory().generate_signals(data, latest_only=False))
 
-        # Check that signal at index i matches when using only data[:i+1]
-        test_indices = [50, 100, 200]
+    def test_missing_prices_do_not_crash_or_signal_on_the_gap(self, factory):
+        data = noisy()
+        data.iloc[100:106, data.columns.get_loc('close')] = np.nan
+        signals = factory().generate_signals(data, latest_only=False)
+        assert all(np.isfinite(s.price) for s in signals)
 
-        for idx in test_indices:
-            partial_data = sample_ohlcv_data.iloc[:idx+1]
-            partial_signals = simple_momentum_strategy.generate_signals(partial_data)
-
-            # Last signal should match
-            assert full_signals.iloc[idx]['signal'] == partial_signals.iloc[-1]['signal']
-
-    def test_deterministic_signals(self, simple_momentum_strategy, sample_ohlcv_data):
-        """Test that strategy produces same signals for same input."""
-        signals1 = simple_momentum_strategy.generate_signals(sample_ohlcv_data)
-        signals2 = simple_momentum_strategy.generate_signals(sample_ohlcv_data)
-
-        assert signals1.equals(signals2)
-
-    def test_handles_missing_data_gracefully(self, simple_momentum_strategy):
-        """Test strategy handles NaN values appropriately."""
-        dates = pd.date_range('2023-01-01', periods=100, freq='1h')
-        data = pd.DataFrame({
-            'timestamp': dates,
-            'close': np.random.randn(100) + 100
-        })
-
-        # Introduce some NaN values
-        data.loc[20:25, 'close'] = np.nan
-
-        # Strategy should not crash
-        signals = simple_momentum_strategy.generate_signals(data)
-        assert len(signals) == len(data)
-
-    def test_parameter_bounds(self):
-        """Unknown parameters are rejected instead of being ignored."""
-        from src.strategies.momentum import MomentumStrategy
-
+    def test_unknown_parameters_are_rejected(self, factory):
+        strategy_class = type(factory())
         with pytest.raises(ValueError):
-            MomentumStrategy(parameters={'lookback': -5})
+            strategy_class(parameters={'lookback': -5})
