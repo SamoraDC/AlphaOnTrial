@@ -18,6 +18,9 @@ serde_json.workspace = true
 sha2 = "0.10"
 toml = "0.8"
 
+[build-dependencies]
+sha2 = "0.10"
+
 [[bin]]
 name = "quant"
 path = "src/main.rs"
