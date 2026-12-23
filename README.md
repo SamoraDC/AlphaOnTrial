@@ -168,6 +168,7 @@ its effect, the correction and the test that guards it.
 
 ```bash
 cargo test --manifest-path rust/Cargo.toml --workspace      # needs PYO3_PYTHON pointing at Python 3.12 or older
+cargo test --manifest-path tests/Cargo.toml                 # the same libraries used from outside
 QUANT_BIN=rust/target/research/quant python -m pytest -n 4  # default suite; never contacts a broker
 ```
 
