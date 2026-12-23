@@ -108,6 +108,18 @@ class TrendClassifier(BaseMLModel):
 
         return labels
 
+    def to_labels(self, y: np.ndarray) -> np.ndarray:
+        """
+        Accept either class labels or returns.
+
+        Only an array containing nothing but 0, 1 and 2 is read as labels; a
+        window of small positive returns must not be truncated to "down".
+        """
+        y = np.asarray(y)
+        if np.isin(y, (0, 1, 2)).all():
+            return y.astype(int)
+        return self.create_trend_labels(y)
+
     def train(self, X: np.ndarray, y: np.ndarray, **kwargs) -> Dict[str, float]:
         """
         Train the trend classification model.
@@ -120,11 +132,7 @@ class TrendClassifier(BaseMLModel):
         Returns:
             Training metrics
         """
-        # Convert returns to labels if needed
-        if np.max(y) <= 2 and np.min(y) >= 0:
-            y_labels = y.astype(int)
-        else:
-            y_labels = self.create_trend_labels(y)
+        y_labels = self.to_labels(y)
 
         # Train model
         self.model.fit(X, y_labels)
@@ -134,9 +142,9 @@ class TrendClassifier(BaseMLModel):
         y_pred = self.model.predict(X)
         metrics = {
             'train_accuracy': accuracy_score(y_labels, y_pred),
-            'train_precision': precision_score(y_labels, y_pred, average='weighted'),
-            'train_recall': recall_score(y_labels, y_pred, average='weighted'),
-            'train_f1': f1_score(y_labels, y_pred, average='weighted')
+            'train_precision': precision_score(y_labels, y_pred, average='weighted', zero_division=0),
+            'train_recall': recall_score(y_labels, y_pred, average='weighted', zero_division=0),
+            'train_f1': f1_score(y_labels, y_pred, average='weighted', zero_division=0)
         }
 
         # Store in metadata
@@ -195,27 +203,24 @@ class TrendClassifier(BaseMLModel):
         if not self.is_trained:
             raise ValueError("Model must be trained before evaluation")
 
-        # Convert returns to labels if needed
-        if np.max(y) <= 2 and np.min(y) >= 0:
-            y_labels = y.astype(int)
-        else:
-            y_labels = self.create_trend_labels(y)
+        y_labels = self.to_labels(y)
 
         y_pred = self.predict(X)
 
         metrics = {
             'test_accuracy': accuracy_score(y_labels, y_pred),
-            'test_precision': precision_score(y_labels, y_pred, average='weighted'),
-            'test_recall': recall_score(y_labels, y_pred, average='weighted'),
-            'test_f1': f1_score(y_labels, y_pred, average='weighted'),
-            'test_precision_down': precision_score(y_labels, y_pred, labels=[0], average='micro'),
-            'test_precision_up': precision_score(y_labels, y_pred, labels=[2], average='micro')
+            'test_precision': precision_score(y_labels, y_pred, average='weighted', zero_division=0),
+            'test_recall': recall_score(y_labels, y_pred, average='weighted', zero_division=0),
+            'test_f1': f1_score(y_labels, y_pred, average='weighted', zero_division=0),
+            'test_precision_down': precision_score(y_labels, y_pred, labels=[0], average='micro', zero_division=0),
+            'test_precision_up': precision_score(y_labels, y_pred, labels=[2], average='micro', zero_division=0)
         }
 
         # Store classification report
         self.metadata['test_metrics'] = metrics
         self.metadata['classification_report'] = classification_report(
-            y_labels, y_pred, target_names=['Down', 'Neutral', 'Up']
+            y_labels, y_pred, labels=[0, 1, 2],
+            target_names=['Down', 'Neutral', 'Up'], zero_division=0
         )
 
         return metrics
