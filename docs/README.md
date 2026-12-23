@@ -1,5 +1,8 @@
 # py_rt Documentation
 
+> **December 2026:** an audit withdrew the performance, latency and coverage figures in the reports below. Current
+> state and results: [README](../README.md) and [audit](audit/AUDITORIA_QUANTITATIVA.md).
+
 Welcome to the comprehensive documentation for the py_rt (Python + Rust Trading) system.
 
 ## Documentation Structure
