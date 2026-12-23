@@ -8,6 +8,7 @@ Provides:
 """
 
 import functools
+import inspect
 import time
 import traceback
 from typing import Any, Callable, Dict, Optional
@@ -126,7 +127,7 @@ def log_execution_time(
                         )
 
         # Return appropriate wrapper
-        if functools.iscoroutinefunction(func):
+        if inspect.iscoroutinefunction(func):
             return async_wrapper
         else:
             return sync_wrapper
@@ -309,7 +310,7 @@ def with_correlation_id(func: Callable) -> Callable:
         with correlation_id():
             return await func(*args, **kwargs)
 
-    if functools.iscoroutinefunction(func):
+    if inspect.iscoroutinefunction(func):
         return async_wrapper
     else:
         return sync_wrapper
