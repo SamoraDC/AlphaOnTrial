@@ -1,179 +1,74 @@
 """
-Unit tests for feature engineering.
-
-Tests cover:
-- Technical indicator calculations
-- Feature transformation accuracy
-- Edge case handling
-- Numerical stability
+Unit tests for src.data.indicators.TechnicalIndicators.
 """
-import pytest
-import pandas as pd
+
 import numpy as np
+import pandas as pd
+import pytest
+
+from src.data.indicators import TechnicalIndicators as TI
 
 
-@pytest.mark.unit
+@pytest.fixture
+def prices():
+    rng = np.random.default_rng(7)
+    return pd.Series(100 * np.exp(np.cumsum(rng.normal(0, 0.01, 200))),
+                     index=pd.date_range('2024-01-01', periods=200, freq='D'))
+
+
 class TestTechnicalIndicators:
-    """Test suite for technical indicator calculations."""
+    def test_sma(self, prices):
+        result = TI.sma(prices, 20)
+        assert result.iloc[:19].isna().all()
+        assert result.iloc[19] == pytest.approx(prices.iloc[:20].mean())
+        assert result.iloc[-1] == pytest.approx(prices.iloc[-20:].mean())
 
-    def test_sma_calculation(self, sample_ohlcv_data):
-        """Test Simple Moving Average calculation."""
-        window = 20
+    def test_ema_follows_the_recursion(self, prices):
+        result = TI.ema(prices, 20).dropna()
+        previous, current = result.iloc[-2], result.iloc[-1]
+        assert current == pytest.approx(previous + 2 / 21 * (prices.iloc[-1] - previous))
 
-        # Manual SMA calculation
-        expected_sma = sample_ohlcv_data['close'].rolling(window=window).mean()
+    def test_rsi_bounds(self, prices):
+        values = TI.rsi(prices, 14).dropna()
+        assert len(values) > 0
+        assert values.between(0, 100).all()
 
-        # actual_sma = calculate_sma(sample_ohlcv_data['close'], window)
-        # assert np.allclose(actual_sma, expected_sma, equal_nan=True)
-        assert True  # Placeholder
+    def test_rsi_of_monotonic_series(self):
+        rising = pd.Series(np.arange(1.0, 40.0))
+        assert TI.rsi(rising, 14).iloc[-1] == pytest.approx(100.0)
+        assert TI.rsi(rising[::-1].reset_index(drop=True), 14).iloc[-1] == pytest.approx(0.0)
 
-    def test_ema_calculation(self, sample_ohlcv_data):
-        """Test Exponential Moving Average calculation."""
-        span = 20
+    def test_bollinger_bands(self, prices):
+        upper, middle, lower = TI.bollinger_bands(prices, 20, 2)
+        window = prices.iloc[-20:]
+        assert middle.iloc[-1] == pytest.approx(window.mean())
+        half_width = upper.iloc[-1] - middle.iloc[-1]
+        assert half_width == pytest.approx(middle.iloc[-1] - lower.iloc[-1])
+        assert half_width == pytest.approx(2 * window.std(ddof=0))
 
-        expected_ema = sample_ohlcv_data['close'].ewm(span=span, adjust=False).mean()
-
-        # actual_ema = calculate_ema(sample_ohlcv_data['close'], span)
-        # assert np.allclose(actual_ema, expected_ema, equal_nan=True)
-        assert True  # Placeholder
-
-    def test_rsi_calculation(self):
-        """Test RSI (Relative Strength Index) calculation."""
-        # Create test data with known RSI
-        prices = pd.Series([
-            44, 44.34, 44.09, 43.61, 44.33, 44.83, 45.10, 45.42, 45.84, 46.08,
-            45.89, 46.03, 45.61, 46.28, 46.28, 46.00, 46.03, 46.41, 46.22, 45.64
-        ])
-
-        # RSI should be between 0 and 100
-        # rsi = calculate_rsi(prices, period=14)
-        # assert (rsi >= 0).all()
-        # assert (rsi <= 100).all()
-        assert True  # Placeholder
-
-    def test_bollinger_bands(self, sample_ohlcv_data):
-        """Test Bollinger Bands calculation."""
-        window = 20
-        num_std = 2
-
-        sma = sample_ohlcv_data['close'].rolling(window=window).mean()
-        std = sample_ohlcv_data['close'].rolling(window=window).std()
-
-        expected_upper = sma + (num_std * std)
-        expected_lower = sma - (num_std * std)
-
-        # upper, middle, lower = calculate_bollinger_bands(
-        #     sample_ohlcv_data['close'], window, num_std
-        # )
-        # assert np.allclose(upper, expected_upper, equal_nan=True)
-        # assert np.allclose(lower, expected_lower, equal_nan=True)
-        assert True  # Placeholder
-
-    def test_macd_calculation(self, sample_ohlcv_data):
-        """Test MACD indicator calculation."""
-        fast = 12
-        slow = 26
-        signal = 9
-
-        ema_fast = sample_ohlcv_data['close'].ewm(span=fast, adjust=False).mean()
-        ema_slow = sample_ohlcv_data['close'].ewm(span=slow, adjust=False).mean()
-        expected_macd = ema_fast - ema_slow
-        expected_signal = expected_macd.ewm(span=signal, adjust=False).mean()
-
-        # macd_line, signal_line, histogram = calculate_macd(
-        #     sample_ohlcv_data['close'], fast, slow, signal
-        # )
-        # assert np.allclose(macd_line, expected_macd, equal_nan=True)
-        assert True  # Placeholder
+    def test_macd(self, prices):
+        line, signal, histogram = TI.macd(prices, 12, 26, 9)
+        pd.testing.assert_series_equal(
+            line, TI.ema(prices, 12) - TI.ema(prices, 26), check_names=False)
+        np.testing.assert_allclose(histogram.dropna(), (line - signal).dropna())
 
 
-@pytest.mark.unit
-class TestFeatureTransformations:
-    """Test suite for feature transformation functions."""
+class TestProperties:
+    @pytest.mark.parametrize('indicator', [TI.sma, TI.ema, TI.rsi])
+    def test_past_values_ignore_the_future(self, prices, indicator):
+        full = indicator(prices, 14)
+        partial = indicator(prices.iloc[:120], 14)
+        pd.testing.assert_series_equal(full.iloc[:120], partial)
 
-    def test_log_returns(self, sample_ohlcv_data):
-        """Test log returns calculation."""
-        prices = sample_ohlcv_data['close']
-        expected_returns = np.log(prices / prices.shift(1))
+    def test_constant_prices_give_no_infinities(self):
+        flat = pd.Series([100.0] * 50)
+        for values in (TI.rsi(flat, 14), *TI.bollinger_bands(flat, 20, 2), *TI.macd(flat)):
+            assert not np.isinf(values).any()
 
-        # actual_returns = calculate_log_returns(prices)
-        # assert np.allclose(actual_returns, expected_returns, equal_nan=True)
-        assert True  # Placeholder
+    def test_window_longer_than_data(self):
+        result = TI.sma(pd.Series([100.0, 101.0, 102.0]), 20)
+        assert len(result) == 3 and result.isna().all()
 
-    def test_percentage_returns(self, sample_ohlcv_data):
-        """Test percentage returns calculation."""
-        prices = sample_ohlcv_data['close']
-        expected_returns = prices.pct_change()
-
-        # actual_returns = calculate_pct_returns(prices)
-        # assert np.allclose(actual_returns, expected_returns, equal_nan=True)
-        assert True  # Placeholder
-
-    def test_standardization(self):
-        """Test feature standardization (z-score)."""
-        data = pd.Series([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
-
-        expected_mean = 0
-        expected_std = 1
-
-        # standardized = standardize_features(data)
-        # assert abs(standardized.mean() - expected_mean) < 1e-10
-        # assert abs(standardized.std() - expected_std) < 1e-10
-        assert True  # Placeholder
-
-    def test_normalization(self):
-        """Test feature normalization to [0, 1] range."""
-        data = pd.Series([10, 20, 30, 40, 50])
-
-        # normalized = normalize_features(data)
-        # assert normalized.min() == 0
-        # assert normalized.max() == 1
-        assert True  # Placeholder
-
-
-@pytest.mark.unit
-class TestFeatureEdgeCases:
-    """Test edge cases in feature calculations."""
-
-    def test_handles_zero_volatility(self):
-        """Test features handle constant price gracefully."""
-        constant_prices = pd.Series([100] * 50)
-
-        # Should not divide by zero or produce NaN
-        # std = constant_prices.rolling(window=20).std()
-        # normalized = normalize_features(constant_prices)
-
-        assert True  # Placeholder
-
-    def test_handles_extreme_values(self):
-        """Test features handle extreme price movements."""
-        prices = pd.Series([100, 100, 100, 1000, 100, 100])  # Price spike
-
-        # returns = calculate_pct_returns(prices)
-        # assert not np.isinf(returns).any()
-        assert True  # Placeholder
-
-    def test_insufficient_data(self):
-        """Test features handle insufficient data gracefully."""
-        short_series = pd.Series([100, 101, 102])
-
-        # Should handle gracefully when window > data length
-        # sma = calculate_sma(short_series, window=20)
-        # assert len(sma) == len(short_series)
-        assert True  # Placeholder
-
-    def test_numerical_stability(self):
-        """Test numerical stability with very small/large numbers."""
-        # Very small prices
-        small_prices = pd.Series([1e-8, 1.1e-8, 1.2e-8, 1.15e-8])
-
-        # Very large prices
-        large_prices = pd.Series([1e8, 1.1e8, 1.2e8, 1.15e8])
-
-        # Both should produce valid features
-        # small_returns = calculate_pct_returns(small_prices)
-        # large_returns = calculate_pct_returns(large_prices)
-
-        # Returns should be similar (scale invariant)
-        # assert np.allclose(small_returns, large_returns, equal_nan=True)
-        assert True  # Placeholder
+    @pytest.mark.parametrize('scale', [1e-8, 1e8])
+    def test_rsi_is_scale_invariant(self, prices, scale):
+        np.testing.assert_allclose(TI.rsi(prices * scale, 14), TI.rsi(prices, 14), rtol=1e-6)
