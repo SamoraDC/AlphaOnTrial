@@ -1,5 +1,5 @@
 """
-Daily ETF simulator, written from the specification.
+Daily ETF simulator, written from the conventions of the protocol.
 
 Orders are target values fixed at the decision close; until filled at an open
 they drift with the ETF's returns.
@@ -14,7 +14,7 @@ import pandas as pd
 
 from src.research.papers import read_panel
 
-SCENARIOS = ("gross", "net", "stressed")
+SCENARIOS = ("gross", "net", "stressed", "expensive_borrow")
 
 
 @dataclass
@@ -34,8 +34,12 @@ class Market:
         return self.symbols.index(symbol)
 
 
-def load_market(panels: Path) -> Market:
-    frames = {k: read_panel(panels, f"etf_{k}") for k in ("overnight", "intraday", "volume")}
+def load_market(panels: Path, end: str) -> Market:
+    """The ETF panels up to ``end``, which must be a session."""
+    last = pd.Timestamp(end)
+    frames = {k: read_panel(panels, f"etf_{k}").loc[:last] for k in ("overnight", "intraday", "volume")}
+    if any(frame.empty or frame.index[-1] != last for frame in frames.values()):
+        raise ValueError(f"etf_end {end} is not a session of the panels")
     dates, symbols = frames["overnight"].index, list(frames["overnight"].columns)
     for frame in frames.values():
         if not frame.index.equals(dates) or list(frame.columns) != symbols:
@@ -71,6 +75,8 @@ def build_costs(protocol: Dict, symbols: List[str], scenario: str) -> Costs:
 
     one_way = np.array([lookup(costs["one_way_bps"], s) / 1e4 for s in symbols])
     borrow = np.array([lookup(costs["borrow_pct_year"], s) / 100.0 for s in symbols])
+    if scenario == "expensive_borrow":
+        borrow = np.maximum(borrow, costs["borrow_stress_pct_year"] / 100.0)
     return Costs(
         scenario != "gross", one_way * multiplier, borrow * multiplier,
         costs["cash_spread_pct_year"] / 100.0 * multiplier,
@@ -81,6 +87,9 @@ def build_costs(protocol: Dict, symbols: List[str], scenario: str) -> Costs:
 class Run(NamedTuple):
     returns: np.ndarray
     first_fill: Optional[int]
+    turnover: np.ndarray  # |trades| of each session / previous equity
+    cost: np.ndarray  # trading cost of each session / previous equity
+    exposure: np.ndarray  # sum of |holdings| / equity at each close
 
 
 def carry(cash: float, held: np.ndarray, rf: float, years: float, costs: Costs) -> float:
@@ -108,7 +117,7 @@ def simulate(market: Market, decisions: Mapping[int, np.ndarray], costs: Costs) 
     held = np.zeros(assets)
     order = np.zeros(assets)
     waiting = np.zeros(assets, dtype=bool)
-    returns = np.zeros(sessions)
+    returns, turnover, cost, exposure = (np.zeros(sessions) for _ in range(4))
     first_fill: Optional[int] = None
 
     for t in range(sessions):
@@ -122,8 +131,11 @@ def simulate(market: Market, decisions: Mapping[int, np.ndarray], costs: Costs) 
                 trade = np.where(fill, order - held, 0.0)
                 held = np.where(fill, order, held)
                 cash -= trade.sum()
+                turnover[t] = np.abs(trade).sum() / equity
                 if costs.trading:
-                    cash -= float(np.abs(trade) @ costs.one_way)
+                    paid = float(np.abs(trade) @ costs.one_way)
+                    cash -= paid
+                    cost[t] = paid / equity
                 waiting &= ~fill
                 if first_fill is None and np.any(trade != 0.0):
                     first_fill = t
@@ -132,8 +144,9 @@ def simulate(market: Market, decisions: Mapping[int, np.ndarray], costs: Costs) 
         close = cash + held.sum()
         returns[t] = close / equity - 1.0
         equity = close
+        exposure[t] = np.abs(held).sum() / equity
         weights = decisions.get(t)
         if weights is not None:
             order = weights * equity
             waiting = (weights != 0.0) | (held != 0.0)
-    return Run(returns, first_fill)
+    return Run(returns, first_fill, turnover, cost, exposure)
