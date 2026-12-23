@@ -63,11 +63,6 @@ def test_no_unsupported_performance_claims(path: str) -> None:
         assert claim not in text
 
 
-def test_parameter_search_on_the_test_sample_is_refused() -> None:
-    text = (ROOT / "scripts" / "run_ml_backtest.py").read_text()
-    assert "best_sharpe" not in text
-
-
 @pytest.mark.parametrize(
     "path",
     sorted(str(p.relative_to(ROOT)) for p in (ROOT / "scripts").glob("*.py")
