@@ -10,8 +10,17 @@ Implements Monte Carlo methods specifically designed for ML strategies:
 
 import numpy as np
 import pandas as pd
-from typing import Dict, List, Tuple, Optional
+from typing import Callable, Dict, List, Optional
 from dataclasses import dataclass
+
+from src.simulations.monte_carlo import MonteCarloSimulator
+
+# Metrics for which a smaller value is better
+ERROR_METRICS = ('mse', 'mae', 'rmse', 'mape')
+
+
+def _lower_is_better(metric: str) -> bool:
+    return metric.lower().split('_')[-1] in ERROR_METRICS
 
 
 @dataclass
@@ -46,52 +55,49 @@ class MLMonteCarloSimulator:
             config: Simulation configuration
         """
         self.config = config or MonteCarloConfig()
-        np.random.seed(self.config.random_seed)
+        self.rng = np.random.default_rng(self.config.random_seed)
+        self.bootstrap = MonteCarloSimulator(
+            num_simulations=self.config.n_simulations,
+            confidence_level=self.config.confidence_level,
+            random_seed=self.config.random_seed
+        )
 
     def simulate_prediction_uncertainty(
         self,
-        model,
+        fit: Callable,
+        X_train: np.ndarray,
+        y_train: np.ndarray,
         X: np.ndarray,
         n_simulations: Optional[int] = None
     ) -> Dict:
         """
-        Simulate prediction uncertainty using bootstrap.
+        Estimation uncertainty of predictions for fixed samples.
+
+        The model is refitted on block-bootstrapped training data and every
+        refit predicts the same rows of X.
 
         Args:
-            model: Trained ML model
+            fit: fit(X_train, y_train) returning a model with predict()
+            X_train: Training features
+            y_train: Training targets
             X: Features to predict on
-            n_simulations: Number of bootstrap samples
+            n_simulations: Number of refits
 
         Returns:
             Dictionary with prediction statistics
         """
-        n_simulations = n_simulations or self.config.n_simulations
-        n_samples = len(X)
-
-        predictions = []
-
-        for _ in range(n_simulations):
-            # Bootstrap sample
-            indices = np.random.choice(n_samples, size=n_samples, replace=True)
-            X_bootstrap = X[indices]
-
-            # Predict
-            pred = model.predict(X_bootstrap)
-            predictions.append(pred)
-
-        predictions = np.array(predictions)
-
-        # Calculate statistics
-        mean_pred = predictions.mean(axis=0)
-        std_pred = predictions.std(axis=0)
-        lower_bound = np.percentile(predictions, 2.5, axis=0)
-        upper_bound = np.percentile(predictions, 97.5, axis=0)
+        indices = self.bootstrap.bootstrap_indices(
+            len(X_train), num_paths=n_simulations or self.config.n_simulations
+        )
+        predictions = np.array(
+            [fit(X_train[i], y_train[i]).predict(X) for i in indices]
+        )
 
         return {
-            'mean': mean_pred,
-            'std': std_pred,
-            'lower_95': lower_bound,
-            'upper_95': upper_bound,
+            'mean': predictions.mean(axis=0),
+            'std': predictions.std(axis=0),
+            'lower_95': np.percentile(predictions, 2.5, axis=0),
+            'upper_95': np.percentile(predictions, 97.5, axis=0),
             'predictions': predictions
         }
 
@@ -118,7 +124,9 @@ class MLMonteCarloSimulator:
         """
         # Baseline score
         baseline_score = model.evaluate(X, y)
-        baseline_metric = list(baseline_score.values())[0]
+        metric_name, baseline_metric = list(baseline_score.items())[0]
+        # Positive importance always means that permuting made the model worse
+        sign = -1.0 if _lower_is_better(metric_name) else 1.0
 
         importances = []
 
@@ -128,12 +136,12 @@ class MLMonteCarloSimulator:
             for _ in range(n_repeats):
                 # Permute feature
                 X_permuted = X.copy()
-                X_permuted[:, i] = np.random.permutation(X_permuted[:, i])
+                X_permuted[:, i] = self.rng.permutation(X_permuted[:, i])
 
                 # Evaluate with permuted feature
                 score = model.evaluate(X_permuted, y)
                 metric = list(score.values())[0]
-                scores.append(baseline_metric - metric)
+                scores.append(sign * (baseline_metric - metric))
 
             importances.append({
                 'feature': feature_name,
@@ -148,82 +156,57 @@ class MLMonteCarloSimulator:
         model,
         X: np.ndarray,
         y: np.ndarray,
+        cost_bps: float = 5.0,
         initial_capital: float = 100000,
         n_simulations: Optional[int] = None
     ) -> Dict:
         """
-        Monte Carlo simulation of strategy returns.
+        Bootstrap the strategy's realised returns net of turnover costs.
 
         Args:
-            model: Trained trading model
-            X: Features
-            y: Actual returns
+            model: Model trained on data that precedes X
+            X: Out-of-sample features in time order
+            y: Return following each row of X
+            cost_bps: Cost per unit of turnover, in basis points
             initial_capital: Starting capital
-            n_simulations: Number of simulations
+            n_simulations: Number of bootstrap paths
 
         Returns:
             Dictionary with simulation results and risk metrics
         """
-        n_simulations = n_simulations or self.config.n_simulations
+        signals = np.sign(np.asarray(model.predict(X), dtype=float))
+        turnover = np.abs(np.diff(signals, prepend=0.0))
+        net = signals * np.asarray(y, dtype=float) - turnover * cost_bps / 1e4
 
-        # Get predictions
-        predictions = model.predict(X)
-
-        # Generate signals (simple threshold)
-        signals = np.zeros_like(predictions)
-        signals[predictions > 0] = 1
-        signals[predictions < 0] = -1
-
-        final_values = []
-        max_drawdowns = []
-        sharpe_ratios = []
-
-        for _ in range(n_simulations):
-            # Add noise to returns (simulate market uncertainty)
-            noise_std = np.std(y) * 0.1  # 10% noise
-            noisy_returns = y + np.random.normal(0, noise_std, len(y))
-
-            # Calculate strategy returns
-            strategy_returns = signals * noisy_returns
-
-            # Calculate cumulative wealth
-            cumulative = initial_capital * (1 + strategy_returns).cumprod()
-
-            # Final value
-            final_values.append(cumulative.iloc[-1] if isinstance(cumulative, pd.Series) else cumulative[-1])
-
-            # Max drawdown
-            running_max = np.maximum.accumulate(cumulative)
-            drawdown = (cumulative - running_max) / running_max
-            max_drawdowns.append(drawdown.min() if isinstance(drawdown, pd.Series) else np.min(drawdown))
-
-            # Sharpe ratio
-            mean_return = strategy_returns.mean()
-            std_return = strategy_returns.std()
-            sharpe = mean_return / std_return * np.sqrt(252) if std_return > 0 else 0
-            sharpe_ratios.append(sharpe)
-
-        # Calculate risk metrics
-        final_values = np.array(final_values)
-        returns = (final_values - initial_capital) / initial_capital
+        paths = self.bootstrap.bootstrap_returns(
+            net, num_paths=n_simulations or self.config.n_simulations
+        )
+        equity = np.cumprod(1 + paths, axis=1)
+        returns = equity[:, -1] - 1
+        peaks = np.maximum.accumulate(np.maximum(equity, 1.0), axis=1)
+        drawdowns = (equity / peaks - 1).min(axis=1)
+        std = paths.std(axis=1, ddof=1)
+        sharpe = np.divide(
+            paths.mean(axis=1), std, out=np.zeros_like(std), where=std > 0
+        ) * np.sqrt(252)
 
         var_95 = np.percentile(returns, 5)
-        cvar_95 = returns[returns <= var_95].mean()
 
         return {
             'mean_return': returns.mean(),
             'std_return': returns.std(),
             'median_return': np.median(returns),
             'var_95': var_95,  # Value at Risk (95% confidence)
-            'cvar_95': cvar_95,  # Conditional VaR
-            'mean_sharpe': np.mean(sharpe_ratios),
-            'mean_max_drawdown': np.mean(max_drawdowns),
-            'prob_profit': (returns > 0).sum() / len(returns),
-            'percentile_5': np.percentile(returns, 5),
+            'cvar_95': returns[returns <= var_95].mean(),
+            'mean_sharpe': sharpe.mean(),
+            'mean_max_drawdown': drawdowns.mean(),
+            'prob_profit': (returns > 0).mean(),
+            'percentile_5': var_95,
             'percentile_95': np.percentile(returns, 95),
+            'final_values': initial_capital * equity[:, -1],
             'all_returns': returns,
-            'all_sharpe': sharpe_ratios,
-            'all_drawdowns': max_drawdowns
+            'all_sharpe': list(sharpe),
+            'all_drawdowns': list(drawdowns)
         }
 
     def stress_test_features(
@@ -252,7 +235,7 @@ class MLMonteCarloSimulator:
 
         for _ in range(n_simulations):
             # Random stress scenario
-            perturbation = np.random.normal(1.0, stress_factor * 0.1, X.shape)
+            perturbation = self.rng.normal(1.0, stress_factor * 0.1, X.shape)
             X_stressed = X * perturbation
 
             # Evaluate under stress
@@ -267,7 +250,9 @@ class MLMonteCarloSimulator:
             values = [m[metric] for m in stressed_metrics]
             results[f'{metric}_mean_stressed'] = np.mean(values)
             results[f'{metric}_std_stressed'] = np.std(values)
-            results[f'{metric}_worst'] = np.min(values) if 'r2' in metric else np.max(values)
+            results[f'{metric}_worst'] = (
+                np.max(values) if _lower_is_better(metric) else np.min(values)
+            )
 
         return results
 
@@ -298,9 +283,8 @@ class MLMonteCarloSimulator:
 
         all_metrics = []
 
-        for _ in range(n_bootstrap):
-            # Bootstrap sample
-            indices = np.random.choice(len(X), size=len(X), replace=True)
+        # Stationary bootstrap: errors of a time series are not independent
+        for indices in self.bootstrap.bootstrap_indices(len(X), num_paths=n_bootstrap):
             X_boot = X[indices]
             y_boot = y[indices]
 
@@ -376,6 +360,14 @@ class MLMonteCarloSimulator:
         return "\n".join(report)
 
 
+def _fit_forest(X: np.ndarray, y: np.ndarray):
+    from src.strategies.ml.models import PricePredictor
+
+    model = PricePredictor(model_type='random_forest', n_estimators=50)
+    model.train(X, y)
+    return model
+
+
 def main():
     """Example usage of ML Monte Carlo simulator."""
     print("Monte Carlo Simulation for ML Trading Strategies\n")
@@ -399,7 +391,9 @@ def main():
     simulator = MLMonteCarloSimulator(MonteCarloConfig(n_simulations=500))
 
     print("1. Simulating prediction uncertainty...")
-    uncertainty = simulator.simulate_prediction_uncertainty(model, X[800:])
+    uncertainty = simulator.simulate_prediction_uncertainty(
+        lambda Xb, yb: _fit_forest(Xb, yb), X[:800], y[:800], X[800:], n_simulations=20
+    )
     print(f"   Mean prediction std: {uncertainty['std'].mean():.4f}\n")
 
     print("2. Calculating feature importance...")
