@@ -16,8 +16,8 @@ significantly positive, and none of the 9 ETF strategies is approved. The evalua
 protocol that was already public (commit `875fbf2`).
 
 - **The replications work.** Inside the papers' samples most numbers match: value earns 0.38% a month here and 0.40% in the
-  paper, the volatility-managed market has an alpha of 4.88% a year against 4.86%. Low volatility is the exception, with
-  0.32% against 1.06%.
+  paper, the volatility-managed market has an alpha of 4.88% a year against 4.86%. Two do not: low volatility earns 0.32%
+  against 1.06%, and long-term reversal earns twice the published number.
 - **The effects shrink.** The average monthly effect falls by 59% after the sample, from 0.80% to 0.33%.
   [McLean and Pontiff (2016)](https://doi.org/10.1111/jofi.12365) report 58% after publication.
 - **Costs take the rest.** Low P/E and short-term reversal persist before costs. After costs short-term reversal loses
@@ -120,8 +120,9 @@ short sales. Extra runs double every cost and make all borrowing expensive.
 **Many tests, one error rate.** Holm correction inside each family, a deflated Sharpe ratio, standard errors that allow
 for autocorrelation, and the power of every test beside its verdict: with little power, "not shown" says little.
 
-**Checked by others.** The statistics match `statsmodels`, `scipy` and `arch`. The independent Python implementation
-agrees on every return, statistic and verdict. Bugs are injected on purpose to see whether the tests notice.
+**Checked by others.** The statistics match `statsmodels`, `scipy`, `arch` or a brute-force count. The independent
+Python implementation agrees on every return, statistic and verdict. Bugs are injected on purpose to see whether the
+tests notice.
 
 **Survivorship.** The paper replications use portfolios of all US stocks since 1926, delisted ones included. The ETF
 list contains only funds that exist today, which is a limitation.
