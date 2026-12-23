@@ -1,203 +1,142 @@
 """
-Unit tests for backtesting engine.
-
-Tests cover:
-- Portfolio initialization and management
-- Order execution logic
-- Position tracking
-- Commission calculations
-- Slippage modeling
-- Performance metric calculations
+Unit tests for backtest components: portfolio accounting, position sizing,
+execution costs and performance formulas.
 """
-import pytest
-import pandas as pd
+
+from datetime import datetime
+
 import numpy as np
-from datetime import datetime, timedelta
+import pandas as pd
+import pytest
+
+from src.backtesting import metrics
+from src.backtesting.execution_handler import SimulatedExecutionHandler
+from src.backtesting.portfolio_handler import PortfolioHandler
+from src.backtesting.position_sizers import PercentageOfEquitySizer
+from src.models.events import FillEvent, OrderEvent, SignalEvent
+from src.models.market import Bar
+
+WHEN = datetime(2024, 1, 2)
 
 
-@pytest.mark.unit
-class TestBacktestEngine:
-    """Test suite for backtesting engine core functionality."""
-
-    def test_portfolio_initialization(self):
-        """Test portfolio starts with correct initial capital."""
-        # This would test the actual Portfolio class
-        initial_capital = 100000.0
-        # portfolio = Portfolio(initial_capital=initial_capital)
-        # assert portfolio.cash == initial_capital
-        # assert portfolio.equity == initial_capital
-        # assert len(portfolio.positions) == 0
-        assert True  # Placeholder until Portfolio class exists
-
-    def test_buy_order_execution(self, sample_ohlcv_data):
-        """Test buy order reduces cash and creates position."""
-        # portfolio = Portfolio(initial_capital=100000.0)
-        # order = BuyOrder(symbol='BTC', quantity=1.0, price=50000.0)
-        # portfolio.execute_order(order)
-
-        # assert portfolio.cash == 100000.0 - 50000.0
-        # assert portfolio.positions['BTC'].quantity == 1.0
-        # assert portfolio.positions['BTC'].avg_price == 50000.0
-        assert True  # Placeholder
-
-    def test_sell_order_execution(self):
-        """Test sell order increases cash and reduces position."""
-        # portfolio = Portfolio(initial_capital=100000.0)
-        # portfolio.execute_order(BuyOrder('BTC', 1.0, 50000.0))
-        # portfolio.execute_order(SellOrder('BTC', 0.5, 55000.0))
-
-        # assert portfolio.positions['BTC'].quantity == 0.5
-        # Expected cash: 100000 - 50000 + (0.5 * 55000) = 77500
-        # assert portfolio.cash == 77500.0
-        assert True  # Placeholder
-
-    def test_commission_calculation(self):
-        """Test commission is properly deducted from trades."""
-        commission_rate = 0.001  # 0.1%
-        trade_value = 10000.0
-        expected_commission = trade_value * commission_rate
-
-        # portfolio = Portfolio(initial_capital=100000.0, commission_rate=commission_rate)
-        # portfolio.execute_order(BuyOrder('BTC', 1.0, 10000.0))
-        # assert portfolio.total_commission == expected_commission
-        assert expected_commission == 10.0
-
-    def test_slippage_modeling(self):
-        """Test slippage affects execution price."""
-        # portfolio = Portfolio(initial_capital=100000.0, slippage_bps=10)
-        # order = BuyOrder('BTC', 1.0, 50000.0)
-        # portfolio.execute_order(order)
-
-        # Expected slippage: 50000 * 0.001 = 50
-        # Expected execution price: 50050
-        # assert portfolio.positions['BTC'].avg_price == 50050.0
-        assert True  # Placeholder
-
-    def test_portfolio_value_calculation(self):
-        """Test portfolio value correctly includes cash and positions."""
-        # portfolio = Portfolio(initial_capital=100000.0)
-        # portfolio.execute_order(BuyOrder('BTC', 1.0, 50000.0))
-
-        # current_prices = {'BTC': 55000.0}
-        # portfolio_value = portfolio.calculate_value(current_prices)
-
-        # Expected: 50000 cash + 1.0 * 55000 position = 105000
-        # assert portfolio_value == 105000.0
-        assert True  # Placeholder
-
-    def test_no_lookhead_bias(self, sample_ohlcv_data):
-        """Critical: Ensure no future data is used in backtesting."""
-        # This is a property that should hold for all strategies
-        # At time T, only data up to T should be available
-
-        # Test that signals at index i only use data[:i+1]
-        for i in range(10, len(sample_ohlcv_data)):
-            # strategy = SomeStrategy()
-            # signals = strategy.generate_signals(sample_ohlcv_data[:i+1])
-            # assert len(signals) == i + 1
-            pass
-
-        assert True  # Placeholder
-
-    def test_position_sizing(self):
-        """Test position sizing respects capital constraints."""
-        # portfolio = Portfolio(initial_capital=10000.0)
-
-        # Should not allow buying more than available capital
-        # order = BuyOrder('BTC', 1.0, 50000.0)  # Exceeds capital
-        # with pytest.raises(InsufficientCapitalError):
-        #     portfolio.execute_order(order)
-        assert True  # Placeholder
-
-    def test_short_selling_not_allowed(self):
-        """Test that short selling is prevented (if configured)."""
-        # portfolio = Portfolio(initial_capital=100000.0, allow_short=False)
-
-        # Try to sell without position
-        # with pytest.raises(InsufficientPositionError):
-        #     portfolio.execute_order(SellOrder('BTC', 1.0, 50000.0))
-        assert True  # Placeholder
+def fill(quantity, price, commission=0.0):
+    return FillEvent(timestamp=WHEN, symbol='BTC', exchange='SIM', quantity=quantity,
+                     direction='BUY' if quantity > 0 else 'SELL',
+                     fill_price=price, commission=commission)
 
 
-@pytest.mark.unit
+class TestPortfolio:
+    def test_initialization(self):
+        portfolio = PortfolioHandler(100_000.0).portfolio
+        assert portfolio.cash == portfolio.equity == 100_000.0
+        assert portfolio.positions == {}
+
+    def test_buy_reduces_cash_and_creates_position(self):
+        handler = PortfolioHandler(100_000.0)
+        handler.update_fill(fill(2, 10_000.0))
+        assert handler.portfolio.cash == pytest.approx(80_000.0)
+        assert handler.quantity('BTC') == 2
+        assert handler.portfolio.positions['BTC'].average_price == 10_000.0
+
+    def test_sell_increases_cash_and_reduces_position(self):
+        handler = PortfolioHandler(100_000.0)
+        handler.update_fill(fill(2, 10_000.0))
+        handler.update_fill(fill(-1, 11_000.0))
+        assert handler.quantity('BTC') == 1
+        assert handler.portfolio.cash == pytest.approx(91_000.0)
+
+    def test_commission_is_deducted_from_cash(self):
+        handler = PortfolioHandler(100_000.0)
+        handler.update_fill(fill(1, 10_000.0, commission=10.0))
+        assert handler.portfolio.cash == pytest.approx(89_990.0)
+
+    def test_equity_includes_marked_positions(self):
+        handler = PortfolioHandler(100_000.0)
+        handler.update_fill(fill(1, 50_000.0))
+        handler.mark_to_market({'BTC': 55_000.0})
+        assert handler.portfolio.equity == pytest.approx(105_000.0)
+
+    def test_fill_beyond_cash_is_refused(self):
+        handler = PortfolioHandler(10_000.0)
+        with pytest.raises(ValueError, match='Insufficient cash'):
+            handler.update_fill(fill(1, 50_000.0))
+
+    def test_sizer_uses_equity_and_close(self):
+        handler = PortfolioHandler(10_000.0, position_sizer=PercentageOfEquitySizer(0.5))
+        signal = SignalEvent(timestamp=WHEN, symbol='BTC', signal_type='LONG',
+                             strength=1.0, strategy_id='t')
+        size = handler.position_sizer.calculate_position_size(signal, handler.portfolio, 300.0)
+        assert size == 16
+
+    def test_exit_without_position_creates_no_order(self):
+        handler = PortfolioHandler(10_000.0)
+        signal = SignalEvent(timestamp=WHEN, symbol='BTC', signal_type='EXIT',
+                             strength=1.0, strategy_id='t')
+        assert handler.generate_orders(signal) == []
+
+
+class TestExecutionCosts:
+    @pytest.mark.parametrize('direction,expected', [('BUY', 50_050.0), ('SELL', 49_950.0)])
+    def test_slippage_moves_price_against_the_trader(self, direction, expected):
+        handler = SimulatedExecutionHandler(
+            commission_rate=0.001, slippage_bps=10.0, market_impact_bps=0.0, half_spread_bps=0.0)
+        order = OrderEvent(timestamp=WHEN, symbol='BTC', order_type='MKT',
+                           quantity=1, direction=direction)
+        bar = Bar(symbol='BTC', timestamp=WHEN, open=50_000.0, high=51_000.0,
+                  low=49_000.0, close=50_500.0, volume=10.0)
+        executed = handler.execute_order(order, bar)
+        assert executed.fill_price == pytest.approx(expected)
+        assert executed.commission == pytest.approx(expected * 0.001)
+
+
 class TestPerformanceMetrics:
-    """Test suite for performance metric calculations."""
+    RETURNS = np.array([0.01, -0.02, 0.015, 0.005, -0.01, 0.02])
 
-    def test_sharpe_ratio_calculation(self, sample_returns):
-        """Test Sharpe ratio calculation."""
-        risk_free_rate = 0.02 / 252  # 2% annual, daily
+    def test_sharpe_ratio_matches_definition(self):
+        excess = self.RETURNS - 0.02 / 252
+        expected = excess.mean() / excess.std(ddof=1) * np.sqrt(252)
+        value = metrics.sharpe_ratio(self.RETURNS, risk_free_rate=0.02, periods_per_year=252)
+        assert value == pytest.approx(expected)
 
-        # sharpe = calculate_sharpe_ratio(sample_returns, risk_free_rate)
-        # Expected: (mean - rf) / std * sqrt(252)
-        expected_sharpe = (sample_returns.mean() - risk_free_rate) / sample_returns.std() * np.sqrt(252)
+    def test_sharpe_of_constant_returns_is_undefined(self):
+        assert np.isnan(metrics.sharpe_ratio(np.full(10, 0.01)))
 
-        # assert abs(sharpe - expected_sharpe) < 0.01
-        assert True  # Placeholder
+    def test_max_drawdown_is_peak_to_trough(self):
+        assert metrics.max_drawdown([110.0, 88.0, 99.0, 120.0], 100.0)[0] == pytest.approx(-0.2)
 
-    def test_max_drawdown_calculation(self, sample_returns):
-        """Test maximum drawdown calculation."""
-        cumulative = (1 + sample_returns).cumprod()
-        running_max = cumulative.expanding().max()
-        drawdown = (cumulative - running_max) / running_max
+    def test_drawdown_counts_the_initial_capital_as_a_peak(self):
+        assert metrics.max_drawdown([90.0, 95.0], 100.0)[0] == pytest.approx(-0.1)
 
-        expected_max_dd = drawdown.min()
-
-        # max_dd = calculate_max_drawdown(sample_returns)
-        # assert abs(max_dd - expected_max_dd) < 0.0001
-        assert expected_max_dd < 0  # Drawdown should be negative
-
-    def test_win_rate_calculation(self):
-        """Test win rate calculation."""
-        trades = pd.Series([100, -50, 200, -30, 150, -20])
-        winning_trades = (trades > 0).sum()
-        total_trades = len(trades)
-
-        expected_win_rate = winning_trades / total_trades
-
-        # win_rate = calculate_win_rate(trades)
-        # assert win_rate == expected_win_rate
-        assert expected_win_rate == 0.5
-
-    def test_profit_factor(self):
-        """Test profit factor calculation."""
-        trades = pd.Series([100, -50, 200, -30, 150, -20])
-
-        gross_profit = trades[trades > 0].sum()
-        gross_loss = abs(trades[trades < 0].sum())
-        expected_pf = gross_profit / gross_loss if gross_loss > 0 else float('inf')
-
-        # pf = calculate_profit_factor(trades)
-        # assert abs(pf - expected_pf) < 0.01
-        assert expected_pf > 1  # Should be profitable
+    def test_win_rate_and_profit_factor(self):
+        stats = metrics.trade_statistics([100, -50, 200, -30, 150, -20])
+        assert stats['win_rate'] == pytest.approx(50.0)
+        assert stats['profit_factor'] == pytest.approx(450 / 100)
 
 
-@pytest.mark.unit
-class TestBacktestValidation:
-    """Test suite for backtest validation and integrity checks."""
+class TestDataValidation:
+    def frame(self):
+        return pd.DataFrame({
+            'timestamp': pd.date_range('2024-01-01', periods=5),
+            'open': 10.0, 'high': 11.0, 'low': 9.0, 'close': 10.0, 'volume': 100.0,
+        })
 
-    def test_timestamp_ordering(self, sample_ohlcv_data):
-        """Test that data is properly time-ordered."""
-        timestamps = sample_ohlcv_data['timestamp']
-        assert timestamps.is_monotonic_increasing
+    def test_bars_are_replayed_in_time_order(self):
+        from src.backtesting.data_handler import HistoricalDataHandler
 
-    def test_price_consistency(self, sample_ohlcv_data):
-        """Test OHLC price relationships."""
-        data = sample_ohlcv_data
+        handler = HistoricalDataHandler.from_frames({'X': self.frame().iloc[::-1]})
+        seen = []
+        while True:
+            handler.update_bars()
+            if not handler.continue_backtest:
+                break
+            seen.append(handler.get_latest_bar('X').timestamp)
+        assert len(seen) == 5 and seen == sorted(seen)
 
-        # High should be >= Open, Close, Low
-        assert (data['high'] >= data['open']).all()
-        assert (data['high'] >= data['close']).all()
-        assert (data['high'] >= data['low']).all()
+    def test_rows_with_missing_values_are_dropped(self):
+        from src.backtesting.data_handler import HistoricalDataHandler
 
-        # Low should be <= Open, Close, High
-        assert (data['low'] <= data['open']).all()
-        assert (data['low'] <= data['close']).all()
-
-    def test_volume_non_negative(self, sample_ohlcv_data):
-        """Test that volume is never negative."""
-        assert (sample_ohlcv_data['volume'] >= 0).all()
-
-    def test_no_missing_data(self, sample_ohlcv_data):
-        """Test for missing data in critical columns."""
-        assert not sample_ohlcv_data['close'].isna().any()
-        assert not sample_ohlcv_data['volume'].isna().any()
+        data = self.frame()
+        data.loc[2, 'close'] = np.nan
+        handler = HistoricalDataHandler.from_frames({'X': data})
+        assert len(handler.symbol_data['X']) == 4
+        assert not handler.symbol_data['X']['close'].isna().any()
