@@ -1,10 +1,10 @@
-use risk_manager::RiskManagerService;
-use tracing_subscriber::{fmt, prelude::*, EnvFilter};
 use common::config::SystemConfig;
 use common::health::HealthCheck;
-use common::metrics::{MetricsConfig, start_metrics_server};
+use common::metrics::{start_metrics_server, MetricsConfig};
+use risk_manager::RiskManagerService;
 use std::sync::Arc;
 use tokio::sync::RwLock;
+use tracing_subscriber::{fmt, prelude::*, EnvFilter};
 
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
@@ -34,11 +34,21 @@ async fn main() -> anyhow::Result<()> {
     // Log risk limits
     tracing::info!("Risk Limits:");
     tracing::info!("  Max Position Size: {}", config.risk.max_position_size);
-    tracing::info!("  Max Notional Exposure: ${}", config.risk.max_notional_exposure);
+    tracing::info!(
+        "  Max Notional Exposure: ${}",
+        config.risk.max_notional_exposure
+    );
     tracing::info!("  Max Open Positions: {}", config.risk.max_open_positions);
     tracing::info!("  Stop Loss: {}%", config.risk.stop_loss_percent);
     tracing::info!("  Trailing Stop: {}%", config.risk.trailing_stop_percent);
-    tracing::info!("  Circuit Breaker: {}", if config.risk.enable_circuit_breaker { "ENABLED" } else { "DISABLED" });
+    tracing::info!(
+        "  Circuit Breaker: {}",
+        if config.risk.enable_circuit_breaker {
+            "ENABLED"
+        } else {
+            "DISABLED"
+        }
+    );
     tracing::info!("  Max Loss Threshold: ${}", config.risk.max_loss_threshold);
 
     // Create health status tracker
@@ -52,7 +62,10 @@ async fn main() -> anyhow::Result<()> {
             Some(handle)
         }
         Err(e) => {
-            tracing::warn!("Failed to start metrics server: {}. Continuing without metrics.", e);
+            tracing::warn!(
+                "Failed to start metrics server: {}. Continuing without metrics.",
+                e
+            );
             None
         }
     };
