@@ -104,6 +104,19 @@ class SignOfReturn:
                        price=float(data['close'].iloc[-1]), metadata={'target_weight': 0.5})]
 
 
+def test_direction_of_the_next_bar_is_invisible(tmp_path):
+    """Force the bar after the cut up, then down: nothing up to the cut may change."""
+    data = random_walk(N, seed=4)
+    moment = data['timestamp'].iloc[CUT]
+    runs = []
+    for factor in (0.5, 2.0):
+        future = data.copy()
+        future.loc[CUT + 1:, ['open', 'high', 'low', 'close']] *= factor
+        runs.append(make_engine(tmp_path, {'AAA': future}, SignOfReturn()).run())
+    for key in ['signals', 'orders', 'holdings', 'equity_curve']:
+        pd.testing.assert_frame_equal(*[_until(r[key], moment) for r in runs])
+
+
 @pytest.mark.parametrize('seed', [1, 2, 3])
 def test_no_free_lunch_on_a_random_walk(tmp_path, seed):
     data = random_walk(1200, seed=seed, vol=0.01, gap=0.01)
