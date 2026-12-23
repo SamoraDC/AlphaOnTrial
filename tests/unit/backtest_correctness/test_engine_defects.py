@@ -199,3 +199,26 @@ def test_cannot_import_error_in_transaction_costs():
     price, slippage = OrderBookSlippageModel().calculate_execution_price(
         15, 'buy', {'asks': [(10, 10), (11, 10)], 'bids': []})
     assert price == pytest.approx(155 / 15)
+
+
+def test_missing_data_raises_without_process_or_network(tmp_path, monkeypatch):
+    import os
+    import socket
+    import subprocess
+
+    from src.backtesting.data_handler import HistoricalDataHandler
+
+    attempts = []
+
+    def forbidden(*args, **kwargs):
+        attempts.append(args)
+        raise AssertionError('the backtest tried to leave the process')
+
+    for owner, name in [(subprocess, 'Popen'), (subprocess, 'run'), (os, 'system'),
+                        (socket.socket, 'connect'), (socket, 'create_connection')]:
+        monkeypatch.setattr(owner, name, forbidden)
+    with pytest.raises(FileNotFoundError) as error:
+        HistoricalDataHandler(['ZZZ'], tmp_path)
+    assert attempts == []
+    assert 'ZZZ.csv' in str(error.value)
+    assert 'scripts/download_market_data.py --symbols ZZZ' in str(error.value)
