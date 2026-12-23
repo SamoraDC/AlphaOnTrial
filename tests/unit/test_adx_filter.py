@@ -180,23 +180,15 @@ class TestADXFilter:
             assert signal.metadata['adx'] is not None or signal.metadata['adx'] >= 0
             print(f"✅ Signal metadata includes ADX: {signal.metadata['adx']}")
 
-    def test_adx_filter_logs_skip_messages(self, strategy_with_adx, ranging_market_data, caplog):
-        """Test that ADX filter logs when it skips signals"""
-        import logging
-        caplog.set_level(logging.DEBUG)
+    def test_adx_filter_blocks_entries_below_threshold(self, ranging_market_data):
+        """No entry is taken on a bar whose ADX is below the threshold"""
+        strategy = MomentumStrategy(
+            use_adx_filter=True, adx_threshold=101.0, volume_confirmation=False)
+        unfiltered = MomentumStrategy(use_adx_filter=False, volume_confirmation=False)
 
-        signals = strategy_with_adx.generate_signals(ranging_market_data)
-
-        # Check for debug log messages about skipped signals
-        skip_messages = [record for record in caplog.records
-                        if 'SKIPPING SIGNAL' in record.message and 'ADX' in record.message]
-
-        # We expect some skip messages in a ranging market
-        # (ADX < 25 should trigger skip logs)
-        if len(skip_messages) > 0:
-            print(f"✅ ADX filter logged {len(skip_messages)} skip messages")
-        else:
-            print("ℹ️ No skip messages (market may have had brief trending periods)")
+        assert unfiltered.generate_signals(ranging_market_data, latest_only=False)
+        # ADX cannot exceed 100, so this threshold must block every entry
+        assert strategy.generate_signals(ranging_market_data, latest_only=False) == []
 
     def test_week3_expected_trade_reduction(self, strategy_with_adx, strategy_without_adx):
         """Test WEEK 3 expected impact: 15-20% fewer trades with ADX filter"""
