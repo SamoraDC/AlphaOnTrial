@@ -8,10 +8,10 @@
 //! This checks the statistics, not causality: a small look-ahead barely moves the
 //! rejection rates. `tests/causality.rs` and the types in `market.rs` do that.
 
-use crate::evaluate::{gross_tests, judge};
+use crate::evaluate::{approval_hurdle, gross_tests, judge};
 use crate::market::Market;
 use crate::protocol::Protocol;
-use crate::stats::basic::{normal_quantile, Test};
+use crate::stats::basic::{normal_cdf, normal_quantile};
 use anyhow::{ensure, Result};
 use rand::{Rng, SeedableRng};
 use rand_chacha::ChaCha8Rng;
@@ -30,8 +30,10 @@ pub struct Calibration {
     pub expected: (f64, f64),
     /// Share of simulations with at least one Holm-adjusted rejection.
     pub family_error: f64,
-    /// Share of simulations with at least one approved strategy.
+    /// Share of simulations with at least one approved strategy, and the highest
+    /// share that a correct rule would show.
     pub approval_error: f64,
+    pub approval_limit: f64,
 }
 
 impl Calibration {
@@ -39,7 +41,7 @@ impl Calibration {
         let (_, high) = self.expected;
         self.rejection.iter().all(|(_, rate)| *rate <= high)
             && self.family_error <= high
-            && self.approval_error <= self.family_error
+            && self.approval_error <= self.approval_limit
     }
 }
 
@@ -66,10 +68,9 @@ pub fn calibrate(market: &Market, protocol: &Protocol, simulations: usize) -> Re
                 .collect();
             let shuffled = market.resample(&rows, |asset, r| r - drift[asset])?;
             let tests = gross_tests(&shuffled, protocol)?;
-            let tests: Vec<(Test, &[f64])> = tests.iter().map(|(t, x)| (*t, &x[..])).collect();
-            let verdicts = judge(protocol, &tests, 1);
+            let verdicts = judge(protocol, &tests, 0);
             Ok((
-                tests.iter().map(|(t, _)| t.p_one_sided < level).collect(),
+                tests.iter().map(|e| e.test.p_one_sided < level).collect(),
                 verdicts.iter().any(|v| v.holm_p < level),
                 verdicts.iter().any(|v| v.approved),
             ))
@@ -79,7 +80,11 @@ pub fn calibrate(market: &Market, protocol: &Protocol, simulations: usize) -> Re
     let n = simulations as f64;
     let rate = |hits: usize| hits as f64 / n;
     let comparisons = protocol.strategy.len() as f64 + 1.0;
-    let margin = normal_quantile(1.0 - 0.005 / comparisons) * (level * (1.0 - level) / n).sqrt();
+    let sure = normal_quantile(1.0 - 0.005 / comparisons);
+    let margin = |share: f64| sure * (share * (1.0 - share) / n).sqrt();
+    // Bonferroni: each strategy clears the hurdle by luck with this probability.
+    let trials = protocol.strategy.len();
+    let approvals = trials as f64 * normal_cdf(-approval_hurdle(protocol, trials));
     Ok(Calibration {
         simulations,
         sessions,
@@ -93,8 +98,9 @@ pub fn calibrate(market: &Market, protocol: &Protocol, simulations: usize) -> Re
                 (spec.id.clone(), rate(hits))
             })
             .collect(),
-        expected: ((level - margin).max(0.0), level + margin),
+        expected: ((level - margin(level)).max(0.0), level + margin(level)),
         family_error: rate(outcomes.iter().filter(|(_, any, _)| *any).count()),
         approval_error: rate(outcomes.iter().filter(|(_, _, any)| *any).count()),
+        approval_limit: approvals + margin(approvals),
     })
 }
