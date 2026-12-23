@@ -6,6 +6,7 @@ WEEK 3 ENHANCEMENT: Added ADX trending market filter
 Momentum Strategy using RSI and MACD with Risk Management
 """
 
+import warnings
 from typing import Dict, Any, Optional
 import pandas as pd
 import numpy as np
@@ -44,6 +45,9 @@ class MomentumStrategy(Strategy):
         SHORT: 20 < RSI < 40 (captures strong bearish momentum)
     """
 
+    # Subclass defaults that should not trigger the unused-parameter warning
+    _quiet_defaults: tuple = ()
+
     def __init__(
         self,
         rsi_period: int = 14,
@@ -71,6 +75,8 @@ class MomentumStrategy(Strategy):
         use_adx_filter: bool = True,
         adx_period: int = 14,
         adx_threshold: float = 25.0,  # ADX >25 = trending market (good for momentum)
+        min_holding_period: int = 10,
+        sma_period: int = 50,
         parameters: Optional[Dict[str, Any]] = None
     ):
         """
@@ -88,8 +94,7 @@ class MomentumStrategy(Strategy):
             - Position sizing based on volatility
             - Risk-adjusted capital allocation
         """
-        params = parameters or {}
-        params.update({
+        params = self._merge_parameters({
             'rsi_period': rsi_period,
             'rsi_oversold': rsi_oversold,
             'rsi_overbought': rsi_overbought,
@@ -111,9 +116,19 @@ class MomentumStrategy(Strategy):
             'use_adx_filter': use_adx_filter,
             'adx_period': adx_period,
             'adx_threshold': adx_threshold,
-        })
+            'min_holding_period': min_holding_period,
+            'sma_period': sma_period,
+        }, parameters)
 
         super().__init__(name="MomentumStrategy", parameters=params)
+
+        unused = {'rsi_oversold': 30, 'rsi_overbought': 70, 'atr_multiplier': 1.5}
+        changed = [k for k, v in unused.items()
+                   if params[k] != v and (k, params[k]) not in self._quiet_defaults]
+        if changed:
+            warnings.warn(
+                f"{type(self).__name__}: {changed} have no effect on signals or size; "
+                "entry zones are fixed at RSI 58-82", UserWarning, stacklevel=2)
 
         # WEEK 3: Initialize market regime detector for ADX calculation
         use_adx_filter = params.get('use_adx_filter', True)
@@ -133,6 +148,10 @@ class MomentumStrategy(Strategy):
         # Track active positions for exit signals
         # PHASE 2: Added highest_price for trailing stops
         self.active_positions = {}  # {symbol: {'entry_price': float, 'entry_time': datetime, 'type': 'long'/'short', 'highest_price': float, 'lowest_price': float}}
+
+    def generate_signals_for_symbol(self, symbol: str, data: pd.DataFrame) -> list[Signal]:
+        """Signals for the last bar of a symbol's history (backtest engine entry point)."""
+        return self._signals_for_latest_bar(symbol, data)
 
     def generate_signals(self, data: pd.DataFrame, latest_only: bool = True) -> list[Signal]:
         """Generate momentum-based signals with exit logic and risk management
@@ -278,6 +297,7 @@ class MomentumStrategy(Strategy):
                 position_type = position['type']
 
                 # PHASE 2: Track highest/lowest price for trailing stops
+                highest_price = lowest_price = entry_price
                 use_trailing_stop = self.get_parameter('use_trailing_stop', True)
                 if use_trailing_stop:
                     if position_type == 'long':
@@ -290,7 +310,7 @@ class MomentumStrategy(Strategy):
                         self.active_positions[symbol]['lowest_price'] = lowest_price
 
                 # CRITICAL FIX: Calculate holding period FIRST to enforce minimum hold time
-                bars_held = i - data.index.get_loc(entry_time)
+                bars_held = self._bars_held(data, i, entry_time)
                 min_holding_period = self.get_parameter('min_holding_period', 10)  # Hold at least 10 bars
 
                 # Calculate P&L
@@ -375,6 +395,7 @@ class MomentumStrategy(Strategy):
                             'entry_price': entry_price,
                             'position_type': position_type,
                             'bars_held': bars_held,
+                            'holding_period_bypassed': bars_held < min_holding_period,
                             'rsi': float(current['rsi']),
                             'macd': float(current['macd']),
                             'highest_price': float(highest_price) if position_type == 'long' else None,
