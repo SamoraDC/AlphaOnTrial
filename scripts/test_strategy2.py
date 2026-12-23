@@ -176,34 +176,11 @@ def create_summary_report(results):
 | Average Loss | {trade_stats.get('avg_loss', 0):.2%} |
 | Profit Factor | {trade_stats.get('profit_factor', 0):.2f} |
 
-## Analysis
+## Interpretation
 
-### Expected vs Actual
-- **Expected Trades**: 20-50 trades
-- **Actual Trades**: {trade_stats.get('total_trades', 0)}
-- **Expected Win Rate**: >50%
-- **Actual Win Rate**: {metrics.get('win_rate', 0):.2%}
-
-### Comparison to Current Strategy
-- Current strategy generates ~5 trades
-- Simplified strategy generates {trade_stats.get('total_trades', 0)} trades
-- {'✅ MORE signals as expected' if trade_stats.get('total_trades', 0) > 10 else '❌ Still too few signals'}
-
-## Conclusions
-
-### Signal Generation
-- {'✅ SUCCESS: Removing filters increased trade frequency' if trade_stats.get('total_trades', 0) > 10 else '❌ FAILED: Still generating too few trades'}
-
-### Win Rate
-- {'✅ SUCCESS: Win rate improved (>50%)' if metrics.get('win_rate', 0) > 0.5 else '⚠️ WARNING: Win rate still below 50%'}
-
-### Overall Assessment
-{'✅ Strategy 2 shows improvement - simplified approach generates more trades' if trade_stats.get('total_trades', 0) > 10 else '❌ Strategy 2 did not solve the issue - need to investigate data quality'}
-
-## Next Steps
-1. {'Compare with Strategy 1 results' if trade_stats.get('total_trades', 0) > 10 else 'Investigate data loading and validation'}
-2. {'Test on longer time period' if trade_stats.get('total_trades', 0) > 10 else 'Check if RSI/MACD calculations are correct'}
-3. {'Consider Strategy 3 if needed' if trade_stats.get('total_trades', 0) > 10 else 'Verify market data has sufficient volatility'}
+This is a single historical window that was also used while developing the
+strategy, so the figures are in-sample. They are not evidence of future
+performance.
 
 ---
 Generated: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}
