@@ -53,7 +53,7 @@ class TestSignalGeneration:
         data.attrs['symbol'] = 'TEST'
 
         # Generate signals
-        signals = strategy.generate_signals(data)
+        signals = strategy.generate_signals(data, latest_only=False)
 
         # ASSERT: Strategy should generate at least 1 signal
         assert len(signals) > 0, (
@@ -99,7 +99,7 @@ class TestSignalGeneration:
         data.attrs['symbol'] = 'TEST'
 
         # Generate signals
-        signals = strategy.generate_signals(data)
+        signals = strategy.generate_signals(data, latest_only=False)
 
         # ASSERT: Strategy should generate at least 1 signal
         assert len(signals) > 0, (
@@ -142,7 +142,7 @@ class TestSignalTypeValidation:
         data.set_index('timestamp', inplace=True)
         data.attrs['symbol'] = 'TEST'
 
-        signals = strategy.generate_signals(data)
+        signals = strategy.generate_signals(data, latest_only=False)
 
         # ASSERT: All signals should have valid types
         valid_types = [SignalType.LONG, SignalType.SHORT, SignalType.EXIT]
@@ -173,7 +173,7 @@ class TestSignalTypeValidation:
         data.set_index('timestamp', inplace=True)
         data.attrs['symbol'] = 'TEST'
 
-        signals = strategy.generate_signals(data)
+        signals = strategy.generate_signals(data, latest_only=False)
 
         # ASSERT: All signals should have valid types
         valid_types = [SignalType.LONG, SignalType.SHORT, SignalType.EXIT]
@@ -218,7 +218,7 @@ class TestEntryExitMatching:
         data.set_index('timestamp', inplace=True)
         data.attrs['symbol'] = 'TEST'
 
-        signals = strategy.generate_signals(data)
+        signals = strategy.generate_signals(data, latest_only=False)
 
         # Count entry and exit signals
         entries = [s for s in signals if s.signal_type in [SignalType.LONG, SignalType.SHORT]]
@@ -268,7 +268,7 @@ class TestEntryExitMatching:
         data.set_index('timestamp', inplace=True)
         data.attrs['symbol'] = 'TEST'
 
-        signals = strategy.generate_signals(data)
+        signals = strategy.generate_signals(data, latest_only=False)
 
         # Count entry and exit signals
         entries = [s for s in signals if s.signal_type in [SignalType.LONG, SignalType.SHORT]]
@@ -323,7 +323,7 @@ class TestPositionTrackingState:
         assert len(strategy.active_positions) == 0, "Should start with no positions"
 
         # Generate signals
-        signals = strategy.generate_signals(data)
+        signals = strategy.generate_signals(data, latest_only=False)
 
         # After signal generation, check position tracking
         logger.info(f"Active positions after signal generation: {strategy.active_positions}")
@@ -374,7 +374,7 @@ class TestPositionTrackingState:
         assert len(strategy.active_positions) == 0, "Should start with no positions"
 
         # Generate signals
-        signals = strategy.generate_signals(data)
+        signals = strategy.generate_signals(data, latest_only=False)
 
         # After signal generation, check position tracking
         logger.info(f"Active positions after signal generation: {strategy.active_positions}")
@@ -420,7 +420,7 @@ class TestSignalMetadata:
         data.set_index('timestamp', inplace=True)
         data.attrs['symbol'] = 'TEST'
 
-        signals = strategy.generate_signals(data)
+        signals = strategy.generate_signals(data, latest_only=False)
 
         if len(signals) > 0:
             for sig in signals:
@@ -465,7 +465,7 @@ class TestSignalMetadata:
         data.set_index('timestamp', inplace=True)
         data.attrs['symbol'] = 'TEST'
 
-        signals = strategy.generate_signals(data)
+        signals = strategy.generate_signals(data, latest_only=False)
 
         if len(signals) > 0:
             for sig in signals:
