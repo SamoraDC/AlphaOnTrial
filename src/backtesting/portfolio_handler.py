@@ -1,348 +1,309 @@
 """
-Portfolio handler for position and cash management during backtesting.
+Portfolio handler: cash, positions, order sizing limits and financing costs.
 """
 
+import math
 from datetime import datetime
 from typing import Dict, List, Optional
+
 import pandas as pd
 from loguru import logger
 
-from src.models.portfolio import Portfolio, Position
+from src.models.portfolio import Portfolio
 from src.models.events import SignalEvent, OrderEvent, FillEvent
+from .position_sizers import (
+    PositionSizer, FixedAmountSizer, PercentageOfEquitySizer, KellyPositionSizer,
+)
+
+__all__ = [
+    'PortfolioHandler', 'PositionSizer', 'FixedAmountSizer',
+    'PercentageOfEquitySizer', 'KellyPositionSizer',
+]
+
+
+def _whole(value: float) -> int:
+    """Floor to a non-negative whole number of shares."""
+    return max(int(math.floor(value + 1e-9)), 0)
 
 
 class PortfolioHandler:
     """
-    Manages portfolio state during backtesting.
+    Tracks positions, cash and equity and turns signals into orders.
 
-    Tracks positions, cash, and equity over time. Generates orders based on
-    trading signals and position sizing rules.
+    Rules:
+    - Order quantity uses equity and the close known when the signal is made.
+    - A signal's metadata 'quantity' (shares) or 'target_weight' (fraction of
+      equity) takes precedence over the sizer.
+    - Long purchases are funded by free cash. Short sale proceeds are held as
+      collateral. Borrowing beyond equity needs max_gross_exposure above 1.
+    - Gross exposure (|long| + |short|) may not be increased past the limit.
+      Price moves can still push it above; positions are not force-liquidated.
     """
 
     def __init__(
         self,
         initial_capital: float,
-        position_sizer: Optional['PositionSizer'] = None,
-        data_handler: Optional['HistoricalDataHandler'] = None,
+        position_sizer: Optional[PositionSizer] = None,
+        data_handler=None,
+        max_gross_exposure: float = 1.0,
+        borrow_fee_annual: float = 0.005,
+        margin_rate_annual: float = 0.05,
     ):
         """
-        Initialize portfolio handler.
-
         Args:
             initial_capital: Starting capital
-            position_sizer: Position sizing strategy (defaults to FixedAmountSizer)
-            data_handler: Data handler for getting current prices
-
-        Raises:
-            TypeError: If initial_capital is not a number
-            ValueError: If initial_capital is not positive
+            position_sizer: Sizing rule; FixedAmountSizer(10000) if None
+            data_handler: Source of latest prices
+            max_gross_exposure: Limit on gross exposure as a multiple of equity
+            borrow_fee_annual: Fee on short market value, accrued on calendar days
+            margin_rate_annual: Interest on negative cash, accrued on calendar days
         """
-        # Validate initial_capital
         if not isinstance(initial_capital, (int, float)):
             raise TypeError(f"initial_capital must be a number, got {type(initial_capital).__name__}")
-
         if initial_capital <= 0:
             raise ValueError(f"initial_capital must be positive, got {initial_capital}")
-
         if position_sizer is not None and not isinstance(position_sizer, PositionSizer):
-            raise TypeError(f"position_sizer must be a PositionSizer instance or None, got {type(position_sizer).__name__}")
+            raise TypeError(
+                f"position_sizer must be a PositionSizer instance or None, "
+                f"got {type(position_sizer).__name__}")
+        if max_gross_exposure <= 0 or borrow_fee_annual < 0 or margin_rate_annual < 0:
+            raise ValueError("max_gross_exposure must be positive and rates non-negative")
 
         self.initial_capital = initial_capital
         self.data_handler = data_handler
+        self.sizer_is_explicit = position_sizer is not None
         self.position_sizer = position_sizer or FixedAmountSizer(10000.0)
+        self.max_gross_exposure = max_gross_exposure
+        self.borrow_fee_annual = borrow_fee_annual
+        self.margin_rate_annual = margin_rate_annual
+        # Proportional cost allowance per side used when sizing; the engine sets
+        # it from the execution handler.
+        self.cost_rate = 0.0015
 
-        self.portfolio = Portfolio(
-            initial_capital=initial_capital,
-            cash=initial_capital,
-        )
-
-        # Track equity curve
+        self.portfolio = Portfolio(initial_capital=initial_capital, cash=initial_capital)
         self.equity_curve: List[Dict] = []
         self.holdings_history: List[Dict] = []
+        self.entry_times: Dict[str, datetime] = {}
+        self.borrow_fees_paid = 0.0
+        self.margin_interest_paid = 0.0
+        self._last_accrual = None
 
-        # RACE FIX: Track reserved cash for pending orders in the same bar
+        # Cash and exposure committed to orders that have not filled yet
         self.reserved_cash: float = 0.0
+        self._pending: List[Dict] = []
 
-        logger.info(f"Initialized PortfolioHandler with ${initial_capital:,.2f}")
+    # ------------------------------------------------------------------ marks
+    def quantity(self, symbol: str) -> int:
+        position = self.portfolio.positions.get(symbol)
+        return position.quantity if position else 0
+
+    def mark_to_market(self, prices: Dict[str, float]):
+        """Revalue open positions; symbols without a price keep their last mark."""
+        for symbol, price in prices.items():
+            if symbol in self.portfolio.positions:
+                self.portfolio.positions[symbol].current_price = price
+
+    def gross_exposure(self) -> float:
+        return sum(abs(p.market_value) for p in self.portfolio.positions.values())
+
+    def _short_value(self) -> float:
+        return sum(-p.market_value for p in self.portfolio.positions.values() if p.quantity < 0)
+
+    def _leverage_allowance(self) -> float:
+        return max(self.max_gross_exposure - 1.0, 0.0) * max(self.portfolio.equity, 0.0)
+
+    def accrue_financing(self, timestamp: datetime) -> Dict[str, float]:
+        """
+        Charge borrow fees and margin interest for the calendar days elapsed
+        since the previous call, on the positions and marks held overnight.
+
+        Returns:
+            Borrow fee per symbol
+        """
+        today = timestamp.date()
+        fees: Dict[str, float] = {}
+        if self._last_accrual is not None:
+            years = (today - self._last_accrual).days / 365.0
+            if years > 0:
+                interest = max(-self.portfolio.cash, 0.0) * self.margin_rate_annual * years
+                for symbol, position in self.portfolio.positions.items():
+                    if position.quantity < 0:
+                        fees[symbol] = -position.market_value * self.borrow_fee_annual * years
+                self.portfolio.cash -= sum(fees.values()) + interest
+                self.borrow_fees_paid += sum(fees.values())
+                self.margin_interest_paid += interest
+        self._last_accrual = today
+        return fees
 
     def update_timeindex(self, timestamp: datetime):
-        """
-        Update portfolio timestamp and record equity snapshot.
-
-        Args:
-            timestamp: Current timestamp
-
-        Raises:
-            TypeError: If timestamp is not a datetime
-        """
+        """Record the equity snapshot for a bar."""
         if not isinstance(timestamp, datetime):
             raise TypeError(f"timestamp must be a datetime, got {type(timestamp).__name__}")
-
         self.portfolio.timestamp = timestamp
-
-        # Record equity curve point
         self.equity_curve.append({
             'timestamp': timestamp,
             'equity': self.portfolio.equity,
             'cash': self.portfolio.cash,
             'total_pnl': self.portfolio.total_pnl,
             'return_pct': self.portfolio.return_percentage,
+            'gross_exposure': self.gross_exposure(),
+            'borrow_fees': self.borrow_fees_paid,
         })
+
+    # ----------------------------------------------------------------- orders
+    def pending_quantity(self, symbol: str) -> int:
+        return sum(p['quantity'] for p in self._pending if p['symbol'] == symbol)
+
+    def _latest_price(self, symbol: str) -> Optional[float]:
+        if self.data_handler:
+            bar = self.data_handler.get_latest_bar(symbol)
+            if bar:
+                return bar.close
+        position = self.portfolio.positions.get(symbol)
+        return position.current_price if position else None
+
+    def _target(self, signal: SignalEvent, price: Optional[float]) -> int:
+        sign = 1 if signal.signal_type == 'LONG' else -1
+        meta = signal.metadata
+        if meta.get('quantity') is not None:
+            return sign * _whole(abs(meta['quantity']))
+        if meta.get('target_weight') is not None:
+            if not price:
+                return 0
+            return sign * _whole(abs(meta['target_weight']) * self.portfolio.equity / price)
+        return self.position_sizer.calculate_position_size(
+            signal=signal, portfolio=self.portfolio, current_price=price)
 
     def generate_orders(self, signal: SignalEvent) -> List[OrderEvent]:
         """
-        Generate orders from trading signal with race condition protection.
+        Turn a signal into at most one market order.
 
-        CRITICAL FIX: EXIT signals bypass position sizing and always close full position.
-
-        This method prevents cash overdraft when multiple orders are generated
-        in the same bar by tracking reserved cash for pending orders.
-
-        Args:
-            signal: Trading signal (LONG/SHORT/EXIT)
-
-        Returns:
-            List of order events (may be empty if insufficient cash or no position)
+        EXIT closes the whole position (plus pending orders). LONG and SHORT set a
+        target position; the increase in exposure is limited by free cash and by
+        the gross exposure limit.
         """
-        orders = []
+        symbol = signal.symbol
+        price = self._latest_price(symbol)
+        current = self.quantity(symbol) + self.pending_quantity(symbol)
 
-        # ENHANCED LOGGING: Log incoming signal details
-        logger.debug(
-            f"📥 Signal received: {signal.signal_type} for {signal.symbol}, "
-            f"confidence={signal.strength:.2f}, strategy={signal.strategy_id}"
-        )
-
-        # Get current market price
-        current_price = None
-        if self.data_handler:
-            latest_bar = self.data_handler.get_latest_bar(signal.symbol)
-            if latest_bar:
-                current_price = latest_bar.close
-                logger.debug(f"📊 Current market price for {signal.symbol}: ${current_price:.2f}")
-            else:
-                logger.warning(f"⚠️ No market data available for {signal.symbol}")
-        else:
-            logger.warning(f"⚠️ No data handler configured for price lookup")
-
-        # Get current position
-        current_position = self.portfolio.positions.get(signal.symbol)
-        current_quantity = current_position.quantity if current_position else 0
-        logger.debug(
-            f"💼 Current position: {current_quantity} shares of {signal.symbol} "
-            f"(value: ${abs(current_quantity * (current_price or 0)):,.2f})"
-        )
-
-        # ================================
-        # CRITICAL FIX: Handle EXIT signals FIRST
-        # ================================
-        # EXIT signals should ALWAYS close the full position, bypassing position sizing
-        # This ensures proper exit execution regardless of position sizer logic
-        # BUG FIX: For SHORT positions (quantity < 0), we need to BUY to close, not SELL
         if signal.signal_type == 'EXIT':
-            if current_quantity == 0:
-                logger.debug(f"🚫 EXIT signal for {signal.symbol} but no position to close (skipping)")
-                return orders
-
-            # Close the entire position (negate current quantity)
-            order_quantity = -current_quantity
-
-            # CRITICAL FIX: Determine direction based on position type
-            # - LONG position (quantity > 0): SELL to close
-            # - SHORT position (quantity < 0): BUY to close (cover)
-            if current_quantity > 0:
-                direction = 'SELL'
-                action_desc = "selling long"
-            else:
-                direction = 'BUY'
-                action_desc = "covering short"
-
-            logger.info(
-                f"🚪 EXIT signal: {action_desc} {abs(current_quantity)} shares of {signal.symbol} "
-                f"(current: {current_quantity} → target: 0)"
-            )
-
-            # Create order to exit position with correct direction
-            order = OrderEvent(
-                timestamp=signal.timestamp,
-                symbol=signal.symbol,
-                order_type='MKT',
-                quantity=abs(order_quantity),
-                direction=direction,
-            )
-
-            orders.append(order)
-
-            logger.info(
-                f"✅ EXIT ORDER: {direction} {order.quantity} {signal.symbol} @ market | "
-                f"Expected {'proceeds' if direction == 'SELL' else 'cost'}: ${abs(order_quantity) * (current_price or 0):,.2f}"
-            )
-
-            return orders
-
-        # ================================
-        # Handle LONG and SHORT signals through position sizer
-        # ================================
-
-        # RACE FIX: Calculate available cash minus reserved cash
-        available_cash = self.portfolio.cash - self.reserved_cash
-
-        logger.debug(
-            f"💰 Cash status: portfolio=${self.portfolio.cash:,.2f}, "
-            f"reserved=${self.reserved_cash:,.2f}, available=${available_cash:,.2f}"
-        )
-
-        if available_cash < 0:
-            logger.warning(
-                f"❌ Available cash is negative: ${available_cash:,.2f} "
-                f"(portfolio: ${self.portfolio.cash:,.2f}, reserved: ${self.reserved_cash:,.2f}) - skipping order"
-            )
-            return orders
-
-        # Calculate target position based on signal using position sizer
-        target_quantity = self.position_sizer.calculate_position_size(
-            signal=signal,
-            portfolio=self.portfolio,
-            current_price=current_price,
-        )
-
-        logger.debug(
-            f"🎯 Position sizing: signal={signal.signal_type}, current={current_quantity}, "
-            f"target={target_quantity}, delta={target_quantity - current_quantity}"
-        )
-
-        # Calculate order quantity needed to reach target
-        order_quantity = target_quantity - current_quantity
-
-        if order_quantity == 0:
-            logger.debug(f"⏸️ No order needed: target position already achieved for {signal.symbol}")
-            return orders
-
-        # RACE FIX: For BUY orders, validate cash and reserve funds
-        if order_quantity > 0:  # BUY order (opening long or adding to position)
-            if current_price is None or current_price <= 0:
-                logger.warning(f"❌ Invalid price for {signal.symbol}, cannot generate BUY order")
-                return orders
-
-            # Calculate estimated cost (position + commission + slippage)
-            position_cost = abs(order_quantity) * current_price
-            estimated_commission = position_cost * 0.001  # 0.1% commission
-            estimated_slippage = position_cost * 0.0005  # 0.05% slippage
-            total_estimated_cost = position_cost + estimated_commission + estimated_slippage
-
-            # Check if we have enough available cash
-            if total_estimated_cost > available_cash:
-                # Calculate maximum affordable quantity
-                max_affordable_value = available_cash / (1 + 0.001 + 0.0005)  # Adjust for fees
-                max_affordable_quantity = int(max_affordable_value / current_price)
-
-                if max_affordable_quantity <= 0:
-                    logger.info(
-                        f"💸 Insufficient cash for {signal.symbol}: "
-                        f"need ${total_estimated_cost:,.2f}, have ${available_cash:,.2f} - skipping order"
-                    )
-                    return orders
-
-                # Adjust order quantity to what we can afford
-                logger.info(
-                    f"⚠️ Reducing order for {signal.symbol} from {order_quantity} to {max_affordable_quantity} shares "
-                    f"(cash constraint: ${available_cash:,.2f} available)"
-                )
-                order_quantity = max_affordable_quantity
-
-                # Recalculate costs with adjusted quantity
-                position_cost = abs(order_quantity) * current_price
-                estimated_commission = position_cost * 0.001
-                estimated_slippage = position_cost * 0.0005
-                total_estimated_cost = position_cost + estimated_commission + estimated_slippage
-
-            # RACE FIX: Reserve cash for this pending BUY order
-            self.reserved_cash += total_estimated_cost
-            logger.debug(
-                f"💰 Reserved ${total_estimated_cost:,.2f} for {signal.symbol} BUY order "
-                f"(total reserved: ${self.reserved_cash:,.2f})"
-            )
+            delta = -current
         else:
-            # SELL order - closing or reducing position, no cash needed
-            logger.debug(
-                f"💵 SELL order for {abs(order_quantity)} shares of {signal.symbol} "
-                f"(expected proceeds: ~${abs(order_quantity) * (current_price or 0):,.2f})"
-            )
+            delta = self._target(signal, price) - current
+        if delta == 0:
+            return []
 
-        # Create order
+        reducing = min(abs(delta), abs(current)) if delta * current < 0 else 0
+        increasing = abs(delta) - reducing
+        cash_need = exposure = 0.0
+
+        if increasing:
+            if price is None or price <= 0:
+                logger.warning(f"No price for {symbol}; cannot size the order")
+                return []
+            unit = price * (1 + self.cost_rate)
+            equity = self.portfolio.equity
+            pending_exposure = sum(p['exposure'] for p in self._pending)
+            headroom = (self.max_gross_exposure * equity - self.gross_exposure()
+                        - pending_exposure + reducing * price)
+            increasing = min(increasing, _whole(headroom / unit))
+            if delta > 0:
+                short_left = self._short_value() - reducing * price
+                power = (self.portfolio.cash - self.reserved_cash - short_left
+                         - reducing * unit + self._leverage_allowance())
+                increasing = min(increasing, _whole(power / unit))
+                cash_need = (reducing + increasing) * unit
+            exposure = increasing * price
+        elif delta > 0 and price:
+            cash_need = reducing * price * (1 + self.cost_rate)
+
+        quantity = reducing + increasing
+        if quantity == 0:
+            return []
+
+        signed = quantity if delta > 0 else -quantity
         order = OrderEvent(
-            timestamp=signal.timestamp,
-            symbol=signal.symbol,
-            order_type='MKT',
-            quantity=abs(order_quantity),
-            direction='BUY' if order_quantity > 0 else 'SELL',
+            timestamp=signal.timestamp, symbol=symbol, order_type='MKT',
+            quantity=quantity, direction='BUY' if signed > 0 else 'SELL',
+            metadata={'signal_type': signal.signal_type},
         )
+        self.reserved_cash += cash_need
+        self._pending.append(
+            {'symbol': symbol, 'quantity': signed, 'cash': cash_need, 'exposure': exposure})
+        return [order]
 
-        orders.append(order)
+    def release(self, symbol: str, direction: str):
+        """Release the reservation of the oldest pending order that matches."""
+        sign = 1 if direction == 'BUY' else -1
+        for index, pending in enumerate(self._pending):
+            if pending['symbol'] == symbol and pending['quantity'] * sign > 0:
+                self.reserved_cash = max(self.reserved_cash - pending['cash'], 0.0)
+                del self._pending[index]
+                return
 
-        # ENHANCED LOGGING: Detailed order generation summary
-        logger.info(
-            f"✅ ORDER GENERATED: {order.direction} {order.quantity} {signal.symbol} @ market | "
-            f"Signal: {signal.signal_type}, Position: {current_quantity}→{current_quantity + order_quantity}, "
-            f"Cash: ${self.portfolio.cash:,.2f}"
-        )
+    def clear_reserved_cash(self):
+        """Drop every pending reservation."""
+        self.reserved_cash = 0.0
+        self._pending = []
 
-        return orders
+    def fundable_quantity(
+        self, order: OrderEvent, fill_price: float, commission_rate: float
+    ) -> int:
+        """
+        Shares of an order that can be filled at the actual price.
+
+        Gap policy: the part that reduces a position always fills; the part that
+        increases exposure is cut to what free cash and the gross limit allow at
+        the fill price. Open positions must be marked at the fill bar's open.
+        """
+        current = self.quantity(order.symbol)
+        sign = 1 if order.direction == 'BUY' else -1
+        reducing = min(order.quantity, abs(current)) if sign * current < 0 else 0
+        increasing = order.quantity - reducing
+        if not increasing:
+            return order.quantity
+
+        unit = fill_price * (1 + commission_rate)
+        mark = (self.portfolio.positions[order.symbol].current_price
+                if reducing else fill_price)
+        headroom = (self.max_gross_exposure * self.portfolio.equity
+                    - self.gross_exposure() + reducing * mark)
+        increasing = min(increasing, _whole(headroom / unit))
+        if sign > 0:
+            short_left = self._short_value() - reducing * mark
+            power = (self.portfolio.cash - reducing * unit - short_left
+                     + self._leverage_allowance())
+            increasing = min(increasing, _whole(power / unit))
+        return reducing + increasing
 
     def update_fill(self, fill: FillEvent):
         """
-        Update portfolio with fill event.
-
-        Args:
-            fill: Fill event
+        Apply a fill.
 
         Raises:
-            ValueError: If fill would result in negative cash
+            ValueError: If opening long shares costs more than the funds available
         """
-        # CRITICAL FIX: Validate that we have enough cash BEFORE updating
-        position_cost = abs(fill.quantity) * fill.fill_price
-        total_cost = position_cost + fill.commission
+        old_quantity = self.quantity(fill.symbol)
+        if fill.quantity > 0:
+            cover = min(fill.quantity, max(-old_quantity, 0))
+            opening = fill.quantity - cover
+            cost = opening * fill.fill_price + fill.commission * opening / fill.quantity
+            available = (self.portfolio.cash - cover * fill.fill_price
+                         + self._leverage_allowance())
+            if opening and cost > available + 1e-6:
+                raise ValueError(
+                    f"Insufficient cash for fill: need ${cost:,.2f}, have ${available:,.2f}")
 
-        # Get position before fill
-        old_position = self.portfolio.positions.get(fill.symbol)
-        old_quantity = old_position.quantity if old_position else 0
-
-        # ENHANCED LOGGING: Fill event details
-        logger.debug(
-            f"📦 FILL RECEIVED: {fill.direction} {fill.quantity} {fill.symbol} @ ${fill.fill_price:.2f} | "
-            f"Cost: ${position_cost:,.2f}, Commission: ${fill.commission:.2f}, Total: ${total_cost:,.2f}"
-        )
-
-        # For BUY orders, check if we have enough cash
-        if fill.quantity > 0:  # BUY (positive quantity means adding shares)
-            if total_cost > self.portfolio.cash:
-                error_msg = (
-                    f"❌ Insufficient cash for fill: need ${total_cost:,.2f} "
-                    f"(position: ${position_cost:,.2f} + commission: ${fill.commission:,.2f}), "
-                    f"but only have ${self.portfolio.cash:,.2f}"
-                )
-                logger.error(error_msg)
-                raise ValueError(error_msg)
-
-        # Update position
-        self.portfolio.update_position(
-            symbol=fill.symbol,
-            quantity=fill.quantity,
-            price=fill.fill_price,
-        )
-
-        # Deduct commission
+        self.portfolio.update_position(fill.symbol, fill.quantity, fill.fill_price)
         self.portfolio.cash -= fill.commission
+        self.release(fill.symbol, fill.direction)
 
-        # Final safety check
-        if self.portfolio.cash < 0:
-            error_msg = (
-                f"❌ Portfolio cash went negative: ${self.portfolio.cash:,.2f} "
-                f"after processing {fill.quantity} {fill.symbol} @ ${fill.fill_price:,.2f}"
-            )
-            logger.error(error_msg)
-            raise ValueError(error_msg)
+        new_quantity = self.quantity(fill.symbol)
+        if new_quantity == 0:
+            self.entry_times.pop(fill.symbol, None)
+        elif old_quantity * new_quantity <= 0:
+            self.entry_times[fill.symbol] = fill.timestamp
 
-        # Record holdings
         self.holdings_history.append({
             'timestamp': fill.timestamp,
             'symbol': fill.symbol,
@@ -353,340 +314,10 @@ class PortfolioHandler:
             'equity': self.portfolio.equity,
         })
 
-        # Log final position state
-        new_position = self.portfolio.positions.get(fill.symbol)
-        new_quantity = new_position.quantity if new_position else 0
-        logger.debug(
-            f"📊 Position updated: {fill.symbol} {old_quantity}→{new_quantity} shares, "
-            f"Cash: ${self.portfolio.cash:,.2f}, Equity: ${self.portfolio.equity:,.2f}"
-        )
-
     def get_equity_curve(self) -> pd.DataFrame:
         """Get equity curve as DataFrame."""
         return pd.DataFrame(self.equity_curve)
 
     def get_holdings(self) -> pd.DataFrame:
-        """Get holdings history as DataFrame."""
+        """Get fill history as DataFrame."""
         return pd.DataFrame(self.holdings_history)
-
-    def clear_reserved_cash(self):
-        """
-        Clear reserved cash after all orders in a bar have been processed.
-
-        This should be called by the engine after processing all fills for a bar
-        to reset the reservation system for the next bar.
-        """
-        if self.reserved_cash > 0:
-            logger.debug(f"🔄 Clearing reserved cash: ${self.reserved_cash:,.2f}")
-            self.reserved_cash = 0.0
-
-
-class PositionSizer:
-    """Base class for position sizing strategies."""
-
-    def calculate_position_size(
-        self, signal: SignalEvent, portfolio: Portfolio, current_price: Optional[float] = None
-    ) -> int:
-        """
-        Calculate target position size.
-
-        Args:
-            signal: Trading signal
-            portfolio: Current portfolio state
-            current_price: Current market price for the symbol (optional)
-
-        Returns:
-            Target position quantity (positive for long, negative for short, 0 for exit)
-        """
-        raise NotImplementedError
-
-
-class FixedAmountSizer(PositionSizer):
-    """Fixed notional amount position sizer."""
-
-    def __init__(self, amount: float):
-        """
-        Initialize sizer.
-
-        Args:
-            amount: Fixed dollar amount per position
-
-        Raises:
-            TypeError: If amount is not a number
-            ValueError: If amount is not positive
-        """
-        if not isinstance(amount, (int, float)):
-            raise TypeError(f"amount must be a number, got {type(amount).__name__}")
-
-        if amount <= 0:
-            raise ValueError(f"amount must be positive, got {amount}")
-
-        self.amount = amount
-
-    def calculate_position_size(
-        self, signal: SignalEvent, portfolio: Portfolio, current_price: Optional[float] = None
-    ) -> int:
-        """
-        Calculate position size based on fixed amount.
-
-        CRITICAL FIX: For EXIT signals, return 0 (generate_orders will handle closing).
-
-        Args:
-            signal: Trading signal
-            portfolio: Current portfolio state
-            current_price: Current market price for the symbol
-
-        Returns:
-            Target position quantity
-        """
-        # CRITICAL FIX: EXIT signals should return 0 target (full close handled by generate_orders)
-        if signal.signal_type == 'EXIT':
-            return 0
-
-        # Get current price from parameter, position, or fail safely with 0
-        if current_price is None:
-            current_position = portfolio.positions.get(signal.symbol)
-            if current_position:
-                price = current_position.current_price
-            else:
-                logger.warning(
-                    f"No current price available for {signal.symbol}, cannot calculate position size"
-                )
-                return 0
-        else:
-            price = current_price
-
-        if price <= 0:
-            logger.warning(f"Invalid price {price} for {signal.symbol}")
-            return 0
-
-        # CRITICAL FIX: Account for commission, slippage, and market impact
-        # Commission: 0.1% (10 bps)
-        # Slippage: 0.5% (50 bps) average
-        # Market impact: variable based on notional
-        # Safety buffer: 0.5% for rounding and price movements
-        # Total buffer: ~2% to be safe
-
-        # Calculate target shares based on position size
-        target_shares = int(self.amount / price) if price > 0 else 0
-
-        # Calculate worst-case cost including all fees
-        # Slippage can add up to 0.5%, so effective price is price * 1.005
-        # Commission is 0.1% of notional
-        # Add 0.5% safety margin
-        cost_multiplier = 1.016  # 1.005 (slippage) + 0.001 (commission) + 0.010 (safety) = 1.6% total buffer
-
-        # Calculate how many shares we can afford with the buffer
-        max_affordable_shares = int(portfolio.cash / (price * cost_multiplier))
-
-        # Use the minimum to respect cash constraints
-        shares = min(target_shares, max_affordable_shares)
-
-        # Double-check: ensure total cost doesn't exceed available cash
-        estimated_fill_price = price * 1.005  # Account for slippage
-        estimated_commission = shares * estimated_fill_price * 0.001
-        total_estimated_cost = (shares * estimated_fill_price) + estimated_commission
-
-        if total_estimated_cost > portfolio.cash:
-            # Emergency recalculation with even more conservative buffer
-            shares = int(portfolio.cash / (price * 1.020))  # 2% safety margin
-            logger.debug(
-                f"Applied emergency position size reduction to {shares} shares "
-                f"(cash: ${portfolio.cash:,.2f}, estimated cost: ${total_estimated_cost:,.2f})"
-            )
-
-        if signal.signal_type == 'LONG':
-            return shares
-        elif signal.signal_type == 'SHORT':
-            return -shares
-        else:
-            return 0
-
-
-class PercentageOfEquitySizer(PositionSizer):
-    """Position sizer based on percentage of portfolio equity."""
-
-    def __init__(self, percentage: float):
-        """
-        Initialize sizer.
-
-        Args:
-            percentage: Percentage of equity to allocate (0-1)
-
-        Raises:
-            TypeError: If percentage is not a number
-            ValueError: If percentage is not in range (0, 1]
-        """
-        if not isinstance(percentage, (int, float)):
-            raise TypeError(f"percentage must be a number, got {type(percentage).__name__}")
-
-        if not 0 < percentage <= 1:
-            raise ValueError(f"percentage must be in range (0, 1], got {percentage}")
-
-        self.percentage = percentage
-
-    def calculate_position_size(
-        self, signal: SignalEvent, portfolio: Portfolio, current_price: Optional[float] = None
-    ) -> int:
-        """
-        Calculate position size based on equity percentage.
-
-        CRITICAL FIX: For EXIT signals, return 0 (generate_orders handles closing).
-
-        Args:
-            signal: Trading signal
-            portfolio: Current portfolio state
-            current_price: Current market price for the symbol
-
-        Returns:
-            Target position quantity
-        """
-        # CRITICAL FIX: EXIT signals should return 0
-        if signal.signal_type == 'EXIT':
-            return 0
-
-        # Get current price from parameter, position, or fail safely with 0
-        if current_price is None:
-            current_position = portfolio.positions.get(signal.symbol)
-            if current_position:
-                price = current_position.current_price
-            else:
-                logger.warning(
-                    f"No current price available for {signal.symbol}, cannot calculate position size"
-                )
-                return 0
-        else:
-            price = current_price
-
-        if price <= 0:
-            logger.warning(f"Invalid price {price} for {signal.symbol}")
-            return 0
-
-        # Calculate target amount based on equity percentage
-        amount = portfolio.equity * self.percentage
-        target_shares = int(amount / price) if price > 0 else 0
-
-        # CRITICAL FIX: Account for all costs with proper buffer
-        cost_multiplier = 1.016  # Slippage + Commission + Safety (1.6% total)
-        max_affordable_shares = int(portfolio.cash / (price * cost_multiplier))
-
-        # Use the minimum to respect cash constraints
-        shares = min(target_shares, max_affordable_shares)
-
-        # Double-check with estimated costs
-        estimated_fill_price = price * 1.005
-        estimated_commission = shares * estimated_fill_price * 0.001
-        total_estimated_cost = (shares * estimated_fill_price) + estimated_commission
-
-        if total_estimated_cost > portfolio.cash:
-            shares = int(portfolio.cash / (price * 1.020))
-            logger.debug(
-                f"Applied emergency position size reduction to {shares} shares"
-            )
-
-        if signal.signal_type == 'LONG':
-            return shares
-        elif signal.signal_type == 'SHORT':
-            return -shares
-        else:
-            return 0
-
-
-class KellyPositionSizer(PositionSizer):
-    """Kelly Criterion position sizer."""
-
-    def __init__(self, fraction: float = 0.25):
-        """
-        Initialize Kelly sizer.
-
-        Args:
-            fraction: Fraction of Kelly to use (for safety)
-
-        Raises:
-            TypeError: If fraction is not a number
-            ValueError: If fraction is not in range (0, 1]
-        """
-        if not isinstance(fraction, (int, float)):
-            raise TypeError(f"fraction must be a number, got {type(fraction).__name__}")
-
-        if not 0 < fraction <= 1:
-            raise ValueError(f"fraction must be in range (0, 1], got {fraction}")
-
-        self.fraction = fraction
-
-    def calculate_position_size(
-        self, signal: SignalEvent, portfolio: Portfolio, current_price: Optional[float] = None
-    ) -> int:
-        """
-        Calculate position size using Kelly Criterion.
-
-        CRITICAL FIX: For EXIT signals, return 0 (generate_orders handles closing).
-
-        Args:
-            signal: Trading signal
-            portfolio: Current portfolio state
-            current_price: Current market price for the symbol
-
-        Returns:
-            Target position quantity
-        """
-        # CRITICAL FIX: EXIT signals should return 0
-        if signal.signal_type == 'EXIT':
-            return 0
-
-        # Get current price from parameter, position, or fail safely with 0
-        if current_price is None:
-            current_position = portfolio.positions.get(signal.symbol)
-            if current_position:
-                price = current_position.current_price
-            else:
-                logger.warning(
-                    f"No current price available for {signal.symbol}, cannot calculate position size"
-                )
-                return 0
-        else:
-            price = current_price
-
-        if price <= 0:
-            logger.warning(f"Invalid price {price} for {signal.symbol}")
-            return 0
-
-        # Kelly formula: f = (bp - q) / b
-        # where b = odds, p = win probability, q = 1-p
-        # For this implementation, use signal strength as proxy for probability
-
-        win_prob = signal.strength
-        loss_prob = 1 - win_prob
-        win_loss_ratio = 2.0  # Assume 2:1 reward:risk
-
-        kelly_fraction = (win_prob * win_loss_ratio - loss_prob) / win_loss_ratio
-        kelly_fraction = max(0, min(kelly_fraction, 1.0))  # Clamp to [0, 1]
-        kelly_fraction *= self.fraction  # Apply fractional Kelly
-
-        amount = portfolio.equity * kelly_fraction
-        target_shares = int(amount / price) if price > 0 else 0
-
-        # CRITICAL FIX: Account for all costs with proper buffer
-        cost_multiplier = 1.016  # Slippage + Commission + Safety (1.6% total)
-        max_affordable_shares = int(portfolio.cash / (price * cost_multiplier))
-
-        # Use the minimum to respect cash constraints
-        shares = min(target_shares, max_affordable_shares)
-
-        # Double-check with estimated costs
-        estimated_fill_price = price * 1.005
-        estimated_commission = shares * estimated_fill_price * 0.001
-        total_estimated_cost = (shares * estimated_fill_price) + estimated_commission
-
-        if total_estimated_cost > portfolio.cash:
-            shares = int(portfolio.cash / (price * 1.020))
-            logger.debug(
-                f"Applied emergency position size reduction to {shares} shares"
-            )
-
-        if signal.signal_type == 'LONG':
-            return shares
-        elif signal.signal_type == 'SHORT':
-            return -shares
-        else:
-            return 0
