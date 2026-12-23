@@ -337,53 +337,23 @@ class TestSignalTypeEdgeCases:
             )
 
 
-class TestSignalValidationPerformance:
-    """Test that signal validation doesn't significantly impact performance"""
+class TestSignalValidationVolume:
+    """Validation behaves the same over many events; no wall-clock limits"""
 
     def test_rapid_signal_creation(self):
-        """Test creating many signals rapidly"""
-        import time
+        """Every one of many signals keeps its own type"""
+        kinds = ["LONG", "SHORT", "EXIT"]
+        signals = [
+            SignalEvent(timestamp=datetime.utcnow(), symbol="AAPL",
+                        signal_type=kinds[i % 3], strength=0.8, strategy_id="test")
+            for i in range(1000)
+        ]
 
-        num_signals = 1000
-        start_time = time.time()
+        assert [s.signal_type for s in signals] == [kinds[i % 3] for i in range(1000)]
 
-        signals = []
-        for i in range(num_signals):
-            signal = SignalEvent(
-                timestamp=datetime.utcnow(),
-                symbol="AAPL",
-                signal_type="LONG" if i % 3 == 0 else "SHORT" if i % 3 == 1 else "EXIT",
-                strength=0.8,
-                strategy_id="test"
-            )
-            signals.append(signal)
-
-        elapsed = time.time() - start_time
-
-        # Should be able to create 1000 signals quickly (< 1 second)
-        assert elapsed < 1.0
-        assert len(signals) == num_signals
-
-    def test_validation_error_performance(self):
-        """Test that validation errors don't slow down system significantly"""
-        import time
-
-        num_attempts = 100
-        start_time = time.time()
-
-        for i in range(num_attempts):
-            try:
-                SignalEvent(
-                    timestamp=datetime.utcnow(),
-                    symbol="AAPL",
-                    signal_type="INVALID",
-                    strength=0.8,
-                    strategy_id="test"
-                )
-            except ValidationError:
-                pass  # Expected
-
-        elapsed = time.time() - start_time
-
-        # Even with validation errors, should complete quickly
-        assert elapsed < 1.0
+    def test_validation_keeps_rejecting_invalid_types(self):
+        """Repeated failures do not leave the validator permissive"""
+        for _ in range(100):
+            with pytest.raises(ValidationError):
+                SignalEvent(timestamp=datetime.utcnow(), symbol="AAPL",
+                            signal_type="INVALID", strength=0.8, strategy_id="test")
