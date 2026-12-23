@@ -12,6 +12,11 @@ Tests each specialized logger:
 import logging
 import pytest
 
+pytest.importorskip("aiohttp")
+pytest.importorskip("aiosqlite")
+pytest.importorskip("duckdb")
+pytest.importorskip("fastapi")
+
 from src.observability.logging.streams import (
     MarketDataLogger,
     StrategyLogger,
@@ -33,7 +38,11 @@ class TestMarketDataLogger:
 
     @pytest.fixture
     def logger(self, test_config):
-        return MarketDataLogger(config=test_config)
+        stream = MarketDataLogger(config=test_config)
+        level = stream._logger.level
+        stream.set_level(logging.DEBUG)  # some events are logged at debug level
+        yield stream
+        stream.set_level(level)
 
     def test_price_update(self, logger, caplog):
         """Test price update logging"""
@@ -106,7 +115,11 @@ class TestStrategyLogger:
 
     @pytest.fixture
     def logger(self, test_config):
-        return StrategyLogger(config=test_config)
+        stream = StrategyLogger(config=test_config)
+        level = stream._logger.level
+        stream.set_level(logging.DEBUG)  # some events are logged at debug level
+        yield stream
+        stream.set_level(level)
 
     def test_signal_logging(self, logger, caplog):
         """Test signal logging"""
@@ -183,7 +196,11 @@ class TestRiskLogger:
 
     @pytest.fixture
     def logger(self, test_config):
-        return RiskLogger(config=test_config)
+        stream = RiskLogger(config=test_config)
+        level = stream._logger.level
+        stream.set_level(logging.DEBUG)  # some events are logged at debug level
+        yield stream
+        stream.set_level(level)
 
     def test_risk_check(self, logger, caplog):
         """Test risk check logging"""
@@ -242,7 +259,11 @@ class TestExecutionLogger:
 
     @pytest.fixture
     def logger(self, test_config):
-        return ExecutionLogger(config=test_config)
+        stream = ExecutionLogger(config=test_config)
+        level = stream._logger.level
+        stream.set_level(logging.DEBUG)  # some events are logged at debug level
+        yield stream
+        stream.set_level(level)
 
     def test_order_submitted(self, logger, caplog):
         """Test order submission logging"""
@@ -315,7 +336,11 @@ class TestSystemLogger:
 
     @pytest.fixture
     def logger(self, test_config):
-        return SystemLogger(config=test_config)
+        stream = SystemLogger(config=test_config)
+        level = stream._logger.level
+        stream.set_level(logging.DEBUG)  # some events are logged at debug level
+        yield stream
+        stream.set_level(level)
 
     def test_startup(self, logger, caplog):
         """Test startup logging"""
