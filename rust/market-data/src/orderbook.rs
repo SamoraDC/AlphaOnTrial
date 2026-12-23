@@ -1,6 +1,36 @@
-use common::types::{Level, OrderBook, Price, Quantity, Side, Symbol};
 use chrono::Utc;
+use common::types::{Level, OrderBook, Price, Quantity, Side, Symbol};
 use std::collections::{BTreeMap, HashMap};
+
+/// Price resolution of the book: one tick is 1e-8.
+const TICKS_PER_UNIT: f64 = 100_000_000.0;
+
+/// Nearest tick, or `None` for a price that cannot be on a book.
+fn to_tick(price: Price) -> Option<u64> {
+    let tick = (price.0 * TICKS_PER_UNIT).round();
+    (tick.is_finite() && tick >= 1.0 && tick < u64::MAX as f64).then_some(tick as u64)
+}
+
+fn to_price(tick: u64) -> Price {
+    Price(tick as f64 / TICKS_PER_UNIT)
+}
+
+/// Insert, replace or (quantity zero) remove a level. Returns false for input
+/// that is not a valid price level.
+fn apply(levels: &mut BTreeMap<u64, Quantity>, price: Price, quantity: Quantity) -> bool {
+    let Some(tick) = to_tick(price) else {
+        return false;
+    };
+    if !(quantity.0.is_finite() && quantity.0 >= 0.0) {
+        return false;
+    }
+    if quantity.0 == 0.0 {
+        levels.remove(&tick);
+    } else {
+        levels.insert(tick, quantity);
+    }
+    true
+}
 
 /// High-performance order book using BTreeMap (optimized from BinaryHeap)
 /// OPTIMIZATION: BTreeMap provides O(log n) insert/remove with sorted iteration
@@ -8,8 +38,8 @@ use std::collections::{BTreeMap, HashMap};
 /// Targets <30μs p99 latency for updates (improved from 50μs)
 pub struct FastOrderBook {
     symbol: Symbol,
-    bids: BTreeMap<u64, Quantity>,  // price_key -> quantity (reverse sorted)
-    asks: BTreeMap<u64, Quantity>,  // price_key -> quantity (sorted)
+    bids: BTreeMap<u64, Quantity>, // price_key -> quantity (reverse sorted)
+    asks: BTreeMap<u64, Quantity>, // price_key -> quantity (sorted)
     sequence: u64,
     last_update_ns: i64,
 }
@@ -25,38 +55,32 @@ impl FastOrderBook {
         }
     }
 
-    /// Update bid level with O(log n) complexity - OPTIMIZED
-    /// No heap rebuild needed, direct insert/remove
+    /// Update bid level with O(log n) complexity. Invalid input is ignored.
     #[inline]
     pub fn update_bid(&mut self, price: Price, quantity: Quantity) {
         let start = std::time::Instant::now();
-
-        let price_key = (price.0 * 100000000.0) as u64;
-
-        if quantity.0 == 0.0 {
-            self.bids.remove(&price_key);
-        } else {
-            self.bids.insert(price_key, quantity);
+        if !apply(&mut self.bids, price, quantity) {
+            tracing::warn!(
+                "{}: ignored invalid bid {price:?} x {quantity:?}",
+                self.symbol
+            );
+            return;
         }
-
         self.sequence += 1;
         self.last_update_ns = start.elapsed().as_nanos() as i64;
     }
 
-    /// Update ask level with O(log n) complexity - OPTIMIZED
-    /// No heap rebuild needed, direct insert/remove
+    /// Update ask level with O(log n) complexity. Invalid input is ignored.
     #[inline]
     pub fn update_ask(&mut self, price: Price, quantity: Quantity) {
         let start = std::time::Instant::now();
-
-        let price_key = (price.0 * 100000000.0) as u64;
-
-        if quantity.0 == 0.0 {
-            self.asks.remove(&price_key);
-        } else {
-            self.asks.insert(price_key, quantity);
+        if !apply(&mut self.asks, price, quantity) {
+            tracing::warn!(
+                "{}: ignored invalid ask {price:?} x {quantity:?}",
+                self.symbol
+            );
+            return;
         }
-
         self.sequence += 1;
         self.last_update_ns = start.elapsed().as_nanos() as i64;
     }
@@ -65,18 +89,14 @@ impl FastOrderBook {
     /// BTreeMap keeps entries sorted, just get the last (highest) key
     #[inline]
     pub fn best_bid(&self) -> Option<Price> {
-        self.bids.iter().next_back().map(|(price_key, _)| {
-            Price(*price_key as f64 / 100000000.0)
-        })
+        self.bids.keys().next_back().map(|tick| to_price(*tick))
     }
 
     /// Get best ask price (lowest ask) - OPTIMIZED
     /// BTreeMap keeps entries sorted, just get the first (lowest) key
     #[inline]
     pub fn best_ask(&self) -> Option<Price> {
-        self.asks.iter().next().map(|(price_key, _)| {
-            Price(*price_key as f64 / 100000000.0)
-        })
+        self.asks.keys().next().map(|tick| to_price(*tick))
     }
 
     /// Get mid price
@@ -105,7 +125,7 @@ impl FastOrderBook {
         let bid_depth: f64 = self
             .bids
             .iter()
-            .rev()  // Reverse to get highest bids first
+            .rev() // Reverse to get highest bids first
             .take(num_levels)
             .map(|(_, qty)| qty.0)
             .sum();
@@ -144,7 +164,7 @@ impl FastOrderBook {
                 break;
             }
 
-            let price = *price_key as f64 / 100000000.0;
+            let price = to_price(*price_key).0;
             let available = quantity.0;
             let fill_qty = remaining.min(available);
 
@@ -179,10 +199,10 @@ impl FastOrderBook {
         let bids: Vec<Level> = self
             .bids
             .iter()
-            .rev()  // Reverse to get highest bids first
+            .rev() // Reverse to get highest bids first
             .take(max_levels)
             .map(|(price_key, quantity)| Level {
-                price: Price(*price_key as f64 / 100000000.0),
+                price: to_price(*price_key),
                 quantity: *quantity,
                 timestamp: Utc::now(),
             })
@@ -193,7 +213,7 @@ impl FastOrderBook {
             .iter()
             .take(max_levels)
             .map(|(price_key, quantity)| Level {
-                price: Price(*price_key as f64 / 100000000.0),
+                price: to_price(*price_key),
                 quantity: *quantity,
                 timestamp: Utc::now(),
             })
@@ -245,7 +265,9 @@ impl OrderBookManager {
     }
 
     pub fn get_snapshot(&self, symbol: &str, max_levels: usize) -> Option<OrderBook> {
-        self.books.get(symbol).map(|book| book.to_snapshot(max_levels))
+        self.books
+            .get(symbol)
+            .map(|book| book.to_snapshot(max_levels))
     }
 }
 
@@ -275,6 +297,28 @@ mod tests {
         // Test spread
         let spread = book.spread_bps().unwrap();
         assert!((spread - 33.28).abs() < 0.1); // ~33 bps
+    }
+
+    #[test]
+    fn prices_are_rounded_to_the_nearest_tick() {
+        for price in [0.29, 0.57, 0.58, 1.13, 16.18, 4.35] {
+            let mut book = FastOrderBook::new(Symbol("AAPL".to_string()));
+            book.update_bid(Price(price), Quantity(1.0));
+            assert_eq!(book.best_bid(), Some(Price(price)));
+            book.update_bid(Price(price), Quantity(0.0));
+            assert!(book.best_bid().is_none());
+        }
+    }
+
+    #[test]
+    fn invalid_levels_are_ignored() {
+        let mut book = FastOrderBook::new(Symbol("AAPL".to_string()));
+        for price in [f64::NAN, f64::INFINITY, 0.0, -1.0] {
+            book.update_ask(Price(price), Quantity(1.0));
+        }
+        book.update_ask(Price(10.0), Quantity(f64::NAN));
+        book.update_ask(Price(10.0), Quantity(-1.0));
+        assert!(book.best_ask().is_none());
     }
 
     #[test]
