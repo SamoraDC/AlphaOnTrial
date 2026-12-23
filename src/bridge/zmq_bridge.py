@@ -269,7 +269,7 @@ class ZMQSubscriber:
             raise RuntimeError("Subscriber not connected. Call connect() first.")
 
         try:
-            if timeout:
+            if timeout is not None:
                 # Set receive timeout
                 self.socket.setsockopt(zmq.RCVTIMEO, int(timeout * 1000))
 
@@ -290,7 +290,7 @@ class ZMQSubscriber:
             logger.error(f"Error receiving message: {e}")
             raise
         finally:
-            if timeout:
+            if timeout is not None:
                 # Reset timeout
                 self.socket.setsockopt(zmq.RCVTIMEO, -1)
 
