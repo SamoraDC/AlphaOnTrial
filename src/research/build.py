@@ -139,18 +139,24 @@ def build_french(folder: Path) -> Dict[str, pd.DataFrame]:
 
 
 def build_etfs(folder: Path, end: pd.Timestamp) -> tuple:
-    """ETF panels on the sessions of SPY, plus a quality report per ticker."""
+    """ETF panels on the sessions of SPY up to ``end``, plus a quality report per ticker."""
     parsed = {
         t: sources.parse_yahoo_chart(json.loads((folder / f"{t}.json").read_text()))
         for group in ETFS.values()
         for t in group
     }
     sessions = parsed["SPY"].index
+    if end not in sessions:
+        raise ValueError(f"{end.date()} is not a session in the data of SPY")
     sessions = sessions[sessions <= end]
     panels = {k: {} for k in ("overnight", "intraday", "volume")}
     quality = {}
     for ticker, frame in parsed.items():
-        aligned = sources.align_to_sessions(frame[frame.index <= end], sessions)
+        frame = frame[frame.index <= end]
+        if frame.index[-1] != end:
+            # Every fund in the protocol still trades, so this file is out of date.
+            raise ValueError(f"{ticker} ends on {frame.index[-1].date()}; run with --refresh")
+        aligned = sources.align_to_sessions(frame, sessions)
         for key, store in panels.items():
             store[ticker] = aligned[key]
         live = aligned.dropna()
