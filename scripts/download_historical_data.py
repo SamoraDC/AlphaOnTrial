@@ -25,9 +25,11 @@ from dataclasses import dataclass, asdict
 import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
+sys.path.insert(0, str(Path(__file__).parent.parent))
+from src.data.metadata import write_price_metadata
 from alpaca.data.historical import StockHistoricalDataClient
 from alpaca.data.requests import StockBarsRequest
-from alpaca.data.timeframe import TimeFrame
+from alpaca.data.timeframe import TimeFrame, TimeFrameUnit
 from alpaca.data.enums import Adjustment
 from dotenv import load_dotenv
 from tqdm import tqdm
@@ -162,15 +164,14 @@ class AlpacaDataDownloader:
         """
         timeframe_mapping = {
             "1Min": TimeFrame.Minute,
-            "5Min": TimeFrame(5, "Min"),
-            "15Min": TimeFrame(15, "Min"),
+            "5Min": TimeFrame(5, TimeFrameUnit.Minute),
+            "15Min": TimeFrame(15, TimeFrameUnit.Minute),
             "1Hour": TimeFrame.Hour,
             "1Day": TimeFrame.Day,
         }
 
         if timeframe_str not in timeframe_mapping:
-            logger.warning(f"Unknown timeframe '{timeframe_str}', defaulting to 1Day")
-            return TimeFrame.Day
+            raise ValueError(f"Unknown timeframe: {timeframe_str}")
 
         return timeframe_mapping[timeframe_str]
 
@@ -344,7 +345,8 @@ class AlpacaDataDownloader:
             "dividend": Adjustment.DIVIDEND,
             "all": Adjustment.ALL
         }
-        adjustment = adjustment_mapping.get(self.config.adjustment.lower(), Adjustment.ALL)
+        # An unknown value must not silently turn into another adjustment
+        adjustment = adjustment_mapping[self.config.adjustment.lower()]
 
         request_params = StockBarsRequest(
             symbol_or_symbols=[symbol],
@@ -492,6 +494,11 @@ class AlpacaDataDownloader:
         try:
             csv_path = self.csv_dir / f"{symbol}_{self.config.start_date}_{self.config.end_date}.csv"
             df.to_csv(csv_path, index=False)
+            write_price_metadata(
+                csv_path, self.config.adjustment.lower(),
+                feed=self.config.feed, timeframe=self.config.timeframe,
+                start=self.config.start_date, end=self.config.end_date
+            )
             logger.info(f"Saved CSV: {csv_path}")
             return True
         except Exception as e:
@@ -524,6 +531,11 @@ class AlpacaDataDownloader:
                 write_statistics=True
             )
 
+            write_price_metadata(
+                parquet_path, self.config.adjustment.lower(),
+                feed=self.config.feed, timeframe=self.config.timeframe,
+                start=self.config.start_date, end=self.config.end_date
+            )
             logger.info(f"Saved Parquet: {parquet_path}")
             return True
         except Exception as e:
