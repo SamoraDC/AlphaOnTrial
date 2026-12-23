@@ -75,3 +75,24 @@ fn out_of_range_config_percent_does_not_panic() {
     let mut m = StopManager::new(cfg);
     let _ = m.check(&at(100.0));
 }
+
+#[test]
+fn entry_stop_tightens_with_the_average_entry_while_trailing() {
+    let mut m = StopManager::new(config());
+    assert!(m.check(&at(100.0)).is_none());
+    // Added higher: entry 130, so the 5% stop is 123.5, above the trailing one.
+    assert!(m.check(&position("X", Bid, 40.0, 130.0, 123.0)).is_some());
+}
+
+#[test]
+fn adding_after_a_partial_exit_rearms_and_keeps_the_custom_stop() {
+    let mut m = StopManager::new(config());
+    let custom = StopLossConfig::absolute_stop(Price(95.0));
+    assert!(custom.is_ok_and(|c| m.set_stop(&at(100.0), c).is_ok()));
+    assert!(m.check(&at(95.0)).is_some());
+    let partly_closed = position("X", Bid, 4.0, 100.0, 94.0);
+    assert!(m.check(&partly_closed).is_none());
+    let added = position("X", Bid, 8.0, 100.0, 94.0);
+    let trigger = m.check(&added);
+    assert_eq!(trigger.map(|t| t.stop_type), Some(StopLossType::Absolute));
+}
