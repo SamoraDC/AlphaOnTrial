@@ -1,14 +1,9 @@
 """
-Optimized Momentum Strategy - Parameter Tuned for Better Performance
+Momentum strategy (RSI crossings confirmed by MACD) with wider stops and a
+shorter minimum holding period than the base momentum strategy.
 
-Key Optimizations:
-- Stop-loss: 3% (from 2%) - Less noise-induced exits
-- Take-profit: 5% (from 3%) - Let winners run longer
-- RSI thresholds: 45/55 (from 50) - Catch momentum earlier
-- MACD histogram: 0.0003 (from 0.0005) - More sensitive to momentum shifts
-- Minimum holding: 5 bars (from 10) - Faster exits when needed
-- Volume filter: DISABLED - Was too restrictive
-- SMA filter: DISABLED temporarily - Testing if over-optimized
+The parameter values were chosen by hand while looking at past results, so they
+are in-sample choices. No out-of-sample performance is claimed for them.
 """
 
 from typing import Dict, Any, Optional
@@ -21,27 +16,22 @@ from src.strategies.base import Strategy, Signal, SignalType
 
 class MomentumOptimizedStrategy(Strategy):
     """
-    Optimized Momentum Strategy with relaxed parameters for better trade generation
-
-    Target Metrics:
-    - Win rate: >35% (from 0%)
-    - Trades: 15-30 (from 5)
-    - Return: >0% (from negative)
+    Momentum strategy with stop-loss, take-profit and trailing-stop exits
 
     Parameters:
         rsi_period: RSI period (default: 14)
-        rsi_buy_threshold: RSI buy threshold (default: 45, was 50)
-        rsi_sell_threshold: RSI sell threshold (default: 55, was 50)
+        rsi_buy_threshold: RSI buy threshold (default: 45)
+        rsi_sell_threshold: RSI sell threshold (default: 55)
         ema_fast: Fast EMA period for MACD (default: 12)
         ema_slow: Slow EMA period for MACD (default: 26)
         macd_signal: MACD signal line period (default: 9)
         position_size: Position size fraction (default: 0.15)
-        stop_loss_pct: Stop loss percentage (default: 0.03 = 3%, was 2%)
-        take_profit_pct: Take profit percentage (default: 0.05 = 5%, was 3%)
-        macd_histogram_threshold: MACD histogram threshold (default: 0.0003, was 0.0005)
-        min_holding_period: Minimum bars to hold (default: 5, was 10)
-        volume_confirmation: Volume filter DISABLED (default: False)
-        use_sma_filter: SMA trend filter DISABLED temporarily (default: False)
+        stop_loss_pct: Stop loss percentage (default: 0.03)
+        take_profit_pct: Take profit percentage (default: 0.05)
+        macd_histogram_threshold: MACD histogram threshold (default: 0.0003)
+        min_holding_period: Minimum bars to hold (default: 5)
+        volume_confirmation: Volume filter (default: False, not implemented)
+        use_sma_filter: SMA trend filter (default: False)
     """
 
     def __init__(
@@ -115,6 +105,9 @@ class MomentumOptimizedStrategy(Strategy):
 
         data = data.copy()
         symbol = data.attrs.get('symbol', 'UNKNOWN')
+
+        # Each call replays the whole history, so no state may carry over
+        self.active_positions.pop(symbol, None)
 
         # Calculate RSI
         rsi_period = self.get_parameter('rsi_period', 14)
@@ -261,8 +254,8 @@ class MomentumOptimizedStrategy(Strategy):
                             'bars_held': bars_held,
                             'rsi': float(current['rsi']),
                             'macd': float(current['macd']),
-                            'highest_price': float(highest_price) if position_type == 'long' else None,
-                            'lowest_price': float(lowest_price) if position_type == 'short' else None,
+                            'highest_price': position.get('highest_price'),
+                            'lowest_price': position.get('lowest_price'),
                         }
                     )
                     signals.append(signal)
