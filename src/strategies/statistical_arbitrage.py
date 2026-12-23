@@ -24,11 +24,12 @@ class StatisticalArbitrageStrategy(Strategy):
     """
     Pairs trading strategy using cointegration
 
-    The strategy:
-    1. Tests pairs for cointegration
-    2. Calculates spread as residual from cointegration regression
-    3. Trades when spread deviates from mean
-    4. Exits when spread reverts
+    At every bar t the hedge ratio, cointegration test and half-life are
+    estimated on the trailing ``formation_period`` bars ending at t. An open
+    position keeps the hedge ratio it was entered with.
+
+    Signals refer to the first leg only (``close``); the hedge leg of size
+    ``metadata['hedge_ratio']`` must be traded by the caller.
 
     Parameters:
         entry_threshold: Z-score threshold for entry (default: 2.0)
@@ -36,6 +37,8 @@ class StatisticalArbitrageStrategy(Strategy):
         lookback_period: Period for calculating statistics (default: 60)
         position_size_pct: Position size as % of account (default: 0.1)
         max_holding_period: Maximum bars to hold (default: 20)
+        formation_period: Trailing estimation window (default: 252)
+        stop_threshold: Z-score at which a diverging trade is cut (default: 4.0)
     """
 
     def __init__(
@@ -50,6 +53,8 @@ class StatisticalArbitrageStrategy(Strategy):
             'lookback_period': 60,
             'position_size_pct': 0.1,
             'max_holding_period': 20,
+            'formation_period': 252,
+            'stop_threshold': 4.0,
             'min_half_life': 1,      # Minimum mean reversion speed
             'max_half_life': 30,     # Maximum mean reversion speed
             'confidence_level': 0.05  # p-value for cointegration test
@@ -77,135 +82,126 @@ class StatisticalArbitrageStrategy(Strategy):
         """
         if not self._validate_pair_data(data):
             return []
+        if 'close_y' not in data.columns:
+            data = data.assign(close_y=data['price_y'])
 
-        signals = []
+        signals: List[Signal] = []
         symbol = data.attrs.get('symbol', 'UNKNOWN')
-
-        # Check for cointegration
-        if not self._test_cointegration(data):
-            logger.warning(f"Pair {symbol} is not cointegrated")
-            return []
-
-        # Calculate spread
-        spread = self._calculate_spread(data)
-
-        if spread is None or len(spread) < self.get_parameter('lookback_period', 60):
-            return []
-
-        # Calculate half-life of mean reversion
-        half_life = self._calculate_half_life(spread)
-        min_hl = self.get_parameter('min_half_life', 1)
-        max_hl = self.get_parameter('max_half_life', 30)
-
-        if half_life < min_hl or half_life > max_hl:
-            logger.info(f"Half-life {half_life:.1f} outside acceptable range")
-            return []
-
-        logger.info(f"Spread half-life: {half_life:.1f} bars")
-
-        # Generate signals based on z-score
         lookback = self.get_parameter('lookback_period', 60)
-        entry_threshold = self.get_parameter('entry_threshold', 2.0)
-        exit_threshold = self.get_parameter('exit_threshold', 0.5)
-        max_holding = self.get_parameter('max_holding_period', 20)
+        formation = self.get_parameter('formation_period', 252)
+        if formation <= lookback:
+            raise ValueError("formation_period must exceed lookback_period")
 
-        for i in range(lookback, len(data)):
-            current_time = data.index[i]
-            current_price = data.iloc[i]['close']
+        # Each call replays the whole history, so no state may carry over
+        self.entry_bars.pop(symbol, None)
+        self.hedge_ratio = None
 
-            # Calculate rolling statistics
-            window = spread[i-lookback:i]
-            z_score = (spread.iloc[i] - window.mean()) / window.std()
+        for i in range(formation - 1, len(data)):
+            window = data.iloc[i - formation + 1:i + 1]
+            if window[['close', 'close_y']].isna().any().any():
+                continue
 
-            # Check if should exit
             if symbol in self.entry_bars:
-                bars_held = i - self.entry_bars[symbol]['bar']
-                entry_side = self.entry_bars[symbol]['side']
-
-                # Exit conditions
-                exit_signal = False
-                exit_reason = ''
-
-                if abs(z_score) < exit_threshold:
-                    exit_signal = True
-                    exit_reason = 'mean_reversion'
-                elif bars_held >= max_holding:
-                    exit_signal = True
-                    exit_reason = 'max_holding_period'
-                elif (entry_side == 'long' and z_score > entry_threshold) or \
-                     (entry_side == 'short' and z_score < -entry_threshold):
-                    exit_signal = True
-                    exit_reason = 'stop_loss'
-
-                if exit_signal:
-                    signals.append(Signal(
-                        timestamp=current_time,
-                        symbol=symbol,
-                        signal_type=SignalType.EXIT,
-                        price=current_price,
-                        confidence=min(abs(z_score) / entry_threshold, 1.0),
-                        metadata={
-                            'z_score': z_score,
-                            'spread': spread.iloc[i],
-                            'reason': exit_reason,
-                            'bars_held': bars_held
-                        }
-                    ))
-                    del self.entry_bars[symbol]
-                    continue
-
-            # Entry conditions
-            if symbol not in self.entry_bars:
-                if z_score > entry_threshold:
-                    # Spread too high - short spread (short stock A, long stock B)
-                    signals.append(Signal(
-                        timestamp=current_time,
-                        symbol=symbol,
-                        signal_type=SignalType.SHORT,
-                        price=current_price,
-                        confidence=min(z_score / entry_threshold, 1.0),
-                        metadata={
-                            'z_score': z_score,
-                            'spread': spread.iloc[i],
-                            'hedge_ratio': self.hedge_ratio,
-                            'reason': 'spread_too_high'
-                        }
-                    ))
-                    self.entry_bars[symbol] = {'bar': i, 'side': 'short'}
-
-                elif z_score < -entry_threshold:
-                    # Spread too low - long spread (long stock A, short stock B)
-                    signals.append(Signal(
-                        timestamp=current_time,
-                        symbol=symbol,
-                        signal_type=SignalType.LONG,
-                        price=current_price,
-                        confidence=min(abs(z_score) / entry_threshold, 1.0),
-                        metadata={
-                            'z_score': z_score,
-                            'spread': spread.iloc[i],
-                            'hedge_ratio': self.hedge_ratio,
-                            'reason': 'spread_too_low'
-                        }
-                    ))
-                    self.entry_bars[symbol] = {'bar': i, 'side': 'long'}
+                signal = self._exit_signal(symbol, i, window)
+            else:
+                signal = self._entry_signal(symbol, i, window)
+            if signal is not None:
+                signals.append(signal)
 
         logger.info(f"Generated {len(signals)} statistical arbitrage signals")
         return signals
 
+    def _z_score(self, spread: pd.Series) -> float:
+        """Score the latest spread against the preceding lookback bars"""
+        lookback = self.get_parameter('lookback_period', 60)
+        history = spread.iloc[-lookback - 1:-1]
+        std = history.std()
+        if not std > 0:
+            return np.nan
+        return float((spread.iloc[-1] - history.mean()) / std)
+
+    def _exit_signal(
+        self, symbol: str, i: int, window: pd.DataFrame
+    ) -> Optional[Signal]:
+        """Exit on reversion, stop-loss or time, using the entry hedge ratio"""
+        position = self.entry_bars[symbol]
+        spread = window['close'] - position['hedge_ratio'] * window['close_y']
+        z_score = self._z_score(spread)
+        bars_held = i - position['bar']
+
+        # +1 long spread (profits as z rises), -1 short spread
+        direction = 1 if position['side'] == 'long' else -1
+        reason = None
+        if direction * z_score >= -self.get_parameter('exit_threshold', 0.5):
+            reason = 'mean_reversion'
+        elif direction * z_score <= -self.get_parameter('stop_threshold', 4.0):
+            reason = 'stop_loss'
+        elif bars_held >= self.get_parameter('max_holding_period', 20):
+            reason = 'max_holding_period'
+        if reason is None:
+            return None
+
+        del self.entry_bars[symbol]
+        entry_threshold = self.get_parameter('entry_threshold', 2.0)
+        confidence = min(abs(z_score) / entry_threshold, 1.0)
+        return Signal(
+            timestamp=window.index[-1],
+            symbol=symbol,
+            signal_type=SignalType.EXIT,
+            price=window['close'].iloc[-1],
+            confidence=confidence if np.isfinite(confidence) else 1.0,
+            metadata={
+                'z_score': z_score,
+                'spread': spread.iloc[-1],
+                'reason': reason,
+                'bars_held': bars_held
+            }
+        )
+
+    def _entry_signal(
+        self, symbol: str, i: int, window: pd.DataFrame
+    ) -> Optional[Signal]:
+        """Enter if the spread is stretched and the pair is cointegrated so far"""
+        spread = self._calculate_spread(window)
+        if spread is None:
+            return None
+        z_score = self._z_score(spread)
+        entry_threshold = self.get_parameter('entry_threshold', 2.0)
+        stop_threshold = self.get_parameter('stop_threshold', 4.0)
+        if not entry_threshold < abs(z_score) < stop_threshold:
+            return None
+
+        half_life = self._calculate_half_life(spread)
+        if not (self.get_parameter('min_half_life', 1) <= half_life
+                <= self.get_parameter('max_half_life', 30)):
+            return None
+        if not self._test_cointegration(window):
+            return None
+
+        side = 'short' if z_score > 0 else 'long'
+        self.entry_bars[symbol] = {
+            'bar': i, 'side': side, 'hedge_ratio': self.hedge_ratio
+        }
+        return Signal(
+            timestamp=window.index[-1],
+            symbol=symbol,
+            signal_type=SignalType.SHORT if side == 'short' else SignalType.LONG,
+            price=window['close'].iloc[-1],
+            confidence=min(abs(z_score) / entry_threshold, 1.0),
+            metadata={
+                'z_score': z_score,
+                'spread': spread.iloc[-1],
+                'hedge_ratio': self.hedge_ratio,
+                'half_life': half_life,
+                'reason': 'spread_too_high' if side == 'short' else 'spread_too_low'
+            }
+        )
+
     def _validate_pair_data(self, data: pd.DataFrame) -> bool:
         """Validate that data contains both series"""
-        required = ['close', 'close_y']
-        missing = [col for col in required if col not in data.columns]
-
-        if missing:
-            # Try alternative names
-            if 'price_y' in data.columns:
-                data['close_y'] = data['price_y']
-            else:
-                logger.error(f"Missing required columns for pairs: {missing}")
-                return False
-
+        if 'close' not in data.columns or not {'close_y', 'price_y'} & set(data.columns):
+            logger.error("Missing required columns for pairs: close and close_y")
+            return False
         return True
 
     def _test_cointegration(self, data: pd.DataFrame) -> bool:
@@ -228,7 +224,7 @@ class StatisticalArbitrageStrategy(Strategy):
             confidence = self.get_parameter('confidence_level', 0.05)
             is_cointegrated = pvalue < confidence
 
-            logger.info(
+            logger.debug(
                 f"Cointegration test: score={score:.4f}, "
                 f"p-value={pvalue:.4f}, cointegrated={is_cointegrated}"
             )
@@ -243,7 +239,8 @@ class StatisticalArbitrageStrategy(Strategy):
         """
         Calculate spread between two series
 
-        Uses OLS regression to find hedge ratio, then calculates:
+        Uses OLS regression on the rows passed in (callers pass the trailing
+        window only) to find the hedge ratio, then calculates:
         spread = stock_a - hedge_ratio * stock_b
 
         Args:
@@ -265,7 +262,7 @@ class StatisticalArbitrageStrategy(Strategy):
             # Calculate spread
             spread = series1 - self.hedge_ratio * series2
 
-            logger.info(
+            logger.debug(
                 f"Hedge ratio: {self.hedge_ratio:.4f}, "
                 f"R²: {r_value**2:.4f}"
             )
@@ -307,7 +304,8 @@ class StatisticalArbitrageStrategy(Strategy):
             slope, intercept, _, _, _ = linregress(spread_lag.values, spread_diff.values)
 
             # Half-life = -ln(2) / ln(1 + slope)
-            if slope < 0:
+            # Outside (-1, 0) the spread is explosive or oscillating
+            if -1 < slope < 0:
                 half_life = -np.log(2) / np.log(1 + slope)
             else:
                 half_life = np.inf
