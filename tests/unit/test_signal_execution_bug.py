@@ -54,7 +54,7 @@ class TestSignalExecutionBug:
         )
 
         # Generate signals
-        signals = strategy.generate_signals(sample_data)
+        signals = strategy.generate_signals(sample_data, latest_only=False)
 
         logger.info(f"Generated {len(signals)} signals for momentum strategy")
 
@@ -176,7 +176,7 @@ class TestSignalExecutionBug:
         )
 
         # Generate signals
-        signals = strategy.generate_signals(sample_data)
+        signals = strategy.generate_signals(sample_data, latest_only=False)
 
         logger.info(f"Active positions after signal generation: {strategy.active_positions}")
 
@@ -205,7 +205,7 @@ class TestSignalExecutionBug:
         )
 
         # Generate signals with relaxed conditions
-        signals = strategy.generate_signals(sample_data)
+        signals = strategy.generate_signals(sample_data, latest_only=False)
 
         logger.info(f"Signals with relaxed conditions: {len(signals)}")
 
@@ -241,7 +241,7 @@ class TestSignalExecutionBug:
         )
 
         # Generate signals
-        signals = strategy.generate_signals(sample_data)
+        signals = strategy.generate_signals(sample_data, latest_only=False)
 
         # Filter for positions that had entries
         entries = [s for s in signals if s.signal_type.value in ['LONG', 'SHORT']]
