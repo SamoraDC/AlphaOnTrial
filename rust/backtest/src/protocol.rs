@@ -7,6 +7,7 @@ use crate::strategies::{
     TurnOfMonth, VolatilityManaged,
 };
 use anyhow::{bail, Context, Result};
+use chrono::NaiveDate;
 use serde::Deserialize;
 use std::collections::BTreeMap;
 use std::path::Path;
@@ -33,7 +34,7 @@ pub struct Protocol {
 #[serde(deny_unknown_fields)]
 pub struct DataSpec {
     pub french_end: String,
-    pub etf_end: String,
+    pub etf_end: NaiveDate,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -42,7 +43,6 @@ pub struct Statistics {
     pub significance: f64,
     pub bootstrap_samples: usize,
     pub bootstrap_block_days: f64,
-    pub bootstrap_block_months: f64,
     pub seed: u64,
 }
 
@@ -62,7 +62,9 @@ pub struct Paper {
     pub published_t: Option<f64>,
     pub construction: String,
     pub source: String,
-    pub cost_pct_month: Option<f64>,
+    pub cost_pct_month: f64,
+    #[serde(default)]
+    pub cost_is_assumption: bool,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -91,6 +93,7 @@ pub struct ManagedMarket {
     pub published_se: f64,
     pub construction: String,
     pub source: String,
+    pub cost_bps_one_way: f64,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -104,6 +107,7 @@ pub struct MarketTiming {
     pub published_max_drawdown_pct: [f64; 2],
     pub construction: String,
     pub source: String,
+    pub cost_bps_one_way: f64,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -118,6 +122,7 @@ pub struct MonthTurn {
     pub published_month_pct: f64,
     pub construction: String,
     pub source: String,
+    pub cost_bps_one_way: f64,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -125,6 +130,7 @@ pub struct MonthTurn {
 pub struct CostSpec {
     pub one_way_bps: BTreeMap<String, f64>,
     pub borrow_pct_year: BTreeMap<String, f64>,
+    pub borrow_stress_pct_year: f64,
     pub cash_spread_pct_year: f64,
     pub margin_spread_pct_year: f64,
     pub short_proceeds_earn_interest: bool,
@@ -150,6 +156,8 @@ pub struct StrategySpec {
     pub rule: String,
     pub out_of_sample_from: String,
     pub hypothesis: Hypothesis,
+    /// Effect in the paper, in the unit of the hypothesis; only used for power.
+    pub published_effect: Option<f64>,
     pub benchmark: Option<String>,
     #[serde(flatten)]
     pub kind: Kind,
@@ -354,5 +362,30 @@ impl Protocol {
             margin_spread: self.costs.margin_spread_pct_year / 100.0,
             short_proceeds_earn_interest: self.costs.short_proceeds_earn_interest,
         })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn text() -> String {
+        let path =
+            Path::new(env!("CARGO_MANIFEST_DIR")).join("../../config/research/protocol.toml");
+        std::fs::read_to_string(path).unwrap()
+    }
+
+    #[test]
+    fn every_replicated_strategy_states_the_published_effect() {
+        // Strategy tables accept unknown keys, so a misspelt one would go unnoticed.
+        for spec in Protocol::parse(&text()).unwrap().strategy {
+            assert_eq!(spec.published_effect.is_some(), spec.citation.is_some());
+        }
+    }
+
+    #[test]
+    fn a_misspelt_cost_is_refused() {
+        let wrong = text().replace("cost_pct_month = 0.65", "cost_pct_mouth = 0.65");
+        assert!(Protocol::parse(&wrong).is_err());
     }
 }
