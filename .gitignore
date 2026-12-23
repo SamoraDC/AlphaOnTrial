@@ -66,3 +66,12 @@ data/backtest_results/*.json
 
 # Tetrad - local database and cache
 .tetrad/
+
+# Python bytecode and test caches
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Research data: downloaded by scripts, never committed (licences of the providers)
+data/research/raw/
+data/research/panels/
