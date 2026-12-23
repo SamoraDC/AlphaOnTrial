@@ -13,6 +13,8 @@ from typing import Dict, Tuple, Optional
 from enum import Enum
 import logging
 
+from src.data.indicators import TechnicalIndicators
+
 logger = logging.getLogger(__name__)
 
 
@@ -69,33 +71,9 @@ class MarketRegimeDetector:
         Returns:
             Series with ADX values
         """
-        # Calculate True Range
-        high_low = data['high'] - data['low']
-        high_close = np.abs(data['high'] - data['close'].shift())
-        low_close = np.abs(data['low'] - data['close'].shift())
-
-        tr = pd.concat([high_low, high_close, low_close], axis=1).max(axis=1)
-        atr = tr.rolling(window=self.adx_period).mean()
-
-        # Calculate Directional Movement
-        up_move = data['high'] - data['high'].shift()
-        down_move = data['low'].shift() - data['low']
-
-        plus_dm = np.where((up_move > down_move) & (up_move > 0), up_move, 0)
-        minus_dm = np.where((down_move > up_move) & (down_move > 0), down_move, 0)
-
-        plus_dm_series = pd.Series(plus_dm, index=data.index)
-        minus_dm_series = pd.Series(minus_dm, index=data.index)
-
-        # Calculate Directional Indicators
-        plus_di = 100 * (plus_dm_series.rolling(window=self.adx_period).mean() / atr)
-        minus_di = 100 * (minus_dm_series.rolling(window=self.adx_period).mean() / atr)
-
-        # Calculate DX and ADX
-        dx = 100 * np.abs(plus_di - minus_di) / (plus_di + minus_di)
-        adx = dx.rolling(window=self.adx_period).mean()
-
-        return adx
+        return TechnicalIndicators.adx(
+            data['high'], data['low'], data['close'], self.adx_period
+        )
 
     def calculate_atr(self, data: pd.DataFrame) -> pd.Series:
         """
@@ -107,14 +85,9 @@ class MarketRegimeDetector:
         Returns:
             Series with ATR values
         """
-        high_low = data['high'] - data['low']
-        high_close = np.abs(data['high'] - data['close'].shift())
-        low_close = np.abs(data['low'] - data['close'].shift())
-
-        tr = pd.concat([high_low, high_close, low_close], axis=1).max(axis=1)
-        atr = tr.rolling(window=self.atr_period).mean()
-
-        return atr
+        return TechnicalIndicators.atr(
+            data['high'], data['low'], data['close'], self.atr_period
+        )
 
     def calculate_trend_direction(
         self,
@@ -166,7 +139,11 @@ class MarketRegimeDetector:
         # Determine regime
         regime = []
         for i in range(len(data)):
-            adx_val = adx.iloc[i] if not pd.isna(adx.iloc[i]) else 0
+            if pd.isna(adx.iloc[i]):
+                # Warm-up: there is no evidence of any regime yet
+                regime.append(MarketRegime.UNKNOWN)
+                continue
+            adx_val = adx.iloc[i]
             trend_val = trend_direction.iloc[i] if not pd.isna(trend_direction.iloc[i]) else 0
             volatile = is_volatile.iloc[i] if not pd.isna(is_volatile.iloc[i]) else False
 
@@ -240,14 +217,6 @@ class MarketRegimeDetector:
                 f"Enabled: {strategy_config['enabled']}"
             )
 
-            # Special logging for ranging regime (mean reversion RE-ENABLED - Week 3.5 fix)
-            if current_regime in [MarketRegime.RANGING, MarketRegime.VOLATILE_RANGING]:
-                logger.info(
-                    f"📊 RANGING MARKET DETECTED - Mean reversion strategy RE-ENABLED (Week 3.5: 43.3% win rate - BEST STRATEGY!) | "
-                    f"Strategy: {strategy_config['strategy']} | "
-                    f"Position size: {strategy_config['position_size']*100:.0f}%"
-                )
-
         # Get current indicator values
         adx = self.calculate_adx(data)
         atr = self.calculate_atr(data)
@@ -289,12 +258,12 @@ def select_strategy_for_regime(regime: MarketRegime) -> Dict[str, any]:
             'enabled': True
         },
         MarketRegime.RANGING: {
-            'strategy': 'mean_reversion',  # RE-ENABLED: Week 3.5 - Best strategy (43.3% win rate)
+            'strategy': 'mean_reversion',
             'direction': 'neutral',
             'stop_loss': 0.03,
-            'position_size': 0.15,  # 15% position - mean reversion RE-ENABLED
+            'position_size': 0.15,
             'take_profit': 0.03,  # 3% take profit for mean reversion
-            'enabled': True  # RE-ENABLED: Week 3 mistake - this was our BEST performing strategy!
+            'enabled': True
         },
         MarketRegime.VOLATILE_TRENDING_UP: {
             'strategy': 'momentum',
