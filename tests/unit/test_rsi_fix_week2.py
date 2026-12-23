@@ -6,10 +6,11 @@ AFTER FIX: RSI level-based (55-85) → 5-10 signals in uptrend
 """
 
 import pytest
-import pandas as pd
 import numpy as np
+import pandas as pd
 from datetime import datetime, timedelta
 
+from src.strategies.base import SignalType
 from src.strategies.momentum import MomentumStrategy
 from src.strategies.momentum_simplified import SimplifiedMomentumStrategy
 
@@ -130,38 +131,33 @@ def test_rsi_fix_simplified_strategy():
 
 
 def test_rsi_zones_boundaries():
-    """Test that RSI zones work correctly at boundaries"""
-
-    # Create data with specific RSI values at boundaries
-    dates = pd.date_range(start='2024-01-01', periods=10, freq='1h')
-
-    test_cases = [
-        (54, False, "Below 55 - should NOT trigger"),
-        (55, True, "At 55 boundary - should trigger"),
-        (70, True, "In middle of zone - should trigger"),
-        (85, False, "At 85 boundary - should NOT trigger (overbought)"),
-        (86, False, "Above 85 - should NOT trigger"),
-    ]
+    """Every LONG entry satisfies at least 3 of the 5 documented conditions"""
+    rng = np.random.default_rng(3)
+    drift = np.repeat(rng.choice([-0.006, 0.006], 10), 40)
+    close = 100 * np.exp(np.cumsum(drift + rng.normal(0, 0.008, 400)))
+    data = pd.DataFrame(
+        {'open': close, 'high': close * 1.01, 'low': close * 0.99, 'close': close,
+         'volume': 1_000_000.0},
+        index=pd.date_range(start='2024-01-01', periods=400, freq='1h'))
+    data.attrs['symbol'] = 'TEST'
+    sma = data['close'].rolling(50).mean()
 
     strategy = MomentumStrategy(
-        volume_confirmation=False,
-        min_holding_period=1,
-    )
+        volume_confirmation=False, use_adx_filter=False, min_holding_period=1)
+    signals = strategy.generate_signals(data, latest_only=False)
+    entries = [s for s in signals if s.signal_type == SignalType.LONG]
 
-    for rsi_value, should_trigger, description in test_cases:
-        # Create simple data with fixed RSI
-        data = pd.DataFrame({
-            'open': [100] * 10,
-            'high': [101] * 10,
-            'low': [99] * 10,
-            'close': [100 + i for i in range(10)],  # Slight uptrend
-            'volume': [1000000] * 10,
-        }, index=dates)
-        data.attrs['symbol'] = 'TEST'
-
-        # The strategy will calculate its own RSI, so this is more of a conceptual test
-        # In practice, we'd need to engineer the price data to produce specific RSI values
-        print(f"\n  Testing: {description} (RSI={rsi_value})")
+    assert entries
+    for signal in entries:
+        meta = signal.metadata
+        conditions = [
+            58 < meta['rsi'] < 82,
+            meta['macd'] > meta['macd_signal'],
+            meta['macd_histogram'] > meta['histogram_threshold'],
+            signal.price > sma[signal.timestamp],
+            True,  # volume confirmation is off
+        ]
+        assert sum(conditions) >= 3, meta
 
 
 if __name__ == "__main__":
