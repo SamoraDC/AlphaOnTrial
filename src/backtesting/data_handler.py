@@ -135,7 +135,9 @@ class HistoricalDataHandler:
         except Exception as e:
             raise ValueError(f"Invalid data file for {symbol}: {e}") from e
         raise FileNotFoundError(
-            f"No data file found for {symbol} (checked: {parquet_path}, {csv_path})")
+            f"No data file found for {symbol} (checked: {parquet_path}, {csv_path}). "
+            "A backtest never downloads data; fetch it first with: "
+            f"python scripts/download_market_data.py --symbols {symbol}")
 
     def _add_frame(self, symbol: str, df: pd.DataFrame):
         """Validate, normalise to UTC, filter by date and store a symbol's bars."""
