@@ -55,7 +55,8 @@ class TestBasicPositionSizing:
         # Calculate position size
         position_size = portfolio_handler.position_sizer.calculate_position_size(
             signal=signal,
-            portfolio=portfolio_handler.portfolio
+            portfolio=portfolio_handler.portfolio,
+            current_price=100.0
         )
 
         assert position_size == expected_shares, \
@@ -90,7 +91,8 @@ class TestBasicPositionSizing:
 
         position_size = portfolio_handler.position_sizer.calculate_position_size(
             signal=signal,
-            portfolio=portfolio_handler.portfolio
+            portfolio=portfolio_handler.portfolio,
+            current_price=500.0
         )
 
         assert position_size == expected_shares, \
@@ -116,7 +118,8 @@ class TestBasicPositionSizing:
         # Note: actual calculation uses portfolio equity at time of calculation
         position_size = portfolio_handler.position_sizer.calculate_position_size(
             signal=signal,
-            portfolio=portfolio_handler.portfolio
+            portfolio=portfolio_handler.portfolio,
+            current_price=50.0
         )
 
         # Position should be positive
@@ -151,7 +154,8 @@ class TestCommissionImpact:
         # Calculate position size (95% of equity)
         position_size = portfolio_handler.position_sizer.calculate_position_size(
             signal=signal,
-            portfolio=portfolio_handler.portfolio
+            portfolio=portfolio_handler.portfolio,
+            current_price=100.0
         )
 
         # Simulate fill with commission
@@ -197,7 +201,8 @@ class TestCommissionImpact:
 
         position_size = portfolio_handler.position_sizer.calculate_position_size(
             signal=signal,
-            portfolio=portfolio_handler.portfolio
+            portfolio=portfolio_handler.portfolio,
+            current_price=100.0
         )
 
         # Simulate very high commission (5%)
@@ -244,7 +249,8 @@ class TestEdgeCases:
         # 1% of $10,000 = $100
         position_size = portfolio_handler.position_sizer.calculate_position_size(
             signal=signal,
-            portfolio=portfolio_handler.portfolio
+            portfolio=portfolio_handler.portfolio,
+            current_price=100.0
         )
 
         # Should handle small positions
@@ -273,7 +279,8 @@ class TestEdgeCases:
 
         position_size = portfolio_handler.position_sizer.calculate_position_size(
             signal=signal,
-            portfolio=portfolio_handler.portfolio
+            portfolio=portfolio_handler.portfolio,
+            current_price=100.0
         )
 
         # Should handle 100% allocation
@@ -304,7 +311,8 @@ class TestEdgeCases:
         # Position sizing should still work (based on equity, not just cash)
         position_size = portfolio_handler.position_sizer.calculate_position_size(
             signal=signal,
-            portfolio=portfolio_handler.portfolio
+            portfolio=portfolio_handler.portfolio,
+            current_price=100.0
         )
 
         # Should return 0 or handle gracefully
@@ -544,7 +552,8 @@ class TestFixedAmountSizer:
 
         position_size = portfolio_handler.position_sizer.calculate_position_size(
             signal=signal,
-            portfolio=portfolio_handler.portfolio
+            portfolio=portfolio_handler.portfolio,
+            current_price=100.0
         )
 
         # Position should be based on fixed amount
@@ -566,12 +575,14 @@ class TestKellyPositionSizer:
             timestamp=datetime.now(),
             symbol='TEST',
             signal_type='LONG',
-            strength=0.6  # 60% confidence
+            strength=0.6,  # 60% confidence
+            strategy_id='test_strategy'
         )
 
         position_size = portfolio_handler.position_sizer.calculate_position_size(
             signal=signal,
-            portfolio=portfolio_handler.portfolio
+            portfolio=portfolio_handler.portfolio,
+            current_price=100.0
         )
 
         # Kelly should produce valid position
@@ -591,24 +602,28 @@ class TestKellyPositionSizer:
             timestamp=datetime.now(),
             symbol='TEST',
             signal_type='LONG',
-            strength=0.3  # Low confidence
+            strength=0.3,  # Low confidence
+            strategy_id='test_strategy'
         )
 
         high_conf_signal = SignalEvent(
             timestamp=datetime.now(),
             symbol='TEST',
             signal_type='LONG',
-            strength=0.9  # High confidence
+            strength=0.9,  # High confidence
+            strategy_id='test_strategy'
         )
 
         low_size = portfolio_handler.position_sizer.calculate_position_size(
             signal=low_conf_signal,
-            portfolio=portfolio_handler.portfolio
+            portfolio=portfolio_handler.portfolio,
+            current_price=100.0
         )
 
         high_size = portfolio_handler.position_sizer.calculate_position_size(
             signal=high_conf_signal,
-            portfolio=portfolio_handler.portfolio
+            portfolio=portfolio_handler.portfolio,
+            current_price=100.0
         )
 
         # Higher confidence should result in larger position
@@ -658,7 +673,8 @@ class TestPositionSizerEdgeCases:
 
         position_size = portfolio_handler.position_sizer.calculate_position_size(
             signal=short_signal,
-            portfolio=portfolio_handler.portfolio
+            portfolio=portfolio_handler.portfolio,
+            current_price=100.0
         )
 
         assert position_size <= 0, "SHORT signal should return negative or zero position"
@@ -697,7 +713,8 @@ class TestBacktestIntegration:
 
             position_size = portfolio_handler.position_sizer.calculate_position_size(
                 signal=signal,
-                portfolio=portfolio_handler.portfolio
+                portfolio=portfolio_handler.portfolio,
+            current_price=price
             )
 
             if position_size > 0:
