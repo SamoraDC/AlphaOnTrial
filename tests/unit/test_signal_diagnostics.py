@@ -204,7 +204,7 @@ class TestEntryExitMatching:
 
         # Uptrend followed by downtrend
         uptrend = np.linspace(100, 130, n_bars // 2)
-        downtrend = np.linspace(130, 110, n_bars // 2)
+        downtrend = np.linspace(130, 110, n_bars - n_bars // 2)
         prices = np.concatenate([uptrend, downtrend])
 
         data = pd.DataFrame({
