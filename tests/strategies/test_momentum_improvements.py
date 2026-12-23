@@ -26,7 +26,6 @@ from pathlib import Path
 
 from src.strategies.momentum import MomentumStrategy
 from src.strategies.base import Signal, SignalType
-from src.backtesting.backtest import BacktestEngine
 
 
 class TestParameterSensitivity:
