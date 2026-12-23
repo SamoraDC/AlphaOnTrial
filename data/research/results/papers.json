@@ -1,0 +1,1098 @@
+[
+  {
+    "id": "size",
+    "family": "size",
+    "citation": "Fama and French (1993), JFE 33",
+    "rule": "Long small, short big companies (SMB)",
+    "unit": "% per month",
+    "published": 0.27,
+    "published_t": 1.73,
+    "construction": "same",
+    "source": "paper",
+    "cost_is_assumption": false,
+    "in_sample": {
+      "from": "1963-07",
+      "to": "1991-12",
+      "test": {
+        "estimate": 0.25929824561403514,
+        "std_error": 0.18451800614553962,
+        "t": 1.4052733986812767,
+        "p_one_sided": 0.07996999770566338,
+        "n": 342
+      },
+      "simple_t": 1.6744014613224936,
+      "tradable": {
+        "estimate": 0.21929824561403483,
+        "std_error": 0.18451800614553956,
+        "t": 1.188492387247357,
+        "p_one_sided": 0.117319738649035,
+        "n": 342
+      },
+      "details": {
+        "cost_pct_month": 0.04,
+        "value_weighted_pct": 0.25929824561403514
+      }
+    },
+    "before_sample": {
+      "from": "1926-07",
+      "to": "1963-06",
+      "test": {
+        "estimate": 0.19716216216216276,
+        "std_error": 0.16928925031698644,
+        "t": 1.164646673034381,
+        "p_one_sided": 0.12208102153384048,
+        "n": 444
+      },
+      "simple_t": 1.2346148034778652,
+      "tradable": {
+        "estimate": 0.15716216216216208,
+        "std_error": 0.16928925031698644,
+        "t": 0.9283646886490611,
+        "p_one_sided": 0.17660921444015804,
+        "n": 444
+      },
+      "details": {
+        "cost_pct_month": 0.04,
+        "value_weighted_pct": 0.19716216216216276
+      }
+    },
+    "after_sample": {
+      "from": "1992-01",
+      "to": "2026-10",
+      "test": {
+        "estimate": 0.04980861244019141,
+        "std_error": 0.13689814491410687,
+        "t": 0.3638370152600863,
+        "p_one_sided": 0.35798986003830613,
+        "n": 418
+      },
+      "simple_t": 0.3263356846394227,
+      "tradable": {
+        "estimate": 0.00980861244019142,
+        "std_error": 0.13689814491410687,
+        "t": 0.07164897995035341,
+        "p_one_sided": 0.471440629922394,
+        "n": 418
+      },
+      "details": {
+        "cost_pct_month": 0.04,
+        "value_weighted_pct": 0.04980861244019141
+      }
+    },
+    "verdict": {
+      "effect_p": 1.0,
+      "effect_persists": false,
+      "tradable_p": 1.0,
+      "survives_costs": false,
+      "power": 0.13825309484416767,
+      "power_half": 0.02943549890057978
+    }
+  },
+  {
+    "id": "value",
+    "family": "fundamental",
+    "citation": "Fama and French (1993), JFE 33",
+    "rule": "Long high book-to-market, short low book-to-market (HML)",
+    "unit": "% per month",
+    "published": 0.4,
+    "published_t": 2.91,
+    "construction": "same",
+    "source": "paper",
+    "cost_is_assumption": false,
+    "in_sample": {
+      "from": "1963-07",
+      "to": "1991-12",
+      "test": {
+        "estimate": 0.3772222222222224,
+        "std_error": 0.15801835378026566,
+        "t": 2.3872051138235078,
+        "p_one_sided": 0.008488508196906525,
+        "n": 342
+      },
+      "simple_t": 2.7471844994258414,
+      "tradable": {
+        "estimate": 0.32722222222222225,
+        "std_error": 0.15801835378026563,
+        "t": 2.070786173846901,
+        "p_one_sided": 0.019189391436286306,
+        "n": 342
+      },
+      "details": {
+        "cost_pct_month": 0.05,
+        "value_weighted_pct": 0.3772222222222224
+      }
+    },
+    "before_sample": {
+      "from": "1926-07",
+      "to": "1963-06",
+      "test": {
+        "estimate": 0.4503603603603602,
+        "std_error": 0.21856267168304452,
+        "t": 2.0605547914122515,
+        "p_one_sided": 0.019672766765081947,
+        "n": 444
+      },
+      "simple_t": 2.170250240441827,
+      "tradable": {
+        "estimate": 0.4003603603603601,
+        "std_error": 0.21856267168304452,
+        "t": 1.8317874560984282,
+        "p_one_sided": 0.03349154641432389,
+        "n": 444
+      },
+      "details": {
+        "cost_pct_month": 0.05,
+        "value_weighted_pct": 0.4503603603603602
+      }
+    },
+    "after_sample": {
+      "from": "1992-01",
+      "to": "2026-10",
+      "test": {
+        "estimate": 0.23327751196172267,
+        "std_error": 0.19360174437222757,
+        "t": 1.2049349695590172,
+        "p_one_sided": 0.11411420374664841,
+        "n": 418
+      },
+      "simple_t": 1.4554960850104628,
+      "tradable": {
+        "estimate": 0.18327751196172248,
+        "std_error": 0.19360174437222755,
+        "t": 0.9466728337392704,
+        "p_one_sided": 0.17190275878505065,
+        "n": 418
+      },
+      "details": {
+        "cost_pct_month": 0.05,
+        "value_weighted_pct": 0.23327751196172267
+      }
+    },
+    "verdict": {
+      "effect_p": 0.7987994262265389,
+      "effect_persists": false,
+      "tradable_p": 1.0,
+      "survives_costs": false,
+      "power": 0.15867283926461084,
+      "power_half": 0.03251742905323328
+    }
+  },
+  {
+    "id": "earnings_yield",
+    "family": "fundamental",
+    "citation": "Basu (1977), JF 32",
+    "rule": "Long the lowest-P/E quintile, short the highest-P/E quintile, positive earnings",
+    "unit": "% per month",
+    "published": 0.56,
+    "published_t": null,
+    "construction": "similar",
+    "source": "secondary",
+    "cost_is_assumption": false,
+    "in_sample": {
+      "from": "1957-04",
+      "to": "1971-03",
+      "test": {
+        "estimate": 0.7104761904761907,
+        "std_error": 0.17309904412430438,
+        "t": 4.104448953317095,
+        "p_one_sided": 0.00002026398722088693,
+        "n": 168
+      },
+      "simple_t": 4.1050222655591035,
+      "tradable": {
+        "estimate": 0.5755357142857145,
+        "std_error": 0.2594619772268778,
+        "t": 2.21818904040208,
+        "p_one_sided": 0.013270972845655083,
+        "n": 168
+      },
+      "details": {
+        "cost_pct_month": 0.05,
+        "value_weighted_pct": 0.6255357142857142
+      }
+    },
+    "before_sample": {
+      "from": "1951-07",
+      "to": "1957-03",
+      "test": {
+        "estimate": 0.7033333333333333,
+        "std_error": 0.2503018038728597,
+        "t": 2.8099411288725267,
+        "p_one_sided": 0.0024775281383810003,
+        "n": 69
+      },
+      "simple_t": 3.6149937831623045,
+      "tradable": {
+        "estimate": 1.0875362318840578,
+        "std_error": 0.3906812206814589,
+        "t": 2.7836921108905264,
+        "p_one_sided": 0.002687201219888899,
+        "n": 69
+      },
+      "details": {
+        "cost_pct_month": 0.05,
+        "value_weighted_pct": 1.1375362318840587
+      }
+    },
+    "after_sample": {
+      "from": "1971-04",
+      "to": "2026-10",
+      "test": {
+        "estimate": 0.4336731634182905,
+        "std_error": 0.1198529442015662,
+        "t": 3.618377223082213,
+        "p_one_sided": 0.00014822804036532456,
+        "n": 667
+      },
+      "simple_t": 4.159232503444605,
+      "tradable": {
+        "estimate": 0.24109445277361333,
+        "std_error": 0.16021064740464255,
+        "t": 1.504859113169197,
+        "p_one_sided": 0.06618015104314617,
+        "n": 667
+      },
+      "details": {
+        "cost_pct_month": 0.05,
+        "value_weighted_pct": 0.29109445277361323
+      }
+    },
+    "verdict": {
+      "effect_p": 0.0019269645247492193,
+      "effect_persists": true,
+      "tradable_p": 0.9265221146040464,
+      "survives_costs": false,
+      "power": 0.8165403945773692,
+      "power_half": 0.18568096222721345
+    }
+  },
+  {
+    "id": "profitability",
+    "family": "fundamental",
+    "citation": "Fama and French (2015), JFE 116",
+    "rule": "Long robust, short weak operating profitability (RMW)",
+    "unit": "% per month",
+    "published": 0.25,
+    "published_t": 2.92,
+    "construction": "same",
+    "source": "paper",
+    "cost_is_assumption": false,
+    "in_sample": {
+      "from": "1963-07",
+      "to": "2013-12",
+      "test": {
+        "estimate": 0.26797029702970293,
+        "std_error": 0.10318435224430147,
+        "t": 2.597005177638279,
+        "p_one_sided": 0.004702025327071803,
+        "n": 606
+      },
+      "simple_t": 2.9336924369652198,
+      "tradable": {
+        "estimate": 0.2379702970297026,
+        "std_error": 0.1031843522443015,
+        "t": 2.3062634193436518,
+        "p_one_sided": 0.010547958912290711,
+        "n": 606
+      },
+      "details": {
+        "cost_pct_month": 0.03,
+        "value_weighted_pct": 0.26797029702970293
+      }
+    },
+    "before_sample": null,
+    "after_sample": {
+      "from": "2014-01",
+      "to": "2026-10",
+      "test": {
+        "estimate": 0.1473376623376624,
+        "std_error": 0.19009238664190223,
+        "t": 0.7750844993872292,
+        "p_one_sided": 0.21914486515134973,
+        "n": 154
+      },
+      "simple_t": 0.7212238368770657,
+      "tradable": {
+        "estimate": 0.11733766233766237,
+        "std_error": 0.19009238664190223,
+        "t": 0.617266500834166,
+        "p_one_sided": 0.26852947935728033,
+        "n": 154
+      },
+      "details": {
+        "cost_pct_month": 0.03,
+        "value_weighted_pct": 0.1473376623376624
+      }
+    },
+    "verdict": {
+      "effect_p": 1.0,
+      "effect_persists": false,
+      "tradable_p": 1.0,
+      "survives_costs": false,
+      "power": 0.07518256008928781,
+      "power_half": 0.019500503736568548
+    }
+  },
+  {
+    "id": "investment",
+    "family": "fundamental",
+    "citation": "Fama and French (2015), JFE 116",
+    "rule": "Long conservative, short aggressive asset growth (CMA)",
+    "unit": "% per month",
+    "published": 0.33,
+    "published_t": 4.07,
+    "construction": "same",
+    "source": "paper",
+    "cost_is_assumption": false,
+    "in_sample": {
+      "from": "1963-07",
+      "to": "2013-12",
+      "test": {
+        "estimate": 0.32427392739273914,
+        "std_error": 0.09218762998055968,
+        "t": 3.5175427273824185,
+        "p_one_sided": 0.00021778111115811142,
+        "n": 606
+      },
+      "simple_t": 3.990451127709852,
+      "tradable": {
+        "estimate": 0.21427392739273954,
+        "std_error": 0.09218762998055968,
+        "t": 2.324324070788295,
+        "p_one_sided": 0.010054065828209526,
+        "n": 606
+      },
+      "details": {
+        "cost_pct_month": 0.11,
+        "value_weighted_pct": 0.32427392739273914
+      }
+    },
+    "before_sample": null,
+    "after_sample": {
+      "from": "2014-01",
+      "to": "2026-10",
+      "test": {
+        "estimate": -0.033246753246753316,
+        "std_error": 0.20411944637824775,
+        "t": -0.1628789115229361,
+        "p_one_sided": 0.5646931123757497,
+        "n": 154
+      },
+      "simple_t": -0.17476304446308208,
+      "tradable": {
+        "estimate": -0.14324675324675293,
+        "std_error": 0.20411944637824775,
+        "t": -0.7017790601945225,
+        "p_one_sided": 0.7585915202658161,
+        "n": 154
+      },
+      "details": {
+        "cost_pct_month": 0.11,
+        "value_weighted_pct": -0.033246753246753316
+      }
+    },
+    "verdict": {
+      "effect_p": 1.0,
+      "effect_persists": false,
+      "tradable_p": 1.0,
+      "survives_costs": false,
+      "power": 0.05046498277388872,
+      "power_half": 0.01518482147283051
+    }
+  },
+  {
+    "id": "momentum_deciles",
+    "family": "momentum",
+    "citation": "Jegadeesh and Titman (1993), JF 48",
+    "rule": "Long the winner decile of the past year, short the loser decile",
+    "unit": "% per month",
+    "published": 1.31,
+    "published_t": 3.74,
+    "construction": "similar",
+    "source": "paper",
+    "cost_is_assumption": false,
+    "in_sample": {
+      "from": "1965-01",
+      "to": "1989-12",
+      "test": {
+        "estimate": 1.3294999999999992,
+        "std_error": 0.2409159958578614,
+        "t": 5.518521073147813,
+        "p_one_sided": 1.709322410102215e-8,
+        "n": 300
+      },
+      "simple_t": 4.789141546794619,
+      "tradable": {
+        "estimate": 0.9896333333333327,
+        "std_error": 0.3068278569770676,
+        "t": 3.225369896603939,
+        "p_one_sided": 0.0006290500185438287,
+        "n": 300
+      },
+      "details": {
+        "cost_pct_month": 0.65,
+        "value_weighted_pct": 1.6396333333333342
+      }
+    },
+    "before_sample": {
+      "from": "1927-01",
+      "to": "1964-12",
+      "test": {
+        "estimate": 0.6837719298245617,
+        "std_error": 0.39985321720436917,
+        "t": 1.7100573420547938,
+        "p_one_sided": 0.04362763498726653,
+        "n": 456
+      },
+      "simple_t": 1.5747075420755106,
+      "tradable": {
+        "estimate": 0.43105263157894763,
+        "std_error": 0.3737363056903237,
+        "t": 1.1533603372644134,
+        "p_one_sided": 0.12438125700495234,
+        "n": 456
+      },
+      "details": {
+        "cost_pct_month": 0.65,
+        "value_weighted_pct": 1.0810526315789466
+      }
+    },
+    "after_sample": {
+      "from": "1990-01",
+      "to": "2026-10",
+      "test": {
+        "estimate": 0.70027149321267,
+        "std_error": 0.35948649464705795,
+        "t": 1.9479771942481263,
+        "p_one_sided": 0.025708846016383572,
+        "n": 442
+      },
+      "simple_t": 2.063216974446001,
+      "tradable": {
+        "estimate": 0.19495475113122074,
+        "std_error": 0.4058973817027402,
+        "t": 0.48030551543196764,
+        "p_one_sided": 0.31550508380796793,
+        "n": 442
+      },
+      "details": {
+        "cost_pct_month": 0.65,
+        "value_weighted_pct": 0.844954751131222
+      }
+    },
+    "verdict": {
+      "effect_p": 0.2827973061802193,
+      "effect_persists": false,
+      "tradable_p": 1.0,
+      "survives_costs": false,
+      "power": 0.40053106264212657,
+      "power_half": 0.07063999575911908
+    }
+  },
+  {
+    "id": "momentum_factor",
+    "family": "momentum",
+    "citation": "Carhart (1997), JF 52",
+    "rule": "Long the top 30 percent, short the bottom 30 percent of past-year returns",
+    "unit": "% per month",
+    "published": 0.82,
+    "published_t": 4.46,
+    "construction": "similar",
+    "source": "paper",
+    "cost_is_assumption": false,
+    "in_sample": {
+      "from": "1963-07",
+      "to": "1993-12",
+      "test": {
+        "estimate": 0.8505737704918036,
+        "std_error": 0.17356752938727485,
+        "t": 4.900535102933623,
+        "p_one_sided": 4.77879891090406e-7,
+        "n": 366
+      },
+      "simple_t": 4.763807762989568,
+      "tradable": {
+        "estimate": 0.2005737704918032,
+        "std_error": 0.17356752938727485,
+        "t": 1.155595007890389,
+        "p_one_sided": 0.12392342545890617,
+        "n": 366
+      },
+      "details": {
+        "cost_pct_month": 0.65,
+        "value_weighted_pct": 0.8505737704918036
+      }
+    },
+    "before_sample": {
+      "from": "1927-01",
+      "to": "1963-06",
+      "test": {
+        "estimate": 0.6409589041095894,
+        "std_error": 0.24619119864157069,
+        "t": 2.6035004811149256,
+        "p_one_sided": 0.0046138569062136115,
+        "n": 438
+      },
+      "simple_t": 2.463396418854921,
+      "tradable": {
+        "estimate": -0.00904109589041108,
+        "std_error": 0.24619119864157063,
+        "t": -0.036723879408759846,
+        "p_one_sided": 0.514647415765972,
+        "n": 438
+      },
+      "details": {
+        "cost_pct_month": 0.65,
+        "value_weighted_pct": 0.6409589041095894
+      }
+    },
+    "after_sample": {
+      "from": "1994-01",
+      "to": "2026-10",
+      "test": {
+        "estimate": 0.3523096446700505,
+        "std_error": 0.24297977622985417,
+        "t": 1.4499546017227887,
+        "p_one_sided": 0.07353558972549899,
+        "n": 394
+      },
+      "simple_t": 1.4465776483709567,
+      "tradable": {
+        "estimate": -0.2976903553299493,
+        "std_error": 0.24297977622985417,
+        "t": -1.225165155508004,
+        "p_one_sided": 0.8897434999337502,
+        "n": 394
+      },
+      "details": {
+        "cost_pct_month": 0.65,
+        "value_weighted_pct": 0.3523096446700505
+      }
+    },
+    "verdict": {
+      "effect_p": 0.661820307529491,
+      "effect_persists": false,
+      "tradable_p": 1.0,
+      "survives_costs": false,
+      "power": 0.031116336344013507,
+      "power_half": 0.011382011970679149
+    }
+  },
+  {
+    "id": "long_term_reversal",
+    "family": "mean_reversion",
+    "citation": "De Bondt and Thaler (1985), JF 40",
+    "rule": "Long the losers, short the winners of the past five years, skipping the last one",
+    "unit": "% per month",
+    "published": 0.68,
+    "published_t": 2.2,
+    "construction": "similar",
+    "source": "paper",
+    "cost_is_assumption": true,
+    "in_sample": {
+      "from": "1933-01",
+      "to": "1980-12",
+      "test": {
+        "estimate": 1.3577083333333329,
+        "std_error": 0.39575863538924405,
+        "t": 3.430647399514034,
+        "p_one_sided": 0.000301071366567615,
+        "n": 576
+      },
+      "simple_t": 3.852853215858377,
+      "tradable": {
+        "estimate": 0.4111805555555549,
+        "std_error": 0.3435836531784567,
+        "t": 1.1967407405787973,
+        "p_one_sided": 0.11570381111871016,
+        "n": 576
+      },
+      "details": {
+        "cost_pct_month": 0.31,
+        "value_weighted_pct": 0.7211805555555552
+      }
+    },
+    "before_sample": null,
+    "after_sample": {
+      "from": "1981-01",
+      "to": "2026-10",
+      "test": {
+        "estimate": 0.364563636363636,
+        "std_error": 0.2615566826350906,
+        "t": 1.3938226800049112,
+        "p_one_sided": 0.0816855787796691,
+        "n": 550
+      },
+      "simple_t": 1.7041369426228055,
+      "tradable": {
+        "estimate": -0.2343454545454546,
+        "std_error": 0.2710481718145919,
+        "t": -0.8645896888976494,
+        "p_one_sided": 0.8063679830452981,
+        "n": 550
+      },
+      "details": {
+        "cost_pct_month": 0.31,
+        "value_weighted_pct": 0.07565454545454545
+      }
+    },
+    "verdict": {
+      "effect_p": 0.661820307529491,
+      "effect_persists": false,
+      "tradable_p": 1.0,
+      "survives_costs": false,
+      "power": 0.12037629745781028,
+      "power_half": 0.0267039140869369
+    }
+  },
+  {
+    "id": "short_term_reversal",
+    "family": "mean_reversion",
+    "citation": "Jegadeesh (1990), JF 45",
+    "rule": "Long last month's losers, short last month's winners",
+    "unit": "% per month",
+    "published": 2.49,
+    "published_t": null,
+    "construction": "different",
+    "source": "secondary",
+    "cost_is_assumption": false,
+    "in_sample": {
+      "from": "1934-01",
+      "to": "1987-12",
+      "test": {
+        "estimate": 2.7055555555555526,
+        "std_error": 0.25315186111215293,
+        "t": 10.687480406699127,
+        "p_one_sided": 5.8246342939172055e-27,
+        "n": 648
+      },
+      "simple_t": 13.533221780804336,
+      "tradable": {
+        "estimate": -0.4638425925925927,
+        "std_error": 0.21016151084859738,
+        "t": -2.207076789273512,
+        "p_one_sided": 0.9863456524747999,
+        "n": 648
+      },
+      "details": {
+        "cost_pct_month": 1.65,
+        "value_weighted_pct": 1.1861574074074066
+      }
+    },
+    "before_sample": {
+      "from": "1926-02",
+      "to": "1933-12",
+      "test": {
+        "estimate": 6.641684210526315,
+        "std_error": 1.4276615537311017,
+        "t": 4.652141954210856,
+        "p_one_sided": 1.642524016322311e-6,
+        "n": 95
+      },
+      "simple_t": 6.008944132438387,
+      "tradable": {
+        "estimate": 0.4314736842105263,
+        "std_error": 1.1075143511686525,
+        "t": 0.3895874430477889,
+        "p_one_sided": 0.348420819457979,
+        "n": 95
+      },
+      "details": {
+        "cost_pct_month": 1.65,
+        "value_weighted_pct": 2.081473684210526
+      }
+    },
+    "after_sample": {
+      "from": "1988-01",
+      "to": "2026-10",
+      "test": {
+        "estimate": 1.088197424892705,
+        "std_error": 0.24662839354367178,
+        "t": 4.412295799591348,
+        "p_one_sided": 5.114012224074617e-6,
+        "n": 466
+      },
+      "simple_t": 3.963012269214784,
+      "tradable": {
+        "estimate": -1.638798283261804,
+        "std_error": 0.25051184822095,
+        "t": -6.5417994993050925,
+        "p_one_sided": 0.9999999999696085,
+        "n": 466
+      },
+      "details": {
+        "cost_pct_month": 1.65,
+        "value_weighted_pct": 0.011201716738197448
+      }
+    },
+    "verdict": {
+      "effect_p": 0.00007159617113704464,
+      "effect_persists": true,
+      "tradable_p": 1.0,
+      "survives_costs": false,
+      "power": 2.7902663888100954e-6,
+      "power_half": 0.0001496533846576934
+    }
+  },
+  {
+    "id": "low_volatility",
+    "family": "defensive",
+    "citation": "Ang, Hodrick, Xing and Zhang (2006), JF 61",
+    "rule": "Long the lowest, short the highest quintile of idiosyncratic volatility",
+    "unit": "% per month",
+    "published": 1.06,
+    "published_t": 3.1,
+    "construction": "similar",
+    "source": "paper",
+    "cost_is_assumption": false,
+    "in_sample": {
+      "from": "1963-07",
+      "to": "2000-12",
+      "test": {
+        "estimate": 0.31577777777777793,
+        "std_error": 0.2848855684867925,
+        "t": 1.108437255895669,
+        "p_one_sided": 0.1338365112793139,
+        "n": 450
+      },
+      "simple_t": 1.1828125345780585,
+      "tradable": {
+        "estimate": -0.20422222222222217,
+        "std_error": 0.2848855684867925,
+        "t": -0.7168570289712308,
+        "p_one_sided": 0.7632688406240498,
+        "n": 450
+      },
+      "details": {
+        "cost_pct_month": 0.52,
+        "value_weighted_pct": 0.31577777777777793
+      }
+    },
+    "before_sample": null,
+    "after_sample": {
+      "from": "2001-01",
+      "to": "2026-10",
+      "test": {
+        "estimate": -0.06548387096774187,
+        "std_error": 0.4280506967884358,
+        "t": -0.15298157778751917,
+        "p_one_sided": 0.5607935984646927,
+        "n": 310
+      },
+      "simple_t": -0.16169942134593843,
+      "tradable": {
+        "estimate": -0.5854838709677418,
+        "std_error": 0.4280506967884358,
+        "t": -1.3677909541100859,
+        "p_one_sided": 0.9143112399916175,
+        "n": 310
+      },
+      "details": {
+        "cost_pct_month": 0.52,
+        "value_weighted_pct": -0.06548387096774187
+      }
+    },
+    "verdict": {
+      "effect_p": 1.0,
+      "effect_persists": false,
+      "tradable_p": 1.0,
+      "survives_costs": false,
+      "power": 0.0007695516416341227,
+      "power_half": 0.0017021403541130197
+    }
+  },
+  {
+    "id": "industry_momentum",
+    "family": "momentum",
+    "citation": "Moskowitz and Grinblatt (1999), JF 54",
+    "rule": "Rank 17 industries on the past 6 months; long the top 3, short the bottom 3; six overlapping monthly cohorts",
+    "unit": "% per month",
+    "published": 0.43,
+    "published_t": 4.24,
+    "construction": "similar",
+    "source": "paper",
+    "cost_is_assumption": false,
+    "in_sample": {
+      "from": "1963-07",
+      "to": "1995-07",
+      "test": {
+        "estimate": 0.30070418470418503,
+        "std_error": 0.177999292297058,
+        "t": 1.6893560689126128,
+        "p_one_sided": 0.045575607230154074,
+        "n": 385
+      },
+      "simple_t": 1.900757649265676,
+      "tradable": {
+        "estimate": 0.11477305544286204,
+        "std_error": 0.1798050056303305,
+        "t": 0.6383195787042176,
+        "p_one_sided": 0.2616328348250233,
+        "n": 385
+      },
+      "details": {
+        "cost_pct_month": 0.18593112926132263,
+        "turnover_per_month": 0.5468562625333018
+      }
+    },
+    "before_sample": {
+      "from": "1927-06",
+      "to": "1963-06",
+      "test": {
+        "estimate": 0.3044778034385426,
+        "std_error": 0.19348829100550327,
+        "t": 1.5736239224412938,
+        "p_one_sided": 0.057787209666020946,
+        "n": 433
+      },
+      "simple_t": 1.618370339845535,
+      "tradable": {
+        "estimate": 0.11413116843417932,
+        "std_error": 0.1964616066941485,
+        "t": 0.580933701778479,
+        "p_one_sided": 0.2806425686621003,
+        "n": 433
+      },
+      "details": {
+        "cost_pct_month": 0.19034663500436327,
+        "turnover_per_month": 0.5598430441304801
+      }
+    },
+    "after_sample": {
+      "from": "1995-08",
+      "to": "2026-10",
+      "test": {
+        "estimate": 0.365202962962963,
+        "std_error": 0.20197871329901695,
+        "t": 1.8081260000023007,
+        "p_one_sided": 0.03529344622168328,
+        "n": 375
+      },
+      "simple_t": 1.5652059713294642,
+      "tradable": {
+        "estimate": 0.17499353021836953,
+        "std_error": 0.20353313735266976,
+        "t": 0.8597790634708857,
+        "p_one_sided": 0.194955421175674,
+        "n": 375
+      },
+      "details": {
+        "cost_pct_month": 0.19020943274459345,
+        "turnover_per_month": 0.5594395080723337
+      }
+    },
+    "verdict": {
+      "effect_p": 0.35293446221683283,
+      "effect_persists": false,
+      "tradable_p": 1.0,
+      "survives_costs": false,
+      "power": 0.0167430556558175,
+      "power_half": 0.008016625501635002
+    }
+  },
+  {
+    "id": "volatility_managed_market",
+    "family": "timing",
+    "citation": "Moreira and Muir (2017), JF 72",
+    "rule": "Scale next month's market exposure by c / realised variance of this month",
+    "unit": "% alpha per year",
+    "published": 4.86,
+    "published_t": 3.1153846153846154,
+    "construction": "same",
+    "source": "paper",
+    "cost_is_assumption": false,
+    "in_sample": {
+      "from": "1926-08",
+      "to": "2015-12",
+      "test": {
+        "estimate": 4.876291444268277,
+        "std_error": 1.6913804764708165,
+        "t": 2.8830245542641006,
+        "p_one_sided": 0.001969383685487352,
+        "n": 1073
+      },
+      "simple_t": null,
+      "tradable": {
+        "estimate": 4.4252237855184156,
+        "std_error": 1.6843160155799404,
+        "t": 2.627312062929433,
+        "p_one_sided": 0.004303118374907634,
+        "n": 1073
+      },
+      "details": {
+        "sharpe_managed": 0.511067038437699,
+        "sharpe_market": 0.415377721339587
+      }
+    },
+    "before_sample": null,
+    "after_sample": {
+      "from": "2016-01",
+      "to": "2026-10",
+      "test": {
+        "estimate": 1.4249071078678628,
+        "std_error": 4.599584870994172,
+        "t": 0.3097903719210812,
+        "p_one_sided": 0.3783601868875932,
+        "n": 130
+      },
+      "simple_t": null,
+      "tradable": {
+        "estimate": 1.0078892048072459,
+        "std_error": 4.596796112869024,
+        "t": 0.21925906219455674,
+        "p_one_sided": 0.4132241248087768,
+        "n": 130
+      },
+      "details": {
+        "sharpe_managed": 0.5786076036479654,
+        "sharpe_market": 0.8142549489983049
+      }
+    },
+    "verdict": {
+      "effect_p": 1.0,
+      "effect_persists": false,
+      "tradable_p": 1.0,
+      "survives_costs": false,
+      "power": 0.04204488738545514,
+      "power_half": 0.013595262504594335
+    }
+  },
+  {
+    "id": "moving_average_timing",
+    "family": "timing",
+    "citation": "Faber (2007), Journal of Wealth Management",
+    "rule": "Hold the market while its total-return index is above its 10-month average, otherwise T-bills",
+    "unit": "Sharpe gain over buy and hold",
+    "published": 0.14,
+    "published_t": null,
+    "construction": "different",
+    "source": "paper",
+    "cost_is_assumption": false,
+    "in_sample": {
+      "from": "1927-05",
+      "to": "2005-12",
+      "test": {
+        "estimate": 0.10201424793483456,
+        "std_error": 0.09936270356169488,
+        "t": 1.0266855095331955,
+        "p_one_sided": 0.1522842873482947,
+        "n": 944
+      },
+      "simple_t": null,
+      "tradable": {
+        "estimate": 0.09625509742499927,
+        "std_error": 0.09946239747909505,
+        "t": 0.9677536422267532,
+        "p_one_sided": 0.16658371046186105,
+        "n": 944
+      },
+      "details": {
+        "max_drawdown_pct_market": -83.65224657023862,
+        "max_drawdown_pct_timing": -42.94073005816475,
+        "sharpe_market": 0.40563040397590794,
+        "sharpe_timing": 0.5076446519107425
+      }
+    },
+    "before_sample": null,
+    "after_sample": {
+      "from": "2006-01",
+      "to": "2026-10",
+      "test": {
+        "estimate": 0.10868546677421057,
+        "std_error": 0.21358790784201243,
+        "t": 0.508855898596111,
+        "p_one_sided": 0.3054266171856799,
+        "n": 250
+      },
+      "simple_t": null,
+      "tradable": {
+        "estimate": 0.1016762817008987,
+        "std_error": 0.2142238893072051,
+        "t": 0.4746262521407736,
+        "p_one_sided": 0.3175266956124083,
+        "n": 250
+      },
+      "details": {
+        "max_drawdown_pct_market": -50.31170717166413,
+        "max_drawdown_pct_timing": -17.63232168126052,
+        "sharpe_market": 0.6537625534347979,
+        "sharpe_timing": 0.7624480202090085
+      }
+    },
+    "verdict": {
+      "effect_p": 1.0,
+      "effect_persists": false,
+      "tradable_p": 1.0,
+      "survives_costs": false,
+      "power": 0.012519858772970112,
+      "power_half": 0.006842073510176989
+    }
+  },
+  {
+    "id": "turn_of_month_market",
+    "family": "timing",
+    "citation": "Lakonishok and Smidt (1988), RFS 1",
+    "rule": "Hold the market on the last session of a month and the first three of the next",
+    "unit": "% per day above other days",
+    "published": null,
+    "published_t": null,
+    "construction": "similar",
+    "source": "secondary",
+    "cost_is_assumption": false,
+    "in_sample": {
+      "from": "1926-07",
+      "to": "1986-12",
+      "test": {
+        "estimate": 0.1494077704545771,
+        "std_error": 0.020704323905167542,
+        "t": 7.216259325294208,
+        "p_one_sided": 2.6718554434847234e-13,
+        "n": 16326
+      },
+      "simple_t": null,
+      "tradable": {
+        "estimate": 0.11899874050375009,
+        "std_error": 0.020704323905167542,
+        "t": 5.747530856298548,
+        "p_one_sided": 4.527803896033108e-9,
+        "n": 16326
+      },
+      "details": {
+        "month_return_pct": 0.88247933884298,
+        "window_return_pct": 0.6512534435261723
+      }
+    },
+    "before_sample": null,
+    "after_sample": {
+      "from": "1987-01",
+      "to": "2026-10",
+      "test": {
+        "estimate": 0.06833569575479637,
+        "std_error": 0.028298924719018032,
+        "t": 2.41478064743824,
+        "p_one_sided": 0.007872344166941584,
+        "n": 10034
+      },
+      "simple_t": null,
+      "tradable": {
+        "estimate": 0.037450445816357564,
+        "std_error": 0.028298924719018032,
+        "t": 1.3233875911613466,
+        "p_one_sided": 0.0928532581248043,
+        "n": 10034
+      },
+      "details": {
+        "month_return_pct": 1.0282217573221761,
+        "window_return_pct": 0.41717573221757404
+      }
+    },
+    "verdict": {
+      "effect_p": 0.09446813000329901,
+      "effect_persists": false,
+      "tradable_p": 1.0,
+      "survives_costs": false,
+      "power": 0.9351078134346998,
+      "power_half": 0.27840765836994896
+    }
+  }
+]
