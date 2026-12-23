@@ -2,8 +2,8 @@
 
 Escopo: motor de backtest, estratégias, ML, simulação e dados em Python; risco, execução, sinais, dados de mercado e
 banco em Rust. As linhas citadas são do commit `3bdc592`, o estado do `main` antes da auditoria. "Medido" significa que o
-defeito foi reproduzido com um experimento; "lido", que foi constatado no código. Todo defeito corrigido tem um teste
-que falhava antes, salvo onde está dito o contrário.
+defeito foi reproduzido com um experimento; "lido", que foi constatado no código. A última coluna cita o teste que guarda
+cada correção. A maioria foi escrita para falhar no código antigo; alguns só puderam existir depois da correção.
 
 ## 1. Conclusão
 
@@ -61,7 +61,7 @@ próxima barra e o teste em ruído puro acusaram.
 
 | Defeito | Efeito | Correção | Teste (`tests/ml/test_leakage.py`) |
 |---|---|---|---|
-| Modelo treinava nas 120 barras que depois "previa" (`ml_ensemble_strategy.py:456-475`) | 10 acertos em 10 em um passeio aleatório (medido) | O treino exige tamanho e termina antes da previsão | `test_scaler_for_a_fold_ignores_later_rows` e correlatos |
+| Modelo treinava nas 120 barras que depois "previa" (`ml_ensemble_strategy.py:456-475`) | 10 acertos em 10 em um passeio aleatório (medido) | Estratégia removida | (não se aplica) |
 | Validação cruzada "purgada" que não purgava (`cross_validator.py:104`) | Treino com rótulos que se sobrepõem ao teste (medido) | Purga dos dois lados e embargo | `test_purged_split_removes_overlapping_labels` |
 | Padronização antes da divisão dos dados | Validação contaminada (medido) | Ajuste só nas linhas de treino | `test_scaler_for_a_fold_ignores_later_rows` |
 | Seleção de variáveis na amostra inteira | Podia escolher o próprio retorno como preditor (medido) | Só treino e alvo futuro | `test_feature_selection_*` |
@@ -137,7 +137,7 @@ guarda o SHA-256 de cada arquivo.
 uma venda a descoberto não rende nada.
 
 **Estatística.** Erros padrão robustos a autocorrelação, correção de Holm para vários testes, Sharpe deflacionado,
-bootstrap e probabilidade de sobreajuste, todos conferidos com `statsmodels`, `scipy` e `arch`.
+bootstrap e probabilidade de sobreajuste, conferidos com `statsmodels`, `scipy`, `arch` ou força bruta.
 
 **Protocolo.** `config/research/protocol.toml` foi registrado em commit antes de qualquer resultado; as fórmulas estão em
 `config/research/conventions.md`. A avaliação final recusa arquivos não registrados e binários antigos, e grava cada
@@ -183,7 +183,8 @@ dele.
   do Rust e dois das do construtor; os testes foram reforçados.
 - **Dados sem nada a descobrir.** Em 10.000 mercados embaralhados, cada teste acusa algo em 4,2% a 5,5% das vezes, para um
   nível nominal de 5%. Alguma aprovação falsa ocorre em 0,6% dos casos, para um limite teórico de 1,0%.
-- **Bibliotecas de referência.** As estatísticas coincidem com `statsmodels`, `scipy` e `arch`.
+- **Referências externas.** As estatísticas coincidem com `statsmodels`, `scipy` e `arch`; a probabilidade de sobreajuste,
+  com uma conta por força bruta.
 
 ## 5. Resultados fora da amostra
 
@@ -218,8 +219,9 @@ o efeito visto na amostra fosse real.
 
 O que isso mostra:
 
-- **As replicações funcionam.** Dentro da amostra os números batem com os publicados, então o fracasso posterior não vem de
-  uma réplica errada. A exceção é baixa volatilidade: 0,32 contra 1,06 publicado, sem significância.
+- **As replicações funcionam.** Dentro da amostra a maioria dos números bate com os publicados, então o fracasso posterior
+  não vem de uma réplica errada. Há duas exceções: baixa volatilidade, com 0,32 contra 1,06 publicado, e reversão de longo
+  prazo, que aqui dá o dobro (1,36 contra 0,68).
 - **Os efeitos encolhem.** Nos 11 papers medidos em retorno mensal, a média cai de 0,80% para 0,33% ao mês, 59% a menos.
   McLean e Pontiff (2016) medem 58% depois da publicação.
 - **Dois efeitos persistem antes dos custos:** P/L baixo e reversão de curto prazo. Depois dos custos, nenhum. A reversão de
@@ -279,7 +281,7 @@ O que isso mostra:
 8. **Estilo do código Python antigo.** `black`, `flake8` e `mypy` apontam centenas de problemas nele e ficaram fora do CI.
 9. **Arquivos sem uso**, não apagados:
    - Python: `tests/test_alpaca_quick.py` (contata a corretora ao ser importado), `src/utils/market_regime.py.week3`,
-     `scripts/verify_mean_reversion_disabled.py`, `tests/pytest.ini`, `tests/unit/test_race_condition_simple.py`,
+     `src/strategies/momentum.py.{backup,backup_adx,week3}`, `scripts/verify_mean_reversion_disabled.py`, `tests/pytest.ini`, `tests/unit/test_race_condition_simple.py`,
      `tests/unit/python/test_models.py`, `tests/observability/test_logging.py`, `tests/observability/test_databases.py` e
      `tests/strategies/run_improvement_tests.py`. Os cinco últimos não testam código do projeto.
    - Rust que nenhum alvo compila, em `tests/`: `lib.rs`, `fixtures/`, `property/test_order_invariants.rs`,
