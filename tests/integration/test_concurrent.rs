@@ -15,7 +15,7 @@ use chrono::Utc;
 mod concurrent_order_tests {
     use super::*;
 
-    fn create_test_order(id: usize, symbol: &str) -> Order {
+    pub(super) fn create_test_order(id: usize, symbol: &str) -> Order {
         Order {
             order_id: format!("ord_{}", id),
             client_order_id: format!("client_{}", id),
@@ -258,6 +258,7 @@ mod race_condition_tests {
 #[cfg(test)]
 mod performance_tests {
     use super::*;
+    use super::concurrent_order_tests::create_test_order;
     use std::time::Instant;
 
     #[tokio::test]
