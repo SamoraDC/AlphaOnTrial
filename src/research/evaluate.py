@@ -106,27 +106,32 @@ def published_effect(spec: Dict, series: np.ndarray) -> Optional[float]:
     return float(size / 100.0 / YEAR)
 
 
-def verdicts(protocol: Dict, results: List[Result], series: List[np.ndarray], rounds: int) -> None:
+def verdicts(protocol: Dict, results: List[Result], series: List[np.ndarray], earlier: int) -> None:
     level = protocol["statistics"]["significance"]
     minimum = protocol["decision"]["deflated_sharpe_minimum"]
-    trials = len(results) * rounds
+    trials = len(results) + earlier
     hurdle = max(inference.normal_quantile(1.0 - level / trials),
                  inference.expected_maximum(trials) + inference.normal_quantile(minimum))
-    adjusted = inference.holm([r["test"]["p_one_sided"] for r in results], rounds)
+
+    def power(effect: float, error: float) -> float:
+        return inference.normal_cdf(effect / error - hurdle)
+
+    adjusted = inference.holm([r["test"]["p_one_sided"] for r in results], earlier)
     for spec, result, values, holm_p in zip(protocol["strategy"], results, series, adjusted):
         deflated = inference.deflated_sharpe(values, trials)
         effect = published_effect(spec, values)
-        ratio = None if effect is None else effect / result["test"]["std_error"]
+        cost = result["gross_test"]["estimate"] - result["test"]["estimate"]  # per session
+        error = result["test"]["std_error"]
         result["verdict"] = {
             "holm_p": holm_p, "deflated_sharpe": deflated,
-            "approved": bool(holm_p < level and deflated > minimum),
-            "power": None if ratio is None else inference.normal_cdf(ratio - hurdle),
-            "power_half": None if ratio is None else inference.normal_cdf(ratio / 2.0 - hurdle),
+            "approved": bool(holm_p < level and deflated > minimum and result["net"]["annual_excess"] > 0),
+            "power": None if effect is None else power(effect - cost, error),
+            "power_half": None if effect is None else power(effect / 2.0 - cost, error),
         }
 
 
 def evaluate(protocol: Dict, market: simulator.Market, simulations: Simulations, final: bool = False,
-             rounds: int = 1) -> List[Result]:
+             earlier: int = 0) -> List[Result]:
     """The content of strategies.json (``final``) or strategies_in_sample.json."""
     results: List[Result] = []
     series: List[np.ndarray] = []
@@ -147,5 +152,5 @@ def evaluate(protocol: Dict, market: simulator.Market, simulations: Simulations,
         results.append(result)
         series.append(values)
     if final:
-        verdicts(protocol, results, series, rounds)
+        verdicts(protocol, results, series, earlier)
     return results
