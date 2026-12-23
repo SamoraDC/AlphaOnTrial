@@ -222,3 +222,10 @@ def test_missing_data_raises_without_process_or_network(tmp_path, monkeypatch):
     assert attempts == []
     assert 'ZZZ.csv' in str(error.value)
     assert 'scripts/download_market_data.py --symbols ZZZ' in str(error.value)
+
+
+def test_symbol_without_bars_stops_the_backtest(tmp_path):
+    empty = frame([], [], [])
+    full = frame(DATES, [100] * 4, [100] * 4)
+    with pytest.raises(RuntimeError, match='reduced universe'):
+        make_engine(tmp_path, {'AAA': full, 'BBB': empty}, Scripted({})).run()
