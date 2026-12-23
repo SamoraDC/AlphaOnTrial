@@ -20,13 +20,17 @@ Usage: quant [--root DIR] COMMAND
   papers [--final]           replicate the papers; --final adds the data after each sample
   strategies [--final]       ETF strategies; --final evaluates the out-of-sample period
   validate [--simulations N] false-discovery rate on data without predictability
-  robustness                 nearby parameters and probability of overfitting (after --final)
+  robustness                 nearby parameters and probability of overfitting, after a final run
   targets                    target weights decided at the last session of the data
   series FILE                write return series without estimates, for the independent implementation
   statistics FILE            apply the statistics to the series in a JSON file (for tests)
 
 Final runs need a clean commit and a binary built from it. They are recorded in
 data/research/ledger.jsonl before anything is shown.";
+
+/// Names of the final runs in the ledger.
+const PAPERS: &str = "papers --final";
+const STRATEGIES: &str = "strategies --final";
 
 struct Arguments {
     root: PathBuf,
@@ -79,20 +83,7 @@ fn main() -> Result<()> {
             }
             Ok(())
         }
-        "robustness" => {
-            if !project
-                .root
-                .join("data/research/results/strategies.json")
-                .exists()
-            {
-                bail!("run `quant strategies --final` first: nearby parameters must not influence the choice");
-            }
-            let market = load(&project, &protocol)?;
-            let result = robustness::neighbourhoods(&market, &protocol)?;
-            print!("{}", report::robustness(&result));
-            project.save("robustness", &result)?;
-            Ok(())
-        }
+        "robustness" => run_robustness(&project, &protocol),
         "targets" => targets(&project, &protocol),
         "series" => series(
             &project,
@@ -139,9 +130,10 @@ fn run_papers(project: &Project, protocol: &Protocol, last: bool) -> Result<()> 
     let after = results
         .iter()
         .filter_map(|r| Some((&r.id[..], r.after_sample.as_ref()?)));
-    let print = fingerprint(after.flat_map(|(id, w)| [(id, w.test), (id, w.tradable)]));
-    let rounds = project.rounds("papers --final", &print)?;
-    papers::decide(&mut results, protocol, rounds)?;
+    let tests = after.flat_map(|(id, w)| [(id, w.test), (id, w.tradable)]);
+    let print = fingerprint(protocol, tests);
+    let earlier = project.earlier_tests(PAPERS, &print)?;
+    papers::decide(&mut results, protocol, earlier)?;
     let summary: Map<String, Value> = results
         .iter()
         .map(|r| {
@@ -154,10 +146,10 @@ fn run_papers(project: &Project, protocol: &Protocol, last: bool) -> Result<()> 
             (r.id.clone(), value)
         })
         .collect();
-    let run = project.log("papers --final", &commit, &print, summary.into())?;
+    let run = project.log(PAPERS, &commit, &print, results.len(), summary.into())?;
     project.save("papers", &results)?;
     print!("{}", report::papers(&results));
-    println!("\nRecorded as run {run} in data/research/ledger.jsonl");
+    println!("\nRecorded as run {run} in data/research/ledger.jsonl. Commit that file now.");
     Ok(())
 }
 
@@ -173,9 +165,9 @@ fn run_strategies(project: &Project, protocol: &Protocol, last: bool) -> Result<
     let commit = project.require_committed()?;
     let market = load(project, protocol)?;
     let mut results = evaluate::evaluate(&market, protocol, Period::OutOfSample)?;
-    let print = fingerprint(results.iter().map(|r| (&r.id[..], r.test)));
-    let rounds = project.rounds("strategies --final", &print)?;
-    evaluate::decide(&mut results, protocol, rounds)?;
+    let print = fingerprint(protocol, results.iter().map(|r| (&r.id[..], r.test)));
+    let earlier = project.earlier_tests(STRATEGIES, &print)?;
+    evaluate::decide(&mut results, protocol, earlier)?;
     let summary: Map<String, Value> = results
         .iter()
         .map(|r| {
@@ -183,10 +175,23 @@ fn run_strategies(project: &Project, protocol: &Protocol, last: bool) -> Result<
             (r.id.clone(), value)
         })
         .collect();
-    let run = project.log("strategies --final", &commit, &print, summary.into())?;
+    let run = project.log(STRATEGIES, &commit, &print, results.len(), summary.into())?;
     project.save("strategies", &results)?;
     print!("{}", report::strategies(&results));
-    println!("\nRecorded as run {run} in data/research/ledger.jsonl");
+    println!("\nRecorded as run {run} in data/research/ledger.jsonl. Commit that file now.");
+    Ok(())
+}
+
+/// Out-of-sample results of parameters that nobody registered: only after the
+/// registered ones are on record, and on record itself.
+fn run_robustness(project: &Project, protocol: &Protocol) -> Result<()> {
+    let commit = project.require_committed()?;
+    project.require_logged(STRATEGIES)?;
+    let result = robustness::neighbourhoods(&load(project, protocol)?, protocol)?;
+    let variants = result.iter().map(|r| r.variants.len()).sum();
+    project.log("robustness", &commit, "", variants, Value::Null)?;
+    project.save("robustness", &result)?;
+    print!("{}", report::robustness(&result));
     Ok(())
 }
 
@@ -293,7 +298,7 @@ fn statistics(file: &str) -> Result<()> {
             "sharpe": sharpe::sharpe_test(&x.a),
             "sharpe_difference": sharpe::sharpe_difference_test(&x.a, &x.b),
             "regression": regression::regress(&x.a, &x.b),
-            "holm": basic::holm(&x.p_values, 1),
+            "holm": basic::holm(&x.p_values, 0),
             "max_drawdown": basic::max_drawdown(&x.a),
             "annual_growth": basic::annual_growth(&x.a, 252.0),
             "probabilistic_sharpe": sharpe::probabilistic_sharpe(&x.a, 0.01),
