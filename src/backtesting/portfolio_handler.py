@@ -156,7 +156,10 @@ class PortfolioHandler:
 
     def _latest_price(self, symbol: str) -> Optional[float]:
         if self.data_handler:
-            bar = self.data_handler.get_latest_bar(symbol)
+            if hasattr(self.data_handler, 'get_latest_bar'):
+                bar = self.data_handler.get_latest_bar(symbol)
+            else:
+                bar = next(iter(self.data_handler.get_latest_bars(symbol, n=1)), None)
             if bar:
                 return bar.close
         position = self.portfolio.positions.get(symbol)
