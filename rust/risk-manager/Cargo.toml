@@ -35,6 +35,7 @@ thiserror.workspace = true
 indexmap.workspace = true
 
 [dev-dependencies]
+execution-engine = { path = "../execution-engine" }
 mockall.workspace = true
 tokio-test = "0.4"
 
