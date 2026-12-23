@@ -163,8 +163,9 @@ class HistoricalDataHandler:
         if self.end_date:
             df = df[df['timestamp'] <= self.end_date]
         if df.empty:
-            raise ValueError(
-                f"No data for {symbol} in date range {self.start_date} to {self.end_date}")
+            # Left out of symbol_data; BacktestEngine refuses to run without it
+            logger.warning(f"No data for {symbol} in date range {self.start_date} to {self.end_date}")
+            return
         df = df.sort_values('timestamp').reset_index(drop=True)
         if df['timestamp'].duplicated().any():
             raise ValueError(f"Duplicate timestamps in data for {symbol}")
@@ -220,6 +221,8 @@ class HistoricalDataHandler:
 
     def get_history(self, symbol: str) -> pd.DataFrame:
         """Every bar of a symbol up to and including the current timestamp."""
+        if symbol not in self._history:
+            raise KeyError(f"No data loaded for {symbol}")
         return self._history[symbol].iloc[:len(self.latest_bars[symbol])].copy()
 
     def get_latest_bar(self, symbol: str) -> Optional[Bar]:
