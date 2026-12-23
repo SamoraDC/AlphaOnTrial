@@ -72,9 +72,20 @@ pub struct StrategyResult {
     pub trading_cost_year: f64,
     pub average_gross_exposure: f64,
     pub maximum_gross_exposure: f64,
-    /// Series behind `test`.
     #[serde(skip)]
-    series: Vec<f64>,
+    evidence: Evidence,
+}
+
+/// What the decision rule needs to know about one strategy.
+#[derive(Debug, Clone)]
+pub struct Evidence {
+    pub test: Test,
+    /// The series behind the test.
+    pub series: Vec<f64>,
+    /// Mean return above T-bills per session.
+    pub excess: f64,
+    /// How much costs lowered the tested estimate.
+    pub drag: f64,
 }
 
 /// Daily returns of one strategy and its benchmark under every cost scenario.
@@ -163,21 +174,21 @@ fn performance(market: &Market, run: &Run, range: &std::ops::Range<usize>) -> Pe
     }
 }
 
-/// The hypothesis test and the series behind it, for given strategy and
-/// benchmark returns.
+/// The hypothesis test for given strategy and benchmark returns.
 fn hypothesis_test(
     market: &Market,
     hypothesis: Hypothesis,
     run: &Run,
     benchmark: Option<&Run>,
     range: &std::ops::Range<usize>,
-) -> Result<(Test, Vec<f64>)> {
+) -> Result<Evidence> {
     let own = excess(market, run, range);
     let other = || -> Result<Vec<f64>> {
         let run = benchmark.context("this hypothesis needs a benchmark")?;
         Ok(excess(market, run, range))
     };
-    Ok(match hypothesis {
+    let level = mean(&own);
+    let (test, series) = match hypothesis {
         Hypothesis::MeanExcessPositive => (mean_test(&own), own),
         Hypothesis::MeanAboveBenchmark => {
             let active: Vec<f64> = own.iter().zip(other()?).map(|(a, b)| a - b).collect();
@@ -193,11 +204,17 @@ fn hypothesis_test(
                 .collect();
             (sharpe_difference_test(&own, &other), series)
         }
+    };
+    Ok(Evidence {
+        test,
+        series,
+        excess: level,
+        drag: 0.0,
     })
 }
 
 /// Every strategy's hypothesis test without costs, for calibration.
-pub fn gross_tests(market: &Market, protocol: &Protocol) -> Result<Vec<(Test, Vec<f64>)>> {
+pub fn gross_tests(market: &Market, protocol: &Protocol) -> Result<Vec<Evidence>> {
     let free = Costs::none(market.assets());
     protocol
         .strategy
@@ -231,28 +248,40 @@ fn published_effect(spec: &StrategySpec, series: &[f64]) -> Option<f64> {
     })
 }
 
-/// The decision rule, for one test and its series per strategy of the protocol,
-/// in order. `rounds` counts the distinct final results so far, this one included.
-pub fn judge(protocol: &Protocol, tests: &[(Test, &[f64])], rounds: usize) -> Vec<Verdict> {
+/// Standard errors above zero that a test needs for approval after this many
+/// trials: the stricter of the two statistical conditions.
+pub fn approval_hurdle(protocol: &Protocol, trials: usize) -> f64 {
     let level = protocol.statistics.significance;
     let minimum = protocol.decision.deflated_sharpe_minimum;
-    let trials = tests.len() * rounds;
-    // Both conditions as a number of standard errors above zero.
-    let hurdle = normal_quantile(1.0 - level / trials as f64)
-        .max(expected_maximum(trials) + normal_quantile(minimum));
-    let p: Vec<f64> = tests.iter().map(|(test, _)| test.p_one_sided).collect();
-    let verdicts = protocol.strategy.iter().zip(tests).zip(holm(&p, rounds));
+    normal_quantile(1.0 - level / trials as f64)
+        .max(expected_maximum(trials) + normal_quantile(minimum))
+}
+
+/// The decision rule, for one piece of evidence per strategy of the protocol, in
+/// order. `earlier` counts the tests of earlier final results.
+pub fn judge(protocol: &Protocol, evidence: &[Evidence], earlier: usize) -> Vec<Verdict> {
+    let level = protocol.statistics.significance;
+    let minimum = protocol.decision.deflated_sharpe_minimum;
+    let trials = evidence.len() + earlier;
+    let hurdle = approval_hurdle(protocol, trials);
+    let p: Vec<f64> = evidence.iter().map(|e| e.test.p_one_sided).collect();
+    let verdicts = protocol
+        .strategy
+        .iter()
+        .zip(evidence)
+        .zip(holm(&p, earlier));
     verdicts
-        .map(|((spec, (test, series)), holm_p)| {
-            let deflated = deflated_sharpe(series, trials);
+        .map(|((spec, e), holm_p)| {
+            let deflated = deflated_sharpe(&e.series, trials);
+            // Papers report effects before costs; the test is after costs.
             let chance = |share: f64| {
-                published_effect(spec, series)
-                    .map(|effect| power(share * effect, test.std_error, hurdle))
+                published_effect(spec, &e.series)
+                    .map(|effect| power(share * effect - e.drag, e.test.std_error, hurdle))
             };
             Verdict {
                 holm_p,
                 deflated_sharpe: deflated,
-                approved: holm_p < level && deflated > minimum,
+                approved: holm_p < level && deflated > minimum && e.excess > 0.0,
                 power: chance(1.0),
                 power_half: chance(0.5),
             }
@@ -261,7 +290,7 @@ pub fn judge(protocol: &Protocol, tests: &[(Test, &[f64])], rounds: usize) -> Ve
 }
 
 /// Give every out-of-sample result its verdict.
-pub fn decide(results: &mut [StrategyResult], protocol: &Protocol, rounds: usize) -> Result<()> {
+pub fn decide(results: &mut [StrategyResult], protocol: &Protocol, earlier: usize) -> Result<()> {
     ensure!(
         results
             .iter()
@@ -269,8 +298,8 @@ pub fn decide(results: &mut [StrategyResult], protocol: &Protocol, rounds: usize
             .eq(protocol.strategy.iter().map(|s| &s.id)),
         "a strategy has too little out-of-sample data"
     );
-    let tests: Vec<(Test, &[f64])> = results.iter().map(|r| (r.test, &r.series[..])).collect();
-    let verdicts = judge(protocol, &tests, rounds);
+    let evidence: Vec<Evidence> = results.iter().map(|r| r.evidence.clone()).collect();
+    let verdicts = judge(protocol, &evidence, earlier);
     for (result, verdict) in results.iter_mut().zip(verdicts) {
         result.verdict = Some(verdict);
     }
@@ -305,15 +334,16 @@ pub fn evaluate(
             continue;
         }
         let benchmark = simulated.benchmark_net.as_ref();
-        let (test, series) =
+        let mut evidence =
             hypothesis_test(market, spec.hypothesis, &simulated.net, benchmark, &range)?;
-        let (gross_test, _) = hypothesis_test(
+        let gross = hypothesis_test(
             market,
             spec.hypothesis,
             &simulated.gross,
             simulated.benchmark_gross.as_ref(),
             &range,
         )?;
+        evidence.drag = gross.test.estimate - evidence.test.estimate;
         let net = excess(market, &simulated.net, &range);
         let spy_excess: Vec<f64> = range
             .clone()
@@ -326,7 +356,8 @@ pub fn evaluate(
         let fit = regress(&net, &spy_excess);
         let years = range.len() as f64 / YEAR;
         let slice = |values: &[f64]| values[range.clone()].to_vec();
-        let needed = minimum_track_record(&series, protocol.statistics.significance) / YEAR;
+        let level = protocol.statistics.significance;
+        let needed = minimum_track_record(&evidence.series, level) / YEAR;
         results.push(StrategyResult {
             id: spec.id.clone(),
             rule: spec.rule.clone(),
@@ -349,8 +380,8 @@ pub fn evaluate(
                 protocol.statistics.seed,
                 0.95,
             ),
-            test,
-            gross_test,
+            test: evidence.test,
+            gross_test: gross.test,
             verdict: None,
             years_needed: needed.is_finite().then_some(needed),
             market_beta: fit.slope.estimate,
@@ -359,7 +390,7 @@ pub fn evaluate(
             trading_cost_year: slice(&simulated.net.trading_cost).iter().sum::<f64>() / years,
             average_gross_exposure: mean(&slice(&simulated.net.gross)),
             maximum_gross_exposure: slice(&simulated.net.gross).into_iter().fold(0.0, f64::max),
-            series,
+            evidence,
         });
     }
     Ok(results)
