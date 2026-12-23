@@ -113,7 +113,7 @@ pub fn strategies(results: &[StrategyResult]) -> String {
         );
         if let Some(v) = &r.verdict {
             out += &format!(
-                "  {} | Holm p = {:.3}, deflated Sharpe {:.2} | power {}, or {} if half the published effect is real\n",
+                "  {} | Holm p = {:.3}, deflated Sharpe {:.2} | power after costs {}, or {} if half the published effect is real\n",
                 if v.approved { "APPROVED" } else { "not approved" },
                 v.holm_p,
                 v.deflated_sharpe,
@@ -148,11 +148,12 @@ pub fn calibration(c: &Calibration) -> String {
         out += &format!("  {id:<22}{:>6.1}%\n", rate * 100.0);
     }
     out += &format!(
-        "  {:<22}{:>6.1}%  (any false discovery after the Holm correction)\n  {:<22}{:>6.1}%  (any false approval)\n{}\n",
+        "  {:<22}{:>6.1}%  (any false discovery after the Holm correction)\n  {:<22}{:>6.1}%  (any false approval; at most {:.1}% if the rule works)\n{}\n",
         "whole family",
         c.family_error * 100.0,
         "approval",
         c.approval_error * 100.0,
+        c.approval_limit * 100.0,
         if c.passed() { "PASS" } else { "FAIL" }
     );
     out
