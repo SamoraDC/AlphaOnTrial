@@ -26,9 +26,13 @@ from typing import List, Optional, Dict, Any
 import pandas as pd
 import pyarrow.parquet as pq
 from alpaca.data.historical import StockHistoricalDataClient
+from alpaca.data.enums import Adjustment
 from alpaca.data.requests import StockBarsRequest
 from alpaca.data.timeframe import TimeFrame
 from dotenv import load_dotenv
+
+sys.path.insert(0, str(Path(__file__).parent.parent))
+from src.data.metadata import write_price_metadata
 
 # Load environment variables
 load_dotenv()
@@ -170,19 +174,14 @@ class MarketDataDownloader:
                     symbol_or_symbols=[symbol],
                     timeframe=TimeFrame.Day,
                     start=start_date,
-                    end=end_date
+                    end=end_date,
+                    adjustment=Adjustment.ALL
                 )
 
                 bars = self.client.get_stock_bars(request)
 
                 if not bars:
                     logger.warning(f"No response from API for {symbol}")
-                    # Try with shorter date range on first attempt only
-                    if attempt == 0 and self.days_back > 90:
-                        logger.info(f"Retrying {symbol} with 90-day range")
-                        new_start = end_date - timedelta(days=90)
-                        remaining_retries = max(1, retry_count - 1)
-                        return self._fetch_symbol_data(symbol, new_start, end_date, remaining_retries)
                     continue
 
                 # Convert to DataFrame
@@ -191,12 +190,6 @@ class MarketDataDownloader:
                 # CRITICAL FIX: Check if DataFrame is empty, not if symbol is in bars object
                 if df is None or df.empty:
                     logger.warning(f"No data returned for {symbol} (empty DataFrame)")
-                    # Try with shorter date range on first attempt only
-                    if attempt == 0 and self.days_back > 90:
-                        logger.info(f"Retrying {symbol} with 90-day range")
-                        new_start = end_date - timedelta(days=90)
-                        remaining_retries = max(1, retry_count - 1)
-                        return self._fetch_symbol_data(symbol, new_start, end_date, remaining_retries)
                     continue
 
                 if isinstance(df.index, pd.MultiIndex):
@@ -316,6 +309,9 @@ class MarketDataDownloader:
             # Save Parquet (for performance)
             parquet_path = self.data_dir / "historical" / f"{symbol}.parquet"
             df.to_parquet(parquet_path, compression='snappy', index=False)
+
+            for saved in (csv_path, parquet_path):
+                write_price_metadata(saved, "all")
             logger.info(f"Saved Parquet: {parquet_path}")
 
             return True
