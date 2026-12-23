@@ -1,18 +1,22 @@
+pub mod circuit_breaker;
 /// Risk Management Component
 ///
 /// Enforces position limits, tracks P&L, and manages stop-loss triggers.
-
 pub mod limits;
 pub mod pnl;
+mod realized;
+mod stop_state;
 pub mod stops;
-pub mod circuit_breaker;
 
+pub use circuit_breaker::CircuitBreaker;
 pub use limits::LimitChecker;
 pub use pnl::PnLTracker;
-pub use stops::{StopManager, StopLossConfig, StopLossType, StopLossTrigger};
-pub use circuit_breaker::CircuitBreaker;
+pub use stops::{StopLossConfig, StopLossTrigger, StopLossType, StopManager};
 
-use common::{Result, types::{Order, Position}};
+use common::{
+    types::{Order, Position, Price},
+    Result,
+};
 use tracing::{info, warn};
 
 pub struct RiskManagerService {
@@ -33,18 +37,25 @@ impl RiskManagerService {
         })
     }
 
+    /// Approve or reject an order. While the circuit breaker is tripped only
+    /// orders that reduce an existing position pass.
     pub fn check_order(&self, order: &Order) -> Result<bool> {
-        // Check all risk constraints
         self.limit_checker.check(order)?;
-        self.circuit_breaker.check()?;
+        if !self.limit_checker.is_reducing(order) {
+            self.circuit_breaker.check()?;
+        }
         Ok(true)
     }
 
+    /// Feed a position snapshot to P&L, limits, circuit breaker and stops.
     pub fn update_position(&mut self, position: Position) -> Option<StopLossTrigger> {
-        // Update P&L tracking
         self.pnl_tracker.update(&position);
 
-        // Check stop-loss and return trigger if activated
+        // An unusable snapshot is logged and halts trading inside the checker.
+        if self.limit_checker.update_position(position.clone()).is_ok() {
+            self.evaluate_breaker();
+        }
+
         let trigger = self.stop_manager.check(&position);
 
         if trigger.is_some() {
@@ -52,6 +63,34 @@ impl RiskManagerService {
         }
 
         trigger
+    }
+
+    /// Record a market price, needed to value market orders.
+    pub fn set_reference_price(&mut self, symbol: &str, price: Price) -> Result<()> {
+        self.limit_checker.set_reference_price(symbol, price)?;
+        self.evaluate_breaker();
+        Ok(())
+    }
+
+    /// Restart the daily P&L. A tripped circuit breaker stays tripped.
+    pub fn start_new_day(&mut self) {
+        self.limit_checker.reset_daily_pnl();
+        self.pnl_tracker.reset_daily_pnl();
+    }
+
+    /// Explicitly re-enable trading after a circuit breaker trip.
+    pub fn reset_circuit_breaker(&mut self) {
+        self.circuit_breaker.reset();
+    }
+
+    /// Get circuit breaker for direct access
+    pub fn circuit_breaker(&self) -> &CircuitBreaker {
+        &self.circuit_breaker
+    }
+
+    fn evaluate_breaker(&mut self) {
+        self.circuit_breaker
+            .evaluate(self.limit_checker.get_daily_pnl());
     }
 
     /// Set a custom stop-loss for a position
