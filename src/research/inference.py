@@ -101,9 +101,11 @@ def p_value(t: float) -> float:
     return 0.5 * math.erfc(t / math.sqrt(2.0))
 
 
-def holm(p_values: Sequence[Optional[float]], rounds: int = 1) -> List[float]:
+def holm(p_values: Sequence[Optional[float]], earlier: int = 0) -> List[float]:
     """
-    Holm step-down adjusted p-values, times the number of rounds, capped at 1.
+    Holm step-down adjusted p-values over these tests and ``earlier`` ones.
+
+    The smallest is multiplied by N = tests + earlier, the next by N - 1, and so on.
 
     A p-value that is missing or not a number counts as 1 and stays in the family.
     """
@@ -111,8 +113,8 @@ def holm(p_values: Sequence[Optional[float]], rounds: int = 1) -> List[float]:
     out = [1.0] * len(values)
     running = 0.0
     for rank, i in enumerate(sorted(range(len(values)), key=values.__getitem__)):
-        running = max(running, (len(values) - rank) * values[i])
-        out[i] = min(1.0, running * rounds)
+        running = max(running, (len(values) + earlier - rank) * values[i])
+        out[i] = min(1.0, running)
     return out
 
 
