@@ -4,6 +4,7 @@ pub mod circuit_breaker;
 /// Enforces position limits, tracks P&L, and manages stop-loss triggers.
 pub mod limits;
 pub mod pnl;
+mod pre_trade;
 mod realized;
 mod stop_state;
 pub mod stops;
@@ -11,6 +12,7 @@ pub mod stops;
 pub use circuit_breaker::CircuitBreaker;
 pub use limits::LimitChecker;
 pub use pnl::PnLTracker;
+pub use pre_trade::SharedRiskManager;
 pub use stops::{StopLossConfig, StopLossTrigger, StopLossType, StopManager};
 
 use common::{
