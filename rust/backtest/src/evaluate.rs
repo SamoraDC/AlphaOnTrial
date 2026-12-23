@@ -4,11 +4,15 @@ use crate::engine::{simulate, Costs, Run};
 use crate::market::Market;
 use crate::papers::parse_month;
 use crate::protocol::{Hypothesis, Protocol, StrategySpec};
-use crate::stats::basic::{annual_growth, holm, max_drawdown, mean, mean_test, variance, Test};
+use crate::stats::basic::{
+    annual_growth, holm, max_drawdown, mean, mean_test, normal_quantile, power, variance, Test,
+};
 use crate::stats::bootstrap;
 use crate::stats::regression::regress;
-use crate::stats::sharpe::{deflated_sharpe, minimum_track_record, sharpe, sharpe_difference_test};
-use anyhow::{Context, Result};
+use crate::stats::sharpe::{
+    deflated_sharpe, expected_maximum, minimum_track_record, sharpe, sharpe_difference_test,
+};
+use anyhow::{ensure, Context, Result};
 use serde::Serialize;
 
 pub const YEAR: f64 = 252.0;
@@ -20,6 +24,18 @@ pub struct Performance {
     pub volatility: f64,
     pub sharpe: f64,
     pub max_drawdown: f64,
+}
+
+/// Outcome of the decision rule in the protocol.
+#[derive(Debug, Clone, Serialize)]
+pub struct Verdict {
+    pub holm_p: f64,
+    pub deflated_sharpe: f64,
+    pub approved: bool,
+    /// Chance of approval if the published effect were real.
+    pub power: Option<f64>,
+    /// The same if only half of it were real.
+    pub power_half: Option<f64>,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -38,15 +54,16 @@ pub struct StrategyResult {
     pub net: Performance,
     /// Every cost doubled.
     pub stressed: Performance,
+    /// No short pays less than the stress borrow fee.
+    pub expensive_borrow: Performance,
     pub benchmark_net: Option<Performance>,
     /// 95 percent stationary-bootstrap interval of the net Sharpe ratio.
     pub sharpe_interval: (f64, f64),
     /// Test of the hypothesis, per session, net of costs.
     pub test: Test,
     pub gross_test: Test,
-    pub holm_p: f64,
-    pub deflated_sharpe: f64,
-    pub approved: bool,
+    /// Only for the out-of-sample period.
+    pub verdict: Option<Verdict>,
     /// Years needed for this Sharpe ratio to be significant on its own.
     pub years_needed: Option<f64>,
     pub market_beta: f64,
@@ -55,9 +72,9 @@ pub struct StrategyResult {
     pub trading_cost_year: f64,
     pub average_gross_exposure: f64,
     pub maximum_gross_exposure: f64,
-    /// Series the deflated Sharpe ratio was computed on.
+    /// Series behind `test`.
     #[serde(skip)]
-    test_series: Vec<f64>,
+    series: Vec<f64>,
 }
 
 /// Daily returns of one strategy and its benchmark under every cost scenario.
@@ -65,6 +82,7 @@ pub struct Simulated {
     pub gross: Run,
     pub net: Run,
     pub stressed: Run,
+    pub expensive_borrow: Run,
     pub benchmark_gross: Option<Run>,
     pub benchmark_net: Option<Run>,
 }
@@ -78,6 +96,7 @@ pub fn run_strategy(
     let free = Costs::none(market.assets());
     let retail = protocol.retail_costs(market)?;
     let stressed = retail.scaled(protocol.costs.stress_multiplier);
+    let expensive = retail.with_minimum_borrow(protocol.costs.borrow_stress_pct_year / 100.0);
     let run = |costs: &Costs| simulate(market, strategy.as_ref(), costs);
     // A benchmark runs on its own from the first month end when it can be bought.
     let benchmark = match &spec.benchmark {
@@ -94,6 +113,7 @@ pub fn run_strategy(
         gross: run(&free)?,
         net: run(&retail)?,
         stressed: run(&stressed)?,
+        expensive_borrow: run(&expensive)?,
         benchmark_gross: run_benchmark(&free)?,
         benchmark_net: run_benchmark(&retail)?,
     })
@@ -176,8 +196,8 @@ fn hypothesis_test(
     })
 }
 
-/// p-value of every strategy's hypothesis without costs, for calibration.
-pub fn gross_p_values(market: &Market, protocol: &Protocol) -> Result<Vec<f64>> {
+/// Every strategy's hypothesis test without costs, for calibration.
+pub fn gross_tests(market: &Market, protocol: &Protocol) -> Result<Vec<(Test, Vec<f64>)>> {
     let free = Costs::none(market.assets());
     protocol
         .strategy
@@ -197,9 +217,64 @@ pub fn gross_p_values(market: &Market, protocol: &Protocol) -> Result<Vec<f64>> 
                 .fold(run.start, usize::max);
             let range = start..market.sessions();
             hypothesis_test(market, spec.hypothesis, &run, benchmark.as_ref(), &range)
-                .map(|(test, _)| test.p_one_sided)
         })
         .collect()
+}
+
+/// The effect claimed by the paper in the unit of the test, per session.
+fn published_effect(spec: &StrategySpec, series: &[f64]) -> Option<f64> {
+    let published = spec.published_effect?;
+    Some(match spec.hypothesis {
+        Hypothesis::MeanExcessPositive => published * variance(series).sqrt() / YEAR.sqrt(),
+        Hypothesis::SharpeAboveBenchmark => published / YEAR.sqrt(),
+        Hypothesis::MeanAboveBenchmark => published / 100.0 / YEAR,
+    })
+}
+
+/// The decision rule, for one test and its series per strategy of the protocol,
+/// in order. `rounds` counts the distinct final results so far, this one included.
+pub fn judge(protocol: &Protocol, tests: &[(Test, &[f64])], rounds: usize) -> Vec<Verdict> {
+    let level = protocol.statistics.significance;
+    let minimum = protocol.decision.deflated_sharpe_minimum;
+    let trials = tests.len() * rounds;
+    // Both conditions as a number of standard errors above zero.
+    let hurdle = normal_quantile(1.0 - level / trials as f64)
+        .max(expected_maximum(trials) + normal_quantile(minimum));
+    let p: Vec<f64> = tests.iter().map(|(test, _)| test.p_one_sided).collect();
+    let verdicts = protocol.strategy.iter().zip(tests).zip(holm(&p, rounds));
+    verdicts
+        .map(|((spec, (test, series)), holm_p)| {
+            let deflated = deflated_sharpe(series, trials);
+            let chance = |share: f64| {
+                published_effect(spec, series)
+                    .map(|effect| power(share * effect, test.std_error, hurdle))
+            };
+            Verdict {
+                holm_p,
+                deflated_sharpe: deflated,
+                approved: holm_p < level && deflated > minimum,
+                power: chance(1.0),
+                power_half: chance(0.5),
+            }
+        })
+        .collect()
+}
+
+/// Give every out-of-sample result its verdict.
+pub fn decide(results: &mut [StrategyResult], protocol: &Protocol, rounds: usize) -> Result<()> {
+    ensure!(
+        results
+            .iter()
+            .map(|r| &r.id)
+            .eq(protocol.strategy.iter().map(|s| &s.id)),
+        "a strategy has too little out-of-sample data"
+    );
+    let tests: Vec<(Test, &[f64])> = results.iter().map(|r| (r.test, &r.series[..])).collect();
+    let verdicts = judge(protocol, &tests, rounds);
+    for (result, verdict) in results.iter_mut().zip(verdicts) {
+        result.verdict = Some(verdict);
+    }
+    Ok(())
 }
 
 /// Which part of each strategy's history to evaluate.
@@ -210,7 +285,8 @@ pub enum Period {
     OutOfSample,
 }
 
-/// Evaluate every strategy with enough data in the period.
+/// Evaluate every strategy with enough data in the period. Verdicts are left to
+/// [`decide`].
 pub fn evaluate(
     market: &Market,
     protocol: &Protocol,
@@ -263,6 +339,7 @@ pub fn evaluate(
             gross: performance(market, &simulated.gross, &range),
             net: performance(market, &simulated.net, &range),
             stressed: performance(market, &simulated.stressed, &range),
+            expensive_borrow: performance(market, &simulated.expensive_borrow, &range),
             benchmark_net: benchmark.map(|run| performance(market, run, &range)),
             sharpe_interval: bootstrap::interval(
                 &net,
@@ -274,9 +351,7 @@ pub fn evaluate(
             ),
             test,
             gross_test,
-            holm_p: f64::NAN,
-            deflated_sharpe: f64::NAN,
-            approved: false,
+            verdict: None,
             years_needed: needed.is_finite().then_some(needed),
             market_beta: fit.slope.estimate,
             market_alpha_year: fit.intercept.scaled(YEAR),
@@ -284,22 +359,8 @@ pub fn evaluate(
             trading_cost_year: slice(&simulated.net.trading_cost).iter().sum::<f64>() / years,
             average_gross_exposure: mean(&slice(&simulated.net.gross)),
             maximum_gross_exposure: slice(&simulated.net.gross).into_iter().fold(0.0, f64::max),
-            test_series: series,
+            series,
         });
-    }
-
-    let adjusted = holm(
-        &results
-            .iter()
-            .map(|r| r.test.p_one_sided)
-            .collect::<Vec<_>>(),
-    );
-    let sharpes: Vec<f64> = results.iter().map(|r| sharpe(&r.test_series)).collect();
-    for (result, p) in results.iter_mut().zip(adjusted) {
-        result.holm_p = p;
-        result.deflated_sharpe = deflated_sharpe(&result.test_series, &sharpes);
-        result.approved = p < protocol.statistics.significance
-            && result.deflated_sharpe > protocol.decision.deflated_sharpe_minimum;
     }
     Ok(results)
 }
