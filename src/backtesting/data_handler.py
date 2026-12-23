@@ -2,7 +2,6 @@
 Historical data handler for backtesting.
 """
 
-import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Dict, Optional
@@ -57,11 +56,8 @@ class HistoricalDataHandler:
         except (TypeError, ValueError) as e:
             raise TypeError(f"data_dir must be a valid path: {e}")
 
-        if not self.data_dir.exists():
-            logger.warning(f"Data directory does not exist: {self.data_dir}")
-            # Create directory if it doesn't exist
-            self.data_dir.mkdir(parents=True, exist_ok=True)
-            logger.info(f"Created data directory: {self.data_dir}")
+        if not self.data_dir.is_dir():
+            raise FileNotFoundError(f"Data directory does not exist: {self.data_dir}")
 
         # Validate date parameters
         if start_date is not None and not isinstance(start_date, datetime):
@@ -87,171 +83,121 @@ class HistoricalDataHandler:
         else:
             self.end_date = None
 
-        self.symbol_data: Dict[str, pd.DataFrame] = {}
-        self.latest_bars: Dict[str, list[Bar]] = {s: [] for s in symbols}
-        self.continue_backtest = True
-        self.bar_index = 0
-
-        self._load_data()
+        self._reset_state()
+        for symbol in symbols:
+            self._add_frame(symbol, self._read_file(symbol))
+        self._build_timeline()
 
         logger.info(
             f"Loaded historical data for {len(symbols)} symbols "
             f"from {start_date} to {end_date}"
         )
 
+    @classmethod
+    def from_frames(cls, frames: Dict[str, pd.DataFrame]) -> 'HistoricalDataHandler':
+        """Build a handler from in-memory OHLCV frames (timestamp column or index)."""
+        if not frames:
+            raise ValueError("symbols list cannot be empty")
+        handler = cls.__new__(cls)
+        handler.data_dir = None
+        handler.symbols = list(frames)
+        handler.start_date = handler.end_date = None
+        handler._reset_state()
+        for symbol, frame in frames.items():
+            handler._add_frame(symbol, frame)
+        handler._build_timeline()
+        return handler
+
+    def _reset_state(self):
+        self.symbol_data: Dict[str, pd.DataFrame] = {}
+        self.latest_bars: Dict[str, list[Bar]] = {s: [] for s in self.symbols}
+        self.continue_backtest = True
+        self.bar_index = 0
+        self.current_timestamp = None
+        self._history: Dict[str, pd.DataFrame] = {}
+
     def _check_data_availability(self, symbol: str) -> bool:
-        """
-        Check if data is available for a symbol.
+        """True if a non-empty data file exists for the symbol."""
+        try:
+            return len(self._read_file(symbol)) > 0
+        except (FileNotFoundError, ValueError):
+            return False
 
-        Args:
-            symbol: Symbol to check
-
-        Returns:
-            True if data exists and is valid
-        """
+    def _read_file(self, symbol: str) -> pd.DataFrame:
+        """Read one symbol from Parquet or CSV."""
         parquet_path = self.data_dir / f"{symbol}.parquet"
         csv_path = self.data_dir / f"{symbol}.csv"
+        try:
+            if parquet_path.exists():
+                return pd.read_parquet(parquet_path)
+            if csv_path.exists():
+                return pd.read_csv(csv_path)
+        except Exception as e:
+            raise ValueError(f"Invalid data file for {symbol}: {e}") from e
+        raise FileNotFoundError(
+            f"No data file found for {symbol} (checked: {parquet_path}, {csv_path})")
 
-        if parquet_path.exists() or csv_path.exists():
-            # Check if file has data
-            try:
-                if parquet_path.exists():
-                    df = pd.read_parquet(parquet_path)
-                else:
-                    df = pd.read_csv(csv_path, nrows=5)
+    def _add_frame(self, symbol: str, df: pd.DataFrame):
+        """Validate, normalise to UTC, filter by date and store a symbol's bars."""
+        required = ['timestamp', 'open', 'high', 'low', 'close', 'volume']
+        if 'timestamp' not in df.columns and isinstance(df.index, pd.DatetimeIndex):
+            df = df.rename_axis('timestamp').reset_index()
+        missing = [col for col in required if col not in df.columns]
+        if missing:
+            raise ValueError(
+                f"Missing required columns for {symbol}: {missing}. "
+                f"Available columns: {list(df.columns)}")
 
-                if len(df) > 0:
-                    return True
-            except Exception as e:
-                logger.debug(f"Error checking {symbol}: {e}")
+        df = df.copy()
+        df['timestamp'] = pd.to_datetime(df['timestamp'], utc=True)
+        valid = df[required].notna().all(axis=1)
+        if not valid.all():
+            logger.warning(f"{symbol}: dropping {(~valid).sum()} bars with missing values")
+            df = df[valid]
+        if (df[['open', 'high', 'low', 'close']] <= 0).any().any():
+            raise ValueError(f"Non-positive price in data for {symbol}")
+        if self.start_date:
+            df = df[df['timestamp'] >= self.start_date]
+        if self.end_date:
+            df = df[df['timestamp'] <= self.end_date]
+        if df.empty:
+            raise ValueError(
+                f"No data for {symbol} in date range {self.start_date} to {self.end_date}")
+        df = df.sort_values('timestamp').reset_index(drop=True)
+        if df['timestamp'].duplicated().any():
+            raise ValueError(f"Duplicate timestamps in data for {symbol}")
+        if df['high'].lt(df['low']).any():
+            logger.warning(f"Found invalid bars for {symbol} where high < low")
 
-        return False
+        self.symbol_data[symbol] = df
+        columns = ['open', 'high', 'low', 'close', 'volume']
+        self._history[symbol] = df.set_index('timestamp')[columns].astype(float)
 
-    def _load_data(self):
-        """
-        Load historical data for all symbols.
-
-        Raises:
-            ValueError: If data format is invalid or required columns are missing
-            FileNotFoundError: If data files are missing and auto-download fails
-            Exception: If file reading fails
-        """
-        required_columns = ['timestamp', 'open', 'high', 'low', 'close', 'volume']
-
-        for symbol in self.symbols:
-            try:
-                # Try Parquet first, fall back to CSV
-                parquet_path = self.data_dir / f"{symbol}.parquet"
-                csv_path = self.data_dir / f"{symbol}.csv"
-
-                if parquet_path.exists():
-                    try:
-                        df = pd.read_parquet(parquet_path)
-                        logger.debug(f"Loaded {symbol} from Parquet: {parquet_path}")
-                    except Exception as e:
-                        logger.error(f"Failed to read Parquet file {parquet_path}: {e}")
-                        raise ValueError(f"Invalid Parquet file for {symbol}: {e}")
-                elif csv_path.exists():
-                    try:
-                        df = pd.read_csv(csv_path, parse_dates=['timestamp'])
-                        logger.debug(f"Loaded {symbol} from CSV: {csv_path}")
-                    except Exception as e:
-                        logger.error(f"Failed to read CSV file {csv_path}: {e}")
-                        raise ValueError(f"Invalid CSV file for {symbol}: {e}")
-                else:
-                    logger.error(
-                        f"No data file found for {symbol}. "
-                        f"Please download data using: python scripts/download_market_data.py --symbols {symbol}"
-                    )
-                    raise FileNotFoundError(
-                        f"No data file found for {symbol} "
-                        f"(checked: {parquet_path}, {csv_path})"
-                    )
-                    continue
-
-                # Validate required columns
-                missing_cols = [col for col in required_columns if col not in df.columns]
-                if missing_cols:
-                    raise ValueError(
-                        f"Missing required columns for {symbol}: {missing_cols}. "
-                        f"Available columns: {list(df.columns)}"
-                    )
-
-                # Validate timestamp column
-                if df['timestamp'].isna().any():
-                    logger.warning(f"Found {df['timestamp'].isna().sum()} null timestamps for {symbol}")
-                    df = df.dropna(subset=['timestamp'])
-
-                # Filter by date range (ensure timestamps are timezone-aware for comparison)
-                if self.start_date:
-                    # Make timestamp column timezone-aware if needed
-                    if df['timestamp'].dt.tz is None:
-                        df['timestamp'] = df['timestamp'].dt.tz_localize(timezone.utc)
-                    df = df[df['timestamp'] >= self.start_date]
-                if self.end_date:
-                    # Make timestamp column timezone-aware if needed
-                    if df['timestamp'].dt.tz is None:
-                        df['timestamp'] = df['timestamp'].dt.tz_localize(timezone.utc)
-                    df = df[df['timestamp'] <= self.end_date]
-
-                if len(df) == 0:
-                    logger.warning(
-                        f"No data for {symbol} in date range "
-                        f"{self.start_date} to {self.end_date}"
-                    )
-                    continue
-
-                # Ensure sorted by timestamp
-                df = df.sort_values('timestamp').reset_index(drop=True)
-
-                # Validate data integrity
-                if df['high'].lt(df['low']).any():
-                    logger.warning(f"Found invalid bars for {symbol} where high < low")
-
-                self.symbol_data[symbol] = df
-
-                logger.info(
-                    f"Loaded {len(df)} bars for {symbol} "
-                    f"from {df['timestamp'].min()} to {df['timestamp'].max()}"
-                )
-
-            except Exception as e:
-                logger.error(f"Error loading data for {symbol}: {e}")
-                raise
+    def _build_timeline(self):
+        stamps = set()
+        for df in self.symbol_data.values():
+            stamps.update(df['timestamp'])
+        self._timeline = sorted(stamps)
 
     def update_bars(self):
         """
-        Update latest bars for all symbols.
+        Advance to the next timestamp of the union of all symbols' timestamps.
 
-        This method advances the data replay by one bar for each symbol.
+        Only symbols with a bar at that timestamp receive one.
 
         Raises:
             ValueError: If bar data is invalid
         """
-        for symbol in self.symbols:
-            if symbol not in self.symbol_data:
-                logger.debug(f"No data loaded for {symbol}, skipping update")
+        if self.bar_index >= len(self._timeline):
+            self.continue_backtest = False
+            return
+        now = self._timeline[self.bar_index]
+        for symbol, df in self.symbol_data.items():
+            position = len(self.latest_bars[symbol])
+            if position >= len(df) or df['timestamp'].iat[position] != now:
                 continue
-
-            df = self.symbol_data[symbol]
-
-            if self.bar_index >= len(df):
-                self.continue_backtest = False
-                logger.debug(f"Reached end of data for {symbol} at index {self.bar_index}")
-                continue
-
+            row = df.iloc[position]
             try:
-                # Get next bar
-                row = df.iloc[self.bar_index]
-
-                # Validate bar data
-                if pd.isna(row['open']) or pd.isna(row['close']):
-                    logger.warning(
-                        f"Invalid bar data for {symbol} at index {self.bar_index}: "
-                        f"open={row['open']}, close={row['close']}"
-                    )
-                    continue
-
                 bar = Bar(
                     symbol=symbol,
                     timestamp=row['timestamp'],
@@ -261,18 +207,18 @@ class HistoricalDataHandler:
                     close=float(row['close']),
                     volume=float(row['volume']),
                     vwap=float(row['vwap']) if 'vwap' in row and pd.notna(row['vwap']) else None,
-                    trade_count=int(row['trade_count']) if 'trade_count' in row and pd.notna(row['trade_count']) else None,
+                    trade_count=int(row['trade_count'])
+                    if 'trade_count' in row and pd.notna(row['trade_count']) else None,
                 )
-
-                self.latest_bars[symbol].append(bar)
-
             except (ValueError, TypeError) as e:
-                logger.error(
-                    f"Error creating bar for {symbol} at index {self.bar_index}: {e}"
-                )
-                raise ValueError(f"Invalid bar data for {symbol}: {e}")
-
+                raise ValueError(f"Invalid bar data for {symbol} at {now}: {e}") from e
+            self.latest_bars[symbol].append(bar)
+        self.current_timestamp = now
         self.bar_index += 1
+
+    def get_history(self, symbol: str) -> pd.DataFrame:
+        """Every bar of a symbol up to and including the current timestamp."""
+        return self._history[symbol].iloc[:len(self.latest_bars[symbol])].copy()
 
     def get_latest_bar(self, symbol: str) -> Optional[Bar]:
         """
