@@ -1,823 +1,179 @@
-# py_rt - Python-Rust Hybrid Algorithm Trading System
+# RustAlgorithmTrading
 
-A high-performance algorithmic trading system combining Python's productivity for research and backtesting with Rust's low-latency execution engine. Features real-time market data processing, ML-driven signal generation, risk management, and order execution through the Alpaca Markets API.
+Quantitative research in Rust: simple investment rules from published papers, tested on data the papers never saw, with
+realistic costs and honest statistics. A second implementation in Python, written independently from the same rules,
+checks every number.
 
-## Overview
+The repository also holds the building blocks of a trading system (risk limits, order routing, market data). They are
+tested, but they are not a running system, and nothing here sends orders by default.
 
-py_rt implements a **hybrid architecture** that separates offline research from online trading:
+> This is research, not investment advice. Backtests describe the past.
 
-- **Python Offline**: Backtesting, strategy optimization, ML training, and statistical analysis
-- **Rust Online**: Sub-millisecond market data processing, order execution, and risk management
-- **Integration Layer**: PyO3, ZeroMQ, and shared memory for seamless Python-Rust communication
+## Results
 
-This architecture maximizes development speed for research while maintaining production-grade performance for live trading.
+**Nothing passed.** After the end of each paper's own sample and after trading costs, none of the 14 published effects is
+significantly positive, and none of the 9 ETF strategies is approved. The evaluation ran once, on 23 December 2026, with a
+protocol that was already public (commit `875fbf2`).
 
-### Key Features
+- **The replications work.** Inside the papers' samples most numbers match: value earns 0.38% a month here and 0.40% in the
+  paper, the volatility-managed market has an alpha of 4.88% a year against 4.86%. Low volatility is the exception, with
+  0.32% against 1.06%.
+- **The effects shrink.** The average monthly effect falls by 59% after the sample, from 0.80% to 0.33%.
+  [McLean and Pontiff (2016)](https://doi.org/10.1111/jofi.12365) report 58% after publication.
+- **Costs take the rest.** Low P/E and short-term reversal persist before costs. After costs short-term reversal loses
+  1.64% a month.
+- **Long/short ETF strategies lose money for a retail investor.** Before any cost the best Sharpe ratio is 0.26.
+- **The 10-month moving average took less risk**, without a proven gain: worst loss of 15% against 47% for holding the same
+  five asset classes, return of 4.7% a year against 5.8%.
+- **Absence of proof is not proof of absence.** The power column gives the chance that a real effect would have passed. It
+  is low for most rows.
 
-**Python Offline Capabilities**:
-- **Backtesting Framework**: Event-driven simulation with realistic slippage and transaction costs
-- **Strategy Optimization**: Grid search, genetic algorithms, and Bayesian optimization
-- **ML Pipeline**: Feature engineering, model training (XGBoost, PyTorch), and ONNX export
-- **Statistical Analysis**: Performance metrics, risk analytics, and interactive visualizations
-- **Research Tools**: Jupyter notebooks, factor analysis, and hypothesis testing
+### Papers
 
-**Rust Online Capabilities**:
-- **Real-time Market Data**: WebSocket streaming with <100μs processing latency
-- **Low-Latency Execution**: Sub-millisecond order routing to Alpaca Markets
-- **Risk Management**: Pre-trade risk checks with position limits and VaR monitoring
-- **ML Inference**: ONNX Runtime for real-time model predictions
-- **Order Book Management**: Fast L2/L3 order book with sub-5μs updates
-- **Observability**: Prometheus metrics and structured logging
+Estimates with t-statistics in brackets. "Tradable" is the value-weighted version after trading costs, without borrow
+fees.
 
-**Integration**:
-- **PyO3 Bindings**: Call Rust functions from Python for performance-critical code
-- **ZeroMQ Messaging**: Asynchronous event-driven communication
-- **Shared Memory**: Ultra-low-latency data sharing for market data streams
+| Paper | Unit | Published | Replicated in its sample | After the sample, before costs | After the sample, tradable | Effect persists | Survives costs | Power |
+|---|---|--:|--:|--:|--:|:-:|:-:|--:|
+| Size (SMB) | %/month | +0.27 (+1.7) | +0.26 (+1.4) | +0.05 (+0.4) | +0.01 (+0.1) | no | no | 14% |
+| Value (HML) | %/month | +0.40 (+2.9) | +0.38 (+2.4) | +0.23 (+1.2) | +0.18 (+0.9) | no | no | 16% |
+| Low P/E | %/month | +0.56 | +0.71 (+4.1) | +0.43 (+3.6) | +0.24 (+1.5) | yes | no | 82% |
+| Profitability (RMW) | %/month | +0.25 (+2.9) | +0.27 (+2.6) | +0.15 (+0.8) | +0.12 (+0.6) | no | no | 8% |
+| Investment (CMA) | %/month | +0.33 (+4.1) | +0.32 (+3.5) | −0.03 (−0.2) | −0.14 (−0.7) | no | no | 5% |
+| Momentum, deciles | %/month | +1.31 (+3.7) | +1.33 (+5.5) | +0.70 (+1.9) | +0.19 (+0.5) | no | no | 40% |
+| Momentum factor | %/month | +0.82 (+4.5) | +0.85 (+4.9) | +0.35 (+1.4) | −0.30 (−1.2) | no | no | 3% |
+| Long-term reversal | %/month | +0.68 (+2.2) | +1.36 (+3.4) | +0.36 (+1.4) | −0.23 (−0.9) | no | no | 12% |
+| Short-term reversal | %/month | – | +2.71 (+10.7) | +1.09 (+4.4) | −1.64 (−6.5) | yes | no | 0% |
+| Low volatility | %/month | +1.06 (+3.1) | +0.32 (+1.1) | −0.07 (−0.2) | −0.59 (−1.4) | no | no | 0% |
+| Industry momentum | %/month | +0.43 (+4.2) | +0.30 (+1.7) | +0.37 (+1.8) | +0.17 (+0.9) | no | no | 2% |
+| Volatility-managed market | alpha, %/year | +4.86 (+3.1) | +4.88 (+2.9) | +1.42 (+0.3) | +1.01 (+0.2) | no | no | 4% |
+| Moving-average timing | Sharpe gain | – | +0.10 (+1.0) | +0.11 (+0.5) | +0.10 (+0.5) | no | no | 1% |
+| Turn of the month | %/day | – | +0.15 (+7.2) | +0.07 (+2.4) | +0.04 (+1.3) | no | no | 94% |
 
-## Architecture
+Power: chance of surviving costs if the effect inside the sample were real. A dash marks a published number that measures
+something else.
 
-### High-Level Architecture
+### ETF strategies
 
-```
-┌─────────────────────────────────────────────────────────────────────┐
-│                         PYTHON OFFLINE                               │
-│                                                                      │
-│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐              │
-│  │  Backtesting │  │ Optimization │  │   Analysis   │              │
-│  │    Engine    │  │   (Optuna)   │  │ (Stats/Viz)  │              │
-│  └──────┬───────┘  └──────┬───────┘  └──────┬───────┘              │
-│         │                  │                  │                      │
-│  ┌──────▼──────────────────▼──────────────────▼───────┐             │
-│  │           ML Pipeline (Feature Eng + Training)      │             │
-│  └──────────────────────────┬──────────────────────────┘             │
-│                             │                                         │
-│                    ┌────────▼────────┐                               │
-│                    │  ONNX Model     │                               │
-│                    │  Export         │                               │
-│                    └────────┬────────┘                               │
-└─────────────────────────────┼──────────────────────────────────────┘
-                              │
-                    ┌─────────▼─────────┐
-                    │  Protocol Buffers  │ (Model weights, config)
-                    │  ZeroMQ / PyO3     │
-                    └─────────┬─────────┘
-                              │
-┌─────────────────────────────▼──────────────────────────────────────┐
-│                          RUST ONLINE                                │
-│                                                                      │
-│  ┌─────────────────┐     ┌─────────────────┐                       │
-│  │  Market Data    │     │  ML Inference   │                       │
-│  │  WebSocket      │────▶│  (ONNX Runtime) │                       │
-│  └────────┬────────┘     └────────┬────────┘                       │
-│           │                       │                                 │
-│           │              ┌────────▼────────┐                        │
-│           │              │  Signal         │                        │
-│           └─────────────▶│  Processor      │                        │
-│                          └────────┬────────┘                        │
-│                                   │                                 │
-│                          ┌────────▼────────┐                        │
-│                          │  Risk Manager   │                        │
-│                          │  (Pre-Trade)    │                        │
-│                          └────────┬────────┘                        │
-│                                   │                                 │
-│                          ┌────────▼────────┐                        │
-│                          │  Order Manager  │                        │
-│                          │  & Execution    │                        │
-│                          └────────┬────────┘                        │
-│                                   │                                 │
-│                          ┌────────▼────────┐                        │
-│                          │  Position       │                        │
-│                          │  Tracker        │                        │
-│                          └─────────────────┘                        │
-└─────────────────────────────────────────────────────────────────────┘
-```
+After trading costs, borrow fees and retail financing.
 
-See [docs/architecture/python-rust-separation.md](docs/architecture/python-rust-separation.md) for detailed system design.
+| Strategy | Period | Return | Excess over T-bills | Volatility | Sharpe (95% interval) | Max drawdown | Benchmark Sharpe | Holm p | Power | Verdict |
+|---|---|--:|--:|--:|--:|--:|--:|--:|--:|---|
+| `trend` | 2010-01 – 2026-11 | −1.9% | −3.0% | 9.0% | −0.34 (−0.80 to +0.14) | −42.2% | – | 1.000 | 7% | not approved |
+| `sector_momentum` | 1999-12 – 2026-11 | −1.3% | −2.5% | 12.9% | −0.19 (−0.49 to +0.13) | −57.0% | – | 1.000 | 50% | not approved |
+| `country_reversal` | 2002-03 – 2026-11 | −5.2% | −6.7% | 9.8% | −0.68 (−1.05 to −0.30) | −77.0% | – | 1.000 | 0% | not approved |
+| `value_minus_growth` | 2000-06 – 2026-11 | −1.4% | −2.7% | 11.4% | −0.24 (−0.64 to +0.13) | −74.5% | – | 1.000 | 6% | not approved |
+| `style_mix` | 2010-01 – 2026-11 | −3.2% | −4.7% | 5.1% | −0.92 (−1.40 to −0.44) | −45.5% | – | 1.000 | – | not approved |
+| `moving_average` | 2006-12 – 2026-11 | +4.7% | +3.3% | 8.0% | +0.41 (+0.02 to +0.81) | −14.6% | +0.36 | 1.000 | 28% | not approved |
+| `volatility_managed` | 2016-01 – 2026-11 | +14.9% | +13.3% | 18.9% | +0.70 (+0.17 to +1.27) | −29.7% | +0.71 | 1.000 | 0% | not approved |
+| `turn_of_month` | 1993-03 – 2026-11 | +3.7% | +1.4% | 8.1% | +0.17 (−0.13 to +0.49) | −26.7% | +0.50 | 1.000 | 24% | not approved |
+| `fundamental_index` | 2006-01 – 2026-11 | +10.7% | +10.3% | 19.7% | +0.52 (+0.14 to +0.96) | −60.4% | +0.54 | 1.000 | 10% | not approved |
 
-## Technology Stack
+Power: chance of approval if the published effect were real, after costs. Files with every number are in
+[`data/research/results`](data/research/results).
 
-### Python Stack (Offline)
+## Quick start
 
-| Component | Technology | Purpose |
-|-----------|-----------|---------|
-| Data Analysis | Pandas, NumPy | Data manipulation, vectorized operations |
-| Visualization | Plotly, Matplotlib, Bokeh | Interactive charts, performance analysis |
-| ML Framework | PyTorch, XGBoost, LightGBM | Neural networks, gradient boosting |
-| Optimization | Optuna, Scipy | Hyperparameter tuning, parameter optimization |
-| Backtesting | Custom engine | Strategy validation and testing |
-| Notebooks | Jupyter | Interactive research and exploration |
-| IPC | PyZMQ, PyO3 | Inter-process communication with Rust |
-
-### Rust Stack (Online)
-
-| Component | Technology | Purpose |
-|-----------|-----------|---------|
-| Language | Rust 2021 Edition | Systems programming with safety guarantees |
-| Async Runtime | Tokio | High-performance async I/O |
-| WebSocket | tokio-tungstenite | Exchange WebSocket clients |
-| Serialization | serde, prost | JSON/Protocol Buffer parsing |
-| ML Inference | ort (ONNX Runtime) | Real-time model inference |
-| Messaging | ZeroMQ | Pub/sub messaging patterns |
-| Metrics | prometheus | Performance monitoring |
-| Logging | tracing + tracing-subscriber | Structured logging |
-| API Integration | Alpaca Markets REST API v2 | Order execution and data |
-
-### Cross-Language Integration
-
-| Component | Technology | Purpose |
-|-----------|-----------|---------|
-| FFI Bindings | PyO3 | Python-Rust function calls |
-| Serialization | Protocol Buffers | Efficient data exchange |
-| Messaging | ZeroMQ | Async event-driven communication |
-| Model Format | ONNX | ML model interchange format |
-| Shared Memory | mmap, lock-free ring buffers | Ultra-low-latency data streaming |
-
-### Why This Hybrid Approach?
-
-**Python for Research**:
-- Rich ecosystem for data science and ML
-- Fast prototyping and iteration
-- Excellent visualization libraries
-- Large community and extensive documentation
-
-**Rust for Trading**:
-- Sub-millisecond latency (< 100μs end-to-end)
-- Memory safety without garbage collection (no GC pauses)
-- Fearless concurrency with compile-time guarantees
-- Predictable performance for 24/7 operation
-
-## Quick Start
-
-### Prerequisites
-
-**Python Environment**:
-- Python 3.11+ (recommended for ML features)
-- uv package manager (recommended) or pip
-- Jupyter Notebook (for research)
-
-**Rust Environment**:
-- Rust 1.70+ (install via [rustup](https://rustup.rs/))
-- Cargo (comes with Rust)
-
-**Trading Account**:
-- Alpaca Markets API credentials (get free paper trading account at [alpaca.markets](https://alpaca.markets))
-
-### Installation
-
-#### 1. Clone Repository
+Requirements: Rust (stable), Python 3.12, `libzmq3-dev` and `pkg-config` for the full Rust workspace.
 
 ```bash
-git clone https://github.com/SamoraDC/RustAlgorithmTrading.git
-cd RustAlgorithmTrading
+# Python environment
+python3.12 -m venv .venv && source .venv/bin/activate
+pip install -e ".[dev]"
+
+# Research command
+cargo build --manifest-path rust/Cargo.toml -p backtest --profile research
+alias quant=rust/target/research/quant
+
+# Data: Kenneth French library, Yahoo Finance and FRED. No account needed; 64 files.
+python -m src.research.build --download
+
+quant check         # data hashes and exchange calendar
+quant papers        # replications inside each paper's own sample
+quant strategies    # ETF strategies before their out-of-sample period
+quant validate      # how often the tests find something in data without predictability
 ```
 
-#### 2. Python Setup (Offline Components)
+`quant papers --final` and `quant strategies --final` add the period after each sample. They need a clean commit, are
+written to `data/research/ledger.jsonl` before anything is shown, and the tests of every distinct result count against the
+next one. After a final run, `quant robustness` tries nearby parameters. `quant targets` prints the weights each rule
+wants today.
+
+The providers revise their data, so a new download gives slightly different numbers. `data/research/manifest.json`
+records the SHA-256 of the files behind the published results. The files themselves are not redistributed.
+
+## How it avoids fooling itself
+
+**No look-ahead by construction.** A strategy never receives the price history. It receives a `View` fixed at one
+session, with no method that returns anything later, so code that reads ahead does not compile. A decision at the close
+fills at the next open. Tests replace or delete the future and require every past decision and return to stay identical
+to the last bit.
+
+**Decided in advance.** Hypotheses, parameters, samples, costs and the approval rule are in
+[`protocol.toml`](config/research/protocol.toml), committed before any result. The formulas are in
+[`conventions.md`](config/research/conventions.md). Its three amendments answer two adversarial reviews and precede every out-of-sample
+number.
+
+**Costs a retail investor pays.** Spreads, borrow fees with sources, margin interest, and no interest on the proceeds of
+short sales. Extra runs double every cost and make all borrowing expensive.
+
+**Many tests, one error rate.** Holm correction inside each family, a deflated Sharpe ratio, standard errors that allow
+for autocorrelation, and the power of every test beside its verdict: with little power, "not shown" says little.
+
+**Checked by others.** The statistics match `statsmodels`, `scipy` and `arch`. The independent Python implementation
+agrees on every return, statistic and verdict. Bugs are injected on purpose to see whether the tests notice.
+
+**Survivorship.** The paper replications use portfolios of all US stocks since 1926, delisted ones included. The ETF
+list contains only funds that exist today, which is a limitation.
+
+## Rules tested
+
+Momentum, mean reversion, value, quality, low volatility and buy-and-hold variants. No machine learning and no fitted
+parameters: every number comes from the paper.
+
+| Strategy | Rule | Source |
+|---|---|---|
+| `trend` | Long ETFs that rose over 12 months, short the others | Moskowitz, Ooi and Pedersen (2012) |
+| `sector_momentum` | Long the 3 best sectors of 6 months, short the 3 worst | Moskowitz and Grinblatt (1999) |
+| `country_reversal` | Long the 3 worst countries of 36 months, short the 3 best | De Bondt and Thaler (1985) |
+| `value_minus_growth` | Long value, short growth | Fama and French (1993) |
+| `style_mix` | Average of the four above | |
+| `moving_average` | Five asset classes, each held above its 10-month average | Faber (2007) |
+| `volatility_managed` | SPY, less of it after turbulent months | Moreira and Muir (2017) |
+| `turn_of_month` | SPY only around the turn of the month | Lakonishok and Smidt (1988) |
+| `fundamental_index` | Buy and hold an index weighted by fundamentals | Arnott, Hsu and Moore (2005) |
+
+## The rest of the repository
+
+| Part | State |
+|---|---|
+| `rust/backtest`, `src/research` | Research core described above |
+| `rust/risk-manager`, `rust/execution-engine`, `rust/signal-bridge`, `rust/common`, `rust/database` | Audited and corrected libraries. The execution engine asks the risk manager before every order |
+| `rust/market-data` | Order book and bar aggregation work; the live feed and message publishing are not implemented and say so |
+| `src/backtesting`, `src/strategies`, `src/ml`, `src/simulations` | Older Python engine, corrected. Its strategies have hand-tuned parameters: examples, not evidence |
+| `docs/` | Reports dated before December 2026 are historical. The audit withdrew their performance figures |
+
+[`docs/audit/AUDITORIA_QUANTITATIVA.md`](docs/audit/AUDITORIA_QUANTITATIVA.md) (in Portuguese) lists every defect found,
+its effect, the correction and the test that guards it.
+
+## Orders and credentials
+
+- With `"paper_trading": true`, the default, the execution engine is a dry run: nothing is sent and nothing is reported
+  as filled.
+- Real orders need all of: `"paper_trading": false`, the official Alpaca address, and the environment variable
+  `ALLOW_LIVE_TRADING` with the phrase in `rust/execution-engine/src/gate.rs`.
+- Keys belong in `.env` only (copy [`.env.example`](.env.example)). It is ignored by git. The research core needs no keys.
+
+## Tests
 
 ```bash
-# Install uv package manager (recommended)
-curl -LsSf https://astral.sh/uv/install.sh | sh
-
-# Create virtual environment and install dependencies
-uv venv
-source .venv/bin/activate  # On Windows: .venv\Scripts\activate
-
-# Install Python dependencies
-uv pip install -e ".[dev]"
-
-# Install Jupyter for research
-uv pip install jupyter notebook
-
-# Verify installation
-python -c "import pandas, numpy, torch, optuna; print('Python environment ready')"
+cargo test --manifest-path rust/Cargo.toml --workspace      # needs PYO3_PYTHON pointing at Python 3.12 or older
+QUANT_BIN=rust/target/research/quant python -m pytest -n 4  # default suite; never contacts a broker
 ```
 
-#### 3. Rust Setup (Online Components)
-
-```bash
-# Build all Rust components
-cd rust
-cargo build --release
-
-# Run tests
-cargo test --workspace
-
-# Build with optimizations for production
-cargo build --release --features production
-
-# Verify installation
-cargo run -p market-data --help
-```
-
-### Configuration
-
-Create `config/system.json`:
-
-```json
-{
-  "market_data": {
-    "alpaca_api_key": "YOUR_API_KEY",
-    "alpaca_secret_key": "YOUR_SECRET_KEY",
-    "zmq_pub_address": "tcp://*:5555",
-    "symbols": ["AAPL", "MSFT", "GOOGL"]
-  },
-  "execution_engine": {
-    "alpaca_api_key": "YOUR_API_KEY",
-    "alpaca_secret_key": "YOUR_SECRET_KEY",
-    "zmq_sub_address": "tcp://localhost:5557",
-    "zmq_pub_address": "tcp://*:5558",
-    "max_retries": 3,
-    "max_slippage_bps": 50
-  },
-  "risk_manager": {
-    "zmq_sub_address": "tcp://localhost:5555",
-    "zmq_pub_address": "tcp://*:5557",
-    "max_position_size": 10000.0,
-    "max_order_size": 1000.0,
-    "max_daily_loss": 5000.0
-  },
-  "signal_bridge": {
-    "zmq_sub_address": "tcp://localhost:5555",
-    "zmq_pub_address": "tcp://*:5556"
-  }
-}
-```
-
-See [docs/guides/quickstart.md](docs/guides/quickstart.md) for detailed setup instructions.
-
-### Running the System
-
-#### Python Research Workflow
-
-```bash
-# Activate Python environment
-source .venv/bin/activate
-
-# Start Jupyter for research
-jupyter notebook
-
-# Run backtesting example
-python examples/backtest_momentum.py
-
-# Run parameter optimization
-python examples/optimize_strategy.py
-
-# Train ML model and export to ONNX
-python examples/train_and_export_model.py
-```
-
-#### Rust Production Trading
-
-Start each Rust component in separate terminals:
-
-```bash
-# Terminal 1: Market Data Service (WebSocket streaming)
-cd rust/market-data
-cargo run --release
-
-# Terminal 2: Risk Manager (Pre-trade checks)
-cd rust/risk-manager
-cargo run --release
-
-# Terminal 3: Execution Engine (Order routing)
-cd rust/execution-engine
-cargo run --release
-
-# Terminal 4: Signal Processor (ML inference)
-cd rust/signals
-cargo run --release -- --model ../models/strategy_v1.onnx
-```
-
-#### Integrated Development Mode
-
-```bash
-# Start Python monitoring dashboard
-python src/dashboard/app.py &
-
-# Start all Rust services
-./scripts/start_trading_system.sh
-
-# Monitor logs
-tail -f logs/trading_system.log
-```
-
-## Project Structure
-
-```
-py_rt/
-├── src/                     # Python source code (OFFLINE)
-│   ├── backtesting/
-│   │   ├── engine.py        # Core backtesting engine
-│   │   ├── event_processor.py  # Event-driven simulation
-│   │   └── performance.py   # Performance metrics
-│   ├── optimization/
-│   │   ├── grid_search.py   # Grid search optimizer
-│   │   ├── bayesian.py      # Bayesian optimization
-│   │   └── walk_forward.py  # Walk-forward analysis
-│   ├── ml/
-│   │   ├── features/        # Feature engineering
-│   │   ├── models/          # ML models (XGBoost, PyTorch)
-│   │   └── pipeline.py      # Training pipeline
-│   ├── analysis/
-│   │   ├── statistics.py    # Statistical analysis
-│   │   ├── risk_metrics.py  # VaR, Sharpe, drawdown
-│   │   └── visualization.py # Plotting and charts
-│   └── data/
-│       ├── ingestion/       # Data ingestion
-│       ├── cleaning.py      # Data cleaning
-│       └── storage.py       # Parquet/HDF5 storage
-│
-├── rust/                    # Rust source code (ONLINE)
-│   ├── common/              # Shared types and utilities
-│   │   ├── config.rs        # Configuration management
-│   │   ├── errors.rs        # Error types
-│   │   └── types.rs         # Domain types (Order, Trade, etc.)
-│   ├── market_data/         # Market data ingestion
-│   │   ├── websocket.rs     # WebSocket client
-│   │   ├── orderbook.rs     # L2/L3 order book
-│   │   └── aggregator.rs    # Multi-source aggregation
-│   ├── execution/           # Order execution engine
-│   │   ├── order_manager.rs # Order lifecycle
-│   │   ├── router.rs        # Smart order routing
-│   │   └── algo_execution.rs # TWAP/VWAP algorithms
-│   ├── risk/                # Risk management
-│   │   ├── pre_trade.rs     # Pre-trade checks
-│   │   ├── var_calculator.rs # Value at Risk
-│   │   └── position_limits.rs # Position limits
-│   ├── signals/             # Signal processing
-│   │   ├── processor.rs     # Signal computation
-│   │   ├── indicators.rs    # Technical indicators
-│   │   └── ml_inference.rs  # ONNX model inference
-│   ├── position/            # Position tracking
-│   │   ├── tracker.rs       # Position state
-│   │   └── pnl.rs           # P&L calculation
-│   ├── messaging/           # ZeroMQ integration
-│   │   └── zmq_publisher.rs # Message publishing
-│   └── python_bindings/     # PyO3 bindings
-│       └── lib.rs           # Rust functions for Python
-│
-├── tests/                   # Test suites
-│   ├── python/              # Python tests
-│   └── rust/                # Rust tests
-├── examples/                # Example scripts
-│   ├── backtest_momentum.py
-│   ├── optimize_strategy.py
-│   └── train_model.py
-├── docs/
-│   ├── architecture/        # Architecture documentation
-│   │   └── python-rust-separation.md
-│   ├── guides/              # User guides
-│   │   ├── quickstart.md
-│   │   └── backtesting.md
-│   └── api/                 # API documentation
-├── config/                  # Configuration files
-│   ├── system.json          # System configuration
-│   └── risk_limits.toml     # Risk parameters
-├── models/                  # Trained ML models (ONNX)
-├── data/                    # Historical data storage
-├── pyproject.toml           # Python dependencies
-└── README.md                # This file
-```
-
-## Components
-
-### Python Offline Components
-
-#### 1. Backtesting Framework
-
-Event-driven backtesting engine with realistic simulation:
-
-- **Historical Data Replay**: Tick-by-tick or bar-based replay with time compression
-- **Order Matching**: Realistic fill simulation with slippage and market impact
-- **Transaction Costs**: Configurable commission and slippage models
-- **Performance Metrics**: Sharpe ratio, max drawdown, win rate, profit factor
-- **Walk-Forward Analysis**: Out-of-sample validation to prevent overfitting
-
-**Example**: Backtest a momentum strategy on 3 years of data in under 30 seconds
-
-#### 2. Strategy Optimization
-
-Multi-method parameter optimization:
-
-- **Grid Search**: Exhaustive parameter sweep (parallelized for speed)
-- **Genetic Algorithms**: Evolutionary optimization for complex parameter spaces
-- **Bayesian Optimization**: Sample-efficient tuning using Gaussian processes (Optuna)
-- **Walk-Forward**: Rolling window optimization to validate robustness
-
-**Performance**: 10,000+ backtests per hour on a modern CPU
-
-#### 3. ML Pipeline
-
-Complete machine learning workflow:
-
-- **Feature Engineering**: 200+ technical/fundamental/alternative features
-- **Model Training**: XGBoost, LightGBM, PyTorch neural networks
-- **Cross-Validation**: Time-series CV with purging and embargo
-- **Model Export**: ONNX format for fast Rust inference
-- **Hyperparameter Tuning**: Automated search with Optuna
-
-**Models**: Classification (direction), regression (returns), reinforcement learning
-
-#### 4. Statistical Analysis
-
-Comprehensive performance and risk analytics:
-
-- **Time Series Analysis**: Stationarity tests, autocorrelation, seasonality
-- **Risk Metrics**: VaR, CVaR, beta, Sharpe ratio, Sortino ratio
-- **Attribution Analysis**: Factor exposure, alpha/beta decomposition
-- **Visualization**: Interactive Plotly charts, equity curves, heat maps
-
-### Rust Online Components
-
-#### 5. Market Data Ingestion
-
-Real-time market data streaming with sub-millisecond latency:
-
-- **WebSocket Client**: Async Tokio-based WebSocket for exchange data
-- **Order Book Management**: Fast L2/L3 order book with <5μs updates
-- **Multi-Source Aggregation**: Combine data from multiple exchanges
-- **Data Normalization**: Unified interface across different exchanges
-
-**Performance**: 100,000+ messages/second with <10μs processing latency
-
-#### 6. Order Execution Engine
-
-Low-latency order routing and execution:
-
-- **Order Lifecycle**: Create, modify, cancel with state tracking
-- **Smart Routing**: Best execution across multiple venues
-- **Execution Algorithms**: TWAP, VWAP, iceberg orders
-- **Retry Logic**: Exponential backoff with configurable limits
-- **Slippage Protection**: Reject orders exceeding threshold
-
-**Latency**: <30μs from signal to order submission
-
-#### 7. Risk Management System
-
-Real-time pre-trade and post-trade risk checks:
-
-- **Pre-Trade Checks**: Position limits, concentration, margin availability
-- **Post-Trade Monitoring**: Real-time P&L, VaR calculation, drawdown tracking
-- **Risk Limits**: Configurable limits per symbol/sector/portfolio
-- **Emergency Stop**: Automatic trading halt on breach
-
-**Safety**: Zero orders bypass risk checks - 100% coverage
-
-#### 8. ML Inference Engine
-
-Real-time model inference using ONNX Runtime:
-
-- **Model Loading**: Load ONNX models exported from Python
-- **Feature Computation**: Real-time technical indicators in Rust
-- **Inference**: Sub-millisecond prediction latency
-- **Signal Aggregation**: Combine multiple model outputs
-
-**Performance**: <50μs for model inference (p99)
-
-### Integration Layer
-
-#### 9. PyO3 Bindings
-
-Call Rust functions directly from Python:
-
-- **Accelerated Backtesting**: 10-100x faster than pure Python
-- **Fast Indicators**: Rust-implemented technical indicators
-- **Risk Calculations**: High-performance VaR and Greeks
-- **Memory Safety**: Safe FFI with automatic error handling
-
-**Example**: Calculate 200-day SMA on 1M data points in <10ms
-
-#### 10. ZeroMQ Messaging
-
-Asynchronous event-driven communication:
-
-- **Pub/Sub Pattern**: Market data, signals, fills, commands
-- **Protocol Buffers**: Efficient binary serialization
-- **Low Latency**: <1ms message delivery (local IPC)
-- **Reliable Delivery**: Automatic reconnection and buffering
-
-**Use Cases**: Stream fills to Python dashboard, send strategy updates to Rust
-
-## API Integration
-
-This system integrates with [Alpaca Markets](https://alpaca.markets) for:
-
-- Market data (WebSocket streaming)
-- Order execution (REST API v2)
-- Position tracking
-- Account management
-
-See [docs/api/ALPACA_API.md](docs/api/ALPACA_API.md) for integration details.
-
-## Observability
-
-### Metrics
-
-All components expose Prometheus metrics on port 9090:
-
-- Message processing latency (histogram)
-- Message throughput (counter)
-- Order success/failure rates (gauge)
-- Position values and P&L (gauge)
-
-### Logging
-
-Structured logging with tracing:
-
-```bash
-# Set log level
-export RUST_LOG=info
-
-# Enable debug logging for specific component
-export RUST_LOG=market_data=debug
-```
-
-## Testing
-
-```bash
-# Run all tests
-cargo test --workspace
-
-# Run tests for specific component
-cargo test -p market-data
-
-# Run with logging
-cargo test --workspace -- --nocapture
-
-# Run integration tests only
-cargo test --workspace --test '*'
-```
-
-Test coverage: 85%+ across all components
-
-## Performance
-
-### Python Backtesting Performance
-
-Benchmarked on AMD Ryzen 9 5900X (12 cores):
-
-- **Backtesting Speed**: 1,000,000+ ticks/second (vectorized NumPy)
-- **Parameter Optimization**: 10,000+ backtests/hour (parallelized)
-- **ML Training**: XGBoost model training on 1M samples in <60 seconds
-- **Feature Engineering**: 200 features on 1M bars in <5 seconds
-
-### Rust Online Performance
-
-Benchmarked on AMD Ryzen 9 5900X (12 cores):
-
-- **Market Data Processing**: 100,000+ messages/second
-- **Order Book Updates**: <5μs latency (p99)
-- **ML Inference**: <50μs per prediction (ONNX Runtime)
-- **End-to-End Order Latency**: <100μs (message receipt to order submission)
-- **Memory Usage**: <100MB per Rust component
-
-### Integration Performance
-
-- **PyO3 Function Calls**: <1μs overhead per call
-- **ZeroMQ IPC**: <1ms message delivery (local)
-- **Shared Memory**: <100ns for data access (zero-copy)
-
-## Development
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for:
-
-- Code style guidelines (rustfmt + clippy)
-- Testing requirements
-- Pull request process
-- Commit conventions
-
-## Workflow: Research to Production
-
-The typical development cycle for a new trading strategy:
-
-```
-1. RESEARCH (Python)
-   ├─▶ Hypothesis formulation
-   ├─▶ Data exploration (Jupyter)
-   ├─▶ Feature engineering
-   └─▶ Preliminary backtesting
-
-2. OPTIMIZATION (Python)
-   ├─▶ Parameter grid search
-   ├─▶ Walk-forward validation
-   └─▶ Out-of-sample testing
-
-3. VALIDATION (Python)
-   ├─▶ Statistical significance tests
-   ├─▶ Robustness checks
-   └─▶ Performance analysis (Sharpe > 1.5 required)
-
-4. DEPLOYMENT (Rust)
-   ├─▶ Model export (ONNX)
-   ├─▶ Strategy configuration
-   ├─▶ Paper trading validation
-   └─▶ Live deployment
-
-5. MONITORING (Python + Rust)
-   ├─▶ Real-time P&L tracking
-   ├─▶ Performance analytics
-   └─▶ Anomaly detection
-```
-
-See [docs/guides/workflow.md](docs/guides/workflow.md) for detailed workflow documentation.
-
-## Production Deployment
-
-### Quick Start Deployment
-
-For production deployment, follow these essential steps:
-
-```bash
-# 1. Install prerequisites
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-sudo apt-get install -y build-essential libzmq3-dev
-
-# 2. Configure API credentials
-cp .env.example .env
-nano .env  # Add your Alpaca API keys
-
-# 3. Review and adjust risk limits
-cp config/system.production.json config/system.json
-nano config/risk_limits.toml  # Adjust for your risk tolerance
-
-# 4. Build Rust services
-cd rust
-cargo build --release --workspace
-
-# 5. Deploy services
-# Option A: Native deployment (lowest latency)
-sudo ./scripts/install_systemd_services.sh
-sudo systemctl start trading-market-data
-sudo systemctl start trading-risk-manager
-sudo systemctl start trading-execution-engine
-
-# Option B: Docker deployment (easiest)
-docker-compose -f docker/docker-compose.yml up -d
-
-# 6. Verify deployment
-./scripts/health_check.sh
-```
-
-### Deployment Options
-
-| Method | Latency | Complexity | Best For |
-|--------|---------|------------|----------|
-| **Native** | <50μs | Medium | Production, low-latency trading |
-| **Docker** | <500μs | Low | Development, testing, easy deployment |
-| **Kubernetes** | <1ms | High | Enterprise, high availability, scale |
-
-### Production Architecture
-
-```
-┌─────────────────────────────────────────────────────┐
-│                 Production Setup                    │
-├─────────────────────────────────────────────────────┤
-│                                                     │
-│  ┌─────────────┐    ┌─────────────┐               │
-│  │  Prometheus │────│   Grafana   │  Monitoring   │
-│  │   :9090     │    │    :3000    │               │
-│  └─────────────┘    └─────────────┘               │
-│         ▲                                          │
-│         │ metrics                                  │
-│         │                                          │
-│  ┌──────┴────────────────────────────────┐        │
-│  │      Rust Trading Services            │        │
-│  │                                        │        │
-│  │  ┌──────────┐  ┌──────────────┐      │        │
-│  │  │  Market  │→ │ Risk Manager │      │        │
-│  │  │   Data   │  └──────┬───────┘      │        │
-│  │  └────┬─────┘         │              │        │
-│  │       │               ▼              │        │
-│  │       │      ┌─────────────────┐    │        │
-│  │       └─────→│ Execution Engine│    │        │
-│  │              └────────┬────────┘    │        │
-│  └───────────────────────┼─────────────┘        │
-│                          │                        │
-│                          ▼                        │
-│                  Alpaca Markets API               │
-└─────────────────────────────────────────────────────┘
-```
-
-### Essential Configuration Files
-
-| File | Purpose |
-|------|---------|
-| `.env` | API credentials and environment variables |
-| `config/system.json` | System-wide configuration (symbols, endpoints) |
-| `config/risk_limits.toml` | Risk management parameters |
-| `docker/docker-compose.yml` | Docker service orchestration |
-
-### Comprehensive Guides
-
-- **[Deployment Guide](docs/guides/deployment.md)** - Complete production deployment procedures
-  - Prerequisites and system requirements
-  - Configuration setup
-  - Native, Docker, and Kubernetes deployment
-  - Service startup sequence
-  - Verification and health checks
-  - Security considerations
-
-- **[Operations Guide](docs/guides/operations.md)** - Day-to-day operational procedures
-  - Starting/stopping services
-  - Health monitoring
-  - Log analysis and locations
-  - Metrics dashboards (Prometheus/Grafana)
-  - Backup and recovery
-  - Common operational tasks
-  - Emergency procedures
-
-- **[Troubleshooting Guide](docs/guides/troubleshooting.md)** - Common issues and solutions
-  - Quick diagnostics
-  - Service-specific troubleshooting
-  - Network and connectivity issues
-  - API authentication problems
-  - Performance degradation
-  - Emergency scenarios
-
-### Production Checklist
-
-Before going live:
-
-- [ ] API keys configured for paper trading
-- [ ] Risk limits reviewed and tested
-- [ ] All services pass health checks
-- [ ] Monitoring dashboards accessible
-- [ ] Alert notifications configured
-- [ ] Backup procedures tested
-- [ ] Emergency stop procedures documented
-- [ ] Paper trading validated (minimum 1 week)
-
-### Support and Documentation
-
-For production deployment support:
-- **Deployment Issues**: [docs/guides/deployment.md](docs/guides/deployment.md)
-- **Operational Questions**: [docs/guides/operations.md](docs/guides/operations.md)
-- **Troubleshooting**: [docs/guides/troubleshooting.md](docs/guides/troubleshooting.md)
-- **GitHub Issues**: https://github.com/SamoraDC/RustAlgorithmTrading/issues
-
-## Future Enhancements
-
-### Short-Term (3-6 months)
-
-- [ ] Multi-strategy portfolio optimization
-- [ ] Advanced execution algorithms (POV, adaptive TWAP)
-- [ ] GPU acceleration for ML training
-- [ ] Reinforcement learning for execution
-- [ ] Multi-exchange support (Binance, Coinbase)
-
-### Long-Term (6-12 months)
-
-- [ ] Multi-asset class support (futures, options, crypto)
-- [ ] High-frequency market making strategies
-- [ ] Distributed backtesting (Kubernetes cluster)
-- [ ] Alternative data integration (sentiment, satellite imagery)
-- [ ] Web-based monitoring dashboard (React + WebSocket)
-
-See [GitHub Issues](https://github.com/SamoraDC/RustAlgorithmTrading/issues) for full roadmap.
+With `QUANT_BIN` set, `tests/research` builds an invented market, runs the final commands on it and compares Rust with
+Python, verdicts included. Tests that need a broker or a running service only run with `RUN_EXTERNAL_TESTS=1`.
 
 ## License
 
-Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE) for details.
-
-## Author
-
-**Davi Castro Samora**
-
-- GitHub: [@SamoraDC](https://github.com/SamoraDC)
-- Repository: [RustAlgorithmTrading](https://github.com/SamoraDC/RustAlgorithmTrading)
-
-## Related Documentation
-
-- [Architecture Overview](docs/architecture/python-rust-separation.md) - Detailed system architecture
-- [Quick Start Guide](docs/guides/quickstart.md) - Step-by-step setup instructions
-- [Backtesting Guide](docs/guides/backtesting.md) - How to backtest strategies
-- [Deployment Guide](docs/guides/deployment.md) - Production deployment procedures
-- [API Documentation](docs/api/) - API reference for all components
-- [Contributing Guide](CONTRIBUTING.md) - How to contribute to the project
-
-## Acknowledgments
-
-**Python Ecosystem**:
-- [NumPy](https://numpy.org) and [Pandas](https://pandas.pydata.org) for data analysis
-- [PyTorch](https://pytorch.org) and [XGBoost](https://xgboost.ai) for ML frameworks
-- [Optuna](https://optuna.org) for hyperparameter optimization
-- [Plotly](https://plotly.com) for interactive visualizations
-
-**Rust Ecosystem**:
-- [Tokio](https://tokio.rs) for async runtime
-- [PyO3](https://pyo3.rs) for Python-Rust bindings
-- [ONNX Runtime](https://onnxruntime.ai) for ML inference
-- [ZeroMQ](https://zeromq.org) for messaging infrastructure
-
-**Trading Infrastructure**:
-- [Alpaca Markets](https://alpaca.markets) for API access and market data
-
-## Support
-
-- **Issues**: [GitHub Issues](https://github.com/SamoraDC/RustAlgorithmTrading/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/SamoraDC/RustAlgorithmTrading/discussions)
-- **Documentation**: [docs/](docs/)
-- **Email**: davi.samora@example.com
-
----
-
-**Status**: Active Development | **Version**: 0.1.0 | **Architecture**: Python-Rust Hybrid
+GPL-3.0, see [LICENSE](LICENSE).
