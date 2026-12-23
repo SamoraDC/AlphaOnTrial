@@ -1,7 +1,48 @@
-use common::types::{Bar, OrderBook};
-use crate::indicators::{RSI, MACD, EMA, SMA, BollingerBands, calculate_returns_simd, calculate_momentum_simd};
+//! Streaming feature vectors.
+//!
+//! The vector for bar `t` depends only on that symbol's bars up to `t` (plus
+//! the supplied order book). Bars must be completed bars. Values that are not
+//! yet available are NaN, never placeholders.
 
-pub struct FeatureEngine {
+use crate::indicators::{BollingerBands, EMA, MACD, RSI, SMA};
+use common::types::{Bar, OrderBook};
+use std::collections::{HashMap, VecDeque};
+
+/// Number of values in a feature vector.
+pub const FEATURE_COUNT: usize = 30;
+const MOMENTUM_PERIOD: usize = 10;
+const MACD_SLOW: usize = 26;
+const MACD_SIGNAL: usize = 9;
+
+/// A bar is usable if prices are finite and positive, `high >= low` and the
+/// volume is finite and non-negative.
+pub(crate) fn valid_ohlcv(open: f64, high: f64, low: f64, close: f64, volume: f64) -> bool {
+    [open, high, low, close]
+        .iter()
+        .all(|p| p.is_finite() && *p > 0.0)
+        && high >= low
+        && volume.is_finite()
+        && volume >= 0.0
+}
+
+fn valid_bar(bar: &Bar) -> bool {
+    valid_ohlcv(bar.open.0, bar.high.0, bar.low.0, bar.close.0, bar.volume.0)
+}
+
+/// MACD line, signal and histogram, NaN while the slow averages warm up.
+pub(crate) fn warm_macd(values: (f64, f64, f64), bars_seen: usize) -> [f64; 3] {
+    let (line, signal, histogram) = values;
+    let line_ready = bars_seen >= MACD_SLOW;
+    let signal_ready = bars_seen >= MACD_SLOW + MACD_SIGNAL - 1;
+    let mask = |ready: bool, v: f64| if ready { v } else { f64::NAN };
+    [
+        mask(line_ready, line),
+        mask(signal_ready, signal),
+        mask(signal_ready, histogram),
+    ]
+}
+
+struct SymbolState {
     rsi_14: RSI,
     macd: MACD,
     ema_9: EMA,
@@ -9,156 +50,183 @@ pub struct FeatureEngine {
     sma_50: SMA,
     sma_200: SMA,
     bb: BollingerBands,
+    bars_seen: usize,
+    /// Last `MOMENTUM_PERIOD + 1` closes.
+    closes: VecDeque<f64>,
+    previous_volume: f64,
+    last_bar: Option<Bar>,
+    /// Bar-derived features of `last_bar`.
+    cached: Vec<f64>,
 }
 
-impl FeatureEngine {
-    pub fn new() -> Self {
+impl SymbolState {
+    fn new() -> Self {
         Self {
             rsi_14: RSI::new(14),
-            macd: MACD::new(12, 26, 9),
+            macd: MACD::new(12, MACD_SLOW, MACD_SIGNAL),
             ema_9: EMA::new(9),
             ema_21: EMA::new(21),
             sma_50: SMA::new(50),
             sma_200: SMA::new(200),
             bb: BollingerBands::new(20),
+            bars_seen: 0,
+            closes: VecDeque::with_capacity(MOMENTUM_PERIOD + 2),
+            previous_volume: f64::NAN,
+            last_bar: None,
+            cached: Vec::new(),
         }
     }
 
-    pub fn compute_features(&mut self, bars: &[Bar], orderbook: &OrderBook) -> Vec<f64> {
-        let mut features = Vec::with_capacity(30);
+    /// Advance all indicators by one new bar.
+    fn push(&mut self, bar: &Bar) {
+        let close = bar.close.0;
+        self.bars_seen += 1;
+        let mut f = vec![close, bar.open.0, bar.high.0, bar.low.0];
 
-        if bars.is_empty() {
-            return features;
-        }
-
-        let current = &bars[bars.len() - 1];
-        let close = current.close.0;
-
-        // 1. Price features
-        features.push(close);
-        features.push(current.open.0);
-        features.push(current.high.0);
-        features.push(current.low.0);
-
-        // 2. Technical indicators (streaming)
-        if let Some(rsi) = self.rsi_14.update(close) {
-            features.push(rsi);
-        } else {
-            features.push(50.0);
-        }
-
-        let (macd_line, signal, histogram) = self.macd.update(close);
-        features.push(macd_line);
-        features.push(signal);
-        features.push(histogram);
+        f.push(self.rsi_14.update(close).unwrap_or(f64::NAN));
+        f.extend(warm_macd(self.macd.update(close), self.bars_seen));
 
         let ema9 = self.ema_9.update(close);
         let ema21 = self.ema_21.update(close);
-        features.push(ema9);
-        features.push(ema21);
-        features.push(ema9 - ema21); // EMA spread
-
-        if let Some(sma50) = self.sma_50.update(close) {
-            features.push(sma50);
-            features.push((close - sma50) / sma50 * 100.0);
-        } else {
-            features.push(close);
-            features.push(0.0);
-        }
-
-        if let Some(sma200) = self.sma_200.update(close) {
-            features.push(sma200);
-        } else {
-            features.push(close);
-        }
-
-        if let Some((lower, middle, upper)) = self.bb.update(close) {
-            features.push(lower);
-            features.push(middle);
-            features.push(upper);
-            // %B indicator
-            let pct_b = if upper - lower > 0.0 {
-                (close - lower) / (upper - lower)
+        let warm = |period, v| {
+            if self.bars_seen >= period {
+                v
             } else {
-                0.5
-            };
-            features.push(pct_b);
-        } else {
-            features.push(close);
-            features.push(close);
-            features.push(close);
-            features.push(0.5);
+                f64::NAN
+            }
+        };
+        f.extend([warm(9, ema9), warm(21, ema21), warm(21, ema9 - ema21)]);
+
+        let sma50 = self.sma_50.update(close).unwrap_or(f64::NAN);
+        f.extend([sma50, (close - sma50) / sma50 * 100.0]);
+        f.push(self.sma_200.update(close).unwrap_or(f64::NAN));
+
+        match self.bb.update(close) {
+            Some((lower, middle, upper)) => {
+                // %B indicator
+                let pct_b = if upper - lower > 0.0 {
+                    (close - lower) / (upper - lower)
+                } else {
+                    0.5
+                };
+                f.extend([lower, middle, upper, pct_b]);
+            }
+            None => f.extend([f64::NAN; 4]),
         }
 
-        // 3. Volume features
-        features.push(current.volume.0);
-
-        if bars.len() > 1 {
-            let prev_volume = bars[bars.len() - 2].volume.0;
-            let volume_change = (current.volume.0 - prev_volume) / prev_volume;
-            features.push(volume_change);
+        f.push(bar.volume.0);
+        f.push(if self.previous_volume > 0.0 {
+            (bar.volume.0 - self.previous_volume) / self.previous_volume
         } else {
-            features.push(0.0);
+            f64::NAN
+        });
+        self.previous_volume = bar.volume.0;
+
+        let previous_close = self.closes.back().copied().unwrap_or(f64::NAN);
+        self.closes.push_back(close);
+        if self.closes.len() > MOMENTUM_PERIOD + 1 {
+            self.closes.pop_front();
         }
+        let momentum = match self.closes.front() {
+            Some(&old) if self.closes.len() > MOMENTUM_PERIOD => (close - old) / old * 100.0,
+            _ => f64::NAN,
+        };
+        f.extend([(close / previous_close).ln(), momentum]);
 
-        // 4. Order book features
-        if !orderbook.bids.is_empty() && !orderbook.asks.is_empty() {
-            let best_bid = orderbook.bids[0].price.0;
-            let best_ask = orderbook.asks[0].price.0;
-            let mid = (best_bid + best_ask) / 2.0;
-            let spread = best_ask - best_bid;
-            let spread_bps = (spread / mid) * 10000.0;
+        self.cached = f;
+        self.last_bar = Some(bar.clone());
+    }
+}
 
-            features.push(best_bid);
-            features.push(best_ask);
-            features.push(mid);
-            features.push(spread);
-            features.push(spread_bps);
+fn book_features(symbol: &str, book: &OrderBook) -> [f64; 8] {
+    let unavailable = [f64::NAN; 8];
+    let (Some(bid), Some(ask)) = (book.bids.first(), book.asks.first()) else {
+        return unavailable;
+    };
+    let (best_bid, best_ask) = (bid.price.0, ask.price.0);
+    let usable = book.symbol.0 == symbol && best_bid > 0.0 && best_ask >= best_bid;
+    if !usable || !best_ask.is_finite() {
+        return unavailable;
+    }
+    let mid = (best_bid + best_ask) / 2.0;
+    let spread = best_ask - best_bid;
 
-            // Order book depth (top 5 levels)
-            let bid_depth: f64 = orderbook.bids.iter().take(5).map(|l| l.quantity.0).sum();
-            let ask_depth: f64 = orderbook.asks.iter().take(5).map(|l| l.quantity.0).sum();
-            let total_depth = bid_depth + ask_depth;
+    // Order book depth (top 5 levels)
+    let bid_depth: f64 = book.bids.iter().take(5).map(|l| l.quantity.0).sum();
+    let ask_depth: f64 = book.asks.iter().take(5).map(|l| l.quantity.0).sum();
+    let total = bid_depth + ask_depth;
+    let imbalance = if total > 0.0 {
+        (bid_depth - ask_depth) / total
+    } else {
+        0.0
+    };
 
-            features.push(bid_depth);
-            features.push(ask_depth);
+    [
+        best_bid,
+        best_ask,
+        mid,
+        spread,
+        spread / mid * 10_000.0,
+        bid_depth,
+        ask_depth,
+        imbalance,
+    ]
+}
 
-            // Depth imbalance
-            let imbalance = if total_depth > 0.0 {
-                (bid_depth - ask_depth) / total_depth
-            } else {
-                0.0
-            };
-            features.push(imbalance);
-        } else {
-            // Fill with zeros if no order book data
-            for _ in 0..8 {
-                features.push(0.0);
+pub struct FeatureEngine {
+    symbols: HashMap<String, SymbolState>,
+}
+
+impl FeatureEngine {
+    pub fn new() -> Self {
+        Self {
+            symbols: HashMap::new(),
+        }
+    }
+
+    /// Features for the last bar of `bars`.
+    ///
+    /// Earlier bars of the same symbol that have not been seen yet are consumed
+    /// first. Returns an empty vector if the last bar is invalid, older than
+    /// one already consumed, or a changed version of the latest one.
+    pub fn compute_features(&mut self, bars: &[Bar], orderbook: &OrderBook) -> Vec<f64> {
+        let Some(current) = bars.last().filter(|b| valid_bar(b)) else {
+            return Vec::new();
+        };
+        let symbol = current.symbol.0.as_str();
+        let state = self
+            .symbols
+            .entry(symbol.to_string())
+            .or_insert_with(SymbolState::new);
+
+        if let Some(last) = &state.last_bar {
+            let revised = current.timestamp == last.timestamp
+                && (current.close != last.close || current.volume != last.volume);
+            if current.timestamp < last.timestamp || revised {
+                return Vec::new();
             }
         }
 
-        // 5. SIMD-accelerated batch features (if enough bars)
-        if bars.len() >= 10 {
-            let closes: Vec<f64> = bars.iter().map(|b| b.close.0).collect();
-            let returns = calculate_returns_simd(&closes);
-            let momentum = calculate_momentum_simd(&closes, 10);
-
-            if !returns.is_empty() {
-                features.push(returns[returns.len() - 1]);
-            } else {
-                features.push(0.0);
+        for bar in bars {
+            let consumed = state
+                .last_bar
+                .as_ref()
+                .is_some_and(|last| bar.timestamp <= last.timestamp);
+            if !consumed
+                && bar.symbol.0 == symbol
+                && bar.timestamp <= current.timestamp
+                && valid_bar(bar)
+            {
+                state.push(bar);
             }
-
-            if !momentum.is_empty() {
-                features.push(momentum[momentum.len() - 1]);
-            } else {
-                features.push(0.0);
-            }
-        } else {
-            features.push(0.0);
-            features.push(0.0);
         }
 
+        let cached = &state.cached;
+        let split = cached.len().saturating_sub(2);
+        let mut features = Vec::with_capacity(FEATURE_COUNT);
+        features.extend_from_slice(&cached[..split]);
+        features.extend(book_features(symbol, orderbook));
+        features.extend_from_slice(&cached[split..]);
         features
     }
 }
