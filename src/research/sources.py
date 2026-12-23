@@ -67,8 +67,8 @@ def french_table(text: str, weighting: str = "value") -> pd.DataFrame:
     for title, frame in sections:
         if wanted.search(title):
             return frame / 100.0
-    if weighting == "equal":
-        raise ValueError("No equal-weighted monthly table found")
+    if weighting == "equal" or any("weighted returns" in title.lower() for title, _ in sections):
+        raise ValueError(f"No {weighting}-weighted monthly table found")
     return sections[0][1] / 100.0
 
 
