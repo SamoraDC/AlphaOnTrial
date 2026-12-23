@@ -209,16 +209,18 @@ def turn_of_month(daily: pd.DataFrame, spec: Dict) -> Paper:
     months = daily.index.to_period("M")
     excess = daily["mkt_rf"].to_numpy()
     total = excess + daily["rf"].to_numpy()
-    # Each window pays one round trip, spread over its days.
-    round_trip = 2.0 * spec["cost_bps_one_way"] / 1e4 / (spec["days_before"] + spec["days_after"])
+    round_trip = 2.0 * spec["cost_bps_one_way"] / 1e4
+    length = spec["days_before"] + spec["days_after"]
 
     def evaluate(mask: np.ndarray) -> Result:
         slope = inference.regression(excess[mask], dummy[mask])[1].scaled(100.0)
         count = months[mask].nunique()
         inside = total[mask][dummy[mask] == 1]
+        # The slope at which holding only the dummy days pays for its round trips.
+        break_even = round_trip / (length * (1.0 - dummy[mask].mean()))
         return {
             "test": slope.as_dict(), "simple_t": None,
-            "tradable": slope.shifted(-100.0 * round_trip).as_dict(),
+            "tradable": slope.shifted(-100.0 * break_even).as_dict(),
             "details": {"window_return_pct": float(100.0 * inside.sum() / count),
                         "month_return_pct": float(100.0 * total[mask].sum() / count)},
         }
@@ -241,14 +243,14 @@ def build_papers(protocol: Dict, panels: Path) -> List[Paper]:
     ]
 
 
-def verdicts(results: List[Result], protocol: Dict, rounds: int) -> None:
+def verdicts(results: List[Result], protocol: Dict, earlier: int) -> None:
     """Attach the verdicts; the two families are corrected separately."""
     level = protocol["statistics"]["significance"]
-    hurdle = inference.normal_quantile(1.0 - level / (len(results) * rounds))
+    hurdle = inference.normal_quantile(1.0 - level / (len(results) + earlier))
 
     def family(key: str) -> List[float]:
         raw = [None if r["after_sample"] is None else r["after_sample"][key]["p_one_sided"] for r in results]
-        return inference.holm(raw, rounds)
+        return inference.holm(raw, earlier)
 
     for result, effect_p, tradable_p in zip(results, family("test"), family("tradable")):
         power: Dict[str, Optional[float]] = {"power": None, "power_half": None}
@@ -261,7 +263,7 @@ def verdicts(results: List[Result], protocol: Dict, rounds: int) -> None:
                              "tradable_p": tradable_p, "survives_costs": tradable_p < level, **power}
 
 
-def replicate(protocol: Dict, panels: Path, final: bool = False, rounds: int = 1) -> List[Result]:
+def replicate(protocol: Dict, panels: Path, final: bool = False, earlier: int = 0) -> List[Result]:
     """The content of papers.json (``final``) or papers_in_sample.json."""
     results = []
     for paper in build_papers(protocol, panels):
@@ -273,5 +275,5 @@ def replicate(protocol: Dict, panels: Path, final: bool = False, rounds: int = 1
                 result[name] = {"from": str(months.min()), "to": str(months.max()), **paper.evaluate(mask)}
         results.append(result)
     if final:
-        verdicts(results, protocol, rounds)
+        verdicts(results, protocol, earlier)
     return results
