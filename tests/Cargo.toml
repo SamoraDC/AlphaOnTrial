@@ -90,6 +90,9 @@ path = "integration/test_error_handling_integration.rs"
 [[test]]
 name = "performance_load"
 path = "integration/test_performance_load.rs"
+# Limits in operations per second depend on the machine: run with
+# `cargo test --test performance_load` on an idle one.
+test = false
 
 [[test]]
 name = "alpaca_api_integration"
