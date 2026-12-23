@@ -96,12 +96,12 @@ class BaseMLModel(ABC):
         filepath.parent.mkdir(parents=True, exist_ok=True)
 
         # Save model
-        model_path = filepath.with_suffix('.pkl')
+        model_path = filepath.with_name(filepath.name + '.pkl')
         with open(model_path, 'wb') as f:
             pickle.dump(self.model, f)
 
         # Save metadata
-        metadata_path = filepath.with_suffix('.json')
+        metadata_path = filepath.with_name(filepath.name + '.json')
         with open(metadata_path, 'w') as f:
             json.dump(self.metadata, f, indent=2)
 
@@ -117,12 +117,12 @@ class BaseMLModel(ABC):
         filepath = Path(filepath)
 
         # Load model
-        model_path = filepath.with_suffix('.pkl')
+        model_path = filepath.with_name(filepath.name + '.pkl')
         with open(model_path, 'rb') as f:
             self.model = pickle.load(f)
 
         # Load metadata
-        metadata_path = filepath.with_suffix('.json')
+        metadata_path = filepath.with_name(filepath.name + '.json')
         if metadata_path.exists():
             with open(metadata_path, 'r') as f:
                 self.metadata = json.load(f)
