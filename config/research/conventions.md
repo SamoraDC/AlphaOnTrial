@@ -152,8 +152,9 @@ A benchmark is simulated on its own from its first possible month end.
 Only final runs have verdicts. m = number of papers (14) or strategies (9). a = `significance`. K = number of tests in all
 earlier final results in the ledger for the same command that differ from this one and from each other (0 for the first
 run); each result counts its own m. Two results are the same if they use the same `significance` and
-`deflated_sharpe_minimum` and every test behind the verdicts has the same n and, to seven significant digits, the same
-estimate and t-statistic: `after_sample` and its `tradable` version for papers, `test` for strategies. N = m + K.
+`deflated_sharpe_minimum` and hold the same list of tests: id, n, and estimate and t-statistic both rounded to seven
+significant digits. The tests are `after_sample` and its `tradable` version for papers and `test` for strategies.
+N = m + K.
 
 - Holm p-values: sort the m one-sided p-values; the smallest is multiplied by N, the next by N - 1, and so on; each is at
   least the one before and at most 1. A p-value that is not a number counts as 1.
