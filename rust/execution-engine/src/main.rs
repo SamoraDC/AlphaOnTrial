@@ -1,10 +1,11 @@
-use execution_engine::ExecutionEngineService;
-use tracing_subscriber::{fmt, prelude::*, EnvFilter};
 use common::config::SystemConfig;
 use common::health::HealthCheck;
-use common::metrics::{MetricsConfig, start_metrics_server};
+use common::metrics::{start_metrics_server, MetricsConfig};
+use common::DenyAll;
+use execution_engine::ExecutionEngineService;
 use std::sync::Arc;
 use tokio::sync::RwLock;
+use tracing_subscriber::{fmt, prelude::*, EnvFilter};
 
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
@@ -53,7 +54,10 @@ async fn main() -> anyhow::Result<()> {
             Some(handle)
         }
         Err(e) => {
-            tracing::warn!("Failed to start metrics server: {}. Continuing without metrics.", e);
+            tracing::warn!(
+                "Failed to start metrics server: {}. Continuing without metrics.",
+                e
+            );
             None
         }
     };
@@ -63,7 +67,7 @@ async fn main() -> anyhow::Result<()> {
     let environment = config.environment();
 
     // Initialize service
-    let _service = match ExecutionEngineService::new(config.execution).await {
+    let _service = match ExecutionEngineService::new(config.execution, Arc::new(DenyAll)).await {
         Ok(svc) => {
             tracing::info!("✓ Execution Engine initialized successfully");
             svc
@@ -71,7 +75,8 @@ async fn main() -> anyhow::Result<()> {
         Err(e) => {
             tracing::error!("Failed to initialize service: {}", e);
             let mut h = health.write().await;
-            *h = HealthCheck::unhealthy("execution-engine", format!("Initialization failed: {}", e));
+            *h =
+                HealthCheck::unhealthy("execution-engine", format!("Initialization failed: {}", e));
             return Err(anyhow::anyhow!("Service initialization error: {}", e));
         }
     };
@@ -85,7 +90,9 @@ async fn main() -> anyhow::Result<()> {
             .with_metric("environment", &environment);
     }
 
-    tracing::info!("🚀 Execution Engine is ready");
+    tracing::warn!(
+        "No risk check is wired in and no order source exists: every order would be denied"
+    );
 
     // Keep service running
     tokio::signal::ctrl_c().await?;
