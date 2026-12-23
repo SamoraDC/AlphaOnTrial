@@ -1,6 +1,8 @@
 # Rust Algorithmic Trading System
 
-Production-ready algorithmic trading system built with Rust, featuring WebSocket market data feeds, ML-powered signal generation, risk management, and smart order execution.
+Research core (`backtest`) and the building blocks of a trading system. The blocks are tested libraries, not a running
+system: the live market data feed and message publishing are not implemented, and orders are a dry run by default. The
+[main README](../README.md) describes the current state; the design notes below predate the audit of December 2026.
 
 ## Architecture Overview
 
