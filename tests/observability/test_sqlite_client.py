@@ -3,15 +3,21 @@ Tests for SQLite Operational Storage
 """
 
 import pytest
+import pytest_asyncio
 import asyncio
 from datetime import datetime, timedelta
 from pathlib import Path
 import tempfile
 
+pytest.importorskip("aiohttp")
+pytest.importorskip("aiosqlite")
+pytest.importorskip("duckdb")
+pytest.importorskip("fastapi")
+
 from src.observability.storage.sqlite_client import SQLiteClient, sqlite_session
 
 
-@pytest.fixture
+@pytest_asyncio.fixture
 async def temp_db():
     """Create temporary database for testing"""
     with tempfile.TemporaryDirectory() as tmpdir:
