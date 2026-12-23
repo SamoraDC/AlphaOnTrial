@@ -22,7 +22,7 @@ from src.research import evaluate, papers, simulator
 ROOT = Path(__file__).resolve().parents[2]
 SERIES_TOLERANCE = 1e-9  # returns and weights
 STATISTIC_TOLERANCE = 1e-6  # relative or absolute
-INTERVAL_TOLERANCE = 0.06  # bootstrap intervals agree only within simulation error
+INTERVAL_TOLERANCE = 0.06  # share of the interval's width: two bootstraps differ by simulation error
 RESULT_FILES = ("papers_in_sample", "papers", "strategies_in_sample", "strategies")
 # Text the binary copies from the protocol; the conventions do not list these fields.
 DESCRIPTIVE = {"family", "citation", "rule", "unit", "published", "published_t", "construction", "source",
@@ -45,9 +45,10 @@ def walk(theirs: Any, mine: Any, path: str, tolerance: float) -> Iterator[Gap]:
     """One gap per leaf; numbers are scaled by max(1, |a|, |b|)."""
     if isinstance(mine, float) and math.isnan(mine):
         mine = None  # the binary writes a number that is not one as null
-    if "sharpe_interval" in path:
-        tolerance = INTERVAL_TOLERANCE
-    if isinstance(mine, dict) and isinstance(theirs, dict):
+    if path.endswith("sharpe_interval"):
+        width = mine[1] - mine[0]
+        yield from (Gap(f"{path}[{i}]", abs(theirs[i] - mine[i]) / width, INTERVAL_TOLERANCE) for i in (0, 1))
+    elif isinstance(mine, dict) and isinstance(theirs, dict):
         for key in sorted(set(mine) ^ set(theirs)):
             yield Gap(f"{path}.{key} (on one side only)", math.inf, tolerance)
         for key in mine:
@@ -67,10 +68,7 @@ def walk(theirs: Any, mine: Any, path: str, tolerance: float) -> Iterator[Gap]:
         same = type(theirs) is type(mine) and theirs == mine
         yield Gap(path, 0.0 if same else math.inf, 0.0)
     elif isinstance(mine, float) and isinstance(theirs, float):
-        size = abs(theirs - mine)
-        if tolerance != INTERVAL_TOLERANCE:
-            size /= max(1.0, abs(theirs), abs(mine))
-        yield Gap(path, size, tolerance)
+        yield Gap(path, abs(theirs - mine) / max(1.0, abs(theirs), abs(mine)), tolerance)
     else:
         yield Gap(f"{path} (shape)", math.inf, tolerance)
 
