@@ -230,6 +230,8 @@ countries = [                                                               # th
   "EWA", "EWC", "EWD", "EWG", "EWH", "EWI", "EWJ", "EWK", "EWL",
   "EWM", "EWN", "EWO", "EWP", "EWQ", "EWS", "EWU", "EWW",
 ]
+commodities = ["GLD", "SLV", "USO", "DBC", "DBA", "DBB", "UNG"]             # cost groups
+currencies = ["FXE", "FXB", "FXY", "FXA", "FXC", "FXF"]
 max_gross_exposure = 2.0               # Regulation T overnight limit
 
 [[strategy]]
@@ -354,6 +356,14 @@ weights = { SPY = 0.6, IEF = 0.4 }
 # A paper "survives" if its post-sample estimate is positive with a Holm-adjusted
 # one-sided p-value below the significance level.
 # A strategy is "approved" only if, net of costs, its hypothesis holds with a
-# Holm-adjusted one-sided p-value below the significance level AND its deflated
-# Sharpe ratio (or that of its excess over the benchmark) is above 0.95.
+# Holm-adjusted one-sided p-value below the significance level AND the deflated
+# Sharpe ratio of its test series is above the minimum. The test series is:
+#   mean_excess_positive    return minus T-bill
+#   mean_above_benchmark    return minus benchmark return
+#   sharpe_above_benchmark  excess return / its volatility minus benchmark excess
+#                           return / its volatility (mean = difference in Sharpe)
+# The number of trials is the number of strategies in this file.
+#
+# Amendment 1 (before any result was computed): spelled out the test series and
+# listed the cost groups explicitly.
 deflated_sharpe_minimum = 0.95
