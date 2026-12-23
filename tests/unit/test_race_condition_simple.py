@@ -8,6 +8,11 @@ multiple signals occur in the same bar.
 import pytest
 from decimal import Decimal
 
+pytest.skip(
+    "Tests a mock defined in this file, no project code; "
+    "PortfolioHandler reservations are tested in test_race_condition.py and test_reserved_cash.py",
+    allow_module_level=True)
+
 
 class MockPortfolioHandler:
     """Mock portfolio handler to test reserved cash logic."""
