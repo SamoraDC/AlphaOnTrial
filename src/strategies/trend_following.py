@@ -58,8 +58,7 @@ class TrendFollowingStrategy(Strategy):
         parameters: Optional[Dict[str, Any]] = None
     ):
         """Initialize Trend Following strategy"""
-        params = parameters or {}
-        params.update({
+        params = self._merge_parameters({
             'ema_fast': ema_fast,
             'ema_medium': ema_medium,
             'ema_slow': ema_slow,
@@ -71,7 +70,7 @@ class TrendFollowingStrategy(Strategy):
             'min_holding_period': min_holding_period,
             'use_trailing_stop': use_trailing_stop,
             'trailing_stop_pct': trailing_stop_pct,
-        })
+        }, parameters)
 
         super().__init__(name="TrendFollowing", parameters=params)
 
@@ -114,6 +113,10 @@ class TrendFollowingStrategy(Strategy):
         df['adx'] = df['dx'].rolling(window=period).mean()
 
         return df
+
+    def generate_signals_for_symbol(self, symbol: str, data: pd.DataFrame) -> list[Signal]:
+        """Signals for the last bar of a symbol's history (backtest engine entry point)."""
+        return self._signals_for_latest_bar(symbol, data)
 
     def generate_signals(self, data: pd.DataFrame, latest_only: bool = True) -> list[Signal]:
         """Generate trend following signals
@@ -183,7 +186,7 @@ class TrendFollowingStrategy(Strategy):
                         lowest_price = min(lowest_price, current_price)
                         self.active_positions[symbol]['lowest_price'] = lowest_price
 
-                bars_held = i - data.index.get_loc(entry_time)
+                bars_held = self._bars_held(data, i, entry_time)
 
                 # Calculate P&L
                 if position_type == 'long':
