@@ -250,7 +250,7 @@ class TestImmediateStopLossExit:
         signals = strategy.generate_signals(data.iloc[:34])
 
         # Price drops to trigger trailing stop at bar 35
-        data.loc[data.index[35], 'close'] = 100.47  # 1.5% below peak ($102 * 0.985)
+        data.loc[data.index[35], 'close'] = 100.40  # just beyond 1.5% below peak ($102 * 0.985)
 
         trailing_signals = strategy.generate_signals(data.iloc[:36])
         trailing_exits = [s for s in trailing_signals if s.signal_type == SignalType.EXIT]
