@@ -640,6 +640,7 @@ dependencies = [
  "serde_test",
  "thiserror 1.0.69",
  "tokio",
+ "tower",
  "tracing",
 ]
 
@@ -874,9 +875,11 @@ dependencies = [
  "r2d2",
  "serde",
  "serde_json",
+ "tempfile",
  "thiserror 1.0.69",
  "tokio",
  "tracing",
+ "tracing-subscriber",
 ]
 
 [[package]]
