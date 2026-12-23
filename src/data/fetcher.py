@@ -3,7 +3,7 @@ Data fetching module for retrieving market data
 """
 
 from typing import List, Optional
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 import pandas as pd
 from alpaca.data.timeframe import TimeFrame
 from loguru import logger
@@ -67,7 +67,8 @@ class DataFetcher:
         self,
         symbol: str,
         days: int = 365,
-        timeframe: TimeFrame = TimeFrame.Day
+        timeframe: TimeFrame = TimeFrame.Day,
+        end: Optional[datetime] = None
     ) -> pd.DataFrame:
         """
         Fetch last N days of data
@@ -76,11 +77,13 @@ class DataFetcher:
             symbol: Stock symbol
             days: Number of days to fetch
             timeframe: Data timeframe
+            end: End of the window. Pass it for reproducible requests; the
+                default is the current time.
 
         Returns:
             DataFrame with historical data
         """
-        end = datetime.now()
+        end = end or datetime.now(timezone.utc)
         start = end - timedelta(days=days)
 
         return self.client.get_historical_bars(
@@ -101,7 +104,7 @@ class DataFetcher:
             Latest close price or None
         """
         try:
-            df = self.fetch_last_n_days(symbol, days=1)
+            df = self.fetch_last_n_days(symbol, days=7)
             if not df.empty:
                 return float(df.iloc[-1]['close'])
             return None
