@@ -154,6 +154,9 @@ def test_agrees_with_rust(tmp_path: Path):
     panels = Path(os.environ["RESEARCH_PANELS"]).resolve()
     (tmp_path / "data" / "research").mkdir(parents=True)
     (tmp_path / "data" / "research" / "panels").symlink_to(panels)
+    # The binary checks the panels against the manifest written next to them.
+    manifest = panels.parent / "manifest.json"
+    (tmp_path / "data" / "research" / "manifest.json").symlink_to(manifest)
     (tmp_path / "config").symlink_to(ROOT / "config")
     series = tmp_path / "series.json"
     binary = Path(os.environ["QUANT_BIN"]).resolve()
