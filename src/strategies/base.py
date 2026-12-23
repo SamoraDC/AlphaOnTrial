@@ -153,6 +153,56 @@ class Strategy(ABC):
 
         return True
 
+    @staticmethod
+    def _merge_parameters(
+        defaults: Dict[str, Any], overrides: Optional[Dict[str, Any]]
+    ) -> Dict[str, Any]:
+        """
+        Merge a ``parameters`` dict over the constructor arguments.
+
+        Raises:
+            ValueError: If it names a parameter the strategy does not have
+        """
+        unknown = set(overrides or {}) - set(defaults)
+        if unknown:
+            raise ValueError(f"Unknown strategy parameters: {sorted(unknown)}")
+        return {**defaults, **(overrides or {})}
+
+    def _signals_for_latest_bar(self, symbol: str, data: pd.DataFrame) -> list[Signal]:
+        """Run generate_signals on history ending at the decision bar, keep that bar's signals."""
+        data = data.copy()
+        data.attrs['symbol'] = symbol
+        if data.empty:
+            return []
+        return [s for s in self.generate_signals(data) if s.timestamp == data.index[-1]]
+
+    def sync_position(
+        self, symbol: str, quantity: int, average_price: Optional[float], entry_time: Any
+    ) -> None:
+        """
+        Align the strategy's own bookkeeping with what was actually filled.
+
+        Strategies record an entry when they signal it, at the signal close. The
+        order fills later, at another price, or not at all.
+        """
+        tracked = getattr(self, 'active_positions', None)
+        if not tracked or symbol not in tracked:
+            return
+        side = 'long' if quantity > 0 else 'short'
+        if quantity == 0 or tracked[symbol].get('type') != side:
+            del tracked[symbol]
+        else:
+            if tracked[symbol].get('entry_time') != entry_time:
+                tracked[symbol].update(
+                    entry_time=entry_time,
+                    highest_price=average_price, lowest_price=average_price)
+            tracked[symbol]['entry_price'] = average_price
+
+    @staticmethod
+    def _bars_held(data: pd.DataFrame, i: int, entry_time: Any) -> int:
+        """Bars from the entry bar to bar i; safe if the entry precedes the data."""
+        return i - int(data.index.searchsorted(entry_time))
+
     def get_parameter(self, key: str, default: Any = None) -> Any:
         """
         Get strategy parameter with default fallback
