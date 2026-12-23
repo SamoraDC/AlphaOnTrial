@@ -1,9 +1,10 @@
 """
-Compare the independent Python implementation with the Rust series.
+Compare the independent Python implementation with the files of the Rust binary.
 
-    python -m src.research.compare SERIES.json [--panels DIR] [--protocol FILE]
+    python -m src.research.compare results FOLDER [--rounds-papers R] [--rounds-strategies R]
+    python -m src.research.compare series SERIES.json
 
-Only absolute differences are ever printed: the series hold sealed results.
+Only differences are ever printed, never a value: the files hold sealed results.
 """
 
 import argparse
@@ -12,163 +13,165 @@ import math
 import sys
 import tomllib
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, Iterator, List, NamedTuple, Optional, Tuple
 
 import numpy as np
 
-from src.research import papers, simulator, strategies
+from src.research import evaluate, papers, simulator
 
 ROOT = Path(__file__).resolve().parents[2]
-RETURN_TOLERANCE = 1e-9
-STATISTIC_TOLERANCE = 1e-6
-# Descriptive fields of a paper that are copied from the protocol, not computed.
-DESCRIPTIVE = ("id", "citation", "construction", "family", "published", "published_t", "rule", "source", "unit")
-# Rust name of a series -> (run of the strategy or its benchmark, scenario)
-SERIES = {
-    "gross": ("strategy", "gross"),
-    "net": ("strategy", "net"),
-    "stressed": ("strategy", "stressed"),
-    "benchmark_gross": ("benchmark", "gross"),
-    "benchmark_net": ("benchmark", "net"),
-}
+SERIES_TOLERANCE = 1e-9  # returns and weights
+STATISTIC_TOLERANCE = 1e-6  # relative or absolute
+INTERVAL_TOLERANCE = 0.06  # bootstrap intervals agree only within simulation error
+RESULT_FILES = ("papers_in_sample", "papers", "strategies_in_sample", "strategies")
+# Text the binary copies from the protocol; the conventions do not list these fields.
+DESCRIPTIVE = {"family", "citation", "rule", "unit", "published", "published_t", "construction", "source",
+               "cost_is_assumption", "hypothesis", "benchmark"}
+RUNS = {"gross": "gross", "net": "net", "stressed": "stressed", "expensive_borrow": "expensive_borrow"}
+BENCHMARK_RUNS = {"benchmark_gross": "gross", "benchmark_net": "net"}
 
 
-def run_etf(protocol: Dict, panels: Path) -> Dict[str, Dict[str, Any]]:
-    """Every strategy and its benchmark in the shape of the Rust output."""
-    market = simulator.load_market(panels)
-    costs = {s: simulator.build_costs(protocol, market.symbols, s) for s in simulator.SCENARIOS}
-    decisions = strategies.strategy_decisions(protocol, market)
-    benchmarks = strategies.benchmark_decisions(protocol, market)
-    dates = [str(d.date()) for d in market.dates]
-    out: Dict[str, Dict[str, Any]] = {}
-    for spec in protocol["strategy"]:
-        name = spec["id"]
-        entry: Dict[str, Any] = {"dates": dates}
-        for series, (side, scenario) in SERIES.items():
-            chosen = decisions[name] if side == "strategy" else benchmarks.get(spec.get("benchmark"))
-            if chosen is None:
-                entry[series] = None
-                continue
-            run = simulator.simulate(market, chosen, costs[scenario])
-            entry[series] = run.returns
-            if series == "net":
-                entry["start"] = run.first_fill
-        entry["decisions"] = [(dates[t], w) for t, w in sorted(decisions[name].items())]
-        out[name] = entry
+class Gap(NamedTuple):
+    path: str
+    size: float  # inf when the two cannot be subtracted
+    tolerance: float
+
+    @property
+    def failed(self) -> bool:
+        return not self.size <= self.tolerance
+
+
+def walk(theirs: Any, mine: Any, path: str, tolerance: float) -> Iterator[Gap]:
+    """One gap per leaf; numbers are scaled by max(1, |a|, |b|)."""
+    if isinstance(mine, float) and math.isnan(mine):
+        mine = None  # the binary writes a number that is not one as null
+    if "sharpe_interval" in path:
+        tolerance = INTERVAL_TOLERANCE
+    if isinstance(mine, dict) and isinstance(theirs, dict):
+        for key in sorted(set(mine) ^ set(theirs)):
+            yield Gap(f"{path}.{key} (on one side only)", math.inf, tolerance)
+        for key in mine:
+            if key in theirs:
+                yield from walk(theirs[key], mine[key], f"{path}.{key}", tolerance)
+    elif isinstance(mine, (list, np.ndarray)) and isinstance(theirs, list):
+        if len(mine) != len(theirs):
+            yield Gap(f"{path} (length)", math.inf, tolerance)
+            return
+        for i, (a, b) in enumerate(zip(theirs, mine)):
+            label = b["id"] if isinstance(b, dict) and "id" in b else i
+            yield from walk(a, b, f"{path}[{label}]", tolerance)
+    elif mine is None or theirs is None:
+        yield Gap(path, 0.0 if mine is theirs else math.inf, tolerance)
+    elif isinstance(mine, (str, bool, int, np.integer)) or isinstance(theirs, (str, bool, int)):
+        # Text, truth values and counts must be identical.
+        same = type(theirs) is type(mine) and theirs == mine
+        yield Gap(path, 0.0 if same else math.inf, 0.0)
+    elif isinstance(mine, float) and isinstance(theirs, float):
+        size = abs(theirs - mine)
+        if tolerance != INTERVAL_TOLERANCE:
+            size /= max(1.0, abs(theirs), abs(mine))
+        yield Gap(path, size, tolerance)
+    else:
+        yield Gap(f"{path} (shape)", math.inf, tolerance)
+
+
+def report(label: str, gaps: List[Gap], shown: int = 12) -> bool:
+    """Print the largest difference of one file and every failing path."""
+    exact = max((g.size for g in gaps if g.tolerance != INTERVAL_TOLERANCE), default=math.inf)
+    random = [g.size for g in gaps if g.tolerance == INTERVAL_TOLERANCE]
+    failed = [g for g in gaps if g.failed]
+    interval = f"  sharpe_interval {max(random):.3e}" if random else ""
+    print(f"{label:28} largest {exact:.3e}{interval}  {'FAIL' if failed or not gaps else 'ok'}")
+    for gap in failed[:shown]:
+        print(f"    {gap.path}: {gap.size:.3e}")
+    if len(failed) > shown:
+        print(f"    and {len(failed) - shown} more")
+    return bool(gaps) and not failed
+
+
+def simulate_all(protocol: Dict, panels: Path) -> Tuple[simulator.Market, evaluate.Simulations]:
+    market = simulator.load_market(panels, protocol["data"]["etf_end"])
+    return market, evaluate.Simulations(protocol, market)
+
+
+def expected_results(protocol: Dict, panels: Path, names: List[str], rounds_papers: int = 1,
+                     rounds_strategies: int = 1, simulated: Optional[Tuple] = None) -> Dict[str, List[Dict]]:
+    """My own version of the result files that are asked for."""
+    out: Dict[str, List[Dict]] = {}
+    for name in names:
+        final = not name.endswith("_in_sample")
+        if name.startswith("papers"):
+            out[name] = papers.replicate(protocol, panels, final, rounds_papers)
+        else:
+            simulated = simulated or simulate_all(protocol, panels)
+            out[name] = evaluate.evaluate(protocol, *simulated, final, rounds_strategies)
     return out
 
 
-def series_difference(mine: Optional[np.ndarray], theirs: Optional[list]) -> Tuple[float, int]:
-    """Largest absolute difference and its position; inf for any mismatch of shape."""
-    if mine is None and theirs is None:
-        return 0.0, -1
-    if mine is None or theirs is None:
-        return math.inf, -1
-    other = np.array([np.nan if v is None else v for v in theirs], dtype=float)
-    if other.shape != mine.shape:
-        return math.inf, -1
-    gap = np.abs(mine - other)
-    gap[np.isnan(gap)] = math.inf
-    return (float(gap.max()), int(gap.argmax())) if gap.size else (0.0, -1)
+def compare_results(folder: Path, expected: Dict[str, List[Dict]]) -> bool:
+    """Check the files of a results folder against ``expected``."""
+    passed = bool(expected)
+    for name, mine in expected.items():
+        theirs = json.loads((Path(folder) / f"{name}.json").read_text())
+        theirs = [{k: v for k, v in entry.items() if k not in DESCRIPTIVE} for entry in theirs]
+        passed &= report(f"{name}.json", list(walk(theirs, mine, name, STATISTIC_TOLERANCE)))
+    return passed
 
 
-def decision_difference(mine: List, theirs: List) -> Tuple[float, Optional[str]]:
-    a, b = dict(mine), dict(theirs)
-    unmatched = sorted(set(a) ^ set(b))
-    if unmatched:
-        return math.inf, f"{len(unmatched)} decision dates on one side only, first {unmatched[0]}"
-    worst, where = 0.0, None
-    for date, weights in a.items():
-        gap, column = series_difference(weights, b[date])
-        if gap > worst:
-            worst, where = gap, f"{date} column {column}"
-    return worst, where
+def expected_series(protocol: Dict, panels: Path, simulated: Optional[Tuple] = None) -> Dict[str, Any]:
+    """My own version of the file written by ``quant series``."""
+    market, simulations = simulated or simulate_all(protocol, panels)
+    dates = [str(d.date()) for d in market.dates]
+    out: Dict[str, Any] = {"dates": dates}
+    for spec in protocol["strategy"]:
+        name = spec["id"]
+        runs, benchmark = simulations.strategy[name], simulations.benchmark[name]
+        entry = {series: runs[scenario].returns for series, scenario in RUNS.items()}
+        for series, scenario in BENCHMARK_RUNS.items():
+            entry[series] = None if benchmark is None else benchmark[scenario].returns
+        entry["start"] = runs["net"].first_fill
+        entry["decisions"] = [[dates[t], w] for t, w in sorted(simulations.decisions[name].items())]
+        out[name] = entry
+    out["papers"] = {}
+    for paper in papers.build_papers(protocol, panels):
+        out["papers"].update(paper.series)
+    return out
 
 
-def tree_difference(theirs: Any, mine: Any, path: str = "") -> Tuple[float, str]:
-    """Largest difference over every value of the Rust object, matched by name."""
-    if theirs is None or mine is None:
-        both = theirs is None and mine is None
-        # An absent object and an empty one say the same thing.
-        empty = (theirs in (None, {})) and (mine in (None, {}))
-        return (0.0, path) if both or empty else (math.inf, f"{path}: present on one side only")
-    if isinstance(theirs, dict):
-        if not isinstance(mine, dict):
-            return math.inf, f"{path}: not an object here"
-        worst = (0.0, path)
-        for key, value in theirs.items():
-            child = f"{path}.{key}" if path else key
-            if key not in mine:
-                found = (math.inf, f"{child}: not computed here")
-            else:
-                found = tree_difference(value, mine[key], child)
-            if found[0] > worst[0]:
-                worst = found
-        return worst
-    if isinstance(theirs, str) or isinstance(mine, str):
-        return (0.0, path) if theirs == mine else (math.inf, f"{path}: text differs")
-    if isinstance(theirs, list):
-        if not isinstance(mine, list) or len(mine) != len(theirs):
-            return math.inf, f"{path}: length differs"
-        found = [tree_difference(a, b, f"{path}[{i}]") for i, (a, b) in enumerate(zip(theirs, mine))]
-        return max(found, key=lambda f: f[0], default=(0.0, path))
-    if isinstance(mine, (dict, list)):
-        return math.inf, f"{path}: shape differs"
-    gap = abs(float(theirs) - float(mine))
-    return (math.inf, path) if math.isnan(gap) else (gap, path)
-
-
-def compare(rust: Dict, protocol: Dict, panels: Path) -> bool:
-    """Print the differences; True when all are within tolerance."""
-    passed = True
-    etf = run_etf(protocol, panels)
-    ids = {k for k, v in rust.items() if k not in ("dates", "papers")}
-    if ids != set(etf):
-        print(f"strategy ids differ: {sorted(ids ^ set(etf))}")
-        passed = False
-    for name in (n for n in etf if n in ids):
-        mine, theirs = etf[name], rust[name]
-        if rust["dates"] != mine["dates"]:
-            print(f"{name}: session dates differ")
-            passed = False
-            continue
-        for series in SERIES:
-            gap, at = series_difference(mine[series], theirs[series])
-            where = f"  at {mine['dates'][at]}" if gap > RETURN_TOLERANCE and at >= 0 else ""
-            print(f"{name:20} {series:16} {gap:.3e}{where}")
-            passed &= gap <= RETURN_TOLERANCE
-        gap, where = decision_difference(mine["decisions"], theirs["decisions"])
-        note = f"  {where}" if gap > RETURN_TOLERANCE else ""
-        print(f"{name:20} {'decisions':16} {gap:.3e}{note}")
-        passed &= gap <= RETURN_TOLERANCE
-        # The Rust file gives the session number of the first net fill.
-        same_start = mine.get("start") == theirs.get("start")
-        print(f"{name:20} {'start':16} {'same' if same_start else 'DIFFERS'}")
-        passed &= same_start
-
-    results = {r["id"]: r for r in papers.replicate(protocol, panels)}
-    theirs_by_id = {r["id"]: r for r in rust["papers"]}
-    if set(results) != set(theirs_by_id):
-        print(f"paper ids differ: {sorted(set(results) ^ set(theirs_by_id))}")
-        passed = False
-    for name in (n for n in results if n in theirs_by_id):
-        computed = {k: v for k, v in theirs_by_id[name].items() if k not in DESCRIPTIVE}
-        gap, where = tree_difference(computed, results[name])
-        note = f"  {where}" if gap > STATISTIC_TOLERANCE else ""
-        print(f"paper {name:28} {gap:.3e}{note}")
-        passed &= gap <= STATISTIC_TOLERANCE
+def compare_series(file: Path, expected: Dict[str, Any]) -> bool:
+    theirs = json.loads(Path(file).read_text())
+    passed = set(theirs) == set(expected)
+    if not passed:
+        print(f"entries on one side only: {sorted(set(theirs) ^ set(expected))}")
+    for name, mine in expected.items():
+        if name in theirs:
+            passed &= report(f"series {name}", list(walk(theirs[name], mine, name, SERIES_TOLERANCE)))
     return passed
 
 
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[1])
-    parser.add_argument("series", type=Path)
-    parser.add_argument("--panels", type=Path, default=ROOT / "data" / "research" / "panels")
-    parser.add_argument("--protocol", type=Path, default=ROOT / "config" / "research" / "protocol.toml")
+    parser.add_argument("kind", choices=("results", "series"))
+    parser.add_argument("path", type=Path, help="results folder, or series file")
+    parser.add_argument("--panels", type=Path)
+    parser.add_argument("--protocol", type=Path)
+    parser.add_argument("--rounds-papers", type=int, default=1)
+    parser.add_argument("--rounds-strategies", type=int, default=1)
     args = parser.parse_args(argv)
-    protocol = tomllib.loads(args.protocol.read_text())
-    rust = json.loads(args.series.read_text())
-    passed = compare(rust, protocol, args.panels)
+
+    # A results folder is <root>/data/research/results.
+    root = ROOT
+    if args.kind == "results" and (args.path.resolve().parents[2] / "config" / "research").exists():
+        root = args.path.resolve().parents[2]
+    protocol = tomllib.loads((args.protocol or root / "config" / "research" / "protocol.toml").read_text())
+    if args.kind == "results":
+        panels = args.panels or args.path.resolve().parent / "panels"
+        names = [n for n in RESULT_FILES if (args.path / f"{n}.json").exists()]
+        passed = compare_results(args.path, expected_results(
+            protocol, panels, names, args.rounds_papers, args.rounds_strategies))
+    else:
+        panels = args.panels or root / "data" / "research" / "panels"
+        passed = compare_series(args.path, expected_series(protocol, panels))
     print("AGREE" if passed else "DISAGREE")
     return 0 if passed else 1
 
