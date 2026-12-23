@@ -1,0 +1,359 @@
+# Pre-registered research protocol.
+#
+# Written and committed BEFORE any out-of-sample result was computed. Every
+# parameter comes from the cited paper or is an explicit cost assumption; none was
+# chosen by looking at our results. Changing anything here after the final run
+# makes it a new trial: it must be logged in data/research/ledger.jsonl and it
+# raises the multiple-testing hurdle.
+#
+# Two independent implementations (Rust: rust/backtest, Python: src/research)
+# must agree on every number before the out-of-sample run.
+
+version = 1
+
+[data]
+french_end = "2026-10"      # last month used from the Kenneth French library
+etf_end = "2026-11-30"      # last ETF session used
+
+[statistics]
+# Newey-West (Bartlett) lag = floor(4 * (n / 100)^(2/9)); normal p-values, one-sided.
+significance = 0.05         # after Holm correction inside each family
+bootstrap_samples = 5000    # stationary bootstrap (Politis and Romano, 1994)
+bootstrap_block_days = 21
+bootstrap_block_months = 6
+seed = 20261223
+
+# ---------------------------------------------------------------- family 1: papers
+# in_sample is the paper's own sample. "Post-sample" is every later month.
+# construction: "same"     our series follows the paper's own recipe
+#               "similar"  same idea and direction, different breakpoints or data
+#               "different" the published number is not comparable; shown for context
+# source: "paper" the number was read in the paper; "secondary" in a source quoting it.
+# cost_pct_month: average trading cost of the value-weighted version, from Novy-Marx
+# and Velikov (2016), Table 3. It is a 1963-2013 average, so it overstates today's cost.
+
+[[paper]]
+id = "value"
+family = "fundamental"
+citation = "Fama and French (1993), JFE 33"
+rule = "Long high book-to-market, short low book-to-market (HML)"
+in_sample = ["1963-07", "1991-12"]
+long = "hml"
+published_mean_pct = 0.40
+published_t = 2.91
+construction = "same"
+source = "paper"
+cost_pct_month = 0.05
+
+[[paper]]
+id = "earnings_yield"
+family = "fundamental"
+citation = "Basu (1977), JF 32"
+rule = "Long the lowest-P/E quintile, short the highest-P/E quintile, positive earnings"
+in_sample = ["1957-04", "1971-03"]
+long = "high_ep_ew"
+short = "low_ep_ew"
+investable_long = "high_ep_vw"
+investable_short = "low_ep_vw"
+published_mean_pct = 0.56   # (16.3 - 9.6) percent a year / 12
+construction = "similar"
+source = "secondary"
+cost_pct_month = 0.05
+
+[[paper]]
+id = "profitability"
+family = "fundamental"
+citation = "Fama and French (2015), JFE 116"
+rule = "Long robust, short weak operating profitability (RMW)"
+in_sample = ["1963-07", "2013-12"]
+long = "rmw"
+published_mean_pct = 0.25
+published_t = 2.92
+construction = "same"
+source = "paper"
+cost_pct_month = 0.03
+
+[[paper]]
+id = "investment"
+family = "fundamental"
+citation = "Fama and French (2015), JFE 116"
+rule = "Long conservative, short aggressive asset growth (CMA)"
+in_sample = ["1963-07", "2013-12"]
+long = "cma"
+published_mean_pct = 0.33
+published_t = 4.07
+construction = "same"
+source = "paper"
+cost_pct_month = 0.11
+
+[[paper]]
+id = "momentum_deciles"
+family = "momentum"
+citation = "Jegadeesh and Titman (1993), JF 48"
+rule = "Long the winner decile of the past year, short the loser decile"
+in_sample = ["1965-01", "1989-12"]
+long = "winners_ew"
+short = "losers_ew"
+investable_long = "winners_vw"
+investable_short = "losers_vw"
+published_mean_pct = 1.31   # 12-month formation, 3-month holding
+published_t = 3.74
+construction = "similar"
+source = "paper"
+cost_pct_month = 0.65
+
+[[paper]]
+id = "momentum_factor"
+family = "momentum"
+citation = "Carhart (1997), JF 52"
+rule = "Long the top 30 percent, short the bottom 30 percent of past-year returns"
+in_sample = ["1963-07", "1993-12"]
+long = "mom"
+published_mean_pct = 0.82
+published_t = 4.46
+construction = "similar"
+source = "paper"
+cost_pct_month = 0.65
+
+[[paper]]
+id = "long_term_reversal"
+family = "mean_reversion"
+citation = "De Bondt and Thaler (1985), JF 40"
+rule = "Long the losers, short the winners of the past five years, skipping the last one"
+in_sample = ["1933-01", "1980-12"]
+long = "long_term_losers_ew"
+short = "long_term_winners_ew"
+investable_long = "long_term_losers_vw"
+investable_short = "long_term_winners_vw"
+published_mean_pct = 0.68   # 24.6 percent cumulative over 36 months / 36
+published_t = 2.20
+construction = "similar"
+source = "paper"
+
+[[paper]]
+id = "short_term_reversal"
+family = "mean_reversion"
+citation = "Jegadeesh (1990), JF 45"
+rule = "Long last month's losers, short last month's winners"
+in_sample = ["1934-01", "1987-12"]
+long = "last_month_losers_ew"
+short = "last_month_winners_ew"
+investable_long = "last_month_losers_vw"
+investable_short = "last_month_winners_vw"
+published_mean_pct = 2.49   # sorts on a forecast that uses several lags
+construction = "different"
+source = "secondary"
+cost_pct_month = 1.65
+
+[[paper]]
+id = "low_volatility"
+family = "defensive"
+citation = "Ang, Hodrick, Xing and Zhang (2006), JF 61"
+rule = "Long the lowest, short the highest quintile of idiosyncratic volatility"
+in_sample = ["1963-07", "2000-12"]
+long = "low_idio_vol_vw"
+short = "high_idio_vol_vw"
+published_mean_pct = 1.06
+published_t = 3.10
+construction = "similar"
+source = "paper"
+cost_pct_month = 0.52
+
+# Rules computed by our own code on the published portfolios.
+[industry_momentum]
+citation = "Moskowitz and Grinblatt (1999), JF 54"
+rule = "Rank 17 industries on the past 6 months; long the top 3, short the bottom 3; six overlapping monthly cohorts"
+in_sample = ["1963-07", "1995-07"]
+formation_months = 6
+holding_months = 6
+names_per_side = 3
+published_mean_pct = 0.43
+published_t = 4.24
+construction = "similar"    # the paper uses 20 industries
+source = "paper"
+cost_bps_one_way = 10.0     # applied to our own turnover
+
+[volatility_managed]
+citation = "Moreira and Muir (2017), JF 72"
+rule = "Scale next month's market exposure by c / realised variance of this month"
+in_sample = ["1926-08", "2015-12"]
+published_alpha_pct_year = 4.86
+published_se = 1.56
+construction = "same"
+source = "paper"
+# c equalises volatility in the paper's sample and stays fixed afterwards.
+
+[moving_average_timing]
+citation = "Faber (2007), Journal of Wealth Management"
+rule = "Hold the market while its total-return index is above its 10-month average, otherwise T-bills"
+in_sample = ["1927-05", "2005-12"]
+months = 10
+published_sharpe = [0.29, 0.43]        # buy and hold, timing; S&P 500 1900-2005, 4 percent risk-free rate
+published_max_drawdown_pct = [-83.66, -49.98]
+construction = "similar"
+source = "paper"
+
+[turn_of_month]
+citation = "Lakonishok and Smidt (1988), RFS 1"
+rule = "Hold the market on the last session of a month and the first three of the next"
+in_sample = ["1926-07", "1986-12"]
+days_before = 1
+days_after = 3
+published_window_pct = 0.473           # four-day return, Dow Jones price index 1897-1986
+published_month_pct = 0.349            # full month
+construction = "similar"
+source = "secondary"
+
+# ------------------------------------------------- family 2: tradable ETF strategies
+# Decisions use data up to the close of session t and fill at the open of the next
+# session. An ETF with zero volume that day is filled at its next traded open.
+# "gross": no trading cost, all cash earns the T-bill rate (what papers report).
+# "net":   trading costs, borrow fees and retail financing below. Approval uses net.
+
+[costs]
+one_way_bps = { default = 5.0, countries = 10.0, commodities = 10.0, currencies = 10.0, PRF = 10.0 }
+borrow_pct_year = { default = 0.50, countries = 1.00 }
+cash_spread_pct_year = 0.50            # free cash earns T-bill minus this, never below zero
+margin_spread_pct_year = 2.50          # borrowed cash pays T-bill plus this
+short_proceeds_earn_interest = false
+stress_multiplier = 2.0                # sensitivity run: every cost doubled
+
+[universe]
+macro = [
+  "SPY", "IWM", "EFA", "EEM", "VNQ",
+  "IEF", "TLT", "LQD", "TIP", "HYG",
+  "GLD", "SLV", "USO", "DBC", "DBA", "DBB", "UNG",
+  "FXE", "FXB", "FXY", "FXA", "FXC", "FXF",
+]
+sectors = ["XLB", "XLE", "XLF", "XLI", "XLK", "XLP", "XLU", "XLV", "XLY"]   # the nine launched in 1998
+countries = [                                                               # the seventeen launched in 1996
+  "EWA", "EWC", "EWD", "EWG", "EWH", "EWI", "EWJ", "EWK", "EWL",
+  "EWM", "EWN", "EWO", "EWP", "EWQ", "EWS", "EWU", "EWW",
+]
+max_gross_exposure = 2.0               # Regulation T overnight limit
+
+[[strategy]]
+id = "trend"
+kind = "time_series_momentum"
+citation = "Moskowitz, Ooi and Pedersen (2012), JFE 104"
+rule = "Long ETFs with a positive 12-month excess return, short the others, each sized to 40 percent volatility divided by the number of ETFs"
+universe = "macro"
+out_of_sample_from = "2010-01"
+lookback_months = 12
+asset_volatility = 0.40
+volatility_center_of_mass_days = 60
+volatility_window_days = 252
+minimum_assets = 10
+hypothesis = "mean_excess_positive"
+
+[[strategy]]
+id = "sector_momentum"
+kind = "cross_sectional"
+citation = "Moskowitz and Grinblatt (1999), JF 54"
+rule = "Long the 3 sectors with the best past 6 months, short the 3 worst; six overlapping monthly cohorts"
+universe = "sectors"
+out_of_sample_from = "1998-12"
+formation_months = 6
+holding_months = 6
+names_per_side = 3
+direction = "winners"
+hypothesis = "mean_excess_positive"
+
+[[strategy]]
+id = "country_reversal"
+kind = "cross_sectional"
+citation = "De Bondt and Thaler (1985), JF 40, rule applied to country ETFs"
+rule = "Long the 3 countries with the worst past 36 months, short the 3 best; thirty-six overlapping monthly cohorts"
+universe = "countries"
+out_of_sample_from = "1996-03"
+formation_months = 36
+holding_months = 36
+names_per_side = 3
+direction = "losers"
+hypothesis = "mean_excess_positive"
+
+[[strategy]]
+id = "value_minus_growth"
+kind = "fixed_weights"
+citation = "Fama and French (1993), JFE 33"
+rule = "Long the Russell 1000 Value ETF, short the Russell 1000 Growth ETF, rebalanced monthly"
+weights = { IWD = 1.0, IWF = -1.0 }
+out_of_sample_from = "2000-05"
+hypothesis = "mean_excess_positive"
+
+[[strategy]]
+id = "style_mix"
+kind = "average"
+rule = "Equal-weighted average of the four long/short strategies above, traded as one portfolio"
+members = ["trend", "sector_momentum", "country_reversal", "value_minus_growth"]
+out_of_sample_from = "2010-01"
+hypothesis = "mean_excess_positive"
+
+[[strategy]]
+id = "moving_average"
+kind = "moving_average"
+citation = "Faber (2007), Journal of Wealth Management"
+rule = "20 percent in each of 5 asset classes while it is above its 10-month average, otherwise T-bills"
+assets = ["SPY", "EFA", "IEF", "DBC", "VNQ"]
+months = 10
+out_of_sample_from = "2006-01"
+benchmark = "five_assets"
+hypothesis = "sharpe_above_benchmark"
+
+[[strategy]]
+id = "volatility_managed"
+kind = "volatility_managed"
+citation = "Moreira and Muir (2017), JF 72"
+rule = "SPY exposure = average past variance / last month's variance, between 0 and 1.5"
+asset = "SPY"
+minimum_months = 24
+max_exposure = 1.5
+out_of_sample_from = "2016-01"
+benchmark = "spy"
+hypothesis = "sharpe_above_benchmark"
+
+[[strategy]]
+id = "turn_of_month"
+kind = "turn_of_month"
+citation = "Lakonishok and Smidt (1988), RFS 1"
+rule = "Hold SPY from the open of the last session of a month to the open after the third session of the next, otherwise T-bills"
+asset = "SPY"
+days_after = 3
+out_of_sample_from = "1993-02"
+benchmark = "spy"
+hypothesis = "sharpe_above_benchmark"
+
+[[strategy]]
+id = "fundamental_index"
+kind = "fixed_weights"
+citation = "Arnott, Hsu and Moore (2005), FAJ 61"
+rule = "Buy and hold a fundamentally weighted large-cap index instead of a capitalisation-weighted one"
+weights = { PRF = 1.0 }
+out_of_sample_from = "2005-12"
+benchmark = "large_cap"
+hypothesis = "mean_above_benchmark"
+
+[[benchmark]]
+id = "spy"
+weights = { SPY = 1.0 }
+
+[[benchmark]]
+id = "large_cap"
+weights = { IWB = 1.0 }
+
+[[benchmark]]
+id = "five_assets"
+weights = { SPY = 0.2, EFA = 0.2, IEF = 0.2, DBC = 0.2, VNQ = 0.2 }
+
+[[benchmark]]
+id = "sixty_forty"
+weights = { SPY = 0.6, IEF = 0.4 }
+
+# ---------------------------------------------------------------------- decision rule
+[decision]
+# A paper "survives" if its post-sample estimate is positive with a Holm-adjusted
+# one-sided p-value below the significance level.
+# A strategy is "approved" only if, net of costs, its hypothesis holds with a
+# Holm-adjusted one-sided p-value below the significance level AND its deflated
+# Sharpe ratio (or that of its excess over the benchmark) is above 0.95.
+deflated_sharpe_minimum = 0.95
