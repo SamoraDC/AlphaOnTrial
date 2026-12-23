@@ -28,13 +28,16 @@ class SimpleMomentumStrategy(MomentumStrategy):
         position_size: Position sizing as fraction of capital (default: 0.1 = 10%)
     """
 
+    _quiet_defaults = (('rsi_oversold', 35), ('rsi_overbought', 65))
+
     def __init__(
         self,
         symbols: List[str],
         rsi_period: int = 14,
         rsi_oversold: float = 35,
         rsi_overbought: float = 65,
-        position_size: float = 0.1
+        position_size: float = 0.1,
+        **momentum_parameters: Any,
     ):
         """
         Initialize Simple Momentum Strategy
@@ -57,7 +60,8 @@ class SimpleMomentumStrategy(MomentumStrategy):
             ema_fast=12,  # Standard MACD fast period
             ema_slow=26,  # Standard MACD slow period
             macd_signal=9,  # Standard MACD signal period
-            position_size=position_size
+            position_size=position_size,
+            **momentum_parameters,
         )
 
         # Update name to reflect simplified version
@@ -72,24 +76,6 @@ class SimpleMomentumStrategy(MomentumStrategy):
     def get_symbols(self) -> List[str]:
         """Get list of symbols this strategy trades"""
         return self.symbols
-
-    def generate_signals_for_symbol(self, symbol: str, data: pd.DataFrame) -> List[Signal]:
-        """
-        Generate signals for a specific symbol
-
-        Args:
-            symbol: Trading symbol
-            data: OHLCV data for the symbol
-
-        Returns:
-            List of trading signals
-        """
-        # Set symbol metadata in dataframe
-        data = data.copy()
-        data.attrs['symbol'] = symbol
-
-        # Use parent's signal generation logic
-        return self.generate_signals(data)
 
     def calculate_position_size(
         self,
