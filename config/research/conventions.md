@@ -50,7 +50,9 @@ The tradable version, after trading costs (c1 = `cost_bps_one_way` / 10,000):
 - `moving_average_timing`: net timing(t) = timing(t) - |x(t) - x(t-1)| * c1, where x(t) is 1 when holding the market in
   month t, else 0, and 0 before the first month of the series. Same difference of Sharpe ratios, against the market
   without costs.
-- `turn_of_month`: slope - 2 * c1 / (days_before + days_after): each window pays one round trip.
+- `turn_of_month`: slope - 2 * c1 / ((days_before + days_after) * (1 - s)), where s is the mean of the dummy over the
+  window. Holding the market only on the dummy days instead of the fraction s of it on all days earns s * (1 - s) * slope a
+  day more and pays one round trip per window; this is the slope at which the two are equal.
 
 Details reported with each window:
 
@@ -147,24 +149,29 @@ A benchmark is simulated on its own from its first possible month end.
 
 ## Verdicts
 
-Only final runs have verdicts. R = number of distinct final results in the ledger for the same command, this one included
-(1 for the first run). Two results are the same if every test behind the verdicts has the same n and, to seven
-significant digits, the same estimate and t-statistic: `after_sample` and its `tradable` version for papers, `test` for
-strategies. m = number of papers (14) or strategies (9). a = `significance`.
+Only final runs have verdicts. m = number of papers (14) or strategies (9). a = `significance`. K = number of tests in all
+earlier final results in the ledger for the same command that differ from this one and from each other (0 for the first
+run); each result counts its own m. Two results are the same if they use the same `significance` and
+`deflated_sharpe_minimum` and every test behind the verdicts has the same n and, to seven significant digits, the same
+estimate and t-statistic: `after_sample` and its `tradable` version for papers, `test` for strategies. N = m + K.
 
-- Holm p-values: step-down over the m one-sided p-values, times R, capped at 1. A p-value that is not a number counts as 1.
+- Holm p-values: sort the m one-sided p-values; the smallest is multiplied by N, the next by N - 1, and so on; each is at
+  least the one before and at most 1. A p-value that is not a number counts as 1.
 - Papers: `effect_persists` if the Holm p-value of `after_sample` is below a; `survives_costs` if the Holm p-value of
   `tradable_after_sample` is below a. The two families are corrected separately.
 - Strategies: with n sessions and Sharpe ratio S of the test series,
-  deflated Sharpe = F((S - S0) * sqrt(n - 1) / sqrt(V)), S0 = E(m R) / sqrt(n - 1).
-  `approved` if the Holm p-value is below a and the deflated Sharpe is above `deflated_sharpe_minimum`.
+  deflated Sharpe = F((S - S0) * sqrt(n - 1) / sqrt(V)), S0 = E(N) / sqrt(n - 1).
+  `approved` if the Holm p-value is below a, the deflated Sharpe is above `deflated_sharpe_minimum` and the mean net excess
+  return is above 0.
 - `power`: chance of a positive verdict if the effect were real = F(effect / standard error - hurdle), and `power_half`
   the same with half the effect.
   - Papers (`survives_costs`): effect = estimate of `tradable_in_sample`; standard error of `tradable_after_sample`;
-    hurdle = Z(1 - a / (m R)).
-  - Strategies: standard error of `test`; hurdle = the larger of Z(1 - a / (m R)) and E(m R) + Z(`deflated_sharpe_minimum`);
+    hurdle = Z(1 - a / N).
+  - Strategies: standard error of `test`; hurdle = the larger of Z(1 - a / N) and E(N) + Z(`deflated_sharpe_minimum`);
     effect per session from `published_effect` P: P * std(test series) / sqrt(252) for `mean_excess_positive`,
-    P / sqrt(252) for `sharpe_above_benchmark`, P / 100 / 252 for `mean_above_benchmark`. None without `published_effect`.
+    P / sqrt(252) for `sharpe_above_benchmark`, P / 100 / 252 for `mean_above_benchmark`; then minus the costs of the run,
+    (estimate of `gross_test` - estimate of `test`). For `power_half` the published effect is halved, not the costs. None
+    without `published_effect`.
   The effect comes from outside the tested period, so this is not the usual "observed power".
 
 ## Result files (`data/research/results/*.json`)
