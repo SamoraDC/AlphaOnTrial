@@ -11,8 +11,8 @@
 **File**: `/mnt/c/Users/DaviCastroSamora/Documents/SamoraDC/RustAlgorithmTrading/.env`
 
 ```
-ALPACA_API_KEY=REMOVED
-ALPACA_SECRET_KEY=REMOVED
+ALPACA_API_KEY=YOUR_ALPACA_API_KEY
+ALPACA_SECRET_KEY=YOUR_ALPACA_SECRET_KEY
 ```
 
 **Status**: ⚠️ PARTIALLY MITIGATED
