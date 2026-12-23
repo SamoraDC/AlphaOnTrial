@@ -120,8 +120,7 @@ def test_probabilistic_and_deflated_sharpe(sample, rust):
         stats.norm.cdf((sr - 0.01) * np.sqrt(n - 1) / np.sqrt(shape)), rel=1e-9
     )
     assert rust["minimum_track_record"] == pytest.approx(1 + shape * (stats.norm.ppf(0.95) / sr) ** 2, rel=1e-9)
-    sharpes = [np.mean(t) / np.std(t, ddof=1) for t in sample["trials"]]
-    hurdle = rust["expected_maximum_sharpe"] * np.std(sharpes, ddof=1)
+    hurdle = rust["expected_maximum"] / np.sqrt(n - 1)
     assert rust["deflated_sharpe"] == pytest.approx(
         stats.norm.cdf((sr - hurdle) * np.sqrt(n - 1) / np.sqrt(shape)), rel=1e-9
     )
@@ -129,7 +128,19 @@ def test_probabilistic_and_deflated_sharpe(sample, rust):
 
 def test_expected_maximum_is_close_to_simulation(sample, rust):
     draws = np.random.default_rng(0).standard_normal((200_000, len(sample["trials"])))
-    assert rust["expected_maximum_sharpe"] == pytest.approx(draws.max(axis=1).mean(), rel=0.04)
+    assert rust["expected_maximum"] == pytest.approx(draws.max(axis=1).mean(), rel=0.04)
+
+
+def test_the_hurdle_holds_for_worthless_strategies(sample, rust):
+    """Approving the best of N worthless strategies must be rarer than the nominal 5 percent."""
+    trials, sessions = len(sample["trials"]), 1000
+    draws = np.random.default_rng(3).standard_normal((4000, trials, sessions))
+    best = (draws.mean(axis=2) / draws.std(axis=2, ddof=1)).max(axis=1)
+    hurdle = rust["expected_maximum"] / np.sqrt(sessions - 1)
+    deflated = stats.norm.cdf((best - hurdle) * np.sqrt(sessions - 1))
+    expected = 1 - stats.norm.cdf(rust["expected_maximum"] + stats.norm.ppf(0.95)) ** trials
+    assert expected < 0.05
+    assert (deflated > 0.95).mean() == pytest.approx(expected, abs=0.006)
 
 
 def test_bootstrap_interval_matches_arch(sample, rust):
