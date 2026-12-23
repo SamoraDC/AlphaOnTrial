@@ -63,23 +63,6 @@ def verify_mean_reversion_disabled():
     for key, value in volatile_ranging_config.items():
         print(f"  {key:20s}: {value}")
 
-    # Summary
-    print("\n" + "=" * 80)
-    print("WEEK 2 BACKTEST RESULTS (Reason for Disable):")
-    print("=" * 80)
-    print("  Win Rate:         0% (0 wins out of 63 trades)")
-    print("  Annualized Return: -283%")
-    print("  Total Trades:     63 (all losing)")
-    print("  Root Cause:       Enters at BB extremes, market continues trending")
-
-    print("\n" + "=" * 80)
-    print("EXPECTED IMPACT:")
-    print("=" * 80)
-    print("  ✅ Eliminate -283% annualized loss source")
-    print("  ✅ Reduce total trades (remove 63 losing trades)")
-    print("  ✅ Improve overall win rate")
-    print("  ✅ Reduce maximum drawdown")
-
     print("\n" + "=" * 80)
     if all_passed:
         print("✅ VERIFICATION PASSED - Mean reversion strategy successfully disabled")
