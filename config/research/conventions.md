@@ -11,7 +11,7 @@ open, so that two independent implementations can agree on every number. Everyth
 - `etf_overnight.csv`, `etf_intraday.csv`: per ETF, previous close to open (dividends included) and open to close.
   Total return = (1 + overnight)(1 + intraday) - 1. Blank before the ETF's first return, no gaps after.
 - `etf_volume.csv`: a session with volume 0 cannot be traded.
-- `bills_daily.csv`: `rf` = T-bill return earned since the previous session. The first session's value is 0.
+- `bills_daily.csv`: `rf` = T-bill return earned since the previous session. The first session has none; it counts as 0.
 
 The ETF rows are the trading sessions. Rows after `etf_end` are dropped, and the last remaining row must be `etf_end`. A
 session is a *month end* when the next scheduled NYSE session falls in another month. In this data that is the same as
