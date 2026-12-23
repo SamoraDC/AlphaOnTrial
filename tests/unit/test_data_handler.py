@@ -95,15 +95,13 @@ class TestHistoricalDataHandlerInit:
             )
 
     def test_init_nonexistent_data_dir(self, tmp_path):
-        """Test initialization creates missing data directory"""
+        """A missing data directory is an error and is not created"""
         data_dir = tmp_path / "nonexistent"
 
-        handler = HistoricalDataHandler(
-            symbols=['AAPL'],
-            data_dir=data_dir,
-        )
+        with pytest.raises(FileNotFoundError):
+            HistoricalDataHandler(symbols=['AAPL'], data_dir=data_dir)
 
-        assert data_dir.exists()
+        assert not data_dir.exists()
 
     def test_init_invalid_date_types(self, test_data_dir):
         """Test initialization with invalid date types"""
@@ -174,14 +172,9 @@ class TestDataLoading:
         assert len(handler.symbol_data['MSFT']) == 10
 
     def test_load_missing_file(self, test_data_dir):
-        """Test loading non-existent symbol"""
-        handler = HistoricalDataHandler(
-            symbols=['GOOGL'],
-            data_dir=test_data_dir,
-        )
-
-        # Should not raise error, just skip symbol
-        assert 'GOOGL' not in handler.symbol_data
+        """A requested symbol without data must not be silently dropped"""
+        with pytest.raises(FileNotFoundError, match='GOOGL'):
+            HistoricalDataHandler(symbols=['GOOGL'], data_dir=test_data_dir)
 
     def test_load_with_date_filter(self, test_data_dir):
         """Test loading with date range filter"""
