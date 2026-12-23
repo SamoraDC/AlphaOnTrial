@@ -98,20 +98,16 @@ class TestAlpacaDataDownloader:
         assert downloader.csv_dir.exists()
         assert downloader.parquet_dir.exists()
 
-    def test_parse_timeframe_valid(self, downloader):
-        """Test parsing valid timeframe strings"""
-        from alpaca.data.timeframe import TimeFrame
-
-        assert downloader._parse_timeframe('1Day') == TimeFrame.Day
-        assert downloader._parse_timeframe('1Hour') == TimeFrame.Hour
-        assert downloader._parse_timeframe('1Min') == TimeFrame.Minute
+    @pytest.mark.parametrize('text', ['1Min', '5Min', '15Min', '1Hour', '1Day'])
+    def test_parse_timeframe_valid(self, downloader, text):
+        """Each supported string maps to the TimeFrame with the same meaning"""
+        # TimeFrame defines no equality, so compare its string form
+        assert str(downloader._parse_timeframe(text)) == text
 
     def test_parse_timeframe_invalid(self, downloader):
-        """Test parsing invalid timeframe defaults to 1Day"""
-        from alpaca.data.timeframe import TimeFrame
-
-        result = downloader._parse_timeframe('InvalidTimeframe')
-        assert result == TimeFrame.Day
+        """An unknown timeframe must not silently become daily bars"""
+        with pytest.raises(ValueError, match="Unknown timeframe"):
+            downloader._parse_timeframe('InvalidTimeframe')
 
     def test_validate_dataframe_valid(self, downloader):
         """Test validation of valid DataFrame"""
