@@ -39,21 +39,24 @@ def split_windows(index: pd.PeriodIndex, sample: List[str]) -> Dict[str, np.ndar
     return masks
 
 
+def _test(test: inference.Test) -> Dict[str, float]:
+    return {**test.as_dict(), "p_one_sided": inference.p_value(test.t)}
+
+
 def windowed(index: pd.PeriodIndex, sample: List[str], evaluate) -> Dict[str, Optional[Result]]:
     """Apply ``evaluate(mask)`` to every window that exists."""
     out: Dict[str, Optional[Result]] = {"in_sample": None, "before_sample": None, "after_sample": None}
     for name, mask in split_windows(index, sample).items():
         if mask.any():
-            out[name] = evaluate(mask)
+            months = index[mask]
+            out[name] = {"from": str(months.min()), "to": str(months.max()), **evaluate(mask)}
     return out
 
 
 def _mean_window(series: pd.Series) -> Result:
     values = series.to_numpy()
-    return {
-        "test": inference.mean_test(values).scaled(100.0).as_dict(),
-        "details": {"sharpe": inference.sharpe(values, 12.0)},
-    }
+    simple = values.mean() / values.std(ddof=1) * np.sqrt(len(values))
+    return {"test": _test(inference.mean_test(values).scaled(100.0)), "simple_t": float(simple)}
 
 
 def _leg(monthly: pd.DataFrame, long: str, short: Optional[str]) -> pd.Series:
@@ -66,13 +69,15 @@ def portfolio_paper(monthly: pd.DataFrame, spec: Dict) -> Result:
     sample = spec["in_sample"]
     out: Result = {"id": spec["id"], "details": {}}
     out.update(windowed(series.index, sample, lambda m: _mean_window(series[m])))
+    # The investable version is the value-weighted one where the paper names it.
+    traded = _leg(monthly, spec.get("investable_long", spec["long"]),
+                  spec.get("investable_short", spec.get("short")))
+    investable = float(traded[traded.index > pd.Period(sample[1], "M")].mean() * 100.0)
+    out["details"]["value_weighted_after_sample"] = investable
     out["after_sample_net"] = None
     if "cost_pct_month" in spec:
-        traded = _leg(monthly, spec.get("investable_long", spec["long"]),
-                      spec.get("investable_short", spec.get("short")))
-        net = traded - spec["cost_pct_month"] / 100.0
-        after = net[net.index > pd.Period(sample[1], "M")]
-        out["after_sample_net"] = _mean_window(after)
+        out["details"]["cost_pct_month"] = spec["cost_pct_month"]
+        out["after_sample_net"] = investable - spec["cost_pct_month"]
     return out
 
 
@@ -118,15 +123,12 @@ def industry_momentum(industries: pd.DataFrame, spec: Dict) -> Result:
     index = industries.index[~np.isnan(weights[:, 0])]
     series, traded = pd.Series(gross, index), pd.Series(turnover, index)
     net = series - traded * spec["cost_bps_one_way"] / 1e4
-    out: Result = {"id": "industry_momentum", "details": {}}
-
-    def evaluate(mask: np.ndarray) -> Result:
-        window = _mean_window(series[mask])
-        window["details"]["turnover"] = float(traded[mask].mean())
-        return window
-
-    out.update(windowed(index, spec["in_sample"], evaluate))
-    out["after_sample_net"] = _mean_window(net[index > pd.Period(spec["in_sample"][1], "M")])
+    after = index > pd.Period(spec["in_sample"][1], "M")
+    per_month = float(traded[after].mean())  # the months that after_sample_net covers
+    details = {"turnover_per_month": per_month, "cost_pct_month": per_month * spec["cost_bps_one_way"] / 100.0}
+    out: Result = {"id": "industry_momentum", "details": details}
+    out.update(windowed(index, spec["in_sample"], lambda m: _mean_window(series[m])))
+    out["after_sample_net"] = float(net[after].mean() * 100.0)
     return out
 
 
@@ -147,18 +149,19 @@ def volatility_managed(monthly: pd.DataFrame, daily: pd.DataFrame, spec: Dict) -
     sample = frame[(frame.index >= first) & (frame.index <= last)]
     scale = sample["market"].std() / (sample["market"] / sample["variance"]).std()
     managed = scale * frame["market"] / frame["variance"]
+    details: Dict[str, float] = {}
 
     def evaluate(mask: np.ndarray) -> Result:
         y, x = managed[mask].to_numpy(), frame["market"][mask].to_numpy()
-        alpha, beta = inference.regression(y, x)
-        return {
-            "test": alpha.scaled(1200.0).as_dict(),
-            "details": {"beta": beta.estimate, "c": float(scale),
-                        "sharpe_managed": inference.sharpe(y, 12.0), "sharpe_market": inference.sharpe(x, 12.0)},
-        }
+        alpha, _ = inference.regression(y, x)
+        return {"test": _test(alpha.scaled(1200.0)), "simple_t": None}
 
-    out: Result = {"id": "volatility_managed", "details": {"c": float(scale)}, "after_sample_net": None}
+    out: Result = {"id": "volatility_managed_market", "details": details, "after_sample_net": None}
     out.update(windowed(frame.index, spec["in_sample"], evaluate))
+    for name, mask in split_windows(frame.index, spec["in_sample"]).items():
+        if name != "before_sample":
+            details[f"{name}_sharpe_managed"] = inference.sharpe(managed[mask].to_numpy(), 12.0)
+            details[f"{name}_sharpe_market"] = inference.sharpe(frame["market"][mask].to_numpy(), 12.0)
     return out
 
 
@@ -178,20 +181,20 @@ def moving_average_timing(monthly: pd.DataFrame, spec: Dict) -> Result:
     frame, held = frame[valid], signal[valid].astype(bool)
     timing = frame["mkt_rf"].where(held, 0.0)
 
-    def evaluate(mask: np.ndarray) -> Result:
-        x, m, rf = timing[mask].to_numpy(), frame["mkt_rf"][mask].to_numpy(), frame["rf"][mask].to_numpy()
-        return {
-            "test": inference.sharpe_difference(x, m, 12.0).as_dict(),
-            "details": {
-                "sharpe_market": inference.sharpe(m, 12.0), "sharpe_timing": inference.sharpe(x, 12.0),
-                "max_drawdown_market_pct": max_drawdown_pct(m + rf),
-                "max_drawdown_timing_pct": max_drawdown_pct(x + rf),
-                "share_invested": float(held[mask].mean()),
-            },
-        }
+    details: Dict[str, float] = {}
 
-    out: Result = {"id": "moving_average_timing", "details": {}, "after_sample_net": None}
+    def evaluate(mask: np.ndarray) -> Result:
+        x, m = timing[mask].to_numpy(), frame["mkt_rf"][mask].to_numpy()
+        return {"test": _test(inference.sharpe_difference(x, m, 12.0)), "simple_t": None}
+
+    out: Result = {"id": "moving_average_timing", "details": details, "after_sample_net": None}
     out.update(windowed(frame.index, spec["in_sample"], evaluate))
+    for name, mask in split_windows(frame.index, spec["in_sample"]).items():
+        if name != "before_sample":
+            rf = frame["rf"][mask].to_numpy()
+            for label, excess in (("market", frame["mkt_rf"][mask]), ("timing", timing[mask])):
+                details[f"{name}_sharpe_{label}"] = inference.sharpe(excess.to_numpy(), 12.0)
+                details[f"{name}_max_drawdown_pct_{label}"] = max_drawdown_pct(excess.to_numpy() + rf)
     return out
 
 
@@ -204,19 +207,14 @@ def turn_of_month_dummy(dates: pd.DatetimeIndex, days_after: int, days_before: i
     return ((from_start < days_after) | (from_end < days_before)).astype(float)
 
 
-def window_and_month_returns(total: pd.Series, dummy: np.ndarray, days_after: int) -> Tuple[float, float]:
-    """Mean compounded return (percent) of a turn-of-month window and of a month."""
-    month = total.index.to_period("M")
-    growth = pd.Series(np.log1p(total.to_numpy()))
-    by_month = np.expm1(growth.groupby(month.asi8).sum())
-    position = pd.Series(month.asi8).groupby(month.asi8).cumcount().to_numpy()
-    # A window belongs to the month in which it starts: its last session.
-    label = np.where(position < days_after, month.asi8 - 1, month.asi8)
-    inside = dummy.astype(bool)
-    windows = growth[inside].groupby(label[inside])
-    complete = windows.size() == days_after + 1
-    four = np.expm1(windows.sum()[complete])
-    return float(four.mean() * 100.0), float(by_month.mean() * 100.0)
+def window_and_month_returns(total: pd.Series, dummy: np.ndarray, length: int) -> Tuple[float, float]:
+    """
+    Arithmetic window and month returns in percent: ``length`` times the mean
+    day inside the window, and the mean over months of the summed days.
+    """
+    inside = total.to_numpy()[dummy.astype(bool)]
+    by_month = total.groupby(total.index.to_period("M")).sum()
+    return float(inside.mean() * length * 100.0), float(by_month.mean() * 100.0)
 
 
 def turn_of_month(daily: pd.DataFrame, spec: Dict) -> Result:
@@ -224,19 +222,20 @@ def turn_of_month(daily: pd.DataFrame, spec: Dict) -> Result:
     month = daily.index.to_period("M")
     excess = daily["mkt_rf"].to_numpy()
 
+    details: Dict[str, float] = {}
+
     def evaluate(mask: np.ndarray) -> Result:
         _, slope = inference.regression(excess[mask], dummy[mask])
-        total = daily["mkt_rf"][mask] + daily["rf"][mask]
-        four, full = window_and_month_returns(total, dummy[mask], spec["days_after"])
-        return {
-            "test": slope.scaled(100.0).as_dict(),
-            "details": {"window_pct": four, "month_pct": full,
-                        "mean_inside_pct": float(excess[mask][dummy[mask] == 1].mean() * 100.0),
-                        "mean_outside_pct": float(excess[mask][dummy[mask] == 0].mean() * 100.0)},
-        }
+        return {"test": _test(slope.scaled(100.0)), "simple_t": None}
 
-    out: Result = {"id": "turn_of_month", "details": {}, "after_sample_net": None}
+    out: Result = {"id": "turn_of_month_market", "details": details, "after_sample_net": None}
     out.update(windowed(month, spec["in_sample"], evaluate))
+    for name, mask in split_windows(month, spec["in_sample"]).items():
+        if name != "before_sample":
+            total = daily["mkt_rf"][mask] + daily["rf"][mask]
+            four, full = window_and_month_returns(total, dummy[mask], spec["days_before"] + spec["days_after"])
+            details[f"{name}_window_return_pct"] = four
+            details[f"{name}_month_return_pct"] = full
     return out
 
 
@@ -258,4 +257,6 @@ def replicate(protocol: Dict, panels: Path) -> List[Result]:
            for r in results]
     for result, adjusted in zip(results, inference.holm(raw)):
         result["holm_p"] = adjusted
+        positive = result["after_sample"] is not None and result["after_sample"]["test"]["estimate"] > 0
+        result["survives"] = bool(positive and adjusted < protocol["statistics"]["significance"])
     return results
