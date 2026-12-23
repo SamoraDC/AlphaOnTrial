@@ -13,7 +13,7 @@ from typing import Dict, List, Any, Optional
 import pandas as pd
 from loguru import logger
 
-from src.strategies.base import Strategy, Signal
+from src.strategies.base import Strategy, Signal, SignalType
 from src.strategies.momentum_simplified import SimplifiedMomentumStrategy
 from src.strategies.mean_reversion import MeanReversion
 from src.strategies.trend_following import TrendFollowingStrategy
@@ -56,6 +56,10 @@ class StrategyRouter:
             'trend_following': TrendFollowingStrategy(),
         }
 
+        # Strategy that opened each symbol's position; it keeps managing it
+        self.position_owner: Dict[str, str] = {}
+        self.name = "StrategyRouter"
+
         # Track routing decisions
         self.routing_history = {}  # {symbol: [{'timestamp': ..., 'strategy': ..., 'regime': ...}]}
 
@@ -78,7 +82,7 @@ class StrategyRouter:
         if not self.enable_regime_detection or len(data) < 100:
             # Default to momentum if regime detection disabled or insufficient data
             logger.info(f"{symbol}: Using default Momentum strategy (regime detection disabled)")
-            self._record_routing(symbol, 'momentum', MarketRegime.UNKNOWN, 0.0)
+            self._record_routing(symbol, 'momentum', MarketRegime.UNKNOWN, 0.0, self._last_time(data))
             return self.strategies['momentum']
 
         # Detect market regime
@@ -108,7 +112,7 @@ class StrategyRouter:
             )
 
         # Record routing decision
-        self._record_routing(symbol, strategy_name, regime, confidence)
+        self._record_routing(symbol, strategy_name, regime, confidence, self._last_time(data))
 
         return self.strategies[strategy_name]
 
@@ -141,13 +145,10 @@ class StrategyRouter:
             else:
                 strategy = self.select_strategy(symbol, data)
 
-            # Generate signals
-            try:
-                signals = strategy.generate_signals(data)
-                all_signals.extend(signals)
-                logger.info(f"{symbol}: Generated {len(signals)} signals using {strategy.name}")
-            except Exception as e:
-                logger.error(f"{symbol}: Failed to generate signals with {strategy.name}: {e}")
+            # A failing strategy must stop the caller, not be skipped
+            signals = strategy.generate_signals(data)
+            all_signals.extend(signals)
+            logger.info(f"{symbol}: Generated {len(signals)} signals using {strategy.name}")
 
         logger.info(f"Total signals generated: {len(all_signals)} across {len(symbols_data)} symbols")
         return all_signals
@@ -157,14 +158,15 @@ class StrategyRouter:
         symbol: str,
         strategy_name: str,
         regime: MarketRegime,
-        confidence: float
+        confidence: float,
+        timestamp: Any = None,
     ):
         """Record routing decision for analysis"""
         if symbol not in self.routing_history:
             self.routing_history[symbol] = []
 
         self.routing_history[symbol].append({
-            'timestamp': pd.Timestamp.now(),
+            'timestamp': timestamp,
             'strategy': strategy_name,
             'regime': regime.value,
             'confidence': confidence,
@@ -238,6 +240,10 @@ class StrategyRouter:
         logger.info(f"\nAverage Confidence: {summary['avg_confidence']:.2%}")
         logger.info("=" * 80 + "\n")
 
+    @staticmethod
+    def _last_time(data: pd.DataFrame) -> Any:
+        return data.index[-1] if len(data) else None
+
     def generate_signals_per_symbol(
         self,
         symbol: str,
@@ -245,41 +251,55 @@ class StrategyRouter:
         force_strategy: Optional[str] = None
     ) -> List[Signal]:
         """
-        Generate signals for a single symbol (for backtesting compatibility)
+        Generate signals for one symbol at the last bar of its history.
+
+        The strategy is chosen from that history only. While a position opened by
+        one strategy is held, that strategy keeps managing it.
 
         Args:
             symbol: Stock symbol
-            data: Historical price data
+            data: Price history up to the decision bar
             force_strategy: Optional strategy name to force
 
         Returns:
-            List of signals for the symbol
+            List of signals for the last bar
         """
-        logger.info(f"[{symbol}] Generating signals for single symbol backtest")
-
-        # Set symbol attribute
         data = data.copy()
         data.attrs['symbol'] = symbol
-
-        # Select optimal strategy
-        if force_strategy and force_strategy in self.strategies:
-            strategy = self.strategies[force_strategy]
-            logger.info(f"[{symbol}] Using forced strategy: {force_strategy}")
-        else:
-            strategy = self.select_strategy(symbol, data)
-
-        # Generate signals
-        try:
-            signals = strategy.generate_signals(data)
-            logger.info(
-                f"[{symbol}] Generated {len(signals)} signals using {strategy.name} | "
-                f"LONG={sum(1 for s in signals if s.signal_type == SignalType.LONG)}, "
-                f"SHORT={sum(1 for s in signals if s.signal_type == SignalType.SHORT)}, "
-                f"EXIT={sum(1 for s in signals if s.signal_type == SignalType.EXIT)}"
-            )
-            return signals
-        except Exception as e:
-            logger.error(f"[{symbol}] Failed to generate signals with {strategy.name}: {e}")
-            import traceback
-            traceback.print_exc()
+        if data.empty:
             return []
+
+        if force_strategy and force_strategy not in self.strategies:
+            raise ValueError(f"Unknown strategy: {force_strategy}")
+        name = force_strategy or self.position_owner.get(symbol)
+        if name is None:
+            selected = self.select_strategy(symbol, data)
+            name = next(k for k, v in self.strategies.items() if v is selected)
+
+        signals = [s for s in self.strategies[name].generate_signals(data)
+                   if s.timestamp == data.index[-1]]
+        for signal in signals:
+            signal.metadata['strategy'] = name
+            if signal.signal_type in (SignalType.LONG, SignalType.SHORT):
+                self.position_owner[symbol] = name
+        return signals
+
+    def generate_signals_for_symbol(self, symbol: str, data: pd.DataFrame) -> List[Signal]:
+        """Backtest engine entry point."""
+        return self.generate_signals_per_symbol(symbol, data)
+
+    def calculate_position_size(
+        self, signal: Signal, account_value: float, current_position: float = 0.0
+    ) -> float:
+        """Size with the rule of the strategy that produced the signal."""
+        strategy = self.strategies[signal.metadata['strategy']]
+        return strategy.calculate_position_size(signal, account_value, current_position)
+
+    def sync_position(
+        self, symbol: str, quantity: int, average_price: Optional[float], entry_time: Any
+    ) -> None:
+        """Forward actual fills to the strategies and release ownership when flat."""
+        for strategy in self.strategies.values():
+            strategy.sync_position(symbol, quantity, average_price, entry_time)
+        if quantity == 0:
+            self.position_owner.pop(symbol, None)
