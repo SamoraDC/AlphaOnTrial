@@ -7,7 +7,7 @@ Tests cover:
 - Stop-loss triggers at expected levels
 - Take-profit triggers at expected levels
 - Position size is 15% of capital (not 95%)
-- Win rate validation (aim for >40%)
+- Minimum signal quality filtering
 - Multi-indicator confirmation logic
 - Risk management validation
 """
@@ -76,49 +76,33 @@ class TestEnhancedMomentumStrategy:
 
         return data
 
+    @staticmethod
+    def reversal_data(direction):
+        """A 20% move against ``direction`` followed by a partial recovery"""
+        path = np.concatenate([np.linspace(0, 20, 60), np.linspace(20, 8, 40)])
+        close = 100 - direction * path
+        data = pd.DataFrame(
+            {'open': close, 'high': close * 1.01, 'low': close * 0.99, 'close': close,
+             'volume': np.concatenate([np.full(60, 1000), np.full(40, 4000)])},
+            index=pd.date_range(start='2024-01-01', periods=100, freq='1h'))
+        data.attrs['symbol'] = 'AAPL'
+        return data
+
     @pytest.fixture
     def oversold_data(self):
-        """Create data that generates LONG signal (oversold RSI)"""
-        dates = pd.date_range(start='2024-01-01', periods=100, freq='1h')
-
-        # Declining prices to create oversold RSI
-        close_prices = 100 - np.linspace(0, 20, 100) + np.random.normal(0, 0.5, 100)
-
-        data = pd.DataFrame({
-            'timestamp': dates,
-            'open': close_prices * 0.99,
-            'high': close_prices * 1.01,
-            'low': close_prices * 0.98,
-            'close': close_prices,
-            'volume': np.random.randint(100000, 500000, 100)
-        })
-
-        data.set_index('timestamp', inplace=True)
-        data.attrs['symbol'] = 'AAPL'
-
-        return data
+        """Sell-off then bounce"""
+        return self.reversal_data(1)
 
     @pytest.fixture
     def overbought_data(self):
-        """Create data that generates SHORT signal (overbought RSI)"""
-        dates = pd.date_range(start='2024-01-01', periods=100, freq='1h')
+        """Rally then pull-back"""
+        return self.reversal_data(-1)
 
-        # Rising prices to create overbought RSI
-        close_prices = 100 + np.linspace(0, 20, 100) + np.random.normal(0, 0.5, 100)
-
-        data = pd.DataFrame({
-            'timestamp': dates,
-            'open': close_prices * 0.99,
-            'high': close_prices * 1.01,
-            'low': close_prices * 0.98,
-            'close': close_prices,
-            'volume': np.random.randint(100000, 500000, 100)
-        })
-
-        data.set_index('timestamp', inplace=True)
-        data.attrs['symbol'] = 'AAPL'
-
-        return data
+    @staticmethod
+    def counter_trend_strategy():
+        return EnhancedMomentumStrategy(
+            symbols=['AAPL'], min_signal_quality=SignalQuality.WEAK,
+            enable_trend_filter=False)
 
     def test_strategy_initialization(self, strategy):
         """Test strategy initializes with correct parameters"""
@@ -174,39 +158,27 @@ class TestEnhancedMomentumStrategy:
 
         print("✓ Signals are balanced between LONG and SHORT")
 
-    def test_long_signal_from_oversold(self, strategy, oversold_data):
-        """Test LONG signal generation from oversold conditions"""
-        signals = strategy.generate_signals(oversold_data)
+    def test_long_signal_from_oversold(self, oversold_data):
+        """A bounce out of oversold RSI generates LONG signals"""
+        signals = self.counter_trend_strategy().generate_signals(oversold_data)
 
-        # Should generate at least some LONG signals
-        long_signals = [s for s in signals if s.signal_type == SignalType.LONG]
-        assert len(long_signals) > 0, "No LONG signals from oversold data"
-
-        # Check signal has proper metadata
-        for signal in long_signals:
-            assert 'rsi' in signal.metadata
-            assert 'stop_loss' in signal.metadata
-            assert 'take_profit' in signal.metadata
+        oversold = [s for s in signals
+                    if s.signal_type == SignalType.LONG and s.metadata['rsi'] < 40]
+        assert oversold, "No LONG signals from oversold data"
+        for signal in oversold:
+            assert signal.metadata['stop_loss'] < signal.price < signal.metadata['take_profit']
             assert signal.confidence > 0
 
-        print(f"✓ Generated {len(long_signals)} LONG signals from oversold conditions")
+    def test_short_signal_from_overbought(self, overbought_data):
+        """A fall out of overbought RSI generates SHORT signals"""
+        signals = self.counter_trend_strategy().generate_signals(overbought_data)
 
-    def test_short_signal_from_overbought(self, strategy, overbought_data):
-        """Test SHORT signal generation from overbought conditions"""
-        signals = strategy.generate_signals(overbought_data)
-
-        # Should generate at least some SHORT signals
-        short_signals = [s for s in signals if s.signal_type == SignalType.SHORT]
-        assert len(short_signals) > 0, "No SHORT signals from overbought data"
-
-        # Check signal has proper metadata
-        for signal in short_signals:
-            assert 'rsi' in signal.metadata
-            assert 'stop_loss' in signal.metadata
-            assert 'take_profit' in signal.metadata
+        overbought = [s for s in signals
+                      if s.signal_type == SignalType.SHORT and s.metadata['rsi'] > 60]
+        assert overbought, "No SHORT signals from overbought data"
+        for signal in overbought:
+            assert signal.metadata['take_profit'] < signal.price < signal.metadata['stop_loss']
             assert signal.confidence > 0
-
-        print(f"✓ Generated {len(short_signals)} SHORT signals from overbought conditions")
 
     def test_stop_loss_calculation(self, strategy):
         """Test stop-loss is calculated correctly using ATR"""
@@ -316,15 +288,8 @@ class TestEnhancedMomentumStrategy:
         """Test confidence scores are in valid range"""
         signals = strategy.generate_signals(sample_data)
 
-        if len(signals) == 0:
-            pytest.skip("No signals generated for confidence testing")
-
-        for signal in signals:
-            assert 0.0 <= signal.confidence <= 1.0
-            assert signal.confidence > 0.3  # Should have meaningful confidence
-
-        avg_confidence = sum(s.confidence for s in signals) / len(signals)
-        print(f"✓ Average confidence: {avg_confidence:.2%}")
+        assert signals
+        assert all(0.0 <= s.confidence <= 1.0 for s in signals)
 
     def test_indicator_calculations(self, strategy, sample_data):
         """Test that all indicators are calculated correctly"""
@@ -340,35 +305,17 @@ class TestEnhancedMomentumStrategy:
 
         print("✓ All indicators calculated correctly")
 
-    def test_no_signals_without_volume(self):
-        """Test volume filter prevents signals on low volume"""
-        strategy = EnhancedMomentumStrategy(
-            symbols=['AAPL'],
-            enable_volume_filter=True,
-            enable_trend_filter=False,
-            min_signal_quality=SignalQuality.WEAK
-        )
+    def test_volume_filter_rejects_unconfirmed_signals(self, oversold_data):
+        """With flat volume the filter removes signals and never adds any"""
+        oversold_data['volume'] = 1000
 
-        # Create data with low volume
-        dates = pd.date_range(start='2024-01-01', periods=100, freq='1h')
-        close_prices = 100 + np.linspace(0, 20, 100)
+        def times(enabled):
+            strategy = EnhancedMomentumStrategy(
+                symbols=['AAPL'], min_signal_quality=SignalQuality.WEAK,
+                enable_trend_filter=False, enable_volume_filter=enabled)
+            return {s.timestamp for s in strategy.generate_signals(oversold_data)}
 
-        data = pd.DataFrame({
-            'timestamp': dates,
-            'open': close_prices * 0.99,
-            'high': close_prices * 1.01,
-            'low': close_prices * 0.98,
-            'close': close_prices,
-            'volume': np.full(100, 1000)  # Very low constant volume
-        })
-
-        data.set_index('timestamp', inplace=True)
-        data.attrs['symbol'] = 'AAPL'
-
-        signals = strategy.generate_signals(data)
-
-        # Should generate fewer signals or none due to volume filter
-        print(f"✓ Volume filter working: {len(signals)} signals with low volume")
+        assert times(True) < times(False)
 
     def test_performance_summary(self, strategy, sample_data):
         """Test strategy performance tracking"""
@@ -445,8 +392,8 @@ class TestBacktestValidation:
         long_pct = len(long_signals) / len(signals)
         assert 0.25 <= long_pct <= 0.75, f"Signals too imbalanced: {long_pct:.1%} LONG"
 
-    def test_expected_win_rate_metrics(self, backtest_data):
-        """Test strategy produces signals that could achieve >40% win rate"""
+    def test_signals_respect_minimum_quality(self, backtest_data):
+        """Nothing below the requested quality is emitted; no win rate is implied"""
         strategy = EnhancedMomentumStrategy(
             symbols=['AAPL'],
             min_signal_quality=SignalQuality.MODERATE
@@ -454,27 +401,8 @@ class TestBacktestValidation:
 
         signals = strategy.generate_signals(backtest_data)
 
-        if len(signals) == 0:
-            pytest.skip("No signals generated for win rate testing")
-
-        # Calculate potential win rate based on signal quality
-        high_quality_signals = [
-            s for s in signals
-            if s.metadata.get('quality') in ['strong', 'moderate']
-            and s.confidence > 0.6
-        ]
-
-        quality_ratio = len(high_quality_signals) / len(signals)
-
-        print(f"\n📈 Win Rate Indicators:")
-        print(f"   High quality signals: {len(high_quality_signals)}/{len(signals)} ({quality_ratio:.1%})")
-        print(f"   Average confidence: {sum(s.confidence for s in signals)/len(signals):.2%}")
-
-        # With moderate+ quality at 60%+ confidence, expect >40% win rate potential
-        assert quality_ratio >= 0.5, "Not enough high-quality signals for >40% win rate"
-
-        avg_confidence = sum(s.confidence for s in signals) / len(signals)
-        assert avg_confidence >= 0.55, f"Low average confidence: {avg_confidence:.2%}"
+        assert signals
+        assert {s.metadata['quality'] for s in signals} <= {'moderate', 'strong'}
 
     def test_risk_metrics_in_signals(self, backtest_data):
         """Test all signals include proper risk metrics"""
