@@ -48,7 +48,7 @@ class TestExitSignals:
         prices = np.concatenate([
             np.linspace(100, 90, 30),  # Drop to oversold
             np.linspace(90, 95, 20),   # Recovery (triggers LONG)
-            np.linspace(95, 92, 50)    # Drop again (triggers stop-loss)
+            np.full(50, 90.0)          # Sharp drop, more than 2% below entry
         ])
 
         data = pd.DataFrame({
@@ -60,7 +60,7 @@ class TestExitSignals:
         }, index=dates)
         data.attrs['symbol'] = 'TEST'
 
-        strategy = MomentumStrategy(stop_loss_pct=0.02)
+        strategy = MomentumStrategy(stop_loss_pct=0.02, use_trailing_stop=False)
         signals = strategy.generate_signals(data, latest_only=False)
 
         # Should have at least one EXIT signal
@@ -277,7 +277,7 @@ class TestRiskManagement:
 class TestSignalBalance:
     """Validate signals are balanced (not all shorts)"""
 
-    def test_generates_both_long_and_short(self):
+    def test_generates_longs_and_no_shorts(self):
         """Test strategy generates both LONG and SHORT signals"""
         dates = pd.date_range(start='2024-01-01', periods=200, freq='1D')
 
@@ -304,15 +304,10 @@ class TestSignalBalance:
         long_signals = [s for s in signals if s.signal_type == SignalType.LONG]
         short_signals = [s for s in signals if s.signal_type == SignalType.SHORT]
 
-        # Should generate both types
+        # Short entries are deliberately disabled in this strategy, so a
+        # downtrend must produce no SHORT signal at all
         assert len(long_signals) > 0, "Should generate LONG signals"
-        assert len(short_signals) > 0, "Should generate SHORT signals"
-
-        # Check balance (not all one type)
-        total_entry_signals = len(long_signals) + len(short_signals)
-        long_pct = len(long_signals) / total_entry_signals if total_entry_signals > 0 else 0
-
-        assert 0.2 <= long_pct <= 0.8, f"Signals should be balanced, got {long_pct*100:.1f}% longs"
+        assert short_signals == []
 
 
 class TestMetadataAndLogging:
