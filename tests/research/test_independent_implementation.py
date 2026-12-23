@@ -1,11 +1,16 @@
 """
-Tests of the independent Python implementation on small synthetic data.
+Tests of the independent Python implementation: by hand, then against the binary.
 
-The last test compares it with the Rust series and runs only when QUANT_BIN (the
-compiled binary) and RESEARCH_PANELS (the panel folder) are set.
+The comparisons need the compiled binary (``cargo build -p backtest --profile
+research``, or QUANT_BIN) and run on invented data. One more runs the in-sample
+commands on real panels when RESEARCH_PANELS names them.
 """
 
+import copy
+import json
+import math
 import os
+import re
 import subprocess
 import tomllib
 from pathlib import Path
@@ -14,10 +19,19 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from src.research import compare, inference, papers, simulator, strategies
+from src.research import compare, evaluate, inference, papers, simulator, strategies
+from tests.research import synthetic
 
 ROOT = Path(__file__).resolve().parents[2]
 PROTOCOL = tomllib.loads((ROOT / "config" / "research" / "protocol.toml").read_text())
+COSTS = PROTOCOL["costs"]
+SPY_COST = COSTS["one_way_bps"]["default"] / 1e4
+EWA_COST = COSTS["one_way_bps"]["countries"] / 1e4
+EWA_BORROW = COSTS["borrow_pct_year"]["countries"] / 100.0
+CASH_SPREAD = COSTS["cash_spread_pct_year"] / 100.0
+MARGIN_SPREAD = COSTS["margin_spread_pct_year"] / 100.0
+BINARY = Path(os.environ.get("QUANT_BIN", ROOT / "rust" / "target" / "research" / "quant"))
+needs_binary = pytest.mark.skipif(not BINARY.exists(), reason=f"{BINARY} is not built")
 
 
 def make_market(dates, symbols, overnight, intraday, volume=None, rf=None) -> simulator.Market:
@@ -44,20 +58,25 @@ def test_simulator_long_and_short_by_hand():
     costs = simulator.build_costs(PROTOCOL, market.symbols, "net")
     run = simulator.simulate(market, {0: np.array([0.5, -0.5])}, costs)
 
-    cash = 1.0 + 1.0 * (0.001 - 0.005 / 365)
+    cash = 1.0 + 1.0 * (0.001 - CASH_SPREAD / 365)
     long_value, short_value = 0.5 * 1.10, -0.5 * 0.80  # the orders drift overnight
     cash -= long_value + short_value
-    cash -= long_value * 0.0005 + abs(short_value) * 0.0010  # default and country costs
+    traded = long_value + abs(short_value)
+    paid = long_value * SPY_COST + abs(short_value) * EWA_COST
+    cash -= paid
     long_value, short_value = long_value * 1.02, short_value * 1.05
     first = cash + long_value + short_value
 
     years = 2 / 365
     free = cash - abs(short_value)
-    cash += free * (0.002 - 0.005 * years) - abs(short_value) * 0.01 * years
+    cash += free * (0.002 - CASH_SPREAD * years) - abs(short_value) * EWA_BORROW * years
     second = cash + long_value * 1.01 * 0.99 + short_value * 1.03 * 1.02
 
     assert run.first_fill == 1
     np.testing.assert_allclose(run.returns, [0.0, first - 1.0, second / first - 1.0], rtol=0, atol=1e-15)
+    np.testing.assert_allclose(run.turnover, [0.0, traded, 0.0])
+    np.testing.assert_allclose(run.cost, [0.0, paid, 0.0])
+    assert run.exposure[1] == pytest.approx((abs(long_value) + abs(short_value)) / first)
 
 
 def test_simulator_gross_interest_and_waiting_order():
@@ -75,12 +94,27 @@ def test_simulator_gross_interest_and_waiting_order():
     assert run.returns[2] == pytest.approx(final / 1.001 - 1.0, abs=1e-15)
 
 
-def test_borrowed_cash_pays_the_margin_spread_and_stress_doubles_it():
-    costs = simulator.build_costs(PROTOCOL, ["SPY", "EWA"], "stressed")
-    np.testing.assert_allclose(costs.one_way, [0.0010, 0.0020])
-    np.testing.assert_allclose(costs.borrow, [0.01, 0.02])
-    paid = simulator.carry(-0.5, np.zeros(2), 0.001, 1 / 365, costs)
-    assert paid == pytest.approx(-0.5 * (0.001 + 0.05 / 365), abs=1e-18)
+def test_stressed_and_expensive_borrow_scenarios():
+    net, stressed, dear = (simulator.build_costs(PROTOCOL, ["SPY", "EWA"], name)
+                           for name in ("net", "stressed", "expensive_borrow"))
+    times = COSTS["stress_multiplier"]
+    np.testing.assert_allclose(stressed.one_way, times * net.one_way)
+    np.testing.assert_allclose(stressed.borrow, times * net.borrow)
+    floor = COSTS["borrow_stress_pct_year"] / 100.0
+    np.testing.assert_allclose(dear.borrow, np.maximum(net.borrow, floor))
+    np.testing.assert_allclose(dear.one_way, net.one_way)
+    paid = simulator.carry(-0.5, np.zeros(2), 0.001, 1 / 365, stressed)
+    assert paid == pytest.approx(-0.5 * (0.001 + times * MARGIN_SPREAD / 365), abs=1e-18)
+
+
+def test_the_etf_panels_are_cut_at_the_protocol_end(tmp_path):
+    days = pd.to_datetime(["2024-01-02", "2024-01-03", "2024-01-05"])
+    for name in ("etf_overnight", "etf_intraday", "etf_volume", "bills_daily"):
+        column = "rf" if name == "bills_daily" else "SPY"
+        pd.DataFrame({column: [0.0, 0.0, 0.0]}, days).to_csv(tmp_path / f"{name}.csv", index_label="date")
+    assert len(simulator.load_market(tmp_path, "2024-01-03").dates) == 2
+    with pytest.raises(ValueError, match="not a session"):
+        simulator.load_market(tmp_path, "2024-01-04")
 
 
 def test_ranking_ties_favour_the_earlier_column():
@@ -143,23 +177,209 @@ def test_scheduled_calendar_ignores_unscheduled_closures():
         assert pd.Timestamp(day) not in sessions
 
 
-def test_holm_and_newey_west_lag():
-    assert inference.holm([0.04, None, 0.01, 0.03]) == pytest.approx([0.06, None, 0.03, 0.06])
+def test_statistics_by_hand():
+    assert inference.holm([0.04, None, 0.01, 0.03]) == pytest.approx([0.09, 1.0, 0.04, 0.09])
+    assert inference.holm([0.04, float("nan"), 0.01, 0.03], rounds=3) == pytest.approx([0.27, 1.0, 0.12, 0.27])
+    assert inference.holm([0.3, 0.6], rounds=2) == [1.0, 1.0]
     assert inference.newey_west_lag(100) == 4
+    assert inference.normal_quantile(0.95) == pytest.approx(1.6448536269514722, abs=1e-12)
+    assert inference.expected_maximum(9) == pytest.approx(1.5213, abs=1e-3)
+    series = np.array([0.02, -0.01] * 200)  # two points: no skew, kurtosis 1
+    ratio, variance = inference.shape_variance(series)
+    assert variance == pytest.approx(1.0)
+    hurdle = inference.expected_maximum(9) / math.sqrt(399)
+    assert inference.deflated_sharpe(series, 9) == pytest.approx(
+        inference.normal_cdf((ratio - hurdle) * math.sqrt(399)))
+    assert inference.years_needed(series, 0.05) == pytest.approx(
+        (1 + (inference.normal_quantile(0.95) / ratio) ** 2) / 252)
+    assert inference.years_needed(-series, 0.05) is None
+    assert papers.max_drawdown(np.array([-0.1, 0.5, -0.2])) == pytest.approx(-0.2)
 
 
-@pytest.mark.skipif(not (os.environ.get("QUANT_BIN") and os.environ.get("RESEARCH_PANELS")),
-                    reason="set QUANT_BIN and RESEARCH_PANELS to compare with Rust")
-def test_agrees_with_rust(tmp_path: Path):
+def quant(root: Path, *arguments: str) -> None:
+    run = subprocess.run([str(BINARY.resolve()), "--root", str(root), *arguments], capture_output=True, text=True)
+    assert run.returncode == 0, run.stderr
+
+
+def final_runs(root: Path) -> None:
+    for command in ("papers", "strategies"):
+        quant(root, command)
+        quant(root, command, "--final")
+        synthetic.commit(root)
+
+
+def lengthen_short_windows(file: Path) -> None:
+    """
+    Start the later period in 2012 where the in-sample window would be short.
+
+    Two correct bootstraps of 5000 samples differ by about 0.06 at one end of the
+    interval on a window of 252 sessions, which is the whole tolerance.
+    """
+    short = ("trend", "style_mix", "moving_average", "fundamental_index")
+    head, *blocks = file.read_text().split("[[strategy]]")
+    for i, block in enumerate(blocks):
+        if any(f'id = "{name}"' in block for name in short):
+            blocks[i] = re.sub(r'out_of_sample_from = "[0-9-]+"', 'out_of_sample_from = "2012-01"', block, count=1)
+    file.write_text("[[strategy]]".join([head, *blocks]))
+
+
+class Project:
+    """Invented data, the binary's files on it, and my version of them."""
+
+    def __init__(self, root: Path, seed: int, second_round: bool) -> None:
+        self.root = synthetic.create(root, seed)
+        file = self.root / "config" / "research" / "protocol.toml"
+        lengthen_short_windows(file)
+        synthetic.commit(self.root)
+        final_runs(self.root)
+        self.rounds = 1
+        if second_round:  # other estimates from each command, so a second round: the hurdles rise
+            text = file.read_text()
+            text = text.replace("cost_pct_month = 0.04", "cost_pct_month = 0.06", 1)
+            text = text.replace("one_way_bps = { default = 5.0", "one_way_bps = { default = 6.0", 1)
+            # So strict that a small p-value alone does not approve: the two conditions can be told apart.
+            file.write_text(text.replace("deflated_sharpe_minimum = 0.95", "deflated_sharpe_minimum = 0.9999999999999", 1))
+            synthetic.commit(self.root)
+            final_runs(self.root)
+            self.rounds = 2
+        self.protocol = tomllib.loads(file.read_text())
+        self.panels = self.root / "data" / "research" / "panels"
+        self.results = self.root / "data" / "research" / "results"
+        self.simulated = compare.simulate_all(self.protocol, self.panels)
+        self.expected = compare.expected_results(
+            self.protocol, self.panels, list(compare.RESULT_FILES), self.rounds, self.rounds, self.simulated)
+
+
+@pytest.fixture(scope="module")
+def first(tmp_path_factory) -> Project:
+    return Project(tmp_path_factory.mktemp("first"), 11, second_round=True)
+
+
+@pytest.fixture(scope="module")
+def second(tmp_path_factory) -> Project:
+    return Project(tmp_path_factory.mktemp("second"), 23, second_round=False)
+
+
+@needs_binary
+@pytest.mark.parametrize("name", ["first", "second"])
+def test_every_file_agrees_with_the_binary(name, request, tmp_path):
+    project: Project = request.getfixturevalue(name)
+    ledger = (project.root / "data" / "research" / "ledger.jsonl").read_text().splitlines()
+    assert [json.loads(line)["rounds"] for line in ledger[-2:]] == [project.rounds] * 2
+    assert compare.compare_results(project.results, project.expected)
+    file = tmp_path / "series.json"
+    quant(project.root, "series", str(file))
+    assert compare.compare_series(file, compare.expected_series(project.protocol, project.panels, project.simulated))
+
+
+def shifted_month(month: str, by: int) -> str:
+    return str(pd.Period(month, "M") + by)
+
+
+def mutations(project: Project):
+    """Plausible mistakes, one at a time: (name, result file, wrong version)."""
+    protocol, expected = project.protocol, project.expected
+    level = protocol["statistics"]["significance"]
+    minimum = protocol["decision"]["deflated_sharpe_minimum"]
+
+    def edit(file: str, change):
+        wrong = copy.deepcopy(expected[file])
+        change(wrong)
+        return file, wrong
+
+    def from_gross(results):
+        adjusted = inference.holm([r["gross_test"]["p_one_sided"] for r in results], project.rounds)
+        for result, p in zip(results, adjusted):
+            result["verdict"].update(holm_p=p, approved=p < level and result["verdict"]["deflated_sharpe"] > minimum)
+
+    def either(results):
+        for r in results:
+            r["verdict"]["approved"] = (r["verdict"]["holm_p"] < level
+                                        or r["verdict"]["deflated_sharpe"] > minimum)
+
+    def one_family(results):
+        raw = [r["after_sample"][key]["p_one_sided"] for key in ("test", "tradable") for r in results]
+        adjusted = inference.holm(raw, project.rounds)
+        for i, result in enumerate(results):
+            result["verdict"].update(effect_p=adjusted[i], tradable_p=adjusted[len(results) + i])
+
+    def before_costs(results):
+        for r in results:
+            r["verdict"].update(tradable_p=r["verdict"]["effect_p"],
+                                survives_costs=r["verdict"]["effect_persists"])
+
+    def cheap_borrow(results):
+        for r in results:
+            r["expensive_borrow"] = r["net"]
+
+    def one_session_more(results):
+        results[0]["sessions"] += 1
+
+    def wider_interval(results):
+        results[0]["sharpe_interval"][1] += 0.1
+
+    def month_early():
+        changed = copy.deepcopy(protocol)
+        sample = changed["paper"][1]["in_sample"]
+        sample[0] = shifted_month(sample[0], -1)
+        return "papers", papers.replicate(changed, project.panels, True, project.rounds)
+
+    def free_trading():
+        changed = copy.deepcopy(protocol)
+        for spec in changed["paper"]:
+            spec["cost_pct_month"] = 0.0
+        return "papers", papers.replicate(changed, project.panels, True, project.rounds)
+
+    def window_early():
+        changed = copy.deepcopy(protocol)
+        spec = next(s for s in changed["strategy"] if s["id"] == "moving_average")
+        spec["out_of_sample_from"] = shifted_month(spec["out_of_sample_from"], -1)
+        return "strategies", evaluate.evaluate(changed, *project.simulated, True, project.rounds)
+
+    def without_rounds(file: str):
+        if file == "papers":
+            return file, papers.replicate(protocol, project.panels, True, 1)
+        return file, evaluate.evaluate(protocol, *project.simulated, True, 1)
+
+    yield "verdict from the gross run", *edit("strategies", from_gross)
+    yield "OR instead of AND", *edit("strategies", either)
+    yield "one Holm family for both questions", *edit("papers", one_family)
+    yield "cost verdict taken before costs", *edit("papers", before_costs)
+    yield "expensive borrow not applied", *edit("strategies", cheap_borrow)
+    yield "one session too many", *edit("strategies", one_session_more)
+    yield "interval off by 0.1", *edit("strategies", wider_interval)
+    yield "paper sample starts a month early", *month_early()
+    yield "tradable version without cost", *free_trading()
+    yield "strategy window starts a month early", *window_early()
+    yield "paper verdicts without rounds", *without_rounds("papers")
+    yield "strategy verdicts without rounds", *without_rounds("strategies")
+
+
+@needs_binary
+def test_the_comparison_can_fail(first):
+    count = 0
+    for name, file, wrong in mutations(first):
+        assert wrong != first.expected[file], f"{name}: changes nothing"
+        assert not compare.compare_results(first.results, {file: wrong}), f"{name}: not detected"
+        count += 1
+    assert count >= 10
+
+
+@needs_binary
+@pytest.mark.skipif(not os.environ.get("RESEARCH_PANELS"), reason="set RESEARCH_PANELS to use real data")
+def test_real_in_sample_files_agree(tmp_path):
+    """Never --final here: the later results are sealed."""
     panels = Path(os.environ["RESEARCH_PANELS"]).resolve()
-    (tmp_path / "data" / "research").mkdir(parents=True)
-    (tmp_path / "data" / "research" / "panels").symlink_to(panels)
-    # The binary checks the panels against the manifest written next to them.
-    manifest = panels.parent / "manifest.json"
-    (tmp_path / "data" / "research" / "manifest.json").symlink_to(manifest)
+    research = tmp_path / "data" / "research"
+    research.mkdir(parents=True)
+    (research / "panels").symlink_to(panels)
+    (research / "manifest.json").symlink_to(panels.parent / "manifest.json")
     (tmp_path / "config").symlink_to(ROOT / "config")
-    series = tmp_path / "series.json"
-    binary = Path(os.environ["QUANT_BIN"]).resolve()
-    subprocess.run([str(binary), "--root", str(tmp_path), "series", str(series)],
-                   check=True, capture_output=True)
-    assert compare.main([str(series), "--panels", str(panels)]) == 0
+    for command in ("papers", "strategies"):
+        quant(tmp_path, command)
+    quant(tmp_path, "series", str(tmp_path / "series.json"))
+    simulated = compare.simulate_all(PROTOCOL, panels)
+    names = ["papers_in_sample", "strategies_in_sample"]
+    assert compare.compare_results(research / "results",
+                                   compare.expected_results(PROTOCOL, panels, names, simulated=simulated))
+    assert compare.compare_series(tmp_path / "series.json", compare.expected_series(PROTOCOL, panels, simulated))
