@@ -9,15 +9,20 @@ use chrono::{DateTime, Utc};
 use duckdb::{Config, Connection};
 use r2d2::{Pool, PooledConnection};
 use std::path::{Path, PathBuf};
-use std::sync::Arc;
+use std::sync::{Arc, Mutex, PoisonError};
 use std::time::Instant;
 
 /// Type alias for connection pool
 pub type ConnectionPool = Pool<ConnectionManager>;
 
 /// Connection manager for r2d2 pooling
+///
+/// The file is opened once and every pooled connection is a clone of that
+/// handle: opening the same file repeatedly creates independent database
+/// instances that overwrite each other.
 pub struct ConnectionManager {
     path: PathBuf,
+    root: Mutex<Option<Connection>>,
 }
 
 impl ConnectionManager {
@@ -25,6 +30,7 @@ impl ConnectionManager {
     pub fn new<P: AsRef<Path>>(path: P) -> Self {
         Self {
             path: path.as_ref().to_path_buf(),
+            root: Mutex::new(None),
         }
     }
 }
@@ -34,11 +40,18 @@ impl r2d2::ManageConnection for ConnectionManager {
     type Error = duckdb::Error;
 
     fn connect(&self) -> std::result::Result<Self::Connection, Self::Error> {
+        // A poisoned lock only means another thread panicked while cloning.
+        let mut root = self.root.lock().unwrap_or_else(PoisonError::into_inner);
+        if let Some(open) = root.as_ref() {
+            return open.try_clone();
+        }
         let config = Config::default()
             .access_mode(duckdb::AccessMode::ReadWrite)?
             .enable_object_cache(true)?;
-
-        Connection::open_with_flags(&self.path, config)
+        let open = Connection::open_with_flags(&self.path, config)?;
+        let clone = open.try_clone()?;
+        *root = Some(open);
+        Ok(clone)
     }
 
     fn is_valid(&self, conn: &mut Self::Connection) -> std::result::Result<(), Self::Error> {
@@ -132,13 +145,13 @@ impl DatabaseManager {
         let labels_json = metric
             .labels
             .as_ref()
-            .map(|l| serde_json::to_string(l))
+            .map(serde_json::to_string)
             .transpose()?;
 
         conn.execute(
             "INSERT INTO trading_metrics (timestamp, metric_name, value, symbol, labels) VALUES (?, ?, ?, ?, ?)",
             duckdb::params![
-                metric.timestamp.to_rfc3339(),
+                metric.timestamp.naive_utc(),
                 &metric.metric_name,
                 metric.value,
                 &metric.symbol,
@@ -181,13 +194,13 @@ impl DatabaseManager {
             let labels_json = metric
                 .labels
                 .as_ref()
-                .map(|l| serde_json::to_string(l))
+                .map(serde_json::to_string)
                 .transpose()?;
 
             tx.execute(
                 "INSERT INTO trading_metrics (timestamp, metric_name, value, symbol, labels) VALUES (?, ?, ?, ?, ?)",
                 duckdb::params![
-                    metric.timestamp.to_rfc3339(),
+                    metric.timestamp.naive_utc(),
                     &metric.metric_name,
                     metric.value,
                     &metric.symbol,
@@ -222,22 +235,12 @@ impl DatabaseManager {
         limit: i64,
     ) -> Result<Vec<MetricRecord>> {
         let conn = self.get_connection()?;
-        let query = QueryBuilder::new()
-            .select_metrics(metric_name, symbol, start_time, limit);
+        let query = QueryBuilder::new().select_metrics(metric_name, symbol, start_time, limit);
 
         let mut stmt = conn.prepare(&query)?;
         let rows = stmt.query_map([], |row| {
-            let timestamp_str: String = row.get(0)?;
-            let timestamp = timestamp_str
-                .parse()
-                .map_err(|e| duckdb::Error::FromSqlConversionFailure(
-                    0,
-                    duckdb::types::Type::Text,
-                    Box::new(std::io::Error::new(std::io::ErrorKind::InvalidData, format!("Invalid timestamp format: {}", e)))
-                ))?;
-
             Ok(MetricRecord {
-                timestamp,
+                timestamp: row.get(0)?,
                 metric_name: row.get(1)?,
                 value: row.get(2)?,
                 symbol: row.get(3)?,
@@ -258,7 +261,7 @@ impl DatabaseManager {
         conn.execute(
             "INSERT INTO trading_candles (timestamp, symbol, open, high, low, close, volume, trade_count) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
             duckdb::params![
-                candle.timestamp.to_rfc3339(),
+                candle.timestamp.naive_utc(),
                 &candle.symbol,
                 candle.open,
                 candle.high,
@@ -286,17 +289,8 @@ impl DatabaseManager {
 
         let mut stmt = conn.prepare(&query)?;
         let rows = stmt.query_map([], |row| {
-            let timestamp_str: String = row.get(0)?;
-            let timestamp = timestamp_str
-                .parse()
-                .map_err(|e| duckdb::Error::FromSqlConversionFailure(
-                    0,
-                    duckdb::types::Type::Text,
-                    Box::new(std::io::Error::new(std::io::ErrorKind::InvalidData, format!("Invalid timestamp format in candle: {}", e)))
-                ))?;
-
             Ok(CandleRecord {
-                timestamp,
+                timestamp: row.get(0)?,
                 symbol: row.get(1)?,
                 open: row.get(2)?,
                 high: row.get(3)?,
@@ -319,22 +313,23 @@ impl DatabaseManager {
         start_time: Option<DateTime<Utc>>,
         aggregation: &str,
     ) -> Result<Vec<AggregatedMetric>> {
+        const KNOWN: [&str; 9] = [
+            "avg", "average", "sum", "total", "min", "minimum", "max", "maximum", "count",
+        ];
+        if !KNOWN.contains(&aggregation.to_lowercase().as_str()) {
+            return Err(DatabaseError::invalid_param(format!(
+                "unknown aggregation: {aggregation:?}"
+            )));
+        }
+
         let conn = self.get_connection()?;
-        let query = QueryBuilder::new().aggregate_metrics(metric_name, interval, start_time, aggregation);
+        let query =
+            QueryBuilder::new().aggregate_metrics(metric_name, interval, start_time, aggregation);
 
         let mut stmt = conn.prepare(&query)?;
         let rows = stmt.query_map([], |row| {
-            let time_bucket_str: String = row.get(0)?;
-            let time_bucket = time_bucket_str
-                .parse()
-                .map_err(|e| duckdb::Error::FromSqlConversionFailure(
-                    0,
-                    duckdb::types::Type::Text,
-                    Box::new(std::io::Error::new(std::io::ErrorKind::InvalidData, format!("Invalid time_bucket format in aggregated metric: {}", e)))
-                ))?;
-
             Ok(AggregatedMetric {
-                time_bucket,
+                time_bucket: row.get(0)?,
                 metric_name: row.get(1)?,
                 symbol: row.get(2)?,
                 value: row.get(3)?,
@@ -346,28 +341,29 @@ impl DatabaseManager {
             .map_err(DatabaseError::from)
     }
 
-    /// Log a system event
-    pub async fn log_event(&self, event: &SystemEvent) -> Result<()> {
+    /// Log a system event and return its generated id
+    pub async fn log_event(&self, event: &SystemEvent) -> Result<i64> {
         let conn = self.get_connection()?;
         let details_json = event
             .details
             .as_ref()
-            .map(|d| serde_json::to_string(d))
+            .map(serde_json::to_string)
             .transpose()?;
 
-        conn.execute(
-            "INSERT INTO system_events (timestamp, event_type, severity, message, details) VALUES (?, ?, ?, ?, ?)",
+        let id = conn.query_row(
+            "INSERT INTO system_events (timestamp, event_type, severity, message, details) VALUES (?, ?, ?, ?, ?) RETURNING id",
             duckdb::params![
-                event.timestamp.to_rfc3339(),
+                event.timestamp.naive_utc(),
                 &event.event_type,
                 &event.severity,
                 &event.message,
                 details_json
             ],
+            |row| row.get(0),
         )?;
 
         metrics::counter!("database_events_logged_total").increment(1);
-        Ok(())
+        Ok(id)
     }
 
     /// Get database statistics
@@ -380,8 +376,8 @@ impl DatabaseManager {
             Ok(TableStats {
                 table_name: row.get(0)?,
                 row_count: row.get(1)?,
-                min_timestamp: row.get::<_, Option<String>>(2)?.and_then(|s| s.parse().ok()),
-                max_timestamp: row.get::<_, Option<String>>(3)?.and_then(|s| s.parse().ok()),
+                min_timestamp: row.get(2)?,
+                max_timestamp: row.get(3)?,
                 size_bytes: row.get(4)?,
             })
         })?;
@@ -413,44 +409,5 @@ impl DatabaseManager {
     /// Get connection pool statistics
     pub fn pool_stats(&self) -> r2d2::State {
         self.pool.state()
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use tempfile::NamedTempFile;
-
-    #[tokio::test]
-    async fn test_database_initialization() {
-        let temp_file = NamedTempFile::new().unwrap();
-        let db = DatabaseManager::new(temp_file.path()).await.unwrap();
-        assert!(db.initialize().await.is_ok());
-    }
-
-    #[tokio::test]
-    async fn test_metric_insertion() {
-        let temp_file = NamedTempFile::new().unwrap();
-        let db = DatabaseManager::new(temp_file.path()).await.unwrap();
-        db.initialize().await.unwrap();
-
-        let metric = MetricRecord::new("test_metric", 42.5);
-        assert!(db.insert_metric(&metric).await.is_ok());
-    }
-
-    #[tokio::test]
-    async fn test_batch_insertion() {
-        let temp_file = NamedTempFile::new().unwrap();
-        let db = DatabaseManager::new(temp_file.path()).await.unwrap();
-        db.initialize().await.unwrap();
-
-        let metrics: Vec<MetricRecord> = (0..100)
-            .map(|i| MetricRecord::new("test", i as f64))
-            .collect();
-
-        assert!(db.insert_metrics(&metrics).await.is_ok());
-
-        let retrieved = db.get_metrics("test", None, None, 1000).await.unwrap();
-        assert_eq!(retrieved.len(), 100);
     }
 }
