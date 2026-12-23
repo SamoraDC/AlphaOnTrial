@@ -26,7 +26,8 @@ mod error_handling_tests {
             exchange_api_url: "http://insecure-api.example.com".to_string(), // HTTP not HTTPS
             api_key: Some("key".to_string()),
             api_secret: Some("secret".to_string()),
-            paper_trading: false, // Live trading
+            paper_trading: false, // Live trading,
+            max_slippage_bps: 50.0,
             rate_limit_per_second: 10,
             retry_attempts: 3,
             retry_delay_ms: 1000,
@@ -36,7 +37,7 @@ mod error_handling_tests {
         assert!(result.is_err());
 
         if let Err(TradingError::Configuration(msg)) = result {
-            assert!(msg.contains("HTTPS") || msg.contains("https"));
+            assert!(msg.contains("refusing API URL"));
         } else {
             panic!("Expected Configuration error for non-HTTPS URL");
         }
@@ -44,12 +45,13 @@ mod error_handling_tests {
 
     #[tokio::test]
     async fn test_missing_credentials_error() {
-        // Test: Live trading requires API credentials
+        // Test: a live router without opt-in or credentials is refused
         let config = ExecutionConfig {
             exchange_api_url: "https://api.alpaca.markets".to_string(),
             api_key: None, // Missing credentials
             api_secret: None,
-            paper_trading: false, // Live trading
+            paper_trading: false, // Live trading,
+            max_slippage_bps: 50.0,
             rate_limit_per_second: 10,
             retry_attempts: 3,
             retry_delay_ms: 1000,
@@ -59,7 +61,7 @@ mod error_handling_tests {
         assert!(result.is_err());
 
         if let Err(TradingError::Configuration(msg)) = result {
-            assert!(msg.contains("API key") || msg.contains("credentials"));
+            assert!(msg.contains("refusing API URL") || msg.contains("API key"));
         } else {
             panic!("Expected Configuration error for missing credentials");
         }
@@ -73,6 +75,7 @@ mod error_handling_tests {
             api_key: Some("key".to_string()),
             api_secret: Some("secret".to_string()),
             paper_trading: true,
+            max_slippage_bps: 50.0,
             rate_limit_per_second: 0, // Invalid: zero rate limit
             retry_attempts: 3,
             retry_delay_ms: 1000,
@@ -96,6 +99,7 @@ mod error_handling_tests {
             api_key: Some("key".to_string()),
             api_secret: Some("secret".to_string()),
             paper_trading: true,
+            max_slippage_bps: 50.0,
             rate_limit_per_second: 10,
             retry_attempts: 3,
             retry_delay_ms: 1000,
@@ -132,21 +136,21 @@ mod error_handling_tests {
     }
 
     #[tokio::test]
-    async fn test_paper_trading_allows_http() {
-        // Test: Paper trading should allow HTTP (for testing)
+    async fn test_paper_trading_refuses_other_hosts() {
+        // Test: even a dry run accepts only the broker's hosts
         let config = ExecutionConfig {
-            exchange_api_url: "http://localhost:8080".to_string(), // HTTP is OK for paper trading
+            exchange_api_url: "http://localhost:8080".to_string(),
             api_key: Some("test_key".to_string()),
             api_secret: Some("test_secret".to_string()),
             paper_trading: true,
+            max_slippage_bps: 50.0,
             rate_limit_per_second: 10,
             retry_attempts: 3,
             retry_delay_ms: 1000,
         };
 
         let result = OrderRouter::new(config);
-        // Paper trading should allow HTTP for local testing
-        assert!(result.is_ok());
+        assert!(result.is_err());
     }
 
     #[tokio::test]
@@ -172,8 +176,8 @@ mod error_handling_tests {
             side: Side::Bid,
             quantity: Quantity(100.0),
             entry_price: Price(150.0),
-            current_price: Price(145.0),
-            unrealized_pnl: -500.0,
+            current_price: Price(140.0), // beyond the 5% stop
+            unrealized_pnl: -1000.0,
             realized_pnl: 0.0,
             opened_at: Utc::now(),
             updated_at: Utc::now(),
@@ -329,7 +333,8 @@ mod error_handling_tests {
             exchange_api_url: "https://paper-api.alpaca.markets".to_string(),
             api_key: Some("invalid_key_12345".to_string()),
             api_secret: Some("invalid_secret_67890".to_string()),
-            paper_trading: true, // Even in paper trading, we track auth
+            paper_trading: true, // Even in paper trading, we track auth,
+            max_slippage_bps: 50.0,
             rate_limit_per_second: 10,
             retry_attempts: 3,
             retry_delay_ms: 1000,
@@ -349,6 +354,7 @@ mod error_handling_tests {
             api_key: Some("key".to_string()),
             api_secret: Some("secret".to_string()),
             paper_trading: true,
+            max_slippage_bps: 50.0,
             rate_limit_per_second: 2, // Very low limit for testing
             retry_attempts: 3,
             retry_delay_ms: 100,
@@ -382,8 +388,9 @@ mod error_handling_tests {
         }
         let duration = start.elapsed();
 
-        // With rate limit of 2/sec and 5 orders, should take at least 2 seconds
-        assert!(duration.as_secs() >= 2, "Rate limiting should enforce delays");
+        // With rate limit of 2/sec and 5 orders, should take about 1.5 seconds
+        // A burst of 2 passes at once; the other 3 wait 0.5 s each.
+        assert!(duration.as_millis() >= 1400, "Rate limiting should enforce delays");
     }
 
     #[tokio::test]
@@ -394,6 +401,7 @@ mod error_handling_tests {
             api_key: Some("key".to_string()),
             api_secret: Some("secret".to_string()),
             paper_trading: true,
+            max_slippage_bps: 50.0,
             rate_limit_per_second: 10,
             retry_attempts: 3,
             retry_delay_ms: 100,
