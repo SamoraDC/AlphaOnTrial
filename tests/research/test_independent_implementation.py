@@ -179,8 +179,12 @@ def test_scheduled_calendar_ignores_unscheduled_closures():
 
 def test_statistics_by_hand():
     assert inference.holm([0.04, None, 0.01, 0.03]) == pytest.approx([0.09, 1.0, 0.04, 0.09])
-    assert inference.holm([0.04, float("nan"), 0.01, 0.03], rounds=3) == pytest.approx([0.27, 1.0, 0.12, 0.27])
-    assert inference.holm([0.3, 0.6], rounds=2) == [1.0, 1.0]
+    # Five earlier tests: the factors are 9, 8, 7 and 6.
+    assert inference.holm([0.04, float("nan"), 0.01, 0.03], earlier=5) == pytest.approx([0.28, 1.0, 0.09, 0.24])
+    assert inference.holm([0.3, 0.6], earlier=2) == [1.0, 1.0]
+    # Not the old formula, which multiplied the Holm p-values of m tests by the rounds: they differ after the first.
+    assert inference.holm([0.001, 0.002], earlier=2) == pytest.approx([0.004, 0.006])
+    assert [2 * p for p in inference.holm([0.001, 0.002])] == pytest.approx([0.004, 0.004])
     assert inference.newey_west_lag(100) == 4
     assert inference.normal_quantile(0.95) == pytest.approx(1.6448536269514722, abs=1e-12)
     assert inference.expected_maximum(9) == pytest.approx(1.5213, abs=1e-3)
@@ -215,22 +219,25 @@ class Project:
         self.root = synthetic.create(root, seed)
         file = self.root / "config" / "research" / "protocol.toml"
         final_runs(self.root)
-        self.rounds = 1
-        if second_round:  # other estimates from each command, so a second round: the hurdles rise
+        self.earlier = (0, 0)
+        if second_round:  # other estimates and another threshold: a second final result of each command
             text = file.read_text()
             text = text.replace("cost_pct_month = 0.04", "cost_pct_month = 0.06", 1)
             text = text.replace("one_way_bps = { default = 5.0", "one_way_bps = { default = 6.0", 1)
             # So strict that a small p-value alone does not approve: the two conditions can be told apart.
-            file.write_text(text.replace("deflated_sharpe_minimum = 0.95", "deflated_sharpe_minimum = 0.9999999999999", 1))
+            text = text.replace("deflated_sharpe_minimum = 0.95", "deflated_sharpe_minimum = 0.9999999999999", 1)
+            # A strategy that loses money and still beats a benchmark that loses twice as much.
+            text = text.replace("weights = { PRF = 1.0 }", "weights = { IWB = 0.5, PRF = -0.5 }", 1)
+            file.write_text(text.replace("weights = { IWB = 1.0 }", "weights = { IWB = 1.0, PRF = -1.0 }", 1))
             synthetic.commit(self.root)
             final_runs(self.root)
-            self.rounds = 2
+            self.earlier = (14, 9)
         self.protocol = tomllib.loads(file.read_text())
         self.panels = self.root / "data" / "research" / "panels"
         self.results = self.root / "data" / "research" / "results"
         self.simulated = compare.simulate_all(self.protocol, self.panels)
         self.expected = compare.expected_results(
-            self.protocol, self.panels, list(compare.RESULT_FILES), self.rounds, self.rounds, self.simulated)
+            self.protocol, self.panels, list(compare.RESULT_FILES), *self.earlier, self.simulated)
 
 
 @pytest.fixture(scope="module")
@@ -248,8 +255,14 @@ def second(tmp_path_factory) -> Project:
 def test_every_file_agrees_with_the_binary(name, request, tmp_path):
     project: Project = request.getfixturevalue(name)
     ledger = (project.root / "data" / "research" / "ledger.jsonl").read_text().splitlines()
-    assert [json.loads(line)["rounds"] for line in ledger[-2:]] == [project.rounds] * 2
+    entries = [json.loads(line) for line in ledger[-2:]]
+    assert [(e["tests"], e["earlier_tests"]) for e in entries] == list(zip((14, 9), project.earlier))
     assert compare.compare_results(project.results, project.expected)
+    if project.earlier != (0, 0):
+        losing = next(r for r in project.expected["strategies"] if r["id"] == "fundamental_index")
+        verdict, minimum = losing["verdict"], project.protocol["decision"]["deflated_sharpe_minimum"]
+        assert verdict["holm_p"] < 0.05 and verdict["deflated_sharpe"] > minimum
+        assert losing["net"]["annual_excess"] < 0 and not verdict["approved"]
     file = tmp_path / "series.json"
     quant(project.root, "series", str(file))
     assert compare.compare_series(file, compare.expected_series(project.protocol, project.panels, project.simulated))
@@ -257,6 +270,24 @@ def test_every_file_agrees_with_the_binary(name, request, tmp_path):
 
 def shifted_month(month: str, by: int) -> str:
     return str(pd.Period(month, "M") + by)
+
+
+def power_before_costs(project: Project):
+    """The strategies' power with the published effect not reduced by the costs."""
+    level = project.protocol["statistics"]["significance"]
+    minimum = project.protocol["decision"]["deflated_sharpe_minimum"]
+    wrong = copy.deepcopy(project.expected["strategies"])
+    trials = len(wrong) + project.earlier[1]
+    hurdle = max(inference.normal_quantile(1.0 - level / trials),
+                 inference.expected_maximum(trials) + inference.normal_quantile(minimum))
+    for r in wrong:
+        cost = r["gross_test"]["estimate"] - r["test"]["estimate"]
+        for key in ("power", "power_half"):
+            # Only a power strictly inside (0, 1) can be turned back into its ratio.
+            if r["verdict"][key] is not None and 0.0 < r["verdict"][key] < 1.0:
+                ratio = inference.normal_quantile(r["verdict"][key]) + hurdle
+                r["verdict"][key] = inference.normal_cdf(ratio + cost / r["test"]["std_error"] - hurdle)
+    return "strategies", wrong
 
 
 def mutations(project: Project):
@@ -270,10 +301,32 @@ def mutations(project: Project):
         change(wrong)
         return file, wrong
 
+    papers_k, strategies_k = project.earlier
+
+    def passes(result, p: float) -> bool:
+        return p < level and result["verdict"]["deflated_sharpe"] > minimum
+
     def from_gross(results):
-        adjusted = inference.holm([r["gross_test"]["p_one_sided"] for r in results], project.rounds)
+        adjusted = inference.holm([r["gross_test"]["p_one_sided"] for r in results], strategies_k)
         for result, p in zip(results, adjusted):
-            result["verdict"].update(holm_p=p, approved=p < level and result["verdict"]["deflated_sharpe"] > minimum)
+            result["verdict"].update(holm_p=p, approved=passes(result, p) and result["net"]["annual_excess"] > 0)
+
+    def two_conditions(results):
+        for r in results:
+            r["verdict"]["approved"] = passes(r, r["verdict"]["holm_p"])
+
+    def old_holm_papers(results):
+        """Holm over the m tests alone, times the two final results there have been."""
+        for key, name in (("test", "effect_p"), ("tradable", "tradable_p")):
+            adjusted = inference.holm([r["after_sample"][key]["p_one_sided"] for r in results])
+            for r, p in zip(results, adjusted):
+                r["verdict"][name] = min(1.0, 2.0 * p)
+
+    def old_turn_of_month_cost(results):
+        spec = protocol["turn_of_month"]
+        cost = 200.0 * spec["cost_bps_one_way"] / 1e4 / (spec["days_before"] + spec["days_after"])
+        window = results[-1]["after_sample"]
+        window["tradable"]["estimate"] = window["test"]["estimate"] - cost
 
     def either(results):
         for r in results:
@@ -282,7 +335,7 @@ def mutations(project: Project):
 
     def one_family(results):
         raw = [r["after_sample"][key]["p_one_sided"] for key in ("test", "tradable") for r in results]
-        adjusted = inference.holm(raw, project.rounds)
+        adjusted = inference.holm(raw, papers_k)
         for i, result in enumerate(results):
             result["verdict"].update(effect_p=adjusted[i], tradable_p=adjusted[len(results) + i])
 
@@ -305,24 +358,24 @@ def mutations(project: Project):
         changed = copy.deepcopy(protocol)
         sample = changed["paper"][1]["in_sample"]
         sample[0] = shifted_month(sample[0], -1)
-        return "papers", papers.replicate(changed, project.panels, True, project.rounds)
+        return "papers", papers.replicate(changed, project.panels, True, papers_k)
 
     def free_trading():
         changed = copy.deepcopy(protocol)
         for spec in changed["paper"]:
             spec["cost_pct_month"] = 0.0
-        return "papers", papers.replicate(changed, project.panels, True, project.rounds)
+        return "papers", papers.replicate(changed, project.panels, True, papers_k)
 
     def window_early():
         changed = copy.deepcopy(protocol)
         spec = next(s for s in changed["strategy"] if s["id"] == "moving_average")
         spec["out_of_sample_from"] = shifted_month(spec["out_of_sample_from"], -1)
-        return "strategies", evaluate.evaluate(changed, *project.simulated, True, project.rounds)
+        return "strategies", evaluate.evaluate(changed, *project.simulated, True, strategies_k)
 
-    def without_rounds(file: str):
+    def forgetting_earlier_tests(file: str):
         if file == "papers":
-            return file, papers.replicate(protocol, project.panels, True, 1)
-        return file, evaluate.evaluate(protocol, *project.simulated, True, 1)
+            return file, papers.replicate(protocol, project.panels, True, 0)
+        return file, evaluate.evaluate(protocol, *project.simulated, True, 0)
 
     yield "verdict from the gross run", *edit("strategies", from_gross)
     yield "OR instead of AND", *edit("strategies", either)
@@ -334,18 +387,22 @@ def mutations(project: Project):
     yield "paper sample starts a month early", *month_early()
     yield "tradable version without cost", *free_trading()
     yield "strategy window starts a month early", *window_early()
-    yield "paper verdicts without rounds", *without_rounds("papers")
-    yield "strategy verdicts without rounds", *without_rounds("strategies")
+    yield "paper verdicts without earlier tests", *forgetting_earlier_tests("papers")
+    yield "strategy verdicts without earlier tests", *forgetting_earlier_tests("strategies")
+    yield "approval without a positive return", *edit("strategies", two_conditions)
+    yield "old Holm for papers", *edit("papers", old_holm_papers)
+    yield "old turn-of-month cost", *edit("papers", old_turn_of_month_cost)
 
 
 @needs_binary
-def test_the_comparison_can_fail(first):
-    count = 0
-    for name, file, wrong in mutations(first):
-        assert wrong != first.expected[file], f"{name}: changes nothing"
-        assert not compare.compare_results(first.results, {file: wrong}), f"{name}: not detected"
-        count += 1
-    assert count >= 10
+def test_the_comparison_can_fail(first, second):
+    cases = [(first, *case) for case in mutations(first)]
+    # Under the first project's extreme threshold every power is too close to 0 to tell apart.
+    cases.append((second, "power before costs", *power_before_costs(second)))
+    for project, name, file, wrong in cases:
+        assert wrong != project.expected[file], f"{name}: changes nothing"
+        assert not compare.compare_results(project.results, {file: wrong}), f"{name}: not detected"
+    assert len(cases) >= 10
 
 
 @needs_binary
