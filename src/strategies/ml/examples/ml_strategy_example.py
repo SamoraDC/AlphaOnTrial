@@ -22,7 +22,9 @@ sys.path.append(str(Path(__file__).parent.parent.parent.parent))
 from src.strategies.ml.features.feature_engineering import FeatureEngineer, FeatureConfig
 from src.strategies.ml.models.price_predictor import PricePredictor
 from src.strategies.ml.models.trend_classifier import TrendClassifier
-from src.strategies.ml.validation.model_validator import ModelValidator
+from sklearn.preprocessing import StandardScaler
+
+from src.utils.signal_returns import summarize
 from src.strategies.ml.validation.cross_validator import CrossValidator
 
 
@@ -74,10 +76,6 @@ class MLTradingStrategy:
         self.price_model = PricePredictor(model_type=model_type)
         self.trend_model = TrendClassifier(model_type=model_type)
 
-        # Initialize validators
-        self.validator = ModelValidator()
-        self.cv = CrossValidator(n_splits=5)
-
         # Data storage
         self.raw_data: pd.DataFrame = None
         self.features: pd.DataFrame = None
@@ -121,7 +119,7 @@ class MLTradingStrategy:
         volume = np.random.uniform(100000, 1000000, n_samples)
 
         # Create DataFrame
-        dates = pd.date_range('2024-01-01', periods=n_samples, freq='1H')
+        dates = pd.date_range('2024-01-01', periods=n_samples, freq='1h')
         df = pd.DataFrame({
             'open': open_price,
             'high': high,
@@ -139,147 +137,105 @@ class MLTradingStrategy:
         print(f"Created {len(self.feature_engineer.feature_names)} features")
 
     def prepare_datasets(self) -> None:
-        """Prepare datasets for training."""
+        """Prepare unscaled datasets; scalers are fitted inside each fold."""
         print("Preparing datasets...")
 
-        # For price prediction
         self.X, self.y_price = self.feature_engineer.prepare_ml_dataset(
-            self.features,
-            target_col='next_return',
-            scale_features=True
+            self.features, target_col='next_return'
         )
-
-        # For trend classification
-        _, self.y_trend = self.feature_engineer.prepare_ml_dataset(
-            self.features,
-            target_col='next_return',
-            scale_features=False
-        )
+        self.y_trend = self.y_price
 
         print(f"Dataset shape: {self.X.shape}")
         print(f"Samples: {len(self.X)}")
 
-    def train_models(self, validation_method: str = 'walk_forward') -> Dict:
+    def train_models(self, n_splits: int = 5) -> Dict:
         """
-        Train both price and trend models.
+        Cross-validate both models with a walk-forward split.
 
         Args:
-            validation_method: Validation method to use
+            n_splits: Number of forward folds
 
         Returns:
             Dictionary with validation results
         """
-        print("\n" + "="*60)
-        print("TRAINING MODELS")
-        print("="*60)
-
         results = {}
-
-        # Train price prediction model
-        print("\n1. Training Price Prediction Model...")
-        price_results = self.validator.validate_model(
-            self.price_model,
-            self.X,
-            self.y_price,
-            method=validation_method,
-            n_splits=5
-        )
-        results['price_model'] = price_results
-        print(self.validator.get_validation_report())
-
-        # Train trend classification model
-        print("\n2. Training Trend Classification Model...")
-        trend_results = self.validator.validate_model(
-            self.trend_model,
-            self.X,
-            self.y_trend,
-            method=validation_method,
-            n_splits=5
-        )
-        results['trend_model'] = trend_results
-        print(self.validator.get_validation_report())
-
+        cv = CrossValidator(n_splits=n_splits)
+        for name, model, target in (
+            ('price_model', self.price_model, self.y_price),
+            ('trend_model', self.trend_model, self.y_trend),
+        ):
+            results[name] = cv.cross_validate(
+                model, self.X, target, method='time_series',
+                label_horizon=1, scaler=StandardScaler()
+            )
+            print(cv.get_cv_report())
         return results
 
-    def cross_validate_models(self) -> Dict:
+    def generate_signals(
+        self,
+        confidence_threshold: float = 0.6,
+        n_splits: int = 5,
+        min_train_size: int = 250
+    ) -> pd.DataFrame:
         """
-        Perform cross-validation on models.
+        Walk-forward, out-of-sample trading signals.
 
-        Returns:
-            CV results for both models
-        """
-        print("\n" + "="*60)
-        print("CROSS-VALIDATION")
-        print("="*60)
-
-        results = {}
-
-        # CV for price model
-        print("\n1. Price Model Cross-Validation...")
-        price_cv = self.cv.cross_validate(
-            self.price_model,
-            self.X,
-            self.y_price,
-            method='time_series'
-        )
-        results['price_cv'] = price_cv
-        print(self.cv.get_cv_report())
-
-        # CV for trend model
-        print("\n2. Trend Model Cross-Validation...")
-        trend_cv = self.cv.cross_validate(
-            self.trend_model,
-            self.X,
-            self.y_trend,
-            method='time_series'
-        )
-        results['trend_cv'] = trend_cv
-        print(self.cv.get_cv_report())
-
-        return results
-
-    def generate_signals(self, confidence_threshold: float = 0.6) -> pd.DataFrame:
-        """
-        Generate trading signals using trained models.
+        Each block is predicted by a scaler and model fitted only on earlier
+        bars whose labels were already known.
 
         Args:
-            confidence_threshold: Minimum confidence for signals
+            confidence_threshold: Minimum class probability for a position
+            n_splits: Number of refits
+            min_train_size: Bars reserved for the first training window
 
         Returns:
-            DataFrame with signals
+            DataFrame indexed by bar time, covering out-of-sample bars only
         """
-        print("\nGenerating trading signals...")
+        horizon = 1
+        if min_train_size + n_splits > len(self.X):
+            raise ValueError("Not enough samples for walk-forward signals")
+        frames = []
+        for test in np.array_split(np.arange(min_train_size, len(self.X)), n_splits):
+            train_end = test[0] - horizon
+            scaler = StandardScaler().fit(self.X[:train_end])
+            X_train = scaler.transform(self.X[:train_end])
+            X_test = scaler.transform(self.X[test])
+            self.price_model.train(X_train, self.y_price[:train_end])
+            self.trend_model.train(X_train, self.y_trend[:train_end])
+            trend, confident = self.trend_model.predict_with_confidence(
+                X_test, threshold=confidence_threshold
+            )
+            frames.append(pd.DataFrame({
+                'predicted_return': self.price_model.predict(X_test),
+                'trend': trend,
+                'confidence': confident,
+                'forward_return': self.y_price[test],
+            }, index=self.features.index[test]))
 
-        # Get predictions
-        price_pred = self.price_model.predict(self.X)
-        trend_pred, trend_conf = self.trend_model.predict_with_confidence(
-            self.X, threshold=confidence_threshold
-        )
-
-        # Create signals DataFrame
-        signals = pd.DataFrame({
-            'predicted_return': price_pred,
-            'trend': trend_pred,
-            'confidence': trend_conf
-        })
-
-        # Generate trading signal
-        # Buy: uptrend (2) with high confidence
-        # Sell: downtrend (0) with high confidence
-        # Hold: neutral (1) or low confidence
+        signals = pd.concat(frames)
         signals['signal'] = 0  # Hold
-        signals.loc[(signals['trend'] == 2) & signals['confidence'], 'signal'] = 1  # Buy
-        signals.loc[(signals['trend'] == 0) & signals['confidence'], 'signal'] = -1  # Sell
-
+        signals.loc[(signals['trend'] == 2) & signals['confidence'], 'signal'] = 1
+        signals.loc[(signals['trend'] == 0) & signals['confidence'], 'signal'] = -1
         return signals
 
-    def backtest(self, signals: pd.DataFrame = None, initial_capital: float = 100000) -> Dict:
+    def backtest(
+        self,
+        signals: pd.DataFrame = None,
+        initial_capital: float = 100000,
+        cost_bps: float = 5.0,
+        periods_per_year: int = 252
+    ) -> Dict:
         """
-        Simple backtest of ML strategy.
+        Backtest the out-of-sample signals net of turnover costs.
+
+        The position chosen at the close of bar t earns the return from t to
+        t+1 (an idealised fill at that close).
 
         Args:
-            signals: Trading signals DataFrame
+            signals: Output of generate_signals
             initial_capital: Starting capital
+            cost_bps: Cost per unit of turnover, in basis points
+            periods_per_year: Bars per year (252 daily, about 1638 hourly)
 
         Returns:
             Backtest results
@@ -287,49 +243,23 @@ class MLTradingStrategy:
         if signals is None:
             signals = self.generate_signals()
 
-        print("\n" + "="*60)
-        print("BACKTESTING")
-        print("="*60)
+        position = signals['signal'].astype(float)
+        turnover = position.diff().abs().fillna(position.abs())
+        net = position * signals['forward_return'] - turnover * cost_bps / 1e4
 
-        # Align signals with price data
-        returns = self.features['returns'].iloc[:len(signals)]
-
-        # Calculate strategy returns
-        strategy_returns = signals['signal'].shift(1) * returns
-
-        # Calculate cumulative returns
-        cumulative_returns = (1 + strategy_returns).cumprod()
-        final_value = initial_capital * cumulative_returns.iloc[-1]
-
-        # Calculate metrics
-        total_return = (final_value - initial_capital) / initial_capital
-        annual_return = (1 + total_return) ** (252 / len(returns)) - 1
-        sharpe_ratio = strategy_returns.mean() / strategy_returns.std() * np.sqrt(252)
-        max_drawdown = (cumulative_returns / cumulative_returns.cummax() - 1).min()
-
-        # Count trades
-        n_trades = (signals['signal'].diff() != 0).sum()
-
+        summary = summarize(net, periods_per_year)
+        active = net[position != 0]
         results = {
             'initial_capital': initial_capital,
-            'final_value': final_value,
-            'total_return': total_return,
-            'annual_return': annual_return,
-            'sharpe_ratio': sharpe_ratio,
-            'max_drawdown': max_drawdown,
-            'n_trades': n_trades,
-            'win_rate': (strategy_returns > 0).sum() / len(strategy_returns)
+            'final_value': initial_capital * (1 + summary['total_return']),
+            **summary,
+            'turnover': float(turnover.sum()),
+            'positive_active_periods': float((active > 0).mean()) if len(active) else 0.0,
         }
 
-        # Print results
-        print(f"\nInitial Capital: ${initial_capital:,.2f}")
-        print(f"Final Value:     ${final_value:,.2f}")
-        print(f"Total Return:    {total_return*100:.2f}%")
-        print(f"Annual Return:   {annual_return*100:.2f}%")
-        print(f"Sharpe Ratio:    {sharpe_ratio:.2f}")
-        print(f"Max Drawdown:    {max_drawdown*100:.2f}%")
-        print(f"Number of Trades: {n_trades}")
-        print(f"Win Rate:        {results['win_rate']*100:.2f}%")
+        print("\nOut-of-sample, net of costs:")
+        for key, value in results.items():
+            print(f"  {key}: {value:.4f}")
 
         return results
 
@@ -361,15 +291,12 @@ def main():
     # Prepare datasets
     strategy.prepare_datasets()
 
-    # Train models with validation
-    train_results = strategy.train_models(validation_method='walk_forward')
+    # Walk-forward validation
+    strategy.train_models()
 
-    # Cross-validate
-    cv_results = strategy.cross_validate_models()
-
-    # Generate signals and backtest
+    # Out-of-sample signals and backtest
     signals = strategy.generate_signals(confidence_threshold=0.6)
-    backtest_results = strategy.backtest(signals)
+    strategy.backtest(signals)
 
     # Save models
     strategy.save_models('models')
