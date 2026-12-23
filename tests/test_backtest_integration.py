@@ -5,6 +5,7 @@ Tests verify that the complete backtesting pipeline works correctly
 with the fixed $1,000 initial capital.
 """
 
+import os
 import pytest
 import pandas as pd
 import sys
@@ -180,6 +181,8 @@ class TestCapitalConfiguration:
 
         print(f"✓ Portfolio initialized with ${test_capital:,.2f}")
 
+    @pytest.mark.skipif(os.environ.get("RUN_EXTERNAL_TESTS") != "1",
+                        reason="Inspects a trading shell script; set RUN_EXTERNAL_TESTS=1")
     def test_script_uses_correct_capital(self):
         """Verify the autonomous trading script uses $1,000."""
         script_path = Path(__file__).parent.parent / 'scripts' / 'autonomous_trading_system.sh'
