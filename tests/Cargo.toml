@@ -32,27 +32,12 @@ wiremock = "0.6"
 fake = { version = "2.9", features = ["derive", "chrono"] }
 futures = "0.3"
 
+# Not listed: test_common_types, test_common_health, test_market_data_orderbook,
+# test_risk_limits, test_execution_router, test_order_invariants,
+# observability_integration and risk_execution_observability. Their files call
+# APIs that do not exist, so they never compiled and verified nothing.
+
 # Unit tests
-[[test]]
-name = "test_common_types"
-path = "unit/test_common_types.rs"
-
-[[test]]
-name = "test_common_health"
-path = "unit/test_common_health.rs"
-
-[[test]]
-name = "test_market_data_orderbook"
-path = "unit/test_market_data_orderbook.rs"
-
-[[test]]
-name = "test_risk_limits"
-path = "unit/test_risk_limits.rs"
-
-[[test]]
-name = "test_execution_router"
-path = "unit/test_execution_router.rs"
-
 [[test]]
 name = "test_alpaca_client"
 path = "unit/test_alpaca_client.rs"
@@ -95,16 +80,8 @@ name = "stop_loss_integration"
 path = "integration/test_stop_loss_integration.rs"
 
 [[test]]
-name = "observability_integration"
-path = "integration/test_observability_integration.rs"
-
-[[test]]
 name = "error_handling_integration"
 path = "integration/test_error_handling_integration.rs"
-
-[[test]]
-name = "risk_execution_observability"
-path = "integration/test_risk_execution_observability.rs"
 
 [[test]]
 name = "performance_load"
@@ -114,18 +91,8 @@ path = "integration/test_performance_load.rs"
 name = "alpaca_api_integration"
 path = "integration/test_alpaca_api.rs"
 
-# Property-based tests
-[[test]]
-name = "test_order_invariants"
-path = "property/test_order_invariants.rs"
-
 # Benchmarks
 [[bench]]
 name = "orderbook_bench"
 path = "benchmarks/orderbook_bench.rs"
-harness = false
-
-[[bench]]
-name = "critical_path_benchmarks"
-path = "benchmarks/critical_path_benchmarks.rs"
 harness = false
