@@ -230,8 +230,6 @@ class TestTimezoneHandling:
                 end_date=datetime(2024, 1, 2, 12, 0)     # Naive datetime
             )
 
-            # If we get here, the bug is fixed!
-            assert True
             assert 'TEST' in handler.symbol_data
 
         except TypeError as e:
