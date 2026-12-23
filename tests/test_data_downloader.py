@@ -625,54 +625,39 @@ class TestIntegration:
 # ============================================================================
 
 class TestPerformance:
-    """Test suite for performance benchmarks."""
+    """Large files and caching; behaviour only, no wall-clock limits."""
 
     def test_large_dataset_loading(self, temp_data_dir):
-        """Test loading large datasets efficiently."""
-        # Generate large dataset (1 year of minute data)
+        """Every bar of a large file is loaded"""
+        rows = 365 * 390
         large_data = pd.DataFrame({
-            'timestamp': pd.date_range('2024-01-01', periods=365*390, freq='1min'),
-            'open': np.random.uniform(100, 200, 365*390),
-            'high': np.random.uniform(100, 200, 365*390),
-            'low': np.random.uniform(100, 200, 365*390),
-            'close': np.random.uniform(100, 200, 365*390),
-            'volume': np.random.randint(1000, 100000, 365*390),
+            'timestamp': pd.date_range('2024-01-01', periods=rows, freq='1min'),
+            'open': np.random.uniform(100, 200, rows),
+            'high': np.random.uniform(100, 200, rows),
+            'low': np.random.uniform(100, 200, rows),
+            'close': np.random.uniform(100, 200, rows),
+            'volume': np.random.randint(1000, 100000, rows),
         })
-
         large_data.set_index('timestamp').to_parquet(temp_data_dir / "LARGE.parquet")
 
         loader = DataLoader(data_dir=temp_data_dir)
+        # The default timeframe is daily bars, so ask for the minute bars unchanged
+        df = loader.load_ohlcv("LARGE", source='parquet', timeframe='1D')
 
-        import time
-        start_time = time.time()
-        df = loader.load_ohlcv("LARGE", source='parquet')
-        load_time = time.time() - start_time
+        assert len(df) == rows
+        np.testing.assert_allclose(df['close'].to_numpy(), large_data['close'].to_numpy())
 
-        # Should load in reasonable time (< 5 seconds)
-        assert load_time < 5.0
-        assert len(df) > 100000
-
-    def test_cache_performance_improvement(self, temp_data_dir, sample_ohlcv_data):
-        """Test that caching improves load performance."""
+    def test_second_load_is_served_from_cache(self, temp_data_dir, sample_ohlcv_data):
+        """A cached symbol does not read the file again"""
         loader = DataLoader(data_dir=temp_data_dir, cache_enabled=True)
+        loader.save_data("AAPL", sample_ohlcv_data.set_index('timestamp'), format='csv')
 
-        sample_ohlcv_data_indexed = sample_ohlcv_data.set_index('timestamp')
-        loader.save_data("AAPL", sample_ohlcv_data_indexed, format='csv')
+        first = loader.load_ohlcv("AAPL", source='csv')
+        for path in temp_data_dir.rglob('AAPL*'):
+            path.unlink()
+        second = loader.load_ohlcv("AAPL", source='csv')
 
-        import time
-
-        # First load (from file)
-        start_time = time.time()
-        df1 = loader.load_ohlcv("AAPL", source='csv')
-        first_load_time = time.time() - start_time
-
-        # Second load (from cache)
-        start_time = time.time()
-        df2 = loader.load_ohlcv("AAPL", source='csv')
-        cache_load_time = time.time() - start_time
-
-        # Cache should be significantly faster
-        assert cache_load_time < first_load_time
+        pd.testing.assert_frame_equal(first, second)
 
 
 if __name__ == "__main__":
