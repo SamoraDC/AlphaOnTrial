@@ -59,7 +59,8 @@ def test_alpaca_api():
             symbol_or_symbols=["AAPL"],
             timeframe=TimeFrame.Day,
             start=start_date,
-            end=end_date
+            end=end_date,
+            adjustment='all'
         )
 
         print("Fetching market data from Alpaca API...")
