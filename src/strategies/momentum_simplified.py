@@ -59,8 +59,7 @@ class SimplifiedMomentumStrategy(Strategy):
         parameters: Optional[Dict[str, Any]] = None
     ):
         """Initialize Simplified Momentum strategy"""
-        params = parameters or {}
-        params.update({
+        params = self._merge_parameters({
             'rsi_period': rsi_period,
             'ema_fast': ema_fast,
             'ema_slow': ema_slow,
@@ -72,12 +71,16 @@ class SimplifiedMomentumStrategy(Strategy):
             'min_holding_period': min_holding_period,
             'use_trailing_stop': use_trailing_stop,
             'trailing_stop_pct': trailing_stop_pct,
-        })
+        }, parameters)
 
         super().__init__(name="SimplifiedMomentumStrategy", parameters=params)
 
         # Track active positions
         self.active_positions = {}
+
+    def generate_signals_for_symbol(self, symbol: str, data: pd.DataFrame) -> list[Signal]:
+        """Signals for the last bar of a symbol's history (backtest engine entry point)."""
+        return self._signals_for_latest_bar(symbol, data)
 
     def generate_signals(self, data: pd.DataFrame, latest_only: bool = True) -> list[Signal]:
         """Generate simplified momentum-based signals
@@ -159,7 +162,7 @@ class SimplifiedMomentumStrategy(Strategy):
                         self.active_positions[symbol]['lowest_price'] = lowest_price
 
                 # Calculate holding period
-                bars_held = i - data.index.get_loc(entry_time)
+                bars_held = self._bars_held(data, i, entry_time)
 
                 # Calculate P&L
                 if position_type == 'long':
@@ -233,6 +236,7 @@ class SimplifiedMomentumStrategy(Strategy):
                             'entry_price': entry_price,
                             'position_type': position_type,
                             'bars_held': bars_held,
+                            'holding_period_bypassed': bars_held < min_holding_period,
                         }
                     )
                     signals.append(signal)
