@@ -1,14 +1,18 @@
 """
-Statistical tests of the research protocol, written from the specification.
+Statistics of the research protocol, written from its conventions.
 
 Newey-West with Bartlett weights, lag = floor(4 (n/100)^(2/9)), covariances
 divided by n, no small-sample correction. p-values are one-sided normal.
 """
 
 import math
-from typing import Dict, List, NamedTuple, Optional, Sequence
+from statistics import NormalDist
+from typing import Dict, List, NamedTuple, Optional, Sequence, Tuple
 
 import numpy as np
+
+EULER_GAMMA = 0.5772156649015329
+_NORMAL = NormalDist()
 
 
 class Test(NamedTuple):
@@ -18,7 +22,10 @@ class Test(NamedTuple):
     n: int
 
     def as_dict(self) -> Dict[str, float]:
-        return dict(self._asdict())
+        return {**self._asdict(), "p_one_sided": p_value(self.t)}
+
+    def shifted(self, amount: float) -> "Test":
+        return make_test(self.estimate + amount, self.std_error, self.n)
 
     def scaled(self, factor: float) -> "Test":
         return Test(self.estimate * factor, self.std_error * abs(factor), self.t * math.copysign(1.0, factor), self.n)
@@ -79,14 +86,6 @@ def _sharpe_gradient(x: np.ndarray) -> np.ndarray:
     return np.array([g / cube, -0.5 * m / cube])
 
 
-def sharpe_test(x: np.ndarray, periods: float = 1.0) -> Test:
-    x = np.asarray(x, dtype=float)
-    gradient = _sharpe_gradient(x)
-    omega = long_run_covariance(np.column_stack([x, x**2]))
-    error = math.sqrt(gradient @ omega @ gradient / len(x) * periods)
-    return make_test(sharpe(x, periods), error, len(x))
-
-
 def sharpe_difference(a: np.ndarray, b: np.ndarray, periods: float = 1.0) -> Test:
     """Sharpe(a) - Sharpe(b), delta method on the four moments."""
     a, b = np.asarray(a, dtype=float), np.asarray(b, dtype=float)
@@ -102,12 +101,88 @@ def p_value(t: float) -> float:
     return 0.5 * math.erfc(t / math.sqrt(2.0))
 
 
-def holm(p_values: Sequence[Optional[float]]) -> List[Optional[float]]:
-    """Holm step-down adjusted p-values; missing entries are not counted."""
-    present = [i for i, p in enumerate(p_values) if p is not None and not math.isnan(p)]
-    out: List[Optional[float]] = [None] * len(p_values)
+def holm(p_values: Sequence[Optional[float]], rounds: int = 1) -> List[float]:
+    """
+    Holm step-down adjusted p-values, times the number of rounds, capped at 1.
+
+    A p-value that is missing or not a number counts as 1 and stays in the family.
+    """
+    values = [1.0 if p is None or math.isnan(p) else float(p) for p in p_values]
+    out = [1.0] * len(values)
     running = 0.0
-    for rank, i in enumerate(sorted(present, key=lambda j: p_values[j])):
-        running = max(running, min(1.0, (len(present) - rank) * p_values[i]))
-        out[i] = running
+    for rank, i in enumerate(sorted(range(len(values)), key=values.__getitem__)):
+        running = max(running, (len(values) - rank) * values[i])
+        out[i] = min(1.0, running * rounds)
     return out
+
+
+def normal_quantile(p: float) -> float:
+    return _NORMAL.inv_cdf(p)
+
+
+def normal_cdf(x: float) -> float:
+    return 0.5 * math.erfc(-x / math.sqrt(2.0))
+
+
+def expected_maximum(trials: float) -> float:
+    """Expected maximum of ``trials`` independent standard normal values."""
+    return ((1.0 - EULER_GAMMA) * normal_quantile(1.0 - 1.0 / trials)
+            + EULER_GAMMA * normal_quantile(1.0 - 1.0 / (trials * math.e)))
+
+
+def shape_variance(x: np.ndarray) -> Tuple[float, float]:
+    """Sharpe ratio S per observation and V = 1 - skew S + (kurtosis - 1) / 4 S^2."""
+    x = np.asarray(x, dtype=float)
+    ratio = sharpe(x)
+    centred = x - x.mean()
+    second = np.mean(centred**2)
+    skew = np.mean(centred**3) / second**1.5
+    kurtosis = np.mean(centred**4) / second**2
+    return ratio, float(1.0 - skew * ratio + (kurtosis - 1.0) / 4.0 * ratio**2)
+
+
+def deflated_sharpe(x: np.ndarray, trials: int) -> float:
+    ratio, variance = shape_variance(x)
+    root = math.sqrt(len(x) - 1)
+    return normal_cdf((ratio - expected_maximum(trials) / root) * root / math.sqrt(variance))
+
+
+def years_needed(x: np.ndarray, significance: float, periods: int = 252) -> Optional[float]:
+    ratio, variance = shape_variance(x)
+    if not ratio > 0:
+        return None
+    return (1.0 + variance * (normal_quantile(1.0 - significance) / ratio) ** 2) / periods
+
+
+def bootstrap_sharpe_interval(x: np.ndarray, samples: int, block: float, seed: int,
+                              periods: int = 252) -> List[float]:
+    """
+    95 percent percentile interval of the annual Sharpe ratio from a stationary
+    bootstrap: circular blocks with geometric lengths of mean ``block``.
+
+    Each resample is summed block by block from cumulative sums.
+    """
+    x = np.asarray(x, dtype=float)
+    n = len(x)
+    rng = np.random.default_rng(seed)
+    wrapped = np.r_[x, x]
+    first = np.r_[0.0, np.cumsum(wrapped)]
+    second = np.r_[0.0, np.cumsum(wrapped**2)]
+    blocks = int(n / block + 8 * math.sqrt(n / block) + 20)
+    ratios = np.empty(samples)
+    done = 0
+    while done < samples:
+        rows = min(500, samples - done)
+        lengths = np.minimum(rng.geometric(1.0 / block, (rows, blocks)), n)
+        ends = np.cumsum(lengths, axis=1)
+        if (ends[:, -1] < n).any():
+            blocks *= 2
+            continue
+        lengths = np.clip(n - (ends - lengths), 0, lengths)  # cut the sample at n
+        starts = rng.integers(0, n, (rows, blocks))
+        total = (first[starts + lengths] - first[starts]).sum(axis=1)
+        squares = (second[starts + lengths] - second[starts]).sum(axis=1)
+        mean = total / n
+        ratios[done : done + rows] = mean / np.sqrt((squares - n * mean**2) / (n - 1))
+        done += rows
+    return [float(v) for v in np.quantile(ratios * math.sqrt(periods), [0.025, 0.975])]
