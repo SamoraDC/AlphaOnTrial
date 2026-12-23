@@ -17,6 +17,11 @@ from typing import List, Tuple
 import pytest
 from loguru import logger
 
+pytest.skip(
+    "Exercises raw duckdb/sqlite3 with wall-clock limits, no project code; the project's "
+    "clients are tested in test_duckdb_client.py and test_sqlite_client.py",
+    allow_module_level=True)
+
 
 class TestDatabasePerformance:
     """Test database performance benchmarks."""
