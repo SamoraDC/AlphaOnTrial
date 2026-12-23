@@ -26,6 +26,7 @@ class TestSignalExecutionBug:
     @pytest.fixture
     def sample_data(self):
         """Generate sample market data with clear trend"""
+        np.random.seed(0)  # unseeded data made these tests pass or fail by chance
         dates = pd.date_range(start='2024-01-01', periods=100, freq='1D')
 
         # Create strong uptrend with clear momentum signals
@@ -88,7 +89,7 @@ class TestSignalExecutionBug:
         )
 
         # Generate signals
-        signals = strategy.generate_signals_for_symbol('TEST', sample_data)
+        signals = strategy.generate_signals(sample_data, latest_only=False)
 
         logger.info(f"Generated {len(signals)} signals for mean reversion strategy")
 
