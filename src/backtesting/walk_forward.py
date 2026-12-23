@@ -1,24 +1,31 @@
 """
-Walk-Forward Analysis for robust strategy validation
+Walk-forward analysis.
 
-Walk-forward analysis divides data into multiple training and testing periods
-to evaluate how well a strategy generalizes to unseen data.
+Parameters are chosen on a training window and evaluated on a later test window.
+Windows are half-open [start, end): no bar belongs to both, and an embargo can
+separate them. Test windows never overlap, so their returns can be stitched.
 """
 
-from typing import Dict, Any, List, Optional, Tuple
 from dataclasses import dataclass
-import pandas as pd
-import numpy as np
-from loguru import logger
 from datetime import datetime, timedelta
+from itertools import product
+from math import isnan
+from typing import Any, Dict, List, Optional
 
-from src.strategies.base import Strategy
+import numpy as np
+import pandas as pd
+from loguru import logger
+
+from src.backtesting import metrics as formulas
+from src.backtesting.data_handler import HistoricalDataHandler
 from src.backtesting.engine import BacktestEngine
+from src.backtesting.execution_handler import SimulatedExecutionHandler
+from src.backtesting.portfolio_handler import PortfolioHandler
 
 
 @dataclass
 class WalkForwardWindow:
-    """Represents a single walk-forward window"""
+    """One window; train_end and test_end are exclusive."""
     train_start: datetime
     train_end: datetime
     test_start: datetime
@@ -27,89 +34,70 @@ class WalkForwardWindow:
 
 
 class WalkForwardAnalyzer:
-    """
-    Walk-forward analysis implementation for strategy validation
-
-    This approach tests strategy robustness by:
-    1. Training on in-sample data
-    2. Testing on out-of-sample data
-    3. Rolling forward and repeating
-
-    Attributes:
-        train_period: Training period length in days
-        test_period: Testing period length in days
-        step_size: Days to move forward between windows
-    """
+    """Rolling train/test evaluation of a parameterised strategy."""
 
     def __init__(
         self,
-        train_period_days: int = 252,  # ~1 year
-        test_period_days: int = 63,     # ~3 months
-        step_size_days: int = 63,       # ~3 months
-        optimization_metric: str = 'sharpe_ratio'
+        train_period_days: int = 252,
+        test_period_days: int = 63,
+        step_size_days: Optional[int] = None,
+        optimization_metric: str = 'sharpe_ratio',
+        embargo_days: int = 0,
+        execution_parameters: Optional[Dict[str, Any]] = None,
     ):
         """
-        Initialize walk-forward analyzer
-
         Args:
-            train_period_days: Number of days for training window
-            test_period_days: Number of days for testing window
-            step_size_days: Days to move forward between windows
-            optimization_metric: Metric to optimize during training
+            train_period_days: Calendar days of each training window
+            test_period_days: Calendar days of each test window
+            step_size_days: Calendar days between windows (default: test period)
+            optimization_metric: Engine metric maximised on training data
+            embargo_days: Calendar days skipped between train and test
+            execution_parameters: Arguments of SimulatedExecutionHandler
+
+        Raises:
+            ValueError: If the step is shorter than the test period
         """
+        step = test_period_days if step_size_days is None else step_size_days
+        if train_period_days <= 0 or test_period_days <= 0 or embargo_days < 0:
+            raise ValueError("Periods must be positive and the embargo non-negative")
+        if step < test_period_days:
+            raise ValueError("step_size_days below test_period_days would overlap test windows")
         self.train_period = train_period_days
         self.test_period = test_period_days
-        self.step_size = step_size_days
+        self.step_size = step
+        self.embargo = embargo_days
         self.optimization_metric = optimization_metric
+        self.execution_parameters = execution_parameters or {}
 
-        logger.info(
-            f"WalkForwardAnalyzer initialized: train={train_period_days}d, "
-            f"test={test_period_days}d, step={step_size_days}d"
-        )
-
-    def create_windows(
-        self,
-        data: pd.DataFrame
-    ) -> List[WalkForwardWindow]:
-        """
-        Create walk-forward windows from data
-
-        Args:
-            data: DataFrame with datetime index
-
-        Returns:
-            List of WalkForwardWindow objects
-        """
-        windows = []
-        start_date = data.index[0]
-        end_date = data.index[-1]
-
-        window_id = 0
-        current_date = start_date
-
+    def create_windows(self, data: pd.DataFrame) -> List[WalkForwardWindow]:
+        """Windows over a DataFrame with a sorted datetime index."""
+        windows: List[WalkForwardWindow] = []
+        last = data.index[-1]
+        train_start = data.index[0]
         while True:
-            train_start = current_date
             train_end = train_start + timedelta(days=self.train_period)
-            test_start = train_end
+            test_start = train_end + timedelta(days=self.embargo)
             test_end = test_start + timedelta(days=self.test_period)
-
-            # Check if we have enough data
-            if test_end > end_date:
+            # The end is exclusive, so a window ending the day after the last bar is complete
+            if test_end > last + timedelta(days=1):
                 break
-
             windows.append(WalkForwardWindow(
-                train_start=train_start,
-                train_end=train_end,
-                test_start=test_start,
-                test_end=test_end,
-                window_id=window_id
-            ))
-
-            window_id += 1
-            current_date += timedelta(days=self.step_size)
-
+                train_start, train_end, test_start, test_end, len(windows)))
+            train_start = train_start + timedelta(days=self.step_size)
         logger.info(f"Created {len(windows)} walk-forward windows")
         return windows
+
+    def _backtest(
+        self, strategy, data: pd.DataFrame, symbol: str, initial_capital: float,
+        start: datetime,
+    ) -> tuple:
+        """Trade from start to the end of data; earlier rows are warm-up only."""
+        data_handler = HistoricalDataHandler.from_frames({symbol: data})
+        execution = SimulatedExecutionHandler(**self.execution_parameters)
+        portfolio = PortfolioHandler(initial_capital=initial_capital)
+        engine = BacktestEngine(
+            data_handler, execution, portfolio, strategy, start_date=start)
+        return engine.run(), portfolio, execution
 
     def run_analysis(
         self,
@@ -117,185 +105,95 @@ class WalkForwardAnalyzer:
         data: pd.DataFrame,
         parameter_grid: Dict[str, List[Any]],
         symbol: str = "UNKNOWN",
-        initial_capital: float = 100000.0
+        initial_capital: float = 100000.0,
     ) -> Dict[str, Any]:
         """
-        Run complete walk-forward analysis
+        Optimise on each training window and evaluate on the following test window.
 
-        Args:
-            strategy_class: Strategy class to test
-            data: Historical price data
-            parameter_grid: Dictionary of parameters to optimize
-            symbol: Stock symbol
-            initial_capital: Starting capital
-
-        Returns:
-            Dictionary with analysis results
+        strategy_class is instantiated as strategy_class(**parameters).
         """
-        logger.info(f"Starting walk-forward analysis for {symbol}")
-
-        windows = self.create_windows(data)
-        window_results = []
-
-        for window in windows:
-            logger.info(
-                f"Processing window {window.window_id}: "
-                f"train={window.train_start.date()} to {window.train_end.date()}, "
-                f"test={window.test_start.date()} to {window.test_end.date()}"
-            )
-
-            # Split data
-            train_data = data[window.train_start:window.train_end]
-            test_data = data[window.test_start:window.test_end]
-
-            if len(train_data) < 30 or len(test_data) < 10:
+        if not data.index.is_monotonic_increasing:
+            raise ValueError("data must be sorted by time")
+        results, returns = [], []
+        for window in self.create_windows(data):
+            train = data[(data.index >= window.train_start) & (data.index < window.train_end)]
+            seen = data[data.index < window.test_end]
+            test_rows = int((seen.index >= window.test_start).sum())
+            if len(train) < 30 or test_rows < 10:
                 logger.warning(f"Insufficient data in window {window.window_id}, skipping")
                 continue
+            params, trials = self._optimize_parameters(
+                strategy_class, train, parameter_grid, symbol, initial_capital)
+            run, portfolio, execution = self._backtest(
+                strategy_class(**params), seen, symbol, initial_capital, window.test_start)
 
-            # Optimize on training data
-            best_params = self._optimize_parameters(
-                strategy_class=strategy_class,
-                data=train_data,
-                parameter_grid=parameter_grid,
-                symbol=symbol,
-                initial_capital=initial_capital
-            )
-
-            # Test on out-of-sample data
-            test_strategy = strategy_class(
-                name=f"{strategy_class.__name__}_window_{window.window_id}",
-                parameters=best_params
-            )
-
-            engine = BacktestEngine(initial_capital=initial_capital)
-            test_results = engine.run(test_strategy, test_data, symbol)
-
-            window_results.append({
+            # Charge the cost of closing whatever is still open
+            equity = run['equity_curve']['equity'].to_numpy().copy()
+            equity[-1] -= portfolio.gross_exposure() * execution.cost_rate_estimate
+            window_returns = formulas.returns_from_equity(equity, initial_capital)
+            returns.extend(window_returns)
+            drawdown = formulas.max_drawdown(equity, initial_capital)[0]
+            results.append({
                 'window_id': window.window_id,
-                'train_start': window.train_start,
-                'train_end': window.train_end,
-                'test_start': window.test_start,
-                'test_end': window.test_end,
-                'best_params': best_params,
-                'test_results': test_results,
-                'sharpe_ratio': test_results.get('sharpe_ratio', 0.0),
-                'total_return': test_results.get('total_return', 0.0),
-                'max_drawdown': test_results.get('max_drawdown', 0.0)
+                'train_start': window.train_start, 'train_end': window.train_end,
+                'test_start': window.test_start, 'test_end': window.test_end,
+                'best_params': params, 'trials': trials, 'test_results': run,
+                'sharpe_ratio': formulas.sharpe_ratio(window_returns, 0.02),
+                'total_return': float(equity[-1] / initial_capital - 1),
+                'max_drawdown': abs(drawdown),
             })
-
-        # Aggregate results
-        aggregated = self._aggregate_results(window_results, initial_capital)
-
-        logger.info(
-            f"Walk-forward analysis complete: "
-            f"Avg Sharpe={aggregated['avg_sharpe']:.2f}, "
-            f"Avg Return={aggregated['avg_return']:.2%}"
-        )
-
         return {
-            'windows': window_results,
-            'aggregated': aggregated,
-            'symbol': symbol
+            'windows': results,
+            'aggregated': self._aggregate_results(results, returns),
+            'symbol': symbol,
         }
 
     def _optimize_parameters(
-        self,
-        strategy_class: type,
-        data: pd.DataFrame,
-        parameter_grid: Dict[str, List[Any]],
-        symbol: str,
-        initial_capital: float
-    ) -> Dict[str, Any]:
-        """
-        Optimize strategy parameters on training data
-
-        Args:
-            strategy_class: Strategy class to optimize
-            data: Training data
-            parameter_grid: Parameters to test
-            symbol: Stock symbol
-            initial_capital: Starting capital
-
-        Returns:
-            Best parameters found
-        """
-        from itertools import product
-
-        # Generate all parameter combinations
-        param_names = list(parameter_grid.keys())
-        param_values = list(parameter_grid.values())
-        combinations = list(product(*param_values))
-
-        best_score = -np.inf
-        best_params = {}
-
-        logger.info(f"Testing {len(combinations)} parameter combinations")
-
-        for combo in combinations:
-            params = dict(zip(param_names, combo))
-
-            try:
-                strategy = strategy_class(
-                    name=f"{strategy_class.__name__}_opt",
-                    parameters=params
-                )
-
-                engine = BacktestEngine(initial_capital=initial_capital)
-                results = engine.run(strategy, data, symbol)
-
-                score = results.get(self.optimization_metric, -np.inf)
-
-                if score > best_score:
-                    best_score = score
-                    best_params = params.copy()
-
-            except Exception as e:
-                logger.warning(f"Error testing parameters {params}: {e}")
-                continue
-
-        logger.info(
-            f"Best parameters: {best_params} "
-            f"({self.optimization_metric}={best_score:.4f})"
-        )
-
-        return best_params
+        self, strategy_class: type, data: pd.DataFrame,
+        parameter_grid: Dict[str, List[Any]], symbol: str, initial_capital: float,
+    ) -> tuple:
+        """Best parameters on training data and the number of combinations tried."""
+        names = list(parameter_grid)
+        combinations = list(product(*parameter_grid.values()))
+        best_score, best_params = -np.inf, None
+        for combination in combinations:
+            params = dict(zip(names, combination))
+            run, _, _ = self._backtest(
+                strategy_class(**params), data, symbol, initial_capital, data.index[0])
+            score = run['metrics'][self.optimization_metric]
+            if not isnan(score) and score > best_score:
+                best_score, best_params = score, params
+        if best_params is None:
+            raise ValueError(
+                f"{self.optimization_metric} is undefined for every parameter set "
+                "(no trades in the training window?)")
+        logger.info(f"Best parameters {best_params} ({self.optimization_metric}={best_score:.4f})")
+        return best_params, len(combinations)
 
     def _aggregate_results(
-        self,
-        window_results: List[Dict[str, Any]],
-        initial_capital: float
+        self, windows: List[Dict[str, Any]], returns: List[float]
     ) -> Dict[str, Any]:
-        """
-        Aggregate results across all windows
-
-        Args:
-            window_results: List of window results
-            initial_capital: Starting capital
-
-        Returns:
-            Aggregated metrics
-        """
-        if not window_results:
+        """Statistics of the stitched out-of-sample returns and of the windows."""
+        if not windows:
             return {}
-
-        sharpe_ratios = [w['sharpe_ratio'] for w in window_results]
-        returns = [w['total_return'] for w in window_results]
-        drawdowns = [w['max_drawdown'] for w in window_results]
-
-        # Calculate compound return across windows
-        compound_return = 1.0
-        for ret in returns:
-            compound_return *= (1 + ret)
-        compound_return -= 1.0
-
+        window_returns = [w['total_return'] for w in windows]
+        sharpes = [w['sharpe_ratio'] for w in windows if not isnan(w['sharpe_ratio'])]
+        periods = formulas.infer_periods_per_year(
+            windows[0]['test_results']['equity_curve']['timestamp'])
+        sharpe = formulas.sharpe_ratio(returns, 0.02, periods)
+        error = formulas.sharpe_standard_error(returns, 0.02, periods)
+        low, high = formulas.sharpe_confidence_interval(sharpe, error)
         return {
-            'num_windows': len(window_results),
-            'avg_sharpe': np.mean(sharpe_ratios),
-            'std_sharpe': np.std(sharpe_ratios),
-            'avg_return': np.mean(returns),
-            'std_return': np.std(returns),
-            'compound_return': compound_return,
-            'avg_drawdown': np.mean(drawdowns),
-            'max_drawdown': np.max(drawdowns),
-            'win_rate': sum(1 for r in returns if r > 0) / len(returns)
+            'num_windows': len(windows),
+            'oos_sharpe': sharpe,
+            'oos_sharpe_std_error': error,
+            'oos_sharpe_ci': (low, high),
+            'avg_sharpe': float(np.mean(sharpes)) if sharpes else float('nan'),
+            'std_sharpe': float(np.std(sharpes)) if sharpes else float('nan'),
+            'avg_return': float(np.mean(window_returns)),
+            'std_return': float(np.std(window_returns)),
+            'compound_return': float(np.prod([1 + r for r in window_returns]) - 1),
+            'avg_drawdown': float(np.mean([w['max_drawdown'] for w in windows])),
+            'max_drawdown': float(max(w['max_drawdown'] for w in windows)),
+            'win_rate': sum(r > 0 for r in window_returns) / len(window_returns),
         }
