@@ -104,6 +104,12 @@ class BacktestEngine:
         if self._has_run:
             raise BacktestError("An engine instance can only be run once")
         self._has_run = True
+        loaded = getattr(self.data_handler, 'symbol_data', None)
+        if loaded is not None:
+            missing = [s for s in self.data_handler.symbols if s not in loaded]
+            if missing:
+                raise BacktestError(
+                    f"No data for {missing}; refusing to backtest a silently reduced universe")
         started = datetime.now()
         seen: Dict[str, datetime] = {}
         previous = None
