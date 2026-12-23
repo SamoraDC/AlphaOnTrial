@@ -3,13 +3,15 @@
 //! Real ETF sessions are shuffled in time after removing every ETF's average
 //! excess return. Volatilities, fat tails and correlations between ETFs survive;
 //! any predictability does not. A strategy "discovery" on such data is false by
-//! construction, so each test must reject about as often as its nominal level. A
-//! look-ahead bug or a wrong standard error shows up as too many rejections.
+//! construction, so each test must reject about as often as its nominal level.
+//!
+//! This checks the statistics, not causality: a small look-ahead barely moves the
+//! rejection rates. `tests/causality.rs` and the types in `market.rs` do that.
 
-use crate::evaluate::gross_p_values;
+use crate::evaluate::{gross_tests, judge};
 use crate::market::Market;
 use crate::protocol::Protocol;
-use crate::stats::basic::{holm, normal_quantile};
+use crate::stats::basic::{normal_quantile, Test};
 use anyhow::{ensure, Result};
 use rand::{Rng, SeedableRng};
 use rand_chacha::ChaCha8Rng;
@@ -28,12 +30,16 @@ pub struct Calibration {
     pub expected: (f64, f64),
     /// Share of simulations with at least one Holm-adjusted rejection.
     pub family_error: f64,
+    /// Share of simulations with at least one approved strategy.
+    pub approval_error: f64,
 }
 
 impl Calibration {
     pub fn passed(&self) -> bool {
         let (_, high) = self.expected;
-        self.rejection.iter().all(|(_, rate)| *rate <= high) && self.family_error <= high
+        self.rejection.iter().all(|(_, rate)| *rate <= high)
+            && self.family_error <= high
+            && self.approval_error <= self.family_error
     }
 }
 
@@ -49,7 +55,9 @@ pub fn calibrate(market: &Market, protocol: &Protocol, simulations: usize) -> Re
         .map(|a| market.mean_excess(a, first..last))
         .collect();
     let sessions = last - first;
-    let p_values: Vec<Vec<f64>> = (0..simulations as u64)
+    let level = protocol.statistics.significance;
+    // Per simulation: rejection by each test alone, by any after Holm, any approval.
+    let outcomes: Vec<(Vec<bool>, bool, bool)> = (0..simulations as u64)
         .into_par_iter()
         .map(|i| {
             let mut rng = ChaCha8Rng::seed_from_u64(protocol.statistics.seed.wrapping_add(i));
@@ -57,11 +65,17 @@ pub fn calibrate(market: &Market, protocol: &Protocol, simulations: usize) -> Re
                 .map(|_| rng.random_range(first..last))
                 .collect();
             let shuffled = market.resample(&rows, |asset, r| r - drift[asset])?;
-            gross_p_values(&shuffled, protocol)
+            let tests = gross_tests(&shuffled, protocol)?;
+            let tests: Vec<(Test, &[f64])> = tests.iter().map(|(t, x)| (*t, &x[..])).collect();
+            let verdicts = judge(protocol, &tests, 1);
+            Ok((
+                tests.iter().map(|(t, _)| t.p_one_sided < level).collect(),
+                verdicts.iter().any(|v| v.holm_p < level),
+                verdicts.iter().any(|v| v.approved),
+            ))
         })
         .collect::<Result<_>>()?;
 
-    let level = protocol.statistics.significance;
     let n = simulations as f64;
     let rate = |hits: usize| hits as f64 / n;
     let comparisons = protocol.strategy.len() as f64 + 1.0;
@@ -75,16 +89,12 @@ pub fn calibrate(market: &Market, protocol: &Protocol, simulations: usize) -> Re
             .iter()
             .enumerate()
             .map(|(k, spec)| {
-                let hits = p_values.iter().filter(|p| p[k] < level).count();
+                let hits = outcomes.iter().filter(|(alone, _, _)| alone[k]).count();
                 (spec.id.clone(), rate(hits))
             })
             .collect(),
         expected: ((level - margin).max(0.0), level + margin),
-        family_error: rate(
-            p_values
-                .iter()
-                .filter(|p| holm(p).iter().any(|&q| q < level))
-                .count(),
-        ),
+        family_error: rate(outcomes.iter().filter(|(_, any, _)| *any).count()),
+        approval_error: rate(outcomes.iter().filter(|(_, _, any)| *any).count()),
     })
 }
