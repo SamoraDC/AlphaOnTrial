@@ -10,9 +10,9 @@ one why it worked or failed; the reports say which part of that is evidence and 
 in Lean is on a page of its own.
 
 <!-- shelves: written by `python -m paperlab report`, do not edit -->
-**12 strategies and laws**: there before costs, no profit shown after them 2, cannot be told yet 5, loses after costs 2, laws and measurements 3.
+**13 strategies and laws**: there before costs, no profit shown after them 2, cannot be told yet 5, loses after costs 3, laws and measurements 3.
 
-**Counted together.** 9 of them were traded on paper after costs. If none of these earned or lost anything, luck alone would still put 0.2 on the shelf of those that work. After a correction for 9 tests at once, none still earns something and 2 still lose (Market making, Short-term reversal).
+**Counted together.** 10 of them were traded on paper after costs. If none of these earned or lost anything, luck alone would still put 0.2 on the shelf of those that work. After a correction for 10 tests at once, none still earns something and 3 still lose (Buying an hour's crash, Market making, Short-term reversal).
 
 ## There before costs, no profit shown after them
 
@@ -42,6 +42,7 @@ The version that can be traded lost money after costs, and that is not bad luck.
 | Strategy | Kind | Holds for | In the paper | Later, before costs | Later, after costs | Fades | Who pays | Why |
 | --- | --- | --- | ---: | ---: | ---: | --- | --- | --- |
 | [Market making](../papers/market-making/README.md) | market making | 3 minutes | 48.0 (% of the risk of symmetric quotes) | 56.5 (31.5)\* | −1,350 (−11.1)\* (half-spreads per session) | the cut in risk held, the profit became a loss | In the model, traders in a hurry; on Binance, the slow dealer himself, whose quotes are filled mostly when the price is running through them. | Leaning against the inventory cuts the risk as promised, but real prices keep moving against a filled quote by more than the half-spread it earned. |
+| [Buying an hour's crash](../papers/intraday-crash-reversal/README.md) | reversal | 1 hour | 1.93 (%) | −0.13 (−1.7) | −0.38 (−5.1)\* (%) | no rebound since 2022 | Whoever buys the crash at once: he gets no rebound and pays the fees and the spread; that he also lost to the sellers is not shown. | On average nothing of the fall came back, so nothing could pay for two trades; in the most traded contracts the price rose, but a profit after costs is not shown there. |
 | [Short-term reversal](../papers/short-term-reversal/README.md) | reversal | a month | 1.99 (% per month) | 0.70 (2.6)\* | −2.01 (−6.6)\* (% per month) | 30% left | Hurried sellers of falling stocks, whose loss no longer shows, and those who own or buy stocks that just rose, whose loss still does. | The rebound is left only in the smallest companies and mostly on the first day, where part of it may be the jump between bid and ask; costs are larger than the gain. |
 
 ## Laws and measurements
