@@ -3,7 +3,8 @@
   "inherited": true,
   "opened": "2026-12-23",
   "effects": [
-   "reversal"
+   "reversal",
+   "weighted_by_size"
   ],
   "note": "in the old project, under the protocol of commit `875fbf2`"
  }
