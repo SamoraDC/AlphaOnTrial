@@ -10,7 +10,7 @@ one why it worked or failed; the reports say which part of that is evidence and 
 in Lean is on a page of its own.
 
 <!-- shelves: written by `python -m paperlab report`, do not edit -->
-**11 strategies and laws**: there before costs, no profit shown after them 2, cannot be told yet 5, loses after costs 2, laws and measurements 2.
+**12 strategies and laws**: there before costs, no profit shown after them 2, cannot be told yet 5, loses after costs 2, laws and measurements 3.
 
 ## There before costs, no profit shown after them
 
@@ -48,6 +48,7 @@ Not a strategy by itself: facts that strategies build on, such as volatility, im
 
 | Strategy | Kind | Holds for | In the paper | Later, before costs | Later, after costs | Fades | Who pays | Why |
 | --- | --- | --- | ---: | ---: | ---: | --- | --- | --- |
+| [Order flow imbalance](../papers/order-flow-imbalance/README.md) | price impact | 10 seconds | 65.0 (R² in %) | 67.7 (68.1)\* |  | no: 57% to 68% in every half-year | The owners of resting orders: they are filled just before the price moves against them, and lose more than the half-spread they earn. | The law comes from how an order book works, so nobody can trade it away; but it explains the present and not the future, and what little the flow foretells is far below the fees. |
 | [Volatility from three averages (HAR)](../papers/har-volatility/README.md) | volatility forecast | a day | 69.6 (%) | 72.7 (14.9)\* |  | 107% left | Nobody: it forecasts the size of the moves, not their direction, and no trade was tested. | Volatility comes in long waves, so its own past forecasts it. That did not change with the years, although yesterday alone does most of the work. |
 | [Decay of published stock signals](../papers/publication-decay/README.md) | stock signals | months | 57.9 (% of its in-sample return) | 59.2 (4.0)\* |  | the fall itself: 59% less than in the sample | Mostly holders of overpriced stocks that are hard to sell short: two thirds of what is left comes from the short side. | After their papers came out the signals earned about four tenths of what they had in the sample, and so again after 2014; the paper puts at most 26 points of the fall down to luck and the rest to investors who read it. |
 <!-- /shelves -->
