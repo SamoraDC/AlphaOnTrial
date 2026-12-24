@@ -9,25 +9,30 @@ was published; the portfolios are the authors' own ([library](https://mba.tuck.d
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
 | --- | --- | --- |
-| **reproduced** | **sealed** | **sealed** |
+| **reproduced** | **inconclusive** | **not shown** |
 
-| Estimate (t) | Published | Ours, in sample |
-| --- | ---: | ---: |
-|  | 1963-07 to 1991-12 | 1963-07 to 1991-12 |
-| **Value: high minus low book-to-market**, % per month | 0.40 (2.9)\* | 0.38 (2.4)\* |
-| … the same after trading costs |  | 0.32 (2.0) |
-| Size: small minus big companies, % per month | 0.27 (1.7) | 0.26 (1.1) |
-| … the same after trading costs |  | 0.20 (0.9) |
-| Value companies minus the average group, % per month |  | 0.19 (2.7)\* |
-| Average group minus growth companies, % per month |  | 0.18 (2.1) |
-| Movement of 25 portfolios explained by size and value, beyond the market, points of R² | 15.2 | 14.0 (9.0)\* |
-| Earnings-yield premium explained by size and value, beyond the market, % per month | 0.62 | 0.58 (2.9)\* |
+| Estimate (t) | Published | Ours, in sample | Before the sample | After the sample | Sample end to publication | After publication |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+|  | 1963-07 to 1991-12 | 1963-07 to 1991-12 | 1926-07 to 1963-06 | 1992-01 to 2026-10 | 1992-01 to 1993-02 | 1993-03 to 2026-10 |
+| **Value: high minus low book-to-market**, % per month | 0.40 (2.9)\* | 0.38 (2.4)\* | 0.45 (1.9) | 0.23 (1.0) | 2.37 (1.4) | 0.16 (0.7) |
+| … the same after trading costs |  | 0.32 (2.0) | 0.40 (1.7) | 0.18 (0.8) | 2.31 (1.4) | 0.10 (0.5) |
+| Size: small minus big companies, % per month | 0.27 (1.7) | 0.26 (1.1) | 0.20 (1.1) | 0.050 (0.4) | 0.39 (0.6) | 0.038 (0.3) |
+| … the same after trading costs |  | 0.20 (0.9) | 0.14 (0.8) | −0.0072 (−0.1) | 0.33 (0.5) | −0.019 (−0.1) |
+| Value companies minus the average group, % per month |  | 0.19 (2.7)\* | 0.26 (1.9) | 0.12 (1.1) | 1.15 (1.3) | 0.082 (0.8) |
+| Average group minus growth companies, % per month |  | 0.18 (2.1) | 0.19 (1.8) | 0.12 (0.9) | 1.22 (1.5) | 0.077 (0.6) |
+| Movement of 25 portfolios explained by size and value, beyond the market, points of R² | 15.2 | 14.0 (9.0)\* | 11.0 (5.0)\* | 20.8 (5.1)\* |  | 20.4 (4.9)\* |
+| Earnings-yield premium explained by size and value, beyond the market, % per month (data 1951-07 to 2026-10) | 0.62 | 0.58 (2.9)\* | 0.23 (1.3) | 0.26 (1.1) |  | 0.20 (0.8) |
 
 \* the 95% interval excludes “no effect”.
 
+- Left after the sample: **62%** of the effect in the sample (95% interval −75% to 543%). The drop is 0.14 (t = 0.53, p = 0.30).
+- Half-life, if it decayed exponentially from the end of the sample: 22.9 years (95% interval 0 to never).
+- What these data can show: an unchanged effect would come out above zero with probability 36%; the smallest effect found with 80% is 0.66. The loss of half of it would show as a drop with probability 17%, and as *decayed* less often, since it must also stay above zero.
+- Most likely single break: 2007-02, from 0.47 to −0.090, p = 0.48 (searched from 1966-09 to 2023-09).
+
 ![Value: high minus low book-to-market over time](results/effect.svg)
 
-Data: 26 public files, addresses and hashes in `results/results.json`. Later data seen before this design existed, on 2026-12-23, in the old project, under the protocol of commit `875fbf2`: *Value: high minus low book-to-market; Size: small minus big companies*. The later data are still sealed.
+Data: 26 public files, addresses and hashes in `results/results.json`. Later data seen before this design existed, on 2026-12-23, in the old project, under the protocol of commit `875fbf2`: *Value: high minus low book-to-market; Size: small minus big companies*. The design was public in commit `88469ce` before the later data were opened on 2026-12-24.
 <!-- /results -->
 
 ## The claim
@@ -44,10 +49,10 @@ The numbers nearly agree. In the same 342 months value earns 0.38% in the lowest
 the gap is about the size of the revisions. Our t-values allow for related months; computed as in the paper, value has 2.75, not 2.91.
 
 <!-- table pricing -->
-| Explained by | Paper, R² % | Paper, average error % | Sample, R² % | Sample, average error % | Sample, p of no error |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Market alone | 77.9 | 0.26 | 79.4 | 0.26 | 0.0040 |
-| Market, size and value | 93.1 | 0.088 | 93.4 | 0.094 | 0.085 |
+| Explained by | Paper, R² % | Paper, average error % | Sample, R² % | Sample, average error % | Sample, p of no error | After the sample, R² % | After the sample, average error % | After the sample, p of no error |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Market alone | 77.9 | 0.26 | 79.4 | 0.26 | 0.0040 | 68.4 | 0.17 | 0 |
+| Market, size and value | 93.1 | 0.088 | 93.4 | 0.094 | 0.085 | 89.2 | 0.12 | 0 |
 <!-- /table -->
 
 These are averages of 25 portfolios; the error is the monthly return left unexplained. A joint test does not reject the three factors
