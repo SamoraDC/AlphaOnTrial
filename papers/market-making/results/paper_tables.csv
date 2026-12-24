@@ -1,0 +1,7 @@
+Risk aversion,Quotes,Profit (paper),Profit (ours),Its std (paper),Its std (ours),Std of final inventory (paper),Std of final inventory (ours),Largest gap
+γ = 0.1,inventory,65,64.8764,6.6,6.5451,2.9,2.9342,0.709755
+γ = 0.1,symmetric,68.4,68.183,12.7,13.5306,8.4,8.40143,1.80794
+γ = 0.01,inventory,68.6,68.3735,8.7,9.01935,5.1,5.24623,1.37181
+γ = 0.01,symmetric,68.8,68.6477,12.8,13.7999,8.7,8.73248,2.10181
+γ = 1,inventory,31.4,31.4692,5,4.84584,1.7,1.64051,1.62314
+γ = 1,symmetric,44,43.8497,11,10.7821,5.1,5.18141,0.750873
