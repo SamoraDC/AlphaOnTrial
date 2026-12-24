@@ -145,3 +145,7 @@ says = [
   "Optimising on past data loses less than equal weights if and only if the inequality of the paper's Proposition 1 holds.",
   "With the paper's Sharpe ratios for the US market this takes more than 3000 months for 25 assets and more than 6000 for 50.",
 ]
+
+[summary]
+note = "The published lead of equal weights over optimised ones is matched exactly, but it could not be told apart from luck in the sample or since; equal parts of ten industries show no gain over the market since 2004."
+who_pays = "Probably investors who trust their own estimates and trade too much; their costs go to brokers and dealers. The paper names nobody on the other side."
