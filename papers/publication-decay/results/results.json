@@ -1,0 +1,172 @@
+{
+ "slug": "publication-decay",
+ "sealed": true,
+ "design_sha256": "f8914942237466fc310247f7fd2aa20c6998b5a614fb8241a8096bb0ecbf1717",
+ "openings": [],
+ "effects": {
+  "decline_after_publication": {
+   "windows": {
+    "in_sample": {
+     "from": "1926-01-31",
+     "to": "2013-12-31",
+     "estimate": 48.526,
+     "std_error": 11.4533,
+     "t": 4.23687,
+     "n": 109141,
+     "interval": [
+      26.078,
+      70.974
+     ],
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "reproduced"
+   },
+   "ours_over_published": 0.8381
+  },
+  "decline_before_publication": {
+   "windows": {
+    "in_sample": {
+     "from": "1926-01-31",
+     "to": "2013-12-31",
+     "estimate": 33.612,
+     "std_error": 9.42379,
+     "t": 3.56672,
+     "n": 109141,
+     "interval": [
+      15.1417,
+      52.0823
+     ],
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "reproduced"
+   },
+   "ours_over_published": 1.30279
+  },
+  "decline_from_publication": {
+   "windows": {
+    "in_sample": {
+     "from": "1926-01-31",
+     "to": "2013-12-31",
+     "estimate": 14.914,
+     "std_error": 11.5939,
+     "t": 1.28636,
+     "n": 109141,
+     "interval": [
+      -7.80968,
+      37.6377
+     ],
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "not reproduced"
+   },
+   "ours_over_published": 0.46461
+  },
+  "decline_with_month_effects": {
+   "windows": {
+    "in_sample": {
+     "from": "1926-01-31",
+     "to": "2013-12-31",
+     "estimate": 38.2504,
+     "std_error": 14.8823,
+     "t": 2.57019,
+     "n": 109141,
+     "interval": [
+      9.08159,
+      67.4191
+     ],
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "partly"
+   },
+   "ours_over_published": 0.717643
+  },
+  "return_after_publication": {
+   "windows": {
+    "in_sample": {
+     "from": "1926-01-31",
+     "to": "2013-12-31",
+     "estimate": 0.325487,
+     "std_error": 0.0706589,
+     "t": 4.60646,
+     "n": 480,
+     "interval": [
+      0.186998,
+      0.463976
+     ],
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "reproduced"
+   },
+   "ours_over_published": 1.23291
+  },
+  "short_side_after_publication": {
+   "windows": {
+    "in_sample": {
+     "from": "1926-01-31",
+     "to": "2013-12-31",
+     "estimate": 0.177325,
+     "std_error": 0.0784678,
+     "t": 2.25984,
+     "n": 480,
+     "interval": [
+      0.0235307,
+      0.331119
+     ],
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {}
+  }
+ },
+ "sources": [
+  {
+   "url": "https://huggingface.co/datasets/OpenSourceAP/CrossSection/resolve/2020.07/PortCosts/allportretdeccost.parquet",
+   "sha256": "7dcf21a411fde365cc870ec77656962b14ad32c6a6ecc4c3f3107a57bb21af25",
+   "bytes": 50710404,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://huggingface.co/datasets/OpenSourceAP/CrossSection/resolve/2020.07/PortCosts/allportretdecvwcost.parquet",
+   "sha256": "89fc5412e2457b6ae7f276445d70a2569317123b4c913545849423066a263cad",
+   "bytes": 53086335,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://huggingface.co/datasets/OpenSourceAP/CrossSection/resolve/Data-Release-2026.10/Portfolios/Full%20Sets%20Alt/PredictorAltPorts_LiqScreen_VWforce.parquet",
+   "sha256": "e64df0fc189f1a4f4ce3ba39fdbba2ee83dfce871c6bf60f5660cbc9222158db",
+   "bytes": 19003921,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://huggingface.co/datasets/OpenSourceAP/CrossSection/resolve/Data-Release-2026.10/Portfolios/Full%20Sets%20OP/PredictorPortsFull.parquet",
+   "sha256": "76599d94beab94cc8973d8a126e8efbed98ee79f677738c55b2389f17387ba96",
+   "bytes": 18651119,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://huggingface.co/datasets/OpenSourceAP/CrossSection/resolve/Data-Release-2026.10/SignalDoc.csv",
+   "sha256": "0ceb11020c2138c2477b732948beaac2e67ccaad8428753e3a79af2bb5ea0178",
+   "bytes": 183100,
+   "retrieved": "2026-12-24"
+  }
+ ],
+ "verdict": {
+  "reproduction": "reproduced"
+ }
+}
