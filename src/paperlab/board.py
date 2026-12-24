@@ -155,17 +155,20 @@ def trade(weights: pd.DataFrame, b: Board, costs: pd.DataFrame, delay: int = 5) 
     Result of holding ``weights`` (decided at each row) from ``delay`` minutes after the row to as long after the next.
 
     One row per step, labelled with the row of the decision: ``long`` and ``short`` at prices without costs, ``funding``
-    received, ``cost`` of all changes, ``net`` and ``turnover``, as shares of the capital. A contract that stops trading
-    leaves at its last price. The last row has no result yet and is left out.
+    received, ``cost`` of all trades, ``net`` and ``turnover``, as shares of the capital. Prices move the shares away from what was
+    wanted; the trades that bring them back count like all others. A contract that stops trading leaves at its last price. The last
+    row has no result yet and is left out.
     """
     price = b.later[delay].reindex_like(weights).ffill()
     returns = (price.shift(-1) / price - 1.0).fillna(0.0)
     held = weights.where(price.notna(), 0.0).fillna(0.0)
-    change = held.diff().fillna(held.iloc[:1])
     paid = b.paid.reindex_like(weights).shift(-1).fillna(0.0)
     out = pd.DataFrame({"long": (held.clip(lower=0.0) * returns).sum(axis=1), "short": (held.clip(upper=0.0) * returns).sum(axis=1),
-                        "funding": -(held * paid).sum(axis=1), "cost": (change.abs() * costs.reindex_like(weights).ffill()).sum(axis=1) / 1e4,
-                        "turnover": change.abs().sum(axis=1)})
+                        "funding": -(held * paid).sum(axis=1)})
+    capital = (1.0 + out.sum(axis=1)).clip(lower=0.1)  # at the end of the step, for each dollar at its start
+    change = held - (held * (1.0 + returns)).div(capital, axis=0).shift(1).fillna(0.0)
+    out["cost"] = (change.abs() * costs.reindex_like(weights).ffill()).sum(axis=1) / 1e4
+    out["turnover"] = change.abs().sum(axis=1)
     out["net"] = out["long"] + out["short"] + out["funding"] - out["cost"]
     return out.iloc[:-1]
 
