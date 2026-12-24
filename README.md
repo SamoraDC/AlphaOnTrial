@@ -11,13 +11,34 @@ is not to knock papers down. It is to learn what works, where, for how long, and
 ## Scoreboard
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
-**2 studies.** Reproduction: reproduced 2. After the sample: holds 1, inconclusive 1. Tradable after costs: not shown 1, not a strategy 1.
+**9 studies.** Reproduction: reproduced 8, partly 1. After the sample: holds 2, still positive 2, decayed 1, inconclusive 3, too few data 1. Tradable after costs: not shown 6, no 1, not a strategy 2.
+
+### Bonds, currencies and commodities
+
+| Study | Paper | Unit | Published | Ours, in sample | After the sample (t) | Left | After costs (t) | Verdict |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| [Currency carry](papers/currency-carry/README.md) | Lustig et al. (2011), RFS | % per year | 5.08 | 5.00 | 0.34 (0.2) | 7% | 0.34 (0.2) | inconclusive |
+
+### Crypto
+
+| Study | Paper | Unit | Published | Ours, in sample | After the sample (t) | Left | After costs (t) | Verdict |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| [Bitcoin momentum](papers/bitcoin-momentum/README.md) | Liu and Tsyvinski (2021), RFS | % next week per 1% this week | 0.19 | 0.19 | 0.12 (2.2)\* | 61% | 4.97 → 3.72 (1.8) | still positive |
+
+### Market timing and calendar
+
+| Study | Paper | Unit | Published | Ours, in sample | After the sample (t) | Left | After costs (t) | Verdict |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| [Forecasting the stock market](papers/equity-premium-prediction/README.md) | Welch and Goyal (2008), RFS | points per year | 0.23 | 0.22 | 0.31 (1.9) | 142% | −0.054 → −0.059 (−0.7) | too few data |
 
 ### Stock selection
 
 | Study | Paper | Unit | Published | Ours, in sample | After the sample (t) | Left | After costs (t) | Verdict |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| [Betting against beta](papers/betting-against-beta/README.md) | Frazzini and Pedersen (2014), JFE | % per month | 0.70 | 0.68 | 0.50 (2.9)\* | 74% | 0.48 → 0.36 (1.3) | still positive |
 | [Momentum](papers/momentum/README.md) | Jegadeesh and Titman (1993), JF | % per month | 1.31 | 1.33 | 0.70 (1.9) | 53% | 0.84 → 0.19 (0.6) | inconclusive |
+| [Short-term reversal](papers/short-term-reversal/README.md) | Jegadeesh (1990), JF | % per month | 1.99 | 2.38 | 0.70 (2.6)\* | 30% | −0.36 → −2.01 (−6.6)\* | decayed |
+| [Value and size](papers/value-and-size/README.md) | Fama and French (1993), JFE | % per month | 0.40 | 0.38 | 0.23 (1.0) | 62% | 0.18 (0.8) | inconclusive |
 
 Who pays:
 
@@ -32,6 +53,12 @@ Who pays:
 Who pays:
 
 - **Decay of published stock signals**: Mostly holders of overpriced stocks that are hard to sell short: two thirds of what is left comes from the short side.
+
+### Volatility and risk
+
+| Study | Paper | Unit | Published | Ours, in sample | After the sample (t) | Left | After costs (t) | Verdict |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| [Volatility from three averages (HAR)](papers/har-volatility/README.md) | Corsi (2009), JFEC | % | 69.6 | 68.1 | 72.7 (14.9)\* | 107% | n/a | holds |
 
 \* the 95% interval excludes “no effect”.
 
