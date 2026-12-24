@@ -175,7 +175,7 @@ def _published_span(study: Study) -> str:
 
 
 def _provenance(study: Study, results: Dict[str, Any]) -> str:
-    files = len(results["sources"])
+    files = sum(int(source.get("files", 1)) for source in results["sources"])
     text = f"Data: {files} public file{'s' if files != 1 else ''}, addresses and hashes in `results/results.json`. "
     own = [o for o in results["openings"] if not o.get("inherited")]
     for old in (o for o in results["openings"] if o.get("inherited")):
