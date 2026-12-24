@@ -38,6 +38,13 @@ def page(papers: pd.DataFrame, studies: List[Study]) -> str:
     return "\n".join(parts).rstrip()
 
 
+def missing(folder: Path, studies: List[Study]) -> List[str]:
+    """Studies that no paper of the list names."""
+    papers = folder / "papers.csv"
+    named = set(pd.read_csv(papers, keep_default_na=False)["study"]) if papers.exists() else {s.slug for s in studies}
+    return [f"{s.slug}: write its name in the column 'study' of catalogue/papers.csv" for s in studies if s.slug not in named]
+
+
 def write(folder: Path, studies: List[Study]) -> List[str]:
     """Refresh README.md in ``folder`` from papers.csv; its name if it changed."""
     readme, papers = folder / "README.md", folder / "papers.csv"
