@@ -80,7 +80,7 @@ def load(study: Study) -> Dict[str, Any]:
 def current(study: Study, results: Dict[str, Any]) -> bool:
     """Whether the results come from the design, its code and the shared code as they are now."""
     return (results["design_sha256"] == study.design_sha256 and results["sealed"] == study.sealed
-            and results["engine_sha256"] == engine_sha256())
+            and results["engine_sha256"] == engine_sha256(study))
 
 
 # ----------------------------------------------------------------- one study
