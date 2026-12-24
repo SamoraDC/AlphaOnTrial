@@ -1,12 +1,12 @@
 """
 Regressions on a table of months by assets with fixed effects.
 
-Errors follow Driscoll and Kraay (1998): the products of regressors and residuals are
-summed inside each month, so assets may move together, and the monthly sums get the
-Bartlett weights of ``stats``. With ``lag=0`` this is clustering by month.
+Errors follow the idea of Driscoll and Kraay (1998): the products of regressors and residuals
+are summed inside each month, so assets may move together, and the long-run variance of the
+monthly sums is the one of ``stats``.
 """
 
-from typing import List, Optional, Sequence
+from typing import List, Sequence
 
 import numpy as np
 
@@ -29,16 +29,16 @@ def _remove_means(z: np.ndarray, use: np.ndarray, months: bool) -> np.ndarray:
     return z
 
 
-def fixed_effects(y: np.ndarray, regressors: Sequence[np.ndarray], months: bool = False,
-                  lag: Optional[int] = None) -> "Fit":
+def fixed_effects(y: np.ndarray, regressors: Sequence[np.ndarray], months: bool = False) -> "Fit":
     """
-    y and every regressor are (months, assets); a missing y drops the cell.
+    y and every regressor are (months, assets); a cell with anything missing is dropped.
 
     Asset effects always, month effects with ``months=True``.
     """
     y = np.asarray(y, dtype=float)
-    use = ~np.isnan(y)
-    z = [_remove_means(np.nan_to_num(np.asarray(x, dtype=float)), use, months) for x in regressors]
+    regressors = [np.asarray(x, dtype=float) for x in regressors]
+    use = ~np.isnan(np.stack([y, *regressors])).any(axis=0)
+    z = [_remove_means(np.nan_to_num(x), use, months) for x in regressors]
     target = _remove_means(np.nan_to_num(y), use, months)
     x = np.stack([column[use] for column in z], axis=1)
     bread = np.linalg.inv(x.T @ x)
@@ -46,20 +46,18 @@ def fixed_effects(y: np.ndarray, regressors: Sequence[np.ndarray], months: bool 
     residual = target - sum(b * column for b, column in zip(beta, z))
     kept = use.any(axis=1)  # months without data carry no information
     scores = np.stack([(column * residual).sum(axis=1)[kept] for column in z], axis=1)
-    n = len(scores)
-    lag = stats.newey_west_lag(n) if lag is None else lag
-    covariance = bread @ (stats.long_run_covariance(scores, lag) * n) @ bread
-    return Fit(beta, covariance, int(use.sum()))
+    covariance = bread @ (stats.long_run_covariance(scores) * len(scores)) @ bread
+    return Fit(beta, covariance, int(use.sum()), stats.cosine_terms(len(scores)))
 
 
 class Fit:
-    def __init__(self, beta: np.ndarray, covariance: np.ndarray, n: int):
-        self.beta, self.covariance, self.n = beta, covariance, n
+    def __init__(self, beta: np.ndarray, covariance: np.ndarray, n: int, freedom: float):
+        self.beta, self.covariance, self.n, self.freedom = beta, covariance, n, freedom
 
     def combination(self, weights: Sequence[float]) -> Test:
         """A weighted sum of the coefficients."""
         w = np.asarray(weights, dtype=float)
-        return stats.make_test(w @ self.beta, float(np.sqrt(w @ self.covariance @ w)), self.n)
+        return stats.make_test(w @ self.beta, float(np.sqrt(w @ self.covariance @ w)), self.n, self.freedom)
 
     @property
     def tests(self) -> List[Test]:
