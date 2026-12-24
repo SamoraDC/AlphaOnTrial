@@ -87,6 +87,14 @@ says = [
   "The forecast always returns to the mean at a geometric rate: the model only looks like long memory.",
 ]
 
+[proof.outcome]
+module = "HarOutcome"
+theorems = ["HarOutcome.the_sum_stayed", "HarOutcome.half_is_left_after_two_weeks"]
+says = [
+  "The three weights moved by up to 0.17 after the sample, but their sum, the memory of the model, by less than 0.001.",
+  "In the model with the later weights, volatility that was above its mean for 22 days is expected to keep more than half of the smallest of these distances ten trading days later.",
+]
+
 [summary]
 note = "Volatility still lasts and three averages still forecast tomorrow's, but yesterday alone does most of the work, and the gain from the longer averages two weeks ahead was half as large, which may be chance."
 who_pays = "Nobody: it forecasts the size of the moves, not their direction, and no trade was tested."
