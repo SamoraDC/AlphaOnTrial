@@ -4,7 +4,8 @@ five-minute candles; nothing but this reduction is in this file.
 
 The rule of the article (section 1.1): the price has moved within at most 60 minutes by more than a fixed percentage, and by more than some
 times the usual 60-minute move at that time of the day, the average over the 60 days before. Minute 0 is the end of the first candle at which
-both hold. Per day and direction only the first event of a contract counts. All of this is known at minute 0.
+both hold. Per day and direction only the first event of a contract counts. All of this is known at minute 0. A price counts only in a
+candle with trades: after a pause of the exchange the old price is no price of the last hour.
 """
 
 from typing import List
@@ -49,25 +50,26 @@ def find(frame: pd.DataFrame) -> pd.DataFrame:
     close = frame["close"].ffill().to_numpy(float)
     value, bought = (frame[name].fillna(0.0).to_numpy(float) for name in ("value", "bought"))
     volume = frame["volume"].fillna(0.0).to_numpy(float)
-    lagged = np.vstack([np.r_[np.full(k, np.nan), close[:-k]] for k in range(1, HOUR + 1)])  # 5 to 60 minutes ago
-    whole_hour = np.abs(close / lagged[-1] - 1.0) * 100.0
+    whole_hour = np.abs(close / np.r_[np.full(HOUR, np.nan), close[:-HOUR]] - 1.0) * 100.0
+    real = np.where(value > 0, close, np.nan)
+    lagged = np.vstack([np.r_[np.full(k, np.nan), real[:-k]] for k in range(1, HOUR + 1)])  # 5 to 60 minutes ago
     usual = before(whole_hour.reshape(-1, DAY)).ravel()
     traded = before((value > 0).reshape(-1, DAY).mean(axis=1, keepdims=True).astype(float)).repeat(DAY)
     dollars = before(value.reshape(-1, DAY).sum(axis=1, keepdims=True)).repeat(DAY)
     small = np.abs(np.diff(close, prepend=np.nan))
     small = np.where(small > 1e-12, small, np.inf).reshape(-1, DAY).min(axis=1)
-    step = pd.Series(small).rolling(PAST).min().shift(1).to_numpy().repeat(DAY)
+    step = pd.Series(small).rolling(PAST, min_periods=1).min().shift(1).to_numpy().repeat(DAY)
     with np.errstate(invalid="ignore", divide="ignore"):
         price = np.where(volume > 0, value / volume, np.nan)  # average price of everything traded in a candle
+    price = pd.Series(price).bfill().ffill().to_numpy()  # without a trade the next one, after the end of a contract the last
     ended = len(close)
     found: List[pd.DataFrame] = []
     with np.errstate(invalid="ignore"):
-        known = ~np.isnan(lagged).any(axis=0)
-        for side, extreme in ((-1, np.max(lagged, axis=0)), (1, np.min(lagged, axis=0))):
-            size = side * (close / extreme - 1.0) * 100.0
+        for side, extreme in ((-1, np.fmax.reduce(lagged)), (1, np.fmin.reduce(lagged))):
+            size = side * (real / extreme - 1.0) * 100.0
             for percent in PERCENT:
                 for times in TIMES:
-                    hit = np.flatnonzero(known & (size > percent) & (size > times * usual))
+                    hit = np.flatnonzero((size > percent) & (size > times * usual))
                     first = hit[np.r_[True, np.diff(hit // DAY) > 0]] if len(hit) else hit
                     found.append(pd.DataFrame({"at": first, "side": side, "percent": percent, "times": times, "size": size[first]}))
     out = pd.concat(found, ignore_index=True)
