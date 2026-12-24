@@ -59,7 +59,8 @@ def load(study) -> Data:
     years = dates.year.to_numpy()[:, None]
     first, last, published = (listed[c].to_numpy(dtype=float) for c in ("SampleStartYear", "SampleEndYear", "Year"))
     has = original["long_short"].reindex(columns=listed.index).notna().to_numpy()
-    sample = (years >= first) & (years <= last)
+    ours = np.asarray(dates <= study.sample[1])[:, None]  # three signals use data up to 2014
+    sample = (years >= first) & (years <= last) & ours
     keep = (sample & has).sum(axis=0) >= study.design["signals"]["minimum_months"]
     listed, sample = listed[keep], sample[:, keep]
     gap, later = ((years > last) & (years <= published))[:, keep], (years > np.maximum(published, last))[:, keep]
@@ -92,10 +93,11 @@ def _test(estimate: float, by_month: np.ndarray) -> Test:
     if np.isnan(estimate):
         return stats.make_test(np.nan, np.nan, 0)
     by_month = by_month[by_month != 0.0]  # months without data
-    if len(by_month) < 2:
-        return stats.make_test(estimate, 0.0, len(by_month))
-    variance = stats.long_run_covariance(by_month[:, None])[0, 0] * len(by_month)
-    return stats.make_test(estimate, float(np.sqrt(variance)), len(by_month))
+    n = len(by_month)
+    if n < 2:
+        return stats.make_test(estimate, 0.0, n)
+    variance = stats.long_run_covariance(by_month[:, None])[0, 0] * n
+    return stats.make_test(estimate, float(np.sqrt(variance)), n, stats.cosine_terms(n))
 
 
 def mean_of_means(y: np.ndarray, cells: np.ndarray) -> Test:
@@ -201,40 +203,41 @@ def signal_table(study, data: Data) -> pd.DataFrame:
         before, after = test(data.long_short, data.sample), test(data.long_short, data.gap | data.later)
         later, weighted = test(data.long_short, data.later), test(data.value_weighted, data.gap | data.later)
         net = test(data.long_short - costs.to_numpy(), data.gap | data.later)
-        short, whole = test(data.short_side, data.sample), before.estimate
+        short, whole, there = test(data.short_side, data.sample), before.estimate, before.interval()[0] > 0
         clean = about["Test in OP"] in rules["clean_tests"]
         row = {
             "Signal": name, "What it is": about["LongDescription"], "Paper": f"{about['Authors']} ({about['Year']})",
             "Journal": about["Journal"], "Data": about["Cat.Data"], "Weights": about["Stock Weight"],
             "Sample": f"{about['SampleStartYear']:.0f}–{about['SampleEndYear']:.0f}",
             "Published %": about["Return"] if clean else None, "Published t": about["T-Stat"],
-            "In sample %": before.estimate, "In sample t": before.t,
-            "Short side share %": 100.0 * short.estimate / whole if before.t > rules["reproduced_t"] else None,
+            "In sample %": before.estimate, "In sample t": before.t, "Textbook t": _textbook_t(data.long_short[data.sample[:, i], i]),
+            "Reproduced": "yes" if there else "no",
+            "Short side share %": 100.0 * short.estimate / whole if there else None,
         }
         if not study.sealed:
             held = after is not None
             row |= {
                 "After sample %": after.estimate if held else None, "After sample t": after.t if held else None,
                 "After publication %": later.estimate if later else None, "After publication t": later.t if later else None,
-                "Left %": 100.0 * after.estimate / before.estimate if held and before.t > rules["reproduced_t"] else None,
+                "Left %": 100.0 * after.estimate / before.estimate if held and there else None,
+                "Above zero after the sample": _above(after), "Above zero by size": _above(weighted),
+                "Above zero after costs": _above(net),
                 "Value-weighted after sample %": weighted.estimate if weighted else None,
                 "Value-weighted after sample t": weighted.t if weighted else None,
                 "After costs %": net.estimate if net else None, "After costs t": net.t if net else None,
                 "Months after": after.n if held else None,
-                "Verdict": _verdict(before, after, rules["reproduced_t"]),
+                "Verdict": decay.TOO_FEW if after is None else decay.judge_after(before, after),
+                "Adjusted p": np.nan if after is None else stats.p_one_sided(after),
             }
         rows.append(row)
     table = pd.DataFrame(rows)
     if not study.sealed:
-        p = [stats.p_one_sided(t) if not np.isnan(t) else np.nan for t in table["After sample t"].astype(float)]
-        table["Adjusted p"] = stats.benjamini_hochberg(p)
+        table["Adjusted p"] = stats.benjamini_hochberg(table["Adjusted p"])
     return table.sort_values(["Data", "Signal"]).reset_index(drop=True)
 
 
-def _verdict(before: Test, after: Optional[Test], least: float) -> str:
-    if before.t < least:
-        return "not reproduced"
-    return "too few months" if after is None else decay.judge_after(before, after)
+def _above(test: Optional[Test]) -> str:
+    return "" if test is None else "yes" if test.interval()[0] > 0 else "no"
 
 
 def _row(name: str, data: Data, chosen: np.ndarray, months: int) -> Dict[str, object]:
@@ -249,9 +252,15 @@ def _row(name: str, data: Data, chosen: np.ndarray, months: int) -> Dict[str, ob
             "Left, low %": low, "Left, high %": high}
 
 
+def _textbook_t(x: np.ndarray) -> float:
+    """The t-statistic for unrelated months, as in most of the papers; used to compare and to form groups, not to judge."""
+    x = x[~np.isnan(x)]
+    return float(x.mean() / x.std(ddof=1) * np.sqrt(len(x)))
+
+
 def group_table(data: Data, months: int) -> pd.DataFrame:
     about, everything = data.signals, np.ones(len(data.signals), bool)
-    t = np.array([stats.mean_test(y[s & ~np.isnan(y)]).t for y, s in zip(data.long_short.T, data.sample.T)])
+    t = np.array([_textbook_t(y[s]) for y, s in zip(data.long_short.T, data.sample.T)])
     year, kind = about["Year"].to_numpy(), about["Cat.Data"].to_numpy()
     rows = [_row("All", data, everything, months)]
     rows += [_row(f"Data: {k}", data, kind == k, months) for k in sorted(set(kind))]
