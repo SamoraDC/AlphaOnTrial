@@ -201,3 +201,14 @@ def test_reduced_tables_are_not_shared_by_accident(offline):
         exec(compile(file.read_text(), str(file), "exec"), scope)
         made.append(sources.cached("same", scope["make"])["x"].iloc[0])
     assert made == ["one", "two"]
+
+
+def test_a_source_file_is_read_again_only_after_it_changed(tmp_path, monkeypatch):
+    file, parsed = tmp_path / "study.py", []
+    parse = sources.ast.parse
+    monkeypatch.setattr(sources.ast, "parse", lambda text: parsed.append(text) or parse(text))
+    file.write_text('"""Words."""\nfrom paperlab import stats\nx = 1\n')
+    first = [(sources.meaning(file), tuple(sources._imported(file))) for _ in range(5)]
+    assert len(set(first)) == 1 and len(parsed) == 2 and first[0][1] == ("stats",)
+    file.write_text('"""Words."""\nfrom paperlab import fees, stats\nx = 22\n')
+    assert sources.meaning(file) != first[0][0] and tuple(sources._imported(file)) == ("fees", "stats")
