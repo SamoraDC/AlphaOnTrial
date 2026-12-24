@@ -109,3 +109,11 @@ says = [
   "If the expected return is a straight line in this week's return, the gap between the weeks after two groups is the slope times the gap between the groups.",
   "Timing profits, in shares of all coins, add up to zero; if the expected return rises in a straight line with this week's return, whoever tends to hold less after better weeks loses and whoever tends to hold more gains.",
 ]
+
+[proof.outcome]
+module = "BitcoinMomentumOutcome"
+theorems = ["BitcoinMomentumOutcome.pays_iff_prices_swing_enough", "BitcoinMomentumOutcome.calmer_prices_did_more"]
+says = [
+  "The gain of the rule grows with the square of the weekly swings, its trades only with the swings: it pays exactly when prices swing by more than a threshold given by cost and slope.",
+  "The rule can bear a quarter of the old cost; calmer prices took more of it than the smaller slope.",
+]
