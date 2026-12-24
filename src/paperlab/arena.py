@@ -2,29 +2,28 @@
 One yardstick for all strategies on an order book, so that studies of different papers can be compared.
 
 How far does a signal see, how fast is it used up, what is left of it when the order comes a little later, and what do
-spread and fees leave of that? And what does a resting order earn once it is filled? Every study answers with the same
-functions on the same days.
+the book and the fees leave of that? And what does a resting order earn? Every study answers with the same functions on
+the same days. ``yardstick`` puts the answers together.
 
-Time runs in steps of 0.1 s (``books``). Row k of an array is the state at the end of step k. A decision in row k may
-use rows up to k and nothing later. An order with a delay of d steps meets the book of row k + d.
-
-Bybit sends the book of a contract every 0.1 s at a fixed moment of the step, the phase, so a decision made from the
-book of row k with a delay of 0.1 s trades exactly at the next book. Three things follow:
+Time runs in steps of 0.1 s (``books``). Row k holds the book and the trades up to one moment, the last message of the step.
+A decision in row k may use rows up to k and nothing later. An order with a delay of d steps meets the book of row k + d:
 
 - A delay of zero trades at the price that made the signal. Nobody can do that; it is there to compare with papers.
-- Trades are stamped by the matching engine and are newer than the book of their row. A signal made from trades with a
-  delay of zero would buy at quotes that are already gone; its shortest honest delay is 0.1 s.
-- Another contract has another phase. Take its values through ``known_to``, or a part of the phase looks like a lead.
+- A delay of 0.1 s trades at the very next book, exactly 0.1 s later. That is a fast trader next to the exchange.
+- Another contract has another moment in the step. Take its values through ``known_to``, and trades of Binance through
+  ``tape``; otherwise a part of the phase looks like one market leading the other.
 
+Money is an order of 10,000 dollars unless a function says otherwise. Right after a strong signal the best price often holds
+only a few dollars, so half of the spread is not what such an order pays: ``take`` lets it walk through the book.
 All results are in basis points of the price.
 """
 
-from typing import Callable, Iterable, List, Mapping, NamedTuple, Optional, Sequence, Tuple
+from typing import Callable, Dict, Iterable, List, Mapping, NamedTuple, Optional, Sequence, Tuple
 
 import numpy as np
 import pandas as pd
 
-from paperlab import books, sources, stats
+from paperlab import books, tapes
 
 SECOND = 10  # steps
 STALE = 5 * SECOND  # a book without any message for longer is not believed
@@ -37,7 +36,7 @@ RESERVE = pd.date_range("2023-01-26", "2026-12-21", freq="15D")  # never read be
 LINEAR = ("BTCUSDT", "ETHUSDT", "XRPUSDT", "DOGEUSDT", "LTCUSDT", "ETCUSDT", "ROSEUSDT", "ENJUSDT")
 SPOT, SPOT_FROM = ("BTCUSDT", "ETHUSDT", "ETHBTC"), pd.Timestamp("2025-04-29")  # books every 0.2 s
 SHARED = [*(("linear", symbol) for symbol in LINEAR), ("inverse", "BTCUSD"), *(("spot", symbol) for symbol in SPOT)]
-HORIZONS = (0.1, 0.2, 0.5, 1, 2, 5, 10, 30, 60, 300, 900, 3600)  # seconds
+HORIZONS = (0.1, 0.2, 0.5, 1.0, 2.0, 5.0, 10.0, 30.0, 60.0, 300.0, 900.0, 3600.0)  # seconds
 DELAYS = (0.0, 0.1, 0.2, 0.5, 1.0)  # seconds
 
 
@@ -46,6 +45,7 @@ class Market(NamedTuple):
 
     symbol: str
     day: pd.Timestamp
+    kind: str  # 'linear', 'inverse' or 'spot'
     bid: np.ndarray
     ask: np.ndarray
     bid_size: np.ndarray
@@ -61,7 +61,12 @@ def market(symbol: str, day: object, kind: str = "linear") -> Market:
         raise RuntimeError(f"{day.date()} is kept for the final test")
     table = books.read("tenths", symbol, f"{day:%Y-%m-%d}", kind)
     bid, ask, bid_size, ask_size = (table[name].to_numpy(float) for name in ("bid", "ask", "bid_size", "ask_size"))
-    return Market(symbol, day, bid, ask, bid_size, ask_size, (bid + ask) / 2.0, usable(bid, ask, table["updates"].to_numpy()), table)
+    return Market(symbol, day, kind, bid, ask, bid_size, ask_size, (bid + ask) / 2.0, usable(bid, ask, table["updates"].to_numpy()), table)
+
+
+def earlier(day: object, count: int = 4) -> List[pd.Timestamp]:
+    """The sampled days before ``day``, for fitting; fewer at the start of the calendar."""
+    return list(CALENDAR[CALENDAR < pd.Timestamp(day)][-count:])
 
 
 def usable(bid: np.ndarray, ask: np.ndarray, updates: np.ndarray) -> np.ndarray:
@@ -70,6 +75,19 @@ def usable(bid: np.ndarray, ask: np.ndarray, updates: np.ndarray) -> np.ndarray:
     last = np.maximum.accumulate(np.where(updates > 0, rows, -1))
     with np.errstate(invalid="ignore"):
         return (last >= 0) & (rows - last <= STALE) & (ask > bid)
+
+
+def steps(seconds: float) -> int:
+    n = round(seconds * SECOND)
+    if n < 0 or abs(n - seconds * SECOND) > 1e-9:
+        raise ValueError(f"{seconds} s is not a whole number of steps of 0.1 s")
+    return n
+
+
+def tick(m: Market) -> float:
+    """The price step of the day: the smallest difference between two best prices that occurred."""
+    whole = np.unique(np.round(np.concatenate([m.bid[m.good], m.ask[m.good]]) * 1e8).astype(np.int64))
+    return float(np.gcd.reduce(np.diff(whole)) / 1e8) if len(whole) > 1 else np.nan
 
 
 # ------------------------------------------------------------------- building signals
@@ -82,7 +100,7 @@ def imbalance(m: Market) -> np.ndarray:
 
 
 def phase(m: Market) -> np.ndarray:
-    """Milliseconds from the start of a step to the moment up to which its book is known, from the last message."""
+    """Milliseconds from the start of a step to the moment up to which its row is known, from the last message."""
     last = m.table["last"].to_numpy(float)
     return pd.Series(np.where(last >= 0, last, np.nan)).ffill().fillna(100.0).to_numpy()
 
@@ -97,6 +115,19 @@ def known_to(m: Market, other: Market, values: np.ndarray) -> np.ndarray:
     return np.where(phase(other) <= phase(m), values, np.append(np.nan, values[:-1]))
 
 
+def tape(m: Market, symbol: str, exchange: str = "futures/um", shift: float = 0.0) -> pd.DataFrame:
+    """
+    Trades of Binance as they were known when the book of ``m`` was sent: ``price`` (the last one) and the columns of
+    ``books.on_grid``. ``shift`` is added to Binance's clock, in ms: the two clocks may differ, so show several.
+    """
+    orders = tapes.read(symbol, f"{m.day:%Y-%m-%d}", exchange)
+    orders = orders.assign(time=orders["time"] + shift)
+    last = m.table["last"].to_numpy()
+    price = np.full(len(last), np.nan)
+    price[books.step_of(orders["time"].to_numpy(), last)] = orders["last"].to_numpy()  # the last one of a step wins
+    return books.on_grid(orders, last).assign(price=pd.Series(price).ffill())
+
+
 def trailing(values: np.ndarray, seconds: float) -> np.ndarray:
     """Sum over the last ``seconds`` up to and including each step; NaN until there are so many."""
     n = steps(seconds)
@@ -106,52 +137,39 @@ def trailing(values: np.ndarray, seconds: float) -> np.ndarray:
     return out
 
 
-def steps(seconds: float) -> int:
-    n = round(seconds * SECOND)
-    if n < 0 or abs(n - seconds * SECOND) > 1e-9:
-        raise ValueError(f"{seconds} s is not a whole number of steps of 0.1 s")
-    return n
-
-
-def moved(m: Market, seconds: float, after: float = 0.0) -> np.ndarray:
+def moved(m: Market, seconds: float, rows: Optional[np.ndarray] = None) -> np.ndarray:
     """
-    Change of the mid-price from ``after`` seconds after each row to ``after + seconds``, in basis points.
+    Change of the mid-price over the next ``seconds``, in basis points, for every row or for some ``rows``.
 
-    NaN unless the book is good at the row and at both ends. Negative ``seconds`` give the past change up to the row.
+    NaN unless the book is good at both ends. Negative ``seconds`` give the change up to the row, for signals.
     """
-    n, first = steps(abs(seconds)), steps(after)
-    out = np.full(len(m.mid), np.nan)
-    size = len(m.mid) - n - first
-    if size <= 0:
-        return out
-    start, end = slice(first, first + size), slice(first + n, first + n + size)
+    rows = np.arange(len(m.mid)) if rows is None else np.asarray(rows, dtype=int)
+    n = steps(abs(seconds)) * (1 if seconds >= 0 else -1)
+    first, last = np.minimum(rows, rows + n), np.maximum(rows, rows + n)
+    inside = (first >= 0) & (last < len(m.mid))
+    first, last = np.where(inside, first, 0), np.where(inside, last, 0)
     with np.errstate(invalid="ignore"):
-        change = np.where(m.good[start] & m.good[end], (m.mid[end] / m.mid[start] - 1.0) * 1e4, np.nan)
-    if seconds < 0:
-        out[n:n + size] = change if first == 0 else np.nan
-        return out
-    out[:size] = np.where(m.good[:size], change, np.nan)
-    return out
+        return np.where(inside & m.good[first] & m.good[last], (m.mid[last] / m.mid[first] - 1.0) * 1e4, np.nan)
 
 
 # --------------------------------------------------------------- how far a signal sees
 
 
-def skill(signal: np.ndarray, m: Market, horizons: Iterable[float] = HORIZONS, every: float = 0.1) -> pd.DataFrame:
+def skill(signal: np.ndarray, m: Market, horizons: Iterable[float] = HORIZONS, every: float = 1.1) -> pd.DataFrame:
     """
     Sums from which correlation, slope and hit rate follow for each horizon, one row per horizon.
 
-    They add up over days and contracts: see ``correlation``. ``every`` thins the rows, for example to one per second.
+    Add them up over the days of a contract first and then ask ``correlation``: the correlation inside single days is
+    too low for long horizons. ``every`` thins the rows; 1.1 s takes all ten parts of a second in turn.
     ``hits`` counts the rows in which the price moved in the direction of the signal, ``moves`` those in which it moved.
     """
-    rows = np.zeros(len(signal), bool)
-    rows[steps(every) - 1::steps(every)] = True
-    rows &= np.isfinite(signal)
+    rows = np.arange(steps(every) - 1, len(signal), steps(every))
+    rows = rows[np.isfinite(signal[rows])]
     out = []
     for h in horizons:
-        later = moved(m, h)
-        used = rows & np.isfinite(later)
-        x, y = signal[used], later[used]
+        later = moved(m, h, rows)
+        used = np.isfinite(later)
+        x, y = signal[rows][used], later[used]
         push = np.sign(x) * np.sign(y)
         out.append({"horizon": h, "n": used.sum(), "x": x.sum(), "y": y.sum(), "xx": x @ x, "yy": y @ y, "xy": x @ y,
                     "hits": (push > 0).sum(), "moves": (push != 0).sum()})
@@ -165,15 +183,26 @@ def correlation(sums: pd.DataFrame) -> pd.Series:
     return cov / np.sqrt((sums["xx"] - sums["x"] ** 2 / n) * (sums["yy"] - sums["y"] ** 2 / n))
 
 
+def forecast_r2(sums: pd.DataFrame) -> pd.Series:
+    """Out-of-sample R2 when the signal is itself a forecast of the move in basis points, against forecasting nothing."""
+    return (2.0 * sums["xy"] - sums["xx"]) / sums["yy"]
+
+
+def level(signal: np.ndarray, strong: float) -> float:
+    """The ``strong`` quantile of the absolute signal over the rows in which it is not zero."""
+    size = np.abs(signal[np.isfinite(signal) & (signal != 0)])
+    return float(np.quantile(size, strong)) if len(size) else np.nan
+
+
 def events(signal: np.ndarray, threshold: float, apart: float) -> np.ndarray:
     """
     Rows in which the absolute signal reaches ``threshold``, each at least ``apart`` seconds after the one before.
 
-    The threshold must come from earlier days. Rows without a signal do not count.
+    The threshold must come from earlier days. Rows without a signal, or with a signal of zero, do not count.
     """
-    strong = np.flatnonzero(np.nan_to_num(np.abs(signal)) >= threshold)
-    chosen, wait = [], steps(apart)
-    position = 0
+    size = np.nan_to_num(np.abs(signal))
+    strong = np.flatnonzero((size >= threshold) & (size > 0))
+    chosen, position, wait = [], 0, steps(apart)
     while position < len(strong):
         chosen.append(strong[position])
         position = np.searchsorted(strong, strong[position] + wait)
@@ -184,27 +213,28 @@ def response(rows: np.ndarray, side: np.ndarray, m: Market, horizons: Iterable[f
     """
     Mean move of the mid-price in the direction ``side`` after events in ``rows``: the most a taker could catch.
 
-    ``gross`` is the mean in basis points and ``n`` the number of events whose later price is known.
+    ``gross`` is the mean in basis points and ``n`` the number of events whose later price is known. The moves of events
+    that follow each other closely overlap: only the average of a day is an observation.
     """
     out = []
     for h in horizons:
-        later = side * moved(m, h)[rows]
-        out.append({"horizon": h, "n": np.isfinite(later).sum(), "gross": np.nanmean(later) if np.isfinite(later).any() else np.nan})
+        later = side * moved(m, h, rows)
+        known = np.isfinite(later)
+        out.append({"horizon": h, "n": known.sum(), "gross": later[known].mean() if known.any() else np.nan})
     return pd.DataFrame(out).set_index("horizon")
 
 
-def half_time(gross: pd.Series) -> float:
+def half_time(gross: pd.Series, final: float) -> float:
     """
-    Seconds until half of the final move after an event has happened, from the ``gross`` of ``response``.
+    Seconds until half of the move at horizon ``final`` has happened, from averages over many days.
 
-    The final move is the largest one over the horizons. The value is interpolated between horizons; a move that is
-    already half done at the first horizon gives that horizon, and a signal without a positive move gives NaN.
+    ``final`` is fixed in the design: the largest of many noisy horizons would always find something. NaN when nothing is
+    left at that horizon. The value is interpolated; a move that is half done at the first horizon gives that horizon.
     """
-    gross = gross.dropna()
-    if not len(gross) or not gross.max() > 0:
+    gross = gross.dropna().loc[:final]
+    if not len(gross) or gross.index[-1] != final or not gross.loc[final] > 0:
         return np.nan
-    goal, done = gross.max() / 2.0, gross.to_numpy() >= gross.max() / 2.0
-    k = int(np.argmax(done))
+    goal, k = gross.loc[final] / 2.0, int(np.argmax(gross.to_numpy() >= gross.loc[final] / 2.0))
     if k == 0:
         return float(gross.index[0])
     (t0, t1), (g0, g1) = gross.index[k - 1:k + 1], gross.to_numpy()[k - 1:k + 1]
@@ -218,37 +248,54 @@ class Taken(NamedTuple):
     """Sums of a day for a position of one unit of money, in basis points."""
 
     gross: float  # at mid-prices
-    spread: float  # what crossing half the spread cost at every change of the position
+    crossing: float  # what market orders paid against the mid-price
     turnover: float  # sum of the changes; a round trip is 2
-    trips: float  # turnover / 2
     held: float  # share of the day with a position
+    room: float  # median of the dollars that waited at the best price when the orders came
+
+    @property
+    def trips(self) -> float:
+        return self.turnover / 2.0
 
     def net(self, fee: float) -> float:
         """After a fee in basis points per side."""
-        return self.gross - self.spread - fee * self.turnover
+        return self.gross - self.crossing - fee * self.turnover
 
     def break_even(self) -> float:
         """The fee per side that eats the whole profit."""
-        return (self.gross - self.spread) / self.turnover if self.turnover else np.nan
+        return (self.gross - self.crossing) / self.turnover if self.turnover else np.nan
 
 
-def take(wanted: np.ndarray, m: Market, delay: float, cost: Optional[Tuple[np.ndarray, np.ndarray]] = None) -> Taken:
+def crossing(m: Market, order: str = "10k") -> Tuple[np.ndarray, np.ndarray]:
+    """
+    What a market order pays against the mid-price for buying and for selling, row by row, in basis points.
+
+    ``order`` is "10k" or "400k" dollars, or "touch": half of the spread, the assumption of most papers. NaN where 200 levels do
+    not hold so much.
+    """
+    if order == "touch":
+        half = (m.ask - m.bid) / 2.0 / m.mid * 1e4
+        return half, half
+    beyond_ask, beyond_bid = (m.table[f"{side}_{order}"].to_numpy(float) / 1e4 for side in ("ask", "bid"))
+    return (m.ask * (1.0 + beyond_ask) / m.mid - 1.0) * 1e4, (1.0 - m.bid * (1.0 - beyond_bid) / m.mid) * 1e4
+
+
+def take(wanted: np.ndarray, m: Market, delay: float, order: str = "10k") -> Taken:
     """
     Holds ``wanted`` (between -1 and 1, NaN = no change) with market orders that arrive ``delay`` seconds later.
 
-    A change waits while the book is not good. Everything is closed at the last good book of the day. An order pays
-    half of the spread, or ``cost``: basis points from the mid-price for buying and for selling, see ``walk``.
+    A change waits while the book is not good. Everything is closed at the last good book of the day.
     """
     position = executed(wanted, m, delay)
     change = np.diff(position, prepend=0.0)
-    mid = pd.Series(np.where(m.good, m.mid, np.nan)).ffill().to_numpy()
-    with np.errstate(invalid="ignore"):
-        step = np.nan_to_num(np.diff(mid) / mid[:-1]) * 1e4
-        buying, selling = cost or 2 * ((m.ask - m.bid) / 2.0 / m.mid * 1e4,)
-    bought, sold = change > 0, change < 0
-    paid = change[bought] @ buying[bought] - change[sold] @ selling[sold]  # NaN when the book was too thin for an order
-    turnover = np.abs(change).sum()
-    return Taken(float(position[:-1] @ step), float(paid), float(turnover), float(turnover / 2.0), float((position != 0).mean()))
+    at = np.flatnonzero(change)
+    if not len(at):
+        return Taken(0.0, 0.0, 0.0, 0.0, np.nan)
+    buying, selling = crossing(m, order)
+    paid = np.where(change[at] > 0, buying[at], selling[at]) * np.abs(change[at])  # NaN: the book was too thin for the order
+    waiting = np.where(change[at] > 0, m.ask_size[at], m.bid_size[at]) * (1.0 if m.kind == "inverse" else m.mid[at])
+    gross = position[at[:-1]] @ (m.mid[at[1:]] / m.mid[at[:-1]] - 1.0) * 1e4
+    return Taken(float(gross), float(paid.sum()), float(np.abs(change[at]).sum()), float((position != 0).mean()), float(np.median(waiting)))
 
 
 def executed(wanted: np.ndarray, m: Market, delay: float) -> np.ndarray:
@@ -276,17 +323,10 @@ def hold(rows: np.ndarray, side: np.ndarray, seconds: float, size: int) -> np.nd
     return wanted
 
 
-def walk(m: Market, order: str, kind: str = "linear") -> Tuple[np.ndarray, np.ndarray]:
-    """What a market order of "10k", "100k" or "1m" dollars pays against the mid-price, at the last full second."""
-    seconds = books.read("seconds", m.symbol, f"{m.day:%Y-%m-%d}", kind)
-    last = (np.arange(len(m.mid)) + 1) // SECOND - 1
-    return tuple(np.where(last >= 0, seconds[f"{side}_cost_{order}"].to_numpy(float)[last], np.nan) for side in ("ask", "bid"))
-
-
 # --------------------------------------------------------------------- resting orders
 
 
-FILLS = ("front", "back", "through")
+FILLS = ("front", "middle", "back", "through")
 
 
 def rest(rows: np.ndarray, side: np.ndarray, m: Market, life: float, delay: float = 0.1,
@@ -296,180 +336,89 @@ def rest(rows: np.ndarray, side: np.ndarray, m: Market, life: float, delay: floa
 
     ``side`` is 1 for a buy order and -1 for a sell order. The order arrives ``delay`` seconds after the decision with
     the price that was best at the decision. If that price would trade at once, the exchange refuses it (post only).
-    The public data have no queue, so there are three answers to the question when an order is filled:
+    The public data have no queue, so there are four answers to the question when an order is filled:
 
         front    by the first market order that reaches its price: the best case
-        back     when the trades that reached its price are more than what waited there when it arrived; cancellations
-                 ahead of it are not counted, so this is too late rather than too early
+        middle   an estimate: what leaves the queue without a trade leaves evenly from before and behind the order
+        back     when the trades at its price are more than what waited there when it arrived: nobody ahead cancels
         through  only when a trade went beyond its price, or the other side of the book came to it: the worst case
 
-    One row per order: ``refused``, for each answer the step of the fill (-1 without one), and the profit in basis
+    One row per order: ``known``, ``refused``, for each answer the step of the fill (-1 without one), and the profit in basis
     points against the mid-price at the arrival (``half``: what the order hoped to earn) and ``after`` seconds
-    after the fill (``front_5`` and so on, before fees; NaN without a fill or without a later price).
+    after the fill (``front_5`` and so on, before fees; NaN without a fill or without a later price). Sum up with ``made``.
     """
-    rows, side, size_of_day = np.asarray(rows, dtype=int), np.asarray(side), len(m.mid)
+    rows, side, size = np.asarray(rows, dtype=int), np.asarray(side), len(m.mid)
     d, n = steps(delay), steps(life)
-    keep = rows + d + n < size_of_day
-    out = pd.DataFrame({"row": rows, "side": side})
+    arrive = np.minimum(rows + d, size - 1)
+    known = (rows + d + n < size) & m.good[rows] & m.good[arrive]
     price = np.where(side > 0, m.bid[rows], m.ask[rows])
-    arrive = np.minimum(rows + d, size_of_day - 1)
-    good = keep & m.good[rows] & m.good[arrive]
     with np.errstate(invalid="ignore"):
         refused = np.where(side > 0, m.ask[arrive] <= price, m.bid[arrive] >= price)
-    best = np.where(side > 0, m.bid[arrive], m.ask[arrive])
-    size = np.where(side > 0, m.bid_size[arrive], m.ask_size[arrive])
-    ahead = np.where(price == best, size, 0.0)  # a price better than the best has nobody ahead of it
-    behind = np.where(side > 0, best > price, best < price)  # the market left: the queue there is not known
-    out["price"], out["refused"], out["known"] = price, refused, good
-    out["half"] = np.where(good, side * (m.mid[arrive] - price) / price * 1e4, np.nan)
+    out = pd.DataFrame({"row": rows, "side": side, "price": price, "known": known, "refused": refused,
+                        "half": np.where(known, side * (m.mid[arrive] - price) / price * 1e4, np.nan)})
     filled = {name: np.full(len(rows), -1) for name in FILLS}
-    for sign, extreme, volume, other in ((1, "sell_low", "sell", m.ask), (-1, "buy_high", "buy", m.bid)):
-        own = np.flatnonzero(good & ~refused & (side == sign))
-        reached, traded = m.table[extreme].to_numpy(float), m.table[volume].to_numpy(float)
-        for part in np.array_split(own, max(1, len(own) * n // 4_000_000 + 1)):
-            if not len(part):
-                continue
-            window = arrive[part][:, None] + 1 + np.arange(n)  # steps after the one in which the order arrived
-            p = price[part][:, None]
-            with np.errstate(invalid="ignore"):
-                touch = sign * (reached[window] - p) <= 0
-                beyond = (sign * (reached[window] - p) < 0) | (sign * (other[window] - p) <= 0)
-            served = np.cumsum(np.where(touch, traded[window], 0.0), axis=1) > ahead[part][:, None]
-            served &= ~behind[part][:, None]
-            for name, happened in (("front", touch | beyond), ("back", served | beyond), ("through", beyond)):
-                first = np.argmax(happened, axis=1)
-                filled[name][part] = np.where(happened.any(axis=1), arrive[part] + 1 + first, -1)
+    for sign in (1, -1):
+        own = np.flatnonzero(known & ~refused & (side == sign))
+        if len(own):
+            for name, step in _queue(sign, arrive[own], price[own], m, n).items():
+                filled[name][own] = step
     for name in FILLS:
         out[name] = filled[name]
     for name in FILLS:
         for h in after:
-            end = np.minimum(filled[name] + steps(h), size_of_day - 1)
-            known = (filled[name] >= 0) & (filled[name] + steps(h) < size_of_day) & m.good[end]
-            out[f"{name}_{h}"] = np.where(known, side * (m.mid[end] - price) / price * 1e4, np.nan)
+            end = np.minimum(filled[name] + steps(h), size - 1)
+            there = (filled[name] >= 0) & (filled[name] + steps(h) < size) & m.good[end]
+            out[f"{name}_{h}"] = np.where(there, side * (m.mid[end] - price) / price * 1e4, np.nan)
     return out
 
 
-# ------------------------------------------------------------ the same table for every study
-
-
-def calendar(study) -> List[pd.Timestamp]:
-    """The shared days that the study may see now."""
-    return list(study.visible(pd.Series(0, index=CALENDAR)).index)
-
-
-def standard(study, signal: Callable[[Market], np.ndarray], seconds: float, contracts: Sequence[str] = LINEAR,
-             kind: str = "linear", strong: float = 0.9, name: str = "standard") -> pd.DataFrame:
+def _queue(sign: int, arrive: np.ndarray, price: np.ndarray, m: Market, n: int) -> Dict[str, np.ndarray]:
     """
-    The same questions to the signal of every study: one row per contract and day.
+    Follows the queue of all orders of one side step by step for ``n`` steps; the step of the fill under each rule.
 
-    ``signal(m)`` has one number per step, positive when it expects a rise, from rows up to that step. An event is a
-    step whose absolute signal is above the ``strong`` quantile, averaged over the four sampled days before it, at least
-    ``seconds`` after the event before. ``seconds`` is the horizon of the paper: the rule holds its position so long.
-
-        corr_H      correlation of the signal with the move of the next H seconds, once a second
-        gross_H     mean move in the direction of the signal H seconds after an event, basis points
-        events      number of events
-        take_D      gross profit per round trip when the order comes D seconds late, basis points at mid-prices
-        cross_D     what crossing the spread twice cost per round trip
-        trips_D     number of round trips
+    ``ahead`` is what waits before the order: for ``back`` only trades shorten it, for ``middle`` also a fair share of the
+    cancellations. While a better price exists the queue at the order's price is not seen, and it is infinite until it is.
     """
-    rows = []
-    for symbol in contracts:
-        levels: List[float] = []
-        for day in calendar(study):
-            stamp = f"{day:%Y-%m-%d}"
-            known = float(np.mean(levels[-4:])) if len(levels) >= 4 else np.nan
+    extreme, volume = ("sell_low", "sell") if sign > 0 else ("buy_high", "buy")
+    reached, traded = m.table[extreme].to_numpy(float), m.table[volume].to_numpy(float)
+    own, shown, other = (m.bid, m.bid_size, m.ask) if sign > 0 else (m.ask, m.ask_size, m.bid)
 
-            def make(symbol=symbol, stamp=stamp, known=known) -> pd.DataFrame:
-                return pd.DataFrame([one_day(signal, market(symbol, stamp, kind), known, seconds, strong)])
+    def seen(k: np.ndarray) -> np.ndarray:
+        """Size at the order's price in the book of step k: zero when the best price is worse, NaN when it is better."""
+        gap = sign * (own[k] - price)
+        return np.where(gap == 0, shown[k], np.where(gap < 0, 0.0, np.nan))
 
-            found = sources.cached(f"{study.slug}-{name}-{symbol}-{stamp}", make).iloc[0]
-            levels.append(found["level"])
-            rows.append({"contract": symbol, "day": day, **found})
-    return pd.DataFrame(rows)
-
-
-def one_day(signal: Callable[[Market], np.ndarray], m: Market, threshold: float, seconds: float, strong: float) -> dict:
-    values = np.where(m.good, signal(m), np.nan)
-    out = {"phase": float(np.median(phase(m))), "level": np.nanquantile(np.abs(values), strong) if np.isfinite(values).any() else np.nan}
-    out |= {f"corr_{h}": c for h, c in correlation(skill(values, m, every=1.0)).items()}
-    rows = events(values, threshold, seconds) if np.isfinite(threshold) else np.array([], int)
-    side = np.sign(values[rows])
-    out |= {f"gross_{h}": g for h, g in response(rows, side, m)["gross"].items()}
-    out["events"] = len(rows)
-    for delay in DELAYS:
-        done = take(hold(rows, side, seconds, len(m.mid)), m, delay)
-        out |= {f"take_{delay}": done.gross / done.trips if done.trips else np.nan,
-                f"cross_{delay}": done.spread / done.trips if done.trips else np.nan, f"trips_{delay}": done.trips}
-    return out
-
-
-def by_day(frame: pd.DataFrame, column: str) -> pd.Series:
-    """One value per day: the average over the contracts, each with the same weight."""
-    return frame.groupby("day")[column].mean().dropna()
+    queue = seen(arrive)
+    ahead = {"middle": np.where(np.isnan(queue), np.inf, queue), "back": np.where(np.isnan(queue), np.inf, queue)}
+    step = {name: np.full(len(arrive), -1) for name in FILLS}
+    for j in range(1, n + 1):
+        k = arrive + j
+        with np.errstate(invalid="ignore"):
+            touch = sign * (reached[k] - price) <= 0
+            beyond = (sign * (reached[k] - price) < 0) | (sign * (other[k] - price) <= 0)
+        sold = np.where(touch, traded[k], 0.0)
+        now = {"front": touch | beyond, "through": beyond, **{name: (touch & (sold > ahead[name])) | beyond for name in ahead}}
+        for name, happened in now.items():
+            step[name] = np.where(happened & (step[name] < 0), k, step[name])
+        after = seen(k)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            stayed = np.clip(after / np.maximum(queue - sold, 1e-12), 0.0, 1.0)  # below 1: something left without a trade
+        for name in ahead:
+            left = np.maximum(ahead[name] - sold, 0.0)
+            share = np.where(np.isfinite(stayed) & np.isfinite(left), stayed, 1.0) if name == "middle" else 1.0
+            ahead[name] = np.where(np.isnan(after), left, np.minimum(left * share, after))  # never more than what is shown
+        queue = np.where(np.isnan(after), np.maximum(queue - sold, 0.0), after)
+    return step
 
 
-def tested(frame: pd.DataFrame, column: str) -> Tuple[float, float]:
-    """Average over days and its t-statistic; the days are the observations, because contracts of a day move together."""
-    values = by_day(frame, column).to_numpy()
-    if len(values) < 3:
-        return (float(values.mean()) if len(values) else np.nan), np.nan
-    test = stats.mean_test(values)
-    return test.estimate, test.t
-
-
-def horizon_table(frame: pd.DataFrame) -> pd.DataFrame:
-    """How far the signal sees: correlation once a second, move after an event, and the share of the largest move."""
-    rows = [{"Seconds": h, "Correlation": tested(frame, f"corr_{h}")[0], "t": tested(frame, f"corr_{h}")[1],
-             "Move after an event, bp": tested(frame, f"gross_{h}")[0], "t of the move": tested(frame, f"gross_{h}")[1]}
-            for h in HORIZONS]
-    table = pd.DataFrame(rows)
-    largest = table["Move after an event, bp"].max()
-    table["Share of the largest %"] = 100.0 * table["Move after an event, bp"] / largest if largest > 0 else np.nan
-    return table
-
-
-def delay_table(frame: pd.DataFrame, fees: Mapping[str, float]) -> pd.DataFrame:
+def made(out: pd.DataFrame, after: float) -> pd.DataFrame:
     """
-    What a taker keeps of a round trip, in basis points, by delay. ``fees`` are basis points per side, by name.
+    What the orders of ``rest`` earned ``after`` seconds after the fill, before fees, one row per rule.
 
-    Zero delay is a price that nobody gets. The break-even fee is the one per side that leaves nothing.
+    ``per_order`` counts orders that were refused or never filled as zero. Compare strategies by it: an order that is seldom filled
+    can look better per fill and earn less.
     """
-    rows = []
-    for d in DELAYS:
-        left = frame.assign(left=frame[f"take_{d}"] - frame[f"cross_{d}"])
-        average, t = tested(left, "left")
-        rows.append({"Delay, s": d, "Round trips a day": by_day(frame, f"trips_{d}").mean(), "At mid-prices": tested(frame, f"take_{d}")[0],
-                     "Spread": tested(frame, f"cross_{d}")[0], "Before fees": average, "t": t, "Break-even fee": average / 2.0,
-                     **{f"After fee of {name}": average - 2.0 * fee for name, fee in fees.items()}})
-    return pd.DataFrame(rows)
-
-
-def calendar_table(frame: pd.DataFrame, columns: Mapping[str, str]) -> pd.DataFrame:
-    """Half-year by half-year: does it fade? ``columns`` maps titles to columns of ``standard`` or added ones."""
-    half = [f"{day.year}, {'first' if day.month < 7 else 'second'} half" for day in frame["day"]]
-    groups = frame.assign(half=half).groupby("half")
-    rows = [{"Half-year": name, "Days": own["day"].nunique(), **{title: by_day(own, column).mean() for title, column in columns.items()}}
-            for name, own in groups]
-    return pd.DataFrame(rows)
-
-
-def contract_table(frame: pd.DataFrame, columns: Mapping[str, str]) -> pd.DataFrame:
-    """Contract by contract, with the share of days on which the first of the ``columns`` was above zero."""
-    rows = []
-    for name in dict.fromkeys(frame["contract"]):
-        own = frame[frame["contract"] == name]
-        first = own[next(iter(columns.values()))].dropna()
-        rows.append({"Contract": name, **{title: own[column].mean() for title, column in columns.items()},
-                     "Days above zero %": 100.0 * (first > 0).mean() if len(first) else np.nan})
-    return pd.DataFrame(rows)
-
-
-def fade(days: pd.DatetimeIndex, values: np.ndarray) -> Optional[stats.Test]:
-    """Change per year, in percent of the average: -20 means that a fifth of the average is lost every year."""
-    values = np.asarray(values, dtype=float)
-    average = values.mean() if len(values) else np.nan
-    if len(values) < 24 or not average > 0:
-        return None
-    years = (days - days[0]).days.to_numpy() / 365.25
-    return stats.regression(values, (years - years.mean())[:, None])[1].scaled(100.0 / average)
+    sent = out[out["known"]]
+    rows = {name: {"filled": (sent[name] >= 0).mean(), "per_fill": sent[f"{name}_{after}"].mean(),
+                   "per_order": sent[f"{name}_{after}"].where(sent[name] >= 0, 0.0).mean()} for name in FILLS}
+    return pd.DataFrame(rows).T
