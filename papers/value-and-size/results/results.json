@@ -1,0 +1,348 @@
+{
+ "slug": "value-and-size",
+ "sealed": true,
+ "design_sha256": "66668fbb9c55a2d53dc0fcde722e76b26d4aac39ed9f4c9085ea30d3e2a5a7d4",
+ "engine_sha256": "e5d94966c7fd5f80fc8e2c1d2e12953db5193aa9aa0e9809207955e4092a6dc8",
+ "openings": [
+  {
+   "inherited": true,
+   "opened": "2026-12-23",
+   "effects": [
+    "value",
+    "size"
+   ],
+   "note": "in the old project, under the protocol of commit `875fbf2`"
+  }
+ ],
+ "verdict": {
+  "reproduction": "reproduced"
+ },
+ "effects": {
+  "value": {
+   "windows": {
+    "in_sample": {
+     "from": "1963-07-31",
+     "to": "1991-12-31",
+     "estimate": 0.377222,
+     "std_error": 0.158371,
+     "t": 2.38189,
+     "n": 342,
+     "freedom": 19.0,
+     "interval": [
+      0.0457476,
+      0.708697
+     ],
+     "clear": true,
+     "net": {
+      "estimate": 0.322222,
+      "std_error": 0.158371,
+      "t": 2.0346,
+      "n": 342,
+      "freedom": 19.0,
+      "interval": [
+       -0.00925243,
+       0.653697
+      ],
+      "clear": false
+     },
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "reproduced"
+   },
+   "ours_over_published": 0.943056
+  },
+  "size": {
+   "windows": {
+    "in_sample": {
+     "from": "1963-07-31",
+     "to": "1991-12-31",
+     "estimate": 0.259298,
+     "std_error": 0.235398,
+     "t": 1.10153,
+     "n": 342,
+     "freedom": 19.0,
+     "interval": [
+      -0.233396,
+      0.751992
+     ],
+     "clear": false,
+     "net": {
+      "estimate": 0.202298,
+      "std_error": 0.235398,
+      "t": 0.859388,
+      "n": 342,
+      "freedom": 19.0,
+      "interval": [
+       -0.290396,
+       0.694992
+      ],
+      "clear": false
+     },
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "reproduced"
+   },
+   "ours_over_published": 0.960364
+  },
+  "value_side": {
+   "windows": {
+    "in_sample": {
+     "from": "1963-07-31",
+     "to": "1991-12-31",
+     "estimate": 0.193441,
+     "std_error": 0.0717192,
+     "t": 2.6972,
+     "n": 342,
+     "freedom": 19.0,
+     "interval": [
+      0.0433309,
+      0.343551
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {}
+  },
+  "growth_side": {
+   "windows": {
+    "in_sample": {
+     "from": "1963-07-31",
+     "to": "1991-12-31",
+     "estimate": 0.183651,
+     "std_error": 0.0888092,
+     "t": 2.06793,
+     "n": 342,
+     "freedom": 19.0,
+     "interval": [
+      -0.00222884,
+      0.369531
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {}
+  },
+  "shared_movement": {
+   "windows": {
+    "in_sample": {
+     "from": "1963-07-31",
+     "to": "1991-12-31",
+     "estimate": 13.9847,
+     "std_error": 1.55448,
+     "t": 8.99642,
+     "n": 342,
+     "freedom": 19.0,
+     "interval": [
+      10.7312,
+      17.2383
+     ],
+     "clear": true,
+     "net": null,
+     "details": {
+      "market_alone": 79.3753,
+      "three_factors": 93.3601
+     }
+    }
+   },
+   "verdict": {
+    "reproduction": "reproduced"
+   },
+   "ours_over_published": 0.920049
+  },
+  "earnings_yield_explained": {
+   "windows": {
+    "in_sample": {
+     "from": "1963-07-31",
+     "to": "1991-12-31",
+     "estimate": 0.57904,
+     "std_error": 0.201839,
+     "t": 2.86883,
+     "n": 342,
+     "freedom": 19.0,
+     "interval": [
+      0.156587,
+      1.00149
+     ],
+     "clear": true,
+     "net": null,
+     "details": {
+      "market_alone": 0.493614,
+      "market_alone_t": 2.37884,
+      "three_factors": -0.0854264,
+      "three_factors_t": -0.701035
+     }
+    }
+   },
+   "verdict": {
+    "reproduction": "reproduced"
+   },
+   "ours_over_published": 0.933936
+  }
+ },
+ "sources": [
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/Historical_Archives/08%202005%20Update/ftp/F-F_Research_Data_Factors_TXT.zip",
+   "sha256": "5788b202778d8249dfdc279590374f81f19432cd7576932d6df6ef8131a2c74a",
+   "bytes": 11538,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/Historical_Archives/08%202006%20Update/ftp/F-F_Research_Data_Factors_TXT.zip",
+   "sha256": "6e240321b8b0d53e262e1b00f9750af828a09a66b5335fad0bdcbc8e45674ebb",
+   "bytes": 11690,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/Historical_Archives/08%202007%20Update/ftp/F-F_Research_Data_Factors_TXT.zip",
+   "sha256": "acc4cc3b2c051cc67e715ab75ef2015657b8bace2be9557c05668da9fcbf1185",
+   "bytes": 11820,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/Historical_Archives/08%202008%20Update/ftp/F-F_Research_Data_Factors_TXT.zip",
+   "sha256": "dd5d9315661b11013a30b04f53e7df7b233a8bf6c8cf20db69b314650f3a76b3",
+   "bytes": 12006,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/Historical_Archives/08%202011%20Update/ftp/F-F_Research_Data_Factors_TXT.zip",
+   "sha256": "0e5dea60156bc913ee2e3211b5d2b48e0fa89e0f2202f5604440d222b7f03465",
+   "bytes": 12377,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/Historical_Archives/08%202012%20Update/ftp/F-F_Research_Data_Factors_TXT.zip",
+   "sha256": "6e5704ebe46d2d57ad5d446a57a52a8137220f0252215ace541e44395ea72f67",
+   "bytes": 12535,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/Historical_Archives/08%202013%20Update/ftp/F-F_Research_Data_Factors_TXT.zip",
+   "sha256": "c0023f35b3e9798354aba9ba2645c86a42e4c4fdb21f85991f228735ab931b7d",
+   "bytes": 12614,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/Historical_Archives/08%202014%20Update/ftp/F-F_Research_Data_Factors_TXT.zip",
+   "sha256": "e778483cfcf4041821601433a5e470fd4b255082fa0355b35f70307a515f68e9",
+   "bytes": 12735,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/Historical_Archives/08%202015%20Update/ftp/F-F_Research_Data_Factors_CSV.zip",
+   "sha256": "d40f89a404b677d1bb071b1554acaa71ec50c7d50b46b1c2037e55230b0d1b4c",
+   "bytes": 12995,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/Historical_Archives/08%202016%20Update/ftp/F-F_Research_Data_Factors_CSV.zip",
+   "sha256": "7b5ae5d6f7d1c70b42de134a70937a34b7665ec7d8a714d1dad96bd7ae13b7ec",
+   "bytes": 13094,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/Historical_Archives/08%202017%20Update/ftp/F-F_Research_Data_Factors_CSV.zip",
+   "sha256": "26369097fe46248596152eedcccc7a3ec6aed755884f34af26a6797c498d21d4",
+   "bytes": 13253,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/Historical_Archives/08%202018%20Update/ftp/F-F_Research_Data_Factors_CSV.zip",
+   "sha256": "ba64a9e1f9ab063d49e42f33650811244814c6396414996de5c2377f742e74e0",
+   "bytes": 13441,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/Historical_Archives/08%202019%20Update/ftp/F-F_Research_Data_Factors_CSV.zip",
+   "sha256": "4c9701e4812baa9b5f6b13f0a8522ff38dea76aba8abfba52f7531ca1f134de4",
+   "bytes": 13577,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/Historical_Archives/08%202020%20Update/ftp/F-F_Research_Data_Factors_CSV.zip",
+   "sha256": "c0c3726daab4ea744924791243013fac97db9ac8b4c4abb1ef89613bd281e145",
+   "bytes": 13689,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/Historical_Archives/08%202021%20Update/ftp/F-F_Research_Data_Factors_CSV.zip",
+   "sha256": "81c676f216c5844bef2b9db8055a4f6bd988ca177d273026ab726a6152acb083",
+   "bytes": 13820,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/Historical_Archives/08%202022%20Update/ftp/F-F_Research_Data_Factors_CSV.zip",
+   "sha256": "846a6d2330504803faf710c608ca17ea0d71abb51a3859595f7fa95d2874dfb0",
+   "bytes": 13923,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/Historical_Archives/08%202023%20Update/ftp/F-F_Research_Data_Factors_CSV.zip",
+   "sha256": "77d9137fd2d9cc0a5afa17bac8305861ce994e7e74284c76fa925fe61f942d7f",
+   "bytes": 12724,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/Historical_Archives/08%202024%20Update/ftp/F-F_Research_Data_Factors_CSV.zip",
+   "sha256": "0b04328f5d25a6037281de3d7778ebd3932aebffba6fd4eb3fdfec44d4ba5a06",
+   "bytes": 12929,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/Historical_Archives/08%202025%20Update/ftp/F-F_Research_Data_Factors_CSV.zip",
+   "sha256": "b70e34975273b2bb267236fc59679a3252cbae3dc4c8bec8d44ea14a3d9ce17e",
+   "bytes": 12885,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/Historical_Archives/09%202009%20Update/ftp/F-F_Research_Data_Factors_TXT.zip",
+   "sha256": "de8e6df768137657f4ee2afecbd1f02d44a7c6bc21995e4172429453bafbe91f",
+   "bytes": 12146,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/Historical_Archives/09%202010%20Update/ftp/F-F_Research_Data_Factors_TXT.zip",
+   "sha256": "a7e253e394d406186ee72ae8d37aecd73b1df36b1617513bb02aeefc2d5bc6b4",
+   "bytes": 12249,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/Historical_Archives/09%202026%20Update/ftp/F-F_Research_Data_Factors_CSV.zip",
+   "sha256": "593f4fbef03181bc0b22ff6292f217689dd1fb79355049ca905d95b262040a66",
+   "bytes": 13065,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/25_Portfolios_5x5_CSV.zip",
+   "sha256": "2620276e6c6bc05e53ced0e329e4285ade808c5f27e195e4bf4615a87e1b1e81",
+   "bytes": 549792,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/6_Portfolios_2x3_CSV.zip",
+   "sha256": "9b2df595953a45509158ce7f3d5efbf0a652024f55bf0c3e7e0974e24cf1d088",
+   "bytes": 149538,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_CSV.zip",
+   "sha256": "f1a8f8fbe751f733e5d4382744cbf0732160a288f10af8aba400867d8fa029ba",
+   "bytes": 13094,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Portfolios_Formed_on_E-P_CSV.zip",
+   "sha256": "415972278d479514fe04f5771a4c6ee4d847814a4979031426045f0c79d07398",
+   "bytes": 164301,
+   "retrieved": "2026-12-24"
+  }
+ ]
+}
