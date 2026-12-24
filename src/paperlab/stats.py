@@ -130,7 +130,13 @@ def regression(y: Sequence[float], x: np.ndarray) -> List[Test]:
 
 
 def ratio_test(top: Sequence[float], bottom: Sequence[float]) -> Test:
-    """Sum of ``top`` over sum of ``bottom``, for example errors of a forecast over those of a benchmark."""
+    """
+    Sum of ``top`` over sum of ``bottom``, for example errors of a forecast over those of a benchmark.
+
+    Careful to a fault with fewer than about 50 observations (false alarms below 1 percent), where a
+    mean of differences says more. Too sure when both sums depend on their own past for months, as
+    daily errors of a volatility forecast do: add them up by quarter first.
+    """
     top, bottom = np.asarray(top, dtype=float), np.asarray(bottom, dtype=float)
     share = bottom / bottom.sum()
     ratio = top.sum() / bottom.sum()
