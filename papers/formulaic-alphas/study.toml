@@ -9,7 +9,7 @@ journal = "Wilmott"
 journal_short = "Wilmott"
 reference = "2016(84), 72-80"
 doi = "10.1002/wilm.10525"
-published = "2016-01"
+published = "2016-07"  # the issue of the journal; the formulas were on arXiv from 5 January 2016
 sample = ["2010-01", "2013-12"]
 topic = "Statistical arbitrage"
 
@@ -20,11 +20,11 @@ development = ["2020-01-01", "2020-12-31"]
 
 [data]
 sources = [
-  "Binance public archive: five-minute candles and funding of all 935 USDT futures listed since 2020, delisted ones included",
+  "Binance public archive: five-minute candles and funding of all 935 USDT futures listed since 2020, delisted ones included, and from December 2025 those on shares, metals and oil too",
   "The article on arXiv, from which the program reads the formulas",
 ]
 fidelity = "transfer"
-note = "US stocks, 2010 to 2013, returns of WorldQuant that are not public; here all futures of coins that anybody can trade"
+note = "US stocks, 2010 to 2013, returns of WorldQuant that are not public; here futures of Binance, most of them on coins, that anybody can trade"
 
 # Known each midnight: the 50 contracts with the largest traded value of the last 30 days, at least 60 days old.
 [universe]
@@ -72,11 +72,11 @@ label = "The ten best of the past year, chosen anew each month"
 unit = "% per year"
 
 [[effect]]
-id = "correlation"
-label = "Average correlation of two formulas"
+id = "unshared"
+label = "What two formulas do not share: 100 less their average correlation"
 unit = "%"
-published = 15.86
-where = "Table 1, mean; abstract"
+published = 84.14
+where = "Table 1, 100 less the mean of 15.86; abstract"
 
 [[effect]]
 id = "fade"
@@ -85,10 +85,9 @@ unit = "per year"
 
 [proof]
 module = "FormulaicAlphas"
-theorems = ["FormulaicAlphas.sharpe_of_mix", "FormulaicAlphas.correlation_sets_the_ceiling", "FormulaicAlphas.the_mix_trades_less", "FormulaicAlphas.pays_iff"]
+theorems = ["FormulaicAlphas.sharpe_of_mix", "FormulaicAlphas.correlation_sets_the_ceiling", "FormulaicAlphas.the_mix_pays_first"]
 says = [
   "Formulas that are alike and have the correlation ρ with each other have together the Sharpe ratio of one of them times the root of n / (1 + (n − 1) ρ).",
   "However many formulas are added, the mix never passes the ratio of one divided by the root of the correlation.",
-  "The mix never trades more than its formulas do on average, since a purchase of one is set off against a sale of another.",
-  "A portfolio earns money after costs exactly when what it earns per dollar traded exceeds the cost of trading a dollar.",
+  "Because purchases of one formula are set off against sales of another, the mix pays after costs whenever its formulas pay on average, also when it is scaled up to use the whole capital.",
 ]
