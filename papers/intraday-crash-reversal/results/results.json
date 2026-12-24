@@ -2,7 +2,7 @@
  "slug": "intraday-crash-reversal",
  "sealed": true,
  "design_sha256": "b3ce0d4349486bfc45a43e5b0d2ec8d64e660a497a15e36c8a0d0bb8867e5830",
- "engine_sha256": "ac4e3197d41e39e34ac18d680ec15b10685a568fe2eeab6f6cdd1f83c85918bc",
+ "engine_sha256": "2cc00c09eabecd44c9e8f61650742f34884bb9351d2df99c8e0beea625d27b47",
  "openings": [],
  "verdict": {
   "reproduction": "not testable"
