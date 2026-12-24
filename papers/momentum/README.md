@@ -35,7 +35,7 @@ Jegadeesh and Titman (1993), [Returns to Buying Winners and Selling Losers](http
 
 ![Winners minus losers over time](results/effect.svg)
 
-Data: 2 public files, addresses and hashes in `results/results.json`. Later data seen before this design existed, on 2026-12-23, in the old project, under the protocol of commit `875fbf2`: *Winners minus losers*. Later data seen before this design existed, on 2026-12-24, while the first version of this study was written: *Winners minus losers, February to December; Loss in January; Winners minus the average decile; Average decile minus losers; Winners minus losers, stocks weighted by size*. The design was public in commit `32745cb` before it was run on the later data on 2026-12-24. It had been opened 1 time(s) before in an earlier form, first on 2026-12-24; see the deviations below.
+Data: 2 public files, addresses and hashes in `results/results.json`. Later data seen before this design existed, on 2026-12-23, in the old project, under the protocol of commit `875fbf2`: *Winners minus losers*. Later data seen before this design existed, on 2026-12-24, while the first version of this study was written: *Winners minus losers, February to December; Loss in January; Winners minus the average decile; Average decile minus losers; Winners minus losers, stocks weighted by size*. The design was public in commit `3938fea` before the later data were opened on 2026-12-24. It was corrected after that, so it is no longer blind; the numbers above come from commit `32745cb` (opening 2, 2026-12-24). The deviations below say what changed.
 <!-- /results -->
 
 ## The claim
