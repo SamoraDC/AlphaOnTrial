@@ -2,7 +2,7 @@
  "slug": "equity-premium-prediction",
  "sealed": false,
  "design_sha256": "a5ad5d62d5440ef283b4d9b41fe7063baae929e4d238cf55e1049e05bd51786e",
- "engine_sha256": "e7f614bc2b50495d132aed2aeff4af37c2787f3f7b80b3ad48aeea6c69cc0f82",
+ "engine_sha256": "3672faca08ea83d88f7ddd8a1bebad8c1889c2091a17f19506082b80ab643cea",
  "openings": [
   {
    "design_commit": "88469ceb86ea5cc97384aeb794469c1fc05dca20",
