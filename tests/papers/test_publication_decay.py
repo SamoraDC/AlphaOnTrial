@@ -1,6 +1,7 @@
 """The pooled estimates and the tables of the study, on made-up signals whose decay is known."""
 
 import importlib.util
+import json
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -83,7 +84,7 @@ def test_the_interval_of_what_is_left_covers_the_truth():
 
 
 def test_every_table_is_built_when_the_study_is_open(data, monkeypatch):
-    design = {"signals": {"minimum_months": 36, "reproduced_t": 1.96, "clean_tests": ["port sort"], "minimum_signals": 10}}
+    design = {"signals": {"minimum_months": 36, "clean_tests": ["port sort"], "minimum_signals": 10}}
     monkeypatch.setattr(code, "load", lambda study: data)
     monkeypatch.setattr(code, "monthly_costs", lambda study, d: pd.DataFrame(0.1, index=d.dates, columns=d.signals.index))
     tables = code.tables(SimpleNamespace(design=design, sealed=False))
@@ -91,7 +92,7 @@ def test_every_table_is_built_when_the_study_is_open(data, monkeypatch):
     assert len(signals) == 60 and signals["Left %"].median() == pytest.approx(48, abs=12)
     assert np.allclose(signals["After sample %"] - signals["After costs %"], 0.1)
     assert np.allclose(signals["Short side share %"], 75)
-    assert set(signals["Verdict"]) <= {"holds", "decayed", "vanished", "inconclusive", "reversed", "not reproduced"}
+    assert set(signals["Verdict"]) <= {"holds", "decayed", "still positive", "mostly gone", "inconclusive", "reversed", "nothing to follow"}
     assert tables["groups"].loc[0, "Number"] == 60 and tables["groups"].loc[0, "Left %"] == pytest.approx(40, abs=6)
     assert tables["groups"].set_index("Signals").loc[["Data: Accounting", "Data: Price"], "Number"].sum() == 60
     assert np.allclose(tables["sides"]["Share of the short side %"], 75)
@@ -102,7 +103,7 @@ def test_every_table_is_built_when_the_study_is_open(data, monkeypatch):
 
 
 def test_a_sealed_study_shows_nothing_after_the_sample(data, monkeypatch):
-    design = {"signals": {"minimum_months": 36, "reproduced_t": 1.96, "clean_tests": ["port sort"], "minimum_signals": 10}}
+    design = {"signals": {"minimum_months": 36, "clean_tests": ["port sort"], "minimum_signals": 10}}
     monkeypatch.setattr(code, "load", lambda study: data)
     monkeypatch.setattr(code, "monthly_costs", lambda study, d: pd.DataFrame(0.1, index=d.dates, columns=d.signals.index))
     tables = code.tables(SimpleNamespace(design=design, sealed=True))
@@ -112,26 +113,34 @@ def test_a_sealed_study_shows_nothing_after_the_sample(data, monkeypatch):
 def test_the_counts_in_the_text_are_those_of_the_table():
     """Sentences with numbers that no generated table shows."""
     folder = FILE.parent
+    if json.loads((folder / "results" / "results.json").read_text())["sealed"]:
+        pytest.skip("the text speaks of the opened study")
     text = " ".join((folder / "README.md").read_text(encoding="utf-8").split())
     signals = pd.read_csv(folder / "results" / "signals.csv")
-    good = signals[signals["In sample t"] >= 1.96]
-    clean = good[good["Published %"].notna()]
+    good = signals[signals["Reproduced"] == "yes"]
+    printed = signals[signals["Published %"].notna()]
     weighted = good[good["Value-weighted after sample %"].notna()]
     priced = good[good["After costs %"].notna()]
-    ratio = 100 * (clean["In sample %"] / clean["Published %"]).median()
     count = good["Verdict"].value_counts()
-    above = lambda column: int((good[column] > 1.96).sum())  # noqa: E731
+    above = (good["Above zero after the sample"] == "yes").sum()
+    assert above == count["holds"] + count["still positive"] + count["decayed"]
+    assert good["Verdict"].isin(["nothing to follow"]).sum() == 0
     for sentence in (
-        f"Of the {len(signals)} signals, {len(good)} are significant again",
-        f"our median is {ratio:.0f}% of it",
-        f"So {count['holds'] + count['decayed']} signals are still clearly above zero, {count['vanished']} are clearly gone, "
-        f"and for {count['inconclusive']} the later years are too noisy to say",
-        f"{(signals['Adjusted p'] < 0.05).sum()} signals pass at a false discovery rate of 5%",
+        f"for {len(printed)} signals, our median is {100 * (printed['In sample %'] / printed['Published %']).median():.0f}% of it",
+        f"{(signals['Textbook t'] >= 1.96).sum()} of the {len(signals)} reach 1.96 in their own sample",
+        f"by that measure {len(good)} are clearly above zero",
+        f"So {above} signals are still clearly above zero, {count['decayed']} of them clearly smaller than before",
+        f"{count['mostly gone']} have clearly lost more than half",
+        f"For {count['inconclusive']}, about two in three",
+        f"about {0.025 * len(good):.0f} of the {above} would be there by luck",
+        f"{(good['Adjusted p'] < 0.05).sum()} pass at a false discovery rate of 5%",
         f"earns {weighted['Value-weighted after sample %'].mean():.2f}% per month after its sample instead of "
         f"{weighted['After sample %'].mean():.2f}%",
-        f"{above('Value-weighted after sample t')} of {len(weighted)} are above zero instead of {above('After sample t')}",
+        f"{(weighted['Above zero by size'] == 'yes').sum()} of {len(weighted)} are clearly above zero instead of "
+        f"{(weighted['Above zero after the sample'] == 'yes').sum()}",
         f"For {len(priced)} signals there is an estimate",
         f"falls from {priced['After sample %'].mean():.2f}% to {priced['After costs %'].mean():.2f}% per month",
-        f"and {(priced['After costs t'] > 1.96).sum()} stay above zero",
+        f"and {(priced['Above zero after costs'] == 'yes').sum()} stay clearly above zero",
+        f"clearly above zero fell from 64 to {above}",
     ):
         assert sentence in text, sentence
