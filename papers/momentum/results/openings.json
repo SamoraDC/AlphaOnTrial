@@ -1,8 +1,23 @@
 [
  {
-  "design_commit": "875fbf2",
-  "design_sha256": "protocol version 3 of the old project (legacy/config/research/protocol.toml)",
-  "opened": "2026-12-23"
+  "inherited": true,
+  "opened": "2026-12-23",
+  "effects": [
+   "winners_minus_losers"
+  ],
+  "note": "in the old project, under the protocol of commit `875fbf2`"
+ },
+ {
+  "inherited": true,
+  "opened": "2026-12-24",
+  "effects": [
+   "outside_january",
+   "january_loss",
+   "winners_side",
+   "losers_side",
+   "weighted_by_size"
+  ],
+  "note": "while the first version of this study was written"
  },
  {
   "design_commit": "3938fea5d4dbe8ab28e331aba0225272a6c30d34",
