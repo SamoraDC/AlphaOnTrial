@@ -2,16 +2,16 @@
 Rebuild everything on your own computer and check it against what is published here.
 
     python rebuild.py                     data, results and checks; safe to stop and start again
-    python rebuild.py --data              only the shared order books
+    python rebuild.py --data              only the shared data: order books, trades, candles, funding
     python rebuild.py --data --keep-raw   also keep the original files of the exchanges
     python rebuild.py --check             download nothing, check what is already here
 
-Needs Python 3.12 or later, Rust (https://rustup.rs), 25 GB of disk (170 GB more with --keep-raw) and patience: about
+Needs Python 3.12 or later, Rust (https://rustup.rs), 35 GB of disk (170 GB more with --keep-raw) and patience: about
 150 GB are downloaded from the public archives of Bybit and Binance, reduced day by day and deleted again. Lean
 (https://lean-lang.org) is only needed for the proofs. Works on Windows, Linux and macOS. No account and no key.
 
-What is compared: the hash of every table of the order books with catalogue/order_books.csv, and every number of every
-study with papers/*/results/results.json. The last lines say what agrees and what does not.
+What is compared: the hash of every shared table with catalogue/order_books.csv and catalogue/shared_tables.csv, and every
+number of every study with papers/*/results/results.json. The last lines say what agrees and what does not.
 """
 
 import argparse
@@ -25,6 +25,7 @@ import subprocess
 import sys
 import time
 from pathlib import Path
+from typing import Callable
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
@@ -35,7 +36,7 @@ def prepare() -> None:
     """Python packages and the tools that are not Python."""
     if sys.version_info < (3, 12):
         sys.exit("Python 3.12 or later is needed")
-    wanted = ("numpy", "pandas", "scipy", "statsmodels", "matplotlib", "pyarrow", "openpyxl", "xlrd", "requests", "pytest")
+    wanted = ("numpy", "pandas", "scipy", "statsmodels", "matplotlib", "pyarrow", "openpyxl", "xlrd", "requests", "pypdf", "pytest")
     if any(importlib.util.find_spec(name) is None for name in wanted):
         print("installing the Python packages of pyproject.toml")
         subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-e", ".[dev]"], cwd=ROOT, check=True)
@@ -63,6 +64,28 @@ def one_day(job: tuple) -> str:
         return f"{kind} {symbol} {day}: {type(error).__name__}: {error}"
 
 
+def one_table(job: tuple) -> str:
+    """The same for a table of trades, candles or funding."""
+    kind, name, known, only_check = job
+    from contextlib import nullcontext
+
+    from paperlab import manifest
+
+    try:
+        with manifest.offline() if only_check else nullcontext():
+            for attempt in range(4):
+                try:
+                    here = manifest.other(kind, name)
+                    break
+                except Exception:
+                    if attempt == 3 or only_check:
+                        raise
+                    time.sleep(15 * 2**attempt)
+        return "" if here == known else f"{kind} {name}: other values than the published ones"
+    except Exception as error:
+        return f"{kind} {name}: {type(error).__name__}: {error}"
+
+
 def order_books(options: argparse.Namespace) -> list:
     from paperlab import manifest
 
@@ -71,12 +94,27 @@ def order_books(options: argparse.Namespace) -> list:
         return []
     known = manifest.published()
     jobs = [(kind, symbol, day, hashes, options.keep_raw, options.check) for (kind, symbol, day), hashes in known.items()]
-    print(f"{len(jobs)} contract-days of order books")
+    return together(one_day, jobs, "contract-days of order books", options.jobs)
+
+
+def other_tables(options: argparse.Namespace) -> list:
+    from paperlab import manifest
+
+    if not manifest.OTHERS.exists():
+        print("  the list of the other tables, catalogue/shared_tables.csv, is not published yet")
+        return []
+    jobs = [(kind, name, value, options.check) for (kind, name), value in manifest.published_others().items()]
+    return together(one_table, jobs, "tables of trades, candles and funding", options.jobs)
+
+
+def together(work: Callable[[tuple], str], jobs: list, what: str, processes: int) -> list:
+    """All jobs in several processes, with a line now and then; the answers that name a problem."""
+    print(f"{len(jobs)} {what}")
     problems, began = [], time.time()
-    with concurrent.futures.ProcessPoolExecutor(options.jobs) as pool:
-        for done, answer in enumerate(pool.map(one_day, jobs), 1):
+    with concurrent.futures.ProcessPoolExecutor(processes) as pool:
+        for done, answer in enumerate(pool.map(work, jobs), 1):
             problems += [answer] if answer else []
-            if answer or done % 25 == 0 or done == len(jobs):
+            if answer or done % max(25, len(jobs) // 40) == 0 or done == len(jobs):
                 left = (time.time() - began) / done * (len(jobs) - done)
                 print(f"  {done} of {len(jobs)}, about {left / 60:.0f} minutes left" + (f"   PROBLEM: {answer}" if answer else ""), flush=True)
     return problems
@@ -134,14 +172,14 @@ def checks() -> list:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--data", action="store_true", help="only the shared order books")
+    parser.add_argument("--data", action="store_true", help="only the shared data")
     parser.add_argument("--check", action="store_true", help="download nothing")
     parser.add_argument("--keep-raw", action="store_true", help="keep the original files in data/raw")
     parser.add_argument("--jobs", type=int, default=min(4, max(1, (os.cpu_count() or 2) - 1)), help="processes at a time")
     options = parser.parse_args()
     prepare()
-    print("1. order books")
-    problems = order_books(options)
+    print("1. shared data")
+    problems = order_books(options) + other_tables(options)
     if not options.data and not options.check:
         print("2. studies")
         problems += studies()
