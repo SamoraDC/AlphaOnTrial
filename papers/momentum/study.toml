@@ -76,3 +76,6 @@ says = [
 [summary]
 note = "About half of the published return is left since 1990, but so unevenly that these data can call it neither alive nor dead; costs take most of the rest."
 who_pays = "Holders of past losers and people who sell winners early, most likely because they do not want to admit a loss; followers of the rule pay in crashes such as 2009."
+kind = "momentum"
+horizon = "6 months"
+why = "Winners were ahead by about half as much as before, which is not clearly more than nothing; weighted by company size, trading takes most of what is left."
