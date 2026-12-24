@@ -5,6 +5,7 @@ The numbers of every README are written by this module from results.json, never 
 """
 
 import json
+import math
 import re
 from collections import Counter
 from pathlib import Path
@@ -13,11 +14,12 @@ from typing import Any, Dict, List, Optional
 import pandas as pd
 
 from paperlab import catalogue, decay
-from paperlab.study import PAPERS, ROOT, Study
+from paperlab.study import PAPERS, ROOT, Study, engine_sha256
 
 START, END = "<!-- results: written by `python -m paperlab report`, do not edit -->", "<!-- /results -->"
 # Between the marks goes results/NAME.csv, all of it or the columns listed after a colon.
 TABLE = re.compile(r"<!-- table ([\w-]+)(?:: ([^>]*?))? -->\n.*?<!-- /table -->", re.DOTALL)
+MARK = re.compile(r"<!--\s*/?\s*table", re.IGNORECASE)
 WINDOWS = [
     ("in_sample", "Ours, in sample"),
     ("before_sample", "Before the sample"),
@@ -25,18 +27,19 @@ WINDOWS = [
     ("until_publication", "Sample end to publication"),
     ("after_publication", "After publication"),
 ]
-STALE = "**The design or the code changed after these results were made. Run the study again.**"
+STALE = "**The design, its code or the shared code changed after these results were made. Run the study again.**"
 STAR = "\\* the 95% interval excludes “no effect”."
+ARROW = "a → b: the version of the strategy that can be traded is another one than in the row; its result before and after costs."
 
 
 def number(value: Any) -> str:
-    """Three significant digits, enough for a table."""
+    """At least two significant digits, enough for a table."""
     if value is None:
         return "–"
     if isinstance(value, str):
         return value
     size = abs(value)
-    digits = 0 if size >= 100 else 1 if size >= 10 else 2 if size >= 0.1 or size == 0 else 3 if size >= 0.01 else 4
+    digits = 0 if size >= 100 else 1 if size >= 10 else 2 if size >= 0.1 or size < 1e-7 else 1 - math.floor(math.log10(size))
     text = f"{value:,.{digits}f}"
     if float(text.replace(",", "")) == 0:
         text = text.lstrip("-")
@@ -75,8 +78,9 @@ def load(study: Study) -> Dict[str, Any]:
 
 
 def current(study: Study, results: Dict[str, Any]) -> bool:
-    """Whether the results come from the design and the code as they are now."""
-    return results["design_sha256"] == study.design_sha256 and results["sealed"] == study.sealed
+    """Whether the results come from the design, its code and the shared code as they are now."""
+    return (results["design_sha256"] == study.design_sha256 and results["sealed"] == study.sealed
+            and results["engine_sha256"] == engine_sha256())
 
 
 # ----------------------------------------------------------------- one study
@@ -118,11 +122,12 @@ def _decay_text(effect: Dict[str, Any]) -> str:
     if not d:
         if effect.get("over_published") is None:
             return ""
-        return (f"- Size against the published number: {percent(effect['over_published'])}. Another market or period is used, "
-                "so a difference may come from the market and not from time.")
+        low, high = effect["over_published_interval"]
+        return (f"- Size against the published number: {percent(effect['over_published'])} (95% interval {percent(low)} to "
+                f"{percent(high)}). Another market or period is used, so a difference may come from the market and not from time.")
     interval = d["kept_interval"]
     share = f"95% interval {percent(interval[0])} to {percent(interval[1])}" if interval else \
-        "no interval, the effect in the sample is too weak"
+        "no interval, the effect in the sample is not clearly above zero"
     lines = [f"- Left after the sample: **{percent(d['kept'])}** of the effect in the sample ({share}). "
              f"The drop is {number(d['drop'])} (t = {number(d['drop_t'])}, {chance(d['drop_p'])})."]
     if d["half_life_years"] is not None:
@@ -131,8 +136,9 @@ def _decay_text(effect: Dict[str, Any]) -> str:
         lines.append("- Half-life, if it decayed exponentially from the end of the sample: "
                      f"{'none, the estimate did not fall' if life == 'never' else life + ' years'}{between}.")
     if d["power"] is not None:
-        lines.append(f"- What these data can show: an unchanged effect would be found with probability {percent(d['power'])}, a loss "
-                     f"of half with {percent(d['power_of_halving'])}. The smallest effect found with 80% is {number(d['detectable'])}.")
+        lines.append(f"- What these data can show: an unchanged effect would come out above zero with probability {percent(d['power'])}; "
+                     f"the smallest effect found with 80% is {number(d['detectable'])}. The loss of half of it would show as a drop with "
+                     f"probability {percent(d['power_of_halving'])}, and as *decayed* less often, since it must also stay above zero.")
     if effect.get("break"):
         b = effect["break"]
         lines.append(f"- Most likely single break: {b['date'][:7]}, from {number(b['before'])} to {number(b['after'])}, "
@@ -182,10 +188,12 @@ def _provenance(study: Study, results: Dict[str, Any]) -> str:
     first, last = own[0], own[-1]
     text += f"The design was public in commit `{first['design_commit'][:7]}` before the later data were opened on {first['opened']}."
     if len(own) > 1:
-        text += (f" It was corrected after that, so it is no longer blind; the numbers above come from commit "
+        text += (f" It was corrected after that, so it is no longer blind; the design used here is that of commit "
                  f"`{last['design_commit'][:7]}` (opening {len(own)}, {last['opened']}). The deviations below say what changed.")
-    if results.get("moved_when_opened"):
-        text += " **Numbers of the sample moved when the later data were opened: " + "; ".join(results["moved_when_opened"]) + ".**"
+    if results["engine_sha256"] != last.get("engine_sha256"):
+        text += " The shared statistics or data readers were corrected after the opening, and all numbers were computed again."
+    if last.get("moved"):
+        text += " **Numbers of the sample moved when the later data were opened: " + "; ".join(last["moved"]) + ".**"
     return text
 
 
@@ -213,11 +221,14 @@ def scoreboard(found: List[Study]) -> str:
                        ("tradable", verdict["tradable"]), "studies"])
         windows = main["windows"]
         kept = main["decay"]["kept"] if "decay" in main else None
-        net = (results["effects"][study.traded]["windows"].get("after_sample") or {}).get("net")
+        traded = results["effects"][study.traded]["windows"].get("after_sample") or {}
+        after_costs = with_t(traded.get("net")) or "n/a"
+        if traded.get("net") and study.traded != study.main:
+            after_costs = f"{number(traded['estimate'])} → {after_costs}"
         rows.setdefault(paper["topic"], []).append(
             f"| [{name}](papers/{study.slug}/README.md) | {_citation(paper)} | {design['unit']} | {number(design['published'])} | "
             f"{number(windows['in_sample']['estimate']) if 'in_sample' in windows else 'other data'} | "
-            f"{with_t(windows.get('after_sample'))} | {percent(kept)} | {with_t(net) or 'n/a'} | {verdict['after_sample']} |")
+            f"{with_t(windows.get('after_sample'))} | {percent(kept)} | {after_costs} | {verdict['after_sample']} |")
         if "who_pays" in study.design.get("summary", {}):
             payers.setdefault(paper["topic"], []).append(f"- **{name}**: {study.design['summary']['who_pays']}")
     parts = [_totals_text(totals), ""]
@@ -227,7 +238,7 @@ def scoreboard(found: List[Study]) -> str:
                   "| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |", *rows[topic], ""]
         if topic in payers:
             parts += ["Who pays:", "", *payers[topic], ""]
-    return "\n".join(parts + ([STAR] if rows else [])).rstrip()
+    return "\n".join(parts + ([STAR, "", ARROW] if rows else [])).rstrip()
 
 
 def _citation(paper: Dict[str, Any]) -> str:
@@ -295,6 +306,8 @@ def insert_tables(file: Path, sealed: bool = False) -> bool:
         return f"{head}\n{table}\n<!-- /table -->"
 
     text = file.read_text(encoding="utf-8")
+    if len(MARK.findall(text)) != 2 * len(TABLE.findall(text)):
+        raise ValueError(f"{file}: a mark of a table is misspelt or has no end, so the table would never be refreshed")
     new = TABLE.sub(fresh, text)
     if new != text:
         file.write_text(new, encoding="utf-8")
@@ -322,6 +335,12 @@ def write_all() -> List[str]:
 
 
 def stale(found: List[Study]) -> List[str]:
-    """Studies whose results were made with another design or code than the one on disk."""
-    return [f"{s.slug}: results are older than the design, run it again" for s in found
-            if (s.path / "results" / "results.json").exists() and not current(s, load(s))]
+    """What is old or missing although the pages agree with the results."""
+    out = []
+    for study in found:
+        if (study.path / "results" / "results.json").exists():
+            if not current(study, load(study)):
+                out.append(f"{study.slug}: results are older than the design or the shared code, run it again")
+            if not (study.path / "README.md").exists():
+                out.append(f"{study.slug}: has results but no report")
+    return out + catalogue.missing(ROOT / "catalogue", found)
