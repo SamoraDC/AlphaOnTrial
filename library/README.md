@@ -12,6 +12,8 @@ in Lean is on a page of its own.
 <!-- shelves: written by `python -m paperlab report`, do not edit -->
 **12 strategies and laws**: there before costs, no profit shown after them 2, cannot be told yet 5, loses after costs 2, laws and measurements 3.
 
+**Counted together.** 9 of them were traded on paper after costs. If none of these earned or lost anything, luck alone would still put 0.2 on the shelf of those that work. After a correction for 9 tests at once, none still earns something and 2 still lose (Market making, Short-term reversal).
+
 ## There before costs, no profit shown after them
 
 The effect is still visible in later data. What is left after costs is too small or too uncertain.
@@ -59,6 +61,6 @@ Not a strategy by itself: facts that strategies build on, such as volatility, im
   cheapest trader, not to zero. [`Common.lean`](../lean/Common.lean) proves this for traders who compete for one gap.
 - **Fades** is the share of the effect that is left after the paper's sample or, where the paper's own data are not public, the change per year
   in our data.
-- **Many tests, some luck.** With many strategies on the shelf a few look good by chance. The more there are, the stronger a single result has
-  to be before it means something.
+- **Many tests, some luck.** With many strategies on the shelf a few look good by chance. The shelves judge each strategy alone; *counted together*
+  asks which of them would still stand if all of them had been tried by one person (Holm's correction, 5% for the whole library).
 - Fees are those of a regular client. A fund or a market maker pays less and can keep what others cannot.
