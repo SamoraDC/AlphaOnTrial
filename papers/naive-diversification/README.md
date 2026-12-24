@@ -34,7 +34,7 @@ and data are on the [page of Lorenzo Garlappi](https://sites.google.com/site/lor
 
 ![Equal weights minus mean-variance weights over time](results/effect.svg)
 
-Data: 5 public files, addresses and hashes in `results/results.json`. Later data seen before this design existed, on 2026-12-24, for one of its four data sets, the ten industries, in a quick calculation of the search that proposed the paper: *Equal weights minus mean-variance weights; Equal weights minus the average of the 12 models*. Later data seen before this design existed, on 2026-12-24, only the side of equal weights, not that of the market, in the same calculation: *Ten industries and the market in equal parts, minus the market alone*. The design was public in commit `d4e5d92` before the later data were opened on 2026-12-24.
+Data: 5 public files, addresses and hashes in `results/results.json`. Later data seen before this design existed, on 2026-12-24, for one of its four data sets, the ten industries, in a quick calculation of the search that proposed the paper: *Equal weights minus mean-variance weights; Equal weights minus the average of the 12 models*. Later data seen before this design existed, on 2026-12-24, only the side of equal weights, not that of the market, in the same calculation: *Ten industries and the market in equal parts, minus the market alone*. The design was public in commit `d4e5d92` before the later data were opened on 2026-12-24. The shared statistics or data readers were corrected after the opening, and all numbers were computed again.
 <!-- /results -->
 
 ## The claim
