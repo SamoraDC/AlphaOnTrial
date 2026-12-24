@@ -14,6 +14,7 @@ from typing import List, NamedTuple, Optional, Sequence, Tuple
 import numpy as np
 from scipy import fft
 from scipy import stats as distributions
+from scipy.optimize import brentq
 
 ALWAYS = math.inf  # degrees of freedom of a normal test
 
@@ -208,12 +209,16 @@ def ratio_interval(numerator: Test, denominator: Test, level: float = 0.95) -> O
 
 def power(effect: float, test: Test, level: float = 0.95) -> float:
     """Chance that the interval of a test this precise ends up above zero if the effect is ``effect``."""
-    return 1.0 - tail(effect / test.std_error - quantile(0.5 + level / 2.0, test.freedom))
+    needed, center = quantile(0.5 + level / 2.0, test.freedom), effect / test.std_error
+    if math.isinf(test.freedom):
+        return tail(needed - center)
+    return float(distributions.nct.sf(needed, test.freedom, center))
 
 
 def detectable_effect(test: Test, chance: float = 0.8, level: float = 0.95) -> float:
     """Smallest true effect that a test this precise finds with probability ``chance``."""
-    return (quantile(chance) + quantile(0.5 + level / 2.0, test.freedom)) * test.std_error
+    needed = quantile(0.5 + level / 2.0, test.freedom)
+    return brentq(lambda effect: power(effect, test, level) - chance, 0.0, 3.0 * (needed + quantile(chance)) * test.std_error)
 
 
 # ------------------------------------------------------ one break in the mean
