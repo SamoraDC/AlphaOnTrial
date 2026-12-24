@@ -1,4 +1,4 @@
-Month before,Sample %,Sample t,By size: Sample %,By size: Sample t
-Calm,1.69618,7.10571,0.592952,2.46468
-Middle,1.78916,7.71249,0.682718,2.68455
-Turbulent,3.76406,5.38464,1.81642,3.03077
+Month before,Sample %,Sample t,Later %,Later t,By size: Sample %,By size: Sample t,By size: Later %,By size: Later t
+Calm,1.69618,7.10571,0.533535,1.86857,0.592952,2.46468,-0.226137,-0.726539
+Middle,1.78916,7.71249,0.190772,0.445928,0.682718,2.68455,-0.781108,-1.69898
+Turbulent,3.76406,5.38464,1.44007,2.75298,1.81642,3.03077,0.154191,0.218569
