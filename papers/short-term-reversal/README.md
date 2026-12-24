@@ -4,7 +4,11 @@ Jegadeesh (1990), [Evidence of Predictable Behavior of Security Returns](https:/
 *Journal of Finance* 45(3), 881–898; the author links a scan of the journal version on [his page](https://sites.google.com/view/njegadeesh/home).
 We found no code of his. Portfolios: [Kenneth French](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html) and the replication of [Chen and Zimmermann](https://www.openassetpricing.com/) ([code](https://github.com/OpenSourceAP/CrossSection)).
 
-> **Resumo.** TODO after opening
+> **Resumo.** Comprar as ações que mais caíram no último mês e vender as que mais subiram rendia 1,99% ao mês no artigo e 2,38% na nossa reprodução, além do que o
+> mercado explica. Depois da amostra (1988–2026) sobrou menos de um terço, 0,70% ao mês, e só nas empresas menores; para quem compra um pregão mais tarde, o resto já
+> não se distingue de zero. Não dá para operar: com peso pelo tamanho das empresas, a regra não mostra ganho nem antes dos custos (−0,36% ao mês). Quem paga,
+> provavelmente, é quem vende com pressa na queda ou compra na alta. O primeiro já não paga um preço visível, talvez porque mais gente espera para comprar dele; o
+> segundo ainda perde 0,58% ao mês em relação à ação média.
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
@@ -36,80 +40,108 @@ Data: 9 public files, addresses and hashes in `results/results.json`. Later data
 
 ## The claim
 
-Each month, buy the tenth of all stocks that fell most in the month before and sell the tenth that rose most. From 1934 to 1987 this earned 1.99% per
-month beyond what the market explains. The 2.49% of the abstract belong to a sort on a forecast from 14 past months.
-
-The author also asked whether the profit is real. A closing price is recorded at the bid or at the ask, the prices at which a dealer buys and sells. A
-stock that closes the month at the bid looks like a loser and then seems to recover. Without the last day of the month, the profit from 1963 to 1987 fell
-from 1.53% to 1.08% (Table VI). After costs of 0.9% per month he kept 13.9% per year and called it "economically significant" (p. 889).
+Each month, buy the tenth of all stocks that fell most in the month before and sell the tenth that rose most. From 1934 to 1987 this earned 1.99% per month beyond what
+the market explains. The 2.49% of the abstract belong to a sort on a forecast from 14 past months. Is the profit real? A closing price is recorded at the bid or at the
+ask, where a dealer buys and sells. A stock that ends the month at the bid looks like a loser and then seems to recover. Without the last day of the month, the profit
+from 1963 to 1987 fell from 1.53% to 1.08% (Table VI). After a cost of about 0.9% per month he still found it "economically significant" (p. 889).
 
 ## Reproduction
 
-The numbers are intercepts, as in the paper: what is left, in percent per month, when the return of the average stock is held constant (for the version by
-size, the return of the market). Our main effect uses French's portfolios and is a fifth larger than the published one, because it holds other stocks:
+The numbers are intercepts, as in the paper: what is left per month when the return of the average stock is held constant (for the version by size, that of the market).
+Our main effect uses French's portfolios and is a fifth larger, because it holds other stocks:
 
-<!-- table constructions -->
-| Stocks | 1934–1962 % | 1934–1962 t | 1963–1987 % | 1963–1987 t | Sample % | Sample t | 1988–2000 % | 1988–2000 t | 2001–2025 % | 2001–2025 t | Later % | Later t |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Paper |  |  | 1.53 | 7.41 | 1.99 | 12.6 |  |  |  |  |  |  |
-| NYSE stocks only | 2.49 | 4.89 | 1.48 | 5.12 | 2.02 | 6.09 | 0.44 | 1.32 | −0.32 | −1.04 | −0.064 | −0.28 |
-| All exchanges, tenths cut at NYSE stocks (main effect) | 2.48 | 4.97 | 2.24 | 6.75 | 2.38 | 7.30 | 1.54 | 4.01 | 0.28 | 0.72 | 0.70 | 2.42 |
-| All exchanges, tenths of all stocks | 2.49 | 4.89 | 2.74 | 7.00 | 2.62 | 7.58 | 2.42 | 4.20 | 0.54 | 1.09 | 1.18 | 3.01 |
+<!-- table constructions: Stocks, 1934–1962 %, 1963–1987 %, Sample %, Sample t, 1988–2000 %, 2001–2025 %, Later %, Later t -->
+| Stocks | 1934–1962 % | 1963–1987 % | Sample % | Sample t | 1988–2000 % | 2001–2025 % | Later % | Later t |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Paper |  | 1.53 | 1.99 | 12.6 |  |  |  |  |
+| NYSE stocks only | 2.49 | 1.48 | 2.02 | 6.09 | 0.44 | −0.32 | −0.064 | −0.28 |
+| All exchanges, tenths cut at NYSE stocks (main effect) | 2.48 | 2.24 | 2.38 | 7.30 | 1.54 | 0.28 | 0.70 | 2.42 |
+| All exchanges, tenths of all stocks | 2.49 | 2.74 | 2.62 | 7.58 | 2.42 | 0.54 | 1.18 | 3.01 |
 <!-- /table -->
 
-With stocks of the New York Stock Exchange (NYSE) only, we match the paper: 2.02% against 1.99%, and 1.48% against 1.53% since 1963. The article only says
-that it uses the monthly file of CRSP (p. 883); the match suggests that most of his stocks were listed in New York. We keep French's portfolios because the
-first test of the later data used them. Our t is smaller because we allow for related months.
+With stocks of the New York Stock Exchange (NYSE) only, we match the paper; it only says that it uses the monthly file of CRSP, an archive of prices (p. 883). We keep
+French's because the first test of the later data used them. Our t, the number divided by its error, is smaller because we allow for related months.
 
-**One day later.** We leave out the first day after the sort, not the last day before it. This too removes the shared closing price, and it costs a similar
-share of the profit: 0.74 points here, 0.45 in the paper. Our 2.05% is almost twice the published 1.08% because these portfolios hold stocks of all
-exchanges, for which the full month gives 2.79%. A bounce between bid and ask would be over after the first day, but the second to fifth trading days alone
-earn 0.96%. The second finding holds too: among NYSE and AMEX stocks, winners of the same month a year before beat its losers by 1.12% (paper: 0.93%).
+**One day later.** We skip the first day after the sort, not the last before it, with stocks of all exchanges: 2.05%, not 1.08%. A bounce would be over after one day,
+but the second to fifth days alone earned 0.96%. The second finding is matched too: winners of the same month a year before beat losers by 1.12% (paper: 0.93%).
 
 ## After the sample
 
-TODO after opening
+*Decayed*: still there, but much smaller. Of 2.38% per month, 0.70% is left, with a 95% interval from 0.15% to 1.25%. The data could answer: an unchanged effect would
+have shown almost surely, the loss of half with a probability of 87%. How fast? If the fall was steady, half was gone after 8.3 years, but anything from 1.79 to 22
+years fits. Most of the rest is hard to collect. Bought one trading day later, the bet earns 0.31%, which cannot be told from zero (*mostly gone*). In the daily
+portfolios, the first day alone earns 0.97% per month since 1988. The second to fifth days add 0.56% (t = 3.1), but 0.37% (t = 1.5) since 2001; later days add nothing.
+
+<!-- table sizes: Companies, 1963–1987 %, 1963–1987 t, 1988–2000 %, 1988–2000 t, 2001–2026 %, 2001–2026 t -->
+| Companies | 1963–1987 % | 1963–1987 t | 1988–2000 % | 1988–2000 t | 2001–2026 % | 2001–2026 t |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Smallest fifth | 2.29 | 7.26 | 1.41 | 4.90 | 0.24 | 0.86 |
+| 2nd | 1.00 | 4.91 | −0.22 | −0.53 | 0.19 | 0.94 |
+| 3rd | 1.04 | 5.42 | −0.067 | −0.15 | −0.024 | −0.099 |
+| 4th | 1.04 | 5.68 | −0.040 | −0.10 | −0.20 | −0.72 |
+| Largest fifth | 0.67 | 3.17 | −0.17 | −0.44 | −0.12 | −0.41 |
+<!-- /table -->
+
+The effect seems to have left in two steps. In the four larger fifths it no longer shows in 1988–2000; in the smallest it lived on, and since 2001 it cannot be told
+from zero there either. In the figure, the blocks from 2003 on lie on both sides of zero. Whether publication mattered cannot be seen: the 31 months between the sample
+and the article earned 1.69%, with an interval from −0.40% to 3.78%. The most likely single break is in 1942, after years of much larger reversals. The bet on the same
+month a year before kept 57% (*decayed*). But those years include the sample of a later paper on it, which ends in 2002; [our count of 212
+signals](../publication-decay/SIGNALS.md) finds −0.031% per month after that.
 
 ## Can it be traded?
 
-In the sample, already doubtful. The author replaced 91% of the stocks each month and assumed a cost of 0.5% for each exchange of one stock for another.
-Novy-Marx and Velikov ([2016](https://doi.org/10.1093/rfs/hhv063), read in the [authors'
-version](https://mysimon.rochester.edu/novy-marx/research/ToAatTC.pdf), Table 3) find the same turnover but a cost of 1.65% per month (average of 1963 to
-2013) for tenths weighted by size. These earned only 1.00% in our sample: a loss of 0.65%, before fees for borrowing shares. The profit is largest where
-trading is most expensive: 2.86% per month before costs in the smallest fifth of companies, 0.75% in the largest.
-TODO after opening
+After costs, not even in the sample. Novy-Marx and Velikov ([2016](https://doi.org/10.1093/rfs/hhv063), read in the [authors'
+version](https://mysimon.rochester.edu/novy-marx/research/ToAatTC.pdf), Table 3) find that nine tenths of the stocks change each month, at a cost of 1.65% per month
+(average of 1963 to 2013), for tenths weighted by size. These earned only 1.00% before costs.
+
+After the sample, no. By size the bet leaves −0.36% beyond the market before costs (interval −0.99% to 0.26%) and −2.01% after them; its plain average is 0.01%. The
+cost of 1.65% is too high for recent years: Chen and Velikov ([2023](https://doi.org/10.1017/S0022109022000874)) write that these costs "overestimate expected costs
+going forward" (p. 974). With their spreads, a similar sort cost 0.41% in 2001–2017 and earned 0.29% on plain average, a loss of 0.12%. So the first reason is the size
+of the effect: even with free trading no profit is shown. Weighted equally, the reason is the cost: in the same years 1.54% earned, 2.39% paid. What is left sits in the
+smallest companies, where little money fits. Borrowing fees are not included.
 
 ## Who pays
 
-**In the author's view** nobody is named. He finds that changing risk does not explain the profit and leaves open "market inefficiency" or "systematic
-changes in expected stock returns" (p. 897). Five years later Jegadeesh and Titman ([1995](https://doi.org/10.1006/jfin.1995.1006), [open
-copy](https://escholarship.org/content/qt8gn9j2cr/qt8gn9j2cr.pdf)) concluded that such profits "are compensation for bearing inventory risk and cannot be
-realized by traders transacting at bid and ask prices" (p. 130). The seller in a hurry pays: a dealer buys from him below the true price, because he must
-hold it for days.
+**In the author's view** nobody is named; he leaves open "market inefficiency" or changing expected returns (p. 897). Jegadeesh and Titman
+([1995](https://doi.org/10.1006/jfin.1995.1006), [open copy](https://escholarship.org/content/qt8gn9j2cr/qt8gn9j2cr.pdf)) write that these profits "are compensation for
+bearing inventory risk and cannot be realized by traders transacting at bid and ask prices" (p. 130). Those in a hurry pay: dealers buy below the true price and sell
+above.
 
-**In the data** TODO after opening
-**Why they accept it.** TODO after opening
-**What changed.** TODO after opening
+**In the data** both sides paid about the same in the sample, against the average stock: 1.10% per month on losers and 1.28% on winners. Since 1988 no price shows for
+sellers of a falling stock (0.13%, t = 0.6). Those who own or buy a stock that has just risen still give up 0.58% (t = 4.1), perhaps partly a bounce.
+
+**Why they accept it.** They need to trade, or they do not see the price. Da, Liu and Schaumburg ([2014](https://doi.org/10.1287/mnsc.2013.1766), abstract) trace the
+losers' side to forced sellers and the winners' side to optimists whom short sellers cannot stop at once. *This evidence is theirs.* It fits our split: anyone with
+money can help the first, only a borrower of shares can correct the second. And no bill shows the cost: since 1988 last month's winners still earned 0.21% per month
+more than Treasury bills. *That their owners do not notice is our hypothesis.* Whoever takes the other side may be paid for risk. After the most turbulent third of
+months the bet earned 3.76% in the sample, after the calm third 1.70%. Since 1988 it was 1.44% and 0.53%, a gap that may be chance. Nagel
+([2012](https://doi.org/10.1093/rfs/hhs066), abstract) finds such returns predictable with the VIX, an index of expected volatility: in turmoil, those who supply cash
+leave.
+
+**What changed.** There are four possible sources of the loss. Our numbers speak to the first; they cannot separate the other three:
+
+- *Luck of the sample:* not the main reason. The effect was there in 1934–1962, in 1963–1987 and earlier, in 1926–1933. Some luck may remain.
+- *Competition:* likely, not proven. A daily version of the bet fell from 1.38% per day in 1995 to 0.13% in 2007, before costs ([Khandani and
+  Lo](http://web.mit.edu/Alo/www/Papers/august07.pdf), p. 12). They name competition, technology and calmer markets. Readers of the article may compete too.
+- *Rules and costs:* perhaps the second step. From 20 January 1997 customers could compete with Nasdaq dealers, and spreads fell ([Barclay and others
+  1999](https://doi.org/10.1111/0022-1082.00097), abstract). All [Nasdaq](https://www.finra.org/rules-guidance/notices/01-20) stocks were due to be priced in cents by 9
+  April 2001. But the larger companies no longer showed the effect before that, and the delayed bet has its most likely break in February 1992, before both rules.
+- *The payer went away:* we cannot see it, because we have prices and not traders. *Our hypothesis: hurried sellers still exist, but more buyers wait for them.*
 
 ## What Lean proves
 
-[`ShortTermReversal.lean`](ShortTermReversal.lean) describes two months in which every closing price is the true price plus or minus half the spread, as in
-Roll's model, which the paper cites. The measured profit then has exactly three parts: a quarter of the squared spread (footnote 21; times 1 − 1/n for n
-stocks), the reversal of true prices, and, against the strategy, the differences between expected returns (Section I.A). Without the last day the spread
-drops out, so a profit that survives is a reversal of true prices: the author's argument. And if true prices cannot be predicted, a trader who pays the
-spread does not gain on average, however large the measured profit is. A market of fair coins shows that the assumptions can hold together.
-
-It does not prove that markets follow this model, in which trades at the bid and at the ask are independent from day to day. Jegadeesh and Titman (1995)
-object to just this: a dealer with too many shares keeps his prices low for days. And the strategy of the theorem holds every stock in proportion to its
-past return, not only the two extreme tenths.
+[`ShortTermReversal.lean`](ShortTermReversal.lean) describes closing prices as the true price plus or minus half the spread (Roll's model, which the paper cites). The
+measured profit then has exactly three parts: a quarter of the squared spread (footnote 21; times 1 − 1/n for n stocks), the reversal of true prices, and, against it,
+the differences between expected returns. Without the last day the spread drops out, so a profit that survives comes from true prices: the author's argument. If true
+prices do not reverse, a trader who pays the spread does not gain on average. A market of fair coins meets all assumptions. Not proved: that markets follow the model.
+Stocks that do not trade every day are left out, and the theorem holds all stocks, not two tenths.
 
 ## Deviations and limits
 
-- **Later data were opened before**, on 2026-12-23 in the old project, under the protocol of commit
-  [`875fbf2`](../../legacy/config/research/protocol.toml): the main effect and the version by size, before and after costs. It compared a plain average
-  with 2.49%; the article says an intercept of 1.99%.
-- **The other effects were chosen after that.** We also knew later averages of the same sort by Chen and Zimmermann, of French's reversal factor and, up to
-  2013, of Novy-Marx and Velikov. Those of the two sides, the delayed purchase and the month a year before were not looked at, but [another study
-  here](../publication-decay) had published the last one. The idea is older than the article, which cites a thesis of 1987 (footnote 3).
-- **Not covered:** the forecast from 14 months, January (twice as much in the paper) and the regressions of Table I. Trades are assumed at the closing
-  price that defines the sort. One cost serves all years; it probably overstates the cost of recent ones.
+- **Later data were opened before**, on 2026-12-23 in the old project, under the protocol of commit [`875fbf2`](../../legacy/config/research/protocol.toml): the main
+  effect and the version by size. It compared a plain average with 2.49%; the article says an intercept of 1.99%.
+- **The other effects were chosen after that.** We also knew later averages of the same sort by Chen and Zimmermann, of French's reversal factor and, up to 2013, of
+  Novy-Marx and Velikov; [another study here](../publication-decay) had published the month a year before.
+- **Not covered:** the forecast from 14 months, January (twice as much in the paper) and the regressions of Table I. Trades are at closing prices.
+- **What could change the answer:** the choice of stocks. With NYSE stocks only, nothing shows any more (−0.064%, t = −0.28); *decayed* rests on very small companies
+  and recorded prices. The "no" after costs uses one cost for all years; at zero cost it would read *not shown*, never *yes*.
