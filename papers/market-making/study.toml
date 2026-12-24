@@ -1,0 +1,129 @@
+# The published numbers are those of the journal. A draft of October 2006, still on the page of the second author, has
+# other tables (62.94 and 5.89 against 67.21 and 13.43 in its Table 1); they are not used.
+
+[paper]
+title = "High-frequency trading in a limit order book"
+short = "Market making"
+authors = ["Marco Avellaneda", "Sasha Stoikov"]
+year = 2008
+journal = "Quantitative Finance"
+journal_short = "QF"
+reference = "8(3), 217-224"
+doi = "10.1080/14697680701381228"
+published = "2008-04"
+topic = "Market microstructure"
+
+# The paper has no market data, only a simulation. Ours is dated between the day the journal received the article and
+# the day of its final form (24 April 2006 and 3 April 2007, p. 217).
+[windows]
+in_sample = ["2006-04", "2007-04"]
+
+[data]
+sources = ["The simulation of the paper, repeated", "Binance public archive: BTCUSDT, spot trades in candles of one second"]
+fidelity = "same"
+note = "in sample is the simulated market of the paper; the later data are real trades of another market, bitcoin, where both strategies are replayed"
+
+# Section 3.3, p. 222. A simulated day has as many sessions as a real one, so that both windows measure the same thing.
+[simulation]
+volatility = 2.0
+step = 0.005                 # the session lasts 1
+steps = 200
+k = 1.5
+A = 140.0
+days = 100                   # 43,200 sessions instead of 1000
+seed = 2008
+
+# Every step is one second and a session has the 200 steps of the paper. One second is longer than the usual wait between
+# trades, as the paper asks (p. 222), and close to the fastest pace the exchange allows all day: 200,000 orders.
+[market]
+symbol = "BTCUSDT"
+other = "ETHUSDT"            # a second market, last two years only
+first = "2018-01"
+last = "2026-10"
+every = 3                    # the first month of each quarter; its first day only serves to measure the market
+least_active = 0.5           # part of the seconds of the day before that must have a trade
+
+# Fees on spot trades: regular customer and the largest customers (VIP 9), without discounts.
+# https://www.binance.com/en/support/announcement/28356ec3f2e241eeb8aa0d9c5c524df5 (31 May 2023).
+# The regular fee is used for all years. The largest customers paid 0.02% and 0.04% until 29 June 2023: the lower
+# rates used here for all years favour the strategy, in one table only. The shares left at the end of a session are sold at once.
+[costs]
+maker = 0.001
+taker = 0.001
+best_maker = 0.00012
+best_taker = 0.00024
+# Whole days in which nobody paid a fee on this pair, shown as a separate check:
+# https://www.binance.com/en/support/announcement/binance-launches-zero-fee-bitcoin-trading-10435147c55d4a40b64fcbf43cb46329
+# https://www.binance.com/en/support/announcement/updates-on-zero-fee-bitcoin-trading-busd-zero-maker-fee-promotion-be13a645cca643d28eab5b9b34f2dc36
+free = ["2022-07-09", "2023-03-21"]
+
+[figure]
+block_years = 0.5
+
+# Average spread, profit, its standard deviation, final inventory, its standard deviation: Tables 1 to 3, pp. 222-223,
+# each from 1000 sessions.
+[published."0.1"]
+inventory = [1.49, 65.0, 6.6, 0.08, 2.9]
+symmetric = [1.49, 68.4, 12.7, 0.26, 8.4]
+
+[published."0.01"]
+inventory = [1.35, 68.6, 8.7, 0.12, 5.1]
+symmetric = [1.35, 68.8, 12.8, 0.09, 8.7]
+
+[published."1"]
+inventory = [3.02, 31.4, 5.0, 0.02, 1.7]
+symmetric = [3.02, 44.0, 11.0, 0.00, 5.1]
+
+[[effect]]
+id = "less_risk"
+label = "Fall in risk when quotes lean against the inventory"
+unit = "% of the risk of symmetric quotes"
+published = 48.0             # 1 - 6.6 / 12.7
+where = "Table 1 (risk aversion 0.1), p. 222, from the two standard deviations of profit"
+main = true
+
+[[effect]]
+id = "less_inventory"
+label = "Fall in the inventory left at the end of a session"
+unit = "% of that of symmetric quotes"
+published = 65.5             # 1 - 2.9 / 8.4
+where = "Table 1, p. 222, from the two standard deviations of final q"
+
+[[effect]]
+id = "profit"
+label = "Profit of the quotes that lean"
+unit = "half-spreads per session"
+published = 87.2             # 65.0 / (1.49 / 2)
+where = "Table 1, p. 222: profit over half of the average spread"
+tradable = true              # after the fees below; the authors charge none
+
+[[effect]]
+id = "given_up"
+label = "Profit given up by leaning"
+unit = "half-spreads per session"
+published = 4.6              # (68.4 - 65.0) / (1.49 / 2)
+where = "Table 1, p. 222: difference of the two profits over half of the average spread"
+
+[[effect]]
+id = "kept"
+label = "Part of the half-spread that symmetric quotes keep"
+unit = "% per trade"
+
+# Table 3 (risk aversion 1) is repeated in the simulation only. One share held moves the ask of that dealer below the last price.
+# A real exchange fills it at the market price, the paper at the lower price asked: made-up prices with the numbers of the paper
+# give a fall of 40% under the first rule and 55% under the second, so the two could not be compared.
+[[effect]]
+id = "less_risk_bold"
+label = "Fall in risk, dealer who hardly minds risk"
+unit = "% of the risk of symmetric quotes"
+published = 32.0             # 1 - 8.7 / 12.8
+where = "Table 2 (risk aversion 0.01), p. 222"
+
+[proof]
+module = "MarketMaking"
+theorems = ["MarketMaking.Dealer.reservation_price", "MarketMaking.Dealer.optimal_quotes", "MarketMaking.Dealer.inventory_pulls_back"]
+says = [
+  "The two prices at which one more or one less share changes nothing exist, and their middle falls with the shares held.",
+  "The best bid and ask lie half a spread around that middle price, every other price is worse, and the spread does not depend on the shares held.",
+  "With these quotes a dealer who holds shares sells more often than he buys, and one who is short buys more often.",
+]
