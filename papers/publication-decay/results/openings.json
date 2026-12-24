@@ -14,6 +14,7 @@
   "design_commit": "eed3cb971a4f158be28e47de7f315896cf4b5fbb",
   "design_sha256": "682e0d25d4ffa7844ed8aa175edbfd7bbf2cd0914fad9e2f143c2630c17e6629",
   "engine_sha256": "e4f9f556ed74040d165880b988e52f07c3ce6e1ce36e328f58b262adc47a3dba",
-  "opened": "2026-12-24"
+  "opened": "2026-12-24",
+  "moved": []
  }
 ]
