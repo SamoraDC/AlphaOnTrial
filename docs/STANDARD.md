@@ -26,6 +26,14 @@ Nobody computes, plots or prints a number from after the sample before step 4, n
 the paper's own sample or on made-up data. A change of the code after step 4 is allowed when it fixes an error; it is recorded
 by the program and explained under "Deviations and limits".
 
+## Getting the article
+
+- `python -m paperlab article <DOI>` confirms the reference and lists legal open copies (OpenAlex, NBER, RePEc, universities).
+- Articles in Wiley journals from about 1999 on, such as *The Journal of Finance*, can be searched passage by passage, tables
+  included, with the Scholar Gateway connector when the session has it. Check that a passage has the DOI of the paper.
+- **Prefer the journal version.** Working papers often have another sample and other numbers. Say which version was read.
+- SSRN refuses programs. A paper that is only there must be opened by a person.
+
 ## The design
 
 - **One main effect**, the number the paper is known for, and at most six others: parts of the claim, the two sides of a
