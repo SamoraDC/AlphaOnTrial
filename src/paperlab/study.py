@@ -309,6 +309,8 @@ class Study:
         if published is not None:
             out["verdict"]["reproduction"] = decay.judge_reproduction(published, design.get("published_t"), before)
             out["ours_over_published"] = before.estimate / published if before else None
+        elif effect.id == self.main:  # a catalogue of strategies without results
+            out["verdict"]["reproduction"] = decay.NOT_TESTABLE
         if self.sealed:
             return out
         after = tests.get("after_sample")
@@ -363,8 +365,8 @@ def validate(design: Dict[str, Any]) -> None:
         problems += [f"{effect.get('id')}: unknown key {k}" for k in sorted(set(effect) - EFFECT_KEYS)]
         if effect.get("published", math.inf) <= effect.get("null", 0.0):
             problems.append(f"{effect['id']}: state the effect so that the published number is above 'no effect'")
-        if effect.get("main") and "published" not in effect:
-            problems.append("the main effect needs the published number")
+        if effect.get("main") and "published" not in effect and "no_result" not in paper:
+            problems.append("the main effect needs the published number, or the paper a line no_result that says why there is none")
         if "published" in effect and "where" not in effect:
             problems.append(f"{effect['id']}: say where in the paper the number is")
     if problems:
