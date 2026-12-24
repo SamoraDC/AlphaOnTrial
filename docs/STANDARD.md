@@ -1,0 +1,114 @@
+# How to write a study
+
+One paper, one directory: `papers/<two-or-three-words>/`. Read [`papers/momentum`](../papers/momentum) first; it is a
+complete example. [`papers/publication-decay`](../papers/publication-decay) shows a study with many series.
+
+| File | Content |
+| --- | --- |
+| `study.toml` | the design: claim, published numbers, sample, data, costs, effects; later the proof |
+| `replicate.py` | `effects(study)`, one `Effect` per entry of the design, and optionally `tables(study)` |
+| other code | in the language of the authors when they published code; `replicate.py` calls it |
+| `README.md` | the report |
+| `<Module>.lean` | the proof |
+| `results/` | written by the program, never by hand |
+| `paper/` | a local copy of the article, ignored by git |
+
+## Order of work
+
+1. Read the article. Take the published numbers from its tables, not from an abstract or from memory.
+2. Write `study.toml` and `replicate.py`. Run `python -m paperlab run <study>`: it shows only the paper's sample.
+3. Compare with the published number. Fix real mistakes. Do not tune: a choice needs a reason that would stand without
+   seeing its effect on the result. What cannot be matched is reported.
+4. Commit and push the design. Then, and only then, `python -m paperlab finalize <study>` opens the later data.
+5. Write the report from the results. Prove the theorem. Run `report`, `numbers`, `prove` and the tests.
+
+Nobody computes, plots or prints a number from after the sample before step 4, not even to check the code. Test code on
+the paper's own sample or on made-up data. A change of the code after step 4 is allowed when it fixes an error; it is recorded
+by the program and explained under "Deviations and limits".
+
+## The design
+
+- **One main effect**, the number the paper is known for, and at most six others: parts of the claim, the two sides of a
+  spread, a version that can be traded, a test of the explanation. Decide all of them before opening the later data.
+- Write every effect so that **a positive number agrees with the paper**. `where` names the table and the panel.
+- `fidelity`: `same` (the authors' data or the same source), `similar` (same idea, other construction or provider),
+  `transfer` (the paper's data are not public; another market or period is used). A transfer has
+  `development = [first, last]`, a short stretch for writing the code, instead of `in_sample`.
+- `published` is the month of the journal issue. If the idea was public long before, say so in the report.
+- **Costs** need a source and must be on the safe side. If the paper proposes no strategy, give no `net`.
+- `[figure] block_years` sets the blocks of the figure: 5 by default, less for short samples.
+
+```toml
+[paper]          # title, short, authors, year, journal, journal_short, reference, doi, published = "1993-03", topic
+[windows]        # in_sample = ["1965-01", "1989-12"]
+[data]           # sources = [...], fidelity, note
+[costs]          # whatever replicate.py needs, with the source in a comment
+[[effect]]       # id, label, unit, published, published_t, where, main = true
+[proof]          # module, theorems = ["Module.name"], says = ["one plain sentence per theorem"]
+```
+
+Topics: `Stock selection`, `Market timing and calendar`, `Market microstructure`, `Crypto`, `Volatility and risk`,
+`Bonds, currencies and commodities`, `Portfolio choice`, `Do published effects last?`.
+
+## The code
+
+- Public data only. Use the readers in `paperlab.library` and `paperlab.crypto`, or `paperlab.sources.fetch` for another
+  address. Everything read goes through `study.visible` at once.
+- No look-ahead: a position may use only what was known when it was taken. Lag the signal, not the return. Beware of
+  series that are revised or estimated on the full sample, of prices that are monthly averages, and of assets that
+  appear in the data because they survived.
+- `mean_effect(id, returns, net=...)` covers a mean return. For anything else build an `Effect` whose `estimate`
+  takes a mask over `dates` and returns a `stats.Test`, or `None` when the window says nothing. Use the
+  standard errors of `paperlab.stats`; if the paper needs others, write them and test them against a reference.
+- `paperlab.sorts.sides` splits a spread into its long and its short side.
+- Keep the whole run under two minutes and 2 GB. Reduce large files day by day with `paperlab.sources.cached(name, make, keep_raw=False)`,
+  which keeps their addresses and hashes on record.
+- Random numbers need a fixed seed. Two runs must give the same `results.json`.
+- Do not edit `src/paperlab` for one study.
+
+## The report
+
+Sections, in this order. Aim at 80 to 130 lines. Write for a reader who trades but has not read the paper.
+
+1. **Title** as a question or a claim. Citation with DOI, link to a legal open copy, link to the authors' code or a note that none was found.
+2. **Resumo**: four or five sentences in Portuguese, decimal commas, no jargon.
+3. The generated results: leave the two `results` marks in place, the program fills them.
+4. **The claim**: what the authors found and why it mattered.
+5. **Reproduction**: what was matched, what was not, and why.
+6. **After the sample**: what the later data say. Read the verdict together with its interval and its power: *inconclusive* is not *dead*,
+   and a wide interval is a result too.
+7. **Can it be traded?** Costs, capacity, borrowing, the size of the companies. Leave it out if no strategy is proposed.
+8. **Who pays**, with these parts:
+   - *In the authors' view*: who is on the other side and why, with a quote of at most 25 words and its page. If they do not say, write that.
+   - *In the data*: what our numbers show about it, such as the two sides of the spread.
+   - *Why they accept it*: a reward for risk, a constraint, a habit, a need to trade.
+   - *What changed*: dated changes of the market, each with a source. Say which are evidence from the data and which are hypotheses.
+     If the effect did not reach the later sample, say why the earlier loser may no longer be there.
+9. **What Lean proves**, in words, and what it does not.
+10. **Deviations and limits**: differences from the paper, what was already known, what could overturn the result.
+
+Rules for the text:
+
+- Every number comes from the results, from the paper with its place, or from a linked source. Extra tables go into `tables(study)`
+  and appear between `<!-- table name -->` and `<!-- /table -->`, or `<!-- table name: Column, Column -->` for some columns.
+- Link every source by DOI or stable address, and open it before citing it. Never cite from memory.
+- Short sentences, plain words, no praise. Explain a technical term the first time.
+- The purpose is to learn, not to win against the authors. An effect that lasted is as interesting as one that did not.
+
+## The proof
+
+The theorem states the mathematical core of the paper's argument, not a side fact.
+
+- Name the objects as the paper does and explain each hypothesis in a comment. The hypotheses must be possible together:
+  a theorem about nothing is not a proof. When in doubt, add an example that satisfies them.
+- The conclusion must be what the paper argues from. `x + 0 = x` with economic names is not a study's theorem.
+- No `sorry`, no new `axiom`, no `native_decide`. `prove` accepts only the three standard axioms.
+- Import the mathlib files that are needed, not `Mathlib`. Start from `papers/momentum/Momentum.lean`. The shared facts in
+  `lean/Common.lean` may be used but do not count as the study's theorem.
+- Say in the report what the theorem does not show: it never shows that its assumptions hold in a market.
+
+## Rights and safety
+
+- Do not commit articles, raw data or long quotations. Do not get around a paywall, a login or a robot check.
+- No keys, no personal data, no orders to a broker, no account of an exchange.
+- Yahoo's terms forbid automated collection without permission. Prefer another source; if there is none, say so and keep it to closing prices.
