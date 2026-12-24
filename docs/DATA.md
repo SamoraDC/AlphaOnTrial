@@ -1,0 +1,88 @@
+# Which public data can test a paper
+
+Free sources that were opened and checked in December 2026, what each is good for and where it misleads. Dates are the first and last
+ones found in the files. The readers are in [`paperlab.library`](../src/paperlab/library.py) and
+[`paperlab.crypto`](../src/paperlab/crypto.py); every study records the address and the hash of what it read.
+
+**Rule for all of them:** we publish code, file hashes and results, never raw data. "Terms" says what the provider allows.
+
+## Stock returns, sorted portfolios and factors
+
+| Source | Content | Terms | Watch out |
+| --- | --- | --- | --- |
+| [Kenneth French](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html) | US market, size, value, momentum, industries, many sorts; 1926-07 to 2026-10, daily and monthly; other regions from 1990 | copyright, no licence: cite | History is revised with each release. Built from CRSP, so failed companies are included. |
+| [Open Source Asset Pricing](https://www.openassetpricing.com/) (Chen, Zimmermann) | 212 published signals with the original samples and t-statistics; 1926 to 2025-12 | CC BY 4.0 | Sample dates are years, not months. Trading costs exist only in the 2020 release, to 2017-12. |
+| [Global factor data](https://jkpfactors.com/data) (Jensen, Kelly, Pedersen) | 153 factors for the United States from 1926 and many other countries, to 2025-12 | CC BY-NC 4.0 | Small countries start with very few stocks. |
+| [AQR](https://www.aqr.com/Insights/Datasets) | betting against beta, quality, value and momentum everywhere, trend; the original files of the papers and monthly updates | no permission to pass on | The whole history is rebuilt at each update. The provider sells such strategies. |
+| [global-q.org](https://global-q.org/factors.html) | q-factors and test portfolios, 1967 to 2025-12 | none stated | The site sometimes answers with a waiting page instead of the file; the reader refuses it. |
+| [Pástor and Stambaugh](https://faculty.chicagobooth.edu/lubos-pastor/data), [Stambaugh and Yuan](https://finance.wharton.upenn.edu/~stambaug/), [He, Kelly and Manela](https://asafmanela.github.io/data/) | liquidity, mispricing and intermediary factors of the authors | cite | The last two stopped in 2016 and 2018. |
+| [SEC EDGAR](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) | accounts of US companies from 2009, with filing dates | public domain | The only free accounts that show what was known when. Too short for most papers. |
+
+There is no free file of single US stocks that includes the companies that failed. Studies of single stocks therefore use ready-made
+portfolios.
+
+## Predictors of the market, bonds, currencies, commodities
+
+| Source | Content | Terms | Watch out |
+| --- | --- | --- | --- |
+| [Goyal and Welch](https://sites.google.com/view/agoyal145) | predictors of the stock market; original file to 2005-12, update 1871 to 2025-12 | cite | The updated file revised inflation, the bill rate and share issues: reproduce with the original. In the 2024 file, the workbook holds full-sample versions that look ahead; use the zipped CSV files. |
+| [Shiller](https://shillerdata.com/) | prices, dividends, earnings and inflation from 1871 | cite | Prices are monthly averages: no return can be earned on them. The old Yale address stopped in 2023. |
+| [Federal Reserve yield curve](https://www.federalreserve.gov/data/nominal-yield-curve.htm), [Liu and Wu](https://sites.google.com/view/jingcynthiawu/yield-data) | zero-coupon Treasury yields from 1961 | public domain; cite | Two different fits: at ten years they are up to 1 point apart in single months. |
+| [Cochrane and Piazzesi](https://www.johnhcochrane.com/research-all/bond-risk-premia) | the bond prices of their paper, 1952 to 2003 | archive of the journal | The only free sample of the Fama–Bliss prices. |
+| [BIS](https://data.bis.org/bulkdownload), [ECB](https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html), [Federal Reserve H.10](https://www.federalreserve.gov/releases/h10/) | exchange rates and policy rates | free with citation | Rates are fixed at different hours: never mix two sources in one daily return. No forward rates. |
+| [Verdelhan](https://web.mit.edu/adrienv/www/Data.html) | currency portfolios after bid-ask costs, 1983-11 to 2021-05 | cite | Not updated since 2021. |
+| [CFTC](https://www.cftc.gov/MarketReports/CommitmentsofTraders/HistoricalCompressed/index.htm) | who holds futures, from 1986 | public domain | Use the day of release, not the day of the positions. Twice a week since December 2026. |
+| [San Francisco Fed](https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/) | Fed decisions and the market around them, from 1994 | cite | Event windows are fixed by the provider. |
+| [Journal of Applied Econometrics](https://journaldata.zbw.eu/journals/jae) | data and code of 1,641 papers | per paper | Some packages hold only a note. |
+
+FRED copies many of these. It refuses programs that look like a browser, and its terms restrict keeping copies.
+
+## Volatility
+
+| Source | Content | Terms | Watch out |
+| --- | --- | --- | --- |
+| [Cboe](https://www.cboe.com/tradable_products/vix/vix_historical_data/) | VIX from 1990, other volatility indices, option-writing indices, VIX futures | approval needed before passing on | A few stray values. Index returns ignore the bid-ask costs of options. |
+| [Risk Lab](https://dachxiu.chicagobooth.edu/) (Dacheng Xiu) | daily volatility from high-frequency trades, stocks and futures | research use | Values above 300% a year are cut off. |
+
+## Crypto
+
+| Source | Content | Terms | Watch out |
+| --- | --- | --- | --- |
+| [Binance archive](https://data.binance.vision/) | every trade of spot (from 2017-08) and futures (from 2019-09), funding, open interest; best quotes of futures only from 2023-05-16 to 2024-03-30 | CC BY-NC-SA 4.0, research allowed | Spot times are in milliseconds until 2024 and in microseconds from 2025. Delisted futures go on with frozen prices and no volume. The name LUNAUSDT covers two different coins. |
+| [Bybit trades](https://public.bybit.com/) | every trade, from 2019-10 | none stated | The oldest files run backwards in time. |
+| [Bybit order book](https://quote-saver.bycsi.com/orderbook/linear/) | full book in steps of 0.1 second, from 2023-01-18 | none stated | 500 price levels until 2025-08-20, then 200. |
+| [Kraken](https://support.kraken.com/articles/360047543791-downloadable-historical-market-data-time-and-sales-) | trades from 2013 | unclear | One archive of 28 GB. |
+
+**Why the live interfaces of Binance and Bybit do not answer here.** They are free, but both exchanges refuse visitors from some
+countries, and the cloud computers that ran these studies are in the United States. The archives above are open to everyone and
+hold the same trades. We do not disguise where we are.
+
+OKX, Coinbase and Deribit have good data, but their terms do not allow results to be published. BitMEX closed in
+September 2026 and its archive with it. The clocks of two exchanges are not aligned: no claim about which market moves
+first within 0.1 second can be made.
+
+## Order books of stocks
+
+| Source | Content | Terms | Watch out |
+| --- | --- | --- | --- |
+| [Nasdaq sample days](https://emi.nasdaq.com/ITCH/Nasdaq%20ITCH/) | every order of every stock on about 20 full days between 2019 and 2025 | none stated | 3 to 18 GB per day. Hand-picked days: right for the shape of the book, useless for a daily strategy. |
+| [FI-2010](https://etsin.fairdata.fi/dataset/73eb48d7-4dbc-4a10-a52a-da745b47a649) | books of five Finnish stocks, ten days in June 2010 | CC BY 4.0 | Prices are rescaled, so a profit after costs cannot be computed. |
+
+There is no free tick-by-tick history of stocks. A stock paper about order books can be repeated on the sample days, or its mechanism
+can be tested on crypto. The second is another market, and the report says so.
+
+## Is Yahoo Finance reliable?
+
+Good for daily **closing** prices of indices, funds and large US companies that still exist. We compared it with Cboe, the
+Federal Reserve, Kenneth French and company filings:
+
+| Use | Verdict |
+| --- | --- |
+| closes of the S&P 500 since the late 1950s, funds since 2010 | close to the official values; no missing days |
+| dividends of large companies since 2007 | 336 of 337 fiscal years agree with their filings |
+| stocks that were delisted | **no**: 1 of 72 was there, and 18 old symbols silently return another company |
+| opening prices of the S&P 500 before 2014 | **no**: often just the close of the day before |
+| daily exchange rates since 2010 | **no**: the "close" is the price at the start of the day |
+
+Its terms also forbid automated collection without permission. We use another source whenever there is one. For opening and closing
+prices of stocks since 2016, a free Alpaca account is the better choice; for companies delisted since about 2015, Tiingo.
