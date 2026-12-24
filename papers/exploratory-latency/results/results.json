@@ -2,7 +2,7 @@
  "slug": "exploratory-latency",
  "sealed": true,
  "design_sha256": "57ca9c582782ef1cb3f91b6a7ad1bda5b2388cb3dfc9c1f6bd10c14f3ccd6072",
- "engine_sha256": "1aa83b15cbd37a2788d3a194ac3c4807a71f77a1c00406ed2380f97a902c1469",
+ "engine_sha256": "0722ffa84e0310b388af31455d9f6c675474aeceee2ab51e6699c8580dccc311",
  "openings": [],
  "verdict": {
   "reproduction": "partly"
