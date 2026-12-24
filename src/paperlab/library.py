@@ -15,7 +15,7 @@ from typing import Dict, List, Tuple
 import numpy as np
 import pandas as pd
 
-from paperlab.sources import fetch
+from paperlab.sources import fetch, forget_file
 
 FRENCH = "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/{name}_CSV.zip"
 OPENAP = "https://huggingface.co/datasets/OpenSourceAP/CrossSection/resolve/Data-Release-2026.10/{path}"
@@ -103,7 +103,12 @@ def openap_long_short() -> pd.DataFrame:
 
 
 def fred(series: str) -> pd.Series:
-    """A FRED series as published; missing values dropped."""
+    """
+    A FRED series as published; missing values dropped.
+
+    Monthly and quarterly series carry the first day of their period and become known only after
+    it ends; many are averages of the period and many are revised later.
+    """
     frame = pd.read_csv(fetch(FRED.format(series=series)), index_col=0, parse_dates=True, na_values=".")
     return frame.iloc[:, 0].dropna().rename(series)
 
@@ -131,7 +136,7 @@ def parse_yahoo(payload: Dict) -> pd.DataFrame:
 
 def binance_klines(symbol: str, interval: str, first: str, last: str, market: str = "spot") -> pd.DataFrame:
     """
-    Candles from Binance's public files, indexed by the time each candle closed.
+    Candles from Binance's public files, indexed by the last instant of each candle.
 
     ``market`` is 'spot' or 'futures/um'. Times are UTC. Months are 'YYYY-MM'.
     """
@@ -149,7 +154,7 @@ def parse_klines(text: str) -> pd.DataFrame:
     first = text.split(",", 1)[0]
     frame = pd.read_csv(io.StringIO(text), names=names, skiprows=0 if first.isdigit() else 1).drop(columns="ignore")
     unit = "us" if frame["closed"].iloc[0] > 10**14 else "ms"  # spot files switched to microseconds in 2025
-    frame.index = pd.to_datetime(frame.pop("closed"), unit=unit).dt.ceil("s")
+    frame.index = pd.DatetimeIndex(pd.to_datetime(frame.pop("closed").to_numpy(), unit=unit))
     frame["opened"] = pd.to_datetime(frame["opened"], unit=unit)
     return frame
 
@@ -174,10 +179,14 @@ def aqr(file: str, sheet: str) -> pd.DataFrame:
 def parse_aqr(raw: pd.DataFrame) -> pd.DataFrame:
     """The table begins at the first row that starts with a date; the row above it holds the names."""
     dates = pd.DatetimeIndex([_aqr_date(v) for v in raw.iloc[:, 0]])
+    if not dates.notna().any():
+        raise ValueError("this sheet has no dates in its first column")
     first = int(np.argmax(dates.notna()))
     names = [str(c).strip() for c in raw.iloc[first - 1, 1:]]
     frame = raw.iloc[:, 1:][dates.notna()].apply(pd.to_numeric, errors="coerce")
     frame.columns, frame.index = names, dates[dates.notna()]
+    if len(frame) > 1 and np.median(np.diff(frame.index.to_numpy()).astype("timedelta64[D]").astype(int)) > 25:
+        frame.index = frame.index + pd.offsets.MonthEnd(0)  # some monthly sheets use the last trading day
     return frame.dropna(axis=1, how="all")
 
 
@@ -195,8 +204,10 @@ def _aqr_date(value: object) -> pd.Timestamp:
 
 def global_q(file: str = "q5_factors_monthly_2024") -> pd.DataFrame:
     """The q factors of Hou, Xue and Zhang in decimals; the site may answer with a web page instead."""
-    text = fetch(GLOBAL_Q.format(file=file)).read_text()
+    url = GLOBAL_Q.format(file=file)
+    text = fetch(url).read_text()
     if text.lstrip().startswith("<"):
+        forget_file(url)
         raise ValueError("global-q.org sent a web page instead of data; try again later")
     frame = pd.read_csv(io.StringIO(text))
     if "year" in frame:
