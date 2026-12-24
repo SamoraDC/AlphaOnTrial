@@ -178,6 +178,10 @@ after publication contains none of it.
 
 It does not prove that markets work this way. The independence of effects and errors is an assumption.
 
+**Why the fall stops above zero.** [`PublicationDecayOutcome.lean`](PublicationDecayOutcome.lean): when equal traders compete for a return, what they leave is at
+least their cost, however many they are. If the later average of 0.31% per month is such a rest, trading one of these signals costs
+them no more than that. Two thirds of it, 0.21%, lie on the short side, where the stock must also be borrowed ([table](results/sides.csv)).
+
 ## Deviations and limits
 
 - **212 signals instead of 97**, each built as in its own paper instead of always in quintiles. Dates are by calendar year, so the months
