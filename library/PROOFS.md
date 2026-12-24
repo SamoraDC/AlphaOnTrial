@@ -24,7 +24,7 @@ Lean checks that the statements follow, a reader has to judge whether they say s
   (`fast_enough_iff`). If it is worth no more than the cost, no speed helps (`speed_does_not_help`).
 
 <!-- proofs: written by `python -m paperlab report`, do not edit -->
-**94 theorems** about 21 papers.
+**101 theorems** about 22 papers.
 
 ## Betting against beta
 
@@ -151,7 +151,12 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 - Buyers who dislike risk take over what others must sell exactly when the price is expected to come back by their cost plus a reward that grows with the amount and the variance and shrinks with the number of buyers. (`the_rebound_pays_the_risk`)
 - If a fixed part of every fall is expected to come back, the average rebound of any filter is that part of its average fall, and buying pays exactly when the average fall is larger than the cost divided by the part. (`pays_iff_the_average_fall_is_large`)
 
-**What decided the outcome**: the later data are still sealed.
+**What decided the outcome**, [`IntradayCrashOutcome.lean`](../papers/intraday-crash-reversal/IntradayCrashOutcome.lean), in the words of [the report](../papers/intraday-crash-reversal/README.md#what-lean-proves):
+
+- Buying a crash pays on average exactly when a larger part of the fall comes back than the cost divided by the average fall. (`pays_iff_enough_comes_back`)
+- If the expected rise is a fixed part of the fall and that part is not above zero, every rule that waits for larger crashes loses too, and larger crashes lose at least as much as small ones. (`no_filter_helps`)
+- From 2021 on about a twenty-fifth of the average fall would have paid for both trades; the measured average was slightly less than nothing. (`a_twenty_fifth_was_needed`)
+- With these measured averages the late buyer stood on the losing side of the condition. (`the_late_buyer_lost`)
 
 ## Market making
 
@@ -220,6 +225,16 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 - Following a strong imbalance for a minute earned 0.41 basis points, less than a twentieth of two fees of 5. (`following_does_not_pay`)
 - Resting orders come out even exactly when the rebate covers what the price moved against them beyond what they earned at the fill. (`resting_pays_iff`)
 - With the averages that we measured, that takes a rebate of 0.62 basis points. (`resting_needs_a_rebate`)
+
+## Residuals of common factors
+
+**The argument of the paper**, [`ResidualArbitrage.lean`](../papers/pca-statistical-arbitrage/ResidualArbitrage.lean), in the words of [the report](../papers/pca-statistical-arbitrage/README.md#what-lean-proves):
+
+- If the residual is pulled back to its middle, buying pays on average exactly when the score is further below zero than the cost divided by the deviation times the part of the way back. (`buying_pays_iff`)
+- The sum of the residuals begins and ends at zero, and the slope over all steps of every such path shows a pull back to the middle, whether there is one or not. (`a_pinned_path_always_returns`)
+- Because the regression has a constant, the score measures how far the middle between the first and the last price of the window is from its average: half of the signal is the price of sixty days ago. (`half_of_the_score_is_old`)
+
+**What decided the outcome**: the later data are still sealed.
 
 ## Decay of published stock signals
 
