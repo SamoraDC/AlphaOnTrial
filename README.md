@@ -11,7 +11,7 @@ is not to knock papers down. It is to learn what works, where, for how long, and
 ## Scoreboard
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
-**1 study.** Reproduction: reproduced 1. After the sample: inconclusive 1. Tradable after costs: not shown 1.
+**2 studies.** Reproduction: reproduced 2. After the sample: holds 1, inconclusive 1. Tradable after costs: not shown 1, not a strategy 1.
 
 ### Stock selection
 
@@ -22,6 +22,16 @@ is not to knock papers down. It is to learn what works, where, for how long, and
 Who pays:
 
 - **Momentum**: Holders of past losers and people who sell winners early, most likely because they do not want to admit a loss; followers of the rule pay in crashes such as 2009.
+
+### The effect of publication
+
+| Study | Paper | Unit | Published | Ours, in sample | After the sample (t) | Left | After costs (t) | Verdict |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| [Decay of published stock signals](papers/publication-decay/README.md) | McLean and Pontiff (2016), JF | % of its in-sample return | 57.9 | 48.5 | 59.2 (4.0)\* | 122% | n/a | holds |
+
+Who pays:
+
+- **Decay of published stock signals**: Mostly holders of overpriced stocks that are hard to sell short: two thirds of what is left comes from the short side.
 
 \* the 95% interval excludes “no effect”.
 <!-- /results -->
