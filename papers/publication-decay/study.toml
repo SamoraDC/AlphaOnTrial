@@ -10,7 +10,7 @@ journal_short = "JF"
 reference = "71(1), 5-32"
 doi = "10.1111/jofi.12365"
 published = "2016-02"
-topic = "Do published effects last?"
+topic = "The effect of publication"
 
 [windows]
 in_sample = ["1926-01", "2013-12"]
@@ -25,7 +25,6 @@ note = "212 signals of 141 papers instead of 97, each built as in its own paper 
 [signals]
 minimum_months = 36
 minimum_signals = 10         # for every pooled number
-reproduced_t = 1.96          # our in-sample t
 clean_tests = ["port sort", "LS port"]   # published returns comparable with a long-short spread
 
 # Costs: effective spreads and turnover of decile portfolios by the same authors, 2020 release, to 2017-12.
