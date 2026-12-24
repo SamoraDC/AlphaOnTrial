@@ -130,6 +130,11 @@ say what a trade earns on average: the whole distance if orders are independent 
 price fills the bid. Not proved: that the risk of the profit falls, or by how much, and that these quotes are best if he goes on trading
 (section 3.2).
 
+**What went wrong.** [`MarketMakingOutcome.lean`](MarketMakingOutcome.lean) assumes only a price without drift and fills that are not more likely before a
+good move than before a bad one. Then a filled quote keeps at most its distance from the market price, less the fee. The widest year had
+5.14 bp and a regular customer pays 10 bp, so no year could pay, however harmless the orders. Before fees, whoever keeps −354% of the
+half-spread needs a rebate of more than 3.5 half-spreads per trade.
+
 ## Deviations and limits
 
 - **What could overturn the result:** quotes set on the true mid-price, renewed faster, or measured on the last minutes instead of the day
