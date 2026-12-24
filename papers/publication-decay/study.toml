@@ -1,0 +1,93 @@
+# Written before any month after 2013 was read. What was known by then is in README.md, "Deviations and limits".
+
+[paper]
+title = "Does Academic Research Destroy Stock Return Predictability?"
+short = "Decay of published stock signals"
+authors = ["R. David McLean", "Jeffrey Pontiff"]
+year = 2016
+journal = "The Journal of Finance"
+journal_short = "JF"
+reference = "71(1), 5-32"
+doi = "10.1111/jofi.12365"
+published = "2016-02"
+topic = "Do published effects last?"
+
+[windows]
+in_sample = ["1926-01", "2013-12"]
+
+[data]
+sources = ["Open Source Asset Pricing, October 2026 release (Chen and Zimmermann), CC BY 4.0"]
+fidelity = "similar"
+note = "212 signals of 141 papers instead of 97, each built as in its own paper instead of quintiles; dates by year instead of month"
+
+# Per signal: "in sample" = the years its paper used; "until publication" = later years up to the year of
+# publication; "after publication" = every later year. Signals need the first of these many months.
+[signals]
+minimum_months = 36
+minimum_signals = 10         # for every pooled number
+reproduced_t = 1.96          # our in-sample t
+clean_tests = ["port sort", "LS port"]   # published returns comparable with a long-short spread
+
+# Costs: effective spreads and turnover of decile portfolios by the same authors, 2020 release, to 2017-12.
+# Later months use the average of the last 60 months. Only for signals whose decile spread moves with the
+# strategy of the paper inside its sample. Renamed signals were matched the same way.
+[costs]
+minimum_correlation = 0.6
+later_months = 60
+renamed = { STreversal = "Mom1m", LRreversal = "Mom36m", ResidualMomentum = "ResidualMomentum11m", MomSeasonShort = "MomSeasAlt1a", Mom12mOffSeason = "MomSeasAlt1n" }
+
+[figure]
+block_years = 5
+
+[[effect]]
+id = "decline_after_publication"
+label = "Fall of the average signal after publication"
+unit = "% of its in-sample return"
+published = 57.9             # 0.337 / 0.582
+published_t = 3.74           # 0.337 / 0.090
+where = "Table II, column 1, over the mean in Table I"
+main = true
+
+[[effect]]
+id = "decline_before_publication"
+label = "Fall between the end of the sample and publication"
+unit = "% of its in-sample return"
+published = 25.8             # 0.150 / 0.582
+published_t = 1.95
+where = "Table II, column 1, over the mean in Table I"
+
+[[effect]]
+id = "decline_from_publication"
+label = "Extra fall that comes with publication"
+unit = "% of its in-sample return"
+published = 32.1             # (0.337 - 0.150) / 0.582
+published_t = 2.26           # from the p-value 0.024 of S = P
+where = "Table II, column 1"
+
+[[effect]]
+id = "decline_with_month_effects"
+label = "Fall after publication, against signals not yet published in the same month"
+unit = "% of its in-sample return"
+published = 53.3             # 0.310 / 0.582
+published_t = 2.54
+where = "Table III, column 4"
+
+[[effect]]
+id = "return_after_publication"
+label = "Average return after publication"
+unit = "% per month"
+published = 0.264
+where = "Table I"
+
+[[effect]]
+id = "short_side_after_publication"
+label = "Part earned on the short side after publication"
+unit = "% per month"
+
+[proof]
+module = "PublicationDecay"
+theorems = ["PublicationDecay.selection_alone_lowers_later_returns", "PublicationDecay.first_fall_bounds_the_bias"]
+says = [
+  "If only estimates above a bar are published, later data show less on average even when no effect has changed.",
+  "The fall before publication is at least the selection bias, and the extra fall after it contains none.",
+]
