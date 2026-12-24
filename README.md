@@ -155,6 +155,16 @@ the half-life and what the data could have shown; for a mean return with 180 obs
 
 ## Running it
 
+> **Para refazer tudo no seu computador:** `python rebuild.py` baixa os dados públicos, refaz as tabelas de livros de ofertas, roda todos os
+> estudos e compara cada tabela e cada número com os publicados aqui. Pode ser interrompido e continuado. Precisa de Python 3.12, de
+> [Rust](https://rustup.rs) e de espaço em disco; `python rebuild.py --help` explica as opções, entre elas guardar os arquivos originais.
+
+```bash
+python rebuild.py                            # everything: data, results, comparison with what is published
+```
+
+Or step by step:
+
 ```bash
 pip install -e ".[dev]"
 python -m paperlab run publication-decay     # downloads the data once, then estimates
