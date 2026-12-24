@@ -106,3 +106,22 @@ says = [
   "There the mid-price changes by the order flow imbalance over twice the depth, with an error below one tick.",
   "A regression on data from such a book finds a slope close to one over twice the depth, and the more the price moves the better it fits.",
 ]
+
+[proof.outcome]
+module = "OrderFlowImbalanceOutcome"
+theorems = ["OrderFlowImbalanceOutcome.the_law_forecasts_only_what_repeats", "OrderFlowImbalanceOutcome.an_exact_law_can_forecast_nothing",
+            "OrderFlowImbalanceOutcome.following_does_not_pay", "OrderFlowImbalanceOutcome.resting_needs_a_rebate"]
+says = [
+  "The flow of now forecasts the next price change only through the flow that follows it: as much as the flow repeats itself.",
+  "Where the flow does not repeat itself, even an exact law forecasts nothing.",
+  "Following a strong imbalance for a minute earned 0.41 basis points, less than a twentieth of the two fees.",
+  "A filled resting order needed a rebate of 0.62 basis points to come out even, because the price moved against it by more than the half-spread that it earned.",
+]
+
+[summary]
+note = "The order flow of ten seconds still explains two thirds of the price change of the same ten seconds, in crypto futures up to 2026. That is a law and not a forecast: neither following it nor waiting with resting orders earned money."
+who_pays = "The owners of resting orders: they are filled just before the price moves against them, and lose more than the half-spread they earn."
+kind = "price impact"
+horizon = "10 seconds"
+why = "The law comes from how an order book works, so nobody can trade it away; but it explains the present and not the future, and what little the flow foretells is far below the fees."
+fades = "no: 57% to 68% in every half-year"
