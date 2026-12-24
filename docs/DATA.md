@@ -48,7 +48,7 @@ FRED copies many of these. It refuses programs that look like a browser, and its
 
 | Source | Content | Terms | Watch out |
 | --- | --- | --- | --- |
-| [Binance archive](https://data.binance.vision/) | every trade of spot (from 2017-08) and futures (from 2019-09), funding, open interest; best quotes of futures only from 2023-05-16 to 2024-03-30 | CC BY-NC-SA 4.0, research allowed | Spot times are in milliseconds until 2024 and in microseconds from 2025. Delisted futures go on with frozen prices and no volume. Hours lost to outages, as in February 2018, are missing and not marked. The name LUNAUSDT covers two different coins. |
+| [Binance archive](https://data.binance.vision/) | every trade of spot (from 2017-08) and futures (from 2019-09), funding, open interest; best quotes of futures only from 2023-05-16 to 2024-03-30 | CC BY-NC-SA 4.0, research allowed | Spot times are in milliseconds until 2024 and in microseconds from 2025. Delisted futures go on with frozen prices and no volume. Hours lost to outages, as in February 2018, are missing and not marked; for 20 hours after that one the spot candles have odd times (09:58:16.6), so that a grid of five minutes loses them unless they are moved to it. The name LUNAUSDT covers two different coins. |
 | [Bybit trades](https://public.bybit.com/) | every trade, from 2019-10 | none stated | The oldest files run backwards in time. |
 | [Bybit order book](https://quote-saver.bycsi.com/orderbook/linear/) | full book in steps of 0.1 second, from 2023-01-18 | none stated | 500 price levels until 2025-08-20, then 200. |
 | [Kraken](https://support.kraken.com/articles/360047543791-downloadable-historical-market-data-time-and-sales-) | trades from 2013 | unclear | One archive of 28 GB. |
