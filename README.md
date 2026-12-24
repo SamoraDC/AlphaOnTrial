@@ -11,7 +11,13 @@ is not to knock papers down. It is to learn what works, where, for how long, and
 ## Scoreboard
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
-No finished study yet.
+**1 study.** Reproduction: reproduced 1. After the sample: holds 1. Tradable after costs: not a strategy 1.
+
+### Do published effects last?
+
+| Study | Paper | Unit | Published | Ours, in sample | After the sample (t) | Left | After costs (t) | Verdict |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| [Decay of published stock signals](papers/publication-decay/README.md) | McLean and Pontiff (2016), JF | % of its in-sample return | 57.9 | 48.5 | 59.2 (5.0) | 122% | n/a | holds |
 <!-- /results -->
 
 ## How a study works
