@@ -1,0 +1,184 @@
+# What is proved
+
+> **Em português.** Cada estudo tem duas provas, conferidas pelo programa Lean. A primeira é o argumento do artigo: por que a estratégia
+> deveria funcionar, e sob quais hipóteses. A segunda explica o que aconteceu depois: a condição que separa ganho de perda, e de que lado
+> dela ficaram os números medidos. Uma prova não mostra que o mercado é como a hipótese diz; mostra o que se segue se ele for.
+
+Every study has two proofs, checked by the program Lean. The first is the argument of the paper: why the strategy should work, and under which
+assumptions. The second is about what came of it: the condition that decides between gain and loss, and on which side of it the market was.
+The measured numbers in a proof are compared with the results of the study by `python -m paperlab proofs`; that they were measured well is
+the business of the reports. No proof uses `sorry` or an axiom beyond the three of ordinary mathematics in Lean. The proofs were written by AI agents;
+Lean checks that the statements follow, a reader has to judge whether they say something.
+
+## Facts that several studies use
+
+[`Common.lean`](../lean/Common.lean):
+
+- Whoever beats the market is paid by the other holders, to the cent (`gain_is_paid_by_the_others`).
+- If only estimates above a bar are published, later data show less on average even if nothing changed (`published_estimates_overstate`).
+- Orders that are filled less often just before a good move earn less than all orders: a test that fills every order is too good (`filled_orders_earn_less`).
+- Traders who compete for a gap close it down to their cost and no further (`competition_leaves_the_cost`).
+- If some years of data give an effect the t-value *t*, the same effect gives *z* with (*z*/*t*)² times as many years and not with fewer (`observations_needed`).
+- If the good stretches of a trade together do not reach the cost of a round trip, no moment of closing leaves a profit (`no_exit_pays`).
+- A signal that fades exponentially pays exactly those traders whose delay is shorter than its life times the logarithm of its worth over the cost
+  (`fast_enough_iff`). If it is worth no more than the cost, no speed helps (`speed_does_not_help`).
+
+<!-- proofs: written by `python -m paperlab report`, do not edit -->
+**61 theorems** about 12 papers.
+
+## Betting against beta
+
+**The argument of the paper**, [`BettingAgainstBeta.lean`](../papers/betting-against-beta/BettingAgainstBeta.lean), in the words of [the report](../papers/betting-against-beta/README.md#what-lean-proves):
+
+- Where a borrowing limit binds, expected returns rise with beta more slowly than the CAPM says. (`security_market_line`)
+- The bet against beta never loses on average, and it pays exactly when a borrowing limit keeps some investor from a portfolio that he would prefer. (`bab_pays_iff_a_limit_binds`)
+- Over all investors alphas add up to zero: if betas differ, those whose limit binds more than average pay those whose limit binds less. (`who_pays`)
+
+**What decided the outcome**, [`BettingAgainstBetaOutcome.lean`](../papers/betting-against-beta/BettingAgainstBetaOutcome.lean), in the words of [the report](../papers/betting-against-beta/README.md#what-lean-proves):
+
+- Borrowing multiplies gain and cost alike: the bet pays exactly when the cost per dollar traded is below the gain per dollar. (`borrowing_does_not_help`)
+- The later gain of 0.50% a month lies between two measured costs, 0.29% for 2008 to 2017 and 0.63% for 1968 to 2017. (`the_cost_decides`)
+- What is left at the lower cost is expected to stand out from luck only after more than 40 years. (`forty_years`)
+
+## Bitcoin momentum
+
+**The argument of the paper**, [`BitcoinMomentum.lean`](../papers/bitcoin-momentum/BitcoinMomentum.lean), in the words of [the report](../papers/bitcoin-momentum/README.md#what-lean-proves):
+
+- The regression slope is the profit of holding more Bitcoin after better weeks, in units of the variance, whatever is held to begin with. (`slope_is_timing_profit`)
+- If the expected return is a straight line in this week's return, the gap between the weeks after two groups is the slope times the gap between the groups. (`groups_show_the_slope`)
+- Timing profits, in shares of all coins, add up to zero; if the expected return rises in a straight line with this week's return, whoever tends to hold less after better weeks loses and whoever tends to hold more gains. (`who_pays`)
+
+**What decided the outcome**, [`BitcoinMomentumOutcome.lean`](../papers/bitcoin-momentum/BitcoinMomentumOutcome.lean), in the words of [the report](../papers/bitcoin-momentum/README.md#what-lean-proves):
+
+- The gain of the rule grows with the square of the weekly swings, its trades only with the swings: it pays exactly when prices swing by more than a threshold given by cost and slope. (`pays_iff_prices_swing_enough`)
+- The rule can bear a quarter of the old cost; calmer prices took more of it than the smaller slope. (`calmer_prices_did_more`)
+
+## Currency carry
+
+**The argument of the paper**, [`CurrencyCarry.lean`](../papers/currency-carry/CurrencyCarry.lean), in the words of [the report](../papers/currency-carry/README.md#what-lean-proves):
+
+- High-rate minus low-rate currencies earn a premium for the world shock only: the investor's exposure to it, times how much more exposed the low-rate countries are. (`carry_premium`)
+- If volatility lowers interest rates, a country that is at least as exposed to the world as another has no higher rate, and its currency no higher premium. (`lower_rate_lower_premium`)
+- What surprises the carry trader is the world shock, plus a remainder of the countries' own shocks that shrinks as both groups grow. (`carry_is_world_shock`)
+
+**What decided the outcome**, [`CurrencyCarryOutcome.lean`](../papers/currency-carry/CurrencyCarryOutcome.lean), in the words of [the report](../papers/currency-carry/README.md#what-lean-proves):
+
+- The carry trade earns money exactly when the part of the interest gap that the trader keeps exceeds the cost as a part of the gap. (`pays_iff_enough_is_kept`)
+- From publication to April 2020 he kept 37% of the gap instead of 75%, and his costs took 22%. (`less_was_kept`)
+- Six tenths of the fall came from the smaller interest gap, four tenths from exchange rates that took back more of it. (`the_smaller_gap_did_more`)
+
+## Forecasting the stock market
+
+**The argument of the paper**, [`EquityPremium.lean`](../papers/equity-premium-prediction/EquityPremium.lean), in the words of [the report](../papers/equity-premium-prediction/README.md#what-lean-proves):
+
+- The expected gain of the regression over the past average is the squared signal times the squared slope less the sampling variance of the fitted slope. (`expected_gain`)
+- A regression that is expected to win early and to lose later has changed by then: with a stable relation, more years never turn an expected winner into an expected loser. (`late_failure_means_change`)
+- All these assumptions can hold together, for every line, every path of the predictor and every pattern of changes. (`assumptions_are_possible`)
+
+**What decided the outcome**, [`EquityPremiumOutcome.lean`](../papers/equity-premium-prediction/EquityPremiumOutcome.lean), in the words of [the report](../papers/equity-premium-prediction/README.md#what-lean-proves):
+
+- A timer earns more than an investor who always holds the same share of stocks exactly when his skill, the covariance of his share with the return that follows, exceeds the reward for the stocks that he did not hold. (`timing_pays_iff`)
+- Since 2006 the timer of the dividend-price ratio fell short by half a percent a month, and his lower risk made good little more than half of that. (`lower_risk_did_not_make_it_good`)
+
+## Volatility from three averages (HAR)
+
+**The argument of the paper**, [`Har.lean`](../papers/har-volatility/Har.lean), in the words of [the report](../papers/har-volatility/README.md#what-lean-proves):
+
+- If traders with a daily, a weekly and a monthly horizon each react to what they expect of the next longer horizon, the best forecast of tomorrow's volatility is a constant plus three weights on its averages over the last day, week and month. (`cascade_is_a_regression`)
+- If volatility was above its mean on each of 22 days, the forecast for k days ahead keeps at least the share s^k of the smallest of these distances and at most s^(k/22), exponent rounded up, of the largest, where s, below one, is the sum of the weights. (`memory_between_two_bounds`)
+- The forecast always returns to the mean at a geometric rate: the model only looks like long memory. (`memory_ends`)
+
+**What decided the outcome**, [`HarOutcome.lean`](../papers/har-volatility/HarOutcome.lean), in the words of [the report](../papers/har-volatility/README.md#what-lean-proves):
+
+- The three weights moved by up to 0.17 after the sample, but their sum, the memory of the model, by less than 0.001. (`the_sum_stayed`)
+- In the model with the later weights, volatility that was above its mean for 22 days is expected to keep more than half of the smallest of these distances ten trading days later. (`half_is_left_after_two_weeks`)
+
+## Market making
+
+**The argument of the paper**, [`MarketMaking.lean`](../papers/market-making/MarketMaking.lean), in the words of [the report](../papers/market-making/README.md#what-lean-proves):
+
+- The two prices at which one more or one less share changes nothing exist, and their middle falls with the shares held. (`reservation_price`)
+- The best bid and ask lie half a spread around that middle price, every other price is worse, and the spread does not depend on the shares held. (`optimal_quotes`)
+- With these quotes a dealer who holds shares sells more often than he buys, and one who is short buys more often. (`inventory_pulls_back`)
+- If orders know nothing about the later price and the price has no drift, a filled bid earns on average the whole distance at which it was quoted. (`random_fill_keeps_the_distance`)
+- If only a falling price fills the bid and the price has no drift, the shares bought earn nothing or lose on average. (`fill_by_the_price_keeps_nothing`)
+
+**What decided the outcome**, [`MarketMakingOutcome.lean`](../papers/market-making/MarketMakingOutcome.lean), in the words of [the report](../papers/market-making/README.md#what-lean-proves):
+
+- If the price has no drift and fills are not more likely before a good move than before a bad one, a filled quote earns at most its distance from the market price, less the fee. (`keeps_at_most_the_distance`)
+- Even in the year with the widest quotes that distance was half of what a regular customer pays per trade. (`no_year_pays_the_regular_fee`)
+- Before any fee, a dealer who keeps what symmetric quotes kept needs a rebate of more than three and a half half-spreads per trade. (`lost_before_any_fee`)
+
+## Momentum
+
+**The argument of the paper**, [`Momentum.lean`](../papers/momentum/Momentum.lean), in the words of [the report](../papers/momentum/README.md#what-lean-proves):
+
+- The expected profit has exactly three sources: differences in expected returns, a factor that repeats itself, and news absorbed slowly. (`expected_profit`)
+- If the first two are absent, a positive expected profit means that prices absorb company news slowly. (`profit_needs_slow_reaction`)
+
+**What decided the outcome**, [`MomentumOutcome.lean`](../papers/momentum/MomentumOutcome.lean), in the words of [the report](../papers/momentum/README.md#what-lean-proves):
+
+- A bet that earns a little in most months and loses much in a few earns something on average exactly when the crashes are rarer than a threshold given by the two sizes. (`pays_iff_crashes_are_rare`)
+- The averages after the sample are such a bet, with four losses of about 37% in 442 months. (`the_later_years_are_such_a_bet`)
+- With thirteen such months instead of four nothing would be left, before costs. (`thirteen_crashes_take_it_all`)
+
+## Equal weights against optimised ones
+
+**The argument of the paper**, [`NaiveDiversification.lean`](../papers/naive-diversification/NaiveDiversification.lean), in the words of [the report](../papers/naive-diversification/README.md#what-lean-proves):
+
+- The expected loss of any rule is the average squared distance, measured in risk, between its portfolio and the best one. (`expected_loss_is_distance`)
+- Optimising on past data loses less than equal weights if and only if the inequality of the paper's Proposition 1 holds. (`proposition_one`)
+- With the paper's Sharpe ratios for the US market this takes more than 3000 months for 25 assets and more than 6000 for 50. (`thousands_of_months`)
+
+**What decided the outcome**, [`NaiveDiversificationOutcome.lean`](../papers/naive-diversification/NaiveDiversificationOutcome.lean), in the words of [the report](../papers/naive-diversification/README.md#what-lean-proves):
+
+- With the lead and the variation of the paper's 31 years, it takes more than 141 years until the lead of equal weights is expected to stand out from luck. (`more_than_a_century`)
+
+## Order flow imbalance
+
+**The argument of the paper**, [`OrderFlowImbalance.lean`](../papers/order-flow-imbalance/OrderFlowImbalance.lean), in the words of [the report](../papers/order-flow-imbalance/README.md#what-lean-proves):
+
+- In the stylised book the best bid moves by the net number of shares added at the bid, divided by the depth and rounded up. (`bid_change`)
+- There the mid-price changes by the order flow imbalance over twice the depth, with an error below one tick. (`price_change`)
+- A regression on data from such a book finds a slope close to one over twice the depth, and the more the price moves the better it fits. (`regression_finds_the_depth`)
+
+**What decided the outcome**: the later data are still sealed.
+
+## Decay of published stock signals
+
+**The argument of the paper**, [`PublicationDecay.lean`](../papers/publication-decay/PublicationDecay.lean), in the words of [the report](../papers/publication-decay/README.md#what-lean-proves):
+
+- If only estimates above a bar are published, later data show less on average even when no effect has changed. (`selection_alone_lowers_later_returns`)
+- The fall before publication is at least the selection bias, and the extra fall after it contains none. (`first_fall_bounds_the_bias`)
+
+**What decided the outcome**, [`PublicationDecayOutcome.lean`](../papers/publication-decay/PublicationDecayOutcome.lean), in the words of [the report](../papers/publication-decay/README.md#what-lean-proves):
+
+- When equal traders compete for a return, however many they are, what they leave is at least their cost. (`what_is_left_covers_the_cost`)
+- If the average return after publication is the rest of such a competition, trading one of these signals costs the competitors at most 0.31% a month. (`their_cost_is_at_most`)
+- Two thirds of what is left lies on the short side, where the stock must also be borrowed. (`most_is_left_where_trading_is_hard`)
+
+## Short-term reversal
+
+**The argument of the paper**, [`ShortTermReversal.lean`](../papers/short-term-reversal/ShortTermReversal.lean), in the words of [the report](../papers/short-term-reversal/README.md#what-lean-proves):
+
+- The measured profit has exactly three parts: a quarter of the squared bid-ask spread (times 1 − 1/n for n stocks), the reversal of true prices, and, against it, the differences between expected returns. (`recorded_profit`)
+- In this model, a profit that is still there when the last day of the past month is left out can only come from true prices that reverse. (`profit_without_last_day_is_real`)
+- If true prices do not reverse, whoever pays the spread does not gain on average, however large the measured profit is. (`spread_is_not_a_profit`)
+
+**What decided the outcome**, [`ShortTermReversalOutcome.lean`](../papers/short-term-reversal/ShortTermReversalOutcome.lean), in the words of [the report](../papers/short-term-reversal/README.md#what-lean-proves):
+
+- On whichever day of the month the bet is closed, its gain since 1988 stays below the cost of getting in and out, also at the lower cost since 2001. (`no_day_of_closing_pays`)
+
+## Value and size
+
+**The argument of the paper**, [`ValueAndSize.lean`](../papers/value-and-size/ValueAndSize.lean), in the words of [the report](../papers/value-and-size/README.md#what-lean-proves):
+
+- If one value of a dollar prices every stock and company news can be diversified away, the premiums that common risks do not explain stay small together, however many stocks there are. (`unexplained_premiums_are_bounded`)
+- Under the same assumptions, a gap in expected return between two equally weighted groups of companies, once they are large enough for its size, needs a difference in their sensitivity to a common risk. (`value_premium_needs_shared_risk`)
+- If the factors can be bought and no mix of them is free of risk, they explain every expected return exactly when all intercepts of the regressions are zero. (`zero_intercepts_iff_priced`)
+
+**What decided the outcome**, [`ValueAndSizeOutcome.lean`](../papers/value-and-size/ValueAndSizeOutcome.lean), in the words of [the report](../papers/value-and-size/README.md#what-lean-proves):
+
+- With the premium and the variation of the years after the sample, it takes more than 127 years until the premium is expected to stand out from luck. (`more_than_a_century`)
+- Even the whole premium of the sample would be expected to come to a t-value of only 1.7 in the 35 later years. (`the_whole_premium_would_not_show`)
+<!-- /proofs -->
