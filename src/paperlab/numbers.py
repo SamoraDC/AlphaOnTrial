@@ -3,8 +3,9 @@ Where the numbers in the prose of a report come from.
 
 For every number that a person wrote, this lists the results that round to it, the closest words
 first, so that a reader can check that the sentence is about that result. Numbers without any
-source come first: they may come from the paper, which is fine, or be wrong. Years, dates and whole
-numbers up to 12 are left out. A match is a hint and not a proof: large tables contain many values.
+source come first: they may come from the paper, which is fine, or be wrong. Years, dates and plain
+whole numbers up to 12 are left out, and signs are not compared. A match is a hint and not a proof:
+large tables contain many values.
 """
 
 import csv
@@ -15,7 +16,8 @@ from typing import Any, Iterator, List, NamedTuple, Tuple
 from paperlab.report import END, START, TABLE
 from paperlab.study import Study
 
-NUMBER = re.compile(r"(?<![\w.,/-])[−-]?\d[\d,]*(?:\.\d+)?(?![\w/]|[.,]\d|-\d)")
+NUMBER = re.compile(r"(?<![\w.,/-])[−-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?=(?:bps?|x|k|m|bn)\b|(?!\w))(?!/|[.,]\d|-\d)")
+COUNTED = re.compile(r"\s?%| points| percent")
 LARGE_TABLE = 60  # rows; longer tables hold a value for almost any number and are not searched
 WORD = re.compile(r"[a-z]{4,}")
 
@@ -82,7 +84,8 @@ def audit(study: Study) -> List[Tuple[int, str, str, List[str]]]:
             token = match[0].replace("−", "-").replace(",", "")
             digits = len(token.split(".")[1]) if "." in token else 0
             value = abs(float(token))
-            if digits == 0 and (value <= 12 or 1800 <= value <= 2100):
+            plain = digits == 0 and "," not in match[0] and not COUNTED.match(line[match.end():])
+            if plain and (value <= 12 or 1800 <= value <= 2100):
                 continue
             half = 0.5 * 10.0**-digits + 1e-9
             scales = (1.0, 100.0) if re.match(r"\s?%| points", line[match.end():]) else (1.0,)
