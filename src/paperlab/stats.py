@@ -85,6 +85,23 @@ def mean_test(x: Sequence[float]) -> Test:
     return make_test(x.mean(), math.sqrt(long_run_covariance(x[:, None])[0, 0] / n), n, cosine_terms(n))
 
 
+def influence_test(estimate: float, influence: np.ndarray, window: np.ndarray, n: int) -> Test:
+    """
+    Test of an estimate whose error is the sum of ``influence``, one value per date.
+
+    ``window`` marks the dates that the estimate is about, such as a few later years compared
+    with many earlier ones. The two parts get their own variance and degrees of freedom: with one
+    variance for all dates, a window of 26 months after 900 others gave 37 percent false alarms.
+    """
+    parts = [part for part in (influence[window], influence[~window]) if len(part) > 1]
+    if not parts:
+        return make_test(estimate, 0.0, n)
+    variances = [long_run_covariance(part[:, None])[0, 0] * len(part) for part in parts]
+    spread = sum(v**2 / cosine_terms(len(part)) for v, part in zip(variances, parts))
+    freedom = sum(variances) ** 2 / spread if spread > 0 else ALWAYS
+    return make_test(estimate, math.sqrt(sum(variances)), n, freedom)
+
+
 def regression(y: Sequence[float], x: np.ndarray) -> List[Test]:
     """OLS of y on a constant and the columns of x: [intercept, slopes...]."""
     y, x = np.asarray(y, dtype=float), np.asarray(x, dtype=float)
