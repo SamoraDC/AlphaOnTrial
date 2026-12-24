@@ -1,7 +1,7 @@
-Group,"Companies, 1991-12","Share of value, 1991-12 %"
-"Small, growth",1203,3.7207
-"Small, middle",1073,3.57458
-"Small, value",1326,2.22941
-"Big, growth",356,48.3711
-"Big, middle",311,33.481
-"Big, value",136,8.62317
+Group,"Companies, 1991-12","Share of value, 1991-12 %","Companies, 2026-10","Share of value, 2026-10 %"
+"Small, growth",1203,3.7207,437,0.855262
+"Small, middle",1073,3.57458,716,1.21793
+"Small, value",1326,2.22941,934,0.954054
+"Big, growth",356,48.3711,427,73.1238
+"Big, middle",311,33.481,350,20.8646
+"Big, value",136,8.62317,118,2.98432
