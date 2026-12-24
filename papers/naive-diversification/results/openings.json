@@ -1,0 +1,19 @@
+[
+ {
+  "inherited": true,
+  "opened": "2026-12-24",
+  "effects": [
+   "equal_minus_mean_variance",
+   "equal_minus_all_models"
+  ],
+  "note": "for one of its four data sets, the ten industries, in a quick calculation of the search that proposed the paper"
+ },
+ {
+  "inherited": true,
+  "opened": "2026-12-24",
+  "effects": [
+   "industries_minus_market"
+  ],
+  "note": "only the side of equal weights, not that of the market, in the same calculation"
+ }
+]
