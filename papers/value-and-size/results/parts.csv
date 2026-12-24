@@ -1,9 +1,9 @@
-Premium,Paper %,Sample %,Sample t
-"Value, small companies",,0.457761,2.38721
-"Value, big companies",,0.296423,1.85361
-"Value, January",2.5,2.56393,2.57014
-"Value, other months",0.21,0.182229,1.14394
-"Value, worst tenth of market months",,2.40771,3.73759
-"Size, January",2.79,2.66643,2.37579
-"Size, other months",0.05,0.0446497,0.198737
-"Size, worst tenth of market months",,-2.31914,-5.28098
+Premium,Paper %,Sample %,Sample t,After the sample %,After the sample t
+"Value, small companies",,0.457761,2.38721,0.360254,1.42555
+"Value, big companies",,0.296423,1.85361,0.107141,0.477606
+"Value, January",2.5,2.56393,2.57014,0.111429,0.159751
+"Value, other months",0.21,0.182229,1.14394,0.244413,1.09243
+"Value, worst tenth of market months",,2.40771,3.73759,1.02524,0.627625
+"Size, January",2.79,2.66643,2.37579,0.441714,1.01454
+"Size, other months",0.05,0.0446497,0.198737,0.0139948,0.114463
+"Size, worst tenth of market months",,-2.31914,-5.28098,-1.39143,-2.54241
