@@ -243,15 +243,20 @@ def insert_tables(file: Path) -> bool:
     return new != text
 
 
+def write_study(study: Study) -> List[str]:
+    """Refresh the pages of one study; the names of the files that changed."""
+    changed, readme = [], study.path / "README.md"
+    if readme.exists() and (study.path / "results" / "results.json").exists():
+        if insert(readme, study_block(study, load(study))):
+            changed.append(str(readme.relative_to(ROOT)))
+        changed += [str(f.relative_to(ROOT)) for f in sorted(study.path.glob("*.md")) if insert_tables(f)]
+    return list(dict.fromkeys(changed))
+
+
 def write_all() -> List[str]:
     """Refresh every report and the front page; the names of the files that changed."""
-    found, changed = studies(), []
-    for study in found:
-        readme = study.path / "README.md"
-        if readme.exists() and (study.path / "results" / "results.json").exists():
-            if insert(readme, study_block(study, load(study))):
-                changed.append(str(readme.relative_to(ROOT)))
-            changed += [str(f.relative_to(ROOT)) for f in sorted(study.path.glob("*.md")) if insert_tables(f)]
+    found = studies()
+    changed = [name for study in found for name in write_study(study)]
     if insert(ROOT / "README.md", scoreboard(found)):
         changed.append("README.md")
-    return list(dict.fromkeys(changed))
+    return changed
