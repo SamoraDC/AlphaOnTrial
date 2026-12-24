@@ -1,8 +1,8 @@
 {
  "slug": "formulaic-alphas",
  "sealed": true,
- "design_sha256": "7c56e4481a9b3f1fdbf40bacc62b589589f59172b99155d3706c0ea171c0ac3a",
- "engine_sha256": "73f3d4b5f96aaacc0748aa61beeacb9df67e1d3ca3f13771e3f44ccb3830dd8e",
+ "design_sha256": "6eb6dcde9d28e840a5fc02605bc941f29c67adb3a3975faa23ee4be5a10d125e",
+ "engine_sha256": "f4c2675e8f485bbaa943e6d3cf55b8d021dcbcfa7d507f06b12493cb462b4d82",
  "openings": [],
  "verdict": {
   "reproduction": "not testable"
@@ -11,31 +11,34 @@
   "sharpe": {
    "windows": {
     "development": {
-     "from": "2020-01-02",
-     "to": "2020-12-30",
-     "estimate": -0.472683,
-     "std_error": 0.287332,
-     "t": -1.64508,
+     "from": "2020-01-03",
+     "to": "2020-12-31",
+     "estimate": -0.481399,
+     "std_error": 0.291983,
+     "t": -1.64873,
      "n": 286,
      "freedom": 17.0,
      "interval": [
-      -1.0789,
-      0.133534
+      -1.09743,
+      0.13463
      ],
      "clear": false,
      "net": {
-      "estimate": -1.58073,
-      "std_error": 0.26328,
-      "t": -6.00398,
+      "estimate": -1.59521,
+      "std_error": 0.269394,
+      "t": -5.92148,
       "n": 286,
       "freedom": 17.0,
       "interval": [
-       -2.1362,
-       -1.02526
+       -2.16358,
+       -1.02684
       ],
       "clear": true
      },
-     "details": {}
+     "details": {
+      "traded per day": 0.783286,
+      "traded per day by the mix": 1.00965
+     }
     }
    },
    "verdict": {
@@ -46,27 +49,27 @@
   "mix": {
    "windows": {
     "development": {
-     "from": "2020-01-02",
-     "to": "2020-12-30",
-     "estimate": -35.7269,
-     "std_error": 20.1722,
-     "t": -1.77109,
+     "from": "2020-01-03",
+     "to": "2020-12-31",
+     "estimate": -38.1059,
+     "std_error": 20.3446,
+     "t": -1.87302,
      "n": 286,
      "freedom": 17.0,
      "interval": [
-      -78.2866,
-      6.83281
+      -81.0293,
+      4.81743
      ],
      "clear": false,
      "net": {
-      "estimate": -61.8273,
-      "std_error": 19.8683,
-      "t": -3.11185,
+      "estimate": -64.0962,
+      "std_error": 20.1345,
+      "t": -3.1834,
       "n": 286,
       "freedom": 17.0,
       "interval": [
-       -103.746,
-       -19.9088
+       -106.576,
+       -21.616
       ],
       "clear": true
      },
@@ -79,19 +82,19 @@
    "windows": {},
    "verdict": {}
   },
-  "correlation": {
+  "unshared": {
    "windows": {
     "development": {
-     "from": "2020-01-02",
-     "to": "2020-12-30",
-     "estimate": 8.34958,
-     "std_error": 1.50139,
-     "t": 5.56122,
+     "from": "2020-01-03",
+     "to": "2020-12-31",
+     "estimate": 91.6181,
+     "std_error": 1.47765,
+     "t": 62.0027,
      "n": 200,
      "freedom": 13.0,
      "interval": [
-      5.10601,
-      11.5931
+      88.4258,
+      94.8103
      ],
      "clear": true,
      "net": null,
@@ -106,16 +109,16 @@
   "fade": {
    "windows": {
     "development": {
-     "from": "2020-01-02",
-     "to": "2020-12-30",
-     "estimate": -1.66102,
-     "std_error": 1.65803,
-     "t": -1.0018,
+     "from": "2020-01-03",
+     "to": "2020-12-31",
+     "estimate": -1.65542,
+     "std_error": 1.67638,
+     "t": -0.987497,
      "n": 286,
      "freedom": 17.0,
      "interval": [
-      -5.15916,
-      1.83712
+      -5.19228,
+      1.88144
      ],
      "clear": false,
      "net": null,
