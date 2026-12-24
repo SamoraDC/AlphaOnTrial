@@ -1,0 +1,11 @@
+Average,"Paper, Intel","Paper, 11 stocks",Development
+"Sharpe ratio, always quoting",-11.98,-10.13,16.4091
+… best rule without the imbalance,-9.42,6.77,33.3888
+… best rule with five imbalance states,24.45,19.81,50.9635
+… the same with cautious fills,2.4,3.49,1.45619
+"What the imbalance adds, all sessions of a contract in one ratio",33.87,13.04,11.6321
+"Market orders that take the whole queue, imbalance against them %",5,13.4,1.91887
+… imbalance with them %,32,54.9,38.8448
+"Price change after a market order, imbalance against it, steps",0.044,,0.144013
+"Price change after a market order, imbalance neutral, steps",0.211,,0.286163
+"Price change after a market order, imbalance with it, steps",0.457,,0.785551
