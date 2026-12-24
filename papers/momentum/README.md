@@ -17,14 +17,14 @@ Jegadeesh and Titman (1993), [Returns to Buying Winners and Selling Losers](http
 
 | Estimate (t) | Published | Ours, in sample | Before the sample | After the sample | Sample end to publication | After publication |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| | 1965-01 to 1989-12 | 1965-01 to 1989-12 | 1927-01 to 1964-12 | 1990-01 to 2026-10 | 1990-01 to 1993-03 | 1993-04 to 2026-10 |
+|  | 1965-01 to 1989-12 | 1965-01 to 1989-12 | 1927-01 to 1964-12 | 1990-01 to 2026-10 | 1990-01 to 1993-03 | 1993-04 to 2026-10 |
 | **Winners minus losers**, % per month | 1.31 (3.7)\* | 1.33 (5.3)\* | 0.68 (1.9) | 0.70 (1.9) | 0.35 (0.5) | 0.73 (1.8) |
 | Winners minus losers, February to December, % per month | 1.66 (6.7)\* | 1.93 (7.8)\* | 1.18 (3.0)\* | 1.34 (2.9)\* | 1.54 (2.8)\* | 1.32 (2.5)\* |
 | Loss in January, % per January | 6.86 (3.5)\* | 5.27 (3.9)\* | 4.79 (3.2)\* | 6.30 (4.3)\* |  | 5.85 (4.2)\* |
 | Winners minus the average decile, % per month |  | 0.63 (4.8)\* | 0.46 (2.5)\* | 0.29 (1.8) | 0.74 (1.6) | 0.25 (1.4) |
 | Average decile minus losers, % per month |  | 0.69 (3.4)\* | 0.22 (1.0) | 0.41 (1.2) | −0.39 (−0.8) | 0.48 (1.3) |
 | Winners minus losers, stocks weighted by size, % per month |  | 1.64 (5.8)\* | 1.08 (3.1)\* | 0.84 (2.5)\* | 2.30 (3.9)\* | 0.70 (1.9) |
-| … the same after trading costs | | 0.99 (3.5)\* | 0.43 (1.2) | 0.19 (0.6) | 1.65 (2.8)\* | 0.054 (0.1) |
+| … the same after trading costs |  | 0.99 (3.5)\* | 0.43 (1.2) | 0.19 (0.6) | 1.65 (2.8)\* | 0.054 (0.1) |
 
 \* the 95% interval excludes “no effect”.
 
