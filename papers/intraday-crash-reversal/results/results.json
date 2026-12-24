@@ -1,0 +1,184 @@
+{
+ "slug": "intraday-crash-reversal",
+ "sealed": true,
+ "design_sha256": "b3ce0d4349486bfc45a43e5b0d2ec8d64e660a497a15e36c8a0d0bb8867e5830",
+ "engine_sha256": "ac4e3197d41e39e34ac18d680ec15b10685a568fe2eeab6f6cdd1f83c85918bc",
+ "openings": [],
+ "verdict": {
+  "reproduction": "not testable"
+ },
+ "effects": {
+  "rebound": {
+   "windows": {
+    "development": {
+     "from": "2020-03-08",
+     "to": "2020-12-30",
+     "estimate": 0.504657,
+     "std_error": 0.243593,
+     "t": 2.07172,
+     "n": 101,
+     "freedom": 8.0,
+     "interval": [
+      -0.0570698,
+      1.06638
+     ],
+     "clear": false,
+     "net": {
+      "estimate": 0.259226,
+      "std_error": 0.241848,
+      "t": 1.07185,
+      "n": 101,
+      "freedom": 8.0,
+      "interval": [
+       -0.298477,
+       0.816928
+      ],
+      "clear": false
+     },
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "not testable"
+   },
+   "ours_over_published": null
+  },
+  "after_rises": {
+   "windows": {
+    "development": {
+     "from": "2020-03-09",
+     "to": "2020-12-31",
+     "estimate": 0.0932013,
+     "std_error": 0.168204,
+     "t": 0.554097,
+     "n": 169,
+     "freedom": 12.0,
+     "interval": [
+      -0.273283,
+      0.459686
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "not testable"
+   },
+   "ours_over_published": null
+  },
+  "late_buyer": {
+   "windows": {
+    "development": {
+     "from": "2020-03-08",
+     "to": "2020-12-30",
+     "estimate": 0.436031,
+     "std_error": 0.214553,
+     "t": 2.03228,
+     "n": 101,
+     "freedom": 8.0,
+     "interval": [
+      -0.0587287,
+      0.93079
+     ],
+     "clear": false,
+     "net": {
+      "estimate": 0.190599,
+      "std_error": 0.211495,
+      "t": 0.901202,
+      "n": 101,
+      "freedom": 8.0,
+      "interval": [
+       -0.297108,
+       0.678307
+      ],
+      "clear": false
+     },
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "not testable"
+   },
+   "ours_over_published": null
+  },
+  "bigger_falls": {
+   "windows": {
+    "development": {
+     "from": "2020-03-08",
+     "to": "2020-12-30",
+     "estimate": 0.226841,
+     "std_error": 0.133306,
+     "t": 1.70165,
+     "n": 160,
+     "freedom": 11.0,
+     "interval": [
+      -0.0665647,
+      0.520246
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "not testable"
+   },
+   "ours_over_published": null
+  },
+  "without_bitcoin": {
+   "windows": {
+    "development": {
+     "from": "2020-03-08",
+     "to": "2020-12-30",
+     "estimate": 0.559232,
+     "std_error": 0.18731,
+     "t": 2.9856,
+     "n": 101,
+     "freedom": 8.0,
+     "interval": [
+      0.127295,
+      0.99117
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "not testable"
+   },
+   "ours_over_published": null
+  },
+  "fade": {
+   "windows": {
+    "development": {
+     "from": "2020-03-08",
+     "to": "2020-12-30",
+     "estimate": 131.074,
+     "std_error": 224.621,
+     "t": 0.583534,
+     "n": 101,
+     "freedom": 8.0,
+     "interval": [
+      -386.902,
+      649.05
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {}
+  }
+ },
+ "sources": [
+  {
+   "url": "https://data.binance.vision/data/futures/um/monthly/klines/",
+   "files": 5935,
+   "sha256": "e6390b352605b639b431445db63f3c72fe767756304bb27e5802a2e1563e60e7",
+   "bytes": 1854190727,
+   "retrieved": "2026-12-24"
+  }
+ ]
+}
