@@ -25,8 +25,8 @@ portfolios.
 
 | Source | Content | Terms | Watch out |
 | --- | --- | --- | --- |
-| [Goyal and Welch](https://sites.google.com/view/agoyal145) | predictors of the stock market; original file to 2005-12, update 1871 to 2025-12 | cite | The updated file revised inflation, the bill rate and share issues: reproduce with the original. In the 2024 file, the workbook holds full-sample versions that look ahead; use the zipped CSV files. |
-| [Shiller](https://shillerdata.com/) | prices, dividends, earnings and inflation from 1871 | cite | Prices are monthly averages: no return can be earned on them. The old Yale address stopped in 2023. |
+| [Goyal and Welch](https://sites.google.com/view/agoyal145) | predictors of the stock market; original file to 2005-12, update 1871 to 2025-12 | cite | Monthly dividends and earnings are interpolated between quarter ends and published later still: lag them. The updated file revised inflation, the bill rate and share issues: reproduce with the original. In the 2024 file, the workbook holds full-sample versions that look ahead; use the zipped CSV files. |
+| [Shiller](https://shillerdata.com/) | prices, dividends, earnings and inflation from 1871 | cite | Prices are monthly averages: no return can be earned on them. Dividends and earnings are interpolated and look ahead by up to two months. The last row is an unfinished month. The old Yale address stopped in 2023. |
 | [Federal Reserve yield curve](https://www.federalreserve.gov/data/nominal-yield-curve.htm), [Liu and Wu](https://sites.google.com/view/jingcynthiawu/yield-data) | zero-coupon Treasury yields from 1961 | public domain; cite | Two different fits: at ten years they are up to 1 point apart in single months. |
 | [Cochrane and Piazzesi](https://www.johnhcochrane.com/research-all/bond-risk-premia) | the bond prices of their paper, 1952 to 2003 | archive of the journal | The only free sample of the Fama–Bliss prices. |
 | [BIS](https://data.bis.org/bulkdownload), [ECB](https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html), [Federal Reserve H.10](https://www.federalreserve.gov/releases/h10/) | exchange rates and policy rates | free with citation | Rates are fixed at different hours: never mix two sources in one daily return. No forward rates. |
@@ -48,7 +48,7 @@ FRED copies many of these. It refuses programs that look like a browser, and its
 
 | Source | Content | Terms | Watch out |
 | --- | --- | --- | --- |
-| [Binance archive](https://data.binance.vision/) | every trade of spot (from 2017-08) and futures (from 2019-09), funding, open interest; best quotes of futures only from 2023-05-16 to 2024-03-30 | CC BY-NC-SA 4.0, research allowed | Spot times are in milliseconds until 2024 and in microseconds from 2025. Delisted futures go on with frozen prices and no volume. The name LUNAUSDT covers two different coins. |
+| [Binance archive](https://data.binance.vision/) | every trade of spot (from 2017-08) and futures (from 2019-09), funding, open interest; best quotes of futures only from 2023-05-16 to 2024-03-30 | CC BY-NC-SA 4.0, research allowed | Spot times are in milliseconds until 2024 and in microseconds from 2025. Delisted futures go on with frozen prices and no volume. Hours lost to outages, as in February 2018, are missing and not marked. The name LUNAUSDT covers two different coins. |
 | [Bybit trades](https://public.bybit.com/) | every trade, from 2019-10 | none stated | The oldest files run backwards in time. |
 | [Bybit order book](https://quote-saver.bycsi.com/orderbook/linear/) | full book in steps of 0.1 second, from 2023-01-18 | none stated | 500 price levels until 2025-08-20, then 200. |
 | [Kraken](https://support.kraken.com/articles/360047543791-downloadable-historical-market-data-time-and-sales-) | trades from 2013 | unclear | One archive of 28 GB. |
