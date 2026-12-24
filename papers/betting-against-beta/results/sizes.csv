@@ -1,7 +1,7 @@
 Companies,Paper %,In sample %,In sample t,After the sample %,After the sample t
-Smallest fifth,0.92,0.516076,2.59058,,
-Second,0.68,0.568128,2.89095,,
-Third,0.54,0.513607,3.09491,,
-Fourth,0.39,0.49413,2.80304,,
-Largest fifth,0.3,0.36603,2.1914,,
-All five in equal parts,0.51,0.491594,2.95124,,
+Smallest fifth,0.92,0.516076,2.59058,0.777945,2.29847
+Second,0.68,0.568128,2.89095,0.631835,2.95797
+Third,0.54,0.513607,3.09491,0.603595,2.73013
+Fourth,0.39,0.49413,2.80304,0.523288,2.25769
+Largest fifth,0.3,0.36603,2.1914,0.266735,0.776993
+All five in equal parts,0.51,0.491594,2.95124,0.560679,2.48928
