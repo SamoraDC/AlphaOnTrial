@@ -24,7 +24,7 @@ Lean checks that the statements follow, a reader has to judge whether they say s
   (`fast_enough_iff`). If it is worth no more than the cost, no speed helps (`speed_does_not_help`).
 
 <!-- proofs: written by `python -m paperlab report`, do not edit -->
-**65 theorems** about 13 papers.
+**72 theorems** about 14 papers.
 
 ## Betting against beta
 
@@ -104,6 +104,16 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 - The three weights moved by up to 0.17 after the sample, but their sum, the memory of the model, by less than 0.001. (`the_sum_stayed`)
 - In the model with the later weights, volatility that was above its mean for 22 days is expected to keep more than half of the smallest of these distances ten trading days later. (`half_is_left_after_two_weeks`)
 
+## Buying an hour's crash
+
+**The argument of the paper**, [`IntradayCrash.lean`](../papers/intraday-crash-reversal/IntradayCrash.lean), in the words of [the report](../papers/intraday-crash-reversal/README.md#what-lean-proves):
+
+- If a move is news that stays plus pressure that passes, the slope of the rebound on the fall is the share of pressure in the variance of the moves. (`slope_is_the_share_of_pressure`)
+- Buyers who dislike risk take over what others must sell exactly when the price is expected to come back by their cost plus a reward that grows with the amount and the variance and shrinks with the number of buyers. (`the_rebound_pays_the_risk`)
+- Buying a fall pays after costs exactly when the fall is larger than the cost divided by the part that is expected to come back. (`pays_iff_the_fall_is_large`)
+
+**What decided the outcome**: the later data are still sealed.
+
 ## Market making
 
 **The argument of the paper**, [`MarketMaking.lean`](../papers/market-making/MarketMaking.lean), in the words of [the report](../papers/market-making/README.md#what-lean-proves):
@@ -153,7 +163,12 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 - There the mid-price changes by the order flow imbalance over twice the depth, with an error below one tick. (`price_change`)
 - A regression on data from such a book finds a slope close to one over twice the depth, and the more the price moves the better it fits. (`regression_finds_the_depth`)
 
-**What decided the outcome**: the later data are still sealed.
+**What decided the outcome**, [`OrderFlowImbalanceOutcome.lean`](../papers/order-flow-imbalance/OrderFlowImbalanceOutcome.lean), in the words of [the report](../papers/order-flow-imbalance/README.md#what-lean-proves):
+
+- The flow of now forecasts the next price change only through the flow that follows it: as much as the flow repeats itself. (`the_law_forecasts_only_what_repeats`)
+- Where the flow does not repeat itself, even an exact law forecasts nothing. (`an_exact_law_can_forecast_nothing`)
+- Following a strong imbalance for a minute earned 0.41 basis points, less than a twentieth of the two fees. (`following_does_not_pay`)
+- A filled resting order needed a rebate of 0.62 basis points to come out even, because the price moved against it by more than the half-spread that it earned. (`resting_needs_a_rebate`)
 
 ## Decay of published stock signals
 
