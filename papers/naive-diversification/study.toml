@@ -146,6 +146,13 @@ says = [
   "With the paper's Sharpe ratios for the US market this takes more than 3000 months for 25 assets and more than 6000 for 50.",
 ]
 
+[proof.outcome]
+module = "NaiveDiversificationOutcome"
+theorems = ["NaiveDiversificationOutcome.more_than_a_century"]
+says = [
+  "With the lead and the variation of the paper's 31 years, it takes more than 141 years until the lead of equal weights is expected to stand out from luck.",
+]
+
 [summary]
 note = "The published lead of equal weights over optimised ones is matched exactly, but it could not be told apart from luck in the sample or since; equal parts of ten industries show no gain over the market since 2004."
 who_pays = "Probably investors who trust their own estimates and trade too much; their costs go to brokers and dealers. The paper names nobody on the other side."
