@@ -39,6 +39,7 @@ unit = "% per month"
 
 [summary]
 note = "free text"
+who_pays = "Those who do not read tests."
 """
 
 CODE = """
@@ -158,6 +159,7 @@ def test_reports_are_generated_and_stable(made_up):
     assert "| 1 | a |\n| 20 | b |\n<!-- /table -->" in text
     front = (root / "README.md").read_text()
     assert "**1 study.**" in front and "Example and Sample (1992)" in front
+    assert "- **A Made-Up Effect**: Those who do not read tests." in front
     results = json.loads((folder / "results" / "results.json").read_text())
     assert report.with_t(results["effects"]["spread"]["windows"]["in_sample"]) in text
 
