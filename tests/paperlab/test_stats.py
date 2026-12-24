@@ -136,6 +136,14 @@ def test_power_and_detectable_effect_agree():
     assert stats.power(effect, stats.make_test(0.1, 0.2, 100, freedom=5)) < 0.7
 
 
+def test_power_with_few_degrees_of_freedom_against_simulation(rng):
+    """Not a shifted t: with three degrees of freedom that gives 5 percent instead of 20."""
+    test = stats.make_test(0.0, 1.0, 24, freedom=3)
+    t = (1.56 + rng.standard_normal(200_000)) / np.sqrt(rng.chisquare(3, 200_000) / 3)
+    assert stats.power(1.56, test) == pytest.approx(np.mean(t > stats.quantile(0.975, 3)), abs=0.004)
+    assert stats.power(stats.detectable_effect(test), test) == pytest.approx(0.8, abs=1e-6)
+
+
 def test_break_is_found_where_it_was_put_also_late_in_a_long_sample(rng):
     x = np.r_[rng.normal(1.0, 1.0, 300), rng.normal(0.0, 1.0, 200)]
     found = stats.break_test(x)
