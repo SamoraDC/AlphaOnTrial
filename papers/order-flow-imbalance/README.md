@@ -2,13 +2,13 @@
 
 Cont, Kukanov and Stoikov (2014), [The Price Impact of Order Book Events](https://doi.org/10.1093/jjfinec/nbt003),
 *Journal of Financial Econometrics* 12(1), 47–88. We read the [open working paper](https://arxiv.org/abs/1011.6402) (third
-version, April 2011); tables and pages below are those of that version. We searched and found no code by the authors.
+version, April 2011; the first is of November 2010). Tables and pages below are those of that version. We searched and found no code by the authors.
 
 > **Resumo.** O preço se move quando o equilíbrio entre ordens de compra e de venda no livro muda, mesmo sem negócio. No artigo esse
-> fluxo explicava 65% das variações de preço em dez segundos em ações dos EUA. Em futuros de criptomoedas explica 67,7% de 2023 a 2024 na
-> Binance e 62,2% até dezembro de 2026 na Bybit: a lei continua valendo, sem sinal de desgaste. Mas ela explica o mesmo intervalo, não o
-> próximo. Quem segue o fluxo com ordens a mercado ganha 0,41 ponto-base antes de pagar 10 em taxas. Quem espera com ordens no livro perde
-> 0,62 ponto-base por negócio, porque é atendido justamente quando o preço vira contra ele.
+> fluxo explicava 65% da variação dos preços em dez segundos em ações dos EUA; em futuros de criptomoedas explica 67,7% de 2023 a 2024 na
+> Binance e 62,2% até dezembro de 2026 na Bybit. Mas ele explica o mesmo intervalo, não o próximo. Quem segue o fluxo com ordens a
+> mercado ganha 0,41 ponto-base (centésimo de 1%) antes de pagar cerca de 10 em taxas. Quem espera com ordens no livro perde 0,62
+> ponto-base por negócio antes das taxas, porque o preço costuma continuar contra ele depois da execução.
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
@@ -36,19 +36,20 @@ Data: 942 public files, addresses and hashes in `results/results.json`. The desi
 
 ## The claim
 
-A price can move without a trade: it is enough that the orders waiting at the best price are withdrawn. The authors therefore
-add up everything that changes the two best queues of the order book. Shares that join the best bid or leave the best ask count
-as plus, the opposite as minus, whether by new orders, cancellations or trades. The sum is the *order flow imbalance* (OFI).
-In 50 US stocks in April 2010 it explained 65% of the variance of price changes over ten seconds (the R² of a regression, Table 2);
-the imbalance of trades alone, the usual measure until then, 32% (Table 4). The impact of one share falls with depth, the number of
-shares waiting at the best prices, with an exponent of 0.98 (Table 3), where 1 means that twice the depth halves the impact.
+A price can move without a trade: it is enough that the orders waiting at the best price are withdrawn. The authors therefore add up everything that
+changes the two best queues of the order book. Shares that join the best bid or leave the best ask count as plus, the opposite as minus, whether by
+new orders, cancellations or trades. The sum is the *order flow imbalance* (OFI). In 50 US stocks in April 2010 it explained 65% of the variance of
+price changes over ten seconds (the R² of a regression, Table 2); the imbalance of trades alone 32% (Table 4). The impact of one share falls with
+depth, the number of shares waiting at the best prices, with an exponent of 0.98 (Table 3), where 1 means that twice the depth halves the impact.
+
+**It explains, it does not forecast.** The flow and the price change belong to the *same* ten seconds. Nobody knows that flow before they are over.
 
 ## Reproduction
 
-The New York Stock Exchange sells the paper's quotes, so its number cannot be recomputed. We checked the code on two substitutes:
-quotes of Bank of America and Chevron in March 2011, one per second, which Stoikov [published](https://github.com/sstoikov/microprice)
-with a later paper, and three days of May and June 2023, the development days, in ten crypto futures of Binance, with
-every quote. The table shows averages over half-hour regressions, as in Tables 2 to 4.
+The paper's quotes are sold, so its number cannot be recomputed: *not testable*. We checked the code on two substitutes: quotes of Bank of America
+and Chevron in March 2011, one per second, which Stoikov [published](https://github.com/sstoikov/microprice) with a later paper, and three days of
+May and June 2023, the development days, with every quote of ten crypto futures of Binance. These are perpetual contracts: they never expire and are
+settled in the dollar coin USDT. The table shows averages over half-hour regressions, as in Tables 2 to 4.
 
 <!-- table comparison: Average, Paper, BAC and CVX 2011, Binance development -->
 | Average | Paper | BAC and CVX 2011 | Binance development |
@@ -64,20 +65,19 @@ every quote. The table shows averages over half-hour regressions, as in Tables 2
 <!-- /table -->
 
 - **Similar size.** The OFI explained 69% in crypto futures. One quote per second costs 15 points there, which fits the 58% in US stocks.
-- **Not all arithmetic.** A quote that changes a price is itself part of the OFI. Without such quotes 59% is left; the paper reports
-  35% to 60% for some of its stocks (footnote 3).
-- **Trades matter more here.** They explain 49% alone and add 11 points to the OFI, not 2. One likely reason: the OFI counts only the
-  first of the price levels that a large order sweeps.
-- **The line bends.** A curve explains 4 points more, 3 in the paper (p. 9), but is significant in 53% of the half-hours, not 9%.
+- **Not all arithmetic.** A quote that changes a price is itself part of the OFI. Without such quotes 59% is left; the paper reports 35% to 60% for
+  some of its stocks (footnote 3).
+- **Trades matter more here.** They explain 49% alone and add 11 points to the OFI, not 2. One likely reason: the OFI counts only the first of the
+  price levels that a large order sweeps.
 
 ## After the sample
 
-The later data are every eighth day of the same contracts from 10 June 2023 to 24 March 2024, when Binance's files end, and every
-48th day of five of them on Bybit until December 2026. Bybit sends about ten books per second: compare "ten quotes a second".
+The later data are every eighth day of the same contracts from 10 June 2023 to 24 March 2024 (Binance's files end that month), and every 48th day of
+five of them on Bybit until December 2026. Bybit sends about ten books per second: compare "ten quotes a second".
 
-*Present*: the relation is there, ten and more years later and in another market. On Binance the order flow explained 67.7% of the price changes over
-ten seconds, with a 95% interval from 65.0% to 70.4%. On Bybit it was 62.2% (55.1% to 69.2%), about as much as on Binance with ten quotes a
-second (61.2%). Nor does it fade: half-years on Bybit run from 57% to 68%, in no order.
+*Present* means only that the relation is clearly more than chance, here 13 years later and in another market. It does not say that nothing was
+lost. On Binance the order flow explained 67.7% of the price changes over ten seconds, with a 95% interval from 65.0% to 70.4%. On Bybit it was
+62.2% (55.1% to 69.2%); the same five contracts give 63% to 64% on Binance with ten quotes a second.
 
 <!-- table calendar -->
 | Half-year | Binance days | Binance % | Bybit days | Bybit % |
@@ -92,17 +92,25 @@ second (61.2%). Nor does it fade: half-years on Bybit run from 57% to 68%, in no
 | 2026, second half |  |  | 4 | 57.1 |
 <!-- /table -->
 
-The other findings hold as well. Order flow explains 26 points more than trades alone. Twice the depth cuts the impact by a little more than half: the exponent is
-1.15 (1.04 to 1.27), but only because of Bitcoin (2.08) and Ethereum and Solana; for the seven contracts with coarser prices it is close to 1
-([table](results/contracts.csv)). And the move stays: a minute later 107% of it is there (103% to 111%), so the price is not pushed away for a moment
-and then comes back. What the flow does to the price is lasting.
+*Five contracts, ten quotes a second. The first line includes the development days: three on Binance, the only one on Bybit.*
 
-**It explains, it does not forecast.** All these numbers relate the flow of ten seconds to the price change of the same ten seconds. Nobody knows that flow
-before they are over.
+**How fast does it go?** We see no clear decline, but we cannot rule out a slow one. On Bybit the two half-years of 2026 are below the three before
+them, with four days each. On Binance the contracts moved apart, which the average hides: from the three development days to the later ones the
+order flow went from 71% to 58% for Solana and from 65% to 56% for Injective, but from 52% to 61% for Bitcoin and from 49% to 62% for Ethereum
+([table](results/contracts.csv)). Drawn after seeing the data, a line through the later days of all ten contracts points down.
+
+The other findings are present as well. Order flow explains 26 points more than trades alone. Twice the depth cuts the impact by a little more than
+half: the exponent is 1.15 (1.04 to 1.27), because of Bitcoin (2.08), Solana and Ethereum; for the seven contracts with coarser prices it is close
+to 1. And the move is still there after a minute: 107% of it (103% to 111%). We did not look further than a minute.
+
+**What the numbers can separate.** An effect can shrink because the first estimate was lucky, because investors learned of it, because costs or
+rules changed, or because a risk or a loser went away. Here there is no fall from the paper's 65% to explain, and with another market and other
+years we could not split one. Only the 27 later days on Bybit show time alone.
 
 ## Can it be traded?
 
-The paper proposes no trade, so there is no verdict. The table shows both ways to use the law in the later days on Binance, in basis points of the value traded:
+The paper proposes no trade, so there is no verdict. The table shows two ways to use the law in the later days on Binance, in basis points
+(hundredths of 1%) of the value traded:
 
 <!-- table sides -->
 | Who | Share of value % | Half-spread earned | Price moves against it | Result | t |
@@ -115,57 +123,79 @@ The paper proposes no trade, so there is no verdict. The table shows both ways t
 | Fee of a resting order |  |  |  | −2.00 |  |
 <!-- /table -->
 
-Whoever follows a strong imbalance at the end of the ten seconds is right on average: the price goes on by 0.41 basis points in the next minute (t = 4.3). But two
-market orders cost 10 in fees alone. Whoever waits with a resting order earns the half-spread of 2.31 when somebody trades with him, and ten seconds
-later the price has moved 2.93 against him. That is a loss of 0.62 before a fee of 2, in every one of the ten contracts (0.41 to 0.83).
+**Following.** The signal is an imbalance larger than nine in ten of the half-hour before. The price goes on by 0.41 basis points in the next minute
+(t = 4.3). That counts mid-prices and no delay; a real trader also pays the spread and comes later. Two market orders cost about 10 in
+[fees](https://www.binance.com/en/support/faq/360033544231). The reason is the size of the gain, not a lack of data.
+
+**Waiting.** A resting order is a standing offer in the book. When somebody trades with it, its price is on average 2.31 better than the mid-price
+just before. Ten seconds later the price has moved 2.93 against it. That is a loss of 0.62 before a fee of 2, in every one of the ten contracts
+(0.41 to 0.83). The 2.31 is more than half of the usual spread, because large orders eat through several price levels; for Bitcoin the spread is
+only 4.6 steps of 0.022 basis points. The loss does not depend on how it is split into these two parts.
+
+**The book matters.** Depth here is only what waits at the best price: on average 303 thousand dollars for Bitcoin, less than 2 thousand for
+Injective. A larger order moves the price itself, and no line of the table includes that.
 
 ## Who pays
 
-**In the authors' view.** The paper proposes no trade and measures nobody's loss. It says who is exposed: the owner of a
-resting order, a standing offer that others can accept before it is withdrawn. Such "limit order traders may avoid being
-'picked off' only by lowering the number of submitted orders" (p. 15). The book then becomes thinner, and the next order moves the
-price more. The other payer is whoever must sell a large block of shares in a given time (p. 2).
+**In the authors' view.** The version that we read proposes no trade and measures nobody's loss. It says who is exposed: when the spread is narrow,
+"limit order traders may avoid being 'picked off' only by lowering the number of submitted orders" (p. 15). The book then becomes thinner, and the
+next order moves the price more. The abstract of the journal version adds that the OFI can measure this risk of resting orders.
 
-**In the data** it is indeed the owner of the resting order. His loss of 0.62 basis points (t = 8.4) is the gain of those who trade against him, before fees. It is
-larger when the trade goes with the flow of the last seconds (0.77) than when it goes against it (0.44). The gain does not stay with the other side either: a
-market order pays 5 to the exchange. *Evidence.*
+**In the data** it is indeed the owner of the resting order. His loss of 0.62 basis points (t = 8.4) is the gain of those who trade against him,
+before fees. It is larger when the trade goes with the flow of the last seconds (0.77) than when it goes against it (0.44). The gain does not stay
+with the other side either: a market order pays 5 to the exchange. *Evidence.*
 
-**Why they accept it.** For somebody who has to trade anyway, waiting is the cheaper way: 0.62 and a fee of 2 make 2.62 basis points, against 4.38 for a
-market order (a fee of 5 less the same 0.62). That leaves out the times when the price runs away and the order is never filled. Professional dealers pay less or receive a
-rebate, and may hedge elsewhere; our data show no names. *Hypothesis.*
+**Why they accept it.** For somebody who has to trade anyway, waiting is the cheaper way: 0.62 and a fee of 2 make 2.62 basis points. The average
+market order costs 4.38, a fee of 5 less the 0.62 that it gains in ten seconds, and more for a trader who knows nothing about the next seconds. This leaves out the
+times when the price runs away and the order is never filled. Dealers pay less and may hedge elsewhere; our data show no names. *Hypothesis.*
 
-**What changed.** Nothing that we can see. The law held in US stocks in 2010, in crypto futures in 2023 and 2026, at different prices, speeds and fees. The paper derives it from
-how a book works, not from a mistake of anybody that could be learned from. *That may be why it lasts (hypothesis).*
+**What changed.**
+- *Rebates.* Since [3 January 2024](https://www.binance.com/en/support/announcement/detail/f5d3200b65104308b8349cee59a2296e) Binance pays its
+  largest dealers up to 0.5 basis points of the value filled in USDT contracts. That is less than the average loss of 0.62. A dealer needs better
+  fills than the average: a place at the front of the queue, or a faster withdrawal. *Our data show no queue: hypothesis.*
+- *Fees.* The market order of a regular client cost 4 on 31 May 2023 and 5 on 1 May 2024 ([our list](../../catalogue/fees.csv)). The day of the
+  change is unknown, so we use 5. At 4 the follower would still pay 8 for a gain of 0.41.
+- *Price steps.* The prices of Solana and Injective rose several times in these months while their price step stayed the same, so it became small
+  beside the price, and their order flow explained less. Contracts with coarse steps are explained best ([table](results/contracts.csv)). *That one
+  causes the other is a hypothesis.*
+- *The law itself.* The paper derives it from how a book works, not from a mistake of anybody that could be learned from. *That may be why it lasts
+  (hypothesis).*
 
 ## What Lean proves
 
-[`OrderFlowImbalance.lean`](OrderFlowImbalance.lean) takes the stylised book of section 2.2: every price level behind the best
-one holds the same number of shares *D*, and orders arrive only at the best prices.
+[`OrderFlowImbalance.lean`](OrderFlowImbalance.lean) takes the stylised book of section 2.2: every price level behind the best one holds the same
+number of shares *D*, and orders arrive only at the best prices.
 
 1. If the best bid holds *D* shares at the start, it moves by the net number of shares added there, divided by *D* and rounded up (p. 6).
-2. The mid-price changes by OFI/(2*D*) ticks with an error below one tick, for any orders in any sequence (equation 1).
-3. A regression on such data finds a slope that differs from 1/(2*D*) by at most one over the standard deviation of the OFI, with an R²
-   of at least one minus one over the variance of the price changes in ticks.
+2. The mid-price changes by OFI/(2*D*) ticks (price steps) with an error below one tick, for any orders in any sequence (equation 1).
+3. A regression on such data finds a slope that differs from 1/(2*D*) by at most one over the standard deviation of the OFI, with an R² of at least
+   one minus one over the variance of the price changes in ticks.
 
-So such a book must show a slope that falls with depth and, once prices move by several ticks, a good fit. Real books are not like that,
-as the unexplained part shows. Nor does the theorem say that orders *cause* prices: here the two are tied by arithmetic.
+So such a book must show a slope that falls with depth and, once prices move by several ticks, a good fit. Real books are not like that. Nor does
+the theorem say that orders *cause* prices: here the two are tied by arithmetic.
 
-**Why the law pays nobody.** [`OrderFlowImbalanceOutcome.lean`](OrderFlowImbalanceOutcome.lean): the flow of now forecasts the next price change only as far as the flow
-repeats itself. Where it does not, even an exact law forecasts nothing. The measured gain of the follower is less than a twentieth of his two fees. The resting
-order would have needed a rebate of 0.62 basis points to come out even. The theorem assumes that the rest of the price change cannot be foreseen from the flow.
+**Why the law pays nobody.** [`OrderFlowImbalanceOutcome.lean`](OrderFlowImbalanceOutcome.lean) has two conditions that hold for any numbers.
+*Following* gains exactly when the slope of the law times the flow still to come that the follower catches is more than his costs. If the next flow
+is independent of the flow of now and balanced, he catches nothing, even with an exact law. *Waiting* comes out even exactly when the rebate covers
+what the price moves against the order beyond what it earned at the fill. Our averages put the market on the losing side of both: 0.41 is less than
+a twentieth of two fees of 5, and the resting order would have needed a rebate of 0.62.
+
+The first condition assumes that the flow of now does not foresee the unexplained rest of the price change. Our data do not test that. The paper
+finds the flow of one interval only weakly related to the next (p. 7); we have no table of it for crypto. The condition for waiting assumes nothing
+about the market.
 
 ## Deviations and limits
 
-- **Another market.** A difference from 65% mixes the market with the years. Only the days of 2023 to 2026 on Bybit show time alone.
 - **The journal version was not read**, only its [abstract](https://ideas.repec.org/a/oup/jfinec/v12y2014i1p47-88..html). Tables may differ.
-- **The published t-values are ours**: the average of the 50 printed stocks over its standard error. For an R² they start from the
-  0.56% that pure chance explains. That is a low bar: what counts is the distance to 65%.
-- **The contracts decide the average.** On the development days it ran from 49% for Ethereum, whose price step is 0.055 basis points,
-  to 82% for XRP with 2.1. They are the ten with the largest traded value in April 2023, before the first quote file.
-- **Few days.** In simulations with as many, the 95% intervals of the depth exponent hold the truth 98% to 99% of the time: too wide.
-- **Holes.** Half-hours that touch a minute without any quote are left out: on 17 May 2023 the files have no quotes until 08:46, but
-  they do have trades. We skip the paper's filter that drops the 5% of quotes with the widest spreads (p. 26).
-- **Known when the design was written**: the US quotes of 2011, the development days and 1 June 2023, on which we chose the effects
-  without a published number; and two abstracts. On BitMEX trades explain more than the OFI (Silantyev,
-  [2019](https://doi.org/10.1007/s42521-019-00007-w)); in stocks an OFI from several price levels explains more (Cont, Cucuringu and
-  Zhang, [2023](https://doi.org/10.1080/14697688.2023.2236159)). A search showed a page on Binance futures; we did not open it.
+- **The published t-values are ours**: the average of the 50 printed stocks over its standard error. For an R² they start from the 0.56% that pure
+  chance explains. That is a low bar: what counts is the distance to 65%.
+- **The contracts decide the average.** On the development days it ran from 49% for Ethereum, whose price step is about 0.05 basis points, to 82%
+  for XRP with about 2. They are the ten with the largest traded value in April 2023, before the first quote file.
+- **Few days.** In [simulations](../../tests/papers/test_order_flow_imbalance.py) with 37 days, the 95% intervals of the depth exponent hold the
+  truth 98% to 99% of the time: too wide.
+- **Holes.** Half-hours that touch a minute without any quote are left out: on 17 May 2023 the files have no quotes until 08:46, but they do have
+  trades. We skip the paper's filter that drops the 5% of quotes with the widest spreads (p. 26).
+- **Known when the design was written**: the US quotes of 2011, the development days and 1 June 2023, on which we chose the effects without a
+  published number; and two abstracts. On BitMEX trades explain more than the OFI (Silantyev, [2019](https://doi.org/10.1007/s42521-019-00007-w));
+  in stocks an OFI from several price levels explains more (Cont, Cucuringu and Zhang, [2023](https://doi.org/10.1080/14697688.2023.2236159)). A
+  search showed a page on Binance futures; we did not open it.
