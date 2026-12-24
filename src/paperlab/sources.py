@@ -12,9 +12,10 @@ import tempfile
 import time
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Dict, List, Optional
+from typing import Callable, Dict, List, Optional
 from urllib.parse import unquote, urlsplit
 
+import pandas as pd
 import requests
 
 CACHE = Path(__file__).resolve().parents[2] / "data" / "raw"
@@ -26,7 +27,7 @@ _used: Dict[str, Dict[str, object]] = {}
 
 def fetch(url: str, refresh: bool = False, headers: Optional[Dict[str, str]] = None, timeout: float = 120.0) -> Path:
     """Path of the local copy of ``url``, downloaded the first time."""
-    file = CACHE / urlsplit(url).netloc / _file_name(url)
+    file = _file(url)
     note = file.with_name(file.name + ".json")
     if refresh or not (file.exists() and note.exists()):
         file.parent.mkdir(parents=True, exist_ok=True)
@@ -38,6 +39,34 @@ def fetch(url: str, refresh: bool = False, headers: Optional[Dict[str, str]] = N
     return file
 
 
+def cached(name: str, make: Callable[[], pd.DataFrame], keep_raw: bool = True) -> pd.DataFrame:
+    """
+    A reduced table kept in data/reduced/, so that large files are read once.
+
+    The files that ``make`` reads stay on record as sources. ``keep_raw=False`` deletes them
+    afterwards. Change ``name`` whenever the code of ``make`` changes.
+    """
+    file = CACHE.parent / "reduced" / f"{name}.parquet"
+    note = file.with_name(f"{name}.json")
+    if not (file.exists() and note.exists()):
+        file.parent.mkdir(parents=True, exist_ok=True)
+        outside = dict(_used)
+        _used.clear()
+        frame, records = make(), used()
+        _used.clear()
+        _used.update(outside)
+        partial = file.with_name(f"{file.name}.{os.getpid()}")
+        frame.to_parquet(partial)
+        os.replace(partial, file)
+        _replace(note, json.dumps(records).encode())
+        if not keep_raw:
+            for record in records:
+                _file(record["url"]).unlink(missing_ok=True)
+    for record in json.loads(note.read_text()):
+        _used[record["url"]] = record
+    return pd.read_parquet(file)
+
+
 def used() -> List[Dict[str, object]]:
     return [_used[url] for url in sorted(_used)]
 
@@ -46,11 +75,11 @@ def forget_used() -> None:
     _used.clear()
 
 
-def _file_name(url: str) -> str:
-    """A readable name, made unique by the hash of the whole address."""
+def _file(url: str) -> Path:
+    """Where the copy lives: a readable name, made unique by the hash of the whole address."""
     parts = urlsplit(url)
     readable = re.sub(r"[^A-Za-z0-9._-]+", "_", unquote(parts.path.rsplit("/", 1)[-1] or "index"))[-80:]
-    return f"{hashlib.sha256(url.encode()).hexdigest()[:10]}-{readable}"
+    return CACHE / parts.netloc / f"{hashlib.sha256(url.encode()).hexdigest()[:10]}-{readable}"
 
 
 def _download(url: str, file: Path, headers: Dict[str, str], timeout: float) -> tuple:
