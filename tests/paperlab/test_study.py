@@ -73,7 +73,7 @@ class Sandbox:
         self.folder.mkdir(parents=True)
         self.engine = self.root / "src" / "paperlab"
         self.engine.mkdir(parents=True)
-        for name in study.ENGINE:
+        for name in (*study.CORE, "crypto", "library"):
             shutil.copy(study.ENGINE_FOLDER / f"{name}.py", self.engine)
         self.write("study.toml", DESIGN)
         self.write("replicate.py", CODE)
@@ -224,6 +224,21 @@ def test_the_shared_code_must_be_public_and_a_change_of_it_makes_results_old(box
     assert "run it again" in report.stale([box.study])[0] and not box.study.sealed
     box.study.run()
     assert not report.stale([box.study]) and "were corrected after the opening" in report.study_block(box.study, report.load(box.study))
+
+
+def test_shared_code_counts_only_where_it_is_used(box):
+    for name, text in (("books.py", "from paperlab import crypto\n"), ("books.rs", "fn main() {}\n"), ("other.py", "x = 1\n")):
+        (box.engine / name).write_text(text)
+    box.write("help.py", "from paperlab.books import read\n")
+    assert [f.name for f in study.engine_files(box.study)] == ["books.py", "books.rs", "crypto.py", "decay.py", "sources.py", "stats.py", "study.py"]
+    before = study.engine_sha256(box.study)
+    (box.engine / "other.py").write_text("x = 2\n")
+    (box.engine / "library.py").write_text("x = 2\n")
+    assert study.engine_sha256(box.study) == before
+    for name in ("books.rs", "crypto.py"):
+        (box.engine / name).write_text("y = 3\n")
+        before, old = study.engine_sha256(box.study), before
+        assert before != old, name
 
 
 def test_code_that_changes_while_it_runs_is_not_accepted(box):
