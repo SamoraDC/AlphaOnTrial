@@ -117,7 +117,7 @@ def cached(name: str, make: Callable[[], pd.DataFrame], keep_raw: bool = True) -
     """
     file = _reduced(name, make)
     note = file.with_suffix(".json")
-    if not kept(name, make):
+    if not (file.exists() and note.exists()):
         file.parent.mkdir(parents=True, exist_ok=True)
         outside = dict(_used)
         _used.clear()
@@ -184,14 +184,29 @@ def reached(files: Iterable[Path], folder: Path = Path(__file__).resolve().paren
     return sorted(names)
 
 
-def _imported(file: Path) -> Iterator[str]:
+def _once_per_version(read: Callable[[Path], Any]) -> Callable[[Path], Any]:
+    """Remembers what was read from a file until it changes: a study asks for the same few files thousands of times."""
+    known = functools.lru_cache(maxsize=512)(lambda file, changed, size: read(file))
+
+    @functools.wraps(read)
+    def remembered(file: Path) -> Any:
+        state = file.stat()
+        return known(file, state.st_mtime_ns, state.st_size)
+
+    return remembered
+
+
+@_once_per_version
+def _imported(file: Path) -> Tuple[str, ...]:
+    names: List[str] = []
     for node in ast.walk(ast.parse(file.read_text(encoding="utf-8"))):
         if isinstance(node, ast.ImportFrom) and node.module == "paperlab":
-            yield from (alias.name for alias in node.names)
+            names += [alias.name for alias in node.names]
         elif isinstance(node, ast.ImportFrom) and (node.module or "").startswith("paperlab."):
-            yield node.module.split(".")[1]
+            names.append(node.module.split(".")[1])
         elif isinstance(node, ast.Import):
-            yield from (alias.name.split(".")[1] for alias in node.names if alias.name.startswith("paperlab."))
+            names += [alias.name.split(".")[1] for alias in node.names if alias.name.startswith("paperlab.")]
+    return tuple(names)
 
 
 def _plain(value: object) -> str:
@@ -215,6 +230,7 @@ def _plain(value: object) -> str:
     raise TypeError(f"cached cannot tell two values of type {type(value).__name__} apart; pass a number, a text or a date")
 
 
+@_once_per_version
 def meaning(file: Path) -> bytes:
     """A Python file without docstrings, comment lines and blank lines: the part that can change a number."""
     text = file.read_text(encoding="utf-8")
