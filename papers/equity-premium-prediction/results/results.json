@@ -1,11 +1,22 @@
 {
  "slug": "equity-premium-prediction",
- "sealed": true,
+ "sealed": false,
  "design_sha256": "a5ad5d62d5440ef283b4d9b41fe7063baae929e4d238cf55e1049e05bd51786e",
  "engine_sha256": "e7f614bc2b50495d132aed2aeff4af37c2787f3f7b80b3ad48aeea6c69cc0f82",
- "openings": [],
+ "openings": [
+  {
+   "design_commit": "88469ceb86ea5cc97384aeb794469c1fc05dca20",
+   "design_sha256": "a5ad5d62d5440ef283b4d9b41fe7063baae929e4d238cf55e1049e05bd51786e",
+   "engine_commit": "d4e5d92c23ae76ae52db92674e139ed8e300a21b",
+   "engine_sha256": "e7f614bc2b50495d132aed2aeff4af37c2787f3f7b80b3ad48aeea6c69cc0f82",
+   "opened": "2026-12-24",
+   "moved": []
+  }
+ ],
  "verdict": {
-  "reproduction": "partly"
+  "reproduction": "partly",
+  "after_sample": "too few data",
+  "tradable": "not shown"
  },
  "effects": {
   "average_predictor": {
@@ -28,12 +39,64 @@
       "error_of_the_average": 15.8713,
       "error_of_the_model": 16.0914
      }
+    },
+    "after_sample": {
+     "from": "2006-12-31",
+     "to": "2025-12-31",
+     "estimate": 0.311778,
+     "std_error": 0.162816,
+     "t": 1.9149,
+     "n": 20,
+     "freedom": 2.0,
+     "interval": [
+      -0.388765,
+      1.01232
+     ],
+     "clear": false,
+     "net": null,
+     "details": {
+      "error_of_the_average": 17.5236,
+      "error_of_the_model": 17.8353
+     }
+    },
+    "after_publication": {
+     "from": "2008-12-31",
+     "to": "2025-12-31",
+     "estimate": 0.297788,
+     "std_error": 0.193883,
+     "t": 1.53592,
+     "n": 18,
+     "freedom": 2.0,
+     "interval": [
+      -0.536422,
+      1.132
+     ],
+     "clear": false,
+     "net": null,
+     "details": {
+      "error_of_the_average": 18.4049,
+      "error_of_the_model": 18.7027
+     }
     }
    },
    "verdict": {
-    "reproduction": "partly"
+    "reproduction": "partly",
+    "after_sample": "too few data"
    },
-   "ours_over_published": 0.956952
+   "ours_over_published": 0.956952,
+   "decay": {
+    "kept": 1.41653,
+    "kept_interval": null,
+    "drop": -0.0916787,
+    "drop_t": -0.282137,
+    "drop_p": 0.606201,
+    "half_life_years": "infinite",
+    "half_life_interval": null,
+    "power": 0.129251,
+    "power_of_halving": 0.0895456,
+    "detectable": 0.920481
+   },
+   "break": null
   },
   "dividend_price": {
    "windows": {
@@ -55,12 +118,64 @@
       "error_of_the_average": 18.5575,
       "error_of_the_model": 18.6714
      }
+    },
+    "after_sample": {
+     "from": "2006-12-31",
+     "to": "2025-12-31",
+     "estimate": 0.745406,
+     "std_error": 0.643925,
+     "t": 1.1576,
+     "n": 20,
+     "freedom": 2.0,
+     "interval": [
+      -2.02518,
+      3.51599
+     ],
+     "clear": false,
+     "net": null,
+     "details": {
+      "error_of_the_average": 17.6671,
+      "error_of_the_model": 18.4125
+     }
+    },
+    "after_publication": {
+     "from": "2008-12-31",
+     "to": "2025-12-31",
+     "estimate": 0.721269,
+     "std_error": 0.656884,
+     "t": 1.09802,
+     "n": 18,
+     "freedom": 2.0,
+     "interval": [
+      -2.10507,
+      3.54761
+     ],
+     "clear": false,
+     "net": null,
+     "details": {
+      "error_of_the_average": 18.557,
+      "error_of_the_model": 19.2783
+     }
     }
    },
    "verdict": {
-    "reproduction": "partly"
+    "reproduction": "partly",
+    "after_sample": "too few data"
    },
-   "ours_over_published": 1.03622
+   "ours_over_published": 1.03622,
+   "decay": {
+    "kept": 6.53956,
+    "kept_interval": null,
+    "drop": -0.631422,
+    "drop_t": -0.913252,
+    "drop_p": 0.781722,
+    "half_life_years": "infinite",
+    "half_life_interval": null,
+    "power": 0.0326392,
+    "power_of_halving": 0.0570204,
+    "detectable": 3.64042
+   },
+   "break": null
   },
   "all_at_once": {
    "windows": {
@@ -82,12 +197,64 @@
       "error_of_the_average": 15.8711,
       "error_of_the_model": 22.1214
      }
+    },
+    "after_sample": {
+     "from": "2006-12-31",
+     "to": "2025-12-31",
+     "estimate": 4.51623,
+     "std_error": 3.88529,
+     "t": 1.16239,
+     "n": 20,
+     "freedom": 2.0,
+     "interval": [
+      -12.2008,
+      21.2333
+     ],
+     "clear": false,
+     "net": null,
+     "details": {
+      "error_of_the_average": 17.5224,
+      "error_of_the_model": 22.0386
+     }
+    },
+    "after_publication": {
+     "from": "2008-12-31",
+     "to": "2025-12-31",
+     "estimate": 4.76655,
+     "std_error": 5.58843,
+     "t": 0.852932,
+     "n": 18,
+     "freedom": 2.0,
+     "interval": [
+      -19.2785,
+      28.8116
+     ],
+     "clear": false,
+     "net": null,
+     "details": {
+      "error_of_the_average": 18.4049,
+      "error_of_the_model": 23.1714
+     }
     }
    },
    "verdict": {
-    "reproduction": "reproduced"
+    "reproduction": "reproduced",
+    "after_sample": "too few data"
    },
-   "ours_over_published": 1.00973
+   "ours_over_published": 1.00973,
+   "decay": {
+    "kept": 0.72257,
+    "kept_interval": null,
+    "drop": 1.734,
+    "drop_t": 0.38664,
+    "drop_p": 0.3611,
+    "half_life_years": 20.1082,
+    "half_life_interval": null,
+    "power": 0.161702,
+    "power_of_halving": 0.140589,
+    "detectable": 21.9654
+   },
+   "break": null
   },
   "timer_loss": {
    "windows": {
@@ -113,12 +280,95 @@
       "return_given_up": 0.317215,
       "worth_of_lower_risk": 0.212773
      }
+    },
+    "after_sample": {
+     "from": "2006-01-31",
+     "to": "2025-12-31",
+     "estimate": 0.220758,
+     "std_error": 0.237955,
+     "t": 0.927729,
+     "n": 240,
+     "freedom": 15.0,
+     "interval": [
+      -0.286431,
+      0.727947
+     ],
+     "clear": false,
+     "net": null,
+     "details": {
+      "stocks": 46.0985,
+      "stocks_of_the_patient": 116.425,
+      "months_with_fewer": 99.5833,
+      "months_with_more": 0.416667,
+      "return_given_up": 0.505289,
+      "worth_of_lower_risk": 0.284531
+     }
+    },
+    "until_publication": {
+     "from": "2006-01-31",
+     "to": "2008-07-31",
+     "estimate": -0.120143,
+     "std_error": 0.745798,
+     "t": -0.161094,
+     "n": 31,
+     "freedom": 3.0,
+     "interval": [
+      -2.4936,
+      2.25332
+     ],
+     "clear": false,
+     "net": null,
+     "details": {
+      "stocks": 27.9205,
+      "stocks_of_the_patient": 144.279,
+      "months_with_fewer": 100.0,
+      "months_with_more": 0.0,
+      "return_given_up": 0.127606,
+      "worth_of_lower_risk": 0.247749
+     }
+    },
+    "after_publication": {
+     "from": "2008-08-31",
+     "to": "2025-12-31",
+     "estimate": 0.272377,
+     "std_error": 0.235096,
+     "t": 1.15858,
+     "n": 209,
+     "freedom": 14.0,
+     "interval": [
+      -0.231854,
+      0.776609
+     ],
+     "clear": false,
+     "net": null,
+     "details": {
+      "stocks": 48.7947,
+      "stocks_of_the_patient": 112.294,
+      "months_with_fewer": 99.5215,
+      "months_with_more": 0.478469,
+      "return_given_up": 0.561309,
+      "worth_of_lower_risk": 0.288931
+     }
     }
    },
    "verdict": {
-    "reproduction": "partly"
+    "reproduction": "partly",
+    "after_sample": "nothing to follow"
    },
-   "ours_over_published": 1.04442
+   "ours_over_published": 1.04442,
+   "decay": {
+    "kept": 2.11368,
+    "kept_interval": null,
+    "drop": -0.116316,
+    "drop_t": -0.39851,
+    "drop_p": 0.653472,
+    "half_life_years": "infinite",
+    "half_life_interval": null,
+    "power": 0.060772,
+    "power_of_halving": 0.0707938,
+    "detectable": 0.713357
+   },
+   "break": null
   },
   "timer_sells": {
    "windows": {
@@ -137,9 +387,88 @@
      "clear": true,
      "net": null,
      "details": {}
+    },
+    "after_sample": {
+     "from": "2006-01-31",
+     "to": "2025-12-31",
+     "estimate": 0.508093,
+     "std_error": 0.200163,
+     "t": 2.5384,
+     "n": 240,
+     "freedom": 15.0,
+     "interval": [
+      0.0814556,
+      0.934731
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    },
+    "until_publication": {
+     "from": "2006-01-31",
+     "to": "2008-07-31",
+     "estimate": 0.127606,
+     "std_error": 0.668516,
+     "t": 0.190879,
+     "n": 31,
+     "freedom": 3.0,
+     "interval": [
+      -1.99991,
+      2.25512
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    },
+    "after_publication": {
+     "from": "2008-08-31",
+     "to": "2025-12-31",
+     "estimate": 0.564529,
+     "std_error": 0.193015,
+     "t": 2.92479,
+     "n": 209,
+     "freedom": 14.0,
+     "interval": [
+      0.150553,
+      0.978506
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
     }
    },
-   "verdict": {}
+   "verdict": {
+    "after_sample": "still positive"
+   },
+   "decay": {
+    "kept": 1.2881,
+    "kept_interval": [
+     0.242594,
+     11.5737
+    ],
+    "drop": -0.113643,
+    "drop_t": -0.429569,
+    "drop_p": 0.664967,
+    "half_life_years": "infinite",
+    "half_life_interval": [
+     3.42221,
+     "infinite"
+    ],
+    "power": 0.453936,
+    "power_of_halving": 0.180546,
+    "detectable": 0.600062
+   },
+   "break": {
+    "date": "1991-12-31",
+    "before": 0.217354,
+    "after": 0.68976,
+    "statistic": 3.81894,
+    "p": 0.564824,
+    "searched": [
+     "1951-11-30",
+     "2022-02-28"
+    ]
+   }
   },
   "best_timer": {
    "windows": {
@@ -176,12 +505,128 @@
       "return_given_up": -0.14566,
       "worth_of_lower_risk": -0.00165895
      }
+    },
+    "after_sample": {
+     "from": "2006-01-31",
+     "to": "2025-12-31",
+     "estimate": -0.0540537,
+     "std_error": 0.0880321,
+     "t": -0.614023,
+     "n": 240,
+     "freedom": 15.0,
+     "interval": [
+      -0.24169,
+      0.133582
+     ],
+     "clear": false,
+     "net": {
+      "estimate": -0.0589253,
+      "std_error": 0.0888277,
+      "t": -0.663366,
+      "n": 240,
+      "freedom": 15.0,
+      "interval": [
+       -0.248257,
+       0.130406
+      ],
+      "clear": false
+     },
+     "details": {
+      "stocks": 108.948,
+      "stocks_of_the_patient": 116.425,
+      "months_with_fewer": 42.9167,
+      "months_with_more": 31.25,
+      "return_given_up": 0.0715836,
+      "worth_of_lower_risk": 0.0175298
+     }
+    },
+    "until_publication": {
+     "from": "2006-01-31",
+     "to": "2008-07-31",
+     "estimate": -0.335083,
+     "std_error": 0.224751,
+     "t": -1.49091,
+     "n": 31,
+     "freedom": 3.0,
+     "interval": [
+      -1.05034,
+      0.380174
+     ],
+     "clear": false,
+     "net": {
+      "estimate": -0.349029,
+      "std_error": 0.226041,
+      "t": -1.54409,
+      "n": 31,
+      "freedom": 3.0,
+      "interval": [
+       -1.06839,
+       0.370336
+      ],
+      "clear": false
+     },
+     "details": {
+      "stocks": 101.809,
+      "stocks_of_the_patient": 144.279,
+      "months_with_fewer": 67.7419,
+      "months_with_more": 0.0,
+      "return_given_up": 0.400603,
+      "worth_of_lower_risk": 0.0655205
+     }
+    },
+    "after_publication": {
+     "from": "2008-08-31",
+     "to": "2025-12-31",
+     "estimate": -0.0108565,
+     "std_error": 0.0886786,
+     "t": -0.122425,
+     "n": 209,
+     "freedom": 14.0,
+     "interval": [
+      -0.201053,
+      0.17934
+     ],
+     "clear": false,
+     "net": {
+      "estimate": -0.0143285,
+      "std_error": 0.0889364,
+      "t": -0.161109,
+      "n": 209,
+      "freedom": 14.0,
+      "interval": [
+       -0.205078,
+       0.176421
+      ],
+      "clear": false
+     },
+     "details": {
+      "stocks": 110.007,
+      "stocks_of_the_patient": 112.294,
+      "months_with_fewer": 39.2344,
+      "months_with_more": 35.8852,
+      "return_given_up": 0.0227816,
+      "worth_of_lower_risk": 0.0119251
+     }
     }
    },
    "verdict": {
-    "reproduction": "partly"
+    "reproduction": "partly",
+    "after_sample": "nothing to follow"
    },
-   "ours_over_published": 1.00001
+   "ours_over_published": 1.00001,
+   "decay": {
+    "kept": -0.37537,
+    "kept_interval": null,
+    "drop": 0.198055,
+    "drop_t": 1.40283,
+    "drop_p": 0.0837504,
+    "half_life_years": 0.0,
+    "half_life_interval": null,
+    "power": 0.334182,
+    "power_of_halving": 0.126629,
+    "detectable": 0.263908
+   },
+   "break": null
   }
  },
  "sources": [
