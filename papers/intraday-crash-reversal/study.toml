@@ -1,0 +1,108 @@
+# Written before any day after 2020-12-31 was used in this study. What was known by then is in README.md, "Deviations and limits".
+
+last_moment = "2026-12-01"  # end of the candles
+
+[paper]
+title = "Short-term market reaction after extreme price changes of liquid stocks"
+short = "Buying an hour's crash"
+authors = ["Adam G. Zawadowski", "György Andor", "János Kertész"]
+year = 2006
+journal = "Quantitative Finance"
+journal_short = "QF"
+reference = "6(4), 283-295"
+doi = "10.1080/14697680600699894"
+published = "2006-08"
+sample = ["2000-01", "2002-12"]
+topic = "Statistical arbitrage"
+
+# The minute prices of US stocks are sold by the NYSE. The futures on coins are another market, and every day of ours lies after
+# the article. 2020 was used to write the code, the days since 2021 are the test.
+[windows]
+development = ["2020-01-01", "2020-12-31"]
+
+[data]
+sources = [
+  "Binance public archive: five-minute candles of all 935 USDT futures listed since 2020, delisted ones included",
+]
+fidelity = "transfer"
+note = "NYSE and Nasdaq stocks, 2000 to 2002, minute by minute, with bid and ask; here five-minute candles of futures on coins, without bid and ask"
+
+# What makes a contract liquid, both over the 60 days before the event: traded in nine of ten five-minute candles (the article: nine of ten
+# minutes) and 10 million dollars a day.
+[liquid]
+traded_share = 0.9
+dollars_a_day = 10000000.0
+
+# Each of the two trades pays the fee of the day (catalogue/fees.csv) and half of a spread. After a crash the article saw spreads of six times the
+# usual width on the NYSE and unchanged ones on Nasdaq; we charge the six. The usual spread is taken as a price step and one basis point.
+[costs]
+client = "regular"
+wider = 6.0
+extra_bp = 1.0
+
+# Table 4, Nasdaq: rows are falls above 2, 4 and 6 percent, columns 6, 8 and 10 times the usual move.
+[published]
+rebound = [[1.067, 1.932, 3.120], [1.126, 1.931, 3.104], [1.366, 2.063, 3.160]]
+number = [[609, 223, 104], [567, 215, 103], [429, 193, 96]]
+
+[figure]
+block_years = 0.5
+
+
+# Nasdaq and not NYSE, since it trades by computer and without a specialist, like the exchanges of coins.
+
+[[effect]]
+id = "rebound"
+label = "Rise in the hour after a fall of more than 4%"
+unit = "%"
+published = 1.931
+published_t = 5.25
+where = "Table 2, decrease, 0 to 60 minutes, raw return"
+main = true
+
+[[effect]]
+id = "after_rises"
+label = "Fall in the hour after a rise of more than 4%"
+unit = "%"
+published = 1.492
+published_t = 6.26
+where = "Table 2, increase, 0 to 60 minutes, raw return"
+
+[[effect]]
+id = "late_buyer"
+label = "Bought in the first five minutes after the fall, sold an hour later"
+unit = "%"
+published = 1.268
+published_t = 3.84
+where = "Table 8, Nasdaq, minutes 2 to 60, bought at the ask and sold at the bid"
+tradable = true
+
+[[effect]]
+id = "bigger_falls"
+label = "Rise per percent of the fall"
+unit = "% per %"
+published = 0.249
+published_t = 5.93
+where = "Figure 2 and page 11, slope for Nasdaq, 0.249 with an error of 0.042"
+
+[[effect]]
+id = "without_bitcoin"
+label = "Rise beyond that of Bitcoin (paper: beyond the market)"
+unit = "%"
+published = 2.149
+published_t = 5.91
+where = "Table 2, decrease, 0 to 60 minutes, abnormal return"
+
+[[effect]]
+id = "fade"
+label = "Change of the rebound per year"
+unit = "% of the average"
+
+[proof]
+module = "IntradayCrash"
+theorems = ["IntradayCrash.slope_is_the_share_of_pressure", "IntradayCrash.the_rebound_pays_the_risk", "IntradayCrash.pays_iff_the_fall_is_large"]
+says = [
+  "If a move is news that stays plus pressure that passes, the slope of the rebound on the fall is the share of pressure in the variance of the moves.",
+  "Buyers who dislike risk take over what others must sell exactly when the price is expected to come back by their cost plus a reward that grows with the amount and the variance and shrinks with the number of buyers.",
+  "Buying a fall pays after costs exactly when the fall is larger than the cost divided by the part that is expected to come back.",
+]
