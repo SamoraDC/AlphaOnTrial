@@ -6,7 +6,8 @@
 
 Every finished study of this repository, on the shelf where its results put it. The rules are those of the [front page](../README.md#verdicts): a
 strategy *works* only if its version after costs is clearly above zero after the paper's sample. One line says who pays for the gain and
-one why it worked or failed; the reports say which part of that is evidence and which a hypothesis.
+one why it worked or failed; the reports say which part of that is evidence and which a hypothesis. [What is proved](PROOFS.md) about each of them
+in Lean is on a page of its own.
 
 <!-- shelves: written by `python -m paperlab report`, do not edit -->
 **11 strategies and laws**: there before costs, no profit shown after them 2, cannot be told yet 5, loses after costs 2, laws and measurements 2.
