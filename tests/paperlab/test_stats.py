@@ -30,14 +30,43 @@ def test_the_long_run_variance_follows_the_formula_of_the_article(rng):
     assert stats.long_run_covariance(x[:, None])[0, 0] == pytest.approx(np.mean(np.square(sums)), rel=1e-10)
 
 
-def test_regression_estimates_match_statsmodels(rng):
-    x = np.column_stack([persistent(rng, 300), rng.standard_normal(300)])
-    y = 0.2 + x @ [0.5, -0.3] + persistent(rng, 300)
-    expected = sm.OLS(y, sm.add_constant(x)).fit(cov_type="HAC", cov_kwds={"maxlags": 5})
-    for mine, estimate, error in zip(stats.regression(y, x), expected.params, expected.bse):
-        assert mine.estimate == pytest.approx(estimate, rel=1e-9)
-        assert mine.std_error == pytest.approx(error, rel=0.8) and mine.freedom == stats.cosine_terms(300)
-    assert stats.regression(y, np.empty((300, 0)))[0] == pytest.approx(stats.mean_test(y))
+def test_regression_takes_the_larger_of_the_cosine_and_the_white_error(rng):
+    x = np.column_stack([persistent(rng, 300, 0.8), rng.standard_normal(300)])
+    y = 0.2 + x @ [0.5, -0.3] + persistent(rng, 300, 0.8)
+    expected = sm.OLS(y, sm.add_constant(x)).fit(cov_type="HC3")
+    pull = np.linalg.pinv(sm.add_constant(x))
+    cosine = [math.sqrt(stats.long_run_covariance((row * expected.resid)[:, None])[0, 0] * 300) for row in pull]
+    found = stats.regression(y, x)
+    assert [f.estimate for f in found] == pytest.approx(list(expected.params), rel=1e-9)
+    assert [f.std_error for f in found] == pytest.approx([max(a, b) for a, b in zip(cosine, expected.bse)], rel=1e-9)
+    assert found[1].std_error > expected.bse[1] and found[2].std_error > cosine[2], "each of the two is the larger one once"
+    assert all(f.freedom == stats.cosine_terms(300) for f in found)
+
+
+def burst(rng, n):
+    """A quiet series with a few weeks of excitement, like searches for a word or fear of default."""
+    middle = rng.integers(n // 5, n - n // 5)
+    return np.exp(0.5 * rng.standard_normal(n) + 2.5 * np.exp(-0.5 * ((np.arange(n) - middle) / (0.02 * n)) ** 2))
+
+
+def test_a_burst_does_not_make_a_slope_or_a_ratio_look_certain():
+    """The cosine error alone gives false alarms in 40 to 60 percent of these cases."""
+    rng, runs, slopes, ratios = np.random.default_rng(3), 1500, 0, 0
+    for _ in range(runs):
+        x = burst(rng, 200)
+        noise = rng.standard_t(5, 200) * np.sqrt(x)
+        low, high = stats.regression(noise, x)[1].interval()
+        slopes += low > 0 or high < 0
+        low, high = stats.ratio_test(x * (0.8 + 0.5 * rng.standard_normal(200)), x).interval()
+        ratios += low > 0.8 or high < 0.8
+    assert 0.01 < slopes / runs < 0.075 and 0.01 < ratios / runs < 0.075
+
+
+def test_a_ratio_of_calm_series_agrees_with_the_delta_method(rng):
+    bottom = 1.0 + 0.1 * rng.standard_normal(5000)
+    top = 0.6 * bottom + 0.2 * rng.standard_normal(5000)
+    test = stats.ratio_test(top, bottom)
+    assert test.estimate == pytest.approx(0.6, abs=0.01) and test.std_error == pytest.approx(0.2 / math.sqrt(5000), rel=0.15)
 
 
 @pytest.mark.parametrize("n,rho", [(12, 0.0), (24, 0.3), (60, 0.3), (300, 0.3)])
