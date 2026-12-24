@@ -1,0 +1,3 @@
+Days,Average volatility,Explained tomorrow %,AR(1) error,AR(3) error,ARFIMA error,HAR error,Saved %
+2000-01 to 2002-07,18.8482,42.3541,4.94933,4.80066,4.42638,4.19465,15.2482
+2002-08 to 2007-07,10.906,75.7664,4.76448,3.93852,2.0378,2.39964,49.6348
