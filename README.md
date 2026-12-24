@@ -11,7 +11,7 @@ is not to knock papers down. It is to learn what works, where, for how long, and
 ## Scoreboard
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
-**10 studies.** Reproduction: reproduced 8, partly 2. After the sample: holds 2, still positive 2, decayed 1, inconclusive 3, nothing to follow 1, too few data 1. Tradable after costs: not shown 7, no 1, not a strategy 2.
+**11 studies.** Reproduction: reproduced 9, partly 2. After the sample: holds 3, still positive 2, decayed 1, inconclusive 3, nothing to follow 1, too few data 1. Tradable after costs: not shown 7, no 2, not a strategy 2.
 
 ### Bonds, currencies and commodities
 
@@ -24,6 +24,12 @@ is not to knock papers down. It is to learn what works, where, for how long, and
 | Study | Paper | Unit | Published | Ours, in sample | After the sample (t) | Left | After costs (t) | Verdict |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | [Bitcoin momentum](papers/bitcoin-momentum/README.md) | Liu and Tsyvinski (2021), RFS | % next week per 1% this week | 0.19 | 0.19 | 0.12 (2.2)\* | 61% | 4.97 → 3.72 (1.8) | still positive |
+
+### Market microstructure
+
+| Study | Paper | Unit | Published | Ours, in sample | After the sample (t) | Left | After costs (t) | Verdict |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| [Market making](papers/market-making/README.md) | Avellaneda and Stoikov (2008), QF | % of the risk of symmetric quotes | 48.0 | 51.5 | 56.5 (31.5)\* | 110% | −94.6 → −1,350 (−11.1)\* | holds |
 
 ### Market timing and calendar
 
