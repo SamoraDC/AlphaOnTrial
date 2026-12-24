@@ -105,3 +105,6 @@ says = [
 [summary]
 note = "Less than a third of the monthly rebound is left since 1988, only in the smallest companies and mostly on the first day; weighted by size, the bet shows no profit even before costs."
 who_pays = "Hurried sellers of falling stocks, whose loss no longer shows, and those who own or buy stocks that just rose, whose loss still does."
+kind = "reversal"
+horizon = "a month"
+why = "The rebound is left only in the smallest companies and mostly on the first day, where part of it may be the jump between bid and ask; costs are larger than the gain."
