@@ -83,6 +83,10 @@ module = "Har"
 theorems = ["Har.cascade_is_a_regression", "Har.memory_between_two_bounds", "Har.memory_ends"]
 says = [
   "If traders with a daily, a weekly and a monthly horizon each react to what they expect of the next longer horizon, the best forecast of tomorrow's volatility is a constant plus three weights on its averages over the last day, week and month.",
-  "If volatility was above its mean for 22 days, the forecast for k days ahead keeps at least the share s^k of that distance and at most s^(k/22), exponent rounded up, where s is the sum of the weights.",
+  "If volatility was above its mean on each of 22 days, the forecast for k days ahead keeps at least the share s^k of the smallest of these distances and at most s^(k/22), exponent rounded up, of the largest, where s, below one, is the sum of the weights.",
   "The forecast always returns to the mean at a geometric rate: the model only looks like long memory.",
 ]
+
+[summary]
+note = "Volatility still lasts and three averages still forecast tomorrow's, but yesterday alone does most of the work, and the gain from the longer averages two weeks ahead was half as large, which may be chance."
+who_pays = "Nobody: it forecasts the size of the moves, not their direction, and no trade was tested."
