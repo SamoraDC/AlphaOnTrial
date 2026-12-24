@@ -1,0 +1,72 @@
+[paper]
+title = "Returns to Buying Winners and Selling Losers: Implications for Stock Market Efficiency"
+short = "Momentum"
+authors = ["Narasimhan Jegadeesh", "Sheridan Titman"]
+year = 1993
+journal = "The Journal of Finance"
+journal_short = "JF"
+reference = "48(1), 65-91"
+doi = "10.1111/j.1540-6261.1993.tb04702.x"
+published = "1993-03"
+topic = "Stock selection"
+
+[windows]
+in_sample = ["1965-01", "1989-12"]
+
+[data]
+sources = ["Kenneth French data library: 10 portfolios formed on returns of months t-12 to t-2"]
+fidelity = "similar"
+note = "11 months of past returns, one month skipped, held for one month; the paper holds for three months without a gap"
+
+# Average trading cost of a value-weighted momentum strategy, 1963-2013: Novy-Marx and Velikov (2016), Table 3.
+# It is a historical average, so it probably overstates today's cost. No fee for borrowing shares is included.
+[costs]
+pct_month = 0.65
+
+[[effect]]
+id = "winners_minus_losers"
+label = "Winners minus losers"
+unit = "% per month"
+published = 1.31
+published_t = 3.74
+where = "Table I, Panel A, 12 months formation, 3 months holding"
+main = true
+
+[[effect]]
+id = "outside_january"
+label = "Winners minus losers, February to December"
+unit = "% per month"
+published = 1.66
+published_t = 6.67
+where = "Table IV, 6 months formation, 6 months holding"
+
+[[effect]]
+id = "january_loss"
+label = "Loss in January"
+unit = "% per January"
+published = 6.86
+published_t = 3.52
+where = "Table IV, 6 months formation, 6 months holding"
+
+[[effect]]
+id = "winners_side"
+label = "Winners minus the average decile"
+unit = "% per month"
+
+[[effect]]
+id = "losers_side"
+label = "Average decile minus losers"
+unit = "% per month"
+
+[[effect]]
+id = "weighted_by_size"
+label = "Winners minus losers, stocks weighted by size"
+unit = "% per month"
+
+[proof]
+module = "Momentum"
+theorems = ["Momentum.expected_profit", "Momentum.profit_needs_slow_reaction"]
+says = [
+  "The expected profit has exactly three sources: differences in expected returns, a factor that repeats itself, and news absorbed slowly.",
+  "If the first two are absent, a positive expected profit means that prices absorb company news slowly.",
+]
