@@ -70,3 +70,7 @@ says = [
   "The expected profit has exactly three sources: differences in expected returns, a factor that repeats itself, and news absorbed slowly.",
   "If the first two are absent, a positive expected profit means that prices absorb company news slowly.",
 ]
+
+[summary]
+note = "About half of the published return is left since 1990, but so unevenly that nobody can call it alive or dead; costs take most of the rest."
+who_pays = "Holders of past losers and people who sell winners early, most likely because they do not want to admit a loss; followers of the rule pay in crashes such as 2009."
