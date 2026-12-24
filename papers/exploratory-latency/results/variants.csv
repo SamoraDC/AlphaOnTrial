@@ -1,0 +1,9 @@
+Lead-lag and imbalance,Lead-lag: orders,"Lead-lag: on paper, bp","Lead-lag: 0.1 s late, bp",Imbalance: orders,"Imbalance: on paper, bp","Imbalance: 0.1 s late, bp"
+as designed,4533,1.42948,0.168838,271,1.48185,0.656771
+price seen: the book after the trigger,3130,0.511569,0.173084,306,1.14517,0.67627
+later price: ten of our triggers,4533,1.60265,0.282437,271,1.73749,0.914507
+later price: the last book before it,4533,0.802107,0.106801,271,1.2146,0.495675
+Binance known 0.1 s earlier,5518,1.26602,0.279006,261,1.39147,0.63955
+Binance known 0.1 s later,3168,0.818834,0.160742,306,1.48857,0.692313
+Binance known 0.2 s later,2702,0.302944,0.132357,308,1.31866,0.627569
+without the first day,4367,1.41346,0.163955,263,1.50443,0.668002
