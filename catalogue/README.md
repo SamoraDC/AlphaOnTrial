@@ -41,7 +41,7 @@ the data by opening the files. A dagger (†) marks a number that nobody has yet
 
 | Paper | Claim | Data | Open copies | Study |
 | --- | --- | --- | --- | --- |
-| Zura Kakushadze (2016), [101 Formulaic Alphas](https://doi.org/10.1002/wilm.10525), *Wilmott* | To be read. Horizon: days. Free data: daily and hourly candles of all Binance contracts, delisted ones included. † | similar data | [article](https://arxiv.org/abs/1601.00991) |  |
+| Zura Kakushadze (2016), [101 Formulaic Alphas](https://doi.org/10.1002/wilm.10525), *Wilmott* | To be read. Horizon: days. Free data: daily and hourly candles of all Binance contracts, delisted ones included. † | similar data | [article](https://arxiv.org/abs/1601.00991) | [formulaic-alphas](../papers/formulaic-alphas/README.md) (design) |
 | Zura Kakushadze, Igor Tulchinsky (2016), [Performance v. Turnover: A Story by 4,000 Alphas](https://doi.org/10.21314/jois.2016.066), *The Journal of Investment Strategies* | To be read. Horizon: days. Free data: the 101 formulas on Binance candles. † | similar data |  |  |
 | Zura Kakushadze, Juan Andrés Serur (2018), [151 Trading Strategies](https://doi.org/10.1007/978-3-030-02792-6), *Palgrave Macmillan (book)* | To be read. Horizon: all. Free data: a list of rules: used as a map of what is covered. † | similar data | [article](https://arxiv.org/abs/1912.04492) |  |
 | Kewei Hou, Chen Xue, Lu Zhang (2020), [Replicating Anomalies](https://doi.org/10.1093/rfs/hhy131), *The Review of Financial Studies* | To be read. Horizon: months. Free data: global-q.org portfolios. † | similar data |  |  |
