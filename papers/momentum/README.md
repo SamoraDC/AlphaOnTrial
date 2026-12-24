@@ -126,6 +126,11 @@ first two sources, a positive expected profit requires slow absorption of news.
 
 It does not prove that stocks follow the model, nor which source is at work. That is what the tables are for.
 
+**Why it cannot be told.** [`MomentumOutcome.lean`](MomentumOutcome.lean) treats the strategy as a bet that earns a little in most months and loses much
+in a few. It earns something on average exactly when the crashes are rare enough. The later months are such a bet: 1.04% in 438 of
+them and a loss of about 37% in the four that we left out above. With thirteen such months instead of four nothing would be left, before
+costs. Nobody can say from 37 years how often they come, and that is why the verdict is *inconclusive*.
+
 ## Deviations and limits
 
 - **The strategy is similar, not identical** (see the reproduction). Table IV of the paper, used for January, holds for six months.
