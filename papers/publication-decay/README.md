@@ -14,27 +14,23 @@ McLean and Pontiff (2016), [Does Academic Research Destroy Stock Return Predicta
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
 | --- | --- | --- |
-| **reproduced** | **holds** | **not a strategy** |
+| **reproduced** | **sealed** | **sealed** |
 
-| Estimate (t) | Published | Ours, in sample | After the sample | Sample end to publication | After publication |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| | 1926-01 to 2013-12 | 1926-01 to 2013-12 | 2014-01 to 2025-12 | 2014-01 to 2016-02 | 2016-03 to 2025-12 |
-| **Fall of the average signal after publication**, % of its in-sample return | 57.9 (3.7)\* | 48.5 (4.6)\* | 59.2 (3.5)\* | 42.2 (2.3)\* | 62.6 (3.2)\* |
-| Fall between the end of the sample and publication, % of its in-sample return | 25.8 (1.9) | 33.6 (2.9)\* | 51.7 (2.4)\* | 31.4 (0.7) |  |
-| Extra fall that comes with publication, % of its in-sample return | 32.1 (2.3)\* | 14.9 (1.4) | 7.56 (0.4) | 10.8 (0.4) |  |
-| Fall after publication, against signals not yet published in the same month, % of its in-sample return (data 1926-01 to 2013-12) | 53.3 (2.5)\* | 38.3 (2.5)\* |  |  |  |
-| Average return after publication, % per month | 0.26 | 0.33 (7.1)\* | 0.28 (3.2)\* | 0.40 (2.8) | 0.25 (2.5)\* |
-| Part earned on the short side after publication, % per month |  | 0.18 (2.4)\* | 0.22 (2.2) | 0.46 (2.4) | 0.17 (1.3) |
+| Estimate (t) | Published | Ours, in sample |
+| --- | ---: | ---: |
+| | 1926-01 to 2013-12 | 1926-01 to 2013-12 |
+| **Fall of the average signal after publication**, % of its in-sample return | 57.9 (3.7)\* | 48.5 (4.6)\* |
+| Fall between the end of the sample and publication, % of its in-sample return | 25.8 (1.9) | 33.6 (3.1)\* |
+| Extra fall that comes with publication, % of its in-sample return | 32.1 (2.3)\* | 14.9 (1.4) |
+| Fall after publication, against signals not yet published in the same month, % of its in-sample return | 53.3 (2.5)\* | 38.3 (2.5)\* |
+| Average return after publication, % per month | 0.26 | 0.33 (7.1)\* |
+| Part earned on the short side after publication, % per month |  | 0.18 (2.4)\* |
 
 \* the 95% interval excludes “no effect”.
 
-- Left after the sample: **122%** of the effect in the sample (95% interval 49% to 251%). The drop is −10.7 (t = −0.53, p = 0.70).
-- Half-life, if it decayed exponentially from the end of the sample: none, the estimate did not fall (95% interval 5.10 to never).
-- What these data can show: an unchanged effect would be found with probability 80%, a loss of half with 32%. The smallest effect found with 80% is 48.7.
-
 ![Fall of the average signal after publication over time](results/effect.svg)
 
-Data: 5 public files, addresses and hashes in `results/results.json`. The design was public in commit `32745cb` before it was run on the later data on 2026-12-24. It had been opened 1 time(s) before in an earlier form, first on 2026-12-24; see the deviations below.
+Data: 5 public files, addresses and hashes in `results/results.json`. An earlier form of the design was opened on 2026-12-24. This form waits until it is public.
 <!-- /results -->
 
 The effect here is itself a fall, so "left: 122%" means that the fall became larger. All 212 signals, one by one:
@@ -64,25 +60,7 @@ From 2014 to 2025 the average published signal earned 59% less than in its own s
 paper. It did not go to zero: over all years after publication it still earns 0.31% per month (t = 5.2).
 
 <!-- table groups: Signals, Number, In sample %, Until publication %, After publication %, After publication t, Left % -->
-| Signals | Number | In sample % | Until publication % | After publication % | After publication t | Left % |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| All | 209 | 0.69 | 0.43 | 0.31 | 5.15 | 44.8 |
-| Data: 13F | 6 | 1.00 | 0.22 | 1.21 | 3.58 | 121 |
-| Data: Accounting | 99 | 0.58 | 0.46 | 0.28 | 4.11 | 47.6 |
-| Data: Analyst | 18 | 0.70 | 0.58 | 0.26 | 1.99 | 37.6 |
-| Data: Event | 8 | 0.67 | 0.28 | 0.50 | 5.79 | 74.5 |
-| Data: Options | 9 | 0.94 | 0.43 | 0.33 | 6.04 | 35.8 |
-| Data: Other | 11 | 0.38 | −0.039 | −0.027 | −0.42 | −7.08 |
-| Data: Price | 45 | 0.91 | 0.51 | 0.34 | 3.75 | 37.5 |
-| Data: Trading | 13 | 0.70 | 0.31 | 0.24 | 1.27 | 34.3 |
-| Weights: equal | 184 | 0.70 | 0.42 | 0.32 | 4.79 | 46.1 |
-| Weights: value | 25 | 0.64 | 0.49 | 0.22 | 2.54 | 34.3 |
-| In-sample t below 2 | 27 | 0.30 | 0.13 | 0.12 | 2.33 | 40.7 |
-| In-sample t 2 to 4 | 105 | 0.60 | 0.34 | 0.30 | 5.24 | 49.6 |
-| In-sample t 4 or more | 77 | 0.96 | 0.65 | 0.39 | 4.33 | 41.1 |
-| Published to 1999 | 48 | 0.67 | 0.34 | 0.38 | 4.89 | 56.5 |
-| Published 2000 to 2005 | 52 | 0.67 | 0.62 | 0.30 | 4.61 | 45.1 |
-| Published from 2006 | 109 | 0.71 | 0.38 | 0.28 | 4.27 | 39.8 |
+*This table needs the later data, which are sealed.*
 <!-- /table -->
 
 *Percent per month before costs; "Left" compares the years after publication with the sample.*
@@ -90,16 +68,7 @@ paper. It did not go to zero: over all years after publication it still earns 0.
 That is the average of many signals. One at a time, the rule used in every study can say much less:
 
 <!-- table verdicts -->
-| Verdict | Signals |
-| --- | ---: |
-| inconclusive | 98 |
-| nothing to follow | 59 |
-| still positive | 20 |
-| decayed | 17 |
-| mostly gone | 10 |
-| holds | 6 |
-| reversed | 1 |
-| too few data | 1 |
+*This table needs the later data, which are sealed.*
 <!-- /table -->
 
 *"Nothing to follow": not clearly above zero in the paper's own years.*
@@ -128,11 +97,7 @@ expensive (Tables V and VI).
 **In the data** we split each spread at the average stock of the same sort:
 
 <!-- table sides -->
-| Months | Long minus short % | t | Long side % | Long side t | Short side % | Short side t | Share of the short side % |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| In sample | 0.69 | 13.7 | 0.30 | 11.5 | 0.39 | 9.63 | 56.3 |
-| Until publication | 0.43 | 6.60 | 0.18 | 4.56 | 0.25 | 4.61 | 58.9 |
-| After publication | 0.31 | 5.18 | 0.10 | 2.05 | 0.21 | 3.23 | 67.4 |
+*This table needs the later data, which are sealed.*
 <!-- /table -->
 
 Someone who holds the short side of an average signal loses 0.39% per month against comparable stocks in the original samples
@@ -147,18 +112,7 @@ with this explanation but does not prove it.
 **What changed.** In the same calendar years, signals still waiting for publication also lost part of their return:
 
 <!-- table calendar: Years, Signals until publication, Left until publication %, Signals after publication, Left after publication % -->
-| Years | Signals until publication | Left until publication % | Signals after publication | Left after publication % |
-| --- | ---: | ---: | ---: | ---: |
-| 1976–1980 | 4 |  | 4 |  |
-| 1981–1985 | 8 |  | 9 |  |
-| 1986–1990 | 14 | 61.4 | 13 | −26.0 |
-| 1991–1995 | 35 | 33.8 | 24 | 113 |
-| 1996–2000 | 54 | 107 | 48 | 71.9 |
-| 2001–2005 | 111 | 69.4 | 84 | 83.7 |
-| 2006–2010 | 90 | 44.1 | 165 | 26.9 |
-| 2011–2015 | 40 | 54.6 | 202 | 47.2 |
-| 2016–2020 | 4 |  | 207 | 13.3 |
-| 2021–2025 | 0 |  | 207 | 64.6 |
+*This table needs the later data, which are sealed.*
 <!-- /table -->
 
 *Return as a percentage of the same signals' in-sample average. Blank when fewer than 10 signals were at that stage.*
@@ -183,9 +137,10 @@ It does not prove that markets work this way. The independence of effects and er
 - **212 signals instead of 97**, each built as in its own paper instead of always in quintiles. Dates are by calendar year, so the months
   between publication and the end of that year count as "until publication".
 - **Standard errors** cluster by month and allow for autocorrelation; the paper uses feasible GLS.
-- **The first version of this page was too optimistic about single signals.** It was opened on 2026-12-24 with an older standard error
-  and older verdict words. A review by a second AI agent showed that this error is too small in short windows. The design was
-  corrected, together with the shared code, after the results were known: signals clearly above zero fell from 64 to 43. The pooled numbers hardly moved.
+- **The first two versions of this page were too optimistic.** Reviews by other AI agents showed that the first standard error was too
+  small in short windows, and that the regressions gave a short window the certainty of the long one before it. Both were
+  corrected in the shared code, after the results were known and tried on the later data: signals clearly above zero fell from
+  64 to 43. The estimates themselves did not move.
 - **What was known when the design was written.** The paper's own results end in 2013. On the same day an AI agent
   surveying data sources had computed later averages for these signals; its summary, which the author of this design
   read, named six that looked strong since 2015 (SmileSlope, EarningsStreak, XFIN, ShareIss1Y, ShareIss5Y, roaq and GP).
