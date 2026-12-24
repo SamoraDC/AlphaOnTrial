@@ -4,7 +4,11 @@ Corsi (2009), [A Simple Approximate Long-Memory Model of Realized Volatility](ht
 *Journal of Financial Econometrics* 7(2), 174–196: the source of all published numbers, not free to read. The author's
 [PhD thesis](https://susi.usi.ch/usi/documents/317904) (2005, chapter 3) has the model; [his page](https://people.unipi.it/fulvio_corsi/pubblicazioni/) has no code.
 
-> **Resumo.** TODO after opening
+> **Resumo.** O artigo prevê o quanto o mercado vai oscilar amanhã com três médias da oscilação passada: do último dia, da última semana
+> e do último mês. Reproduzimos o resultado: a conta explicava 68,1% da variação dessa oscilação no S&P 500, contra 69,6% no artigo, e
+> nos 19 anos seguintes explicou 72,7%. Quase tudo vem do último dia, que sozinho já explica 69,6%. Para daqui a duas semanas, as médias
+> longas cortavam 38,0% do erro e depois 20,4%, queda que pode ser acaso. Não é estratégia: prevê o tamanho do movimento, não a direção.
+> Serve para dosar posições ou avaliar opções; ninguém perde dinheiro só porque a previsão acerta, e nenhum lucro foi testado.
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
@@ -34,17 +38,17 @@ Data: 5 public files, addresses and hashes in `results/results.json`. The design
 
 ## The claim
 
-Volatility lasts: a turbulent day is followed by others for weeks and months. Models with true long memory capture this, but they
-are hard to estimate. Corsi replaces them by a regression on three averages, the volatility of the last day, the last 5 days and the
-last 22 days: the heterogeneous autoregressive model, HAR. For S&P 500 futures it explained 69.6% of the variation of the next
-day's volatility. Two weeks ahead its average error was 39.3% below that of a model with yesterday alone, the AR(1), and as small as
-that of a long-memory model, the ARFIMA. The Swiss franc and Treasury bonds showed the same pattern (Table 5).
+Volatility lasts: a turbulent day is followed by others for weeks. Models with true long memory capture this, but they are hard to
+estimate. Corsi replaces them by a regression on three averages, the volatility of the last day, the last 5 days and the last 22 days:
+the heterogeneous autoregressive model, HAR. For S&P 500 futures it explained 69.6% of the variation of the next day's volatility. Two
+weeks ahead its average error was 39.3% below that of a model with yesterday alone, the AR(1), and as small as that of a long-memory
+model, the ARFIMA. The Swiss franc and Treasury bonds showed the same pattern (Table 5).
 
 ## Reproduction
 
-The paper uses every trade of the futures from 1990 to 2007, which is not public. We use the S&P 500 fund SPY from 1996, with
-volatility from five-minute returns by the [Risk Lab](https://dachxiu.chicagobooth.edu/#risklab) of Dacheng Xiu, University of Chicago.
-A model needs 1,000 days before its first forecast. We find 68.1% explained against 69.6%, and 38.0% of the error saved against 39.3%.
+The paper uses every trade of the futures from 1990 to 2007, which is not public. We use the S&P 500 fund SPY from 1996, with volatility
+from five-minute returns by the [Risk Lab](https://dachxiu.chicagobooth.edu/#risklab) of Dacheng Xiu, University of Chicago. A model
+needs 1,000 days before its first forecast. We find 68.1% explained against 69.6%, and 38.0% of the error saved against 39.3%.
 
 <!-- table horizons -->
 | Forecast | Explained %, paper | Explained %, ours | Explained %, later | Saved %, paper | Saved %, ours | Saved %, later | ARFIMA (HAR = 100), paper | ARFIMA (HAR = 100), ours | ARFIMA (HAR = 100), later |
@@ -56,59 +60,84 @@ A model needs 1,000 days before its first forecast. We find 68.1% explained agai
 <!-- /table -->
 
 *Explained: share of the variation that HAR forecasts (R2). Saved: how much smaller its average error is than the AR(1)'s. ARFIMA: its
-error, below 100 is better than HAR. [All errors](results/accuracy.csv).*
+error, below 100 is better than HAR. Two weeks ahead means days 10 to 20, by equation (12). [All errors](results/accuracy.csv).*
 
-- **Most of the first number is plain persistence.** The AR(1) alone explains 63.7% of tomorrow (64.0% in the paper). So the main
-  verdict will mostly say whether volatility still lasts. The test of the paper's own idea is the error saved two weeks ahead.
-- **That saving is not certain even in the sample.** It was 15% until July 2002 and 50% in the five years after, when volatility
-  fell from 18.8 to 10.9 and the AR(1) kept expecting its old average ([table](results/years.csv)). With so few independent quarters
-  its t of 2.8 would have to pass 3.2. So no automatic verdict will call it alive later ("nothing to follow"): read the interval.
-- **"Two weeks ahead" means days 10 to 20**, by equation (12): HAR explains 62.9% there, as in the paper, but 77.4% for days 1 to 10.
-- **The long-memory model does a little better here** beyond tomorrow, and a little worse in Table 5; the paper calls the two
-  comparable. A draw is not an effect that can be there or not, so it is only in the table.
-- **Other measures of the same volatility agree** ([table](results/series.csv)). With the futures of Bollerslev, Patton and Quaedvlieg
+- **Most of the first number is plain persistence.** The AR(1) alone explains 63.7% of tomorrow (64.0% in the paper).
+- **The error saved two weeks ahead is uncertain even in the sample.** It was 15% until July 2002 and 50% in the five years after, when
+  volatility fell from 18.8 to 10.9 and the AR(1) kept expecting its old average. With so few independent quarters its t of 2.8 would
+  have to pass 3.2. So the program calls it only *partly* reproduced, although the size matches the paper.
+- **Other measures agree** ([table](results/series.csv)). With the futures of Bollerslev, Patton and Quaedvlieg
   ([2016](https://doi.org/10.1016/j.jeconom.2015.10.007)) the three weights are 0.37, 0.33 and 0.23; Table 2 has 0.372, 0.343 and 0.224.
 
 ## After the sample
 
-TODO after opening
+**The main number holds, and the data could have said no.** Since August 2007 the model explains 72.7% of tomorrow's volatility, 107% of
+what it did before (80% to 149%); a loss of half would have shown with a probability of 97%. The share is 71.4% before publication and
+65.9% after it, both below the whole, which joins the panic of 2008 with quiet years: the more volatility moves, the larger the share. But
+yesterday alone explains 69.6%. What holds is that volatility lasts; the longer averages add 3 points.
+
+**The longer averages still help, perhaps half as much.** Their test is the error saved two weeks ahead: 20.4% instead of 38.0%. The
+verdict is *nothing to follow*: our own sample could not tell the saving from zero, so there is no firm size to compare with. It does not
+mean that nothing is there: the later saving is above zero (4% to 37%), though not in the years after publication alone (18.7%, −5% to
+42%). The fall may be chance (p = 0.15); a loss of half would have been noticed only 28% of the time. It has no steady speed: 31% and 32%
+in the five-year blocks from 2007 to 2017, nothing from 2017 to 2022 and 12% since ([table](results/years.csv)). A plain 22-day average,
+tried after the opening (own check), is much worse for tomorrow but nearly as good as HAR two weeks ahead: the rival was weak.
+
+**The weight moved from the last month to the last day.** The month's weight fell from 0.26 to 0.09, that of the day rose from 0.39 to
+0.50, and the sum stayed at 0.94. The fall is hard to call chance (p = 0.008, the lowest of four such tests), but crises dominate this
+regression; in logarithms, where they count less, the fall is smaller (own check). The verdict is *inconclusive* because the later weight
+may be zero, or up to 85% of the old one. In francs the saving is there (30.6%); in bonds 12.5% may be zero or the paper's 24.2%.
 
 ## Who pays
 
-**In the authors' view** nobody does: the paper proposes no trade. It explains where the memory comes from: "agents with different
-time horizons perceive, react to, and cause different types of volatility components" (p. 178). Dealers act within the day, others
-rebalance every week, pension funds and insurers less often. The weights of the week and the month measure the two slower groups.
+**In the authors' view** nobody does: the paper proposes no trade. It explains where the memory comes from: "agents with different time
+horizons perceive, react to, and cause different types of volatility components" (p. 178). Dealers act within the day, others weekly,
+pension funds less often.
 
-**In the data** TODO after opening
+**In the data** there is no loser, only a larger error for whoever expects volatility to return quickly to its old average: two weeks
+ahead he misses by 4.83 points, the user of three averages by 3.85. In the sample it was 4.83 and 2.99. The gap shrank because HAR got
+worse, not because the simple rule got better. The long-memory model lost too: 62.2% explained, then 38.3%.
 
-**Why they accept it.** There is no loss to accept: what lasts is the size of the moves, not their direction. *This is our reasoning.*
+**Who could use it.** Funds that hold their risk constant: [Bollerslev and others (2018)](https://doi.org/10.1093/rfs/hhy041) value a
+model built on this one at 0.48% of wealth per year against a fixed risk estimate, but at 0.08% against a plain 21-day average. Option
+traders would need a forecast better than the one already in the price. We did not compare the two and tested no trading result.
 
-**What changed** TODO after opening
+**Why they accept it.** Without a trade there is no loss. Buyers of protection do lose on average, and "are willing to suffer a negative
+average excess return to hedge away upward movements" of variance (Carr and Wu, [2004
+draft](https://econwpa.ub.uni-muenchen.de/econ-wp/fin/papers/0409/0409015.pdf), p. 3). *Whether a better forecast earns this is open.*
+
+**What changed.** The shift of weight is in our estimates, its cause is not. Three dated candidates, *all hypotheses*: easy money, a
+possible reason why long surges were rarer in 2010–2016 than in 1999–2009
+([ECB](https://www.ecb.europa.eu/pub/financial-stability/fsr/focus/2016/pdf/ecb~c8d4efa6bf.fsrbox201611_03.pdf)); funds that must trade
+volatility before the close and probably fed the VIX jump of 5 February 2018, the largest since 1987
+([BIS](https://www.bis.org/publ/qtrpdf/r_qt1803t.htm)); and S&P 500 options that expire every trading day since May 2022
+([Cboe](https://s202.q4cdn.com/174824971/files/doc_news/2022/04/downloadpdf1691634390090.pdf)). The dates fit badly: the month's weight
+was already 0.07 from 2007 to 2009, though uncertain, and the saving was gone before daily expiries came. And [Vera-Valdés
+(2022)](https://doi.org/10.1016/j.frl.2021.102056) finds *more* memory in most countries after COVID-19. We cannot tell luck in the sample
+from a changed market or from others learning the forecast. Costs and a lost loser play no part: there is no trade.
 
 ## What Lean proves
 
-[`Har.lean`](Har.lean) proves equations (6) to (8), the step from the story to the regression. Three groups of traders react to the
-volatility seen at their own horizon and to what they expect of the next longer one. If news and measurement errors cannot be
-foreseen, the expected volatility of tomorrow, given all that is known today, is a constant plus three weights on the averages.
-Let *s* be the sum of the weights, none negative, with *s* below one. If volatility was above its mean for 22 days, the forecast for
-*k* days ahead keeps at least the share *s*^*k* of that distance and at most *s*^(*k*/22), exponent rounded up. In the end it returns
-to the mean at a geometric rate: no true long memory, as the paper says (p. 184). With our weights 70% of a distance is left after 20
-days, against 0.36% when the model knows yesterday alone ([table](results/memory.csv)). The assumptions are possible together: the
-file has a market, without any news, that meets them. It does not prove that such traders exist or that the weights stay the same.
+[`Har.lean`](Har.lean) proves equations (6) to (8). Three groups of traders react to volatility at their own horizon and to what they
+expect of the next longer one. If news and errors cannot be foreseen, the expected volatility of tomorrow is a constant plus three weights
+on the averages. Let none be negative and their sum *s* be below one. If volatility was above its mean on each of 22 days, the forecast
+for *k* days ahead keeps at least the share *s*^*k* of the smallest of these distances and at most *s*^(*k*/22), exponent rounded up, of
+the largest. It ends at the mean: no true long memory, as the paper says (p. 184). Lean does not show that such traders exist. With our
+in-sample weights (an example, not the proof) 70% is left after 20 days, with yesterday alone 0.36% ([table](results/memory.csv)).
 
 ## Deviations and limits
 
-- **Other data.** A fund instead of the futures, 1996 instead of 1990, five-minute returns instead of every trade. The paper's
-  bonds and franc end in 2003, public data for them begin in 2011 and 2008. As in the chart of the source, zeros are missing days and
-  values above 300% a year are cut, which may touch the franc in January 2015. The data are for research use.
-- **Errors.** Every forecast rests on the last 1,000 days, so neighbouring days are not separate evidence. Errors are added up by quarter
-  before each test. In made-up histories where nothing changes, single days called the later years worse in 12% to 15% of the cases
-  instead of 5%; quarters give 3% ([test](../../tests/papers/test_har_volatility.py)), at the price of wide intervals. In short windows
-  volatility moves less, so the share explained is lower even if the model is as good as before.
-- **The rivals.** One parameter of the ARFIMA comes from the whole sample, as in the paper, so there it knows a little of the future;
-  later years do not change it. A forecast outside the range of the last 1,000 days is moved to its edge, which the paper does not do.
-- **Known when the design was written.** The model is a common yardstick, so a complete failure was unlikely. Bollerslev, Patton and
-  Quaedvlieg remark that from 1997 to 2013 an autoregression had a lower mean squared error than HAR. We saw five daily volatilities
-  of October 2026 on the page of the Risk Lab, and in the paper of another [archive](https://arxiv.org/abs/2602.19732) how often HAR
-  weights are significant from 2015 to 2026. The crises of 2008 and 2020 and the end of the franc's cap on 15 January 2015 are common
-  knowledge. None of this was used for a choice. The idea circulated as a [working paper](https://doi.org/10.2139/ssrn.626064) since 2004.
+- **What could overturn it.** The main number is an R2: a crisis raises it, and it forgives a constant error. Option prices may do better.
+- **Other data.** A fund instead of the futures, five-minute returns instead of every trade. The paper's bonds and franc end in 2003, ours
+  begin in 2011 and 2008. **A violent week is missing:** the fund's file has no 5 to 9 February 2018. The E-mini futures have it, but end
+  in May 2023 and lack other days; they give 75.8% explained and 25.0% saved. Filling the gap from them hardly moves our two shares, but
+  turns the zero of 2017 to 2022 into a small saving (own check).
+- **Errors** are added up by quarter, because every forecast rests on the last 1,000 days. In made-up data without any change, daily
+  errors report a fall in 12% to 15% of the cases, quarters in 3% ([test](../../tests/papers/test_har_volatility.py)).
+- **The models.** The ARFIMA's memory comes from the whole sample (to July 2007), as in the paper. Unlike it, we move a forecast outside
+  the range of the last 1,000 days to its edge.
+- **Known when the design was written.** HAR is a common yardstick; failure was unlikely. Bollerslev, Patton and Quaedvlieg remark that
+  yesterday alone had a lower mean squared error in moving-window forecasts of the S&P 500 to 2013. We had seen five values of October
+  2026 and, in [another paper](https://arxiv.org/abs/2602.19732), that the monthly weight is rarely significant in stocks since 2015, so
+  its fall was no surprise. We knew of the crises and the end of the franc's cap. None of it guided a choice. The idea was in a
+  [draft](https://doi.org/10.2139/ssrn.626064) since 2004.
