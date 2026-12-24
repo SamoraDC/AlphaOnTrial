@@ -39,7 +39,7 @@ NOT_DESIGN = ("summary", "proof")  # tables of study.toml written after the resu
 PROSE = {".md", ".lean", ".pyc"}
 OUTSIDE = {"results", "paper"}  # folders of a study that the program or the publisher fills
 EFFECT_KEYS = {"id", "label", "unit", "published", "published_t", "where", "main", "tradable", "null"}
-ENGINE = ("stats", "decay", "panel", "sorts", "study", "sources", "library", "crypto")
+CORE = ("decay", "sources", "stats", "study")  # shared code behind every number; the rest counts where it is used
 ENGINE_FOLDER = Path(__file__).resolve().parent
 DAY = re.compile(r"\b((?:1[89]|20)\d\d-(?:0[1-9]|1[0-2])(?:-\d\d)?)\b")
 YEAR = re.compile(r"(?<!\d)(?:1[89]|20)\d\d(?!\d)")
@@ -160,12 +160,12 @@ class Study:
         """
         if not self.sealed:
             return self.run()
-        design, commit, engine = self.design_sha256, _published(self.path), _engine_commit()
+        design, commit, engine = self.design_sha256, _published(self.path), _engine_commit(self)
         before = self.run()
         if self.design_sha256 != design:
             raise RuntimeError("the design or the code changed while it ran")
         self._record({"design_commit": commit, "design_sha256": design, "engine_commit": engine,
-                      "engine_sha256": engine_sha256(), "opened": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+                      "engine_sha256": engine_sha256(self), "opened": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
                       "sealed": _numbers(before)})
         return self.run()
 
@@ -249,7 +249,7 @@ class Study:
         for name, table in tables.items():
             table.to_csv(folder / f"{name}.csv", index=False, float_format="%.6g")
         results = {
-            "slug": self.slug, "sealed": sealed, "design_sha256": design, "engine_sha256": engine_sha256(),
+            "slug": self.slug, "sealed": sealed, "design_sha256": design, "engine_sha256": engine_sha256(self),
             "openings": [{k: v for k, v in o.items() if k != "sealed"} for o in self.openings],
             "verdict": verdict, "effects": found, "sources": sources.used(),
         }
@@ -371,11 +371,18 @@ def validate(design: Dict[str, Any]) -> None:
         raise ValueError("; ".join(problems))
 
 
-def engine_sha256() -> str:
-    """Hash of the shared code that produces numbers, without its comments."""
+def engine_files(study: Study) -> List[Path]:
+    """The shared code behind the numbers of a study: the core, the modules that its code reaches, and what these start."""
+    own = [f for f in study.code_files() if f.suffix == ".py"]
+    names = sorted({*CORE, *sources.reached(own, ENGINE_FOLDER)})
+    return [file for name in names for file in (ENGINE_FOLDER / f"{name}.py", ENGINE_FOLDER / f"{name}.rs") if file.exists()]
+
+
+def engine_sha256(study: Study) -> str:
+    """Hash of the shared code that produces the numbers of a study, without its comments."""
     digest = hashlib.sha256()
-    for name in ENGINE:
-        digest.update(sources.meaning(ENGINE_FOLDER / f"{name}.py"))
+    for file in engine_files(study):
+        digest.update(sources.meaning(file) if file.suffix == ".py" else file.read_bytes())
     return digest.hexdigest()
 
 
@@ -427,9 +434,9 @@ def _published(folder: Path) -> str:
     return _pushed(names)
 
 
-def _engine_commit() -> str:
-    """The last commit of the shared code; an error unless all of it is on the remote."""
-    files = [str((ENGINE_FOLDER / f"{name}.py").relative_to(ROOT)) for name in ENGINE]
+def _engine_commit(study: Study) -> str:
+    """The last commit of the shared code that the study uses; an error unless all of it is on the remote."""
+    files = [str(file.relative_to(ROOT)) for file in engine_files(study)]
     if _git("status", "--porcelain", "--", *files):
         raise RuntimeError("commit the shared code in src/paperlab before opening the later data")
     return _pushed(files)
