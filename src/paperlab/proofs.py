@@ -1,8 +1,9 @@
 """
 The Lean side of the studies: which files Lake builds and what the theorems rest on.
 
-A proof counts only if Lean accepts it without ``sorry`` and with no axiom beyond the
-three that ordinary mathematics in Lean uses.
+A proof counts only if the study's own file states it as a theorem and Lean accepts it without
+``sorry`` and with no axiom beyond the three that ordinary mathematics in Lean uses. A person
+has to see whether the statement says something and whether its assumptions can hold together.
 """
 
 import fcntl
@@ -18,6 +19,7 @@ from typing import Dict, Iterator, List, Optional
 from paperlab.study import ROOT, Study
 
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
+STATED = r"^(?:@\[[^\]]*\]\s*)?(?:(?:public|protected|nonrec) )*(?:theorem|lemma) (?:[\w.']+\.)?{}(?![\w'.])"
 SHARED = ["Common.active_returns_sum_to_zero", "Common.gain_is_paid_by_the_others",
           "Common.noise_above_threshold_nonneg", "Common.published_estimates_overstate"]
 HEAD = """# Written by `python -m paperlab proofs --write` from the [proof] tables of the studies.
@@ -38,7 +40,28 @@ srcDir = "lean"
 
 def proofs(studies: List[Study]) -> Dict[str, Study]:
     """Module name to study."""
-    return {s.design["proof"]["module"]: s for s in studies if "proof" in s.design}
+    found: Dict[str, Study] = {}
+    for study in studies:
+        if "proof" in study.design:
+            name = study.design["proof"]["module"]
+            if name in found or name == "Common":
+                other = found[name].slug if name in found else "lean/Common.lean"
+                raise ValueError(f"{study.slug} and {other} both use the Lean module {name}; one proof would never be checked")
+            found[name] = study
+    return found
+
+
+def unstated(study: Study) -> List[str]:
+    """What is missing between the [proof] table of a study and its Lean file."""
+    proof = study.design["proof"]
+    file, theorems = study.path / f"{proof['module']}.lean", proof.get("theorems", [])
+    if not file.exists():
+        return [f"{study.slug}: {file.name} is missing"]
+    if not theorems or len(theorems) != len(proof.get("says", [])):
+        return [f"{study.slug}: every theorem needs one plain sentence in proof.says"]
+    text = file.read_text(encoding="utf-8")
+    return [f"{study.slug}: {file.name} does not state {name} as a theorem" for name in theorems
+            if not re.search(STATED.format(re.escape(name.rsplit(".", 1)[-1])), text, re.MULTILINE)]
 
 
 def lakefile(studies: List[Study]) -> str:
@@ -56,13 +79,9 @@ def problems(studies: List[Study], build: bool = True) -> List[str]:
     if (ROOT / "lakefile.toml").read_text() != lakefile(studies):
         out.append("lakefile.toml is old: run python -m paperlab proofs --write")
     theorems = list(SHARED)
-    for name, study in found.items():
-        proof = study.design["proof"]
-        if not (study.path / f"{name}.lean").exists():
-            out.append(f"{study.slug}: {name}.lean is missing")
-        if not proof.get("theorems") or len(proof["theorems"]) != len(proof.get("says", [])):
-            out.append(f"{study.slug}: every theorem needs one plain sentence in proof.says")
-        theorems += proof.get("theorems", [])
+    for study in found.values():
+        out += unstated(study)
+        theorems += study.design["proof"].get("theorems", [])
     if out or not build:
         return out
     run = subprocess.run(["lake", "build"], cwd=ROOT, capture_output=True, text=True)
@@ -90,6 +109,8 @@ def _one_of(slots: int) -> Iterator[None]:
 
 def check_one(study: Study, slots: int = 2) -> str:
     """What Lean says about the proof of one study, without building the others; empty when it is fine."""
+    if unstated(study):
+        return "\n".join(unstated(study))
     proof = study.design["proof"]
     source = (study.path / f"{proof['module']}.lean").read_text(encoding="utf-8")
     prints = "\n".join(f"#print axioms {t}" for t in proof["theorems"])
