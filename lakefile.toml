@@ -1,7 +1,7 @@
 # Written by `python -m paperlab proofs --write` from the [proof] tables of the studies.
 name = "papers"
 version = "0.1.0"
-defaultTargets = ["Common", "BettingAgainstBeta", "BettingAgainstBetaOutcome", "BitcoinMomentum", "BitcoinMomentumOutcome", "CurrencyCarry", "CurrencyCarryOutcome", "EquityPremium", "EquityPremiumOutcome", "Har", "HarOutcome", "MarketMaking", "MarketMakingOutcome", "Momentum", "MomentumOutcome", "NaiveDiversification", "NaiveDiversificationOutcome", "OrderFlowImbalance", "PublicationDecay", "PublicationDecayOutcome", "ShortTermReversal", "ShortTermReversalOutcome", "ValueAndSize", "ValueAndSizeOutcome"]
+defaultTargets = ["Common", "BettingAgainstBeta", "BettingAgainstBetaOutcome", "BitcoinMomentum", "BitcoinMomentumOutcome", "CurrencyCarry", "CurrencyCarryOutcome", "EquityPremium", "EquityPremiumOutcome", "FormulaicAlphas", "Har", "HarOutcome", "MarketMaking", "MarketMakingOutcome", "Momentum", "MomentumOutcome", "NaiveDiversification", "NaiveDiversificationOutcome", "OrderFlowImbalance", "PublicationDecay", "PublicationDecayOutcome", "ShortTermReversal", "ShortTermReversalOutcome", "ValueAndSize", "ValueAndSizeOutcome"]
 
 [[require]]
 name = "mathlib"
@@ -43,6 +43,10 @@ srcDir = "papers/equity-premium-prediction"
 [[lean_lib]]
 name = "EquityPremiumOutcome"
 srcDir = "papers/equity-premium-prediction"
+
+[[lean_lib]]
+name = "FormulaicAlphas"
+srcDir = "papers/formulaic-alphas"
 
 [[lean_lib]]
 name = "Har"
