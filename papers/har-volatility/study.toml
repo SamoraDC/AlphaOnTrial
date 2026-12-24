@@ -1,0 +1,88 @@
+# Written before any day after July 2007 was read. What was known by then is in README.md, "Deviations and limits".
+
+[paper]
+title = "A Simple Approximate Long-Memory Model of Realized Volatility"
+short = "Volatility from three averages (HAR)"
+authors = ["Fulvio Corsi"]
+year = 2009
+journal = "Journal of Financial Econometrics"
+journal_short = "JFEC"
+reference = "7(2), 174-196"
+doi = "10.1093/jjfinec/nbp001"
+published = "2009-03"
+topic = "Volatility and risk"
+
+[windows]
+in_sample = ["1990-01", "2007-07"]   # the S&P 500 futures of the paper; its franc and bond data end in 2003
+
+[data]
+sources = [
+  "Risk Lab of Dacheng Xiu, University of Chicago: realised volatility from five-minute returns of SPY, S&P 500 E-mini, T-bond and Swiss franc futures",
+  "R package HARModel 1.0: S&P 500 futures 1997-2013 of Bollerslev, Patton and Quaedvlieg (2016)",
+]
+fidelity = "similar"
+note = "the S&P 500 fund from 1996 instead of the futures from 1990, five-minute returns instead of every trade; bonds and franc only after the sample"
+last_day = "2026-10-09"              # later days are ignored, so that a new download gives the same numbers
+
+# The paper proposes no trade, so there are no costs.
+
+[figure]
+block_years = 5
+
+# "Two weeks ahead" follows equation (12): the average of days 10 to 20 after the forecast is made.
+# The AR(1) is the HAR model without its weekly and monthly averages, so the error it loses to HAR is what they add.
+# Errors are average absolute errors (MAE) in points of volatility.
+
+[[effect]]
+id = "explained_tomorrow"
+label = "Variation of tomorrow's volatility explained, S&P 500"
+unit = "%"
+published = 69.6
+where = "Table 5, S&P500, 1 day, R2 of HAR(3)"
+main = true
+
+[[effect]]
+id = "saved_in_stocks"
+label = "Error saved by the weekly and monthly averages two weeks ahead, S&P 500"
+unit = "% of the AR(1) error"
+published = 39.3                     # 1 - 2.437 / 4.012
+where = "Table 5, S&P500, 2 weeks, MAE of HAR(3) and AR(1)"
+
+[[effect]]
+id = "saved_in_bonds"
+label = "The same saving, Treasury bond futures"
+unit = "% of the AR(1) error"
+published = 24.2                     # 1 - 1.052 / 1.388
+where = "Table 5, T-Bond, 2 weeks, MAE of HAR(3) and AR(1)"
+
+[[effect]]
+id = "saved_in_the_franc"
+label = "The same saving, Swiss franc against the dollar"
+unit = "% of the AR(1) error"
+published = 36.6                     # 1 - 1.381 / 2.178
+where = "Table 5, USD/CHF, 2 weeks, MAE of HAR(3) and AR(1)"
+
+[[effect]]
+id = "weight_of_the_week"
+label = "Weight of the weekly average in tomorrow's volatility, S&P 500"
+unit = "points per point"
+published = 0.343
+published_t = 7.263
+where = "Table 2, S&P500"
+
+[[effect]]
+id = "weight_of_the_month"
+label = "Weight of the monthly average in tomorrow's volatility, S&P 500"
+unit = "points per point"
+published = 0.224
+published_t = 6.467
+where = "Table 2, S&P500"
+
+[proof]
+module = "Har"
+theorems = ["Har.cascade_is_a_regression", "Har.memory_between_two_bounds", "Har.memory_ends"]
+says = [
+  "If traders with a daily, a weekly and a monthly horizon each react to what they expect of the next longer horizon, the best forecast of tomorrow's volatility is a constant plus three weights on its averages over the last day, week and month.",
+  "If volatility was above its mean for 22 days, the forecast for k days ahead keeps at least the share s^k of that distance and at most s^(k/22), exponent rounded up, where s is the sum of the weights.",
+  "The forecast always returns to the mean at a geometric rate: the model only looks like long memory.",
+]
