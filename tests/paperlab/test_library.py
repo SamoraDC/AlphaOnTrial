@@ -1,7 +1,7 @@
 """The readers on small copies of each format; nothing here needs a network."""
 
 import json
-from datetime import datetime
+from datetime import date, datetime
 
 import numpy as np
 import pandas as pd
@@ -36,6 +36,22 @@ def test_aqr_workbooks_in_their_three_date_formats(first):
                         ["Source: AQR", None, None]])
     frame = library.parse_aqr(raw)
     assert list(frame.columns) == ["BAB"] and frame.loc["1985-01-31", "BAB"] == 0.02 and len(frame) == 1
+
+
+def test_a_blank_line_after_a_header_does_not_lose_the_table():
+    text = FRENCH.replace("Annual Factors: January-December\n,Mkt-RF,SMB\n", "Annual Factors: January-December\n,Mkt-RF,SMB\n\n")
+    assert text != FRENCH and [len(frame) for _, frame in library.parse_french(text)] == [2, 1]
+
+
+def test_aqr_dates_before_1900_and_blocks_side_by_side():
+    raw = pd.DataFrame([["DATE", "Spot"], ["1877-02-28", 0.01], ["1877-03-31", 0.02], [datetime(1900, 1, 31), 0.03]])
+    assert list(library.parse_aqr(raw).index.year) == [1877, 1877, 1900]
+    raw.iloc[1:3, 0] = ["28 Feb 1877", "31 Mar 1877"]
+    with pytest.raises(ValueError, match="writes its dates in another way"):
+        library.parse_aqr(raw)
+    raw = pd.DataFrame([[None, "US", None, "Global", None], [None, "P1", "P2", "P1", "P2"], [datetime(1985, 1, 31), 1.0, 2.0, 3.0, 4.0]])
+    frame = library.parse_aqr(raw)
+    assert list(frame.columns) == ["US: P1", "US: P2", "Global: P1", "Global: P2"] and frame["Global: P1"].iloc[0] == 3.0
 
 
 def test_aqr_names_are_found_without_a_date_heading():
@@ -111,11 +127,6 @@ def test_binance_files_with_and_without_a_header():
         assert frame["price"].iloc[0] == 100.5 and crypto._times(frame["time"])[0] == pd.Timestamp("2023-11-14 22:13:20")
 
 
-class Calls:
-    def __init__(self):
-        self.files = []
-
-
 @pytest.fixture
 def offline(tmp_path, monkeypatch):
     monkeypatch.setattr(sources, "CACHE", tmp_path / "raw")
@@ -126,10 +137,11 @@ def offline(tmp_path, monkeypatch):
 
 
 def test_reduced_tables_are_made_once_and_remember_their_sources(offline):
-    calls = Calls()
+    global FILES
+    FILES = []
 
     def make():
-        calls.files.append(sources.fetch("https://example.invalid/big.zip"))
+        FILES.append(sources.fetch("https://example.invalid/big.zip"))
         return pd.DataFrame({"x": [1.0]})
 
     for _ in range(2):
@@ -137,7 +149,43 @@ def test_reduced_tables_are_made_once_and_remember_their_sources(offline):
         sources.fetch("https://example.invalid/other.csv")
         assert sources.cached("a", make, keep_raw=False)["x"].iloc[0] == 1.0
         assert [r["url"][-9:] for r in sources.used()] == ["d/big.zip", "other.csv"]
-    assert len(calls.files) == 1 and not calls.files[0].exists()
+    assert len(FILES) == 1 and not FILES[0].exists()
+
+
+def test_reducing_a_table_ignores_the_limits_but_reading_it_does_not(offline):
+    days = pd.date_range("2020-01-01", "2020-01-10")
+    limited = sources.limited(lambda: pd.DataFrame({"x": 1.0}, index=days))
+    with sources.only(None, pd.Timestamp("2020-01-04")):
+        assert len(limited()) == 4 and len(sources.cached("days", lambda: limited())) == 4
+        with pytest.raises(RuntimeError, match="sealed"):
+            sources.check_day("2020-01-05")
+    assert len(limited()) == 10 and len(sources.cached("days", lambda: limited())) == 10
+    long = pd.DataFrame({"date": days, "x": 1.0})
+    with sources.only(pd.Timestamp("2020-01-02"), pd.Timestamp("2020-01-04")):
+        assert len(sources.cut(long)) == 3 and len(sources.cut(long[["x"]])) == 10 and len(sources.cut([("a", long)])[0][1]) == 3
+
+
+def test_a_failure_while_reducing_keeps_the_sources_on_record(offline):
+    sources.fetch("https://example.invalid/other.csv")
+
+    def make():
+        sources.fetch("https://example.invalid/big.zip")
+        raise OSError("disk full")
+
+    with pytest.raises(OSError):
+        sources.cached("a", make)
+    assert [r["url"][-9:] for r in sources.used()] == ["other.csv"]
+
+
+@pytest.mark.parametrize("values", [
+    list(np.unique([2000, 2001])), [date(2008, 1, 1), date(2009, 1, 1)], [np.datetime64("2008-01-01"), np.datetime64("2009-01-01")],
+    [pd.Timedelta("1D"), pd.Timedelta("2D")], [np.array([1.0]), np.array([2.0])], [{"a": pd.Series(range(500))}, {"a": pd.Series(range(500)) + (pd.Series(range(500)) == 250)}],
+])
+def test_every_value_that_a_reduction_holds_makes_another_table(offline, values):
+    made = [sources._fingerprint(lambda value=value: value) for value in values]
+    assert made[0] != made[1] and made[0] == sources._fingerprint(lambda value=values[0]: value)
+    with pytest.raises(TypeError, match="Generator"):
+        sources._fingerprint(lambda value=np.random.default_rng(1): value)
 
 
 def test_reduced_tables_are_not_shared_by_accident(offline):
