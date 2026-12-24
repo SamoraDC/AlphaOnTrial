@@ -1,0 +1,183 @@
+{
+ "slug": "pca-statistical-arbitrage",
+ "sealed": true,
+ "design_sha256": "ad40cb97cb1c636fa07d731477b680a5c12d6d62d0fa18cea8821e69b8115951",
+ "engine_sha256": "f4c2675e8f485bbaa943e6d3cf55b8d021dcbcfa7d507f06b12493cb462b4d82",
+ "openings": [],
+ "verdict": {
+  "reproduction": "not testable"
+ },
+ "effects": {
+  "residuals": {
+   "windows": {
+    "development": {
+     "from": "2020-01-03",
+     "to": "2020-12-31",
+     "estimate": -2.9656,
+     "std_error": 1.02546,
+     "t": -2.89197,
+     "n": 282,
+     "freedom": 17.0,
+     "interval": [
+      -5.12912,
+      -0.802071
+     ],
+     "clear": true,
+     "net": {
+      "estimate": -3.03013,
+      "std_error": 1.03083,
+      "t": -2.93949,
+      "n": 282,
+      "freedom": 17.0,
+      "interval": [
+       -5.205,
+       -0.855259
+      ],
+      "clear": true
+     },
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "not testable"
+   },
+   "ours_over_published": null
+  },
+  "five_factors": {
+   "windows": {
+    "development": {
+     "from": "2020-01-03",
+     "to": "2020-12-31",
+     "estimate": -3.83241,
+     "std_error": 0.888291,
+     "t": -4.31436,
+     "n": 285,
+     "freedom": 17.0,
+     "interval": [
+      -5.70654,
+      -1.95827
+     ],
+     "clear": true,
+     "net": {
+      "estimate": -3.95318,
+      "std_error": 0.888715,
+      "t": -4.4482,
+      "n": 285,
+      "freedom": 17.0,
+      "interval": [
+       -5.82821,
+       -2.07816
+      ],
+      "clear": true
+     },
+     "details": {}
+    }
+   },
+   "verdict": {}
+  },
+  "trading_time": {
+   "windows": {
+    "development": {
+     "from": "2020-01-03",
+     "to": "2020-12-31",
+     "estimate": -2.5818,
+     "std_error": 1.05594,
+     "t": -2.44503,
+     "n": 227,
+     "freedom": 14.0,
+     "interval": [
+      -4.84656,
+      -0.317037
+     ],
+     "clear": true,
+     "net": {
+      "estimate": -2.6567,
+      "std_error": 1.05417,
+      "t": -2.52017,
+      "n": 227,
+      "freedom": 14.0,
+      "interval": [
+       -4.91767,
+       -0.395719
+      ],
+      "clear": true
+     },
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "not testable"
+   },
+   "ours_over_published": null
+  },
+  "four_hours": {
+   "windows": {
+    "development": {
+     "from": "2020-01-01",
+     "to": "2020-12-31",
+     "estimate": -2.57575,
+     "std_error": 1.01946,
+     "t": -2.52659,
+     "n": 1719,
+     "freedom": 57.0,
+     "interval": [
+      -4.61717,
+      -0.534324
+     ],
+     "clear": true,
+     "net": {
+      "estimate": -3.10638,
+      "std_error": 0.994397,
+      "t": -3.12388,
+      "n": 1719,
+      "freedom": 57.0,
+      "interval": [
+       -5.09763,
+       -1.11514
+      ],
+      "clear": true
+     },
+     "details": {}
+    }
+   },
+   "verdict": {}
+  },
+  "quiet": {
+   "windows": {
+    "development": {
+     "from": "2020-08-18",
+     "to": "2020-12-31",
+     "estimate": -6.96968,
+     "std_error": 0.887708,
+     "t": -7.85132,
+     "n": 23,
+     "freedom": 3.0,
+     "interval": [
+      -9.79476,
+      -4.1446
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {}
+  }
+ },
+ "sources": [
+  {
+   "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/",
+   "files": 22525,
+   "sha256": "bc3ddb5d9bf0cf260ec941dd8ef45b770ba8fcda1d386160204d281bd9e18f35",
+   "bytes": 23150247,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/monthly/klines/",
+   "files": 24050,
+   "sha256": "1e6ef56502bd8e1a3387a20b8c7677f7b38ee1a4a33cba34e8d134d255733967",
+   "bytes": 7128760843,
+   "retrieved": "2026-12-24"
+  }
+ ]
+}
