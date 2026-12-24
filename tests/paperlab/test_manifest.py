@@ -5,6 +5,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import pytest
 
 from paperlab import arena, books, manifest, sources
 
@@ -45,3 +46,23 @@ def test_numbers_are_compared_with_rounding():
     assert rebuild.differences(old, {"a": {"estimate": 1.00001, "n": 5, "interval": [0.5, None]}, "b": 2}) == []
     found = rebuild.differences(old, {"a": {"estimate": 1.1, "n": 6, "interval": [0.5, None]}})
     assert found == ["a.estimate: published 1.0, here 1.1", "a.n: published 5, here 6", "b: published 2.0, here None"]
+
+
+def test_the_other_tables_are_named_once_and_compared(monkeypatch):
+    names = manifest.others()
+    assert len(names) == len(set(names)) == 9 * 96 + 2 * len(manifest.candles.contracts()) and ("trades", "spot BTCUSDT 2023-01-19") in names
+    index = pd.DatetimeIndex(["2024-01-01", "2024-01-01 00:05"])
+    monkeypatch.setattr(manifest.candles, "read", lambda symbol: pd.DataFrame({"close": [1.0, 2.0]}, index))
+    here = manifest.other("candles", "BTCUSDT")
+    assert rebuild.one_table(("candles", "BTCUSDT", here, True)) == "" and "other values" in rebuild.one_table(("candles", "BTCUSDT", "0", True))
+    monkeypatch.setattr(manifest.candles, "read", lambda symbol: pd.DataFrame({"close": [1.0, 2.0]}, index.as_unit("ms") + pd.Timedelta(minutes=5)))
+    assert manifest.other("candles", "BTCUSDT") != here
+
+
+def test_a_check_downloads_nothing():
+    fetch = sources.fetch
+    with manifest.offline(), pytest.raises(FileNotFoundError, match="not here"):
+        sources.fetch("https://example.com/x")
+    assert sources.fetch is fetch
+    answer = rebuild.one_table(("trades", "futures/um NOSUCH 2023-01-19", "0", True))
+    assert "FileNotFoundError" in answer and sources.fetch is fetch
