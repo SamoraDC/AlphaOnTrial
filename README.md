@@ -43,7 +43,7 @@ Who pays:
 Who pays:
 
 - **Market making**: In the model, traders in a hurry; on Binance, the slow dealer himself, whose quotes are filled mostly when the price is running through them.
-- **Order flow imbalance**: The owners of resting orders: they are filled just before the price moves against them, and lose more than the half-spread they earn.
+- **Order flow imbalance**: The owners of resting orders: the price moves further against them within ten seconds than they earned at the fill.
 
 ### Market timing and calendar
 
