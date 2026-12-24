@@ -1,11 +1,22 @@
 {
  "slug": "har-volatility",
- "sealed": true,
+ "sealed": false,
  "design_sha256": "8dbcd1d25e7bead25a60c58744bd93b61254ad42ca6d21d63f9dbe2f0682d650",
  "engine_sha256": "e7f614bc2b50495d132aed2aeff4af37c2787f3f7b80b3ad48aeea6c69cc0f82",
- "openings": [],
+ "openings": [
+  {
+   "design_commit": "88469ceb86ea5cc97384aeb794469c1fc05dca20",
+   "design_sha256": "8dbcd1d25e7bead25a60c58744bd93b61254ad42ca6d21d63f9dbe2f0682d650",
+   "engine_commit": "d4e5d92c23ae76ae52db92674e139ed8e300a21b",
+   "engine_sha256": "e7f614bc2b50495d132aed2aeff4af37c2787f3f7b80b3ad48aeea6c69cc0f82",
+   "opened": "2026-12-24",
+   "moved": []
+  }
+ ],
  "verdict": {
-  "reproduction": "reproduced"
+  "reproduction": "reproduced",
+  "after_sample": "holds",
+  "tradable": "not a strategy"
  },
  "effects": {
   "explained_tomorrow": {
@@ -25,12 +36,80 @@
      "clear": true,
      "net": null,
      "details": {}
+    },
+    "after_sample": {
+     "from": "2007-08-01",
+     "to": "2026-10-09",
+     "estimate": 72.683,
+     "std_error": 4.8778,
+     "t": 14.9008,
+     "n": 78,
+     "freedom": 7.0,
+     "interval": [
+      61.1488,
+      84.2172
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    },
+    "until_publication": {
+     "from": "2007-08-01",
+     "to": "2009-03-31",
+     "estimate": 71.4434,
+     "std_error": 3.14375,
+     "t": 22.7255,
+     "n": 7,
+     "freedom": 1.0,
+     "interval": [
+      31.4983,
+      111.388
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    },
+    "after_publication": {
+     "from": "2009-04-01",
+     "to": "2026-10-09",
+     "estimate": 65.9073,
+     "std_error": 6.31309,
+     "t": 10.4398,
+     "n": 71,
+     "freedom": 6.0,
+     "interval": [
+      50.4598,
+      81.3549
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
     }
    },
    "verdict": {
-    "reproduction": "reproduced"
+    "reproduction": "reproduced",
+    "after_sample": "holds"
    },
-   "ours_over_published": 0.977791
+   "ours_over_published": 0.977791,
+   "decay": {
+    "kept": 1.06802,
+    "kept_interval": [
+     0.79677,
+     1.48996
+    ],
+    "drop": -4.62879,
+    "drop_t": -0.541036,
+    "drop_p": 0.696,
+    "half_life_years": "infinite",
+    "half_life_interval": [
+     28.1217,
+     "infinite"
+    ],
+    "power": 1.0,
+    "power_of_halving": 0.966962,
+    "detectable": 15.9492
+   },
+   "break": null
   },
   "saved_in_stocks": {
    "windows": {
@@ -49,26 +128,172 @@
      "clear": false,
      "net": null,
      "details": {}
+    },
+    "after_sample": {
+     "from": "2007-08-01",
+     "to": "2026-10-09",
+     "estimate": 20.3896,
+     "std_error": 6.98198,
+     "t": 2.92032,
+     "n": 78,
+     "freedom": 7.0,
+     "interval": [
+      3.87982,
+      36.8993
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    },
+    "until_publication": {
+     "from": "2007-08-01",
+     "to": "2009-03-31",
+     "estimate": 26.6818,
+     "std_error": 2.81246,
+     "t": 9.487,
+     "n": 7,
+     "freedom": 1.0,
+     "interval": [
+      -9.05388,
+      62.4175
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    },
+    "after_publication": {
+     "from": "2009-04-01",
+     "to": "2026-10-09",
+     "estimate": 18.6553,
+     "std_error": 9.49765,
+     "t": 1.9642,
+     "n": 71,
+     "freedom": 6.0,
+     "interval": [
+      -4.58463,
+      41.8952
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
     }
    },
    "verdict": {
-    "reproduction": "partly"
+    "reproduction": "partly",
+    "after_sample": "nothing to follow"
    },
-   "ours_over_published": 0.967962
+   "ours_over_published": 0.967962,
+   "decay": {
+    "kept": 0.535991,
+    "kept_interval": [
+     0.104098,
+     3.42576
+    ],
+    "drop": 17.6513,
+    "drop_t": 1.14322,
+    "drop_p": 0.154409,
+    "half_life_years": 9.43098,
+    "half_life_interval": [
+     1.38472,
+     "infinite"
+    ],
+    "power": 0.99597,
+    "power_of_halving": 0.277546,
+    "detectable": 22.8294
+   },
+   "break": null
   },
   "saved_in_bonds": {
-   "windows": {},
-   "verdict": {
-    "reproduction": "not testable"
+   "windows": {
+    "after_sample": {
+     "from": "2015-11-30",
+     "to": "2023-05-26",
+     "estimate": 12.548,
+     "std_error": 11.1756,
+     "t": 1.1228,
+     "n": 31,
+     "freedom": 3.0,
+     "interval": [
+      -23.0178,
+      48.1139
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    },
+    "after_publication": {
+     "from": "2015-11-30",
+     "to": "2023-05-26",
+     "estimate": 12.548,
+     "std_error": 11.1756,
+     "t": 1.1228,
+     "n": 31,
+     "freedom": 3.0,
+     "interval": [
+      -23.0178,
+      48.1139
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    }
    },
-   "ours_over_published": null
+   "verdict": {
+    "reproduction": "not testable",
+    "after_sample": "inconclusive"
+   },
+   "ours_over_published": null,
+   "over_published": 0.518513,
+   "over_published_interval": [
+    -0.951151,
+    1.98818
+   ]
   },
   "saved_in_the_franc": {
-   "windows": {},
-   "verdict": {
-    "reproduction": "not testable"
+   "windows": {
+    "after_sample": {
+     "from": "2012-11-20",
+     "to": "2023-05-26",
+     "estimate": 30.5743,
+     "std_error": 8.98171,
+     "t": 3.40406,
+     "n": 43,
+     "freedom": 4.0,
+     "interval": [
+      5.63703,
+      55.5115
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    },
+    "after_publication": {
+     "from": "2012-11-20",
+     "to": "2023-05-26",
+     "estimate": 30.5743,
+     "std_error": 8.98171,
+     "t": 3.40406,
+     "n": 43,
+     "freedom": 4.0,
+     "interval": [
+      5.63703,
+      55.5115
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    }
    },
-   "ours_over_published": null
+   "verdict": {
+    "reproduction": "not testable",
+    "after_sample": "present"
+   },
+   "ours_over_published": null,
+   "over_published": 0.835362,
+   "over_published_interval": [
+    0.154017,
+    1.51671
+   ]
   },
   "weight_of_the_week": {
    "windows": {
@@ -87,12 +312,80 @@
      "clear": true,
      "net": null,
      "details": {}
+    },
+    "after_sample": {
+     "from": "2007-08-01",
+     "to": "2026-10-09",
+     "estimate": 0.341534,
+     "std_error": 0.0744189,
+     "t": 4.58934,
+     "n": 4796,
+     "freedom": 113.0,
+     "interval": [
+      0.194096,
+      0.488971
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    },
+    "until_publication": {
+     "from": "2007-08-01",
+     "to": "2009-03-31",
+     "estimate": 0.441226,
+     "std_error": 0.17726,
+     "t": 2.48915,
+     "n": 420,
+     "freedom": 22.0,
+     "interval": [
+      0.0736117,
+      0.80884
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    },
+    "after_publication": {
+     "from": "2009-04-01",
+     "to": "2026-10-09",
+     "estimate": 0.305084,
+     "std_error": 0.0827793,
+     "t": 3.68551,
+     "n": 4376,
+     "freedom": 107.0,
+     "interval": [
+      0.140983,
+      0.469184
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
     }
    },
    "verdict": {
-    "reproduction": "reproduced"
+    "reproduction": "reproduced",
+    "after_sample": "holds"
    },
-   "ours_over_published": 0.843293
+   "ours_over_published": 0.843293,
+   "decay": {
+    "kept": 1.18076,
+    "kept_interval": [
+     0.606396,
+     2.33286
+    ],
+    "drop": -0.052284,
+    "drop_t": -0.529125,
+    "drop_p": 0.701338,
+    "half_life_years": "infinite",
+    "half_life_interval": [
+     12.0883,
+     "infinite"
+    ],
+    "power": 0.970859,
+    "power_of_halving": 0.426093,
+    "detectable": 0.210284
+   },
+   "break": null
   },
   "weight_of_the_month": {
    "windows": {
@@ -111,12 +404,80 @@
      "clear": true,
      "net": null,
      "details": {}
+    },
+    "after_sample": {
+     "from": "2007-08-01",
+     "to": "2026-10-09",
+     "estimate": 0.0922789,
+     "std_error": 0.0507378,
+     "t": 1.81874,
+     "n": 4796,
+     "freedom": 113.0,
+     "interval": [
+      -0.00824173,
+      0.1928
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    },
+    "until_publication": {
+     "from": "2007-08-01",
+     "to": "2009-03-31",
+     "estimate": 0.0743295,
+     "std_error": 0.102383,
+     "t": 0.725997,
+     "n": 420,
+     "freedom": 22.0,
+     "interval": [
+      -0.137999,
+      0.286658
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    },
+    "after_publication": {
+     "from": "2009-04-01",
+     "to": "2026-10-09",
+     "estimate": 0.0722245,
+     "std_error": 0.0585575,
+     "t": 1.23339,
+     "n": 4376,
+     "freedom": 107.0,
+     "interval": [
+      -0.0438589,
+      0.188308
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
     }
    },
    "verdict": {
-    "reproduction": "reproduced"
+    "reproduction": "reproduced",
+    "after_sample": "inconclusive"
    },
-   "ours_over_published": 1.14515
+   "ours_over_published": 1.14515,
+   "decay": {
+    "kept": 0.359742,
+    "kept_interval": [
+     -0.0315966,
+     0.847039
+    ],
+    "drop": 0.164235,
+    "drop_t": 2.43373,
+    "drop_p": 0.00792544,
+    "half_life_years": 5.18322,
+    "half_life_interval": [
+     0.0,
+     38.922
+    ],
+    "power": 0.998865,
+    "power_of_halving": 0.598356,
+    "detectable": 0.143369
+   },
+   "break": null
   }
  },
  "sources": [
