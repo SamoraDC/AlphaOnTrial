@@ -139,7 +139,7 @@ Sections, in this order. Aim at 80 to 130 lines. Write for a reader who trades b
    - *Why they accept it*: a reward for risk, a constraint, a habit, a need to trade.
    - *What changed*: dated changes of the market, each with a source. Say which are evidence from the data and which are hypotheses.
      If the effect did not reach the later sample, say why the earlier loser may no longer be there.
-9. **What Lean proves**, in words, and what it does not.
+9. **What Lean proves**, in words: the mechanism, why the strategy worked or failed, and what neither of them shows.
 10. **Deviations and limits**: differences from the paper, what was already known, what could overturn the result.
 
 Rules for the text:
@@ -155,7 +155,23 @@ Rules for the text:
 
 ## The proof
 
-The theorem states the mathematical core of the paper's argument, not a side fact.
+A study has two proofs, and the report explains both in words.
+
+**The mechanism**, written with the design: the mathematical core of the paper's argument, not a side fact.
+
+**The outcome**, written after the later data are open: why the strategy worked, or what went wrong and why. A theorem names the condition
+that decides between gain and loss, for example that the gain of a round trip must exceed the spread and two fees, or that waiting orders
+are filled just when the price turns against them. The numbers we measured then show on which side of the condition the market was. Lean
+cannot know a measurement, so the file says where each one comes from, and `prove` compares it with the results:
+
+```lean
+-- measured: delay[Delay, s = 0.1][At mid-prices]
+def gain : ℚ := 1.19
+```
+
+The place is `effect.window.estimate`, `effect.window.net.estimate`, or `table[Column = value][Column]` for a file in `results/`. Arithmetic with
+measured numbers is not a theorem about a market: the general statement comes first, and the report says which of its assumptions the data
+support and which stay a hypothesis. If the outcome is open, the theorem says what would have to be true, not what is.
 
 - Name the objects as the paper does and explain each hypothesis in a comment. The hypotheses must be possible together:
   a theorem about nothing is not a proof. When in doubt, add an example that satisfies them.
@@ -163,7 +179,8 @@ The theorem states the mathematical core of the paper's argument, not a side fac
 - No `sorry`, no new `axiom`, no `native_decide`. `prove` accepts only theorems stated in the study's own file that rest on the three
   standard axioms. It cannot see that a statement is empty or that its hypotheses contradict each other: that is for the second reader.
 - Import the mathlib files that are needed, not `Mathlib`. Start from `papers/momentum/Momentum.lean`. The shared facts in
-  `lean/Common.lean` may be used but do not count as the study's theorem.
+  `lean/Common.lean` may be used but do not count as the study's theorem. Among them are the bias of filled orders and the law that
+  competition closes a gap down to its cost and no further.
 - Say in the report what the theorem does not show: it never shows that its assumptions hold in a market.
 
 ## Rights and safety
