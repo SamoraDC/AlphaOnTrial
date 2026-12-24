@@ -22,7 +22,7 @@ development = ["2020-01-01", "2020-12-31"]
 
 [data]
 sources = [
-  "Binance public archive: five-minute candles of all 935 USDT futures listed since 2020, delisted ones included",
+  "Binance public archive: five-minute candles and funding of all 935 USDT futures listed since 2020, delisted ones included",
 ]
 fidelity = "transfer"
 note = "NYSE and Nasdaq stocks, 2000 to 2002, minute by minute, with bid and ask; here five-minute candles of futures on coins, without bid and ask"
@@ -35,6 +35,7 @@ dollars_a_day = 10000000.0
 
 # Each of the two trades pays the fee of the day (catalogue/fees.csv) and half of a spread. After a crash the article saw spreads of six times the
 # usual width on the NYSE and unchanged ones on Nasdaq; we charge the six. The usual spread is taken as a price step and one basis point.
+# Funding that falls due within the hour is paid or received on top.
 [costs]
 client = "regular"
 wider = 6.0
@@ -83,7 +84,7 @@ label = "Rise per percent of the fall"
 unit = "% per %"
 published = 0.249
 published_t = 5.93
-where = "Figure 2 and page 11, slope for Nasdaq, 0.249 with an error of 0.042"
+where = "Figure 2 and page 12, slope for Nasdaq, 0.249 with an error of 0.042"
 
 [[effect]]
 id = "without_bitcoin"
@@ -93,16 +94,17 @@ published = 2.149
 published_t = 5.91
 where = "Table 2, decrease, 0 to 60 minutes, abnormal return"
 
+# Chosen after 2020 was seen (0.91% after costs, t 4.3) and before any later day was: the days since 2021 decide.
 [[effect]]
-id = "fade"
-label = "Change of the rebound per year"
-unit = "% of the average"
+id = "every_crash"
+label = "The same buyer in every contract of a wave, not only in the first"
+unit = "%"
 
 [proof]
 module = "IntradayCrash"
-theorems = ["IntradayCrash.slope_is_the_share_of_pressure", "IntradayCrash.the_rebound_pays_the_risk", "IntradayCrash.pays_iff_the_fall_is_large"]
+theorems = ["IntradayCrash.slope_is_the_share_of_pressure", "IntradayCrash.the_rebound_pays_the_risk", "IntradayCrash.pays_iff_the_average_fall_is_large"]
 says = [
   "If a move is news that stays plus pressure that passes, the slope of the rebound on the fall is the share of pressure in the variance of the moves.",
   "Buyers who dislike risk take over what others must sell exactly when the price is expected to come back by their cost plus a reward that grows with the amount and the variance and shrinks with the number of buyers.",
-  "Buying a fall pays after costs exactly when the fall is larger than the cost divided by the part that is expected to come back.",
+  "If a fixed part of every fall is expected to come back, the average rebound of any filter is that part of its average fall, and buying pays exactly when the average fall is larger than the cost divided by the part.",
 ]
