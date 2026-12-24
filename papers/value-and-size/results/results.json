@@ -2,7 +2,7 @@
  "slug": "value-and-size",
  "sealed": false,
  "design_sha256": "66668fbb9c55a2d53dc0fcde722e76b26d4aac39ed9f4c9085ea30d3e2a5a7d4",
- "engine_sha256": "c6af1fb7c67cf911dc8b8987ffa643712b8bcdbafd0ae25d236420b7b7592a58",
+ "engine_sha256": "72d2ea12768d4869cda62d922b3477d5288650127d6aa532a32a233bd7648371",
  "openings": [
   {
    "inherited": true,
