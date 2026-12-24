@@ -24,7 +24,7 @@ Lean checks that the statements follow, a reader has to judge whether they say s
   (`fast_enough_iff`). If it is worth no more than the cost, no speed helps (`speed_does_not_help`).
 
 <!-- proofs: written by `python -m paperlab report`, do not edit -->
-**72 theorems** about 14 papers.
+**81 theorems** about 17 papers.
 
 ## Betting against beta
 
@@ -80,6 +80,16 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 - A timer earns more than an investor who always holds the same share of stocks exactly when his skill, the covariance of his share with the return that follows, exceeds the reward for the stocks that he did not hold. (`timing_pays_iff`)
 - Since 2006 the timer of the dividend-price ratio fell short by half a percent a month, and his lower risk made good little more than half of that. (`lower_risk_did_not_make_it_good`)
 
+## What a backtest without delay invents
+
+**The argument of the paper**, [`ExploratoryLatency.lean`](../papers/exploratory-latency/ExploratoryLatency.lean), in the words of [the report](../papers/exploratory-latency/README.md#what-lean-proves):
+
+- In the paper's lottery for a quote, every further rival lowers the chance that our order is filled. (`fillChance_strictAnti`)
+- If larger gains bring more rivals, the orders that are filled earn less on average than the backtest says. (`backtest_too_good`)
+- The strategy earns money exactly when its paper gain covers the cost of a trade and what the backtest invents; if the paper gain does not cover the cost, the strategy cannot earn money. (`pays_iff`)
+
+**What decided the outcome**: the later data are still sealed.
+
 ## The 101 formulas
 
 **The argument of the paper**, [`FormulaicAlphas.lean`](../papers/formulaic-alphas/FormulaicAlphas.lean), in the words of [the report](../papers/formulaic-alphas/README.md#what-lean-proves):
@@ -103,6 +113,16 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 
 - The three weights moved by up to 0.17 after the sample, but their sum, the memory of the model, by less than 0.001. (`the_sum_stayed`)
 - In the model with the later weights, volatility that was above its mean for 22 days is expected to keep more than half of the smallest of these distances ten trading days later. (`half_is_left_after_two_weeks`)
+
+## Market making with queue imbalance
+
+**The argument of the paper**, [`ImbalanceMarketMaking.lean`](../papers/imbalance-market-making/ImbalanceMarketMaking.lean), in the words of [the report](../papers/imbalance-market-making/README.md#what-lean-proves):
+
+- In a book with finitely many states, the paper's equation gives the best value, and no way of quoting, even with a full memory, earns more on average. (`no_rule_earns_more`)
+- If a coin decides who is filled, the profit per fill stays the same; if fills are likelier when the price then goes against the order, it is never higher. (`fills_choose_the_moves`)
+- A session gains exactly when the half-spread earned per fill is more than what the price took back, the fee and the share of the closing cost. (`quoting_gains_iff`)
+
+**What decided the outcome**: the later data are still sealed.
 
 ## Buying an hour's crash
 
@@ -182,6 +202,16 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 - When equal traders compete for a return, however many they are, what they leave is at least their cost. (`what_is_left_covers_the_cost`)
 - If the average return after publication is the rest of such a competition, trading one of these signals costs the competitors at most 0.31% a month. (`their_cost_is_at_most`)
 - Two thirds of what is left lies on the short side, where the stock must also be borrowed. (`most_is_left_where_trading_is_hard`)
+
+## Term structure of realized spreads
+
+**The argument of the paper**, [`RealizedSpreadTerm.lean`](../papers/realized-spread-term/RealizedSpreadTerm.lean), in the words of [the report](../papers/realized-spread-term/README.md#what-lean-proves):
+
+- When some traders know where the price will go and the quotes learn it after a random time, the expected realized spread is the half-spread minus an impact that grows with the horizon. (`expected_realized_spread`)
+- If the informed take more in the end than the half-spread, the passive side has a profit before one moment and a loss after it, and quotes that learn twice as fast halve that time. (`zero_profit_horizon`)
+- After costs a waiting order earns exactly when the half-spread exceeds all costs and either the news is worth no more than the difference or the order is closed in time; otherwise no speed helps. (`waiting_order_earns_iff`)
+
+**What decided the outcome**: the later data are still sealed.
 
 ## Short-term reversal
 
