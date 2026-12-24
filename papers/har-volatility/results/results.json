@@ -2,7 +2,7 @@
  "slug": "har-volatility",
  "sealed": false,
  "design_sha256": "8dbcd1d25e7bead25a60c58744bd93b61254ad42ca6d21d63f9dbe2f0682d650",
- "engine_sha256": "e7f614bc2b50495d132aed2aeff4af37c2787f3f7b80b3ad48aeea6c69cc0f82",
+ "engine_sha256": "7759af5ea3de9692149899aa5ef1633deb4361d3ea8844210b752966a282b8a3",
  "openings": [
   {
    "design_commit": "88469ceb86ea5cc97384aeb794469c1fc05dca20",
