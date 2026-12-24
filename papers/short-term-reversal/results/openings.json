@@ -7,5 +7,92 @@
    "weighted_by_size"
   ],
   "note": "in the old project, under the protocol of commit `875fbf2`"
+ },
+ {
+  "design_commit": "d4e5d92c23ae76ae52db92674e139ed8e300a21b",
+  "design_sha256": "b056ffc658b97c72e90e69d7954d77b8678f75ddb5597754c0538ade3a69e403",
+  "engine_commit": "d4e5d92c23ae76ae52db92674e139ed8e300a21b",
+  "engine_sha256": "e7f614bc2b50495d132aed2aeff4af37c2787f3f7b80b3ad48aeea6c69cc0f82",
+  "opened": "2026-12-24",
+  "sealed": {
+   "reversal": {
+    "in_sample": {
+     "n": 648,
+     "estimate": 2.37683,
+     "std_error": 0.325776,
+     "net": null,
+     "details": {
+      "plain_average": 2.70556
+     }
+    }
+   },
+   "one_day_later": {
+    "in_sample": {
+     "n": 300,
+     "estimate": 2.04819,
+     "std_error": 0.357721,
+     "net": null,
+     "details": {
+      "plain_average": 2.19508
+     }
+    }
+   },
+   "losers_side": {
+    "in_sample": {
+     "n": 648,
+     "estimate": 1.1002,
+     "std_error": 0.211607,
+     "net": null,
+     "details": {
+      "plain_average": 2.46981
+     }
+    }
+   },
+   "winners_side": {
+    "in_sample": {
+     "n": 648,
+     "estimate": 1.27663,
+     "std_error": 0.139973,
+     "net": null,
+     "details": {
+      "plain_average": 0.235741
+     }
+    }
+   },
+   "weighted_by_size": {
+    "in_sample": {
+     "n": 648,
+     "estimate": 0.999634,
+     "std_error": 0.251464,
+     "net": {
+      "estimate": -0.650366,
+      "std_error": 0.251464,
+      "t": -2.58632,
+      "n": 648,
+      "freedom": 29.0,
+      "interval": [
+       -1.16467,
+       -0.136064
+      ],
+      "clear": true
+     },
+     "details": {
+      "plain_average": 1.18616
+     }
+    }
+   },
+   "same_month_last_year": {
+    "in_sample": {
+     "n": 648,
+     "estimate": 1.11918,
+     "std_error": 0.140707,
+     "net": null,
+     "details": {
+      "plain_average": 1.12734
+     }
+    }
+   }
+  },
+  "moved": []
  }
 ]
