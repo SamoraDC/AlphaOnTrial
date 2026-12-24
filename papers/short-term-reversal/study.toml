@@ -98,6 +98,10 @@ theorems = [
 ]
 says = [
   "The measured profit has exactly three parts: a quarter of the squared bid-ask spread (times 1 − 1/n for n stocks), the reversal of true prices, and, against it, the differences between expected returns.",
-  "A profit that is still there when the last day of the past month is left out can only come from true prices that reverse.",
-  "If true prices cannot be predicted, whoever pays the spread does not gain on average, however large the measured profit is.",
+  "In this model, a profit that is still there when the last day of the past month is left out can only come from true prices that reverse.",
+  "If true prices do not reverse, whoever pays the spread does not gain on average, however large the measured profit is.",
 ]
+
+[summary]
+note = "Less than a third of the monthly rebound is left since 1988, only in the smallest companies and mostly on the first day; weighted by size, the bet shows no profit even before costs."
+who_pays = "Hurried sellers of falling stocks, whose loss no longer shows, and those who own or buy stocks that just rose, whose loss still does."
