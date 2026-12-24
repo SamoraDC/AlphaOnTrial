@@ -1,0 +1,91 @@
+# Written before any order book after 2023-06-08 was read. What was known by then is in README.md, "Deviations and limits".
+
+[paper]
+title = "Cross-impact of order flow imbalance in equity markets"
+short = "Cross-impact"
+authors = ["Rama Cont", "Mihai Cucuringu", "Chao Zhang"]
+year = 2023
+journal = "Quantitative Finance"
+journal_short = "QF"
+reference = "23(10), 1373-1393"
+doi = "10.1080/14697688.2023.2236159"
+published = "2023-10"
+sample = ["2017-01", "2019-12"]
+topic = "Market microstructure"
+
+[windows]
+development = ["2023-01-19", "2023-06-08"]      # ten shared days, every 15th
+
+[data]
+sources = [
+  "Bybit public archive: order books of eight USDT perpetuals, about ten a second, ten levels a side",
+]
+fidelity = "transfer"
+note = "the order books of about 100 US stocks from 2017 to 2019 are sold by LOBSTER; eight crypto futures replace them, which leaves the cross part less to work with"
+
+# The contracts are the shared ones (arena.LINEAR), chosen from outside before any result; all eight are used on every day.
+# An order is worth 10,000 dollars, walks through the book 0.1 second after the forecast and pays the taker fee of a regular client
+# on that day (catalogue/fees.csv, with a source for every line). The paper ignores trading costs (p. 1386).
+[costs]
+order_dollars = 10_000
+delay_seconds = 0.1
+client = "regular"
+
+[figure]
+block_years = 0.5
+
+# The published numbers are differences between printed averages. The standard deviations beside them are across stocks and
+# windows and not errors of the averages, so no published t is given.
+
+# The main effect is the paper's comparison with one thing changed: both models are estimated by LASSO. The claim is that other assets
+# improve the forecast, so "no effect" is zero. Predictors that know nothing do not give zero but about -2 points: with random numbers for
+# eight assets LASSO scores -12.8% with all of them and -10.5% with one (results/noise.csv). A result below zero therefore means that the
+# others add nothing, not that they point the wrong way; "Others added, against the others' flow from 12 hours away" asks what they know.
+[[effect]]
+id = "others_same_method"
+label = "Gain of a next-minute forecast from others' flow, LASSO for both models"
+unit = "points of R²"
+published = 27               # -0.10 against -0.37, but there the model without other assets is estimated by least squares
+where = "Table 8, p. 1384: FCI[1] minus FPI[1], the latter by least squares"
+main = true
+
+[[effect]]
+id = "as_published"
+label = "The same as published: LASSO with all assets, least squares with own flow"
+unit = "points of R²"
+published = 27
+where = "Table 8, p. 1384: FCI[1] minus FPI[1]"
+
+[[effect]]
+id = "ten_levels"
+label = "What ten levels of the book explain of the same minute beyond the best level"
+unit = "points of R²"
+published = 19.19            # 83.83 - 64.64
+where = "Table 5, p. 1381: PI[I] minus PI[1]"
+
+# Who pays: the authors suspect traders who notice the flow of another asset late. Then a quote hit in the direction of a strong
+# forecast loses more in the next minute than the half-spread it earned.
+[[effect]]
+id = "slow_quotes"
+label = "Loss of the quotes hit by a strong forecast, one minute later, net of the half-spread"
+unit = "basis points"
+
+[[effect]]
+id = "taker"
+label = "Profit of an order at the market 0.1 second after a strong forecast, held for a minute"
+unit = "basis points per round trip"
+tradable = true
+
+[[effect]]
+id = "fade"
+label = "Change of the share of the same minute that ten levels explain"
+unit = "% per year"
+
+[proof]
+module = "IntegratedCrossOfi"
+theorems = ["IntegratedCrossOfi.gain_without_information", "IntegratedCrossOfi.cross_term_is_measurement_error", "IntegratedCrossOfi.trading_needs_skill"]
+says = [
+  "Of two forecasts that know nothing, the smaller one has the higher out-of-sample R², by exactly the difference in size.",
+  "If a price moves only with its own flow, other assets appear in the regression exactly as far as that flow is measured with an error.",
+  "Orders at the market can earn money only if the move that can be known is large enough for their cost and their number.",
+]
