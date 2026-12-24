@@ -134,6 +134,10 @@ US market in Figure 1, this takes more than 3000 months for 25 assets and 6000 f
 When they are estimated too, two facts about normal returns are assumed: averages and covariances are estimated independently, and the size and spread
 of the estimated inverse. The formula allows cash. Not proved: the case of known averages, that markets are like this, Table 3.
 
+**Why it cannot be told.** [`NaiveDiversificationOutcome.lean`](NaiveDiversificationOutcome.lean): the error of an average falls with the root of the number of months. An
+effect with the lead and the variation of the paper's 377 months is therefore expected to reach a t-value of two only after more than
+1700 months, 141 years. The question was too fine for the data, then and now.
+
 ## Deviations and limits
 
 - **What could overturn this.** Single months, and the edition of the library: the months of the paper come from the authors' files, all others from
