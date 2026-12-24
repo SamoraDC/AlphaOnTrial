@@ -1,0 +1,7 @@
+Bet,Held constant,In sample %,In sample t,After the sample %,After the sample t
+As in the paper,market,0.848544,3.15441,,
+As in the paper,"and size, value, momentum",0.465927,2.51595,,
+As in the paper,"and profitability, investment",0.196909,0.997034,,
+Weighted by size,market,0.27384,1.61719,,
+Weighted by size,"and size, value, momentum",0.0995758,0.873295,,
+Weighted by size,"and profitability, investment",-0.118206,-1.03558,,
