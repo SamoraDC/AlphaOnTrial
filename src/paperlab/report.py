@@ -12,7 +12,7 @@ from typing import Any, Dict, List, Optional
 
 import pandas as pd
 
-from paperlab import decay
+from paperlab import catalogue, decay
 from paperlab.study import PAPERS, ROOT, Study
 
 START, END = "<!-- results: written by `python -m paperlab report`, do not edit -->", "<!-- /results -->"
@@ -158,6 +158,7 @@ def studies() -> List[Study]:
 def scoreboard(found: List[Study]) -> str:
     """One table per topic and the totals."""
     rows: Dict[str, List[str]] = {}
+    payers: Dict[str, List[str]] = {}
     totals: Counter = Counter()
     for study in found:
         file = study.path / "results" / "results.json"
@@ -176,11 +177,16 @@ def scoreboard(found: List[Study]) -> str:
             f"{number(design['published'])} | {number((windows.get('in_sample') or {}).get('estimate'))} | "
             f"{with_t(windows['after_sample'])} | {percent(main['decay']['kept'])} | "
             f"{with_t(windows['after_sample']['net']) or 'n/a'} | {verdict['after_sample']} |")
+        if "who_pays" in study.design.get("summary", {}):
+            payers.setdefault(paper["topic"], []).append(
+                f"- **{paper.get('short', paper['title'])}**: {study.design['summary']['who_pays']}")
     parts = [_totals_text(totals), ""]
     for topic in sorted(rows):
         parts += [f"### {topic}", "",
                   "| Study | Paper | Unit | Published | Ours, in sample | After the sample (t) | Left | After costs (t) | Verdict |",
                   "| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |", *rows[topic], ""]
+        if topic in payers:
+            parts += ["Who pays:", "", *payers[topic], ""]
     return "\n".join(parts).rstrip()
 
 
@@ -254,9 +260,9 @@ def write_study(study: Study) -> List[str]:
 
 
 def write_all() -> List[str]:
-    """Refresh every report and the front page; the names of the files that changed."""
+    """Refresh every report, the catalogue and the front page; the names of the files that changed."""
     found = studies()
-    changed = [name for study in found for name in write_study(study)]
+    changed = [name for study in found for name in write_study(study)] + catalogue.write(found)
     if insert(ROOT / "README.md", scoreboard(found)):
         changed.append("README.md")
     return changed
