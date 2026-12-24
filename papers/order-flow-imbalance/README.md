@@ -4,28 +4,34 @@ Cont, Kukanov and Stoikov (2014), [The Price Impact of Order Book Events](https:
 *Journal of Financial Econometrics* 12(1), 47–88. We read the [open working paper](https://arxiv.org/abs/1011.6402) (third
 version, April 2011); tables and pages below are those of that version. We searched and found no code by the authors.
 
-> **Resumo.** TODO after opening
+> **Resumo.** O preço se move quando o equilíbrio entre ordens de compra e de venda no livro muda, mesmo sem negócio. No artigo esse
+> fluxo explicava 65% das variações de preço em dez segundos em ações dos EUA. Em futuros de criptomoedas explica 67,7% de 2023 a 2024 na
+> Binance e 62,2% até dezembro de 2026 na Bybit: a lei continua valendo, sem sinal de desgaste. Mas ela explica o mesmo intervalo, não o
+> próximo. Quem segue o fluxo com ordens a mercado ganha 0,41 ponto-base antes de pagar 10 em taxas. Quem espera com ordens no livro perde
+> 0,62 ponto-base por negócio, porque é atendido justamente quando o preço vira contra ele.
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
 | --- | --- | --- |
-| **not testable** | **sealed** | **sealed** |
+| **not testable** | **present** | **not a strategy** |
 
-| Estimate (t) | Published |
-| --- | ---: |
-|  | 2010-04 to 2010-04 |
-| **Price changes explained by order flow imbalance**, R² in % | 65.0 (56.9)\* |
-| Explained beyond what trades alone explain, points of R² | 33.0 (28.8)\* |
-| Fall of the impact with depth (1 = half the impact at twice the depth), exponent | 0.98 (40.8)\* |
-| Part of the move still there a minute later, % |  |
-| Loss of a filled resting order in ten seconds, net of the half-spread it earned, basis points |  |
-| Price changes explained on Bybit, ten quotes a second, R² in % | 65.0 (56.9)\* |
+| Estimate (t) | Published | Ours, all other days |
+| --- | ---: | ---: |
+|  | 2010-04 to 2010-04 | 2023-06 to 2024-03 |
+| **Price changes explained by order flow imbalance**, R² in % | 65.0 (56.9)\* | 67.7 (68.1)\* |
+| Explained beyond what trades alone explain, points of R² | 33.0 (28.8)\* | 26.1 (25.8)\* |
+| Fall of the impact with depth (1 = half the impact at twice the depth), exponent | 0.98 (40.8)\* | 1.15 (27.9)\* |
+| Part of the move still there a minute later, % |  | 107 (77.5)\* |
+| Loss of a filled resting order in ten seconds, net of the half-spread it earned, basis points |  | 0.62 (8.4)\* |
+| Price changes explained on Bybit, ten quotes a second, R² in % (data 2023-07 to 2026-12) | 65.0 (56.9)\* | 62.2 (27.9)\* |
 
 \* the 95% interval excludes “no effect”.
 
+- Size against the published number: 104% (95% interval 100% to 108%). Another market or period is used, so a difference may come from the market and not from time.
+
 ![Price changes explained by order flow imbalance over time](results/effect.svg)
 
-Data: 67 public files, addresses and hashes in `results/results.json`. The later data are still sealed.
+Data: 942 public files, addresses and hashes in `results/results.json`. The design was public in commit `88469ce` before the later data were opened on 2026-12-24. The shared statistics or data readers were corrected after the opening, and all numbers were computed again.
 <!-- /results -->
 
 ## The claim
@@ -69,7 +75,49 @@ every quote. The table shows averages over half-hour regressions, as in Tables 2
 The later data are every eighth day of the same contracts from 10 June 2023 to 24 March 2024, when Binance's files end, and every
 48th day of five of them on Bybit until December 2026. Bybit sends about ten books per second: compare "ten quotes a second".
 
-TODO after opening
+*Present*: the relation is there, ten and more years later and in another market. On Binance the order flow explained 67.7% of the price changes over
+ten seconds, with a 95% interval from 65.0% to 70.4%. On Bybit it was 62.2% (55.1% to 69.2%), about as much as on Binance with ten quotes a
+second (61.2%). Nor does it fade: half-years on Bybit run from 57% to 68%, in no order.
+
+<!-- table calendar -->
+| Half-year | Binance days | Binance % | Bybit days | Bybit % |
+| --- | ---: | ---: | ---: | ---: |
+| 2023, first half | 6 | 62.9 | 1 | 61.7 |
+| 2023, second half | 23 | 63.3 | 4 | 58.9 |
+| 2024, first half | 11 | 63.9 | 4 | 59.6 |
+| 2024, second half |  |  | 4 | 67.2 |
+| 2025, first half |  |  | 4 | 67.9 |
+| 2025, second half |  |  | 3 | 65.7 |
+| 2026, first half |  |  | 4 | 59.8 |
+| 2026, second half |  |  | 4 | 57.1 |
+<!-- /table -->
+
+The other findings hold as well. Order flow explains 26 points more than trades alone. Twice the depth cuts the impact by a little more than half: the exponent is
+1.15 (1.04 to 1.27), but only because of Bitcoin (2.08) and Ethereum and Solana; for the seven contracts with coarser prices it is close to 1
+([table](results/contracts.csv)). And the move stays: a minute later 107% of it is there (103% to 111%), so the price is not pushed away for a moment
+and then comes back. What the flow does to the price is lasting.
+
+**It explains, it does not forecast.** All these numbers relate the flow of ten seconds to the price change of the same ten seconds. Nobody knows that flow
+before they are over.
+
+## Can it be traded?
+
+The paper proposes no trade, so there is no verdict. The table shows both ways to use the law in the later days on Binance, in basis points of the value traded:
+
+<!-- table sides -->
+| Who | Share of value % | Half-spread earned | Price moves against it | Result | t |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Resting order, any trade | 100 | 2.31 | 2.93 | −0.62 | −8.40 |
+| … hit by a trade with the last imbalance | 56.0 | 2.43 | 3.20 | −0.77 | −4.89 |
+| … hit by a trade against it | 44.0 | 2.16 | 2.60 | −0.44 | −3.68 |
+| Follower of a strong imbalance, one minute |  |  |  | 0.41 | 4.32 |
+| Fee of a market order |  |  |  | −5.00 |  |
+| Fee of a resting order |  |  |  | −2.00 |  |
+<!-- /table -->
+
+Whoever follows a strong imbalance at the end of the ten seconds is right on average: the price goes on by 0.41 basis points in the next minute (t = 4.3). But two
+market orders cost 10 in fees alone. Whoever waits with a resting order earns the half-spread of 2.31 when somebody trades with him, and ten seconds
+later the price has moved 2.93 against him. That is a loss of 0.62 before a fee of 2, in every one of the ten contracts (0.41 to 0.83).
 
 ## Who pays
 
@@ -78,7 +126,16 @@ resting order, a standing offer that others can accept before it is withdrawn. S
 'picked off' only by lowering the number of submitted orders" (p. 15). The book then becomes thinner, and the next order moves the
 price more. The other payer is whoever must sell a large block of shares in a given time (p. 2).
 
-**In the data, why they accept it, what changed.** TODO after opening
+**In the data** it is indeed the owner of the resting order. His loss of 0.62 basis points (t = 8.4) is the gain of those who trade against him, before fees. It is
+larger when the trade goes with the flow of the last seconds (0.77) than when it goes against it (0.44). The gain does not stay with the other side either: a
+market order pays 5 to the exchange. *Evidence.*
+
+**Why they accept it.** For somebody who has to trade anyway, waiting is the cheaper way: 0.62 and a fee of 2 make 2.62 basis points, against 4.38 for a
+market order (a fee of 5 less the same 0.62). That leaves out the times when the price runs away and the order is never filled. Professional dealers pay less or receive a
+rebate, and may hedge elsewhere; our data show no names. *Hypothesis.*
+
+**What changed.** Nothing that we can see. The law held in US stocks in 2010, in crypto futures in 2023 and 2026, at different prices, speeds and fees. The paper derives it from
+how a book works, not from a mistake of anybody that could be learned from. *That may be why it lasts (hypothesis).*
 
 ## What Lean proves
 
@@ -92,6 +149,10 @@ one holds the same number of shares *D*, and orders arrive only at the best pric
 
 So such a book must show a slope that falls with depth and, once prices move by several ticks, a good fit. Real books are not like that,
 as the unexplained part shows. Nor does the theorem say that orders *cause* prices: here the two are tied by arithmetic.
+
+**Why the law pays nobody.** [`OrderFlowImbalanceOutcome.lean`](OrderFlowImbalanceOutcome.lean): the flow of now forecasts the next price change only as far as the flow
+repeats itself. Where it does not, even an exact law forecasts nothing. The measured gain of the follower is less than a twentieth of his two fees. The resting
+order would have needed a rebate of 0.62 basis points to come out even. The theorem assumes that the rest of the price change cannot be foreseen from the flow.
 
 ## Deviations and limits
 
