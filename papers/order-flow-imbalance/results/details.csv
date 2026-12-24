@@ -1,0 +1,9 @@
+Average,Paper,BAC and CVX 2011,Binance development
+Constant c,0.45,0.58973,0.414958
+t of the slope,11.47,11.1828,13.7594
+R² with a curved line %,68,62.5909,72.2393
+"R² for Bank of America, one quote a second %",79,56.0862,
+"Trades significant beside order flow, % of half-hours",31,,76.6935
+"Curve significant, % of half-hours",9,52.0065,52.8226
+"… and flatter for large imbalances, % of half-hours",,34.9896,49.7581
+Part of the move still there a minute later %,,108.457,108.347
