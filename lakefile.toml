@@ -1,7 +1,7 @@
 # Written by `python -m paperlab proofs --write` from the [proof] tables of the studies.
 name = "papers"
 version = "0.1.0"
-defaultTargets = ["Common", "BettingAgainstBeta", "BitcoinMomentum", "CurrencyCarry", "EquityPremium", "Har", "MarketMaking", "Momentum", "OrderFlowImbalance", "PublicationDecay", "ValueAndSize"]
+defaultTargets = ["Common", "BettingAgainstBeta", "BitcoinMomentum", "CurrencyCarry", "EquityPremium", "Har", "MarketMaking", "Momentum", "NaiveDiversification", "OrderFlowImbalance", "PublicationDecay", "ShortTermReversal", "ValueAndSize"]
 
 [[require]]
 name = "mathlib"
@@ -41,12 +41,20 @@ name = "Momentum"
 srcDir = "papers/momentum"
 
 [[lean_lib]]
+name = "NaiveDiversification"
+srcDir = "papers/naive-diversification"
+
+[[lean_lib]]
 name = "OrderFlowImbalance"
 srcDir = "papers/order-flow-imbalance"
 
 [[lean_lib]]
 name = "PublicationDecay"
 srcDir = "papers/publication-decay"
+
+[[lean_lib]]
+name = "ShortTermReversal"
+srcDir = "papers/short-term-reversal"
 
 [[lean_lib]]
 name = "ValueAndSize"
