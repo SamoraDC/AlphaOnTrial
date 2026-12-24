@@ -20,10 +20,10 @@ def random_market(seed: int, size: int = 900) -> arena.Market:
     sold, bought = rng.random(size) < 0.3, rng.random(size) < 0.3
     table = pd.DataFrame({
         "bid": bid, "ask": ask, "bid_size": rng.integers(1, 9, size), "ask_size": rng.integers(1, 9, size), "updates": updates,
-        "last": np.where(updates > 0, 40, -1), "sell": np.where(sold, rng.integers(1, 9, size), 0), "sell_low": np.where(sold, (bid - rng.choice([0, 0.1], size)).round(1), np.nan),
+        "last": np.where(updates > 0, 40, -1), "bid_10k": rng.random(size) * 5, "ask_10k": rng.random(size) * 5, "sell": np.where(sold, rng.integers(1, 9, size), 0), "sell_low": np.where(sold, (bid - rng.choice([0, 0.1], size)).round(1), np.nan),
         "buy": np.where(bought, rng.integers(1, 9, size), 0), "buy_high": np.where(bought, (ask + rng.choice([0, 0.1], size)).round(1), np.nan)})
     good = arena.usable(bid, ask, updates)
-    return arena.Market("X", pd.Timestamp("2023-02-03"), bid, ask, table["bid_size"].to_numpy(float),
+    return arena.Market("X", pd.Timestamp("2023-02-03"), "linear", bid, ask, table["bid_size"].to_numpy(float),
                         table["ask_size"].to_numpy(float), (bid + ask) / 2, good, table)
 
 
@@ -36,14 +36,16 @@ def test_a_book_is_good_only_when_it_is_known_fresh_and_not_crossed():
     assert not m.good[:5].any() and not m.good[455:470].any()
 
 
-@pytest.mark.parametrize("seconds, after", [(0.1, 0.0), (3.0, 0.0), (3.0, 0.5), (-2.0, 0.0), (500.0, 0.0)])
-def test_moves(seconds, after):
+@pytest.mark.parametrize("seconds", [0.1, 3.0, -2.0, 500.0])
+def test_moves(seconds):
     m = random_market(2)
-    got, n, first = arena.moved(m, seconds, after), round(abs(seconds) * 10), round(after * 10)
+    got, n = arena.moved(m, seconds), round(abs(seconds) * 10)
     for k in range(len(m.mid)):
-        start, end = (k - n, k) if seconds < 0 else (k + first, k + first + n)
-        known = 0 <= start and end < len(m.mid) and m.good[start] and m.good[end] and m.good[k]
+        start, end = (k - n, k) if seconds < 0 else (k, k + n)
+        known = 0 <= start and end < len(m.mid) and m.good[start] and m.good[end]
         assert np.isclose(got[k], (m.mid[end] / m.mid[start] - 1) * 1e4 if known else np.nan, equal_nan=True)
+    some = np.array([3, 700, 200])
+    assert np.array_equal(arena.moved(m, seconds, some), got[some], equal_nan=True)
 
 
 def test_steps_refuses_times_between_two_rows():
@@ -80,10 +82,17 @@ def test_events_keep_their_distance():
     assert np.array_equal(arena.events(signal, 1.2, 3.0), expected)
 
 
+def test_a_signal_of_zero_is_no_event():
+    signal = np.where(np.random.default_rng(0).random(500) < 0.05, 2.0, 0.0)
+    signal[:20] = np.nan
+    assert arena.level(signal, 0.5) == 2.0 and np.isnan(arena.level(signal * 0, 0.9))
+    assert np.array_equal(arena.events(signal, 0.0, 0.1), np.flatnonzero(np.nan_to_num(signal)))
+
+
 def test_correlation_adds_up_over_days():
     markets, rng = [random_market(s) for s in (4, 5)], np.random.default_rng(1)
     signals = [rng.normal(size=900) for _ in markets]
-    sums = sum(arena.skill(x, m, (0.5, 2)) for x, m in zip(signals, markets))
+    sums = sum(arena.skill(x, m, (0.5, 2), every=0.1) for x, m in zip(signals, markets))
     for h in (0.5, 2):
         pairs = np.concatenate([np.stack([x, arena.moved(m, h)]) for x, m in zip(signals, markets)], axis=1)
         pairs = pairs[:, np.isfinite(pairs).all(axis=0)]
@@ -91,36 +100,41 @@ def test_correlation_adds_up_over_days():
         assert sums.loc[h, "hits"] == (np.sign(pairs[0]) == np.sign(pairs[1])).sum() and sums.loc[h, "moves"] == (pairs[1] != 0).sum()
 
 
-@pytest.mark.parametrize("seed, delay", [(6, 0.0), (6, 0.1), (7, 0.5), (8, 2.0)])
-def test_trading_at_the_market_step_by_step(seed, delay):
+@pytest.mark.parametrize("seed, delay, order", [(6, 0.0, "touch"), (6, 0.1, "10k"), (7, 0.5, "10k"), (8, 2.0, "touch")])
+def test_trading_at_the_market_against_a_cash_account(seed, delay, order):
+    """Every trade is booked in coins and cash; the sum of the round trips must be the profit of ``take``."""
     m, rng = random_market(seed), np.random.default_rng(seed)
     wanted = np.where(rng.random(900) < 0.1, rng.choice([-1, 0, 1], 900), np.nan)
-    got, d, last_good = arena.take(wanted, m, delay), round(delay * 10), np.flatnonzero(m.good)[-1]
+    got, d, last_good = arena.take(wanted, m, delay, order), round(delay * 10), np.flatnonzero(m.good)[-1]
     held = gross = paid = turnover = 0.0
-    order, busy, mid = 0.0, 0, None
+    wish, busy, entry, waited = 0.0, 0, None, []
     for k in range(900):
-        if m.good[k]:
-            gross += held * ((m.mid[k] / mid - 1) * 1e4 if mid else 0.0)
-            mid = m.mid[k]
         if k >= d and np.isfinite(wanted[k - d]):
-            order = wanted[k - d]
+            wish = wanted[k - d]
         if m.good[k]:
-            goal = order if k < last_good else 0.0
-            paid += abs(goal - held) * (m.ask[k] - m.bid[k]) / 2 / m.mid[k] * 1e4
-            turnover += abs(goal - held)
-            held = goal
+            goal = wish if k < last_good else 0.0
+            if goal != held:
+                if held:
+                    gross += held * (m.mid[k] / entry - 1) * 1e4
+                buys = goal > held
+                price = (m.ask[k] * (1 + m.table["ask_10k"][k] / 1e4) if buys else m.bid[k] * (1 - m.table["bid_10k"][k] / 1e4)) if order == "10k" \
+                    else m.ask[k] if buys else m.bid[k]
+                paid += abs(goal - held) * abs(price / m.mid[k] - 1) * 1e4
+                turnover += abs(goal - held)
+                waited.append((m.ask_size[k] if buys else m.bid_size[k]) * m.mid[k])
+                held, entry = goal, m.mid[k]
         busy += held != 0
-    assert np.allclose((got.gross, got.spread, got.turnover, got.held), (gross, paid, turnover, busy / 900)) and turnover > 10
-    assert np.isclose(got.net(got.break_even()), 0.0)
+    assert np.allclose((got.gross, got.crossing, got.turnover, got.held, got.room), (gross, paid, turnover, busy / 900, np.median(waited)))
+    assert turnover > 10 and np.isclose(got.net(got.break_even()), 0.0)
 
 
-def test_buying_and_selling_can_cost_more_than_half_the_spread():
+def test_a_book_that_is_too_thin_gives_no_result():
     m = random_market(9)
-    m = m._replace(good=np.ones(900, bool))
+    m = m._replace(good=np.ones(900, bool), table=m.table.assign(ask_10k=np.nan))
     wanted = np.full(900, np.nan)
     wanted[[100, 200]] = 1.0, 0.0
-    done = arena.take(wanted, m, 0.1, cost=(np.full(900, 3.0), np.full(900, 5.0)))
-    assert done.spread == 8.0 and done.turnover == 2.0 and done.held == 0.1111111111111111
+    assert np.isnan(arena.take(wanted, m, 0.1).crossing) and np.isfinite(arena.take(wanted, m, 0.1, "touch").crossing)
+    assert arena.take(np.full(900, np.nan), m, 0.1).turnover == 0.0
 
 
 def test_holding_after_events():
@@ -144,29 +158,46 @@ def test_resting_orders_one_by_one(delay):
             continue
         assert row["known"] and row["refused"] == (m.ask[a] <= price if s > 0 else m.bid[a] >= price)
         best, waiting = (m.bid[a], m.bid_size[a]) if s > 0 else (m.ask[a], m.ask_size[a])
-        behind, ahead = s * (best - price) > 0, waiting if best == price else 0.0
-        fill, traded = {name: -1 for name in arena.FILLS}, 0.0
+        unseen = s * (best - price) > 0
+        queue = math.nan if unseen else waiting if best == price else 0.0
+        back = middle = math.inf if unseen else queue
+        fill = {name: -1 for name in arena.FILLS}
         for j in range(a + 1, a + 1 + n):
             reach = m.table["sell_low" if s > 0 else "buy_high"][j]
             amount, other = m.table["sell" if s > 0 else "buy"][j], m.ask[j] if s > 0 else m.bid[j]
             touched, through = s * (reach - price) <= 0, s * (reach - price) < 0 or s * (other - price) <= 0
-            traded += amount if touched else 0.0
-            for name, now in (("front", touched or through), ("back", (traded > ahead and not behind) or through), ("through", through)):
+            sold = amount if touched else 0.0
+            for name, now in (("front", touched or through), ("back", (touched and sold > back) or through),
+                              ("middle", (touched and sold > middle) or through), ("through", through)):
                 if now and fill[name] < 0 and not row["refused"]:
                     fill[name] = j
+            best, shown = (m.bid[j], m.bid_size[j]) if s > 0 else (m.ask[j], m.ask_size[j])
+            back, middle = max(back - sold, 0.0), max(middle - sold, 0.0)
+            if s * (best - price) > 0:  # a better price hides the queue
+                queue = max(queue - sold, 0.0) if queue == queue else queue
+                continue
+            left = shown if best == price else 0.0
+            if queue == queue and math.isfinite(middle):  # cancellations come evenly from the whole queue
+                middle *= min(1.0, left / max(queue - sold, 1e-12))
+            back, middle, queue = min(back, left), min(middle, left), left
         for name, step in fill.items():
             seen[name] += step >= 0
             assert row[name] == step, (i, name)
             later = step >= 0 and step + 10 < 900 and m.good[step + 10]
             assert np.isclose(row[f"{name}_1"], s * (m.mid[step + 10] - price) / price * 1e4 if later else np.nan, equal_nan=True)
-    assert seen["front"] > seen["back"] > 20 and seen["back"] >= seen["through"] > 20
+    assert seen["front"] > seen["middle"] >= seen["back"] >= seen["through"] > 20
+    table = arena.made(got, 1)
+    sent = got[got["known"]]
+    assert np.isclose(table.loc["back", "filled"], (sent["back"] >= 0).mean())
+    assert np.isclose(table.loc["back", "per_order"], np.nansum(sent["back_1"]) / (len(sent) - (sent["back_1"].isna() & (sent["back"] >= 0)).sum()))
 
 
 def test_half_of_the_move():
     gross = pd.Series([1.0, 2.0, 4.0, 3.0], index=[0.1, 1.0, 5.0, 10.0])
-    assert np.isclose(arena.half_time(gross), 1.0)
-    assert np.isclose(arena.half_time(gross + [0, 0.5, 2, 0]), 1.0 + 4.0 * 0.5 / 3.5)
-    assert arena.half_time(pd.Series([3.0, 4.0], index=[0.1, 1.0])) == 0.1 and np.isnan(arena.half_time(-gross))
+    assert np.isclose(arena.half_time(gross, 5.0), 1.0) and np.isclose(arena.half_time(gross, 10.0), 0.1 + 0.9 * 0.5)
+    assert np.isclose(arena.half_time(gross + [0, 0.5, 2, 0], 5.0), 1.0 + 4.0 * 0.5 / 3.5)
+    assert arena.half_time(pd.Series([3.0, 4.0], index=[0.1, 1.0]), 1.0) == 0.1
+    assert np.isnan(arena.half_time(-gross, 5.0)) and np.isnan(arena.half_time(gross[:2], 5.0))
 
 
 def test_nothing_looks_ahead():
@@ -175,7 +206,7 @@ def test_nothing_looks_ahead():
     other = random_market(13)
     mixed = pd.concat([m.table[:cut], other.table[cut:]])
     bid, ask = mixed["bid"].to_numpy(), mixed["ask"].to_numpy()
-    changed = arena.Market("X", m.day, bid, ask, mixed["bid_size"].to_numpy(float), mixed["ask_size"].to_numpy(float),
+    changed = arena.Market("X", m.day, "linear", bid, ask, mixed["bid_size"].to_numpy(float), mixed["ask_size"].to_numpy(float),
                            (bid + ask) / 2, arena.usable(bid, ask, mixed["updates"].to_numpy()), mixed)
     results = []
     for x in (m, changed):
@@ -192,26 +223,3 @@ def test_reserved_days_are_refused():
     assert not set(arena.CALENDAR) & set(arena.RESERVE) and len(arena.CALENDAR) == 96
     with pytest.raises(RuntimeError, match="final test"):
         arena.market("BTCUSDT", arena.RESERVE[3])
-
-
-def test_tables_treat_the_days_as_observations():
-    rng, rows = np.random.default_rng(4), []
-    for day in pd.date_range("2023-07-03", periods=60, freq="15D"):
-        for k, contract in enumerate("AB"):
-            years = (day - pd.Timestamp("2023-07-03")).days / 365.25
-            row = {"contract": contract, "day": day} | {f"corr_{h}": 0.1 for h in arena.HORIZONS} | {f"gross_{h}": h for h in arena.HORIZONS}
-            for d in arena.DELAYS:
-                row |= {f"take_{d}": 10.0 - 2.0 * years + k + rng.normal(0, 0.1), f"cross_{d}": 1.0, f"trips_{d}": 5.0}
-            rows.append(row)
-    frame = pd.DataFrame(rows)
-    delays = arena.delay_table(frame, {"a": 2.0})
-    left = frame.groupby("day")["take_0.1"].mean() - 1.0
-    assert np.isclose(delays["Before fees"][1], left.mean()) and np.isclose(delays["After fee of a"][1], left.mean() - 4.0)
-    assert arena.horizon_table(frame)["Share of the largest %"].iloc[-1] == 100.0
-    contracts = arena.contract_table(frame, {"Kept": "take_0.1"})
-    assert contracts["Kept"][1] > contracts["Kept"][0] and list(contracts["Days above zero %"]) == [100.0, 100.0]
-    halves = arena.calendar_table(frame, {"Kept": "take_0.1"})
-    assert halves["Days"].sum() == 60 and halves["Kept"].is_monotonic_decreasing
-    kept = arena.by_day(frame, "take_0.1")
-    lost = arena.fade(kept.index, kept.to_numpy())
-    assert np.isclose(lost.estimate, -200.0 / kept.mean(), rtol=0.02) and lost.t < -20
