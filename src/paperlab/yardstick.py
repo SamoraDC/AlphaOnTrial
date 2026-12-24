@@ -93,8 +93,9 @@ def rule(signal: Callable[[Market], np.ndarray], m: Market, threshold: float, se
 
 
 def by_day(frame: pd.DataFrame, column: str) -> pd.Series:
-    """One value per day, the average over the contracts; days on which one of them has no value are left out."""
-    return frame.pivot(index="day", columns="contract", values=column).dropna(axis=1, how="all").dropna().mean(axis=1)
+    """One value per day, the average over the contracts that have one; a day counts when at least half of all contracts do."""
+    wide = frame.pivot(index="day", columns="contract", values=column).dropna(axis=1, how="all")
+    return wide[2 * wide.notna().sum(axis=1) >= max(wide.shape[1], 1)].mean(axis=1)
 
 
 def tested(frame: pd.DataFrame, column: str) -> Tuple[float, float]:
