@@ -1,0 +1,98 @@
+# Written before any order book after 2023-06-08 was read. What was known by then is in README.md, "Deviations and limits".
+
+[paper]
+title = "The High-Frequency Trading Arms Race: Frequent Batch Auctions as a Market Design Response"
+short = "Mechanical arbitrage"
+authors = ["Eric Budish", "Peter Cramton", "John Shim"]
+year = 2015
+journal = "The Quarterly Journal of Economics"
+journal_short = "QJE"
+reference = "130(4), 1547-1621"
+doi = "10.1093/qje/qjv027"
+published = "2015-11"
+sample = ["2005-01", "2011-12"]
+topic = "Market microstructure"
+
+[windows]
+development = ["2023-01-19", "2023-06-08"]      # ten shared days, every 15th
+
+[data]
+sources = [
+  "Bybit public archive: order books and trades of the Bitcoin perpetuals in USDT and in coins, and of two spot pairs, every 0.1 s",
+  "Binance public archive: best quotes of two Bitcoin perpetuals in milliseconds, on two development days",
+]
+fidelity = "transfer"
+note = "the feeds of the S&P 500 future and fund from 2005 to 2011 are not public; two Bitcoin contracts on one exchange replace them"
+
+# The main pair is the USDT perpetual against the inverse perpetual on Bitcoin, the only two contracts of the shared list on the same coin
+# that exist on all days. BTC and ETH spot against their USDT perpetuals, from 2025-05-08, are in the tables only: in an average they would
+# change what the trend over the years means. The price steps of both legs are measured on each day.
+[method]
+cut_bp = 0.41                # the paper asks for 0.05 index points; the S&P 500 stood at 1,224 on average in 2005-2011 (Shiller's file)
+average_correlation = 0.99   # the usual distance is averaged over the time in which averaged returns reach it (appendix, p. 6)
+hold = 5.0                   # seconds, for the shared yardstick; gaps of the development days closed after 2 to 16 seconds
+exact_days = ["2023-05-19", "2023-06-03"]   # the development days with best quotes of both Binance contracts
+shortest_ms = 4              # the paper drops shorter gaps
+
+# Both legs are orders of 10,000 dollars at the market, through the book, 0.1 second late, in and out: four taker fees of a regular client on
+# that day (catalogue/fees.csv, a source for every line). The paper takes off half of both spreads on the way in and no fee (p. 1567).
+[costs]
+order_dollars = 10_000
+delay_seconds = 0.1
+client = "regular"
+
+[figure]
+block_years = 0.5
+
+# The paper's profit is what the gap promises when it opens, above zero by construction. Ours is what it kept: the promise when the distance came
+# back within the length of its average, and otherwise the loss or gain at the mid-prices at that moment. If distances wandered without a way
+# back, the result would be minus half of both spreads or less.
+[[effect]]
+id = "gap_profit"
+label = "Profit per gap between two contracts on the same asset, per dollar in each leg, before fees"
+unit = "basis points"
+published = 0.74             # 0.09 index points at an average index of 1,224
+where = "Table I, p. 1569: per arb profits (index points), mean"
+main = true
+
+[[effect]]
+id = "follows_volatility"
+label = "Correlation of the number of gaps in a day with the distance that the price travelled"
+unit = "correlation"
+published = 0.93             # the square root of the printed R² of 0.87
+where = "p. 1574 and Figure VI, Panel B, p. 1573"
+
+[[effect]]
+id = "breakdown"
+label = "Correlation of the two returns over a minute minus that over 0.1 second"
+unit = "correlation"
+published = 0.52             # 0.9798 - 0.4633, median day of 2011
+where = "Online Appendix, Table A.1(a), p. 3: simple returns, Mid"
+
+# Who pays: the authors say resting orders whose price is stale. Then they lose more than resting orders that are hit at other times.
+[[effect]]
+id = "stale_quotes"
+label = "Extra loss of a resting order in the inverse contract, 5 seconds after it was hit on the side of an open gap"
+unit = "basis points"
+
+[[effect]]
+id = "taker"
+label = "Both legs at the market 0.1 second late: profit at mid-prices, and after the book and four fees"
+unit = "basis points per round trip"
+tradable = true
+
+# The paper finds no change. An interval around zero agrees with it, a clear fall does not.
+[[effect]]
+id = "fade"
+label = "Change of the profit per gap"
+unit = "% per year"
+where = "Figure V, p. 1572: no trend; no number is printed"
+
+[proof]
+module = "MechanicalArbitrage"
+theorems = ["MechanicalArbitrage.public_news_costs_a_spread", "MechanicalArbitrage.speed_does_not_shrink_the_prize", "MechanicalArbitrage.gap_pays_iff"]
+says = [
+  "Even when everybody sees the news at the same moment, exactly one spread balances the market, and it is above zero: investors pay for the races.",
+  "Faster technology or more firms change neither the spread nor the prize for being first; all that is spent on speed is paid by investors.",
+  "A pair trade that catches the closing of a gap pays exactly when the gap exceeds what the book takes for four orders and four fees.",
+]
