@@ -51,7 +51,7 @@ If somebody saw later results before the design existed, `results/openings.json`
 
 ## The design
 
-- **One main effect**, the number the paper is known for, and at most six others: parts of the claim, the two sides of a
+- **One main effect**, the number the paper is known for (a book that lists strategies and gives no result says so under `no_result`), and at most six others: parts of the claim, the two sides of a
   spread, a version that can be traded, a test of the explanation. Decide all of them before opening the later data.
 - Write every effect so that **a larger number agrees with the paper**. `where` names the table and the panel. When "no effect" is not zero,
   say so: `null = 100.0` for an error as a percentage of the benchmark's, for example.
@@ -101,6 +101,8 @@ Topics: `Stock selection`, `Market timing and calendar`, `Market microstructure`
   `study.module("reduce")`: the table is made again whenever that file changes. `make` sees whole files, also while the study is
   sealed, so it may only reduce them row by row or day by day. Cut the result with `study.visible`.
 - Random numbers need a fixed seed. Two runs must give the same `results.json`.
+- What spans time, such as a holding period of three days, is dated by its last day. Dated by its first, the last one of the sample would
+  hold returns from after it.
 - Do not edit `src/paperlab` for one study.
 
 ## Studies on order books
@@ -118,8 +120,8 @@ All studies of market microstructure use the same days, contracts, delays and co
 - **The yardstick.** `yardstick.measure(study, signal, seconds)` asks every signal the same questions on every contract and day. Every study
   shows the answers in `tables(study)`: `horizon_table` (how far it sees), `delay_table` (what a taker keeps), `calendar_table` (half-years: does it
   fade?) and `contract_table`. The paper's own numbers come first; these tables follow.
-- **Observations are days**, not trades or seconds: average within a contract and day, then over the contracts, then test the days. A
-  threshold comes from the four sampled days before, never from the day itself.
+- **Observations are days**, not trades or seconds: average within a contract and day, then over the contracts, then test the days. A day
+  counts when at least half of the contracts have a value. A threshold comes from the four sampled days before, never from the day itself.
 - **Costs.** An order is worth 10,000 dollars and walks through the book. Half of the spread is what most papers take off, but after a strong
   signal the best price often holds only a few dollars. `paperlab.fees` has the fee of each day (`catalogue/fees.csv`), with sources. Where the
   day of a change is unknown, the higher fee counts.
