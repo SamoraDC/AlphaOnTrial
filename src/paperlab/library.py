@@ -9,8 +9,10 @@ import io
 import json
 import re
 import zipfile
+from datetime import datetime
 from typing import Dict, List, Tuple
 
+import numpy as np
 import pandas as pd
 
 from paperlab.sources import fetch
@@ -149,4 +151,102 @@ def parse_klines(text: str) -> pd.DataFrame:
     unit = "us" if frame["closed"].iloc[0] > 10**14 else "ms"  # spot files switched to microseconds in 2025
     frame.index = pd.to_datetime(frame.pop("closed"), unit=unit).dt.ceil("s")
     frame["opened"] = pd.to_datetime(frame["opened"], unit=unit)
+    return frame
+
+
+# ----------------------------------------------------- factors and predictors
+
+AQR = "https://www.aqr.com/-/media/AQR/Documents/Insights/Data-Sets/{file}.xlsx"
+GOOGLE_SHEET = "https://docs.google.com/spreadsheets/d/{id}/export?format=xlsx"
+GOYAL_WELCH = "1qwpl2R_DNujpU5YUkk8lacP1tTeMb9iJ"
+LIU_WU = "1-wmStGZHLx55dSYi3gQK2vb3F8dMw_Nb"
+GLOBAL_Q = "https://global-q.org/uploads/1/2/2/6/122679606/{file}.csv"
+SHILLER = ("https://img1.wsimg.com/blobby/go/e5e77e0b-59d1-44d9-ab25-4763ac982e53/downloads/"
+           "0d0587e6-7cac-4f90-aca1-314aab25f4ae/ie_data.xls")
+FED_CURVE = "https://www.federalreserve.gov/data/yield-curve-tables/feds200628.csv"
+
+
+def aqr(file: str, sheet: str) -> pd.DataFrame:
+    """One sheet of an AQR workbook, for example ``Betting-Against-Beta-Equity-Factors-Monthly``, in decimals."""
+    return parse_aqr(pd.read_excel(fetch(AQR.format(file=file)), sheet_name=sheet, header=None))
+
+
+def parse_aqr(raw: pd.DataFrame) -> pd.DataFrame:
+    """The table begins at the first row that starts with a date; the row above it holds the names."""
+    dates = pd.DatetimeIndex([_aqr_date(v) for v in raw.iloc[:, 0]])
+    first = int(np.argmax(dates.notna()))
+    names = [str(c).strip() for c in raw.iloc[first - 1, 1:]]
+    frame = raw.iloc[:, 1:][dates.notna()].apply(pd.to_numeric, errors="coerce")
+    frame.columns, frame.index = names, dates[dates.notna()]
+    return frame.dropna(axis=1, how="all")
+
+
+def _aqr_date(value: object) -> pd.Timestamp:
+    """The workbooks use real dates, month/day/year and yearmonth."""
+    if isinstance(value, datetime):
+        return pd.Timestamp(value)
+    text = str(value).strip()
+    if re.fullmatch(r"(19|20)\d{4}", text):
+        return pd.Timestamp(f"{text[:4]}-{text[4:]}-01") + pd.offsets.MonthEnd(0)
+    if re.fullmatch(r"\d{1,2}/\d{1,2}/\d{4}", text):
+        return pd.to_datetime(text, format="%m/%d/%Y")
+    return pd.NaT
+
+
+def global_q(file: str = "q5_factors_monthly_2024") -> pd.DataFrame:
+    """The q factors of Hou, Xue and Zhang in decimals; the site may answer with a web page instead."""
+    text = fetch(GLOBAL_Q.format(file=file)).read_text()
+    if text.lstrip().startswith("<"):
+        raise ValueError("global-q.org sent a web page instead of data; try again later")
+    frame = pd.read_csv(io.StringIO(text))
+    if "year" in frame:
+        frame.index = pd.to_datetime(dict(year=frame.pop("year"), month=frame.pop("month"), day=1)) + pd.offsets.MonthEnd(0)
+    else:
+        frame.index = pd.to_datetime(frame.pop(frame.columns[0]).astype(str))
+    return frame / 100.0
+
+
+def goyal_welch(sheet: str = "Monthly") -> pd.DataFrame:
+    """Predictors of the equity premium, updated yearly; 'Monthly', 'Quarterly' or 'Annual'."""
+    frame = pd.read_excel(fetch(GOOGLE_SHEET.format(id=GOYAL_WELCH)), sheet_name=sheet)
+    key = frame.pop(frame.columns[0]).astype(int).astype(str)
+    if sheet == "Monthly":
+        frame.index = pd.to_datetime(key, format="%Y%m") + pd.offsets.MonthEnd(0)
+    elif sheet == "Quarterly":
+        frame.index = pd.PeriodIndex([f"{k[:4]}Q{k[4]}" for k in key], freq="Q").to_timestamp(how="end").normalize()
+    else:
+        frame.index = pd.to_datetime(key, format="%Y") + pd.offsets.YearEnd(0)
+    return frame.apply(pd.to_numeric, errors="coerce")
+
+
+def shiller() -> pd.DataFrame:
+    """Shiller's monthly S&P composite since 1871. Prices are averages of the month, not closing prices."""
+    raw = pd.read_excel(fetch(SHILLER), sheet_name="Data", header=None)
+    head = int((raw.iloc[:, 0].astype(str).str.strip() == "Date").to_numpy().argmax())
+    names = ["date", "price", "dividend", "earnings", "cpi", "date_fraction", "rate_10y", "real_price", "real_dividend",
+             "real_total_return_price", "real_earnings", "real_total_return_earnings", "cape"]
+    frame = raw.iloc[head + 1 :, : len(names)].copy()
+    frame.columns = names
+    year_month = pd.to_numeric(frame.pop("date"), errors="coerce")
+    frame, year_month = frame[year_month.notna()], year_month.dropna()
+    year = year_month.astype(int)
+    frame.index = pd.to_datetime(dict(year=year, month=((year_month - year) * 100).round().astype(int), day=1)) + pd.offsets.MonthEnd(0)
+    return frame.apply(pd.to_numeric, errors="coerce")
+
+
+def fed_yields() -> pd.DataFrame:
+    """Daily Treasury curve of Gurkaynak, Sack and Wright: SVENY01 is the one-year zero yield, in percent."""
+    text = fetch(FED_CURVE).read_text()
+    start = text.index("Date,")
+    return pd.read_csv(io.StringIO(text[start:]), index_col="Date", parse_dates=True, na_values=["NA", -999.99])
+
+
+def liu_wu_yields() -> pd.DataFrame:
+    """Monthly zero yields of Liu and Wu, one column per maturity in months, continuously compounded, in percent."""
+    raw = pd.read_excel(fetch(GOOGLE_SHEET.format(id=LIU_WU)), header=None)
+    first = pd.to_numeric(raw.iloc[:, 0], errors="coerce")
+    rows = first.between(190000, 210012)
+    frame = raw[rows].iloc[:, 1:361].apply(pd.to_numeric, errors="coerce")
+    frame.columns = range(1, frame.shape[1] + 1)
+    frame.index = pd.to_datetime(first[rows].astype(int).astype(str), format="%Y%m") + pd.offsets.MonthEnd(0)
     return frame
