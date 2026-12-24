@@ -226,7 +226,7 @@ def scoreboard(found: List[Study]) -> str:
         if traded.get("net") and study.traded != study.main:
             after_costs = f"{number(traded['estimate'])} → {after_costs}"
         rows.setdefault(paper["topic"], []).append(
-            f"| [{name}](papers/{study.slug}/README.md) | {_citation(paper)} | {design['unit']} | {number(design['published'])} | "
+            f"| [{name}](papers/{study.slug}/README.md) | {_citation(paper)} | {design['unit']} | {number(design.get('published'))} | "
             f"{number(windows['in_sample']['estimate']) if 'in_sample' in windows else 'other data'} | "
             f"{with_t(windows.get('after_sample'))} | {percent(kept)} | {after_costs} | {verdict['after_sample']} |")
         if "who_pays" in study.design.get("summary", {}):
