@@ -1,88 +1,91 @@
 """
 Statistics shared by every study.
 
-Means, regressions and Sharpe ratios get Newey-West standard errors: Bartlett
-weights, lag floor(4 (n/100)^(2/9)), covariances divided by n, no small-sample
-correction. p-values and intervals use the normal distribution.
+Observations may be related over time. The long-run variance is the average of the first
+B = 0.4 n^(2/3) squared cosine weighted sums, and tests use Student's t with B degrees of
+freedom, as Lazarus, Lewis, Stock and Watson (2018, JBES 36, 541-559) recommend. False alarms
+stay at 5 percent even with a dozen observations; Newey-West errors with normal quantiles give
+9 to 14 percent for two years of monthly data.
 """
 
 import math
-from statistics import NormalDist
 from typing import List, NamedTuple, Optional, Sequence, Tuple
 
 import numpy as np
+from scipy import fft
+from scipy import stats as distributions
 
-_NORMAL = NormalDist()
+ALWAYS = math.inf  # degrees of freedom of a normal test
 
 
 class Test(NamedTuple):
-    """An estimate with its standard error."""
+    """An estimate with its standard error and the degrees of freedom of its t-statistic."""
 
     estimate: float
     std_error: float
     t: float
     n: int
+    freedom: float = ALWAYS
 
     def interval(self, level: float = 0.95) -> Tuple[float, float]:
-        half = normal_quantile(0.5 + level / 2.0) * self.std_error
+        half = quantile(0.5 + level / 2.0, self.freedom) * self.std_error
         return self.estimate - half, self.estimate + half
 
     def scaled(self, factor: float) -> "Test":
-        return make_test(self.estimate * factor, self.std_error * abs(factor), self.n)
+        return make_test(self.estimate * factor, self.std_error * abs(factor), self.n, self.freedom)
 
     def shifted(self, amount: float) -> "Test":
-        return make_test(self.estimate + amount, self.std_error, self.n)
+        return make_test(self.estimate + amount, self.std_error, self.n, self.freedom)
 
 
-def make_test(estimate: float, std_error: float, n: int) -> Test:
+def make_test(estimate: float, std_error: float, n: int, freedom: float = ALWAYS) -> Test:
     t = estimate / std_error if std_error > 0 else float("nan")
-    return Test(float(estimate), float(std_error), float(t), int(n))
+    return Test(float(estimate), float(std_error), float(t), int(n), float(freedom))
 
 
-def normal_quantile(p: float) -> float:
-    return _NORMAL.inv_cdf(p)
+def quantile(p: float, freedom: float = ALWAYS) -> float:
+    return float(distributions.norm.ppf(p) if math.isinf(freedom) else distributions.t.ppf(p, freedom))
 
 
-def normal_cdf(x: float) -> float:
-    return 0.5 * math.erfc(-x / math.sqrt(2.0))
+def tail(t: float, freedom: float = ALWAYS) -> float:
+    """Probability of a larger t-statistic when there is no effect."""
+    return float(distributions.norm.sf(t) if math.isinf(freedom) else distributions.t.sf(t, freedom))
 
 
-def p_one_sided(t: float) -> float:
+def p_one_sided(test: Test) -> float:
     """p-value of 'the effect is not positive'."""
-    return normal_cdf(-t)
+    return tail(test.t, test.freedom)
 
 
-def p_two_sided(t: float) -> float:
-    return 2.0 * normal_cdf(-abs(t))
+def p_two_sided(test: Test) -> float:
+    return 2.0 * tail(abs(test.t), test.freedom)
 
 
 # ------------------------------------------------------------ standard errors
 
 
-def newey_west_lag(n: int) -> int:
-    return int(math.floor(4.0 * (n / 100.0) ** (2.0 / 9.0)))
+def cosine_terms(n: int) -> int:
+    """Number of cosine weighted sums, which is also the degrees of freedom."""
+    return max(1, int(0.4 * n ** (2.0 / 3.0)))
 
 
-def long_run_covariance(moments: np.ndarray, lag: Optional[int] = None) -> np.ndarray:
-    """Bartlett long-run covariance of the columns of an (n, k) array, demeaned."""
+def long_run_covariance(moments: np.ndarray) -> np.ndarray:
+    """Long-run covariance of the columns of an (n, k) array, demeaned."""
     u = np.asarray(moments, dtype=float)
     u = u - u.mean(axis=0)
     n = len(u)
-    lag = newey_west_lag(n) if lag is None else lag
-    total = u.T @ u / n
-    for j in range(1, min(lag, n - 1) + 1):
-        gamma = u[j:].T @ u[:-j] / n
-        total += (1.0 - j / (lag + 1.0)) * (gamma + gamma.T)
-    return total
+    # scipy's transform is twice the sum of u(t) cos(pi k (t + 1/2) / n)
+    sums = fft.dct(u, type=2, axis=0)[1 : cosine_terms(n) + 1] * math.sqrt(2.0 / n) / 2.0
+    return sums.T @ sums / cosine_terms(n)
 
 
-def mean_test(x: Sequence[float], lag: Optional[int] = None) -> Test:
+def mean_test(x: Sequence[float]) -> Test:
     x = np.asarray(x, dtype=float)
-    variance = long_run_covariance(x[:, None], lag)[0, 0] / len(x)
-    return make_test(x.mean(), math.sqrt(variance), len(x))
+    n = len(x)
+    return make_test(x.mean(), math.sqrt(long_run_covariance(x[:, None])[0, 0] / n), n, cosine_terms(n))
 
 
-def regression(y: Sequence[float], x: np.ndarray, lag: Optional[int] = None) -> List[Test]:
+def regression(y: Sequence[float], x: np.ndarray) -> List[Test]:
     """OLS of y on a constant and the columns of x: [intercept, slopes...]."""
     y, x = np.asarray(y, dtype=float), np.asarray(x, dtype=float)
     n = len(y)
@@ -90,8 +93,8 @@ def regression(y: Sequence[float], x: np.ndarray, lag: Optional[int] = None) -> 
     beta = np.linalg.lstsq(design, y, rcond=None)[0]
     scores = design * (y - design @ beta)[:, None]  # mean zero by the normal equations
     bread = np.linalg.inv(design.T @ design / n)
-    covariance = bread @ long_run_covariance(scores, lag) @ bread / n
-    return [make_test(b, math.sqrt(v), n) for b, v in zip(beta, np.diag(covariance))]
+    covariance = bread @ long_run_covariance(scores) @ bread / n
+    return [make_test(b, math.sqrt(v), n, cosine_terms(n)) for b, v in zip(beta, np.diag(covariance))]
 
 
 def sharpe(x: Sequence[float], periods: float = 1.0) -> float:
@@ -109,27 +112,34 @@ def _sharpe_gradient(x: np.ndarray) -> np.ndarray:
 def sharpe_test(x: Sequence[float], periods: float = 1.0) -> Test:
     """Annualised Sharpe ratio, delta method on two moments."""
     x = np.asarray(x, dtype=float)
-    gradient = _sharpe_gradient(x)
+    gradient, n = _sharpe_gradient(x), len(x)
     omega = long_run_covariance(np.column_stack([x, x**2]))
-    return make_test(sharpe(x, periods), math.sqrt(gradient @ omega @ gradient / len(x) * periods), len(x))
+    return make_test(sharpe(x, periods), math.sqrt(gradient @ omega @ gradient / n * periods), n, cosine_terms(n))
 
 
 def sharpe_difference(a: Sequence[float], b: Sequence[float], periods: float = 1.0) -> Test:
     """Sharpe(a) - Sharpe(b) on the same dates, delta method on four moments."""
     a, b = np.asarray(a, dtype=float), np.asarray(b, dtype=float)
-    ga, gb = _sharpe_gradient(a), _sharpe_gradient(b)
+    ga, gb, n = _sharpe_gradient(a), _sharpe_gradient(b), len(a)
     gradient = np.array([ga[0], -gb[0], ga[1], -gb[1]])
     omega = long_run_covariance(np.column_stack([a, b, a**2, b**2]))
-    error = math.sqrt(gradient @ omega @ gradient / len(a) * periods)
-    return make_test(sharpe(a, periods) - sharpe(b, periods), error, len(a))
+    error = math.sqrt(max(gradient @ omega @ gradient, 0.0) / n * periods)  # rounding can go below zero
+    return make_test(sharpe(a, periods) - sharpe(b, periods), error, n, cosine_terms(n))
 
 
 # ------------------------------------------------- comparing two windows
 
 
+def combined(a: Test, b: Test, weight: float) -> Test:
+    """a + weight * b for estimates from windows that do not overlap (Welch's degrees of freedom)."""
+    va, vb = a.std_error**2, (weight * b.std_error) ** 2
+    spread = va**2 / a.freedom + vb**2 / b.freedom
+    freedom = (va + vb) ** 2 / spread if spread > 0 else ALWAYS
+    return make_test(a.estimate + weight * b.estimate, math.sqrt(va + vb), min(a.n, b.n), freedom)
+
+
 def difference(a: Test, b: Test) -> Test:
-    """a - b for estimates from windows that do not overlap."""
-    return make_test(a.estimate - b.estimate, math.hypot(a.std_error, b.std_error), min(a.n, b.n))
+    return combined(a, b, -1.0)
 
 
 def ratio_interval(numerator: Test, denominator: Test, level: float = 0.95) -> Optional[Tuple[float, float]]:
@@ -138,8 +148,10 @@ def ratio_interval(numerator: Test, denominator: Test, level: float = 0.95) -> O
 
     None when the denominator is not distinguishable from zero: no finite interval exists.
     """
-    z = normal_quantile(0.5 + level / 2.0)
     a, b = numerator.estimate, denominator.estimate
+    if b == 0:
+        return None
+    z = quantile(0.5 + level / 2.0, combined(numerator, denominator, -a / b).freedom)
     aa = a * a - (z * numerator.std_error) ** 2
     bb = b * b - (z * denominator.std_error) ** 2
     if bb <= 0:
@@ -148,25 +160,32 @@ def ratio_interval(numerator: Test, denominator: Test, level: float = 0.95) -> O
     return (a * b - root) / bb, (a * b + root) / bb
 
 
-def power(effect: float, std_error: float, level: float = 0.95) -> float:
-    """Chance that the interval ends up above zero if the effect is really ``effect``."""
-    return normal_cdf(effect / std_error - normal_quantile(0.5 + level / 2.0))
+def power(effect: float, test: Test, level: float = 0.95) -> float:
+    """Chance that the interval of a test this precise ends up above zero if the effect is ``effect``."""
+    return 1.0 - tail(effect / test.std_error - quantile(0.5 + level / 2.0, test.freedom))
 
 
-def detectable_effect(std_error: float, chance: float = 0.8, level: float = 0.95) -> float:
-    """Smallest true effect found with probability ``chance``."""
-    return (normal_quantile(chance) + normal_quantile(0.5 + level / 2.0)) * std_error
+def detectable_effect(test: Test, chance: float = 0.8, level: float = 0.95) -> float:
+    """Smallest true effect that a test this precise finds with probability ``chance``."""
+    return (quantile(chance) + quantile(0.5 + level / 2.0, test.freedom)) * test.std_error
 
 
 # ------------------------------------------------------ one break in the mean
 
-# Upper quantiles of sup W over the middle 70 percent of the sample, one parameter:
-# 200,000 simulated Brownian bridges with 3,600 steps. Andrews (2003, Econometrica 71)
-# prints 7.12, 8.68 and 12.16 for 10, 5 and 1 percent.
+MINIMUM_FOR_BREAK = 180
+# Upper quantiles of sup W for one parameter when the first and last 5, 10 or 15 percent cannot hold
+# the break: 180,000 simulated Brownian bridges with 3,600 steps. For 15 percent Andrews (2003,
+# Econometrica 71) prints 7.12, 8.68 and 12.16 at 10, 5 and 1 percent.
 _BREAK_P = [0.99, 0.95, 0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.25, 0.2, 0.15, 0.1, 0.075, 0.05, 0.04, 0.03, 0.02, 0.01,
             0.005, 0.002, 0.001]
-_BREAK_Q = [0.85, 1.22, 1.52, 1.98, 2.41, 2.85, 3.34, 3.91, 4.62, 5.05, 5.58, 6.25, 7.18, 7.82, 8.73, 9.23, 9.86, 10.74,
-            12.26, 13.73, 15.68, 17.04]
+_BREAK_Q = {
+    0.05: [1.25, 1.74, 2.1, 2.65, 3.14, 3.64, 4.18, 4.79, 5.52, 5.97, 6.52, 7.21, 8.16, 8.82, 9.74, 10.22, 10.83, 11.74,
+           13.34, 14.92, 16.98, 18.45],
+    0.10: [1.02, 1.44, 1.76, 2.26, 2.72, 3.19, 3.7, 4.3, 5.01, 5.45, 5.99, 6.68, 7.61, 8.27, 9.18, 9.7, 10.3, 11.2,
+           12.77, 14.32, 16.33, 17.82],
+    0.15: [0.84, 1.22, 1.51, 1.98, 2.41, 2.86, 3.34, 3.91, 4.62, 5.06, 5.58, 6.25, 7.17, 7.82, 8.74, 9.23, 9.87, 10.72,
+           12.28, 13.82, 16.0, 17.41],
+}
 
 
 class Break(NamedTuple):
@@ -175,13 +194,26 @@ class Break(NamedTuple):
     after: float
     statistic: float
     p: float  # between 0.001 and 0.99, the range of the table
+    searched: Tuple[int, int]  # first and last position that could have been chosen
 
 
-def break_test(x: Sequence[float], trim: float = 0.15, candidates: int = 400) -> Break:
-    """Largest Wald statistic for one change in the mean at an unknown date (Andrews, 1993)."""
+def newey_west_lag(n: int) -> int:
+    return int(math.floor(4.0 * (n / 100.0) ** (2.0 / 9.0)))
+
+
+def break_test(x: Sequence[float], candidates: int = 400) -> Optional[Break]:
+    """
+    Largest Wald statistic for one change in the mean at an unknown date (Andrews, 1993).
+
+    Each side keeps at least 5 percent of the sample and 36 observations. The variance is
+    Newey-West around the two means. None with fewer than ``MINIMUM_FOR_BREAK`` observations.
+    """
     x = np.asarray(x, dtype=float)
     n = len(x)
-    first, last = int(math.ceil(trim * n)), int(math.floor((1.0 - trim) * n))
+    if n < MINIMUM_FOR_BREAK:
+        return None
+    trim = next((t for t in _BREAK_Q if t * n >= 36), 0.15)
+    first, last = int(math.ceil(max(trim * n, 1))), int(math.floor((1.0 - trim) * n))
     positions = np.unique(np.linspace(first, last, min(candidates, last - first + 1)).astype(int))
     lag, best = newey_west_lag(n), None
     total = np.r_[0.0, np.cumsum(x)]
@@ -193,9 +225,9 @@ def break_test(x: Sequence[float], trim: float = 0.15, candidates: int = 400) ->
             omega += 2.0 * (1.0 - j / (lag + 1.0)) * (residual[j:] @ residual[:-j]) / n
         wald = (after - before) ** 2 / (omega * (1.0 / k + 1.0 / (n - k)))
         if best is None or wald > best[3]:
-            best = (int(k), before, after, wald)
-    p = float(np.exp(np.interp(best[3], _BREAK_Q, np.log(_BREAK_P))))
-    return Break(*best, p)
+            best = (int(k), float(before), float(after), float(wald))
+    p = float(np.exp(np.interp(best[3], _BREAK_Q[trim], np.log(_BREAK_P))))
+    return Break(*best, p, (first, last))
 
 
 # --------------------------------------------------------- many tests at once
