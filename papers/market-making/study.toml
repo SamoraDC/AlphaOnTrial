@@ -121,9 +121,16 @@ where = "Table 2 (risk aversion 0.01), p. 222"
 
 [proof]
 module = "MarketMaking"
-theorems = ["MarketMaking.Dealer.reservation_price", "MarketMaking.Dealer.optimal_quotes", "MarketMaking.Dealer.inventory_pulls_back"]
+theorems = ["MarketMaking.Dealer.reservation_price", "MarketMaking.Dealer.optimal_quotes", "MarketMaking.Dealer.inventory_pulls_back",
+            "MarketMaking.random_fill_keeps_the_distance", "MarketMaking.fill_by_the_price_keeps_nothing"]
 says = [
   "The two prices at which one more or one less share changes nothing exist, and their middle falls with the shares held.",
   "The best bid and ask lie half a spread around that middle price, every other price is worse, and the spread does not depend on the shares held.",
   "With these quotes a dealer who holds shares sells more often than he buys, and one who is short buys more often.",
+  "If orders know nothing about the later price and the price has no drift, a filled bid earns on average the whole distance at which it was quoted.",
+  "If only a falling price fills the bid and the price has no drift, the shares bought earn nothing or lose on average.",
 ]
+
+[summary]
+note = "Leaning against the inventory cuts risk by more than half on real bitcoin prices too, but the profit of the simulation turns into a loss even before fees."
+who_pays = "In the model, traders in a hurry; on Binance, the slow dealer himself, whose quotes are filled mostly when the price is running through them."
