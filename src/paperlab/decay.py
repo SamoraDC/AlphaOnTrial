@@ -68,9 +68,8 @@ def compare(before: Test, after: Test, start: float, end: float) -> Dict[str, An
         "drop_p": stats.p_one_sided(drop),
         "half_life_years": None if kept is None else half_life(kept, start, end),
         "half_life_interval": None if interval is None else tuple(half_life(k, start, end) for k in interval),
-        "power": stats.power(before.estimate, after) if known else None,
-        "power_of_halving": 1.0 - stats.tail(0.5 * before.estimate / halving.std_error
-                                             - stats.quantile(1.0 - SIGNIFICANCE, halving.freedom)) if known else None,
+        "power": stats.power(before.estimate, after) if known and base else None,
+        "power_of_halving": stats.power(0.5 * before.estimate, halving, 1.0 - 2.0 * SIGNIFICANCE) if known and base else None,
         "detectable": stats.detectable_effect(after) if known else None,
     }
 
@@ -92,22 +91,23 @@ def judge_after(before: Test, after: Test) -> str:
     """
     What the later data prove about an effect that was there in the sample.
 
-    ===============  ===================================================================
-    decayed          above zero, and smaller than in the sample
-    holds            above zero, and more than half of the effect in the sample
-    still positive   above zero, but neither of the two can be shown
-    mostly gone      not above zero, and less than half of the effect in the sample
-    inconclusive     not above zero, and half or more may still be there
-    reversed         below zero
-    ===============  ===================================================================
+    =================  ===================================================================
+    nothing to follow  not above zero in the sample
+    decayed            above zero, and smaller than in the sample
+    holds              above zero, and more than half of the effect in the sample
+    still positive     above zero, but neither of the two can be shown
+    mostly gone        not above zero, and less than half of the effect in the sample
+    inconclusive       not above zero, and half or more may still be there
+    reversed           below zero
+    =================  ===================================================================
     """
     if after.n < MINIMUM_OBSERVATIONS or not after.std_error > 0:
         return TOO_FEW
+    if not before.interval()[0] > 0:
+        return NO_BASE
     low, high = after.interval()
     if high < 0:
         return REVERSED
-    if not before.interval()[0] > 0:
-        return NO_BASE
     against_half = stats.combined(after, before, -0.5)
     if low > 0:
         if stats.p_one_sided(stats.difference(before, after)) < SIGNIFICANCE:
@@ -120,7 +120,9 @@ def judge_elsewhere(published: Optional[float], after: Test) -> str:
     """
     The verdict when the paper's own data cannot be had and another market or period is used.
 
-    Only presence is judged: a different size may come from the market and not from time.
+    ``present`` is above zero, ``absent`` not above zero and less than half of the published size,
+    ``reversed`` below zero. A smaller size alone is not called decay: it may come from the market
+    and not from time.
     """
     if after.n < MINIMUM_OBSERVATIONS or not after.std_error > 0:
         return TOO_FEW
