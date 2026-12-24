@@ -105,23 +105,27 @@ Topics: `Stock selection`, `Market timing and calendar`, `Market microstructure`
 
 ## Studies on order books
 
-All studies of market microstructure use the same days, contracts, delays and fees, so that their strategies can be compared.
+All studies of market microstructure use the same days, contracts, delays and costs, so that their strategies can be compared.
 
-- **Data.** `paperlab.books` has the order books and trades of Bybit in steps of 0.1 second, `paperlab.tapes` the trades of Binance in the
-  same steps. The shared calendar is every 15th day from 2023-01-19 to 2026-12-14 (`arena.CALENDAR`), for eight USDT perpetuals, the
+- **Data.** `paperlab.books` has the order books and trades of Bybit in steps of 0.1 second, `paperlab.tapes` the trades of Binance with
+  their times. The shared calendar is every 15th day from 2023-01-19 to 2026-12-14 (`arena.CALENDAR`), for eight USDT perpetuals, the
   inverse Bitcoin contract and, from 2025-05-08, three spot pairs. Contracts were chosen by rules from outside before any result.
 - **Windows.** If the paper's own days are free, they are `in_sample`. Otherwise `development = ["2023-01-19", "2023-06-08"]`, ten shared
   days for writing the code; the 86 days after them are the test. A second calendar, seven days later (`arena.RESERVE`), is refused by
   the readers. It is kept for one last test of whatever survives.
-- **The yardstick.** `paperlab.arena` measures every signal in the same way: how far it sees, how fast it is used up, what is left after
-  0.1 to 1 second of delay, after the spread and after fees, and what resting orders earn under three rules for being filled. Read its
-  first page: a delay of zero, a signal made from trades, and two contracts with different phases all have traps.
-- **What every study shows** in `tables(study)`, from `arena.standard`: `horizon` (reach of the signal and half-life within the day), `delay` (what a
-  taker keeps), `calendar` (half-years: does it fade?) and `contracts`. The paper's own numbers come first; these tables follow.
-- **Observations are days**, not trades or seconds: average within a contract and day, then over the contracts, then test the days.
-- **Can it be traded?** The effect with `net` has at least 0.1 second of delay and the fee of a regular client. The best public fee goes
-  into a table. Our data show no queue, so an order that waits gets a range, from the front of the queue to a trade beyond its price. If
-  zero lies inside the range, the answer is that these data cannot decide.
+- **The tools** are in `paperlab.arena`: how far a signal sees, how fast it is used up, what an order at the market or a resting order earns.
+  Read its first page: a delay of zero, a signal made from trades, and two contracts with different phases all have traps.
+- **The yardstick.** `yardstick.measure(study, signal, seconds)` asks every signal the same questions on every contract and day. Every study
+  shows the answers in `tables(study)`: `horizon_table` (how far it sees), `delay_table` (what a taker keeps), `calendar_table` (half-years: does it
+  fade?) and `contract_table`. The paper's own numbers come first; these tables follow.
+- **Observations are days**, not trades or seconds: average within a contract and day, then over the contracts, then test the days. A
+  threshold comes from the four sampled days before, never from the day itself.
+- **Costs.** An order is worth 10,000 dollars and walks through the book. Half of the spread is what most papers take off, but after a strong
+  signal the best price often holds only a few dollars. `paperlab.fees` has the fee of each day (`catalogue/fees.csv`), with sources. Where the
+  day of a change is unknown, the higher fee counts.
+- **Can it be traded?** The effect with `net` has at least 0.1 second of delay and the fee of a regular client (`yardstick.after_fees`); the
+  best public fee goes into a table. Our data show no queue, so a resting order gets four answers (`arena.rest`), from the front of the
+  queue to a trade beyond its price. If zero lies between them, the answer is that these data cannot decide.
 - The same days serve many studies. A design says which results on them its author already knew.
 
 ## The report
