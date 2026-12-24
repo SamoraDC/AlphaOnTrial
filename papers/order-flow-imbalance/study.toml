@@ -110,18 +110,21 @@ says = [
 [proof.outcome]
 module = "OrderFlowImbalanceOutcome"
 theorems = ["OrderFlowImbalanceOutcome.the_law_forecasts_only_what_repeats", "OrderFlowImbalanceOutcome.an_exact_law_can_forecast_nothing",
-            "OrderFlowImbalanceOutcome.following_does_not_pay", "OrderFlowImbalanceOutcome.resting_needs_a_rebate"]
+            "OrderFlowImbalanceOutcome.following_pays_iff", "OrderFlowImbalanceOutcome.following_does_not_pay",
+            "OrderFlowImbalanceOutcome.resting_pays_iff", "OrderFlowImbalanceOutcome.resting_needs_a_rebate"]
 says = [
   "The flow of now forecasts the next price change only through the flow that follows it: as much as the flow repeats itself.",
-  "Where the flow does not repeat itself, even an exact law forecasts nothing.",
-  "Following a strong imbalance for a minute earned 0.41 basis points, less than a twentieth of the two fees.",
-  "A filled resting order needed a rebate of 0.62 basis points to come out even, because the price moved against it by more than the half-spread that it earned.",
+  "Where the next flow is balanced and independent of the flow of now, no rule that trades on the flow of now gains anything, even if the law is exact.",
+  "Following the flow gains on average exactly when the slope of the law times the flow that the follower caught is more than his costs.",
+  "Following a strong imbalance for a minute earned 0.41 basis points, less than a twentieth of two fees of 5.",
+  "Resting orders come out even exactly when the rebate covers what the price moved against them beyond what they earned at the fill.",
+  "With the averages that we measured, that takes a rebate of 0.62 basis points.",
 ]
 
 [summary]
-note = "The order flow of ten seconds still explains two thirds of the price change of the same ten seconds, in crypto futures up to 2026. That is a law and not a forecast: neither following it nor waiting with resting orders earned money."
-who_pays = "The owners of resting orders: they are filled just before the price moves against them, and lose more than the half-spread they earn."
+note = "The order flow of ten seconds still explains about two thirds of the price change of the same ten seconds, in crypto futures up to 2026. That is a law and not a forecast: following it earned far less than the fees, and resting orders lost before any fee."
+who_pays = "The owners of resting orders: the price moves further against them within ten seconds than they earned at the fill."
 kind = "price impact"
 horizon = "10 seconds"
-why = "The law comes from how an order book works, so nobody can trade it away; but it explains the present and not the future, and what little the flow foretells is far below the fees."
-fades = "no: 57% to 68% in every half-year"
+why = "The law probably comes from how an order book works, so nobody can trade it away; but it explains the present and not the future, and what little the flow foretells is far below the fees."
+fades = "not shown: 57% to 68% in the half-years on Bybit, lowest in 2026"
