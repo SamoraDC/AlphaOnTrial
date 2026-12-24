@@ -53,6 +53,9 @@ FRED copies many of these. It refuses programs that look like a browser, and its
 | [Bybit order book](https://quote-saver.bycsi.com/orderbook/linear/) | full book in steps of 0.1 second, from 2023-01-18 | none stated | 500 price levels until 2025-08-20, then 200. |
 | [Kraken](https://support.kraken.com/articles/360047543791-downloadable-historical-market-data-time-and-sales-) | trades from 2013 | unclear | One archive of 28 GB. |
 
+The fees of both exchanges since 2020, by date and with a source each, are in [`catalogue/fees.csv`](../catalogue/fees.csv). They come from
+the exchanges' own pages, most of them as kept by web archives. Fees of other countries, of market makers and of short promotions are left out.
+
 **Why the live interfaces of Binance and Bybit do not answer here.** They are free, but both exchanges refuse visitors from some
 countries, and the cloud computers that ran these studies are in the United States. The archives above are open to everyone and
 hold the same trades. We do not disguise where we are.
