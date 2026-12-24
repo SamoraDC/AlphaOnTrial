@@ -68,3 +68,26 @@ def test_events_are_an_hour_apart_and_the_most_traded_contract_wins():
     own = code.chosen(frame, -1)
     assert list(own["contract"]) == ["A", "D", "F"] and list(code.by_day(own, "after_60")) == [2.5, 6.0]
     assert not len(code.chosen(frame, 1))
+
+
+def test_a_late_buyer_of_a_contract_that_ends_gets_its_last_price():
+    frame, at = candles()
+    row = events.find(frame.iloc[: at + 3]).iloc[-1]
+    assert np.isclose(row["late"], (frame["close"].iloc[at + 2] / frame["close"].iloc[at + 1] - 1.0) * 100.0)
+
+
+def test_a_new_price_after_a_pause_is_no_fall_within_the_hour_and_costs_stay_known():
+    frame, _ = candles(size=0.0, back=0.0)
+    after = frame.index >= frame.index[65 * events.DAY]
+    frame.loc[after, ["open", "high", "low", "close"]] *= 0.9
+    pause = (frame.index >= frame.index[63 * events.DAY]) & ~after
+    assert not len(events.find(frame[~pause]))
+    frame.loc[frame.index >= frame.index[66 * events.DAY], "close"] *= 0.9  # a fall without a pause, days after it
+    row = events.find(frame[~pause]).iloc[0]
+    assert np.isfinite(row["step"]) and abs(row["size"] - 10.0) < 1.0
+
+
+def test_the_buyer_pays_the_funding_that_falls_due_after_he_bought():
+    rate = pd.Series([0.001, 0.002, -0.004], pd.DatetimeIndex(["2024-01-01 08:00", "2024-01-01 09:00", "2024-01-01 16:00"]))
+    moments = pd.DatetimeIndex(["2024-01-01 07:30", "2024-01-01 08:00", "2024-01-01 08:30", "2024-01-01 10:00", "2024-01-01 15:05"])
+    assert np.allclose(code.paid_in_the_hour(rate, moments), [0.1, 0.2, 0.2, 0.0, -0.4])
