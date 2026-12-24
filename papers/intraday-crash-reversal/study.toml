@@ -108,3 +108,21 @@ says = [
   "Buyers who dislike risk take over what others must sell exactly when the price is expected to come back by their cost plus a reward that grows with the amount and the variance and shrinks with the number of buyers.",
   "If a fixed part of every fall is expected to come back, the average rebound of any filter is that part of its average fall, and buying pays exactly when the average fall is larger than the cost divided by the part.",
 ]
+
+[proof.outcome]
+module = "IntradayCrashOutcome"
+theorems = ["IntradayCrashOutcome.pays_iff_enough_comes_back", "IntradayCrashOutcome.no_filter_helps", "IntradayCrashOutcome.a_twenty_fifth_was_needed", "IntradayCrashOutcome.the_late_buyer_lost"]
+says = [
+  "Buying a crash pays on average exactly when a larger part of the fall comes back than the cost divided by the average fall.",
+  "If the expected rise is a fixed part of the fall and that part is not above zero, every rule that waits for larger crashes loses too, and larger crashes lose at least as much as small ones.",
+  "From 2021 on about a twenty-fifth of the average fall would have paid for both trades; the measured average was slightly less than nothing.",
+  "With these measured averages the late buyer stood on the losing side of the condition.",
+]
+
+[summary]
+note = "After 8108 crashes of futures on coins from 2021 to 2026 the price did not come back within the hour; a version that had earned 0.91% after costs in 2020, with a t of 4, lost money in the years that followed."
+who_pays = "Whoever buys the crash at once: he gets no rebound and pays the fees and the spread; that he also lost to the sellers is not shown."
+kind = "reversal"
+horizon = "1 hour"
+why = "On average nothing of the fall came back, so nothing could pay for two trades; in the most traded contracts the price rose, but a profit after costs is not shown there."
+fades = "no rebound since 2022"
