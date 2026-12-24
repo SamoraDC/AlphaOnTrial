@@ -33,7 +33,7 @@ Jegadeesh and Titman (1993), [Returns to Buying Winners and Selling Losers](http
 
 ![Winners minus losers in blocks of years](results/effect.svg)
 
-Data: 2 public files, addresses and hashes in `results/results.json`. The design was public in commit `875fbf2` before the later data were opened on 2026-12-23. **The code changed after the last recorded run.**
+Data: 2 public files, addresses and hashes in `results/results.json`. The design was public in commit `875fbf2` before the later data were opened on 2026-12-23. It changed 1 time(s) after that; see the deviations below.
 <!-- /results -->
 
 ## The claim
