@@ -131,6 +131,10 @@ bought and no mix of them is free of risk, they explain every expected return ex
 factors leave over) are zero. It does not prove prices rational (a mistake that many investors share also moves shares together), nor that a
 shared risk must be paid: since 1992 we see the movement and no clear pay.
 
+**Why it cannot be told.** [`ValueAndSizeOutcome.lean`](ValueAndSizeOutcome.lean): the error of an average falls with the root of the number of months. A premium with
+the size and the variation of the later years is expected to reach a t-value of two only after more than 1530 months, 127 years. Even the
+whole premium of the sample would have come to 1.7 in the months since. Months that depend on each other would make it longer.
+
 ## Deviations and limits
 
 - **Some later results were known.** The old project tested value and size on 2026-12-23, under the protocol of commit
