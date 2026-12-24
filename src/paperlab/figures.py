@@ -30,15 +30,23 @@ class Block(NamedTuple):
 
 
 def blocks(study: Study, effect: Effect, years: float) -> List[Block]:
-    """Blocks counted from the end of the sample, backwards and forwards, so that none mixes both."""
+    """
+    Blocks counted from the end of the sample, backwards and forwards, so that none mixes both.
+
+    A rest shorter than half a block at either end joins its neighbour.
+    """
     dates = effect.dates
     origin = study.sample[1] if study.sample else study.development[1]
     age = (dates - origin).total_seconds().to_numpy() / (365.25 * 86400.0)
     number = np.where(age <= 0, np.ceil(age / years) - 1, np.floor(age / years)).astype(int)
+    for edge, inside in ((number.max(), number.max() - 1), (number.min(), number.min() + 1)):
+        rest = number == edge
+        if (edge >= 0) == (inside >= 0) and (number == inside).any() and np.ptp(age[rest]) < 0.5 * years:
+            number[rest] = inside
     out = []
     for k in np.unique(number):
         mask = number == k
-        if mask.sum() < MINIMUM_OBSERVATIONS or np.ptp(age[mask]) < 0.5 * years:
+        if mask.sum() < MINIMUM_OBSERVATIONS:
             continue
         test = effect.estimate(mask)
         if test is None or not test.std_error > 0:
@@ -57,16 +65,17 @@ def draw(study: Study, effect: Effect, file: Path) -> None:
     figure, axis = plt.subplots(figsize=(7.2, 3.4), dpi=110)
     axis.set_axisbelow(True)
     axis.grid(axis="y", color=GRID, linewidth=0.8)
-    axis.axhline(0, color=MUTED, linewidth=0.9)
+    axis.axhline(design.get("null", 0.0), color=MUTED, linewidth=0.9)
     margin = pd.Timedelta(days=0.6 * 365.25 * years)
     if found:
         axis.set_xlim(found[0].middle - margin, max(found[-1].middle, study.publication if study.sample else found[-1].middle) + margin)
     if study.sample:
         start = max(study.sample[0], effect.dates[0], found[0].middle - margin if found else study.sample[0])
         axis.axvspan(start, study.sample[1], color=BAND, zorder=0)
-        axis.text(start, 1.01, " paper's sample", transform=axis.get_xaxis_transform(), color=MUTED, va="bottom")
+        axis.text(start, 1.01, "paper's sample", transform=axis.get_xaxis_transform(), color=MUTED, va="bottom", fontsize=8)
         axis.axvline(study.publication, color=MUTED, linewidth=0.9)
-        axis.text(study.publication, 1.01, " published", transform=axis.get_xaxis_transform(), color=MUTED, va="bottom")
+        axis.text(study.publication, 0.02, "published ", transform=axis.get_xaxis_transform(), color=MUTED, va="bottom",
+                  ha="right", rotation=90, fontsize=8)
     if "published" in design:
         axis.axhline(design["published"], color=MUTED, linewidth=1.4, dashes=(6, 4), zorder=1.5)
         axis.annotate(f"paper: {design['published']:g}", (1.0, design["published"]), xycoords=("axes fraction", "data"),
@@ -85,9 +94,9 @@ def draw(study: Study, effect: Effect, file: Path) -> None:
     else:
         axis.xaxis.set_major_formatter(mdates.ConciseDateFormatter(axis.xaxis.get_major_locator()))
     span = f"{years:g}-year" if years >= 1 else f"{years * 12:.0f}-month" if years * 12 >= 1 else f"{years * 365.25:.0f}-day"
-    figure.suptitle(design["label"], x=0.01, ha="left", fontsize=11, fontweight="bold")
-    axis.set_title(f"{design['unit']}, estimate and 95% interval in {span} blocks\n", loc="left", fontsize=9, color=MUTED)
-    figure.tight_layout()
+    figure.tight_layout(rect=(0.0, 0.0, 1.0, 0.86))
+    figure.text(0.012, 0.975, design["label"], va="top", fontsize=11, fontweight="bold")
+    figure.text(0.012, 0.905, f"{design['unit']}, estimate and 95% interval in {span} blocks", va="top", color=MUTED)
     file.parent.mkdir(parents=True, exist_ok=True)
     figure.savefig(file, metadata={"Date": None} if file.suffix == ".svg" else None)
     plt.close(figure)
