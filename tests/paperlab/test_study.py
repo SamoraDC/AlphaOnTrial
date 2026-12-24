@@ -143,7 +143,8 @@ def test_reports_are_generated_and_stable(made_up):
     folder, git = made_up
     root = folder.parents[1]
     page = f"# Title\n\n{report.START}\nold\n{report.END}\n\nProse stays.\n"
-    (folder / "README.md").write_text(page + "\n<!-- table extra -->\nstale\n<!-- /table -->\nend\n")
+    (folder / "README.md").write_text(page + "\n<!-- table extra -->\nstale\n<!-- /table -->\nend\n"
+                                      "<!-- table extra: Count, Name -->\nstale\n<!-- /table -->\n")
     (root / "README.md").write_text(page)
     git("add", ".")
     git("commit", "-q", "-m", "design")
@@ -154,8 +155,9 @@ def test_reports_are_generated_and_stable(made_up):
     text = (folder / "README.md").read_text()
     assert "Prose stays." in text and "old" not in text and "High minus low" in text
     assert "| a | 1.23 | 1 |\n| b |  | 20 |\n<!-- /table -->\nend" in text and "stale" not in text
+    assert "| 1 | a |\n| 20 | b |\n<!-- /table -->" in text
     front = (root / "README.md").read_text()
-    assert "**1 studies.**" in front and "Example and Sample (1992)" in front
+    assert "**1 study.**" in front and "Example and Sample (1992)" in front
     results = json.loads((folder / "results" / "results.json").read_text())
     assert report.with_t(results["effects"]["spread"]["windows"]["in_sample"]) in text
 
