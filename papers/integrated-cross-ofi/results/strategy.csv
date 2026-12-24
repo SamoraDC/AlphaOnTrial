@@ -1,0 +1,4 @@
+Days,Model,"Paper, % a day","At mid-prices, % a day",t,After half-spreads,After regular fees,Turnover a day,Minutes invested %
+Development,"Own flow, least squares",0.0833333,-0.231539,-0.410544,-12.0723,-98.8949,1447.04,97.8708
+Development,"All contracts, LASSO",0.170635,0.307795,0.228996,-8.63322,-105.282,1610.81,81.9801
+Development,"Own flow, LASSO",,-0.891202,-0.984913,-8.67534,-97.053,1472.96,80.9865
