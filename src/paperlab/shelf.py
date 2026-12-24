@@ -58,7 +58,7 @@ def page(studies: List[Study], results: Dict[str, Dict[str, Any]]) -> str:
         horizon = note.get("horizon", "")
         rows[shelf(found["verdict"])].append((_length(horizon), study.slug, "| " + " | ".join([
             f"[{study.design['paper'].get('short', study.slug)}](../papers/{study.slug}/README.md)", note.get("kind", ""), horizon,
-            f"{number(main['published'])} ({main['unit']})", with_t(windows.get("after_sample")),
+            f"{number(main.get('published'))} ({main['unit']})", with_t(windows.get("after_sample")),
             after_costs, fades, note.get("who_pays", ""), note.get("why", "")]) + " |"))
     count = sum(len(own) for own in rows.values())
     parts = [f"**{count} strategies and laws**: " + ", ".join(f"{SHELVES[name][0].lower()} {len(own)}" for name, own in rows.items() if own) + ".", ""]
