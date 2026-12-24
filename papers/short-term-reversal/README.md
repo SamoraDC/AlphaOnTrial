@@ -9,24 +9,29 @@ We found no code of his. Portfolios: [Kenneth French](https://mba.tuck.dartmouth
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
 | --- | --- | --- |
-| **reproduced** | **sealed** | **sealed** |
+| **reproduced** | **decayed** | **no** |
 
-| Estimate (t) | Published | Ours, in sample |
-| --- | ---: | ---: |
-|  | 1934-01 to 1987-12 | 1934-01 to 1987-12 |
-| **Last month's losers minus winners**, % per month | 1.99 (12.6)\* | 2.38 (7.3)\* |
-| The same, bought one trading day later, % per month (data 1963-01 to 1987-12) | 1.08 (5.4)\* | 2.05 (5.7)\* |
-| Losers against the average stock, % per month | 0.96 (10.2)\* | 1.10 (5.2)\* |
-| Average stock against the winners, % per month | 1.02 (12.0)\* | 1.28 (9.1)\* |
-| Losers minus winners, stocks weighted by size, % per month |  | 1.00 (4.0)\* |
-| … the same after trading costs |  | −0.65 (−2.6)\* |
-| Winners minus losers of the same month a year before, % per month | 0.93 (6.9)\* | 1.12 (8.0)\* |
+| Estimate (t) | Published | Ours, in sample | Before the sample | After the sample | Sample end to publication | After publication |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+|  | 1934-01 to 1987-12 | 1934-01 to 1987-12 | 1926-07 to 1933-12 | 1988-01 to 2026-10 | 1988-01 to 1990-07 | 1990-08 to 2026-10 |
+| **Last month's losers minus winners**, % per month | 1.99 (12.6)\* | 2.38 (7.3)\* | 6.68 (3.1)\* | 0.70 (2.6)\* | 1.69 (2.6) | 0.63 (2.2)\* |
+| The same, bought one trading day later, % per month (data 1963-01 to 2025-12) | 1.08 (5.4)\* | 2.05 (5.7)\* |  | 0.31 (1.1) | 1.55 (2.0) | 0.22 (0.7) |
+| Losers against the average stock, % per month | 0.96 (10.2)\* | 1.10 (5.2)\* | 4.05 (2.8)\* | 0.13 (0.6) | 0.68 (1.7) | 0.087 (0.4) |
+| Average stock against the winners, % per month | 1.02 (12.0)\* | 1.28 (9.1)\* | 2.63 (3.5)\* | 0.58 (4.1)\* | 1.01 (2.5) | 0.55 (4.0)\* |
+| Losers minus winners, stocks weighted by size, % per month |  | 1.00 (4.0)\* | 2.34 (1.5) | −0.36 (−1.2) | −0.12 (−0.2) | −0.38 (−1.2) |
+| … the same after trading costs |  | −0.65 (−2.6)\* | 0.69 (0.4) | −2.01 (−6.6)\* | −1.77 (−2.6) | −2.03 (−6.3)\* |
+| Winners minus losers of the same month a year before, % per month | 0.93 (6.9)\* | 1.12 (8.0)\* | 0.29 (0.3) | 0.64 (2.9)\* | 1.31 (2.3) | 0.59 (2.5)\* |
 
 \* the 95% interval excludes “no effect”.
 
+- Left after the sample: **30%** of the effect in the sample (95% interval 7% to 58%). The drop is 1.67 (t = 3.97, p < 0.001).
+- Half-life, if it decayed exponentially from the end of the sample: 8.30 years (95% interval 1.79 to 22.0).
+- What these data can show: an unchanged effect would come out above zero with probability 100%; the smallest effect found with 80% is 0.78. The loss of half of it would show as a drop with probability 87%, and as *decayed* less often, since it must also stay above zero.
+- Most likely single break: 1942-08, from 5.72 to 1.33, p = 0.001 (searched from 1938-09 to 2022-03).
+
 ![Last month's losers minus winners over time](results/effect.svg)
 
-Data: 9 public files, addresses and hashes in `results/results.json`. Later data seen before this design existed, on 2026-12-23, in the old project, under the protocol of commit `875fbf2`: *Last month's losers minus winners; Losers minus winners, stocks weighted by size*. The later data are still sealed.
+Data: 9 public files, addresses and hashes in `results/results.json`. Later data seen before this design existed, on 2026-12-23, in the old project, under the protocol of commit `875fbf2`: *Last month's losers minus winners; Losers minus winners, stocks weighted by size*. The design was public in commit `d4e5d92` before the later data were opened on 2026-12-24.
 <!-- /results -->
 
 ## The claim
@@ -44,12 +49,12 @@ The numbers are intercepts, as in the paper: what is left, in percent per month,
 size, the return of the market). Our main effect uses French's portfolios and is a fifth larger than the published one, because it holds other stocks:
 
 <!-- table constructions -->
-| Stocks | 1934–1962 % | 1934–1962 t | 1963–1987 % | 1963–1987 t | Sample % | Sample t |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Paper |  |  | 1.53 | 7.41 | 1.99 | 12.6 |
-| NYSE stocks only | 2.49 | 4.89 | 1.48 | 5.12 | 2.02 | 6.09 |
-| All exchanges, tenths cut at NYSE stocks (main effect) | 2.48 | 4.97 | 2.24 | 6.75 | 2.38 | 7.30 |
-| All exchanges, tenths of all stocks | 2.49 | 4.89 | 2.74 | 7.00 | 2.62 | 7.58 |
+| Stocks | 1934–1962 % | 1934–1962 t | 1963–1987 % | 1963–1987 t | Sample % | Sample t | 1988–2000 % | 1988–2000 t | 2001–2025 % | 2001–2025 t | Later % | Later t |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Paper |  |  | 1.53 | 7.41 | 1.99 | 12.6 |  |  |  |  |  |  |
+| NYSE stocks only | 2.49 | 4.89 | 1.48 | 5.12 | 2.02 | 6.09 | 0.44 | 1.32 | −0.32 | −1.04 | −0.064 | −0.28 |
+| All exchanges, tenths cut at NYSE stocks (main effect) | 2.48 | 4.97 | 2.24 | 6.75 | 2.38 | 7.30 | 1.54 | 4.01 | 0.28 | 0.72 | 0.70 | 2.42 |
+| All exchanges, tenths of all stocks | 2.49 | 4.89 | 2.74 | 7.00 | 2.62 | 7.58 | 2.42 | 4.20 | 0.54 | 1.09 | 1.18 | 3.01 |
 <!-- /table -->
 
 With stocks of the New York Stock Exchange (NYSE) only, we match the paper: 2.02% against 1.99%, and 1.48% against 1.53% since 1963. The article only says
