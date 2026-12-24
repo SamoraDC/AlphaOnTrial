@@ -1,0 +1,132 @@
+# Published numbers are those of the journal, not of the working paper, whose sample ends a year earlier. The later data
+# were sealed when this was written. What was known about them all the same is listed in the README, last section.
+
+[paper]
+title = "A Comprehensive Look at The Empirical Performance of Equity Premium Prediction"
+short = "Forecasting the stock market"
+authors = ["Ivo Welch", "Amit Goyal"]
+year = 2008
+journal = "The Review of Financial Studies"
+journal_short = "RFS"
+reference = "21(4), 1455-1508"
+doi = "10.1093/rfs/hhm014"
+published = "2008-07"
+topic = "Market timing and calendar"
+
+[windows]
+in_sample = ["1872-01", "2005-12"]
+
+[data]
+sources = [
+  "Amit Goyal's workbook of today, annual and monthly sheets, from which every effect is computed",
+  "the workbook behind the paper, which ends in 2005, only to check the reproduction",
+  "an R script by Ivo Welch, only to check our forecasts",
+]
+fidelity = "same"
+note = "the authors keep the workbook up to date; they have revised a few old series since 2008, such as net issuance, investment and the safe rate"
+
+[figure]
+block_years = 20             # one forecast a year
+
+[forecasts]
+all_at_once = ["d/p", "e/p", "svar", "b/m", "ntis", "eqis", "tbl", "lty", "ltr", "dfy", "dfr", "infl"]
+# "All" predictors, says the paper. d/e and tms are differences of others. The dividend yield is almost the same number as
+# d/p, and only without it do we get the five printed numbers of this regression.
+draws = 10000                # samples of the paper's bootstrap
+seed = 2008
+
+# The investor of Table 3, taken from Campbell and Thompson (2008, doi 10.1093/rfs/hhm055): he holds forecast / (risk
+# aversion x variance) of his money in stocks, never less than nothing and never more than the limit. The variance is
+# that of the last five years; they say so, the paper does not.
+[timing]
+first_month = "1927-12"      # start of the data; the first forecast is 20 years later
+first_forecast = "1947-12"
+risk_aversion = 3
+limit = 1.5
+variance_months = 60
+
+# Half of a round trip in large stocks by institutions, 1991 to 1993: Keim and Madhavan (1997), quoted by the paper on page
+# 1491. That is on the safe side after 2005, when index futures and funds cost less; before 1990 trading cost more.
+[costs]
+one_way_pct = 0.19
+
+# Per predictor: its first year; the numbers of Table 1 in percent, which are the adjusted R² in the sample and the gain in
+# root mean squared error of forecasts that begin 20 years later (the whole period) or in 1965, with their stars if they
+# have any; the sign rule and the utility gain of Table 3 in percent per month. eqis and i/k are not in the monthly
+# sheet. cay is left out: every update rewrites its past.
+[predictors]
+"d/p"  = { name = "Dividend-price ratio",  first = 1872, fit = 0.49,  whole_period = -0.11, from_1965 = -0.09, sign = 1,  timing = -0.10 }
+"d/y"  = { name = "Dividend yield",        first = 1872, fit = 0.91,  whole_period = -0.10, from_1965 = -0.31, sign = 1,  timing = -0.14 }
+"e/p"  = { name = "Earnings-price ratio",  first = 1872, fit = 1.08,  whole_period = -0.08, from_1965 = 0.11,  sign = 1,  timing = -0.04 }
+"d/e"  = { name = "Dividend payout",       first = 1872, fit = -0.75, whole_period = -0.31, from_1965 = -0.18, sign = -1, timing = -0.01 }
+"b/m"  = { name = "Book-to-market",        first = 1921, fit = 3.20,  whole_period = -0.01, from_1965 = -0.77, sign = 1,  timing = -0.22, fit_stars = 1 }
+"svar" = { name = "Stock variance",        first = 1885, fit = -0.76, whole_period = -2.33, from_1965 = 0.01,  sign = 1,  timing = -0.04 }
+"ntis" = { name = "Net equity issuance",   first = 1927, fit = 8.15,  whole_period = -0.26, from_1965 = -0.32, sign = -1, timing = 0.02, fit_stars = 3 }
+"eqis" = { name = "Equity share of issues", first = 1927, fit = 9.15, whole_period = 0.30,  from_1965 = 0.12, fit_stars = 3, stars_whole_period = 2 }
+"tbl"  = { name = "Treasury-bill rate",    first = 1920, fit = 0.34,  whole_period = -0.14, from_1965 = -0.18, sign = -1, timing = 0.10 }
+"lty"  = { name = "Long-term yield",       first = 1919, fit = -0.63, whole_period = -0.47, from_1965 = -0.76, sign = -1, timing = 0.06 }
+"ltr"  = { name = "Long-term bond return", first = 1926, fit = 0.99,  whole_period = -0.76, from_1965 = -1.18, sign = 1,  timing = 0.06 }
+"tms"  = { name = "Term spread",           first = 1920, fit = 0.16,  whole_period = -0.07, from_1965 = -0.03, sign = 1,  timing = 0.14 }
+"dfy"  = { name = "Default yield spread",  first = 1919, fit = -1.18, whole_period = -0.14, from_1965 = -0.12, sign = 1,  timing = -0.08 }
+"dfr"  = { name = "Default return spread", first = 1926, fit = 0.40,  whole_period = -0.03, from_1965 = -0.02, sign = 1,  timing = 0.01 }
+"infl" = { name = "Inflation",             first = 1919, fit = -1.00, whole_period = -0.20, from_1965 = -0.08, sign = -1, timing = 0.04 }
+"i/k"  = { name = "Investment to capital", first = 1947, fit = 6.63,  whole_period = 0.07,  from_1965 = 0.07, fit_stars = 2 }
+"all"  = { name = "All at once",           first = 1927, fit = 13.81, whole_period = -5.97, from_1965 = -6.19 }
+
+# Kinds of predictors, fixed before the opening, to say afterwards which of them helped.
+[kinds]
+"Price ratios" = ["d/p", "d/y", "e/p", "b/m"]
+"Interest rates, spreads and inflation" = ["tbl", "lty", "ltr", "tms", "dfy", "dfr", "infl"]
+"Share issues" = ["ntis", "eqis"]
+"Others" = ["d/e", "svar", "i/k"]
+
+[[effect]]
+id = "average_predictor"
+label = "Extra forecast error, average of 16 predictors"
+unit = "points per year"
+published = 0.23
+where = "Table 1, ΔRMSE of forecasts that begin in 1965 (i/k in 1967): mean of the 16 single predictors, sign changed; our arithmetic"
+main = true
+
+[[effect]]
+id = "dividend_price"
+label = "Extra forecast error, dividend-price ratio since 1892"
+unit = "points per year"
+published = 0.11
+where = "Table 1, d/p, ΔRMSE of forecasts that begin 20 years after the sample, sign changed"
+
+[[effect]]
+id = "all_at_once"
+label = "Extra forecast error, all predictors in one regression"
+unit = "points per year"
+published = 6.19
+where = "Table 1, kitchen sink, ΔRMSE of forecasts that begin in 1965, sign changed"
+
+[[effect]]
+id = "timer_loss"
+label = "Loss of a market timer who follows the dividend-price ratio"
+unit = "% per month"
+published = 0.10
+where = "Table 3, d/p, ΔCEV with the sign changed"
+
+[[effect]]
+id = "timer_sells"
+label = "… paid by the timer in months with fewer stocks than the patient investor"
+unit = "% per month"
+
+[[effect]]
+id = "best_timer"
+label = "Gain of a market timer who follows the term spread, the best of 18"
+unit = "% per month"
+published = 0.144
+where = "Section 5.4 (vii), page 1493, ΔCEV; 0.14 in Table 3, the largest there"
+tradable = true
+
+[proof]
+module = "EquityPremium"
+theorems = ["EquityPremium.expected_gain", "EquityPremium.late_failure_means_change", "EquityPremium.assumptions_are_possible"]
+says = [
+  "The expected gain of the regression over the past average is the squared signal times the squared slope less the sampling variance of the fitted slope.",
+  "A regression that is expected to win early and to lose later has changed in between; a lack of data hurts early forecasts, not late ones.",
+  "All these assumptions can hold together, for every line, every path of the predictor and every pattern of changes.",
+]
