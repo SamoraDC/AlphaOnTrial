@@ -35,7 +35,7 @@ We found no code of his. Portfolios: [Kenneth French](https://mba.tuck.dartmouth
 
 ![Last month's losers minus winners over time](results/effect.svg)
 
-Data: 9 public files, addresses and hashes in `results/results.json`. Later data seen before this design existed, on 2026-12-23, in the old project, under the protocol of commit `875fbf2`: *Last month's losers minus winners; Losers minus winners, stocks weighted by size*. The design was public in commit `d4e5d92` before the later data were opened on 2026-12-24.
+Data: 9 public files, addresses and hashes in `results/results.json`. Later data seen before this design existed, on 2026-12-23, in the old project, under the protocol of commit `875fbf2`: *Last month's losers minus winners; Losers minus winners, stocks weighted by size*. The design was public in commit `d4e5d92` before the later data were opened on 2026-12-24. The shared statistics or data readers were corrected after the opening, and all numbers were computed again.
 <!-- /results -->
 
 ## The claim
