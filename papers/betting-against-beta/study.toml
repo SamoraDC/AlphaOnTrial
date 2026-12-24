@@ -97,7 +97,11 @@ theorems = [
   "BettingAgainstBeta.Equilibrium.who_pays",
 ]
 says = [
-  "Where borrowing is limited, expected returns rise with beta more slowly than the CAPM says.",
-  "The bet against beta pays on average exactly when a borrowing limit keeps some investor from a portfolio that he would prefer.",
+  "Where a borrowing limit binds, expected returns rise with beta more slowly than the CAPM says.",
+  "The bet against beta never loses on average, and it pays exactly when a borrowing limit keeps some investor from a portfolio that he would prefer.",
   "Over all investors alphas add up to zero: if betas differ, those whose limit binds more than average pay those whose limit binds less.",
 ]
+
+[summary]
+note = "Before costs the bet still earns 0.50% a month since 2012, but whether it shrank is open. After costs no profit is shown: the paper's version loses most or all of it, and the version weighted by size is too noisy."
+who_pays = "Investors who want more than the market but may not or will not borrow, so they hold high-beta stocks that pay too little for their risk."
