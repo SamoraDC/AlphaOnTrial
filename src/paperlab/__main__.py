@@ -2,8 +2,8 @@
 python -m paperlab run STUDY...       estimate what the study may see now
 python -m paperlab finalize STUDY...  open the later data; the design must be on the remote branch
 python -m paperlab report [STUDY...]   rewrite the generated tables of these studies, or of all and the front page;
-                                      --check fails if one was old
-python -m paperlab numbers [STUDY...]  numbers in the prose that no result contains, for a person to check
+                                      --check fails if a table or a result was old
+python -m paperlab numbers [STUDY...]  where every number in the prose comes from, for a person to check
 python -m paperlab article DOI...      the reference and where the article can be read legally
 python -m paperlab prove STUDY...      check the Lean proof of these studies alone
 python -m paperlab proofs [--write]   build the Lean proofs and list their axioms; --write updates lakefile.toml
@@ -19,12 +19,15 @@ from paperlab.study import ROOT, Study
 
 def show(study: Study, results: Dict[str, Any]) -> None:
     print(f"{study.slug}: {'sealed' if results['sealed'] else 'open'}, verdict {results['verdict']}")
+    for line in results.get("moved_when_opened", []):
+        print(f"  MOVED WHEN OPENED: {line}")
     for name, effect in results["effects"].items():
         published = study.effects[name].get("published")
         print(f"  {name} [{study.effects[name]['unit']}] published {report.number(published)}")
         for window, test in effect["windows"].items():
             net = f"   after costs {report.with_t(test['net'])}" if test["net"] else ""
-            print(f"    {window:18} {test['from']} to {test['to']}  {report.with_t(test):>16}  n={test['n']}{net}")
+            line = f"    {window:18} {test['from']} to {test['to']}  {report.with_t(test):>17}  n={test['n']}{net}"
+            print(line.replace("\\*", "*"))
 
 
 def main() -> int:
@@ -38,11 +41,12 @@ def main() -> int:
     if options.command == "report":
         chosen = [Study(name) for name in options.studies]
         changed = [name for study in chosen for name in report.write_study(study)] if chosen else report.write_all()
-        print("\n".join(changed) if changed else "every table is current")
-        return int(options.check and bool(changed))
+        old = report.stale(chosen or report.studies())
+        print("\n".join(changed + old) if changed or old else "every table is current")
+        return int(options.check and bool(changed or old))
     if options.command == "numbers":
         chosen = [Study(name) for name in options.studies] or report.studies()
-        print("\n".join(line for study in chosen for line in numbers.unmatched(study)) or "every number has a source")
+        print("\n".join(numbers.listing(study) for study in chosen))
         return 0
     if options.command == "article":
         print("\n".join(articles.describe(doi) for doi in options.studies))
