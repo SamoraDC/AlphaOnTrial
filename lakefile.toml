@@ -1,7 +1,7 @@
 # Written by `python -m paperlab proofs --write` from the [proof] tables of the studies.
 name = "papers"
 version = "0.1.0"
-defaultTargets = ["Common", "Momentum", "PublicationDecay"]
+defaultTargets = ["Common", "BettingAgainstBeta", "BitcoinMomentum", "CurrencyCarry", "EquityPremium", "Har", "MarketMaking", "Momentum", "OrderFlowImbalance", "PublicationDecay", "ValueAndSize"]
 
 [[require]]
 name = "mathlib"
@@ -13,9 +13,41 @@ name = "Common"
 srcDir = "lean"
 
 [[lean_lib]]
+name = "BettingAgainstBeta"
+srcDir = "papers/betting-against-beta"
+
+[[lean_lib]]
+name = "BitcoinMomentum"
+srcDir = "papers/bitcoin-momentum"
+
+[[lean_lib]]
+name = "CurrencyCarry"
+srcDir = "papers/currency-carry"
+
+[[lean_lib]]
+name = "EquityPremium"
+srcDir = "papers/equity-premium-prediction"
+
+[[lean_lib]]
+name = "Har"
+srcDir = "papers/har-volatility"
+
+[[lean_lib]]
+name = "MarketMaking"
+srcDir = "papers/market-making"
+
+[[lean_lib]]
 name = "Momentum"
 srcDir = "papers/momentum"
 
 [[lean_lib]]
+name = "OrderFlowImbalance"
+srcDir = "papers/order-flow-imbalance"
+
+[[lean_lib]]
 name = "PublicationDecay"
 srcDir = "papers/publication-decay"
+
+[[lean_lib]]
+name = "ValueAndSize"
+srcDir = "papers/value-and-size"
