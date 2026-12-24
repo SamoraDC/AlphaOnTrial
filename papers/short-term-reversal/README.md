@@ -136,6 +136,10 @@ the differences between expected returns. Without the last day the spread drops 
 prices do not reverse, a trader who pays the spread does not gain on average. A market of fair coins meets all assumptions. Not proved: that markets follow the model.
 Stocks that do not trade every day are left out, and the theorem holds all stocks, not two tenths.
 
+**What went wrong.** [`ShortTermReversalOutcome.lean`](ShortTermReversalOutcome.lean): a bet that can be closed on any day earns at most the sum of its good
+stretches less one round trip. Since 1988 these are 0.97%, 0.56% and 0.037% per month ([table](results/days.csv)); a round trip in a similar sort cost 4.70%, and 2.39%
+since 2001 ([table](results/costs.csv)). So no day of closing pays. That gains and costs of two similar sorts belong together is an assumption.
+
 ## Deviations and limits
 
 - **Later data were opened before**, on 2026-12-23 in the old project, under the protocol of commit [`875fbf2`](../../legacy/config/research/protocol.toml): the main
