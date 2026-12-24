@@ -1,0 +1,50 @@
+[
+ {
+  "design_commit": "88469ceb86ea5cc97384aeb794469c1fc05dca20",
+  "design_sha256": "8dbcd1d25e7bead25a60c58744bd93b61254ad42ca6d21d63f9dbe2f0682d650",
+  "engine_commit": "d4e5d92c23ae76ae52db92674e139ed8e300a21b",
+  "engine_sha256": "e7f614bc2b50495d132aed2aeff4af37c2787f3f7b80b3ad48aeea6c69cc0f82",
+  "opened": "2026-12-24",
+  "sealed": {
+   "explained_tomorrow": {
+    "in_sample": {
+     "n": 31,
+     "estimate": 68.0542,
+     "std_error": 7.02866,
+     "net": null,
+     "details": {}
+    }
+   },
+   "saved_in_stocks": {
+    "in_sample": {
+     "n": 31,
+     "estimate": 38.0409,
+     "std_error": 13.7712,
+     "net": null,
+     "details": {}
+    }
+   },
+   "saved_in_bonds": {},
+   "saved_in_the_franc": {},
+   "weight_of_the_week": {
+    "in_sample": {
+     "n": 2893,
+     "estimate": 0.28925,
+     "std_error": 0.0650052,
+     "net": null,
+     "details": {}
+    }
+   },
+   "weight_of_the_month": {
+    "in_sample": {
+     "n": 2893,
+     "estimate": 0.256514,
+     "std_error": 0.0444927,
+     "net": null,
+     "details": {}
+    }
+   }
+  },
+  "moved": []
+ }
+]
