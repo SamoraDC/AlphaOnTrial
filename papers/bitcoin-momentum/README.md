@@ -126,6 +126,11 @@ between the weeks after two groups is the slope times the gap between the groups
 after better weeks loses by it, compared with always holding his average share. It does not prove that the slope is positive or the
 forecast a line.
 
+**What went wrong.** [`BitcoinMomentumOutcome.lean`](BitcoinMomentumOutcome.lean): with the same slope, the gain of the rule grows with the square of the weekly
+swings, but the money that it moves only with the swings. So it pays only while prices swing enough. The cost that it can bear fell from
+3.85% to 0.97% per dollar moved. Calmer prices did more than the smaller slope: with the old slope and the later swings 42% of the old
+value would be left, with the later slope and the old swings 61%.
+
 ## Deviations and limits
 
 - **What could overturn the result.** The interval begins at 0.006, just above zero. Another last day of the week, or leaving out a single
