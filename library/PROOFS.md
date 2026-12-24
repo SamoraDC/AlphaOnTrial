@@ -24,7 +24,7 @@ Lean checks that the statements follow, a reader has to judge whether they say s
   (`fast_enough_iff`). If it is worth no more than the cost, no speed helps (`speed_does_not_help`).
 
 <!-- proofs: written by `python -m paperlab report`, do not edit -->
-**81 theorems** about 17 papers.
+**89 theorems** about 19 papers.
 
 ## Betting against beta
 
@@ -52,6 +52,16 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 
 - The gain of the rule grows with the square of the weekly swings, its trades only with the swings: it pays exactly when prices swing by more than a threshold given by cost and slope. (`pays_iff_prices_swing_enough`)
 - The rule can bear a quarter of the old cost; calmer prices took more of it than the smaller slope. (`calmer_prices_did_more`)
+
+## Pairs of coins
+
+**The argument of the paper**, [`CryptoPairs.lean`](../papers/crypto-pairs-frequency/CryptoPairs.lean), in the words of [the report](../papers/crypto-pairs-frequency/README.md#what-lean-proves):
+
+- When a pair comes together, the profit is the gap at the opening, less what the dear coin was expected to gain on the other, plus a bet on the direction of the market. (`profit_when_they_meet`)
+- The gain of a pair that comes together is sure whatever the market does exactly when both coins have the same standard deviation and the gap exceeds the difference of their old trends. (`sure_iff_equally_restless`)
+- For two equally restless coins the trade pays exactly when the gap at the opening exceeds the cost and the difference of the old trends, divided by the standard deviation. (`pays_iff_the_gap_is_wide`)
+
+**What decided the outcome**: the later data are still sealed.
 
 ## Currency carry
 
@@ -124,13 +134,23 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 
 **What decided the outcome**: the later data are still sealed.
 
+## Cross-impact
+
+**The argument of the paper**, [`IntegratedCrossOfi.lean`](../papers/integrated-cross-ofi/IntegratedCrossOfi.lean), in the words of [the report](../papers/integrated-cross-ofi/README.md#what-lean-proves):
+
+- Of two forecasts that know nothing, the smaller one has the higher out-of-sample R², by exactly the difference in size. (`gain_without_information`)
+- If a price moves only with its own flow, other assets appear in the regression exactly as far as that flow is measured with an error. (`cross_term_is_measurement_error`)
+- Orders at the market can earn money only if the move that can be known is large enough for their cost and their number. (`trading_needs_skill`)
+
+**What decided the outcome**: the later data are still sealed.
+
 ## Buying an hour's crash
 
 **The argument of the paper**, [`IntradayCrash.lean`](../papers/intraday-crash-reversal/IntradayCrash.lean), in the words of [the report](../papers/intraday-crash-reversal/README.md#what-lean-proves):
 
 - If a move is news that stays plus pressure that passes, the slope of the rebound on the fall is the share of pressure in the variance of the moves. (`slope_is_the_share_of_pressure`)
 - Buyers who dislike risk take over what others must sell exactly when the price is expected to come back by their cost plus a reward that grows with the amount and the variance and shrinks with the number of buyers. (`the_rebound_pays_the_risk`)
-- Buying a fall pays after costs exactly when the fall is larger than the cost divided by the part that is expected to come back. (`pays_iff_the_fall_is_large`)
+- If a fixed part of every fall is expected to come back, the average rebound of any filter is that part of its average fall, and buying pays exactly when the average fall is larger than the cost divided by the part. (`pays_iff_the_average_fall_is_large`)
 
 **What decided the outcome**: the later data are still sealed.
 
@@ -186,9 +206,11 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 **What decided the outcome**, [`OrderFlowImbalanceOutcome.lean`](../papers/order-flow-imbalance/OrderFlowImbalanceOutcome.lean), in the words of [the report](../papers/order-flow-imbalance/README.md#what-lean-proves):
 
 - The flow of now forecasts the next price change only through the flow that follows it: as much as the flow repeats itself. (`the_law_forecasts_only_what_repeats`)
-- Where the flow does not repeat itself, even an exact law forecasts nothing. (`an_exact_law_can_forecast_nothing`)
-- Following a strong imbalance for a minute earned 0.41 basis points, less than a twentieth of the two fees. (`following_does_not_pay`)
-- A filled resting order needed a rebate of 0.62 basis points to come out even, because the price moved against it by more than the half-spread that it earned. (`resting_needs_a_rebate`)
+- Where the next flow is balanced and independent of the flow of now, no rule that trades on the flow of now gains anything, even if the law is exact. (`an_exact_law_can_forecast_nothing`)
+- Following the flow gains on average exactly when the slope of the law times the flow that the follower caught is more than his costs. (`following_pays_iff`)
+- Following a strong imbalance for a minute earned 0.41 basis points, less than a twentieth of two fees of 5. (`following_does_not_pay`)
+- Resting orders come out even exactly when the rebate covers what the price moved against them beyond what they earned at the fill. (`resting_pays_iff`)
+- With the averages that we measured, that takes a rebate of 0.62 basis points. (`resting_needs_a_rebate`)
 
 ## Decay of published stock signals
 
