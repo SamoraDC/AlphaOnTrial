@@ -116,6 +116,15 @@ says = [
   "What surprises the carry trader is the world shock, plus a remainder of the countries' own shocks that shrinks as both groups grow.",
 ]
 
+[proof.outcome]
+module = "CurrencyCarryOutcome"
+theorems = ["CurrencyCarryOutcome.pays_iff_enough_is_kept", "CurrencyCarryOutcome.less_was_kept", "CurrencyCarryOutcome.the_smaller_gap_did_more"]
+says = [
+  "The carry trade earns money exactly when the part of the interest gap that the trader keeps exceeds the cost as a part of the gap.",
+  "From publication to April 2020 he kept 37% of the gap instead of 75%, and his costs took 22%.",
+  "Six tenths of the fall came from the smaller interest gap, four tenths from exchange rates that took back more of it.",
+]
+
 [summary]
 note = "From 2010 to May 2021 the carry trade earned almost nothing after costs, but eleven years are too few to call it dead; a version with central bank rates still earned something before costs, up to 2026."
 who_pays = "Most likely those who owe high-rate currencies and pay for foreign money; perhaps also savers who hold low-rate currencies as shelter from crises."
