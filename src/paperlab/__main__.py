@@ -2,6 +2,7 @@
 python -m paperlab run STUDY...       estimate what the study may see now
 python -m paperlab finalize STUDY...  open the later data; the design must be on the remote branch
 python -m paperlab report [--check]   rewrite the generated tables; --check fails if one was old
+python -m paperlab numbers [STUDY...]  numbers in the prose that no result contains, for a person to check
 python -m paperlab proofs [--write]   build the Lean proofs and list their axioms; --write updates lakefile.toml
 """
 
@@ -9,7 +10,7 @@ import argparse
 import sys
 from typing import Any, Dict
 
-from paperlab import proofs, report
+from paperlab import numbers, proofs, report
 from paperlab.study import ROOT, Study
 
 
@@ -26,7 +27,7 @@ def show(study: Study, results: Dict[str, Any]) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(prog="paperlab", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=["run", "finalize", "report", "proofs"])
+    parser.add_argument("command", choices=["run", "finalize", "report", "numbers", "proofs"])
     parser.add_argument("studies", nargs="*")
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--write", action="store_true")
@@ -35,6 +36,10 @@ def main() -> int:
         changed = report.write_all()
         print("\n".join(changed) if changed else "every table is current")
         return int(options.check and bool(changed))
+    if options.command == "numbers":
+        chosen = [Study(name) for name in options.studies] or report.studies()
+        print("\n".join(line for study in chosen for line in numbers.unmatched(study)) or "every number has a source")
+        return 0
     if options.command == "proofs":
         found = report.studies()
         if options.write:
