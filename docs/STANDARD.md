@@ -20,11 +20,20 @@ complete example. [`papers/publication-decay`](../papers/publication-decay) show
 3. Compare with the published number. Fix real mistakes. Do not tune: a choice needs a reason that would stand without
    seeing its effect on the result. What cannot be matched is reported.
 4. Commit and push the design. Then, and only then, `python -m paperlab finalize <study>` opens the later data.
-5. Write the report from the results. Prove the theorem. Run `report`, `numbers`, `prove` and the tests.
+5. Write the report from the results. Prove the theorem. Run `report`, `numbers`, `prove` and the tests. A second reader, who did not
+   write the study, checks it against the article and the raw data.
 
 Nobody computes, plots or prints a number from after the sample before step 4, not even to check the code. Test code on
-the paper's own sample or on made-up data. A change of the code after step 4 is allowed when it fixes an error; it is recorded
-by the program and explained under "Deviations and limits".
+the paper's own sample or on made-up data.
+
+**The seal.** Until step 4 the study is sealed: `study.visible` cuts every table at the end of the sample, and a run stops when an
+effect or a table reaches further. Any change of `study.toml` or of a file of code closes the study again, until the new version
+is pushed and `finalize` runs once more. Only `[summary]`, `[proof]`, Markdown and Lean files may change freely. A change after
+opening is allowed when it fixes an error; the program records it and the report explains it under "Deviations and limits". If
+the numbers of the sample move when the later data are opened, the report says so in bold: something looked ahead.
+
+If somebody saw later results before the design existed, `results/openings.json` says so:
+`{"inherited": true, "opened": "2026-12-23", "effects": ["main_effect"], "note": "in the old project"}`.
 
 ## Getting the article
 
@@ -38,12 +47,15 @@ by the program and explained under "Deviations and limits".
 
 - **One main effect**, the number the paper is known for, and at most six others: parts of the claim, the two sides of a
   spread, a version that can be traded, a test of the explanation. Decide all of them before opening the later data.
-- Write every effect so that **a positive number agrees with the paper**. `where` names the table and the panel.
+- Write every effect so that **a larger number agrees with the paper**. `where` names the table and the panel. When "no effect" is not zero,
+  say so: `null = 100.0` for an error as a percentage of the benchmark's, for example.
 - `fidelity`: `same` (the authors' data or the same source), `similar` (same idea, other construction or provider),
   `transfer` (the paper's data are not public; another market or period is used). A transfer has
   `development = [first, last]`, a short stretch for writing the code, instead of `in_sample`.
 - `published` is the month of the journal issue. If the idea was public long before, say so in the report.
-- **Costs** need a source and must be on the safe side. If the paper proposes no strategy, give no `net`.
+- **Costs** need a source and must be on the safe side. `net` is the same positions minus their costs, never another version of the
+  strategy. When the version that can be traded is not the main effect, it is an effect of its own with `tradable = true`,
+  and its `net` decides the answer. If the paper proposes no strategy, give no `net`.
 - `[figure] block_years` sets the blocks of the figure: 5 by default, less for short samples.
 
 ```toml
@@ -51,12 +63,12 @@ by the program and explained under "Deviations and limits".
 [windows]        # in_sample = ["1965-01", "1989-12"]
 [data]           # sources = [...], fidelity, note
 [costs]          # whatever replicate.py needs, with the source in a comment
-[[effect]]       # id, label, unit, published, published_t, where, main = true
+[[effect]]       # id, label, unit, published, published_t, where, main = true, tradable = true, null = 0.0
 [proof]          # module, theorems = ["Module.name"], says = ["one plain sentence per theorem"]
 ```
 
 Topics: `Stock selection`, `Market timing and calendar`, `Market microstructure`, `Crypto`, `Volatility and risk`,
-`Bonds, currencies and commodities`, `Portfolio choice`, `Do published effects last?`.
+`Bonds, currencies and commodities`, `Portfolio choice`, `The effect of publication`.
 
 ## The code
 
@@ -67,10 +79,16 @@ Topics: `Stock selection`, `Market timing and calendar`, `Market microstructure`
   appear in the data because they survived.
 - `mean_effect(id, returns, net=...)` covers a mean return. For anything else build an `Effect` whose `estimate`
   takes a mask over `dates` and returns a `stats.Test`, or `None` when the window says nothing. Use the
-  standard errors of `paperlab.stats`; if the paper needs others, write them and test them against a reference.
+  standard errors of `paperlab.stats`; if the paper needs others, write them, give `make_test` their degrees of freedom and test them
+  against a reference.
+- **Overlapping returns and slow predictors** (a dividend yield, an interest rate) make every standard error too small. Show with
+  made-up data like the paper's that a false claim appears about 5% of the time, or use non-overlapping returns.
+- Missing values stay missing. Never fill a gap with zero, and never let a day without data count as a day without a return.
 - `paperlab.sorts.sides` splits a spread into its long and its short side.
 - Keep the whole run under two minutes and 2 GB. Reduce large files day by day with `paperlab.sources.cached(name, make, keep_raw=False)`,
-  which keeps their addresses and hashes on record.
+  which keeps their addresses and hashes on record. Put `make` in a file of its own, for example `reduce.py`, and load it with
+  `study.module("reduce")`: the table is made again whenever that file changes. Reduce whole files and cut the result with
+  `study.visible`; a table cut inside `make` would stay cut after the opening.
 - Random numbers need a fixed seed. Two runs must give the same `results.json`.
 - Do not edit `src/paperlab` for one study.
 
@@ -84,7 +102,7 @@ Sections, in this order. Aim at 80 to 130 lines. Write for a reader who trades b
 4. **The claim**: what the authors found and why it mattered.
 5. **Reproduction**: what was matched, what was not, and why.
 6. **After the sample**: what the later data say. Read the verdict together with its interval and its power: *inconclusive* is not *dead*,
-   and a wide interval is a result too.
+      and a wide interval is a result too. *Holds* says that more than half is left, not that nothing was lost.
 7. **Can it be traded?** Costs, capacity, borrowing, the size of the companies. Leave it out if no strategy is proposed.
 8. **Who pays**, with these parts:
    - *In the authors' view*: who is on the other side and why, with a quote of at most 25 words and its page. If they do not say, write that.
@@ -99,6 +117,8 @@ Rules for the text:
 
 - Every number comes from the results, from the paper with its place, or from a linked source. Extra tables go into `tables(study)`
   and appear between `<!-- table name -->` and `<!-- /table -->`, or `<!-- table name: Column, Column -->` for some columns.
+- `python -m paperlab numbers <study>` lists every number of the text with the results it may come from. Read each line: it finds numbers
+  without a source, and sentences that quote the right number for the wrong thing.
 - Link every source by DOI or stable address, and open it before citing it. Never cite from memory.
 - Short sentences, plain words, no praise. Explain a technical term the first time.
 - The purpose is to learn, not to win against the authors. An effect that lasted is as interesting as one that did not.
