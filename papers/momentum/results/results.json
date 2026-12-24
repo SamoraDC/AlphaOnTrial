@@ -2,7 +2,7 @@
  "slug": "momentum",
  "sealed": false,
  "design_sha256": "c28054ca21a8207063c0eba2e48951951849bcf66d0fd30cf1b2867fc13710d0",
- "engine_sha256": "e4f9f556ed74040d165880b988e52f07c3ce6e1ce36e328f58b262adc47a3dba",
+ "engine_sha256": "e5d94966c7fd5f80fc8e2c1d2e12953db5193aa9aa0e9809207955e4092a6dc8",
  "openings": [
   {
    "inherited": true,
