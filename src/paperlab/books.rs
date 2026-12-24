@@ -11,8 +11,8 @@
 //
 // quotes  (one row per message)  time, bid, ask, bid_size, ask_size: to look up the state just before a trade
 // tenths  (864,000 rows)  best quotes and sizes, size of 5 levels, distance from the best price to the average price of
-//                         an order of 400,000 dollars, order flow at level 1, 2-5 and 6-10, number of messages, and of
-//                         the last one: milliseconds after the start of the step, and between "cts" and "ts"
+//                         an order of 10,000 and of 400,000 dollars, order flow at level 1, 2-5 and 6-10, number of
+//                         messages, and of the last one: milliseconds after the start of the step, and between "cts" and "ts"
 // deep    (864,000 rows)  on request: distance from the best price and size of ten levels a side
 // seconds  (86,400 rows)  for ten levels a side: distance from the best price, size and order flow; from the best 200
 //                         levels: how far they reach, dollars offered within some basis points of the mid-price
@@ -27,7 +27,8 @@ const DEPTH: usize = 200; // later files hold no more, so that all years are mea
 const SCALE: i64 = 10_000_000_000; // prices are whole numbers of 1e-10
 const BANDS: [f64; 6] = [1.0, 2.0, 5.0, 10.0, 20.0, 50.0]; // basis points from the mid-price
 const ORDERS: [f64; 3] = [1e4, 1e5, 1e6]; // dollars
-const LIQUIDITY: f64 = 4e5; // dollars, the order of Albers, Cucuringu, Howison and Shestopaloff (2021, 2025)
+const SMALL: f64 = 1e4; // dollars, the order of our strategies
+const LARGE: f64 = 4e5; // dollars, the order of Albers, Cucuringu, Howison and Shestopaloff (2021, 2025)
 
 type Side = BTreeMap<i64, f64>; // price from the inside out (bids are stored negative), size
 
@@ -168,21 +169,25 @@ impl Book {
         }
         let total = |t: &Top, n: usize| t.size[..n].iter().sum::<f64>();
         let values = [-bid.price[0] as f64 / SCALE as f64, ask.price[0] as f64 / SCALE as f64, bid.size[0], ask.size[0],
-                      total(bid, 5), total(ask, 5), self.beyond_best(&self.bids), self.beyond_best(&self.asks)];
+                      total(bid, 5), total(ask, 5), self.beyond_best(&self.bids, SMALL), self.beyond_best(&self.asks, SMALL),
+                      self.beyond_best(&self.bids, LARGE), self.beyond_best(&self.asks, LARGE)];
         for (column, value) in table.columns.iter_mut().zip(values) {
             column[row] = value;
         }
     }
 
-    /// Basis points from the best price to the average price of an order of LIQUIDITY dollars; NaN beyond DEPTH levels.
-    fn beyond_best(&self, side: &Side) -> f64 {
+    /// Basis points from the best price to the average price of an order of so many dollars; NaN beyond DEPTH levels.
+    fn beyond_best(&self, side: &Side, order: f64) -> f64 {
         let (mut spent, mut bought, mut best) = (0.0, 0.0, f64::NAN);
         for (price, size) in side.iter().take(DEPTH) {
             let at = price.abs() as f64 / SCALE as f64;
             let dollars = self.dollars(at, *size);
             best = if best.is_nan() { at } else { best };
-            if spent + dollars >= LIQUIDITY {
-                return ((LIQUIDITY / (bought + (LIQUIDITY - spent) / at)) / best - 1.0).abs() * 1e4;
+            if spent + dollars >= order {
+                if spent == 0.0 {
+                    return 0.0; // the best level is enough
+                }
+                return ((order / (bought + (order - spent) / at)) / best - 1.0).abs() * 1e4;
             }
             spent += dollars;
             bought += dollars / at;
@@ -262,7 +267,7 @@ fn run() -> Result<(), String> {
     let midnight: i64 = midnight.parse().map_err(|_| "midnight must be a whole number")?;
 
     let states = 4 * LEVELS + 2 * (1 + BANDS.len() + ORDERS.len());
-    let mut tenths = Table::new(100, 14, 8..12);
+    let mut tenths = Table::new(100, 16, 10..14);
     let mut deep = Table::new(100, if want_deep { 4 * LEVELS } else { 0 }, 0..0);
     let mut seconds = Table::new(1000, states + LEVELS, states..states + LEVELS);
     let mut book = Book { bids: Side::new(), asks: Side::new(), tops: None, inverse };
@@ -291,12 +296,6 @@ fn run() -> Result<(), String> {
         };
         let sent = whole(head, b"\"ts\":").ok_or_else(|| fail("no time"))?;
         let bids = find(&line, b"\"b\":[").ok_or_else(|| fail("no bids"))?;
-        let mut before = None;
-        if snapshot {
-            before = book.tops.map(|_| (std::mem::take(&mut book.bids), std::mem::take(&mut book.asks)));
-            book.bids.clear();
-            book.asks.clear();
-        }
         let tail = &line[line.len().saturating_sub(120)..];
         let update = whole(tail, b"\"u\":").ok_or_else(|| fail("no number"))?;
         let made = whole(tail, b"\"cts\":");
@@ -323,6 +322,12 @@ fn run() -> Result<(), String> {
             seconds.next += 1;
         }
 
+        let mut before = None; // the rows that end before this message are written, now the old book may go
+        if snapshot {
+            before = book.tops.map(|_| (std::mem::take(&mut book.bids), std::mem::take(&mut book.asks)));
+            book.bids.clear();
+            book.asks.clear();
+        }
         if !snapshot && update != last_update + 1 {
             lost += 1;
             first_lost = if first_lost < 0 { clock } else { first_lost };
@@ -342,7 +347,7 @@ fn run() -> Result<(), String> {
             if let (Some((old_bid, old_ask)), false) = (&book.tops, snapshot) {
                 let (demand, supply) = (added(old_bid, &bid), added(old_ask, &ask));
                 if r < tenths.rows {
-                    for (column, levels) in [(8, 0..1), (9, 1..5), (10, 5..10)] {
+                    for (column, levels) in [(10, 0..1), (11, 1..5), (12, 5..10)] {
                         tenths.columns[column][r] += levels.map(|m| demand[m] - supply[m]).sum::<f64>();
                     }
                 }
@@ -353,9 +358,9 @@ fn run() -> Result<(), String> {
                 }
             }
             if r < tenths.rows {
-                tenths.columns[11][r] += 1.0;
-                tenths.columns[12][r] = (clock - r as i64 * tenths.step) as f64;
-                tenths.columns[13][r] = made.map_or(f64::NAN, |made| (sent - made) as f64);
+                tenths.columns[13][r] += 1.0;
+                tenths.columns[14][r] = (clock - r as i64 * tenths.step) as f64;
+                tenths.columns[15][r] = made.map_or(f64::NAN, |made| (sent - made) as f64);
             }
             if bid.known > 0 && ask.known > 0 {
                 let state = [clock as f64, -bid.price[0] as f64 / SCALE as f64, ask.price[0] as f64 / SCALE as f64, bid.size[0], ask.size[0]];
