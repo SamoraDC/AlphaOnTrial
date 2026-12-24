@@ -24,7 +24,7 @@ Lean checks that the statements follow, a reader has to judge whether they say s
   (`fast_enough_iff`). If it is worth no more than the cost, no speed helps (`speed_does_not_help`).
 
 <!-- proofs: written by `python -m paperlab report`, do not edit -->
-**61 theorems** about 12 papers.
+**65 theorems** about 13 papers.
 
 ## Betting against beta
 
@@ -79,6 +79,17 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 
 - A timer earns more than an investor who always holds the same share of stocks exactly when his skill, the covariance of his share with the return that follows, exceeds the reward for the stocks that he did not hold. (`timing_pays_iff`)
 - Since 2006 the timer of the dividend-price ratio fell short by half a percent a month, and his lower risk made good little more than half of that. (`lower_risk_did_not_make_it_good`)
+
+## The 101 formulas
+
+**The argument of the paper**, [`FormulaicAlphas.lean`](../papers/formulaic-alphas/FormulaicAlphas.lean), in the words of [the report](../papers/formulaic-alphas/README.md#what-lean-proves):
+
+- Formulas that are alike and have the correlation ρ with each other have together the Sharpe ratio of one of them times the root of n / (1 + (n − 1) ρ). (`sharpe_of_mix`)
+- However many formulas are added, the mix never passes the ratio of one divided by the root of the correlation. (`correlation_sets_the_ceiling`)
+- The mix never trades more than its formulas do on average, since a purchase of one is set off against a sale of another. (`the_mix_trades_less`)
+- A portfolio earns money after costs exactly when what it earns per dollar traded exceeds the cost of trading a dollar. (`pays_iff`)
+
+**What decided the outcome**: the later data are still sealed.
 
 ## Volatility from three averages (HAR)
 
