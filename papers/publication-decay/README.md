@@ -18,7 +18,7 @@ McLean and Pontiff (2016), [Does Academic Research Destroy Stock Return Predicta
 
 | Estimate (t) | Published | Ours, in sample | After the sample | Sample end to publication | After publication |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| | 1926-01 to 2013-12 | 1926-01 to 2013-12 | 2014-01 to 2025-12 | 2014-01 to 2016-02 | 2016-03 to 2025-12 |
+|  | 1926-01 to 2013-12 | 1926-01 to 2013-12 | 2014-01 to 2025-12 | 2014-01 to 2016-02 | 2016-03 to 2025-12 |
 | **Fall of the average signal after publication**, % of its in-sample return | 57.9 (3.7)\* | 48.5 (4.6)\* | 59.2 (4.0)\* | 42.2 (1.9) | 62.6 (3.7)\* |
 | Fall between the end of the sample and publication, % of its in-sample return | 25.8 (1.9) | 33.6 (3.1)\* | 51.7 (1.0) | 31.4 (0.5) |  |
 | Extra fall that comes with publication, % of its in-sample return | 32.1 (2.3)\* | 14.9 (1.4) | 7.56 (0.2) | 10.8 (0.2) |  |
