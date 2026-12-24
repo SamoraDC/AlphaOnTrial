@@ -16,7 +16,7 @@ def made(slug, horizon, kept, sealed=False, **summary):
     study = SimpleNamespace(slug=slug, sealed=sealed, main="m", traded="m", effects={"m": {"unit": "bp", "published": 2.0}},
                             design={"paper": {"short": slug.upper()}, "proof": {"module": "A", "theorems": ["A.first"], "says": ["Why."], "outcome":
                                     {"module": "B", "theorems": ["B.second"], "says": ["What came."]}}, "summary": {"kind": "x", "horizon": horizon, "who_pays": "p", "why": "w", "note": "n", **summary}})
-    window = {"estimate": 1.0, "t": 3.0, "clear": True, "net": {"estimate": -1.0, "t": -3.0, "clear": True}}
+    window = {"estimate": 1.0, "t": 3.0, "clear": True, "net": {"estimate": -1.0, "std_error": 1.0 / 3.0, "n": 50, "freedom": 20.0, "t": -3.0, "clear": True}}
     result = {"sealed": sealed, "verdict": {"after_sample": decay.HOLDS, "tradable": decay.LOSES},
               "effects": {"m": {"windows": {"after_sample": window}, "decay": {"kept": kept}}}}
     return study, result
@@ -27,10 +27,27 @@ def test_the_page_orders_by_holding_time_and_skips_sealed_studies(tmp_path):
     studies, results = [s for s, _ in pairs], {s.slug: r for s, r in pairs}
     text = shelf.page(studies, results)
     assert "**2 strategies and laws**: loses after costs 2." in text and "hidden" not in text.lower()
-    assert text.index("FAST") < text.index("SLOW") and "50% left" in text and "−1.00 (−3.0)\\*" in text
+    assert text.index("[FAST]") < text.index("[SLOW]") and "50% left" in text and "−1.00 (−3.0)\\*" in text
     (tmp_path / "README.md").write_text(f"a\n{shelf.START}\n{shelf.END}\nb\n")
     (tmp_path / "PROOFS.md").write_text(f"a\n{shelf.PROVED}\n{shelf.PROVED_END}\nb\n")
     assert len(shelf.write(tmp_path, studies, results)) == 2 and not shelf.write(tmp_path, studies, results)
+
+
+def test_a_result_that_is_clear_alone_need_not_be_clear_among_many():
+    def one(slug, t, verdict):
+        study, result = made(slug, "a day", 1.0)
+        result["verdict"]["tradable"] = verdict
+        result["effects"]["m"]["windows"]["after_sample"]["net"] = {"estimate": t, "std_error": 1.0, "n": 99, "freedom": 30.0, "t": t, "clear": abs(t) > 2.04}
+        return study, result
+
+    alone = [one("lucky", 2.2, decay.TRADABLE)]
+    assert "0.0 on the shelf" in shelf.together([alone[0][0]], {"lucky": alone[0][1]}) and "1 still earns something (LUCKY)" in shelf.together([alone[0][0]], {"lucky": alone[0][1]})
+    pairs = alone + [one("strong", 5.0, decay.TRADABLE), one("bad", -6.0, decay.LOSES), one("law", 9.0, decay.NOT_A_STRATEGY)]
+    pairs += [one(f"s{i}", 0.1, decay.NOT_SHOWN) for i in range(17)]
+    text = shelf.together([s for s, _ in pairs], {s.slug: r for s, r in pairs})
+    assert "20 of them were traded" in text and "0.5 on the shelf" in text  # the law is no strategy
+    assert "1 still earns something (STRONG) and 1 still loses (BAD)" in text
+    assert shelf.together([], {}) == ""
 
 
 def test_the_page_of_proofs_has_both_and_says_what_is_sealed():
