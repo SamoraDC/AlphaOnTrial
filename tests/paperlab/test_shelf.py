@@ -14,7 +14,8 @@ def test_the_shelf_follows_from_the_verdict(after, tradable, expected):
 
 def made(slug, horizon, kept, sealed=False, **summary):
     study = SimpleNamespace(slug=slug, sealed=sealed, main="m", traded="m", effects={"m": {"unit": "bp", "published": 2.0}},
-                            design={"paper": {"short": slug.upper()}, "summary": {"kind": "x", "horizon": horizon, "who_pays": "p", "why": "w", "note": "n", **summary}})
+                            design={"paper": {"short": slug.upper()}, "proof": {"module": "A", "theorems": ["A.first"], "says": ["Why."], "outcome":
+                                    {"module": "B", "theorems": ["B.second"], "says": ["What came."]}}, "summary": {"kind": "x", "horizon": horizon, "who_pays": "p", "why": "w", "note": "n", **summary}})
     window = {"estimate": 1.0, "t": 3.0, "clear": True, "net": {"estimate": -1.0, "t": -3.0, "clear": True}}
     result = {"sealed": sealed, "verdict": {"after_sample": decay.HOLDS, "tradable": decay.LOSES},
               "effects": {"m": {"windows": {"after_sample": window}, "decay": {"kept": kept}}}}
@@ -28,11 +29,23 @@ def test_the_page_orders_by_holding_time_and_skips_sealed_studies(tmp_path):
     assert "**2 strategies and laws**: loses after costs 2." in text and "hidden" not in text.lower()
     assert text.index("FAST") < text.index("SLOW") and "50% left" in text and "−1.00 (−3.0)\\*" in text
     (tmp_path / "README.md").write_text(f"a\n{shelf.START}\n{shelf.END}\nb\n")
-    assert shelf.write(tmp_path, studies, results) and not shelf.write(tmp_path, studies, results)
+    (tmp_path / "PROOFS.md").write_text(f"a\n{shelf.PROVED}\n{shelf.PROVED_END}\nb\n")
+    assert len(shelf.write(tmp_path, studies, results)) == 2 and not shelf.write(tmp_path, studies, results)
 
 
-def test_a_finished_study_needs_its_line():
+def test_the_page_of_proofs_has_both_and_says_what_is_sealed():
+    fast, hidden = made("fast", "a day", 1.0)[0], made("hidden", "a day", 1.0, sealed=True)[0]
+    del hidden.design["proof"]["outcome"]
+    text = shelf.theorems([fast, hidden])
+    assert "**3 theorems** about 2 papers" in text and "- What came. (`second`)" in text and "(../papers/fast/B.lean)" in text
+    assert text.count("What decided the outcome") == 2 and text.count("still sealed") == 1
+
+
+def test_a_finished_study_needs_its_line_and_its_second_proof():
     study, _ = made("fast", "", 1.0, why="")
+    bare, _ = made("bare", "a day", 1.0)
+    del bare.design["proof"]["outcome"]
+    assert ["outcome" in line for line in shelf.missing([bare])] == [True]
     assert "horizon, why missing" in shelf.missing([study])[0] and shelf.missing([made("ok", "a day", 1.0)[0]]) == []
 
 
