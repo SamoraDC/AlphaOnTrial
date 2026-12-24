@@ -7,5 +7,99 @@
    "size"
   ],
   "note": "in the old project, under the protocol of commit `875fbf2`"
+ },
+ {
+  "design_commit": "88469ceb86ea5cc97384aeb794469c1fc05dca20",
+  "design_sha256": "66668fbb9c55a2d53dc0fcde722e76b26d4aac39ed9f4c9085ea30d3e2a5a7d4",
+  "engine_commit": "d4e5d92c23ae76ae52db92674e139ed8e300a21b",
+  "engine_sha256": "e7f614bc2b50495d132aed2aeff4af37c2787f3f7b80b3ad48aeea6c69cc0f82",
+  "opened": "2026-12-24",
+  "sealed": {
+   "value": {
+    "in_sample": {
+     "n": 342,
+     "estimate": 0.377222,
+     "std_error": 0.158371,
+     "net": {
+      "estimate": 0.322222,
+      "std_error": 0.158371,
+      "t": 2.0346,
+      "n": 342,
+      "freedom": 19.0,
+      "interval": [
+       -0.00925243,
+       0.653697
+      ],
+      "clear": false
+     },
+     "details": {}
+    }
+   },
+   "size": {
+    "in_sample": {
+     "n": 342,
+     "estimate": 0.259298,
+     "std_error": 0.235398,
+     "net": {
+      "estimate": 0.202298,
+      "std_error": 0.235398,
+      "t": 0.859388,
+      "n": 342,
+      "freedom": 19.0,
+      "interval": [
+       -0.290396,
+       0.694992
+      ],
+      "clear": false
+     },
+     "details": {}
+    }
+   },
+   "value_side": {
+    "in_sample": {
+     "n": 342,
+     "estimate": 0.193441,
+     "std_error": 0.0717192,
+     "net": null,
+     "details": {}
+    }
+   },
+   "growth_side": {
+    "in_sample": {
+     "n": 342,
+     "estimate": 0.183651,
+     "std_error": 0.0888092,
+     "net": null,
+     "details": {}
+    }
+   },
+   "shared_movement": {
+    "in_sample": {
+     "n": 342,
+     "estimate": 13.9847,
+     "std_error": 1.55448,
+     "net": null,
+     "details": {
+      "market_alone": 79.3753,
+      "three_factors": 93.3601
+     }
+    }
+   },
+   "earnings_yield_explained": {
+    "in_sample": {
+     "n": 342,
+     "estimate": 0.57904,
+     "std_error": 0.201839,
+     "net": null,
+     "details": {
+      "market_alone": 0.493614,
+      "market_alone_t": 2.37884,
+      "three_factors": -0.0854264,
+      "three_factors_t": -0.701035
+     }
+    }
+   }
+  },
+  "moved": []
  }
 ]
