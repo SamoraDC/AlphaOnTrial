@@ -94,3 +94,7 @@ says = [
 [summary]
 note = "The average stock signal earns 59 percent less after publication, as the paper said; more than a quarter of the signals that reproduce are still clearly above zero before costs."
 who_pays = "Mostly holders of overpriced stocks that are hard to sell short: two thirds of what is left comes from the short side."
+kind = "stock signals"
+horizon = "months"
+why = "After their papers came out the signals earned about four tenths of what they had in the sample, and so again after 2014; the paper puts at most 26 points of the fall down to luck and the rest to investors who read it."
+fades = "the fall itself: 59% less than in the sample"
