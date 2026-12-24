@@ -1,0 +1,108 @@
+# Written before any quote after 2023-06-08 was read. What was known by then is in README.md, "Deviations and limits".
+
+[paper]
+title = "The Price Impact of Order Book Events"
+short = "Order flow imbalance"
+authors = ["Rama Cont", "Arseniy Kukanov", "Sasha Stoikov"]
+year = 2014
+journal = "Journal of Financial Econometrics"
+journal_short = "JFEC"
+reference = "12(1), 47-88"
+doi = "10.1093/jjfinec/nbt003"
+published = "2014-01"
+sample = ["2010-04", "2010-04"]
+topic = "Market microstructure"
+
+# The code was written on US quotes of March 2011 and on crypto days up to 2023-06-08. Nothing between the two is read.
+[windows]
+development = ["2011-03-01", "2023-06-08"]
+
+[data]
+sources = [
+  "Binance public archive: every change of the best quotes and every trade of USD-M futures",
+  "Bybit public archive: order books of USDT perpetuals, about ten a second",
+  "Quotes of BAC and CVX in March 2011, published by Stoikov",
+]
+fidelity = "transfer"
+note = "the quotes of 50 US stocks in April 2010 are sold by the NYSE; crypto futures publish the same kind of data"
+
+# The ten USDT perpetuals with the largest traded value in April 2023, the last full month before the quote files begin.
+# The archive runs from 2023-05-16 (a partial day) to 2024-03-30. A step of 8 days lets the weekdays take turns.
+[binance]
+contracts = ["BTCUSDT", "ETHUSDT", "ARBUSDT", "DOGEUSDT", "XRPUSDT", "SOLUSDT", "CFXUSDT", "SXPUSDT", "IDUSDT", "INJUSDT"]
+first = "2023-05-17"
+last = "2024-03-30"
+every = 8
+
+# The first five of the ten, on every sixth of these days, as far as the archive goes: 27 later days, 24 are needed for a verdict.
+[bybit]
+contracts = ["BTCUSDT", "ETHUSDT", "ARBUSDT", "DOGEUSDT", "XRPUSDT"]
+first = "2023-05-17"
+last = "2026-12-22"
+every = 48
+
+# Fees of a regular client for USD-M futures: https://www.binance.com/en/support/faq/360033544231, updated 2026-05-01.
+# The paper proposes no strategy, so no effect has a version after costs; the fees are only a yardstick in a table.
+[costs]
+market_order_bps = 5.0
+resting_order_bps = 2.0
+
+[figure]
+block_years = 0.27           # a block of 98 days holds 12 or 13 sampled days
+
+# Published t: the average over the 50 stocks of the printed table, measured from "no effect", over its standard error across them.
+# Null of an R²: a flow that has nothing to do with the price explains 1/179 = 0.56% of 180 changes by chance.
+
+[[effect]]
+id = "order_flow"
+label = "Price changes explained by order flow imbalance"
+unit = "R² in %"
+published = 65
+published_t = 56.9
+where = "Table 2, average row"
+null = 0.56
+main = true
+
+[[effect]]
+id = "beyond_trades"
+label = "Explained beyond what trades alone explain"
+unit = "points of R²"
+published = 33               # 65 - 32
+published_t = 28.8
+where = "Table 4, panel A, grand mean"
+
+[[effect]]
+id = "depth_exponent"
+label = "Fall of the impact with depth (1 = half the impact at twice the depth)"
+unit = "exponent"
+published = 0.98
+published_t = 40.8
+where = "Table 3, grand mean of lambda"
+
+[[effect]]
+id = "still_there"
+label = "Part of the move still there a minute later"
+unit = "%"
+
+[[effect]]
+id = "resting_order_loss"
+label = "Loss of a filled resting order in ten seconds, net of the half-spread it earned"
+unit = "basis points"
+
+[[effect]]
+id = "on_bybit"
+label = "Price changes explained on Bybit, ten quotes a second"
+unit = "R² in %"
+published = 65
+published_t = 56.9
+where = "Table 2, average row"
+null = 0.56
+
+[proof]
+module = "OrderFlowImbalance"
+theorems = ["OrderFlowImbalance.bid_change", "OrderFlowImbalance.price_change", "OrderFlowImbalance.regression_finds_the_depth"]
+says = [
+  "In the stylised book the best bid moves by the net number of shares added at the bid, divided by the depth and rounded up.",
+  "There the mid-price changes by the order flow imbalance over twice the depth, with an error below one tick.",
+  "A regression on data from such a book finds a slope close to one over twice the depth, and the more the price moves the better it fits.",
+]
