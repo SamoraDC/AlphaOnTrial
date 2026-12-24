@@ -2,7 +2,7 @@
  "slug": "momentum",
  "sealed": false,
  "design_sha256": "c28054ca21a8207063c0eba2e48951951849bcf66d0fd30cf1b2867fc13710d0",
- "engine_sha256": "e5d94966c7fd5f80fc8e2c1d2e12953db5193aa9aa0e9809207955e4092a6dc8",
+ "engine_sha256": "e7f614bc2b50495d132aed2aeff4af37c2787f3f7b80b3ad48aeea6c69cc0f82",
  "openings": [
   {
    "inherited": true,
@@ -33,7 +33,8 @@
    "design_commit": "32745cb07ec2cb88fdde2c3b86a094e5bc32dd46",
    "design_sha256": "c28054ca21a8207063c0eba2e48951951849bcf66d0fd30cf1b2867fc13710d0",
    "engine_sha256": "a4a091b4b3d5b6e4991acfe51cd4240fc0ab19939d72de5be13c585e06483ca2",
-   "opened": "2026-12-24"
+   "opened": "2026-12-24",
+   "moved": []
   }
  ],
  "verdict": {
@@ -139,14 +140,14 @@
     "drop": 0.629229,
     "drop_t": 1.39985,
     "drop_p": 0.0848178,
-    "half_life_years": 17.599,
+    "half_life_years": 17.536,
     "half_life_interval": [
      0.0,
      "infinite"
     ],
-    "power": 0.934381,
-    "power_of_halving": 0.418044,
-    "detectable": 1.08142
+    "power": 0.928532,
+    "power_of_halving": 0.423776,
+    "detectable": 1.08712
    },
    "break": {
     "date": "2002-10-31",
@@ -257,14 +258,14 @@
     "drop": 0.588845,
     "drop_t": 1.10896,
     "drop_p": 0.137968,
-    "half_life_years": 32.9659,
+    "half_life_years": 32.8682,
     "half_life_interval": [
-     5.02406,
+     4.97567,
      "infinite"
     ],
-    "power": 0.978727,
-    "power_of_halving": 0.548223,
-    "detectable": 1.37183
+    "power": 0.974625,
+    "power_of_halving": 0.552482,
+    "detectable": 1.37978
    },
    "break": {
     "date": "2002-10-31",
@@ -361,12 +362,12 @@
     "drop_p": 0.691525,
     "half_life_years": "infinite",
     "half_life_interval": [
-     14.3233,
+     14.2659,
      "infinite"
     ],
-    "power": 0.789839,
-    "power_of_halving": 0.284649,
-    "detectable": 5.31775
+    "power": 0.763109,
+    "power_of_halving": 0.327571,
+    "detectable": 5.52792
    },
    "break": null
   },
@@ -465,14 +466,14 @@
     "drop": 0.341586,
     "drop_t": 1.62226,
     "drop_p": 0.0563149,
-    "half_life_years": 14.1426,
+    "half_life_years": 14.086,
     "half_life_interval": [
      0.0,
      "infinite"
     ],
-    "power": 0.96494,
-    "power_of_halving": 0.429684,
-    "detectable": 0.475983
+    "power": 0.960223,
+    "power_of_halving": 0.434996,
+    "detectable": 0.478488
    },
    "break": {
     "date": "2000-04-30",
@@ -581,14 +582,14 @@
     "drop": 0.287642,
     "drop_t": 0.720009,
     "drop_p": 0.238065,
-    "half_life_years": 21.6314,
+    "half_life_years": 21.5604,
     "half_life_interval": [
      0.0,
      "infinite"
     ],
-    "power": 0.485349,
-    "power_of_halving": 0.206634,
-    "detectable": 0.99536
+    "power": 0.494759,
+    "power_of_halving": 0.214401,
+    "detectable": 1.0006
    },
    "break": {
     "date": "2021-04-30",
@@ -752,14 +753,14 @@
     "drop": 0.794679,
     "drop_t": 1.78641,
     "drop_p": 0.0408166,
-    "half_life_years": 16.9323,
+    "half_life_years": 16.8706,
     "half_life_interval": [
-     2.23581,
+     2.18446,
      "infinite"
     ],
-    "power": 0.996441,
-    "power_of_halving": 0.563153,
-    "detectable": 1.00249
+    "power": 0.995247,
+    "power_of_halving": 0.566192,
+    "detectable": 1.00777
    },
    "break": {
     "date": "2002-10-31",
