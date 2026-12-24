@@ -1,0 +1,86 @@
+# Written before any day after 2020-12-31 was used in this study. What was known by then is in README.md, "Deviations and limits".
+
+[paper]
+title = "151 Trading Strategies"
+short = "151 Trading Strategies"
+authors = ["Zura Kakushadze", "Juan Andrés Serur"]
+year = 2018
+journal = "Palgrave Macmillan"
+journal_short = "Palgrave"
+reference = "ISBN 978-3-030-02791-9; Spanish edition on arXiv, 1912.04492"
+doi = "10.1007/978-3-030-02792-6"
+published = "2018-12"
+topic = "Statistical arbitrage"
+no_result = "The book describes strategies and says nothing about what they earned."
+
+# A catalogue has no sample. The futures of Binance begin in 2019, our candles in 2020: every day used here comes after the book.
+# 2020 was used to write the code, the days since 2021 are the test.
+[windows]
+development = ["2020-01-01", "2020-12-31"]
+
+[data]
+sources = [
+  "Binance public archive: five-minute candles and funding of all 935 USDT futures listed since 2020, delisted ones included, and from December 2025 those on shares, metals and oil too",
+  "The book, in its Spanish edition on arXiv, for every formula",
+]
+fidelity = "transfer"
+note = "The book writes for stocks, funds, currencies and commodities; here futures of Binance, nearly all on coins, that anybody can trade"
+
+# Known each midnight: the 50 contracts with the largest traded value of the last 30 days, at least 60 days old.
+[universe]
+top = 50
+days = 30
+age = 60
+
+# Coins that are worth a dollar do not rise or fall; rules that divide by the risk would put all of the money there.
+[pegged]
+coins = ["USDC", "BUSD", "TUSD", "FDUSD", "USDP", "USDE", "DAI"]
+
+# Fee by date from catalogue/fees.csv, plus one price step, plus one basis point, on everything bought or sold.
+[costs]
+client = "regular"
+extra_bp = 1.0
+
+[figure]
+block_years = 0.25
+
+[[effect]]
+id = "sharpe"
+label = "Average Sharpe ratio of the rules"
+unit = "a year"
+main = true
+
+[[effect]]
+id = "momentum"
+label = "Winners minus losers: seven rules in equal parts"
+unit = "% per year"
+
+[[effect]]
+id = "trend"
+label = "Trends, each contract alone: nine rules in equal parts"
+unit = "% per year"
+
+[[effect]]
+id = "reversal"
+label = "Back to the average: nine rules in equal parts"
+unit = "% per year"
+
+[[effect]]
+id = "carry"
+label = "The side that is paid: three rules in equal parts"
+unit = "% per year"
+
+[[effect]]
+id = "combined"
+label = "All rules, combined as in section 3.20"
+unit = "% per year"
+tradable = true
+
+[proof]
+module = "TradingStrategies"
+theorems = ["TradingStrategies.three_sources", "TradingStrategies.without_memory", "TradingStrategies.rule_and_its_opposite"]
+says = [
+  "Betting against the past return earns what the average of all contracts carries over to the next period, less what each contract carries over by itself, less the spread of their average returns.",
+  "If no return says anything about a later one and every contract keeps its own average, betting against the past still loses that spread, and following it earns as much.",
+  "Of a rule and its opposite at most one earns after costs, and both lose exactly when the gain or loss before costs is smaller than the cost.",
+]
