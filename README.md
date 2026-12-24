@@ -11,7 +11,7 @@ is not to knock papers down. It is to learn what works, where, for how long, and
 ## Scoreboard
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
-**9 studies.** Reproduction: reproduced 8, partly 1. After the sample: holds 2, still positive 2, decayed 1, inconclusive 3, too few data 1. Tradable after costs: not shown 6, no 1, not a strategy 2.
+**10 studies.** Reproduction: reproduced 8, partly 2. After the sample: holds 2, still positive 2, decayed 1, inconclusive 3, nothing to follow 1, too few data 1. Tradable after costs: not shown 7, no 1, not a strategy 2.
 
 ### Bonds, currencies and commodities
 
@@ -30,6 +30,12 @@ is not to knock papers down. It is to learn what works, where, for how long, and
 | Study | Paper | Unit | Published | Ours, in sample | After the sample (t) | Left | After costs (t) | Verdict |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | [Forecasting the stock market](papers/equity-premium-prediction/README.md) | Welch and Goyal (2008), RFS | points per year | 0.23 | 0.22 | 0.31 (1.9) | 142% | −0.054 → −0.059 (−0.7) | too few data |
+
+### Portfolio choice
+
+| Study | Paper | Unit | Published | Ours, in sample | After the sample (t) | Left | After costs (t) | Verdict |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| [Equal weights against optimised ones](papers/naive-diversification/README.md) | DeMiguel et al. (2009), RFS | monthly Sharpe ratio | 0.053 | 0.053 | 0.026 (0.4) | 49% | 0.0011 → −0.0017 (−0.1) | nothing to follow |
 
 ### Stock selection
 
