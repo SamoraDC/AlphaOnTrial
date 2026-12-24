@@ -1,7 +1,7 @@
 # Written by `python -m paperlab proofs --write` from the [proof] tables of the studies.
 name = "papers"
 version = "0.1.0"
-defaultTargets = ["Common", "BettingAgainstBeta", "BettingAgainstBetaOutcome", "BitcoinMomentum", "BitcoinMomentumOutcome", "CurrencyCarry", "CurrencyCarryOutcome", "EquityPremium", "EquityPremiumOutcome", "FormulaicAlphas", "Har", "HarOutcome", "IntradayCrash", "MarketMaking", "MarketMakingOutcome", "Momentum", "MomentumOutcome", "NaiveDiversification", "NaiveDiversificationOutcome", "OrderFlowImbalance", "OrderFlowImbalanceOutcome", "PublicationDecay", "PublicationDecayOutcome", "ShortTermReversal", "ShortTermReversalOutcome", "ValueAndSize", "ValueAndSizeOutcome"]
+defaultTargets = ["Common", "BettingAgainstBeta", "BettingAgainstBetaOutcome", "BitcoinMomentum", "BitcoinMomentumOutcome", "CurrencyCarry", "CurrencyCarryOutcome", "EquityPremium", "EquityPremiumOutcome", "ExploratoryLatency", "FormulaicAlphas", "Har", "HarOutcome", "ImbalanceMarketMaking", "IntradayCrash", "MarketMaking", "MarketMakingOutcome", "Momentum", "MomentumOutcome", "NaiveDiversification", "NaiveDiversificationOutcome", "OrderFlowImbalance", "OrderFlowImbalanceOutcome", "PublicationDecay", "PublicationDecayOutcome", "RealizedSpreadTerm", "ShortTermReversal", "ShortTermReversalOutcome", "ValueAndSize", "ValueAndSizeOutcome"]
 
 [[require]]
 name = "mathlib"
@@ -45,6 +45,10 @@ name = "EquityPremiumOutcome"
 srcDir = "papers/equity-premium-prediction"
 
 [[lean_lib]]
+name = "ExploratoryLatency"
+srcDir = "papers/exploratory-latency"
+
+[[lean_lib]]
 name = "FormulaicAlphas"
 srcDir = "papers/formulaic-alphas"
 
@@ -55,6 +59,10 @@ srcDir = "papers/har-volatility"
 [[lean_lib]]
 name = "HarOutcome"
 srcDir = "papers/har-volatility"
+
+[[lean_lib]]
+name = "ImbalanceMarketMaking"
+srcDir = "papers/imbalance-market-making"
 
 [[lean_lib]]
 name = "IntradayCrash"
@@ -99,6 +107,10 @@ srcDir = "papers/publication-decay"
 [[lean_lib]]
 name = "PublicationDecayOutcome"
 srcDir = "papers/publication-decay"
+
+[[lean_lib]]
+name = "RealizedSpreadTerm"
+srcDir = "papers/realized-spread-term"
 
 [[lean_lib]]
 name = "ShortTermReversal"
