@@ -29,7 +29,12 @@ def table() -> pd.DataFrame:
 
 def fee(exchange: str, product: str, client: str, day: object) -> Fee:
     """``product`` is 'linear', 'inverse' or 'spot' on Bybit, 'futures/um' or 'spot' on Binance."""
-    day, all_fees = pd.Timestamp(day).normalize(), table()
+    return _fee(exchange, product, client, pd.Timestamp(day).normalize())
+
+
+@lru_cache(maxsize=65536)
+def _fee(exchange: str, product: str, client: str, day: pd.Timestamp) -> Fee:
+    all_fees = table()
     own = all_fees[(all_fees["exchange"] == exchange) & (all_fees["product"] == product) & (all_fees["client"] == client)]
     if not len(own):
         raise KeyError(f"no fee for {exchange}, {product}, {client}")
