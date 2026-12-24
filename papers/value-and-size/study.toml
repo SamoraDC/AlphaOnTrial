@@ -90,6 +90,10 @@ theorems = [
 ]
 says = [
   "If one value of a dollar prices every stock and company news can be diversified away, the premiums that common risks do not explain stay small together, however many stocks there are.",
-  "Under the same assumptions, two groups of many companies can only differ in expected return if they differ in their sensitivity to a common risk.",
-  "The factors explain every expected return exactly when all intercepts of the regressions are zero.",
+  "Under the same assumptions, a gap in expected return between two equally weighted groups of companies, once they are large enough for its size, needs a difference in their sensitivity to a common risk.",
+  "If the factors can be bought and no mix of them is free of risk, they explain every expected return exactly when all intercepts of the regressions are zero.",
 ]
+
+[summary]
+note = "Cheap companies still earned more on average after 1991, but the swings are so large that the premium may be whole or gone; the size premium was never clear, and no profit after costs is shown."
+who_pays = "In the sample, most likely buyers of popular growth stocks, among them fund managers; from 2007 to 2020 those who bet on cheap companies."
