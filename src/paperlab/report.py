@@ -42,7 +42,7 @@ def number(value: Optional[float], signed: bool = False) -> str:
 
 
 def percent(value: Optional[float]) -> str:
-    return "–" if value is None else f"{value:.0%}".replace("-", "−")
+    return "–" if value is None else f"{round(value * 100.0) + 0:.0f}%".replace("-", "−")
 
 
 def with_t(test: Optional[Dict[str, Any]]) -> str:
