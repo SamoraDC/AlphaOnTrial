@@ -76,7 +76,8 @@ How to read them:
 - **Some decay is luck, not time.** Papers get published because their sample was good. If the true effect stands two standard errors
   above zero and never changes, the median share left is still only about three quarters.
 - **Standard errors** allow for observations that depend on each other and stay honest in short windows (equal-weighted cosine
-  estimator with Student's t; [Lazarus, Lewis, Stock and Watson 2018](https://doi.org/10.1080/07350015.2018.1506926)).
+  estimator with Student's t; [Lazarus, Lewis, Stock and Watson 2018](https://doi.org/10.1080/07350015.2018.1506926)). Slopes and ratios
+  that a few weeks decide, such as a crisis, get a larger error and fewer degrees of freedom.
 
 *Left* is the later effect as a share of the effect in our own reproduction. Every report gives its interval, the half-life, what
 the data could have shown and, with 180 observations or more, the most likely break.
