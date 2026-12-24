@@ -34,7 +34,7 @@ is open at the university of the first author. No code by the authors was found,
 
 ![Fall in risk when quotes lean against the inventory over time](results/effect.svg)
 
-Data: 44 public files, addresses and hashes in `results/results.json`. The design was public in commit `88469ce` before the later data were opened on 2026-12-24.
+Data: 44 public files, addresses and hashes in `results/results.json`. The design was public in commit `88469ce` before the later data were opened on 2026-12-24. The shared statistics or data readers were corrected after the opening, and all numbers were computed again.
 <!-- /results -->
 
 ## The claim
