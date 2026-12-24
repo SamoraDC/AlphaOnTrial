@@ -178,11 +178,11 @@ def _provenance(study: Study, results: Dict[str, Any]) -> str:
         return text + (f"An earlier form of the design was opened on {own[-1]['opened']}. This form waits until it is public.")
     if not own:
         return text + "The later data are still sealed."
-    text += (f"The design was public in commit `{own[-1]['design_commit'][:7]}` before it was run on the later data on "
-             f"{own[-1]['opened']}.")
+    first, last = own[0], own[-1]
+    text += f"The design was public in commit `{first['design_commit'][:7]}` before the later data were opened on {first['opened']}."
     if len(own) > 1:
-        text += (f" It had been opened {len(own) - 1} time(s) before in an earlier form, first on {own[0]['opened']}; "
-                 "see the deviations below.")
+        text += (f" It was corrected after that, so it is no longer blind; the numbers above come from commit "
+                 f"`{last['design_commit'][:7]}` (opening {len(own)}, {last['opened']}). The deviations below say what changed.")
     if results.get("moved_when_opened"):
         text += " **Numbers of the sample moved when the later data were opened: " + "; ".join(results["moved_when_opened"]) + ".**"
     return text
@@ -314,7 +314,7 @@ def write_study(study: Study) -> List[str]:
 def write_all() -> List[str]:
     """Refresh every report, the catalogue and the front page; the names of the files that changed."""
     found = studies()
-    changed = [name for study in found for name in write_study(study)] + catalogue.write(found)
+    changed = [name for study in found for name in write_study(study)] + catalogue.write(ROOT / "catalogue", found)
     if insert(ROOT / "README.md", scoreboard(found)):
         changed.append("README.md")
     return changed
