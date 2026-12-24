@@ -14,7 +14,7 @@ __pycache__/
 .lake/
 
 # Downloaded data and articles belong to their publishers. Scripts fetch them.
-/data/
+/data
 /papers/*/paper/
 
 # Local state of tools
