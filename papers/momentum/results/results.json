@@ -7,6 +7,11 @@
    "design_commit": "875fbf2",
    "design_sha256": "protocol version 3 of the old project (legacy/config/research/protocol.toml)",
    "opened": "2026-12-23"
+  },
+  {
+   "design_commit": "3938fea5d4dbe8ab28e331aba0225272a6c30d34",
+   "design_sha256": "92020fb482b648e1352f5b7e73207e5c2fc65d15f31a4ed73f6e827a2bf6645c",
+   "opened": "2026-12-24"
   }
  ],
  "effects": {
