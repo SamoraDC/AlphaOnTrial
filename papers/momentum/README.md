@@ -29,13 +29,13 @@ Jegadeesh and Titman (1993), [Returns to Buying Winners and Selling Losers](http
 \* the 95% interval excludes “no effect”.
 
 - Left after the sample: **53%** of the effect in the sample (95% interval −5% to 129%). The drop is 0.63 (t = 1.40, p = 0.085).
-- Half-life, if it decayed exponentially from the end of the sample: 17.6 years (95% interval 0 to never).
-- What these data can show: an unchanged effect would be found with probability 93%, a loss of half with 42%. The smallest effect found with 80% is 1.08.
+- Half-life, if it decayed exponentially from the end of the sample: 17.5 years (95% interval 0 to never).
+- What these data can show: an unchanged effect would come out above zero with probability 93%; the smallest effect found with 80% is 1.09. The loss of half of it would show as a drop with probability 42%, and as *decayed* less often, since it must also stay above zero.
 - Most likely single break: 2002-10, from 1.36 to 0.33, p = 0.44 (searched from 1968-03 to 2023-09).
 
 ![Winners minus losers over time](results/effect.svg)
 
-Data: 2 public files, addresses and hashes in `results/results.json`. Later data seen before this design existed, on 2026-12-23, in the old project, under the protocol of commit `875fbf2`: *Winners minus losers*. Later data seen before this design existed, on 2026-12-24, while the first version of this study was written: *Winners minus losers, February to December; Loss in January; Winners minus the average decile; Average decile minus losers; Winners minus losers, stocks weighted by size*. The design was public in commit `3938fea` before the later data were opened on 2026-12-24. It was corrected after that, so it is no longer blind; the numbers above come from commit `32745cb` (opening 2, 2026-12-24). The deviations below say what changed.
+Data: 2 public files, addresses and hashes in `results/results.json`. Later data seen before this design existed, on 2026-12-23, in the old project, under the protocol of commit `875fbf2`: *Winners minus losers*. Later data seen before this design existed, on 2026-12-24, while the first version of this study was written: *Winners minus losers, February to December; Loss in January; Winners minus the average decile; Average decile minus losers; Winners minus losers, stocks weighted by size*. The design was public in commit `3938fea` before the later data were opened on 2026-12-24. It was corrected after that, so it is no longer blind; the design used here is that of commit `32745cb` (opening 2, 2026-12-24). The deviations below say what changed. The shared statistics or data readers were corrected after the opening, and all numbers were computed again.
 <!-- /results -->
 
 ## The claim
@@ -53,8 +53,8 @@ the same January pattern: a loss of 5.3% on average against 6.9% in the paper.
 ## After the sample
 
 About half is left, but the answer is *inconclusive* rather than *decayed*: the interval for what is left runs from nothing
-to more than the original effect. Even 37 years are short for a strategy this violent. They would have noticed the loss of half
-of the effect with a probability of only 42%.
+to more than the original effect. Even 37 years are short for a strategy this violent. If half of the effect had been lost, the drop would have shown
+with a probability of only 42%.
 
 The average also hides two opposite things. Outside January the strategy still earns 1.34% per month, clearly above zero. The
 damage is done in January and in a few violent months:
@@ -80,7 +80,7 @@ failure, and they multiply when the market turns. Daniel and Moskowitz
 
 ## Can it be traded?
 
-A profit is not shown. The version that can be traded weights stocks by size. It has clearly decayed, from 1.64% to 0.84% per month,
+A profit is not shown. The version that can be traded weights stocks by size. It has decayed, from 1.64% to 0.84% per month (p = 0.04),
 and is still above zero before costs. About a third of each side is replaced every month, which costs 0.65% per month according to
 Novy-Marx and Velikov ([2016](https://doi.org/10.1093/rfs/hhv063)). The 0.19% that remain cannot be told apart from zero.
 Their number is an average over 1963 to 2013, so today's cost is probably lower. The fee for borrowing the losers is not
