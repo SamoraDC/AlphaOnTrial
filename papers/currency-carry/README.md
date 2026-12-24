@@ -134,6 +134,10 @@ alone earns nothing, and its share in the trade shrinks as the groups grow. If v
 another, in its permanent loading and in its present volatility, has no higher interest rate and its currency no higher premium; when the two pull
 apart the theorem is silent. An example shows that the assumptions can hold together, not that they hold in the world.
 
+**What went wrong.** [`CurrencyCarryOutcome.lean`](CurrencyCarryOutcome.lean): the trade pays exactly when the part of the interest gap that the trader keeps
+exceeds the cost as a part of the gap. In ordinary returns he kept 75% in the sample and 37% from publication to April 2020, when costs took 22%
+([table](results/sources_of_return.csv)). About six tenths of the fall came from the smaller gap, four tenths from exchange rates that took back more.
+
 ## Deviations and limits
 
 - **The years after May 2021 could overturn the result** for all currencies; we have no free forward prices for them. The main number is after costs
