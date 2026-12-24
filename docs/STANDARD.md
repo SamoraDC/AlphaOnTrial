@@ -26,11 +26,17 @@ complete example. [`papers/publication-decay`](../papers/publication-decay) show
 Nobody computes, plots or prints a number from after the sample before step 4, not even to check the code. Test code on
 the paper's own sample or on made-up data.
 
-**The seal.** Until step 4 the study is sealed: `study.visible` cuts every table at the end of the sample, and a run stops when an
-effect or a table reaches further. Any change of `study.toml` or of a file of code closes the study again, until the new version
-is pushed and `finalize` runs once more. Only `[summary]`, `[proof]`, Markdown and Lean files may change freely. A change after
-opening is allowed when it fixes an error; the program records it and the report explains it under "Deviations and limits". If
-the numbers of the sample move when the later data are opened, the report says so in bold: something looked ahead.
+**The seal.** Until step 4 the study is sealed: `study.visible` and the readers of `paperlab.library` cut every table at the end of the
+sample, and a run stops when an effect or a table reaches further. Any change of `study.toml` or of a file of code closes the study
+again, until the new version is pushed and `finalize` runs once more. Only `[summary]`, `[proof]`, Markdown and Lean files may change
+freely. A change after opening is allowed when it fixes an error; the program records it and the report explains it under "Deviations
+and limits". Commit `results/openings.json` right after an opening. A change of `src/paperlab` does not close a study, but all results
+must be computed again with `run`.
+
+If the numbers of the sample move when the later data are opened, the report says so in bold: something looked ahead. The reverse is not
+true. The seal is a safety net and no proof: a mean, a quantile or a coefficient taken from a file that you parse yourself, before
+`visible`, is the same sealed and open. So `visible` is the first thing that happens to every table, a return belongs to the day on which it
+is known, and a program in another language gets a file that is already cut.
 
 If somebody saw later results before the design existed, `results/openings.json` says so:
 `{"inherited": true, "opened": "2026-12-23", "effects": ["main_effect"], "note": "in the old project"}`.
@@ -54,8 +60,8 @@ If somebody saw later results before the design existed, `results/openings.json`
   `development = [first, last]`, a short stretch for writing the code, instead of `in_sample`.
 - `published` is the month of the journal issue. If the idea was public long before, say so in the report.
 - **Costs** need a source and must be on the safe side. `net` is the same positions minus their costs, never another version of the
-  strategy. When the version that can be traded is not the main effect, it is an effect of its own with `tradable = true`,
-  and its `net` decides the answer. If the paper proposes no strategy, give no `net`.
+  strategy.   When the version that can be traded is not the main effect, it is an effect of its own with `tradable = true`,
+  and its `net` decides the answer; a run stops if the effect that decides has none. If the paper proposes no strategy, give no `net`.
 - `[figure] block_years` sets the blocks of the figure: 5 by default, less for short samples.
 
 ```toml
@@ -89,8 +95,8 @@ Topics: `Stock selection`, `Market timing and calendar`, `Market microstructure`
 - `paperlab.sorts.sides` splits a spread into its long and its short side.
 - Keep the whole run under two minutes and 2 GB. Reduce large files day by day with `paperlab.sources.cached(name, make, keep_raw=False)`,
   which keeps their addresses and hashes on record. Put `make` in a file of its own, for example `reduce.py`, and load it with
-  `study.module("reduce")`: the table is made again whenever that file changes. Reduce whole files and cut the result with
-  `study.visible`; a table cut inside `make` would stay cut after the opening.
+  `study.module("reduce")`: the table is made again whenever that file changes. `make` sees whole files, also while the study is
+  sealed, so it may only reduce them row by row or day by day. Cut the result with `study.visible`.
 - Random numbers need a fixed seed. Two runs must give the same `results.json`.
 - Do not edit `src/paperlab` for one study.
 
@@ -119,8 +125,9 @@ Rules for the text:
 
 - Every number comes from the results, from the paper with its place, or from a linked source. Extra tables go into `tables(study)`
   and appear between `<!-- table name -->` and `<!-- /table -->`, or `<!-- table name: Column, Column -->` for some columns.
-- `python -m paperlab numbers <study>` lists every number of the text with the results it may come from. Read each line: it finds numbers
-  without a source, and sentences that quote the right number for the wrong thing.
+- `python -m paperlab numbers <study>` lists the numbers of the text with the results they may come from, except dates, years and plain whole
+  numbers up to 12; it does not compare signs. Read each line: it finds numbers without a source, and sentences that quote the right
+  number for the wrong thing.
 - Link every source by DOI or stable address, and open it before citing it. Never cite from memory.
 - Short sentences, plain words, no praise. Explain a technical term the first time.
 - The purpose is to learn, not to win against the authors. An effect that lasted is as interesting as one that did not.
@@ -132,7 +139,8 @@ The theorem states the mathematical core of the paper's argument, not a side fac
 - Name the objects as the paper does and explain each hypothesis in a comment. The hypotheses must be possible together:
   a theorem about nothing is not a proof. When in doubt, add an example that satisfies them.
 - The conclusion must be what the paper argues from. `x + 0 = x` with economic names is not a study's theorem.
-- No `sorry`, no new `axiom`, no `native_decide`. `prove` accepts only the three standard axioms.
+- No `sorry`, no new `axiom`, no `native_decide`. `prove` accepts only theorems stated in the study's own file that rest on the three
+  standard axioms. It cannot see that a statement is empty or that its hypotheses contradict each other: that is for the second reader.
 - Import the mathlib files that are needed, not `Mathlib`. Start from `papers/momentum/Momentum.lean`. The shared facts in
   `lean/Common.lean` may be used but do not count as the study's theorem.
 - Say in the report what the theorem does not show: it never shows that its assumptions hold in a market.
