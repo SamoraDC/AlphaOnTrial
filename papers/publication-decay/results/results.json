@@ -1,6 +1,6 @@
 {
  "slug": "publication-decay",
- "sealed": true,
+ "sealed": false,
  "design_sha256": "26540c4502e4a0f0f482b6d3b66544f1adc65623c961dd9ca66feec608e9939a",
  "engine_sha256": "a4a091b4b3d5b6e4991acfe51cd4240fc0ab19939d72de5be13c585e06483ca2",
  "openings": [
@@ -8,10 +8,18 @@
    "design_commit": "1c58de8d1a727c3591b796ef30637cd3eebd7720",
    "design_sha256": "f8914942237466fc310247f7fd2aa20c6998b5a614fb8241a8096bb0ecbf1717",
    "opened": "2026-12-24"
+  },
+  {
+   "design_commit": "32745cb07ec2cb88fdde2c3b86a094e5bc32dd46",
+   "design_sha256": "26540c4502e4a0f0f482b6d3b66544f1adc65623c961dd9ca66feec608e9939a",
+   "engine_sha256": "a4a091b4b3d5b6e4991acfe51cd4240fc0ab19939d72de5be13c585e06483ca2",
+   "opened": "2026-12-24"
   }
  ],
  "verdict": {
-  "reproduction": "reproduced"
+  "reproduction": "reproduced",
+  "after_sample": "holds",
+  "tradable": "not a strategy"
  },
  "effects": {
   "decline_after_publication": {
@@ -31,12 +39,80 @@
      "clear": true,
      "net": null,
      "details": {}
+    },
+    "after_sample": {
+     "from": "2014-01-31",
+     "to": "2025-12-31",
+     "estimate": 59.2266,
+     "std_error": 17.0709,
+     "t": 3.46945,
+     "n": 103857,
+     "freedom": 45.0,
+     "interval": [
+      24.8441,
+      93.6091
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    },
+    "until_publication": {
+     "from": "2014-01-31",
+     "to": "2016-02-29",
+     "estimate": 42.2362,
+     "std_error": 18.2646,
+     "t": 2.31246,
+     "n": 79694,
+     "freedom": 42.0,
+     "interval": [
+      5.37678,
+      79.0956
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    },
+    "after_publication": {
+     "from": "2016-03-31",
+     "to": "2025-12-31",
+     "estimate": 62.6325,
+     "std_error": 19.3102,
+     "t": 3.2435,
+     "n": 98471,
+     "freedom": 44.0,
+     "interval": [
+      23.7154,
+      101.55
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
     }
    },
    "verdict": {
-    "reproduction": "reproduced"
+    "reproduction": "reproduced",
+    "after_sample": "holds"
    },
-   "ours_over_published": 0.8381
+   "ours_over_published": 0.8381,
+   "decay": {
+    "kept": 1.22051,
+    "kept_interval": [
+     0.489555,
+     2.50774
+    ],
+    "drop": -10.7006,
+    "drop_t": -0.533807,
+    "drop_p": 0.702462,
+    "half_life_years": "infinite",
+    "half_life_interval": [
+     5.09691,
+     "infinite"
+    ],
+    "power": 0.796311,
+    "power_of_halving": 0.324429,
+    "detectable": 48.7497
+   },
+   "break": null
   },
   "decline_before_publication": {
    "windows": {
@@ -55,12 +131,64 @@
      "clear": true,
      "net": null,
      "details": {}
+    },
+    "after_sample": {
+     "from": "2014-01-31",
+     "to": "2025-12-31",
+     "estimate": 51.6623,
+     "std_error": 21.9515,
+     "t": 2.35347,
+     "n": 103857,
+     "freedom": 45.0,
+     "interval": [
+      7.44966,
+      95.8749
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    },
+    "until_publication": {
+     "from": "2014-01-31",
+     "to": "2016-02-29",
+     "estimate": 31.4469,
+     "std_error": 47.7308,
+     "t": 0.658839,
+     "n": 79694,
+     "freedom": 42.0,
+     "interval": [
+      -64.8778,
+      127.772
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
     }
    },
    "verdict": {
-    "reproduction": "reproduced"
+    "reproduction": "reproduced",
+    "after_sample": "still positive"
    },
-   "ours_over_published": 1.30279
+   "ours_over_published": 1.30279,
+   "decay": {
+    "kept": 1.53702,
+    "kept_interval": [
+     0.228852,
+     5.54024
+    ],
+    "drop": -18.0503,
+    "drop_t": -0.727669,
+    "drop_p": 0.765337,
+    "half_life_years": "infinite",
+    "half_life_interval": [
+     1.97554,
+     "infinite"
+    ],
+    "power": 0.31458,
+    "power_of_halving": 0.161045,
+    "detectable": 62.6875
+   },
+   "break": null
   },
   "decline_from_publication": {
    "windows": {
@@ -79,12 +207,58 @@
      "clear": false,
      "net": null,
      "details": {}
+    },
+    "after_sample": {
+     "from": "2014-01-31",
+     "to": "2025-12-31",
+     "estimate": 7.56427,
+     "std_error": 20.4233,
+     "t": 0.370375,
+     "n": 103857,
+     "freedom": 45.0,
+     "interval": [
+      -33.5703,
+      48.6989
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    },
+    "until_publication": {
+     "from": "2014-01-31",
+     "to": "2016-02-29",
+     "estimate": 10.7892,
+     "std_error": 30.7094,
+     "t": 0.351333,
+     "n": 79694,
+     "freedom": 42.0,
+     "interval": [
+      -51.1849,
+      72.7634
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
     }
    },
    "verdict": {
-    "reproduction": "not reproduced"
+    "reproduction": "not reproduced",
+    "after_sample": "nothing to follow"
    },
-   "ours_over_published": 0.46461
+   "ours_over_published": 0.46461,
+   "decay": {
+    "kept": 0.507193,
+    "kept_interval": null,
+    "drop": 7.34972,
+    "drop_t": 0.318228,
+    "drop_p": 0.375645,
+    "half_life_years": 5.40702,
+    "half_life_interval": null,
+    "power": 0.0995957,
+    "power_of_halving": 0.0893505,
+    "detectable": 58.3233
+   },
+   "break": null
   },
   "decline_with_month_effects": {
    "windows": {
@@ -106,7 +280,8 @@
     }
    },
    "verdict": {
-    "reproduction": "partly"
+    "reproduction": "partly",
+    "after_sample": "too few data"
    },
    "ours_over_published": 0.717643
   },
@@ -127,12 +302,80 @@
      "clear": true,
      "net": null,
      "details": {}
+    },
+    "after_sample": {
+     "from": "2014-01-31",
+     "to": "2025-12-31",
+     "estimate": 0.28098,
+     "std_error": 0.088183,
+     "t": 3.18633,
+     "n": 144,
+     "freedom": 10.0,
+     "interval": [
+      0.0844958,
+      0.477464
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    },
+    "until_publication": {
+     "from": "2014-01-31",
+     "to": "2016-02-29",
+     "estimate": 0.402125,
+     "std_error": 0.141797,
+     "t": 2.83593,
+     "n": 26,
+     "freedom": 3.0,
+     "interval": [
+      -0.0491354,
+      0.853384
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    },
+    "after_publication": {
+     "from": "2016-03-31",
+     "to": "2025-12-31",
+     "estimate": 0.25452,
+     "std_error": 0.103444,
+     "t": 2.46046,
+     "n": 118,
+     "freedom": 9.0,
+     "interval": [
+      0.0205133,
+      0.488528
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
     }
    },
    "verdict": {
-    "reproduction": "reproduced"
+    "reproduction": "reproduced",
+    "after_sample": "still positive"
    },
-   "ours_over_published": 1.23291
+   "ours_over_published": 1.23291,
+   "decay": {
+    "kept": 0.863259,
+    "kept_interval": [
+     0.277071,
+     1.62472
+    ],
+    "drop": 0.0445076,
+    "drop_t": 0.447189,
+    "drop_p": 0.330417,
+    "half_life_years": 27.7756,
+    "half_life_interval": [
+     2.42288,
+     "infinite"
+    ],
+    "power": 0.928253,
+    "power_of_halving": 0.455203,
+    "detectable": 0.270701
+   },
+   "break": null
   },
   "short_side_after_publication": {
    "windows": {
@@ -151,9 +394,78 @@
      "clear": true,
      "net": null,
      "details": {}
+    },
+    "after_sample": {
+     "from": "2014-01-31",
+     "to": "2025-12-31",
+     "estimate": 0.220955,
+     "std_error": 0.100503,
+     "t": 2.19849,
+     "n": 144,
+     "freedom": 10.0,
+     "interval": [
+      -0.00297949,
+      0.444889
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    },
+    "until_publication": {
+     "from": "2014-01-31",
+     "to": "2016-02-29",
+     "estimate": 0.462418,
+     "std_error": 0.189553,
+     "t": 2.43952,
+     "n": 26,
+     "freedom": 3.0,
+     "interval": [
+      -0.140824,
+      1.06566
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    },
+    "after_publication": {
+     "from": "2016-03-31",
+     "to": "2025-12-31",
+     "estimate": 0.169766,
+     "std_error": 0.126949,
+     "t": 1.33728,
+     "n": 118,
+     "freedom": 9.0,
+     "interval": [
+      -0.117413,
+      0.456945
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
     }
    },
-   "verdict": {}
+   "verdict": {
+    "after_sample": "inconclusive"
+   },
+   "decay": {
+    "kept": 1.24605,
+    "kept_interval": [
+     0.0790737,
+     8.95048
+    ],
+    "drop": -0.0436299,
+    "drop_t": -0.350571,
+    "drop_p": 0.6353,
+    "half_life_years": "infinite",
+    "half_life_interval": [
+     0.707773,
+     "infinite"
+    ],
+    "power": 0.321409,
+    "power_of_halving": 0.156667,
+    "detectable": 0.308519
+   },
+   "break": null
   }
  },
  "sources": [
@@ -187,5 +499,6 @@
    "bytes": 183100,
    "retrieved": "2026-12-24"
   }
- ]
+ ],
+ "moved_when_opened": []
 }
