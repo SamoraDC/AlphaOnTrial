@@ -93,6 +93,9 @@ where = "Table 24, Panel B: Google searches in the weeks since August 2015"
 [summary]
 note = "A good week for Bitcoin was still followed by a slightly better one after May 2018, but only for weeks that end on Sunday, and no profit is shown after costs."
 who_pays = "Probably large, early holders who sell into a rise to take their gain and miss the next week's extra gain; this is a hypothesis."
+kind = "momentum"
+horizon = "a week"
+why = "The rise after a good week is smaller than before and hangs on few very good weeks; fees and spread make it uncertain."
 
 [proof]
 module = "BitcoinMomentum"
