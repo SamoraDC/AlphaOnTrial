@@ -1,0 +1,5 @@
+Fee %,Quotes,Half-spread (bp),Trades per session,Before fees (bp per trade),After fees (bp per trade),t
+0.1,as in the paper,1.13748,52.5464,-0.52255,-11.0658,-16.9992
+0.1,moved out by the fee,11.1375,0.762161,3.36219,-8.31237,-2.66161
+0.012,as in the paper,1.13748,52.5464,-0.52255,-1.89959,-23.7005
+0.012,moved out by the fee,2.33748,17.2981,-0.248265,-1.66155,-14.5257
