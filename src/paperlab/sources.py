@@ -17,7 +17,7 @@ from contextlib import contextmanager
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path, PurePath
 from types import FunctionType, ModuleType
-from typing import Any, Callable, Dict, Iterator, List, Optional, Tuple
+from typing import Any, Callable, Dict, Iterable, Iterator, List, Optional, Tuple
 from urllib.parse import unquote, urlsplit
 
 import numpy as np
@@ -109,15 +109,15 @@ def cached(name: str, make: Callable[[], pd.DataFrame], keep_raw: bool = True) -
 
     The files that ``make`` reads stay on record as sources. ``keep_raw=False`` deletes them
     afterwards. The table is made again when a value that ``make`` holds changes, or the code of
-    the file that defines it, or that of ``library`` or ``crypto`` when the file uses them.
+    the file that defines it, or that of a shared module that the file uses.
     Helpers must be in the same file, and a loop variable at module level is not noticed.
 
     ``make`` sees whole files, also in a sealed study, because the table is kept for later. It
     may only reduce them row by row or day by day: a mean over all days would look ahead.
     """
-    file = CACHE.parent / "reduced" / f"{name}-{_fingerprint(make)}.parquet"
+    file = _reduced(name, make)
     note = file.with_suffix(".json")
-    if not (file.exists() and note.exists()):
+    if not kept(name, make):
         file.parent.mkdir(parents=True, exist_ok=True)
         outside = dict(_used)
         _used.clear()
@@ -128,7 +128,7 @@ def cached(name: str, make: Callable[[], pd.DataFrame], keep_raw: bool = True) -
             _used.clear()
             _used.update(outside)
         partial = file.with_name(f"{file.name}.{os.getpid()}")
-        frame.to_parquet(partial)
+        frame.to_parquet(partial, compression="zstd", compression_level=3)
         os.replace(partial, file)
         _replace(note, json.dumps(records).encode())
         if not keep_raw:
@@ -137,6 +137,21 @@ def cached(name: str, make: Callable[[], pd.DataFrame], keep_raw: bool = True) -
     for record in json.loads(note.read_text()):
         _used[record["url"]] = record
     return cut(pd.read_parquet(file))
+
+
+def kept(name: str, make: Callable[[], pd.DataFrame]) -> bool:
+    """Whether ``cached`` can answer without making the table."""
+    file = _reduced(name, make)
+    return file.exists() and file.with_suffix(".json").exists()
+
+
+def origin(name: str, make: Callable[[], pd.DataFrame]) -> List[Dict[str, object]]:
+    """Address and hash of the files from which a kept table was made."""
+    return json.loads(_reduced(name, make).with_suffix(".json").read_text())
+
+
+def _reduced(name: str, make: Callable[[], pd.DataFrame]) -> Path:
+    return CACHE.parent / "reduced" / f"{name}-{_fingerprint(make)}.parquet"
 
 
 def _fingerprint(make: Callable[[], pd.DataFrame]) -> str:
@@ -151,7 +166,32 @@ def _fingerprint(make: Callable[[], pd.DataFrame]) -> str:
         if any(getattr(v, "__name__", "") == f"paperlab.{name}" if isinstance(v, ModuleType)
                else getattr(v, "__module__", "") == f"paperlab.{name}" for v in maker.__globals__.values()):
             digest.update(meaning(Path(__file__).with_name(f"{name}.py")))
+    if file.exists():
+        for name in [name for name in reached([file]) if name not in ("library", "crypto", "sources", "study", "decay")]:
+            digest.update(meaning(Path(__file__).with_name(f"{name}.py")))
     return digest.hexdigest()[:12]
+
+
+def reached(files: Iterable[Path], folder: Path = Path(__file__).resolve().parent) -> List[str]:
+    """Names of the shared modules that these Python files use, directly or through another shared module, sorted."""
+    names: List[str] = []
+    waiting = list(files)
+    while waiting:
+        for name in _imported(waiting.pop()):
+            if name not in names and (folder / f"{name}.py").exists():
+                names.append(name)
+                waiting.append(folder / f"{name}.py")
+    return sorted(names)
+
+
+def _imported(file: Path) -> Iterator[str]:
+    for node in ast.walk(ast.parse(file.read_text(encoding="utf-8"))):
+        if isinstance(node, ast.ImportFrom) and node.module == "paperlab":
+            yield from (alias.name for alias in node.names)
+        elif isinstance(node, ast.ImportFrom) and (node.module or "").startswith("paperlab."):
+            yield node.module.split(".")[1]
+        elif isinstance(node, ast.Import):
+            yield from (alias.name.split(".")[1] for alias in node.names if alias.name.startswith("paperlab."))
 
 
 def _plain(value: object) -> str:
