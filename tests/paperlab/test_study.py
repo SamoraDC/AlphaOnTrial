@@ -465,8 +465,20 @@ def test_a_study_that_is_sealed_again_shows_no_later_table(box):
     assert "An earlier form of the design was opened on" in text
 
 
+def test_a_catalogue_without_results_can_be_studied(box):
+    """A book that lists strategies and says nothing about their profit: the later data are all there is."""
+    no_number = DESIGN.replace('published = 1.0\npublished_t = 4.0\nwhere = "Table 1"\n', "").replace('topic = "Tests"', 'topic = "Tests"\nno_result = "A list."')
+    box.write("study.toml", no_number.replace('in_sample = ["1970-01", "1989-12"]', 'development = ["1970-01-01", "1974-12-31"]'))
+    box.publish()
+    verdict = box.study.finalize()["verdict"]
+    assert verdict["reproduction"] == "not testable" and verdict["after_sample"] == "present"
+    report.write_study(box.study)
+    assert "| – | other data |" in report.scoreboard([box.study])
+
+
 @pytest.mark.parametrize("old,new,problem", [
     ("main = true", "", "main"),
+    ('published = 1.0\npublished_t = 4.0\nwhere = "Table 1"\n', "", "no_result"),
     ("published = 1.0", "published = -1.0", "above 'no effect'"),
     ("published_t = 4.0", "publised_t = 4.0", "unknown key publised_t"),
     ('where = "Table 1"', "", "where"),
