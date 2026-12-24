@@ -5,11 +5,15 @@ A proof counts only if Lean accepts it without ``sorry`` and with no axiom beyon
 three that ordinary mathematics in Lean uses.
 """
 
+import fcntl
+import itertools
 import re
 import subprocess
 import tempfile
+import time
+from contextlib import contextmanager
 from pathlib import Path
-from typing import Dict, List, Optional
+from typing import Dict, Iterator, List, Optional
 
 from paperlab.study import ROOT, Study
 
@@ -65,6 +69,37 @@ def problems(studies: List[Study], build: bool = True) -> List[str]:
     if run.returncode:
         return [run.stdout + run.stderr]
     return axiom_problems(theorems, _print_axioms(["Common", *found], theorems))
+
+
+@contextmanager
+def _one_of(slots: int) -> Iterator[None]:
+    """Lean needs a lot of memory: only a few checks run at the same time on one machine."""
+    files = [open(Path(tempfile.gettempdir()) / f"paperlab-lean-{i}.lock", "w") for i in range(slots)]
+    try:
+        for file in itertools.cycle(files):
+            try:
+                fcntl.flock(file, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                break
+            except BlockingIOError:
+                time.sleep(0.2)
+        yield
+    finally:
+        for file in files:
+            file.close()
+
+
+def check_one(study: Study, slots: int = 2) -> str:
+    """What Lean says about the proof of one study, without building the others; empty when it is fine."""
+    proof = study.design["proof"]
+    source = (study.path / f"{proof['module']}.lean").read_text(encoding="utf-8")
+    prints = "\n".join(f"#print axioms {t}" for t in proof["theorems"])
+    with _one_of(slots), tempfile.TemporaryDirectory() as folder:
+        file = Path(folder) / f"{proof['module']}.lean"
+        file.write_text(f"{source}\n{prints}\n", encoding="utf-8")
+        run = subprocess.run(["lake", "env", "lean", str(file)], cwd=ROOT, capture_output=True, text=True, timeout=900)
+    text = (run.stdout + run.stderr).replace(str(file), file.name)
+    messages = [part for part in re.split(r"\n(?=\S*\.lean:\d+)", text) if re.search(r"\.lean:\d+:\d+: (error|warning)", part)]
+    return "\n".join([*messages, *axiom_problems(proof["theorems"], text)]).strip()
 
 
 def _print_axioms(modules: List[str], theorems: List[str]) -> str:
