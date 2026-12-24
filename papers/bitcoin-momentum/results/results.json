@@ -1,11 +1,22 @@
 {
  "slug": "bitcoin-momentum",
- "sealed": true,
+ "sealed": false,
  "design_sha256": "e2d96486ba475fc758f10760aa04ce732c3e6e7e51dccef53b71689a58379d2c",
  "engine_sha256": "e7f614bc2b50495d132aed2aeff4af37c2787f3f7b80b3ad48aeea6c69cc0f82",
- "openings": [],
+ "openings": [
+  {
+   "design_commit": "88469ceb86ea5cc97384aeb794469c1fc05dca20",
+   "design_sha256": "e2d96486ba475fc758f10760aa04ce732c3e6e7e51dccef53b71689a58379d2c",
+   "engine_commit": "d4e5d92c23ae76ae52db92674e139ed8e300a21b",
+   "engine_sha256": "e7f614bc2b50495d132aed2aeff4af37c2787f3f7b80b3ad48aeea6c69cc0f82",
+   "opened": "2026-12-24",
+   "moved": []
+  }
+ ],
  "verdict": {
-  "reproduction": "reproduced"
+  "reproduction": "reproduced",
+  "after_sample": "still positive",
+  "tradable": "not shown"
  },
  "effects": {
   "weekly_slope": {
@@ -42,12 +53,131 @@
       "timing_costs_pct": 0.0522524,
       "break_even_cost_pct": 3.8538
      }
+    },
+    "after_sample": {
+     "from": "2018-06-03",
+     "to": "2026-12-20",
+     "estimate": 0.117391,
+     "std_error": 0.053639,
+     "t": 2.18854,
+     "n": 447,
+     "freedom": 23.0,
+     "interval": [
+      0.00643037,
+      0.228352
+     ],
+     "clear": true,
+     "net": {
+      "estimate": 0.072122,
+      "std_error": 0.0532909,
+      "t": 1.35336,
+      "n": 447,
+      "freedom": 23.0,
+      "interval": [
+       -0.0381186,
+       0.182363
+      ],
+      "clear": false
+     },
+     "details": {
+      "ordinary_t": 2.50163,
+      "one_standard_deviation_pct": 0.984624,
+      "timing_profit_pct": 0.0825859,
+      "timing_costs_pct": 0.0318473,
+      "break_even_cost_pct": 0.972446
+     }
+    },
+    "until_publication": {
+     "from": "2018-06-03",
+     "to": "2021-06-27",
+     "estimate": 0.118336,
+     "std_error": 0.0879739,
+     "t": 1.34513,
+     "n": 161,
+     "freedom": 11.0,
+     "interval": [
+      -0.075293,
+      0.311965
+     ],
+     "clear": false,
+     "net": {
+      "estimate": 0.0808569,
+      "std_error": 0.0869348,
+      "t": 0.930086,
+      "n": 161,
+      "freedom": 11.0,
+      "interval": [
+       -0.110485,
+       0.272199
+      ],
+      "clear": false
+     },
+     "details": {
+      "ordinary_t": 1.51221,
+      "one_standard_deviation_pct": 1.22324,
+      "timing_profit_pct": 0.126446,
+      "timing_costs_pct": 0.0400479,
+      "break_even_cost_pct": 1.18401
+     }
+    },
+    "after_publication": {
+     "from": "2021-07-04",
+     "to": "2026-12-20",
+     "estimate": 0.10807,
+     "std_error": 0.053855,
+     "t": 2.00669,
+     "n": 286,
+     "freedom": 17.0,
+     "interval": [
+      -0.00555388,
+      0.221694
+     ],
+     "clear": false,
+     "net": {
+      "estimate": 0.0529192,
+      "std_error": 0.0535708,
+      "t": 0.987837,
+      "n": 286,
+      "freedom": 17.0,
+      "interval": [
+       -0.0601053,
+       0.165944
+      ],
+      "clear": false
+     },
+     "details": {
+      "ordinary_t": 1.83208,
+      "one_standard_deviation_pct": 0.759381,
+      "timing_profit_pct": 0.0533597,
+      "timing_costs_pct": 0.0272308,
+      "break_even_cost_pct": 0.734825
+     }
     }
    },
    "verdict": {
-    "reproduction": "reproduced"
+    "reproduction": "reproduced",
+    "after_sample": "still positive"
    },
-   "ours_over_published": 1.01758
+   "ours_over_published": 1.01758,
+   "decay": {
+    "kept": 0.607175,
+    "kept_interval": [
+     0.046608,
+     4.5276
+    ],
+    "drop": 0.0759486,
+    "drop_t": 0.773668,
+    "drop_p": 0.222046,
+    "half_life_years": 5.40327,
+    "half_life_interval": [
+     0.276316,
+     "infinite"
+    ],
+    "power": 0.931931,
+    "power_of_halving": 0.248803,
+    "detectable": 0.156926
+   },
+   "break": null
   },
   "weeks_two_to_four": {
    "windows": {
@@ -66,12 +196,80 @@
      "clear": true,
      "net": null,
      "details": {}
+    },
+    "after_sample": {
+     "from": "2018-06-03",
+     "to": "2026-12-20",
+     "estimate": 0.0319449,
+     "std_error": 0.0332592,
+     "t": 0.960484,
+     "n": 447,
+     "freedom": 23.0,
+     "interval": [
+      -0.0368569,
+      0.100747
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    },
+    "until_publication": {
+     "from": "2018-06-03",
+     "to": "2021-06-27",
+     "estimate": 0.00425973,
+     "std_error": 0.0536689,
+     "t": 0.0793706,
+     "n": 161,
+     "freedom": 11.0,
+     "interval": [
+      -0.113865,
+      0.122384
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    },
+    "after_publication": {
+     "from": "2021-07-04",
+     "to": "2026-12-20",
+     "estimate": 0.0579711,
+     "std_error": 0.0339136,
+     "t": 1.70938,
+     "n": 286,
+     "freedom": 17.0,
+     "interval": [
+      -0.0135803,
+      0.129523
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
     }
    },
    "verdict": {
-    "reproduction": "reproduced"
+    "reproduction": "reproduced",
+    "after_sample": "inconclusive"
    },
-   "ours_over_published": 0.996345
+   "ours_over_published": 0.996345,
+   "decay": {
+    "kept": 0.18533,
+    "kept_interval": [
+     -0.251004,
+     1.06648
+    ],
+    "drop": 0.140423,
+    "drop_t": 1.99116,
+    "drop_p": 0.0274865,
+    "half_life_years": 1.10387,
+    "half_life_interval": [
+     0.0,
+     "infinite"
+    ],
+    "power": 0.998634,
+    "power_of_halving": 0.326944,
+    "detectable": 0.0973028
+   },
+   "break": null
   },
   "after_best_weeks": {
    "windows": {
@@ -90,12 +288,80 @@
      "clear": true,
      "net": null,
      "details": {}
+    },
+    "after_sample": {
+     "from": "2018-06-03",
+     "to": "2026-12-20",
+     "estimate": 2.50917,
+     "std_error": 0.81696,
+     "t": 3.07135,
+     "n": 447,
+     "freedom": 23.0,
+     "interval": [
+      0.819163,
+      4.19919
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    },
+    "until_publication": {
+     "from": "2018-06-03",
+     "to": "2021-06-27",
+     "estimate": 2.93355,
+     "std_error": 1.83743,
+     "t": 1.59655,
+     "n": 161,
+     "freedom": 11.0,
+     "interval": [
+      -1.11062,
+      6.97771
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    },
+    "after_publication": {
+     "from": "2021-07-04",
+     "to": "2026-12-20",
+     "estimate": 1.58606,
+     "std_error": 0.791929,
+     "t": 2.00277,
+     "n": 286,
+     "freedom": 17.0,
+     "interval": [
+      -0.0847688,
+      3.25688
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
     }
    },
    "verdict": {
-    "reproduction": "reproduced"
+    "reproduction": "reproduced",
+    "after_sample": "still positive"
    },
-   "ours_over_published": 0.983336
+   "ours_over_published": 0.983336,
+   "decay": {
+    "kept": 0.343894,
+    "kept_interval": [
+     0.103341,
+     1.7823
+    ],
+    "drop": 4.78718,
+    "drop_t": 1.59862,
+    "drop_p": 0.0613957,
+    "half_life_years": 2.18326,
+    "half_life_interval": [
+     0.612695,
+     "infinite"
+    ],
+    "power": 1.0,
+    "power_of_halving": 0.322615,
+    "detectable": 2.3901
+   },
+   "break": null
   },
   "after_worst_weeks": {
    "windows": {
@@ -114,12 +380,74 @@
      "clear": false,
      "net": null,
      "details": {}
+    },
+    "after_sample": {
+     "from": "2018-06-03",
+     "to": "2026-12-20",
+     "estimate": 0.855346,
+     "std_error": 0.870036,
+     "t": 0.983115,
+     "n": 447,
+     "freedom": 23.0,
+     "interval": [
+      -0.944461,
+      2.65515
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    },
+    "until_publication": {
+     "from": "2018-06-03",
+     "to": "2021-06-27",
+     "estimate": 1.74794,
+     "std_error": 1.96928,
+     "t": 0.887607,
+     "n": 161,
+     "freedom": 11.0,
+     "interval": [
+      -2.5864,
+      6.08229
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    },
+    "after_publication": {
+     "from": "2021-07-04",
+     "to": "2026-12-20",
+     "estimate": 0.521063,
+     "std_error": 0.809935,
+     "t": 0.643339,
+     "n": 286,
+     "freedom": 17.0,
+     "interval": [
+      -1.18775,
+      2.22988
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
     }
    },
    "verdict": {
-    "reproduction": "not reproduced"
+    "reproduction": "not reproduced",
+    "after_sample": "nothing to follow"
    },
-   "ours_over_published": 0.740296
+   "ours_over_published": 0.740296,
+   "decay": {
+    "kept": 0.962843,
+    "kept_interval": null,
+    "drop": 0.033009,
+    "drop_t": 0.0186119,
+    "drop_p": 0.492631,
+    "half_life_years": 77.7871,
+    "half_life_interval": null,
+    "power": 0.163275,
+    "power_of_halving": 0.0808396,
+    "detectable": 2.54537
+   },
+   "break": null
   },
   "known_cutoffs": {
    "windows": {
@@ -152,12 +480,116 @@
       "best_weeks": 53,
       "worst_weeks": 52
      }
+    },
+    "after_sample": {
+     "from": "2018-06-03",
+     "to": "2026-12-20",
+     "estimate": 4.97482,
+     "std_error": 2.0196,
+     "t": 2.46328,
+     "n": 447,
+     "freedom": 23.0,
+     "interval": [
+      0.796969,
+      9.15268
+     ],
+     "clear": true,
+     "net": {
+      "estimate": 3.72092,
+      "std_error": 2.03414,
+      "t": 1.82923,
+      "n": 447,
+      "freedom": 23.0,
+      "interval": [
+       -0.487019,
+       7.92885
+      ],
+      "clear": false
+     },
+     "details": {
+      "best_weeks": 32,
+      "worst_weeks": 64
+     }
+    },
+    "until_publication": {
+     "from": "2018-06-03",
+     "to": "2021-06-27",
+     "estimate": 3.14721,
+     "std_error": 3.36071,
+     "t": 0.93647,
+     "n": 161,
+     "freedom": 11.0,
+     "interval": [
+      -4.24967,
+      10.5441
+     ],
+     "clear": false,
+     "net": {
+      "estimate": 1.94116,
+      "std_error": 3.38359,
+      "t": 0.573699,
+      "n": 161,
+      "freedom": 11.0,
+      "interval": [
+       -5.50606,
+       9.38838
+      ],
+      "clear": false
+     },
+     "details": {
+      "best_weeks": 21,
+      "worst_weeks": 26
+     }
+    },
+    "after_publication": {
+     "from": "2021-07-04",
+     "to": "2026-12-20",
+     "estimate": 6.55218,
+     "std_error": 2.04096,
+     "t": 3.21034,
+     "n": 286,
+     "freedom": 16.857,
+     "interval": [
+      2.24334,
+      10.861
+     ],
+     "clear": true,
+     "net": {
+      "estimate": 5.19034,
+      "std_error": 2.0503,
+      "t": 2.5315,
+      "n": 286,
+      "freedom": 16.857,
+      "interval": [
+       0.861787,
+       9.51889
+      ],
+      "clear": true
+     },
+     "details": {
+      "best_weeks": 11,
+      "worst_weeks": 38
+     }
     }
    },
    "verdict": {
-    "reproduction": "reproduced"
+    "reproduction": "reproduced",
+    "after_sample": "nothing to follow"
    },
-   "ours_over_published": 0.869619
+   "ours_over_published": 0.869619,
+   "decay": {
+    "kept": 1.26285,
+    "kept_interval": null,
+    "drop": -1.03545,
+    "drop_t": -0.255956,
+    "drop_p": 0.600068,
+    "half_life_years": "infinite",
+    "half_life_interval": null,
+    "power": 0.463749,
+    "power_of_halving": 0.121064,
+    "detectable": 5.90852
+   },
+   "break": null
   },
   "attention": {
    "windows": {
@@ -176,12 +608,74 @@
      "clear": false,
      "net": null,
      "details": {}
+    },
+    "after_sample": {
+     "from": "2018-06-03",
+     "to": "2026-12-20",
+     "estimate": -0.434428,
+     "std_error": 0.562535,
+     "t": -0.772269,
+     "n": 447,
+     "freedom": 23.0,
+     "interval": [
+      -1.59812,
+      0.729265
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    },
+    "until_publication": {
+     "from": "2018-06-03",
+     "to": "2021-06-27",
+     "estimate": -1.42307,
+     "std_error": 1.09178,
+     "t": -1.30344,
+     "n": 161,
+     "freedom": 11.0,
+     "interval": [
+      -3.82606,
+      0.979926
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    },
+    "after_publication": {
+     "from": "2021-07-04",
+     "to": "2026-12-20",
+     "estimate": 0.593148,
+     "std_error": 0.380472,
+     "t": 1.55898,
+     "n": 286,
+     "freedom": 17.0,
+     "interval": [
+      -0.209578,
+      1.39587
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
     }
    },
    "verdict": {
-    "reproduction": "partly"
+    "reproduction": "partly",
+    "after_sample": "nothing to follow"
    },
-   "ours_over_published": 1.23701
+   "ours_over_published": 1.23701,
+   "decay": {
+    "kept": -0.154031,
+    "kept_interval": null,
+    "drop": 3.25482,
+    "drop_t": 2.06835,
+    "drop_p": 0.0440521,
+    "half_life_years": 0.0,
+    "half_life_interval": null,
+    "power": 0.997711,
+    "power_of_halving": 0.196182,
+    "detectable": 1.64575
+   },
+   "break": null
   }
  },
  "sources": [
