@@ -11,7 +11,7 @@ is not to knock papers down. It is to learn what works, where, for how long, and
 ## Scoreboard
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
-**11 studies.** Reproduction: reproduced 9, partly 2. After the sample: holds 3, still positive 2, decayed 1, inconclusive 3, nothing to follow 1, too few data 1. Tradable after costs: not shown 7, no 2, not a strategy 2.
+**12 studies.** Reproduction: reproduced 9, partly 2, not testable 1. After the sample: holds 3, present 1, still positive 2, decayed 1, inconclusive 3, nothing to follow 1, too few data 1. Tradable after costs: not shown 7, no 2, not a strategy 3.
 
 ### Bonds, currencies and commodities
 
@@ -38,10 +38,12 @@ Who pays:
 | Study | Paper | Unit | Published | Ours, in sample | After the sample (t) | Left | After costs (t) | Verdict |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | [Market making](papers/market-making/README.md) | Avellaneda and Stoikov (2008), QF | % of the risk of symmetric quotes | 48.0 | 51.5 | 56.5 (31.5)\* | 110% | −94.6 → −1,350 (−11.1)\* | holds |
+| [Order flow imbalance](papers/order-flow-imbalance/README.md) | Cont et al. (2014), JFEC | R² in % | 65.0 | other data | 67.7 (68.1)\* | – | n/a | present |
 
 Who pays:
 
 - **Market making**: In the model, traders in a hurry; on Binance, the slow dealer himself, whose quotes are filled mostly when the price is running through them.
+- **Order flow imbalance**: The owners of resting orders: they are filled just before the price moves against them, and lose more than the half-spread they earn.
 
 ### Market timing and calendar
 
