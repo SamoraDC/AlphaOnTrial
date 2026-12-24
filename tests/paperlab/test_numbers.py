@@ -1,8 +1,22 @@
 import json
 from types import SimpleNamespace
 
+import pytest
+
 from paperlab import numbers
 from paperlab.report import END, START
+
+
+@pytest.mark.parametrize("text,tokens", [
+    ("It lost 9% per month after 12 points", ["9", "12"]), ("About 1,950 funds in 1950, 7 of them large", ["1,950"]),
+    ("A loss of 47bp, or 47x the cost of $4.7m", ["47", "47", "4.7"]), ("from 1993-03 to 2016-12-23, the 47th", []),
+    ("t = 1.9.", ["1.9"]), ("0.35, 0.36", ["0.35", "0.36"]),
+])
+def test_which_numbers_are_listed(tmp_path, text, tokens):
+    (tmp_path / "results").mkdir()
+    (tmp_path / "results" / "results.json").write_text("{}")
+    (tmp_path / "README.md").write_text(text)
+    assert [token for _, token, _, _ in numbers.audit(SimpleNamespace(path=tmp_path, slug="s", design={}))] == tokens
 
 
 def test_every_number_shows_where_it_may_come_from(tmp_path):
