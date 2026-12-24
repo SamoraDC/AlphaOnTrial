@@ -1,0 +1,103 @@
+# The rule of the main effect, its data and its cost come from the old project (legacy/config/research/protocol.toml),
+# which opened the later data for it on 2026-12-23. The article, read after that, corrects two things: 2.49 belongs to
+# another sort (S0, a forecast from 14 past months), and the published numbers are intercepts of a market model, not plain
+# differences. The other effects were chosen after that opening.
+
+[paper]
+title = "Evidence of Predictable Behavior of Security Returns"
+short = "Short-term reversal"
+authors = ["Narasimhan Jegadeesh"]
+year = 1990
+journal = "The Journal of Finance"
+journal_short = "JF"
+reference = "45(3), 881-898"
+doi = "10.1111/j.1540-6261.1990.tb05110.x"
+published = "1990-07"
+topic = "Stock selection"
+
+[windows]
+in_sample = ["1934-01", "1987-12"]
+
+[data]
+sources = [
+  "Kenneth French data library: 10 portfolios formed on the return of the month before, also crossed with five sizes",
+  "Open Source Asset Pricing, October 2026 release (Chen and Zimmermann), CC BY 4.0: daily returns of the same sort, the sort on the month a year before (stocks of the New York and American exchanges), the sort with NYSE stocks only",
+]
+fidelity = "similar"
+note = "tenths cut at NYSE stocks and filled with stocks of all exchanges; the article only says that its returns come from the CRSP monthly file"
+
+# Average trading cost of the reversal strategy with stocks weighted by size, 1963-2013: Novy-Marx and Velikov (2016), Table 3,
+# Panel C. A historical average, so it probably overstates today's cost. No fee for borrowing shares is included.
+[costs]
+pct_month = 1.65
+
+# 1963 is where the daily data of the paper begin (footnote 23). `later` is used only by the tables: in January 2001 the
+# New York Stock Exchange went to prices in cents.
+[periods]
+daily_from = "1963-01"
+inside = [["1934-01", "1962-12"], ["1963-01", "1987-12"]]
+later = [["1988-01", "2000-12"], ["2001-01", "2026-12"]]
+
+# Another number of the paper for a table, estimate and t: S1, P1-P10, 1963-1987, Table VI, Panel I, Jan-Dec.
+[published]
+since_1963 = [1.53, 7.41]
+
+[[effect]]
+id = "reversal"
+label = "Last month's losers minus winners"
+unit = "% per month"
+published = 1.99
+published_t = 12.55
+where = "Table II, strategy S1, P1-P10, Jan-Dec"
+main = true
+
+[[effect]]
+id = "one_day_later"
+label = "The same, bought one trading day later"
+unit = "% per month"
+published = 1.08
+published_t = 5.37
+where = "Table VI, Panel II, strategy S1, P1-P10, Jan-Dec, 1963-1987: the paper leaves out the last day of the month before"
+
+[[effect]]
+id = "losers_side"
+label = "Losers against the average stock"
+unit = "% per month"
+published = 0.96
+published_t = 10.21
+where = "Table II, strategy S1, P1, Jan-Dec"
+
+[[effect]]
+id = "winners_side"
+label = "Average stock against the winners"
+unit = "% per month"
+published = 1.02
+published_t = 11.98
+where = "Table II, strategy S1, P10 with the sign changed, Jan-Dec"
+
+[[effect]]
+id = "weighted_by_size"
+label = "Losers minus winners, stocks weighted by size"
+unit = "% per month"
+tradable = true
+
+[[effect]]
+id = "same_month_last_year"
+label = "Winners minus losers of the same month a year before"
+unit = "% per month"
+published = 0.93
+published_t = 6.94
+where = "Table II, strategy S12, P1-P10, Jan-Dec"
+
+[proof]
+module = "ShortTermReversal"
+theorems = [
+  "ShortTermReversal.recorded_profit",
+  "ShortTermReversal.profit_without_last_day_is_real",
+  "ShortTermReversal.spread_is_not_a_profit",
+]
+says = [
+  "The measured profit has exactly three parts: a quarter of the squared bid-ask spread (times 1 − 1/n for n stocks), the reversal of true prices, and, against it, the differences between expected returns.",
+  "A profit that is still there when the last day of the past month is left out can only come from true prices that reverse.",
+  "If true prices cannot be predicted, whoever pays the spread does not gain on average, however large the measured profit is.",
+]
