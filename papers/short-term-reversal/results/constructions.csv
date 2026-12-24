@@ -1,0 +1,5 @@
+Stocks,1934–1962 %,1934–1962 t,1963–1987 %,1963–1987 t,Sample %,Sample t
+Paper,,,1.53,7.41,1.99,12.55
+NYSE stocks only,2.49433,4.88955,1.48111,5.12069,2.02296,6.08605
+"All exchanges, tenths cut at NYSE stocks (main effect)",2.48255,4.96697,2.24236,6.74828,2.37683,7.29592
+"All exchanges, tenths of all stocks",2.49479,4.88778,2.74451,7.00477,2.6155,7.58394
