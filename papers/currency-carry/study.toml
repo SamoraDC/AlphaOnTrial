@@ -112,6 +112,10 @@ module = "CurrencyCarry"
 theorems = ["CurrencyCarry.carry_premium", "CurrencyCarry.lower_rate_lower_premium", "CurrencyCarry.carry_is_world_shock"]
 says = [
   "High-rate minus low-rate currencies earn a premium for the world shock only: the investor's exposure to it, times how much more exposed the low-rate countries are.",
-  "If volatility lowers interest rates, a country that is more exposed to the world has the lower rate and its currency the lower premium.",
+  "If volatility lowers interest rates, a country that is at least as exposed to the world as another has no higher rate, and its currency no higher premium.",
   "What surprises the carry trader is the world shock, plus a remainder of the countries' own shocks that shrinks as both groups grow.",
 ]
+
+[summary]
+note = "From 2010 to May 2021 the carry trade earned almost nothing after costs, but eleven years are too few to call it dead; a version with central bank rates still earned something before costs, up to 2026."
+who_pays = "Most likely those who owe high-rate currencies and pay for foreign money; perhaps also savers who hold low-rate currencies as shelter from crises."
