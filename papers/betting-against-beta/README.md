@@ -136,6 +136,11 @@ explain) of all investors add up to zero; if betas differ, they are negative for
 whose limit binds less. An example satisfies all assumptions. It does not prove that real investors behave like this: a taste for lottery tickets
 could do the same.
 
+**Why a profit is not shown.** [`BettingAgainstBetaOutcome.lean`](BettingAgainstBetaOutcome.lean): borrowing multiplies gain and cost alike, so the bet pays
+exactly when the cost per dollar traded is below the gain per dollar. The gain of 0.50% per month lies between the average cost of 1968 to
+2017 (0.63%) and that of 2008 to 2017 (0.29%). Even at the lower cost, a rest of this size and variation is expected to stand out from
+luck only after more than 490 months, 40 years.
+
 ## Deviations and limits
 
 - **What could overturn this page.** The authors work for the firm that publishes the factor and rewrites its history. Novy-Marx and Velikov rebuilt
