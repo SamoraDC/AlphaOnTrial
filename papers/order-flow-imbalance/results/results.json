@@ -1,0 +1,452 @@
+{
+ "slug": "order-flow-imbalance",
+ "sealed": true,
+ "design_sha256": "d6149d0ede99540d2b48f0229131be996f47cf997870b3204fae886cc5c079c7",
+ "engine_sha256": "e5d94966c7fd5f80fc8e2c1d2e12953db5193aa9aa0e9809207955e4092a6dc8",
+ "openings": [],
+ "verdict": {
+  "reproduction": "not testable"
+ },
+ "effects": {
+  "order_flow": {
+   "windows": {},
+   "verdict": {
+    "reproduction": "not testable"
+   },
+   "ours_over_published": null
+  },
+  "beyond_trades": {
+   "windows": {},
+   "verdict": {
+    "reproduction": "not testable"
+   },
+   "ours_over_published": null
+  },
+  "depth_exponent": {
+   "windows": {},
+   "verdict": {
+    "reproduction": "not testable"
+   },
+   "ours_over_published": null
+  },
+  "still_there": {
+   "windows": {},
+   "verdict": {}
+  },
+  "resting_order_loss": {
+   "windows": {},
+   "verdict": {}
+  },
+  "on_bybit": {
+   "windows": {},
+   "verdict": {
+    "reproduction": "not testable"
+   },
+   "ours_over_published": null
+  }
+ },
+ "sources": [
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ARBUSDT/ARBUSDT-aggTrades-2023-05-17.zip",
+   "sha256": "3154f287698ce7c6ae3be8b86ea11cb9d4d1eb7a413a18352dc97fc9dfe0dd18",
+   "bytes": 2731856,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ARBUSDT/ARBUSDT-aggTrades-2023-05-25.zip",
+   "sha256": "c086ff50b0811c7502a7d86e0b594dbf4c0a82c7f910e1f7806877a3b3c43cec",
+   "bytes": 1623223,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ARBUSDT/ARBUSDT-aggTrades-2023-06-02.zip",
+   "sha256": "80e90a11684a82e16e1fddbc56567bc5fac833757479becc00dee44a359fa243",
+   "bytes": 3074950,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2023-05-17.zip",
+   "sha256": "e3bf64100f9a3a0f1216a9f81bd21e6fb52cb4456d46e965405dc4bdf5ef9263",
+   "bytes": 16624874,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2023-05-25.zip",
+   "sha256": "c1d8375a86186f2cb9e93ef170901ad45f501050e5fb06369941c9ea312a726e",
+   "bytes": 12552224,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2023-06-02.zip",
+   "sha256": "99fc2f096fde78f39edcb5b744133798a0c778e45a00e8bfe90575a8a79cfbb6",
+   "bytes": 13154288,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/CFXUSDT/CFXUSDT-aggTrades-2023-05-17.zip",
+   "sha256": "d603b37ee80831076adf13db638cc11a4bb525377c8f74825bda8a6d0d38a65f",
+   "bytes": 2548376,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/CFXUSDT/CFXUSDT-aggTrades-2023-05-25.zip",
+   "sha256": "053f6424bf8a75f0f686ef2d502f347654cc543044e344c68441297a6ba6e3ef",
+   "bytes": 1669020,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/CFXUSDT/CFXUSDT-aggTrades-2023-06-02.zip",
+   "sha256": "d24adc5a19bb4cf09c174169d04ffaef006924d7d93920de71ee946a9b23e92f",
+   "bytes": 1257311,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/DOGEUSDT/DOGEUSDT-aggTrades-2023-05-17.zip",
+   "sha256": "bf0424f8ee879ffa15445a41b27109d9453b77579ee22177a3a8c663cb517819",
+   "bytes": 2586891,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/DOGEUSDT/DOGEUSDT-aggTrades-2023-05-25.zip",
+   "sha256": "f0d17f34dcaac44cdff1c2cb43de52eda020fb9a1310196b9908498dedd46ba8",
+   "bytes": 1559563,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/DOGEUSDT/DOGEUSDT-aggTrades-2023-06-02.zip",
+   "sha256": "4cd1855e04ecc12534e59b8c6a341bc2d63832874e11be97239baf5af989376c",
+   "bytes": 1102017,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2023-05-17.zip",
+   "sha256": "6cdf4492b5c46a3386ac3c50fd8198e0ec35b56fbd3b7158a9001e6aaa0edf28",
+   "bytes": 11158631,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2023-05-25.zip",
+   "sha256": "f21d97536832389f8c04c08b460febabbc5c131e4174200dad8b1217ff62b647",
+   "bytes": 8822987,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2023-06-02.zip",
+   "sha256": "79e1d6bf1d409b9145b239b6f40b1bf469990e72eeb9152b334e5acbce582f06",
+   "bytes": 9566376,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/IDUSDT/IDUSDT-aggTrades-2023-05-17.zip",
+   "sha256": "2bb515c2be88dfcd14a16eaed0bf2b302d47525bfc10547acb7d0215fbc66461",
+   "bytes": 1659590,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/IDUSDT/IDUSDT-aggTrades-2023-05-25.zip",
+   "sha256": "27566fce3046b90a477ba7d008568fc3cd6c9c6110f02ba255f605fe5b912832",
+   "bytes": 824139,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/IDUSDT/IDUSDT-aggTrades-2023-06-02.zip",
+   "sha256": "7d33bd7b5dd38ded55c159a3c54a261b6c427f03d91d1d8332423a7280f43e5a",
+   "bytes": 760765,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/INJUSDT/INJUSDT-aggTrades-2023-05-17.zip",
+   "sha256": "2262a4522697684d408993c473af1cf32d49c29ef3be226c51105a6652d97515",
+   "bytes": 2556133,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/INJUSDT/INJUSDT-aggTrades-2023-05-25.zip",
+   "sha256": "b7566615395ae190ef75ac4ef3e72eaa5d3161a5b7e68a310a546cb53a2cd7fc",
+   "bytes": 1374127,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/INJUSDT/INJUSDT-aggTrades-2023-06-02.zip",
+   "sha256": "48368256ba9471fa6c44a962b69438059edca37c5ec1c5db6e6779903b0ce656",
+   "bytes": 3909844,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/SOLUSDT/SOLUSDT-aggTrades-2023-05-17.zip",
+   "sha256": "b4b4eb811f3be8c52f6053929f1e06ec6c25ae270e584d0435f5260cecf43338",
+   "bytes": 2523961,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/SOLUSDT/SOLUSDT-aggTrades-2023-05-25.zip",
+   "sha256": "22adc2187dace27ea58f9a8e081b825cbfc51d476d7e2d45fb3c59d7d81a5508",
+   "bytes": 1843511,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/SOLUSDT/SOLUSDT-aggTrades-2023-06-02.zip",
+   "sha256": "efeeb7654dbcfcf2fc4871828b2fdecf7a1f9876e84680f2d3768b85e013b205",
+   "bytes": 2003961,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/SXPUSDT/SXPUSDT-aggTrades-2023-05-17.zip",
+   "sha256": "f1ff5f154d26271b4e6e4fd6dc71c8b9e950051d5ec996bbd950937946182a47",
+   "bytes": 977094,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/SXPUSDT/SXPUSDT-aggTrades-2023-05-25.zip",
+   "sha256": "55a84044703ec67879f826d1f9c43b5218e6bac65e8e5d035f5dbdac029e128e",
+   "bytes": 612289,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/SXPUSDT/SXPUSDT-aggTrades-2023-06-02.zip",
+   "sha256": "2a1e5a0903b7dfc307852a131e1271ea6954b1017f48ae901b307d1a53d13198",
+   "bytes": 1132548,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2023-05-17.zip",
+   "sha256": "671d8dbb7eb98455a7d43e612321bb98b608c90c50512227a3847069658ea370",
+   "bytes": 4156733,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2023-05-25.zip",
+   "sha256": "cb0120b77f3921fd9fee0366e3a7e0a6840478e44775de744939bb8f67c0dc20",
+   "bytes": 2113348,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/XRPUSDT/XRPUSDT-aggTrades-2023-06-02.zip",
+   "sha256": "6a063e91fd31738eb9a114bd91d973a5565ed1e2b9a732b2391597f13a2e95b1",
+   "bytes": 2500826,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/bookTicker/ARBUSDT/ARBUSDT-bookTicker-2023-05-17.zip",
+   "sha256": "055f30b0223e56c162cd23deeed96a64c0f0ed2b988497432210dc08040b7f5f",
+   "bytes": 25659280,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/bookTicker/ARBUSDT/ARBUSDT-bookTicker-2023-05-25.zip",
+   "sha256": "c36db139355e9d90fde2488a1a9c6ffdc915ed4960323207fb9f9663519c3e8e",
+   "bytes": 24120936,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/bookTicker/ARBUSDT/ARBUSDT-bookTicker-2023-06-02.zip",
+   "sha256": "e218a4a06f1f43675d46c65c6691dda29345d577e13b59c18b31d0d0a0c3d1b7",
+   "bytes": 32065557,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/bookTicker/BTCUSDT/BTCUSDT-bookTicker-2023-05-17.zip",
+   "sha256": "ab2745487914e834c77212631695491ea75b800a58169dd36bab6f936c8e71c9",
+   "bytes": 88047441,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/bookTicker/BTCUSDT/BTCUSDT-bookTicker-2023-05-25.zip",
+   "sha256": "4d84cdd73cec8d629cdaedb08b86edc40a7229f8afc93253454a6b98f1945d26",
+   "bytes": 131070749,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/bookTicker/BTCUSDT/BTCUSDT-bookTicker-2023-06-02.zip",
+   "sha256": "be6a14111858534314f38fc6e87ff1706b1dda9ac2fbe65842e9381e58860780",
+   "bytes": 118699142,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/bookTicker/CFXUSDT/CFXUSDT-bookTicker-2023-05-17.zip",
+   "sha256": "aa490986b8c6401a4d18a71c77b40956a7e8c396fb4797fdcfac086471552352",
+   "bytes": 20363625,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/bookTicker/CFXUSDT/CFXUSDT-bookTicker-2023-05-25.zip",
+   "sha256": "035d7276be380e8dd049e988513e1269bfd68a06a3191fef1dd42d60a3fc66da",
+   "bytes": 24227090,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/bookTicker/CFXUSDT/CFXUSDT-bookTicker-2023-06-02.zip",
+   "sha256": "81271fca4ca4d83230bae8f0f82952713c0e2ee901d9883c686a860545c2c055",
+   "bytes": 21375957,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/bookTicker/DOGEUSDT/DOGEUSDT-bookTicker-2023-05-17.zip",
+   "sha256": "4610761a635dc662c8d519d7bb0e1e51c75dad7ee580b91be184c62d4f83c42c",
+   "bytes": 23045574,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/bookTicker/DOGEUSDT/DOGEUSDT-bookTicker-2023-05-25.zip",
+   "sha256": "5ee328e15a72786aa4c1964d554b810aa2d21555e68f7bcb77d7e8668333db89",
+   "bytes": 22676613,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/bookTicker/DOGEUSDT/DOGEUSDT-bookTicker-2023-06-02.zip",
+   "sha256": "5cc982779853c0372571cdef735c2f50a5caa7e6eb9bc6e448fec3b0320028bd",
+   "bytes": 18322703,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/bookTicker/ETHUSDT/ETHUSDT-bookTicker-2023-05-17.zip",
+   "sha256": "a306580706a6eacb79092d533538c4558b7c1cb6d93374be70416f8276cd3f20",
+   "bytes": 75974521,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/bookTicker/ETHUSDT/ETHUSDT-bookTicker-2023-05-25.zip",
+   "sha256": "040895df72ef6b137150ed97db718dba97dc6cc05023482009ef23849dd95ecb",
+   "bytes": 81672171,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/bookTicker/ETHUSDT/ETHUSDT-bookTicker-2023-06-02.zip",
+   "sha256": "bfc8a30e7cc214ec448f7abd8c561eea1654a5d7f8fc0c38ffbd5cd7881bde1c",
+   "bytes": 90049930,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/bookTicker/IDUSDT/IDUSDT-bookTicker-2023-05-17.zip",
+   "sha256": "bc2a7a54e64208ad91e7ae8caf773c41b0c6a7f95ff7d3b2195ab030e844c473",
+   "bytes": 13333013,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/bookTicker/IDUSDT/IDUSDT-bookTicker-2023-05-25.zip",
+   "sha256": "770506806dc9bbfc8af882e7c071025744fdd8731243a6d047483a20c3384a5c",
+   "bytes": 13244843,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/bookTicker/IDUSDT/IDUSDT-bookTicker-2023-06-02.zip",
+   "sha256": "39f5e10a239138c78ec4b3b30d8e8d89b41c2da2706a3801dca907832d2104d1",
+   "bytes": 11013495,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/bookTicker/INJUSDT/INJUSDT-bookTicker-2023-05-17.zip",
+   "sha256": "286818cacc48104989d13337f223684e624b7c24ea88e5f1c267478c45330404",
+   "bytes": 16697669,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/bookTicker/INJUSDT/INJUSDT-bookTicker-2023-05-25.zip",
+   "sha256": "26618acca77c12c0523bcb7ad60c8423c1ff4ab28980b920a9ab441529d00847",
+   "bytes": 15635131,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/bookTicker/INJUSDT/INJUSDT-bookTicker-2023-06-02.zip",
+   "sha256": "a72ed48f060e526b77d9e3f719f555028dddef900e25e0d0f633370eb1e0ad23",
+   "bytes": 31955636,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/bookTicker/SOLUSDT/SOLUSDT-bookTicker-2023-05-17.zip",
+   "sha256": "fe701a7ce21fc70a739a9d1f5c4959020c4d7045f93dd133be879fe5f1d1710c",
+   "bytes": 21841886,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/bookTicker/SOLUSDT/SOLUSDT-bookTicker-2023-05-25.zip",
+   "sha256": "a25df913fbeb032c562a1fd6e4e9a1dc3b939fc92a4af3cbb77a64bc7a976a7d",
+   "bytes": 21182514,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/bookTicker/SOLUSDT/SOLUSDT-bookTicker-2023-06-02.zip",
+   "sha256": "5a2c1595dbe78170fa2f54b06cd4beae5f56e450ab94001149677f97f5fd9bb6",
+   "bytes": 25464484,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/bookTicker/SXPUSDT/SXPUSDT-bookTicker-2023-05-17.zip",
+   "sha256": "c4e8c56ffefb3745f6917ba53b9acb44089099ce8c841d2cd569af11fa4930eb",
+   "bytes": 10465891,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/bookTicker/SXPUSDT/SXPUSDT-bookTicker-2023-05-25.zip",
+   "sha256": "ef279cdd9ac43594e2c150a630ab66d2b5375d49d0f22328fde3e0a47920b06a",
+   "bytes": 11216219,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/bookTicker/SXPUSDT/SXPUSDT-bookTicker-2023-06-02.zip",
+   "sha256": "dcf0f71f4e6372039069d3d30408e387b3a13be871b50b8c1085d2e9358d0d45",
+   "bytes": 13340503,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/bookTicker/XRPUSDT/XRPUSDT-bookTicker-2023-05-17.zip",
+   "sha256": "f43afd7c94d1e4eb1b853e9ce2264271a27463b8743634532812599b1e424ef7",
+   "bytes": 30397241,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/bookTicker/XRPUSDT/XRPUSDT-bookTicker-2023-05-25.zip",
+   "sha256": "dbaf30b82d2277912c452e3c44b44fe1f7d1044eb62566b50325a3c5b5827345",
+   "bytes": 34636036,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/daily/bookTicker/XRPUSDT/XRPUSDT-bookTicker-2023-06-02.zip",
+   "sha256": "0c53de90ed7d2331ed7e4928f191072cf6ee0a39be9f36da131cdc506cc9e654",
+   "bytes": 32127507,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ARBUSDT/2023-05-17_ARBUSDT_ob500.data.zip",
+   "sha256": "5d565675e67d15767e2c776aaea35c310bbbadc5247d0c0c461d6a434703d87d",
+   "bytes": 52911326,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2023-05-17_BTCUSDT_ob500.data.zip",
+   "sha256": "de4056d5b2a5965cf6620dc5e5581537d72aa0e77cbbc6ebf7e3afb8946542db",
+   "bytes": 112726348,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/DOGEUSDT/2023-05-17_DOGEUSDT_ob500.data.zip",
+   "sha256": "454b9347a122df887761a7798b431bceff65e1be18d8330137675e242cb6847f",
+   "bytes": 29083340,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETHUSDT/2023-05-17_ETHUSDT_ob500.data.zip",
+   "sha256": "0cfb2f855df78f23afe7d3196c87f6fb94ee34511d98b67912d2df0fd07b5b25",
+   "bytes": 85727938,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/XRPUSDT/2023-05-17_XRPUSDT_ob500.data.zip",
+   "sha256": "5e75b9fa7fa0fd569ee3f6467ebf3debb91ff8c3599688735cde64367d441c8c",
+   "bytes": 40909857,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sstoikov/microprice/master/BAC_20110301_20110331.csv",
+   "sha256": "8e683125053558399717971e80a7a6dcec8b4a29120b721d6e1710333162dea0",
+   "bytes": 16534767,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sstoikov/microprice/master/CVX_20110301_20110331.csv",
+   "sha256": "bea8ce463c0a204cdb1f2cfb52877f7da035e25d5050ae735cfd57564d8bf62d",
+   "bytes": 15438389,
+   "retrieved": "2026-12-24"
+  }
+ ]
+}
