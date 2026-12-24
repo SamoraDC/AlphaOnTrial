@@ -1,0 +1,103 @@
+# Written before any month after March 2012 was used, except for what README.md lists under "Deviations and limits".
+
+[paper]
+title = "Betting against beta"
+short = "Betting against beta"
+authors = ["Andrea Frazzini", "Lasse Heje Pedersen"]
+year = 2014
+journal = "Journal of Financial Economics"
+journal_short = "JFE"
+reference = "111(1), 1-25"
+doi = "10.1016/j.jfineco.2013.10.005"
+published = "2014-01"
+topic = "Stock selection"
+
+[windows]
+in_sample = ["1926-01", "2012-03"]   # returns of the factor begin in 1929-04, in the updated file in 1930-12
+
+[data]
+sources = [
+  "AQR data library: betting-against-beta equity factors, monthly update and original paper data",
+  "Kenneth French data library: portfolios formed on market beta, on size and market beta, and the research factors",
+  "FRED: TED spread, daily, 1986-01 to 2022-01",
+]
+fidelity = "same"
+note = "The factor comes from the authors' firm, which rebuilds the whole history at every update. The version by size and the two sides are ours, from French's ten portfolios"
+
+# Equations (15) to (17) of the paper, applied to ten portfolios instead of single stocks.
+[bet]
+weight_of_estimate = 0.6     # beta = 0.6 * estimate + 0.4
+minimum_months = 36          # for a regression
+
+# Trading, % per month: Novy-Marx and Velikov, "Betting against betting against beta" (JFE 2022), section 3.1 with notes 13
+# and 14 in the version of November 2018. Averages of 1968 to 2017; for the last ten of those years they are 0.26 and 0.05.
+# We charge the higher ones. The 0.08 is for the bet with weights by rank and size, renewed every month; ours is renewed once
+# a year. Interest: one-month LIBOR was 0.587 points a year above Treasury bills (Table B6), and the
+# factor borrows 0.70 dollars, 1.40 bought less 0.70 sold short (p. 9). No fee for borrowing shares is included.
+[costs]
+trading = 0.60
+trading_by_size = 0.08
+trading_last_ten_years = 0.26
+trading_by_size_last_ten_years = 0.05
+interest_above_bills = 0.587
+borrowed = 0.70
+
+[[effect]]
+id = "factor"
+label = "Betting against beta, US stocks"
+unit = "% per month"
+published = 0.70
+published_t = 7.12
+where = "Table 3, column BAB, excess return"
+main = true
+
+[[effect]]
+id = "alpha"
+label = "The same, beyond market, size, value and momentum"
+unit = "% per month"
+published = 0.55
+published_t = 5.59
+where = "Table 3, column BAB, four-factor alpha"
+
+[[effect]]
+id = "abroad"
+label = "The same outside the US"
+unit = "% per month"
+published = 0.64
+published_t = 4.66
+where = "Table 4, column BAB, excess return, 19 countries, 1984 to 2012"
+
+[[effect]]
+id = "by_size"
+label = "The same in the US with stocks weighted by size"
+unit = "% per month"
+published = 0.51
+published_t = 5.22
+where = "Table B9 of the online appendix, US, beta neutral; half of the money is in companies below the median size"
+tradable = true
+
+[[effect]]
+id = "low_beta_side"
+label = "Low-beta stocks leveraged to the risk of the market, minus the market"
+unit = "% per month"
+
+[[effect]]
+id = "funding"
+label = "Loss of the US factor when the TED spread rises by one point"
+unit = "% per month"
+published = 1.9
+published_t = 2.58
+where = "Table 9, column 1, change in the TED spread"
+
+[proof]
+module = "BettingAgainstBeta"
+theorems = [
+  "BettingAgainstBeta.Equilibrium.security_market_line",
+  "BettingAgainstBeta.Equilibrium.bab_pays_iff_a_limit_binds",
+  "BettingAgainstBeta.Equilibrium.who_pays",
+]
+says = [
+  "Where borrowing is limited, expected returns rise with beta more slowly than the CAPM says.",
+  "The bet against beta pays on average exactly when a borrowing limit keeps some investor from a portfolio that he would prefer.",
+  "Over all investors alphas add up to zero: if betas differ, those whose limit binds more than average pay those whose limit binds less.",
+]
