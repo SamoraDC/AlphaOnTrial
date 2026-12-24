@@ -82,6 +82,10 @@ def current(study: Study, results: Dict[str, Any]) -> bool:
 # ----------------------------------------------------------------- one study
 
 
+def _row(cells: List[str]) -> str:
+    return "| " + " | ".join(cells) + " |"
+
+
 def _span(windows: Dict[str, Any], name: str) -> str:
     return f"{windows[name]['from'][:7]} to {windows[name]['to'][:7]}" if name in windows else ""
 
@@ -103,11 +107,9 @@ def _effect_rows(study: Study, results: Dict[str, Any], shown: List[str]) -> Lis
         windows = results["effects"][name]["windows"]
         published = "" if "published" not in design else with_t({"estimate": design["published"], "t": design.get("published_t")})
         label = f"**{design['label']}**" if name == study.main else design["label"]
-        cells = [with_t(windows.get(w)) for w in shown]
-        rows.append(f"| {label}, {design['unit']}{_other_dates(windows, main)} | {published} | " + " | ".join(cells) + " |")
+        rows.append(_row([f"{label}, {design['unit']}{_other_dates(windows, main)}", published, *(with_t(windows.get(w)) for w in shown)]))
         if any((windows.get(w) or {}).get("net") for w in shown):
-            cells = [with_t((windows.get(w) or {}).get("net")) for w in shown]
-            rows.append("| … the same after trading costs | | " + " | ".join(cells) + " |")
+            rows.append(_row(["… the same after trading costs", "", *(with_t((windows.get(w) or {}).get("net")) for w in shown)]))
     return rows
 
 
@@ -150,9 +152,8 @@ def study_block(study: Study, results: Dict[str, Any]) -> str:
     parts += ["| Reproduction | After the sample | Tradable after costs |", "| --- | --- | --- |",
               f"| **{verdict.get('reproduction', '–')}** | **{verdict.get('after_sample', 'sealed')}** | "
               f"**{verdict.get('tradable', 'sealed')}** |", ""]
-    parts += ["| Estimate (t) | Published | " + " | ".join(label for _, label in shown) + " |",
-              "| --- | ---: |" + " ---: |" * len(shown),
-              f"| | {_published_span(study)} | " + " | ".join(_span(main["windows"], name) for name, _ in shown) + " |",
+    parts += [_row(["Estimate (t)", "Published", *(label for _, label in shown)]), "| --- | ---: |" + " ---: |" * len(shown),
+              _row(["", _published_span(study), *(_span(main["windows"], name) for name, _ in shown)]),
               *_effect_rows(study, results, [name for name, _ in shown]), "", STAR, ""]
     text = _decay_text(main)
     parts += [text, ""] if text else []
