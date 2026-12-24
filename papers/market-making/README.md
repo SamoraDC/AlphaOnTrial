@@ -9,23 +9,29 @@ is open at the university of the first author. No code by the authors was found,
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
 | --- | --- | --- |
-| **reproduced** | **sealed** | **sealed** |
+| **reproduced** | **holds** | **no** |
 
-| Estimate (t) | Published | Ours, in sample |
-| --- | ---: | ---: |
-|  | 2006-04 to 2007-04 | 2006-04 to 2007-04 |
-| **Fall in risk when quotes lean against the inventory**, % of the risk of symmetric quotes | 48.0 | 51.5 (255.8)\* |
-| Fall in the inventory left at the end of a session, % of that of symmetric quotes | 65.5 | 65.1 (454.3)\* |
-| Profit of the quotes that lean, half-spreads per session | 87.2 | 87.0 (1539.7)\* |
-| Profit given up by leaning, half-spreads per session | 4.60 | 4.44 (49.5)\* |
-| Part of the half-spread that symmetric quotes keep, % per trade |  | 100.0 (834.2)\* |
-| Fall in risk, dealer who hardly minds risk, % of the risk of symmetric quotes | 32.0 | 34.5 (223.9)\* |
+| Estimate (t) | Published | Ours, in sample | After the sample | After publication |
+| --- | ---: | ---: | ---: | ---: |
+|  | 2006-04 to 2007-04 | 2006-04 to 2007-04 | 2018-01 to 2026-10 | 2018-01 to 2026-10 |
+| **Fall in risk when quotes lean against the inventory**, % of the risk of symmetric quotes | 48.0 | 51.5 (255.8)\* | 56.5 (31.5)\* | 56.5 (31.5)\* |
+| Fall in the inventory left at the end of a session, % of that of symmetric quotes | 65.5 | 65.1 (454.3)\* | 53.9 (32.8)\* | 53.9 (32.8)\* |
+| Profit of the quotes that lean, half-spreads per session | 87.2 | 87.0 (1539.7)\* | −94.6 (−7.1)\* | −94.6 (−7.1)\* |
+| … the same after trading costs |  |  | −1,350 (−11.1)\* | −1,350 (−11.1)\* |
+| Profit given up by leaning, half-spreads per session | 4.60 | 4.44 (49.5)\* | −9.90 (−4.6)\* | −9.90 (−4.6)\* |
+| Part of the half-spread that symmetric quotes keep, % per trade |  | 100.0 (834.2)\* | −354 (−5.6)\* | −354 (−5.6)\* |
+| … the same after trading costs |  |  | −4,036 (−6.9)\* | −4,036 (−6.9)\* |
+| Fall in risk, dealer who hardly minds risk, % of the risk of symmetric quotes | 32.0 | 34.5 (223.9)\* | 21.5 (10.2)\* | 21.5 (10.2)\* |
 
 \* the 95% interval excludes “no effect”.
 
+- Left after the sample: **110%** of the effect in the sample (95% interval 103% to 117%). The drop is −5.05 (t = −2.79, p = 1.00).
+- Half-life, if it decayed exponentially from the end of the sample: none, the estimate did not fall (95% interval never to never).
+- What these data can show: an unchanged effect would come out above zero with probability 100%; the smallest effect found with 80% is 5.16. The loss of half of it would show as a drop with probability 100%, and as *decayed* less often, since it must also stay above zero.
+
 ![Fall in risk when quotes lean against the inventory over time](results/effect.svg)
 
-Data: 0 public files, addresses and hashes in `results/results.json`. The later data are still sealed.
+Data: 44 public files, addresses and hashes in `results/results.json`. The design was public in commit `88469ce` before the later data were opened on 2026-12-24.
 <!-- /results -->
 
 ## The claim
