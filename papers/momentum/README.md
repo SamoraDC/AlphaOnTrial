@@ -6,34 +6,31 @@ Jegadeesh and Titman (1993), [Returns to Buying Winners and Selling Losers](http
 
 > **Resumo.** Comprar as ações que mais subiram em um ano e vender as que mais caíram rendia 1,31% ao mês no artigo e
 > 1,33% na nossa reprodução. Depois da amostra (1990–2026) sobrou metade, 0,70% ao mês, mas com tantas quedas bruscas que
-> não dá para afirmar que o efeito continua vivo nem que morreu. Com custos restam 0,19%, sem significância: não é
-> operável. O prejuízo de quem segue a regra vem em poucos meses de recuperação do mercado, quando as ações perdedoras
-> disparam (45% de perda em abril de 2009).
+> não dá para afirmar que o efeito continua vivo nem que morreu. Na versão que dá para operar, com peso pelo tamanho das
+> empresas, sobram 0,84% antes de custos e 0,19% depois: lucro não demonstrado. O prejuízo de quem segue a regra vem em
+> poucos meses de recuperação do mercado, quando as ações perdedoras disparam (45% de perda em abril de 2009).
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
 | --- | --- | --- |
-| **reproduced** | **inconclusive** | **no** |
+| **reproduced** | **sealed** | **sealed** |
 
-| Estimate (t) | Published | Ours, in sample | Before the sample | After the sample | Sample end to publication | After publication |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| | 1965-01 to 1989-12 | 1965-01 to 1989-12 | 1927-01 to 1964-12 | 1990-01 to 2026-10 | 1990-01 to 1993-03 | 1993-04 to 2026-10 |
-| **Winners minus losers**, % per month | 1.31 (3.7) | 1.33 (5.5) | 0.68 (1.7) | 0.70 (1.9) | 0.35 (0.4) | 0.73 (1.9) |
-| … after trading costs | | 0.99 (3.2) | 0.43 (1.2) | 0.19 (0.5) | 1.65 (1.7) | 0.054 (0.1) |
-| Winners minus losers, February to December, % per month | 1.66 (6.7) | 1.93 (8.3) | 1.18 (2.6) | 1.34 (3.5) | 1.54 (2.3) | 1.32 (3.2) |
-| Loss in January, % per January | 6.86 (3.5) | 5.27 (3.9) | 4.79 (2.9) | 6.30 (3.3) | 10.0 (3.5) | 5.85 (2.8) |
-| Winners minus the average decile, % per month |  | 0.63 (4.3) | 0.46 (2.5) | 0.29 (1.8) | 0.74 (2.0) | 0.25 (1.5) |
-| Average decile minus losers, % per month |  | 0.69 (3.9) | 0.22 (0.9) | 0.41 (1.3) | −0.39 (−0.4) | 0.48 (1.5) |
-| Winners minus losers, stocks weighted by size, % per month |  | 1.64 (5.3) | 1.08 (2.9) | 0.84 (2.1) | 2.30 (2.4) | 0.70 (1.6) |
+| Estimate (t) | Published | Ours, in sample |
+| --- | ---: | ---: |
+| | 1965-01 to 1989-12 | 1965-01 to 1989-12 |
+| **Winners minus losers**, % per month | 1.31 (3.7)\* | 1.33 (5.3)\* |
+| Winners minus losers, February to December, % per month | 1.66 (6.7)\* | 1.93 (7.8)\* |
+| Loss in January, % per January | 6.86 (3.5)\* | 5.27 (3.9)\* |
+| Winners minus the average decile, % per month |  | 0.63 (4.8)\* |
+| Average decile minus losers, % per month |  | 0.69 (3.4)\* |
+| Winners minus losers, stocks weighted by size, % per month |  | 1.64 (5.8)\* |
+| … the same after trading costs | | 0.99 (3.5)\* |
 
-- Left after the sample: **53%** of the earlier size (95% interval 0% to 121%); the drop is 0.63, t = 1.45, p = 0.073.
-- Half-life, if the decay was exponential from the end of the sample: 17.5 years (95% interval 0 to never).
-- Most likely single break since the start of the sample: 2002-10, from 1.36 to 0.33, p = 0.312.
-- An unchanged effect would have been found with probability 96%; the smallest effect found with 80% is 1.01.
+\* the 95% interval excludes “no effect”.
 
-![Winners minus losers in blocks of years](results/effect.svg)
+![Winners minus losers over time](results/effect.svg)
 
-Data: 2 public files, addresses and hashes in `results/results.json`. The design was public in commit `875fbf2` before the later data were opened on 2026-12-23. It changed 1 time(s) after that; see the deviations below.
+Data: 2 public files, addresses and hashes in `results/results.json`. Later data seen before this design existed, on 2026-12-23, in the old project, under the protocol of commit `875fbf2`: *Winners minus losers*. Later data seen before this design existed, on 2026-12-24, while the first version of this study was written: *Winners minus losers, February to December; Loss in January; Winners minus the average decile; Average decile minus losers; Winners minus losers, stocks weighted by size*. An earlier form of the design was opened on 2026-12-24. This form waits until it is public.
 <!-- /results -->
 
 ## The claim
@@ -51,35 +48,36 @@ the same January pattern: a loss of 5.3% on average against 6.9% in the paper.
 ## After the sample
 
 About half is left, but the answer is *inconclusive* rather than *decayed*: the interval for what is left runs from nothing
-to more than the original effect. The reason is not a lack of data, since an unchanged effect would almost surely have
-been found. It is that the average hides two opposite things.
+to more than the original effect. Even 37 years are short for a strategy this violent. They would have noticed the loss of half
+of the effect with a probability of only 42%.
 
-Outside January the strategy still works: 1.34% per month, clearly above zero. The damage is done in January and in a few
-violent months:
+The average also hides two opposite things. Outside January the strategy still earns 1.34% per month, clearly above zero. The
+damage is done in January and in a few violent months:
 
 <!-- table worst_months -->
 | Month | Winners % | Losers % | Winners minus losers % | Market, 24 months before % |
 | --- | ---: | ---: | ---: | ---: |
 | 1932-08 | 16.2 | 93.8 | −77.7 | −67.6 |
 | 1932-07 | 12.6 | 74.9 | −62.4 | −74.7 |
-| 2009-04 | −0.12 | 45.1 | −45.2 | −40.5 |
 | 1939-09 | 7.92 | 52.3 | −44.4 | −21.9 |
-| 2001-01 | −5.81 | 36.0 | −41.8 | 10.7 |
-| 2009-03 | 5.47 | 44.7 | −39.2 | −44.8 |
 | 1938-06 | 10.2 | 43.6 | −33.4 | −28.2 |
-| 2020-04 | 14.7 | 46.8 | −32.2 | −0.69 |
+| 1933-04 | 28.7 | 60.2 | −31.5 | −59.0 |
+| 1933-05 | 18.8 | 49.5 | −30.6 | −36.7 |
+| 1931-06 | 7.82 | 37.1 | −29.3 | −47.5 |
+| 1975-01 | 11.4 | 31.2 | −19.7 | −41.8 |
 <!-- /table -->
 
 *Stocks weighted by size, 1927 to 2026. The two worst months ever were in 1932.*
 
-Six of the eight came after a market that had fallen for two years. The losers are then the shares of companies close to
+Six of the eight came when the market had lost more than a fifth in two years. The losers are then the shares of companies close to
 failure, and they multiply when the market turns. Daniel and Moskowitz
 ([2016](https://doi.org/10.1016/j.jfineco.2015.12.002)) study these crashes.
 
 ## Can it be traded?
 
-Not in this form. About a third of each side is replaced every month. Novy-Marx and Velikov
-([2016](https://doi.org/10.1093/rfs/hhv063)) put the cost at 0.65% per month; what remains cannot be told apart from zero.
+A profit is not shown. The version that can be traded weights stocks by size. It has clearly decayed, from 1.64% to 0.84% per month,
+and is still above zero before costs. About a third of each side is replaced every month, which costs 0.65% per month according to
+Novy-Marx and Velikov ([2016](https://doi.org/10.1093/rfs/hhv063)). The 0.19% that remain cannot be told apart from zero.
 Their number is an average over 1963 to 2013, so today's cost is probably lower. The fee for borrowing the losers is not
 included and works the other way.
 
@@ -100,14 +98,11 @@ analysts follow, above all among losers. These sellers and holders do not compar
 only their own gain or loss. *This is evidence from other papers, not from our data.*
 
 **What changed.** The most likely single break is in October 2002, close to decimal prices and to the growth of funds that
-trade such signals, but the test cannot confirm that there was a break at all (p = 0.31). A handful of months weighs as much
+trade such signals, but the test cannot confirm that there was a break at all (p = 0.44). A handful of months weighs as much
 as any slow decline:
 
 <!-- table without_crashes -->
-| Months | Number | Winners minus losers % | t |
-| --- | ---: | ---: | ---: |
-| All months after the sample | 442 | 0.70 | 1.95 |
-| Without January 2001 and March to May 2009 | 438 | 1.04 | 3.57 |
+*This table needs the later data, which are sealed.*
 <!-- /table -->
 
 About half of the fall comes from those four months, which we picked after seeing them. *Whether arbitrage or bad luck did the
@@ -129,4 +124,7 @@ It does not prove that stocks follow the model, nor which source is at work. Tha
 - **The later data were opened before.** The main effect and its cost were tested on 2026-12-23 in the old project, under
   the protocol of commit [`875fbf2`](../../legacy/config/research/protocol.toml). The January, side and size
   effects were added after that and are descriptions, not tests made in advance.
+- **An error was corrected after the results were known.** The first version of this page subtracted the cost of the strategy weighted by
+  size and showed the result under the one weighted equally. A review by a second AI agent found it. The shared standard errors
+  changed in the same review.
 - **The portfolio is a paper portfolio.** Returns assume that every loser can be sold short at the closing price.
