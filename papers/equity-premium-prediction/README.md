@@ -136,6 +136,10 @@ changed. It does not show that this happened in the market. It assumes surprises
 and takes the path of the predictor as given, although a surprise moves prices and ratios together (Stambaugh,
 [1999](https://doi.org/10.1016/S0304-405X%2899%2900041-0)).
 
+**What the timer lacks.** [`EquityPremiumOutcome.lean`](EquityPremiumOutcome.lean): he earns more than an investor who always holds the same share of stocks
+exactly when his skill (the covariance of his share with the return that follows) exceeds the reward for the stocks that he did not
+hold. Since 2006 the skill fell short by 0.51% per month, and his lower risk made good 0.28%. That the loss is not clear remains true.
+
 ## Deviations and limits
 
 - **The main number is our average of 16 printed ones.** The t-statistics are ours, a rough guide for nested forecasts like these;
