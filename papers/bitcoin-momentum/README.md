@@ -10,25 +10,29 @@ Liu and Tsyvinski (2021), [Risks and Returns of Cryptocurrency](https://doi.org/
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
 | --- | --- | --- |
-| **reproduced** | **sealed** | **sealed** |
+| **reproduced** | **still positive** | **not shown** |
 
-| Estimate (t) | Published | Ours, in sample |
-| --- | ---: | ---: |
-|  | 2011-01 to 2018-05 | 2011-01 to 2018-05 |
-| **Slope of next week's return on this week's**, % next week per 1% this week | 0.19 (3.7)\* | 0.19 (2.4)\* |
-| … the same after trading costs |  | 0.17 (2.1)\* |
-| The same slope two to four weeks later, average, % per week per 1% this week | 0.17 | 0.17 (2.8)\* |
-| Next week after the best fifth of weeks minus the average week, % per week | 7.42 | 7.30 (2.5)\* |
-| Average week minus next week after the worst fifth, % per week | 1.20 | 0.89 (0.6) |
-| Best minus worst weeks, with cut-offs known since 2012, % per week (data 2013-01 to 2018-05) | 4.53 (1.3) | 3.94 (1.1) |
-| … the same after trading costs |  | 2.85 (0.8) |
-| Next week's return after unusual attention, % per standard deviation (data 2015-08 to 2018-05) | 2.28 (2.4)\* | 2.82 (1.9) |
+| Estimate (t) | Published | Ours, in sample | After the sample | Sample end to publication | After publication |
+| --- | ---: | ---: | ---: | ---: | ---: |
+|  | 2011-01 to 2018-05 | 2011-01 to 2018-05 | 2018-06 to 2026-12 | 2018-06 to 2021-06 | 2021-07 to 2026-12 |
+| **Slope of next week's return on this week's**, % next week per 1% this week | 0.19 (3.7)\* | 0.19 (2.4)\* | 0.12 (2.2)\* | 0.12 (1.3) | 0.11 (2.0) |
+| … the same after trading costs |  | 0.17 (2.1)\* | 0.072 (1.4) | 0.081 (0.9) | 0.053 (1.0) |
+| The same slope two to four weeks later, average, % per week per 1% this week | 0.17 | 0.17 (2.8)\* | 0.032 (1.0) | 0.0043 (0.1) | 0.058 (1.7) |
+| Next week after the best fifth of weeks minus the average week, % per week | 7.42 | 7.30 (2.5)\* | 2.51 (3.1)\* | 2.93 (1.6) | 1.59 (2.0) |
+| Average week minus next week after the worst fifth, % per week | 1.20 | 0.89 (0.6) | 0.86 (1.0) | 1.75 (0.9) | 0.52 (0.6) |
+| Best minus worst weeks, with cut-offs known since 2012, % per week (data 2013-01 to 2026-12) | 4.53 (1.3) | 3.94 (1.1) | 4.97 (2.5)\* | 3.15 (0.9) | 6.55 (3.2)\* |
+| … the same after trading costs |  | 2.85 (0.8) | 3.72 (1.8) | 1.94 (0.6) | 5.19 (2.5)\* |
+| Next week's return after unusual attention, % per standard deviation (data 2015-08 to 2026-12) | 2.28 (2.4)\* | 2.82 (1.9) | −0.43 (−0.8) | −1.42 (−1.3) | 0.59 (1.6) |
 
 \* the 95% interval excludes “no effect”.
 
+- Left after the sample: **61%** of the effect in the sample (95% interval 5% to 453%). The drop is 0.076 (t = 0.77, p = 0.22).
+- Half-life, if it decayed exponentially from the end of the sample: 5.40 years (95% interval 0.28 to never).
+- What these data can show: an unchanged effect would come out above zero with probability 93%; the smallest effect found with 80% is 0.16. The loss of half of it would show as a drop with probability 25%, and as *decayed* less often, since it must also stay above zero.
+
 ![Slope of next week's return on this week's over time](results/effect.svg)
 
-Data: 2 public files, addresses and hashes in `results/results.json`. The later data are still sealed.
+Data: 2 public files, addresses and hashes in `results/results.json`. The design was public in commit `88469ce` before the later data were opened on 2026-12-24.
 <!-- /results -->
 
 ## The claim
