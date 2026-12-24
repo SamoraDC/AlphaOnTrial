@@ -104,7 +104,8 @@ Who pays:
 a → b: the version of the strategy that can be traded is another one than in the row; its result before and after costs.
 <!-- /results -->
 
-The [catalogue](catalogue/README.md) lists the papers that public data can test, and [`docs/DATA.md`](docs/DATA.md) says which free
+**[The library of strategies](library/README.md)** puts every finished study on a shelf: what works after costs, what is only there before them,
+what lost money, what cannot be told yet, and why. The [catalogue](catalogue/README.md) lists the papers that public data can test, and [`docs/DATA.md`](docs/DATA.md) says which free
 sources can be trusted for what.
 
 ## How a study works
