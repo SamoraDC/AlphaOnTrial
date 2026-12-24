@@ -17,7 +17,7 @@ from typing import Dict, Iterable, List, NamedTuple, Optional, Sequence, Tuple
 import numpy as np
 import pandas as pd
 
-from paperlab import candles, funding, sources, stats
+from paperlab import candles, crew, funding, sources, stats
 
 FIVE = pd.Timedelta(minutes=5)
 FIELDS = ("open", "high", "low", "close", "volume", "value", "bought")
@@ -59,11 +59,14 @@ def board(study, every: str = "1D", fields: Sequence[str] = FIELDS, delays: Sequ
 @lru_cache(maxsize=1)
 def _together(every: str, names: Tuple[str, ...]) -> Dict[str, pd.DataFrame]:
     """The tables of all fields, from one pass over the contracts."""
-    delays, parts = [int(name[6:]) for name in names if name.startswith("later_")], {}
-    for symbol in candles.contracts()["symbol"]:
+    delays, symbols = [int(name[6:]) for name in names if name.startswith("later_")], list(candles.contracts()["symbol"])
+    size = np.float32 if pd.Timedelta(every) < pd.Timedelta("1D") else np.float64
+
+    def part(symbol: str) -> Optional[pd.DataFrame]:
         own = one(symbol, every, delays)
-        if len(own):
-            parts[symbol] = own[list(names)].astype(np.float32 if pd.Timedelta(every) < pd.Timedelta("1D") else np.float64)
+        return own[list(names)].astype(size) if len(own) else None
+
+    parts = {symbol: own for symbol, own in zip(symbols, crew.each(part, symbols, 3)) if own is not None}
     return {name: pd.DataFrame({symbol: own[name] for symbol, own in parts.items()}).sort_index() for name in names}
 
 
