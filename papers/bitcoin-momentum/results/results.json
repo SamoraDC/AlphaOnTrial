@@ -1,0 +1,201 @@
+{
+ "slug": "bitcoin-momentum",
+ "sealed": true,
+ "design_sha256": "e2d96486ba475fc758f10760aa04ce732c3e6e7e51dccef53b71689a58379d2c",
+ "engine_sha256": "e5d94966c7fd5f80fc8e2c1d2e12953db5193aa9aa0e9809207955e4092a6dc8",
+ "openings": [],
+ "verdict": {
+  "reproduction": "reproduced"
+ },
+ "effects": {
+  "weekly_slope": {
+   "windows": {
+    "in_sample": {
+     "from": "2011-01-16",
+     "to": "2018-05-27",
+     "estimate": 0.19334,
+     "std_error": 0.0822168,
+     "t": 2.35158,
+     "n": 385,
+     "freedom": 21.0,
+     "interval": [
+      0.0223604,
+      0.364319
+     ],
+     "clear": true,
+     "net": {
+      "estimate": 0.174526,
+      "std_error": 0.081706,
+      "t": 2.13603,
+      "n": 385,
+      "freedom": 21.0,
+      "interval": [
+       0.0046095,
+       0.344443
+      ],
+      "clear": true
+     },
+     "details": {
+      "ordinary_t": 3.85095,
+      "one_standard_deviation_pct": 3.22212,
+      "timing_profit_pct": 0.536987,
+      "timing_costs_pct": 0.0522524,
+      "break_even_cost_pct": 3.8538
+     }
+    }
+   },
+   "verdict": {
+    "reproduction": "reproduced"
+   },
+   "ours_over_published": 1.01758
+  },
+  "weeks_two_to_four": {
+   "windows": {
+    "in_sample": {
+     "from": "2011-02-06",
+     "to": "2018-05-27",
+     "estimate": 0.172368,
+     "std_error": 0.0621878,
+     "t": 2.77173,
+     "n": 382,
+     "freedom": 21.0,
+     "interval": [
+      0.0430411,
+      0.301694
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "reproduced"
+   },
+   "ours_over_published": 0.996345
+  },
+  "after_best_weeks": {
+   "windows": {
+    "in_sample": {
+     "from": "2011-01-16",
+     "to": "2018-05-27",
+     "estimate": 7.29635,
+     "std_error": 2.88097,
+     "t": 2.5326,
+     "n": 385,
+     "freedom": 21.0,
+     "interval": [
+      1.30504,
+      13.2877
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "reproduced"
+   },
+   "ours_over_published": 0.983336
+  },
+  "after_worst_weeks": {
+   "windows": {
+    "in_sample": {
+     "from": "2011-01-16",
+     "to": "2018-05-27",
+     "estimate": 0.888355,
+     "std_error": 1.54548,
+     "t": 0.57481,
+     "n": 385,
+     "freedom": 21.0,
+     "interval": [
+      -2.32564,
+      4.10235
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "not reproduced"
+   },
+   "ours_over_published": 0.740296
+  },
+  "known_cutoffs": {
+   "windows": {
+    "in_sample": {
+     "from": "2013-01-06",
+     "to": "2018-05-27",
+     "estimate": 3.93937,
+     "std_error": 3.50524,
+     "t": 1.12385,
+     "n": 282,
+     "freedom": 17.0,
+     "interval": [
+      -3.45603,
+      11.3348
+     ],
+     "clear": false,
+     "net": {
+      "estimate": 2.8522,
+      "std_error": 3.52561,
+      "t": 0.808996,
+      "n": 282,
+      "freedom": 17.0,
+      "interval": [
+       -4.58618,
+       10.2906
+      ],
+      "clear": false
+     },
+     "details": {
+      "best_weeks": 53,
+      "worst_weeks": 52
+     }
+    }
+   },
+   "verdict": {
+    "reproduction": "reproduced"
+   },
+   "ours_over_published": 0.869619
+  },
+  "attention": {
+   "windows": {
+    "in_sample": {
+     "from": "2015-08-16",
+     "to": "2018-05-27",
+     "estimate": 2.82039,
+     "std_error": 1.46965,
+     "t": 1.91909,
+     "n": 146,
+     "freedom": 4.21947,
+     "interval": [
+      -1.17766,
+      6.81844
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "partly"
+   },
+   "ours_over_published": 1.23701
+  }
+ },
+ "sources": [
+  {
+   "url": "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&frequency=1d&page_size=10000&metrics=PriceUSD,CapMrktCurUSD,CapMVRVCur,IssTotUSD,FlowInExNtv&start_time=2011-01-01&end_time=2026-12-20",
+   "sha256": "ad74fe14f6061af25f640a03e59477e23520b376054987726de8dab2aeaa2ca3",
+   "bytes": 1838758,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Bitcoin/daily/20150701/20261220",
+   "sha256": "f72566560b9421328e0f96d903226e4f3190eb0012a5d044774a92996c7901fd",
+   "bytes": 604975,
+   "retrieved": "2026-12-24"
+  }
+ ]
+}
