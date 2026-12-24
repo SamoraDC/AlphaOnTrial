@@ -12,7 +12,7 @@ from typing import Dict, List, NamedTuple, Optional, Tuple
 import numpy as np
 import pandas as pd
 
-from paperlab import board, fees, stats
+from paperlab import board, fees, ledger, stats
 from paperlab.stats import Test
 from paperlab.study import Effect, Study
 
@@ -241,4 +241,5 @@ def tables(study) -> Dict[str, pd.DataFrame]:
               "After costs": ratios(kept[kept.index.year == year]).mean(),
               **{f"{name}, after costs %": 100.0 * YEAR * mix.loc[use & (mix.index.year == year), "net"].mean() for name, mix in (("Mix", r.mix), ("Ten best", r.picked))}}
              for year, own in by_year.items()]
+    ledger.shorten()
     return {"table_one": one, "formulas": listed, "kinds": pd.DataFrame(groups), "versions": pd.DataFrame(versions), "years": pd.DataFrame(years)}
