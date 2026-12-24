@@ -38,7 +38,7 @@ theirs, but we use [the factor that they publish](https://www.aqr.com/Insights/D
 
 ![Betting against beta, US stocks over time](results/effect.svg)
 
-Data: 8 public files, addresses and hashes in `results/results.json`. Later data seen before this design existed, on 2026-12-24, by an agent that surveyed data sources: *Betting against beta, US stocks*. The design was public in commit `88469ce` before the later data were opened on 2026-12-24.
+Data: 8 public files, addresses and hashes in `results/results.json`. Later data seen before this design existed, on 2026-12-24, by an agent that surveyed data sources: *Betting against beta, US stocks*. The design was public in commit `88469ce` before the later data were opened on 2026-12-24. The shared statistics or data readers were corrected after the opening, and all numbers were computed again.
 <!-- /results -->
 
 ## The claim
