@@ -4,7 +4,11 @@ Fama and French (1993), [Common risk factors in the returns on stocks and bonds]
 *Journal of Financial Economics* 33(1), 3–56 ([copy](https://www.bauer.uh.edu/rsusmel/phd/Fama-French_JFE93.pdf) on a course page). No code
 was published; the portfolios are the authors' own ([library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html)).
 
-> **Resumo.** TODO after opening
+> **Resumo.** O artigo diz que empresas baratas (muito patrimônio contábil para o preço) e pequenas rendem mais porque dividem um risco.
+> Reproduzimos: de 1963 a 1991 as baratas renderam 0,38% ao mês a mais que as caras (0,40% no artigo); o ganho das pequenas nunca foi claro.
+> Depois da amostra o prêmio das baratas foi de 0,23%, mas oscila tanto que pode estar inteiro ou ter sumido: não dá para dizer que "valor"
+> morreu. Lucro depois de custos não foi demonstrado, e quem comprou baratas e vendeu caras perdeu 58% entre 2007 e 2020 e ainda não se
+> recuperou. Na amostra pagava, provavelmente, quem comprava ações de crescimento da moda; de 2007 a 2020 pagou quem apostou nas baratas.
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
@@ -37,79 +41,110 @@ Data: 26 public files, addresses and hashes in `results/results.json`. Later dat
 
 ## The claim
 
-Book-to-market is what a company is worth in its accounts over its price: high for cheap companies ("value"), low for expensive ones
-("growth"). From July 1963 to December 1991 value beat growth by 0.40% per month and small companies beat big ones by 0.27%. HML buys
-high and sells low book-to-market, SMB buys small and sells big companies. With the market they account for 93% of the movement of 25
-stock portfolios and almost all differences between their average returns. The conclusion: both premiums are the pay for shared risks.
+Book-to-market is what a company is worth in its accounts over its price: high for cheap companies ("value"), low for expensive ones ("growth").
+From July 1963 to December 1991 value beat growth by 0.40% per month and small companies beat big ones by 0.27%. HML (high minus low) is the
+first of these trades, SMB (small minus big) the second. With the market they account for 93% of the movement of 25 stock portfolios and almost
+all differences between their average returns. The conclusion: both premiums are the pay for shared risks.
 
 ## Reproduction
 
-The numbers nearly agree. In the same 342 months value earns 0.38% in the lowest and 0.40% in the highest of 22
-[old editions](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/f-f_factors_archive.html) of the library ([table](results/editions.csv)):
-the gap is about the size of the revisions. Our t-values allow for related months; computed as in the paper, value has 2.75, not 2.91.
+The numbers nearly agree. In the same months value earns 0.38% in the lowest and 0.40% in the highest of 22 [old
+editions](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/f-f_factors_archive.html) of the library
+([table](results/editions.csv)): the gap is about the size of the revisions. Computed as in the paper, value has t = 2.75, not 2.91. The table
+above shows 2.4 because our error margin also allows for good and bad months that come in runs.
 
-<!-- table pricing -->
-| Explained by | Paper, R² % | Paper, average error % | Sample, R² % | Sample, average error % | Sample, p of no error | After the sample, R² % | After the sample, average error % | After the sample, p of no error |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Market alone | 77.9 | 0.26 | 79.4 | 0.26 | 0.0040 | 68.4 | 0.17 | 0 |
-| Market, size and value | 93.1 | 0.088 | 93.4 | 0.094 | 0.085 | 89.2 | 0.12 | 0 |
-<!-- /table -->
-
-These are averages of 25 portfolios; the error is the monthly return left unexplained. A joint test does not reject the three factors
-(p = 0.085); in the paper, with seven bond portfolios added, it just does (Table 9c). In the "most interesting" check (p. 47), the
-fifth with the highest earnings yield beats the lowest by 0.49% beyond the market (paper: 0.66%); size and value explain it all.
+The model works as printed ([table](results/pricing.csv)). The market alone leaves 0.26% per month of the average portfolio unexplained, as in
+the paper, and size and value cut this to 0.094% (paper: 0.088%). A joint test does not reject the three factors (p = 0.085); in the paper, with
+seven bond portfolios added, it just does (Table 9c). In the "most interesting" check (p. 47), the fifth with the highest earnings yield beats
+the lowest by 0.49% beyond the market (paper: 0.66%); size and value explain it all.
 
 ## After the sample
 
-TODO after opening
+**Value is shown neither alive nor dead.** Since 1992 it earned 0.23% per month, 62% of the old premium. The interval is −0.23% to 0.70%: nothing
+and more than the old premium both fit. 35 years are too few: an unchanged premium would show with 36% probability, a loss of half with 17%.
+
+**It is not even shown that it fell** (p = 0.30), and nothing visible happened when the paper appeared. The average since publication is 0.16%,
+but in the figure the first three blocks of five years after the sample lie above the paper's line, wide as their intervals are. The bad years
+came later: the most likely break is February 2007, from 0.47% to −0.09%, and the test cannot confirm it (p = 0.48). One unit in the premium lost
+58% from January 2007 to September 2020 and had not come back by October 2026, the longest and deepest fall since 1926
+([table](results/losses.csv)).
+
+**Size had nothing to follow:** it was not clearly above zero in the sample, nor in the paper (t = 1.73). **The shared movement stayed, its pay
+is in doubt.** Size and value add 20.8 points of R² (the share of the movement explained) after 14.0 in the sample, but the joint test now
+rejects the three factors as an account of the average returns. The earnings-yield check is inconclusive: size and value explain 0.26% per month
+of that premium (t = 1.1).
 
 ## Can it be traded?
 
-The portfolios change once a year, so trading is cheap: 0.055% per month for HML and 0.057% for SMB, the averages for these very
-portfolios over 1963 to 2013 in Novy-Marx and Velikov ([2016](https://doi.org/10.1093/rfs/hhv063), section 3.2 of the [authors'
-version](https://mysimon.rochester.edu/novy-marx/research/ToAatTC.pdf)), rounded up. Costs fell sharply after 2000. Left out are the
-effect of large orders on the price and the fee for borrowing shares, and half of HML is small companies: small value and small growth
-were 2.2% and 3.7% of the value of the six groups in 1991 ([table](results/companies.csv)). TODO after opening
+**A profit is not shown.** For value the reason is too little evidence, not the cost: 0.18% per month is left after costs (t = 0.8), hidden by
+large swings. For size the estimate itself is too small: 0.050% before costs, less than the cost. The portfolios change once a year, so trading
+is cheap: 0.055% per month for HML and 0.057% for SMB, the averages for these very portfolios over 1963 to 2013 in Novy-Marx and Velikov
+([2016](https://doi.org/10.1093/rfs/hhv063), section 3.2 of the [authors'
+version](https://mysimon.rochester.edu/novy-marx/research/ToAatTC.pdf)), rounded up. Left out are the effect of large orders on the price and the
+fee for borrowing shares. Half of HML is small companies, now 0.95% (value) and 0.86% (growth) of the six groups' value
+([table](results/companies.csv)): no limit for a small trader, but one for a large fund. For a more spread-out value strategy the same article
+estimates room for about 50 billion dollars on each side at the end of 2012 (Table 7). Among big companies value earned 0.11% per month since
+1992 (t = 0.5), among small ones 0.36% (t = 1.4).
 
 ## Who pays
 
-**In the authors' view** there is no loser, only a price for risk. Value companies have poor earnings for years, and their shares move
-together. Growth stocks earn less because "they hedge against the common factor in returns related to relative profitability" (p. 53):
-their owners pay for a kind of insurance. The authors call such stories suggestive only (p. 53).
+**In the authors' view** there is no loser, only a price for risk. Value companies have poor earnings for years, and their shares move together.
+Growth stocks earn less because "they hedge against the common factor in returns related to relative profitability" (p. 53): their owners pay for
+a kind of insurance. The authors call such stories suggestive only (p. 53).
 
-**In the data** of the sample value companies earned 0.19% per month more than the average group, growth companies 0.18% less. Growth
-stocks gave no protection when the market fell: in the worst tenth of market months value beat growth by 2.4%, while small companies
-lost 2.3% against big ones. January brought most of both premiums ([table](results/parts.csv)). TODO after opening
+**In the data** owners of growth stocks earned 0.18% per month less than the average group in the sample (t = 2.1, just short of clear), and
+value companies 0.19% more (t = 2.7); since 1992 it is 0.12% on each side, neither clear. Growth stocks did not protect when the market fell: in
+its worst tenth of months value beat growth by 2.4% in the sample and by 1.0% since (t = 0.6). The January premium shrank most, from 2.6% to
+0.11%; the other months gave 0.18% and then 0.24% ([table](results/parts.csv)). We noticed this after the opening and did not test it.
 
 **Why they accept it.** Lakonishok, Shleifer and Vishny ([1994](https://doi.org/10.1111/j.1540-6261.1994.tb04772.x),
-[copy](https://lsvasset.com/pdf/research-papers/Contrarian-Investment-Extrapolation-and-Risk.pdf)) find no sign of insurance in almost
-the same years: on the whole value did no worse in falling markets (pp. 1567–1569). They suspect habits: people expect past growth to
-go on, and fund managers prefer shares that are easy to defend (pp. 1575–1576). *This is their work, not ours.*
+[copy](https://lsvasset.com/pdf/research-papers/Contrarian-Investment-Extrapolation-and-Risk.pdf)) find no sign of insurance either (pp.
+1567–1569). They suspect habits: people expect past growth to go on, and fund managers prefer shares that are easy to defend (pp. 1575–1576).
+Later work found such owners (*evidence of other papers, not ours*): *Institutions.* Growth stocks that many US institutions were entering earned
+0.72% per month less than market and size explain, those they were leaving 0.30% less, 1982 to 2012, all companies weighted equally (Edelen, Ince
+and Kadlec, [2016](https://doi.org/10.1016/j.jfineco.2016.01.002), Table 4 of the [draft of
+2014](https://www.unsw.edu.au/business/sites/default/files/seminars-conferences/R-Edele-Institutional-Investors-and-Anomalies.pdf)). Almost no US
+fund holds mainly cheap stocks (Lettau, Ludvigson and Manoel, [2018](https://ideas.repec.org/p/nbr/nberwo/25381.html)). *Households.* In Sweden,
+1999 to 2007, owners of growth stocks had more debt and riskier incomes (Betermier, Calvet and Sodini,
+[2017](https://doi.org/10.1111/jofi.12473)). That fits a fair price: whoever may lose his job avoids companies that suffer at the same time.
 
-**What changed.** TODO after opening
+**What changed.** *Prices (evidence):* from July 2007 to June 2020 growth stocks became dearer against value than ever since 1963. This cost
+value 7.2 points a year; the rest of its return was 1.1% a year, after 5.9% before (Arnott et al.,
+[2021](https://doi.org/10.1080/0015198X.2020.1842704),
+[copy](https://people.duke.edu/~charvey/Research/Published_Papers/P149_Reports_of_values.pdf), pp. 55–59; two authors work for an investment firm
+with a commercial interest). The payer changed sides: followers of the rule lost, owners of growth stocks won. That says how, not why. *Accounts
+(evidence, same source):* brands and research that a company builds itself do not count as book value. Counting them repairs two fifths of the
+loss (p. 53). *Trading (evidence for many signals together, hypothesis for value):* their average return about halved after prices went to cents
+in 2001 (Chordia, Subrahmanyam and Tong, [2014](https://doi.org/10.1016/j.jacceco.2014.06.001)). But value did well until 2006.
+
+**What our numbers can separate.** Not trading costs: the average is lower even before them. Not, as far as we see, a risk that vanished: the
+shared movement is still there. They cannot separate the other two: luck (a sample that was too good, or bad years since) and followers who
+slowly bid the premium away. Nor do they show whether the old losers left.
 
 ## What Lean proves
 
-[`ValueAndSize.lean`](ValueAndSize.lean) proves the two steps of the argument. *A premium needs a shared risk:* if one value of a
-dollar in good and bad times prices every stock, and company news can be diversified away, the premiums that common factors leave
-unexplained are small together, however many stocks there are. Two groups of many companies, equally weighted, then differ in expected
-return only if they differ in sensitivity to a common factor. The assumptions can hold together, as an example shows. *The intercepts
-are the test:* factors that can be bought explain every expected return exactly when all intercepts are zero. This does not prove
-prices rational: a mistake that many investors share also moves shares together.
+[`ValueAndSize.lean`](ValueAndSize.lean) proves the two steps of the argument. *A premium needs a shared risk:* if one value of a dollar in good
+and bad times prices every stock, and company news can be diversified away, the premiums that common factors leave unexplained are small
+together, however many stocks there are. A gap in expected return between two equally weighted groups, once they are large enough for its size,
+then needs a difference in sensitivity to a common factor. An example meets all assumptions. *The intercepts are the test:* if the factors can be
+bought and no mix of them is free of risk, they explain every expected return exactly when all intercepts (the part of an average return that the
+factors leave over) are zero. It does not prove prices rational (a mistake that many investors share also moves shares together), nor that a
+shared risk must be paid: since 1992 we see the movement and no clear pay.
 
 ## Deviations and limits
 
 - **Some later results were known.** The old project tested value and size on 2026-12-23, under the protocol of commit
-  [`875fbf2`](../../legacy/config/research/protocol.toml): 0.23% per month (t = 1.2) and 0.05% (t = 0.4) for 1992 to 2026, 0.45%
-  (t = 2.1) and 0.20% (t = 1.2) for 1926 to 1963. It also opened the earnings-yield premium after March 1971 and two index funds after
-  May 2000 ([report](../../legacy/README.md)). The other effects and all tables were chosen after that, before any later number of theirs
-  was seen. Also seen: months before 1963, averages to 2013 (cost article), the last months (library), bad years of value after 2007.
+  [`875fbf2`](../../legacy/config/research/protocol.toml): 0.23% per month (t = 1.2) and 0.05% (t = 0.4) for 1992 to 2026, 0.45% (t = 2.1) and
+  0.20% (t = 1.2) for 1926 to 1963, with an older error formula. It also opened the earnings-yield premium after March 1971 and two index funds
+  after May 2000 ([report](../../legacy/README.md)). The other effects and all tables were chosen after that, before their later numbers were
+  seen. Also known: months before 1963, averages to 2013 (cost article), the last months (library), bad years of value after 2007.
 - **The costs were raised after that opening,** from 0.05% for value and 0.04% for size, which belong to tenths of the market.
 - **Two effects say less than they seem to.** More factors hardly ever lower the R², and these are made of the same companies as the 25
   portfolios: the size of the rise counts, not its t-value. The explained earnings yield is mostly value again.
-- **The ideas were public before 1993.** The paper itself names Banz (1981) and Rosenberg, Reid and Lanstein (1985) (p. 3).
-- **The data differ a little.** Bonds are left out. The paper's market holds only companies with accounts (p. 10), and it uses a
-  company only after two years, against a bias towards survivors (p. 9); the
-  [library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/f-f_factors.html) takes all US companies as the market
-  and mentions no wait. From 1993 on it no longer adds deferred taxes to book value.
-- **The premiums are paper returns:** they assume that every growth stock can be sold short at the closing price.
+- **The ideas were public before 1993,** in articles of 1981 and 1985 that the paper names (p. 3). **The data differ a little.** Bonds are left
+  out. The paper's market holds only companies with accounts (p. 10), and it uses a company only after two years, against a bias towards
+  survivors (p. 9); the [library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/f-f_factors.html) takes all US companies
+  as the market and mentions no wait. Since 2016 its files no longer add deferred taxes to book value for fiscal years from 1993 on
+  ([notes](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html)).
+- **What could overturn this.** A few very good or bad years, since the interval holds both zero and the whole old premium. Another yardstick of
+  cheapness, such as sales, which we did not test. And the returns assume that every growth stock can be sold short.
