@@ -107,11 +107,22 @@ theorem the_mix_trades_less (change : Fin n → Contract → ℝ) :
 theorem pays_iff {gain cost trades : ℝ} (trading : 0 < trades) : 0 < gain - cost * trades ↔ cost < gain / trades := by
   rw [lt_div_iff₀ trading, sub_pos]
 
-/-- So the mix can pay when the average formula does not: it keeps at least as much as they keep on average. -/
-theorem the_mix_keeps_more {gain cost : ℝ} (costly : 0 ≤ cost) (change : Fin n → Contract → ℝ) :
-    gain - cost * ((∑ i, traded (change i)) / n) ≤ gain - cost * traded (fun c => (∑ i, change i c) / n) := by
-  have := mul_le_mul_of_nonneg_left (the_mix_trades_less change) costly
-  linarith
+/-- **Netting pays, also with the whole capital at work.** Netted positions add up to less than the capital, so a trader scales the mix up by
+some factor `k`; then it may well trade more than one formula does. But the scale multiplies what it earns as much as what it trades. So
+the mix pays after costs whenever its formulas pay on average. `gain i` is what formula `i` earns before costs. -/
+theorem the_mix_pays_first {cost k : ℝ} (costly : 0 ≤ cost) (scaled_up : 0 < k) (gain : Fin n → ℝ) (change : Fin n → Contract → ℝ)
+    (average_pays : 0 < (∑ i, gain i) / n - cost * ((∑ i, traded (change i)) / n)) :
+    0 < k * ((∑ i, gain i) / n) - cost * traded (fun c => k * ((∑ i, change i c) / n)) := by
+  have size : traded (fun c => k * ((∑ i, change i c) / n)) = k * traded (fun c => (∑ i, change i c) / n) := by
+    simp only [traded, abs_mul, abs_of_pos scaled_up, Finset.mul_sum]
+  have less := mul_le_mul_of_nonneg_left (the_mix_trades_less change) costly
+  rw [size]
+  nlinarith [mul_pos scaled_up (lt_of_lt_of_le average_pays (sub_le_sub_left less _))]
+
+/-- The reverse is false: two formulas that trade against each other lose money on average after costs, and their mix earns some. -/
+example : ∃ change : Fin 2 → Fin 1 → ℝ, (1 : ℝ) - 2 * ((∑ i, traded (change i)) / 2) < 0 ∧
+    0 < (1 : ℝ) - 2 * traded (fun c => (∑ i, change i c) / 2) := by
+  refine ⟨![fun _ => 1, fun _ => -1], ?_, ?_⟩ <;> simp [traded]
 
 end Trades
 
