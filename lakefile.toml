@@ -1,7 +1,7 @@
 # Written by `python -m paperlab proofs --write` from the [proof] tables of the studies.
 name = "papers"
 version = "0.1.0"
-defaultTargets = ["Common", "BettingAgainstBeta", "BettingAgainstBetaOutcome", "BitcoinMomentum", "BitcoinMomentumOutcome", "CryptoPairs", "CurrencyCarry", "CurrencyCarryOutcome", "EquityPremium", "EquityPremiumOutcome", "ExploratoryLatency", "FormulaicAlphas", "Har", "HarOutcome", "ImbalanceMarketMaking", "IntegratedCrossOfi", "IntradayCrash", "MarketMaking", "MarketMakingOutcome", "Momentum", "MomentumOutcome", "NaiveDiversification", "NaiveDiversificationOutcome", "OrderFlowImbalance", "OrderFlowImbalanceOutcome", "PublicationDecay", "PublicationDecayOutcome", "RealizedSpreadTerm", "ShortTermReversal", "ShortTermReversalOutcome", "ValueAndSize", "ValueAndSizeOutcome"]
+defaultTargets = ["Common", "BettingAgainstBeta", "BettingAgainstBetaOutcome", "BitcoinMomentum", "BitcoinMomentumOutcome", "CryptoPairs", "CurrencyCarry", "CurrencyCarryOutcome", "EquityPremium", "EquityPremiumOutcome", "ExploratoryLatency", "FormulaicAlphas", "Har", "HarOutcome", "ImbalanceMarketMaking", "IntegratedCrossOfi", "IntradayCrash", "MarketMaking", "MarketMakingOutcome", "MechanicalArbitrage", "Momentum", "MomentumOutcome", "NaiveDiversification", "NaiveDiversificationOutcome", "OrderFlowImbalance", "OrderFlowImbalanceOutcome", "PublicationDecay", "PublicationDecayOutcome", "RealizedSpreadTerm", "ShortTermReversal", "ShortTermReversalOutcome", "TradingStrategies", "ValueAndSize", "ValueAndSizeOutcome"]
 
 [[require]]
 name = "mathlib"
@@ -85,6 +85,10 @@ name = "MarketMakingOutcome"
 srcDir = "papers/market-making"
 
 [[lean_lib]]
+name = "MechanicalArbitrage"
+srcDir = "papers/mechanical-arbitrage"
+
+[[lean_lib]]
 name = "Momentum"
 srcDir = "papers/momentum"
 
@@ -127,6 +131,10 @@ srcDir = "papers/short-term-reversal"
 [[lean_lib]]
 name = "ShortTermReversalOutcome"
 srcDir = "papers/short-term-reversal"
+
+[[lean_lib]]
+name = "TradingStrategies"
+srcDir = "papers/trading-strategies-151"
 
 [[lean_lib]]
 name = "ValueAndSize"
