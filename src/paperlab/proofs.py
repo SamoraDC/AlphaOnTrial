@@ -4,24 +4,45 @@ The Lean side of the studies: which files Lake builds and what the theorems rest
 A proof counts only if the study's own file states it as a theorem and Lean accepts it without
 ``sorry`` and with no axiom beyond the three that ordinary mathematics in Lean uses. A person
 has to see whether the statement says something and whether its assumptions can hold together.
+
+A theorem about the outcome of a study uses numbers that were measured. Lean cannot know them,
+so the file says where each one comes from and ``mismeasured`` compares it with the results:
+
+    -- measured: reversal.after_sample.net.estimate
+    def kept : ℚ := -2.01
+    -- measured: delay[Delay, s = 0.1][Spread]
+    def spread : ℚ := 0.045
 """
 
-import fcntl
 import itertools
+import json
+import math
 import re
 import subprocess
 import tempfile
 import time
 from contextlib import contextmanager
+from fractions import Fraction
 from pathlib import Path
 from typing import Dict, Iterator, List, Optional
 
+import pandas as pd
+
 from paperlab.study import ROOT, Study
+
+try:
+    import fcntl  # Linux and macOS
+except ImportError:
+    fcntl = None
 
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 STATED = r"^(?:@\[[^\]]*\]\s*)?(?:(?:public|protected|nonrec) )*(?:theorem|lemma) (?:[\w.']+\.)?{}(?![\w'.])"
+MEASURED = re.compile(r"^[ \t]*-- measured: (.+?)[ \t]*\n(?:[ \t]*(?:/--.*?-/|@\[.*?\])[ \t]*\n)*"
+                      r"[ \t]*(?:noncomputable )?(?:def|abbrev) ([\w']+) : [ℚℝ] := (.+?)[ \t]*$", re.MULTILINE)
 SHARED = ["Common.active_returns_sum_to_zero", "Common.gain_is_paid_by_the_others",
-          "Common.noise_above_threshold_nonneg", "Common.published_estimates_overstate"]
+          "Common.noise_above_threshold_nonneg", "Common.published_estimates_overstate",
+          "Common.falling_against_rising", "Common.filled_orders_earn_less",
+          "Common.equilibrium", "Common.gap_left", "Common.competition_leaves_the_cost"]
 HEAD = """# Written by `python -m paperlab proofs --write` from the [proof] tables of the studies.
 name = "papers"
 version = "0.1.0"
@@ -64,6 +85,49 @@ def unstated(study: Study) -> List[str]:
             if not re.search(STATED.format(re.escape(name.rsplit(".", 1)[-1])), text, re.MULTILINE)]
 
 
+def mismeasured(study: Study) -> List[str]:
+    """Numbers of the Lean file that are not the ones of the results, or whose place in the results does not exist."""
+    file = study.path / f"{study.design['proof']['module']}.lean"
+    text, out = file.read_text(encoding="utf-8"), []
+    found = MEASURED.findall(text)
+    if len(found) != len(re.findall(r"^[ \t]*-- measured:", text, re.MULTILINE)):
+        out.append(f"{study.slug}: after '-- measured: place' a line 'def name : ℚ := number' must follow in {file.name}")
+    for place, name, written in found:
+        try:
+            number, digits = _literal(written)
+            value = _look_up(study, place)
+        except (KeyError, IndexError, ValueError, FileNotFoundError, TypeError) as error:
+            out.append(f"{study.slug}: {name}: cannot read {place!r} or {written!r} ({type(error).__name__}: {error})")
+            continue
+        if not math.isclose(round(value, digits), float(number), abs_tol=10.0 ** -(digits + 3)):
+            out.append(f"{study.slug}: {name} is {written} in {file.name}, but {place} is {value:.6g}")
+    return out
+
+
+def _literal(written: str) -> tuple:
+    """The value of '-2.01' or '(9 : ℚ) / 4', and to how many decimals the results are compared with it."""
+    plain = re.sub(r"\(\s*([-\d.]+)\s*(?::\s*[ℚℝ])?\s*\)", r"\1", written).replace(" ", "")
+    top, _, bottom = plain.partition("/")
+    decimals = len(top.partition(".")[2]) if not bottom else 6
+    return Fraction(top) / Fraction(bottom or "1"), decimals
+
+
+def _look_up(study: Study, place: str) -> float:
+    """'effect.window.estimate' or 'effect.window.net.estimate' in results.json, 'table[Column = value][Column]' in a table."""
+    table = re.fullmatch(r"([\w-]+)\[(.+) = (.+)\]\[(.+)\]", place)
+    if table:
+        frame = pd.read_csv(study.path / "results" / f"{table[1]}.csv", dtype=str, keep_default_na=False)
+        rows = frame[frame[table[2]] == table[3]]
+        if len(rows) != 1:
+            raise ValueError(f"{len(rows)} rows")
+        return float(rows[table[4]].iloc[0])
+    effect, window, *path = place.split(".")
+    value = json.loads((study.path / "results" / "results.json").read_text(encoding="utf-8"))["effects"][effect]["windows"][window]
+    for key in path:
+        value = value[int(key)] if isinstance(value, list) else value[key]
+    return float(value)
+
+
 def lakefile(studies: List[Study]) -> str:
     found = proofs(studies)
     names = ["Common", *sorted(found)]
@@ -80,7 +144,7 @@ def problems(studies: List[Study], build: bool = True) -> List[str]:
         out.append("lakefile.toml is old: run python -m paperlab proofs --write")
     theorems = list(SHARED)
     for study in found.values():
-        out += unstated(study)
+        out += unstated(study) or mismeasured(study)
         theorems += study.design["proof"].get("theorems", [])
     if out or not build:
         return out
@@ -96,6 +160,8 @@ def _one_of(slots: int) -> Iterator[None]:
     files = [open(Path(tempfile.gettempdir()) / f"paperlab-lean-{i}.lock", "w") for i in range(slots)]
     try:
         for file in itertools.cycle(files):
+            if fcntl is None:
+                break
             try:
                 fcntl.flock(file, fcntl.LOCK_EX | fcntl.LOCK_NB)
                 break
@@ -109,8 +175,9 @@ def _one_of(slots: int) -> Iterator[None]:
 
 def check_one(study: Study, slots: int = 2) -> str:
     """What Lean says about the proof of one study, without building the others; empty when it is fine."""
-    if unstated(study):
-        return "\n".join(unstated(study))
+    wrong = unstated(study) or mismeasured(study)
+    if wrong:
+        return "\n".join(wrong)
     proof = study.design["proof"]
     source = (study.path / f"{proof['module']}.lean").read_text(encoding="utf-8")
     prints = "\n".join(f"#print axioms {t}" for t in proof["theorems"])
