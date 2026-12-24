@@ -80,11 +80,32 @@ def test_a_division_by_zero_does_not_spoil_later_days(market):
     assert np.isnan(found[30:35, 2]).all() and np.isfinite(found[35:, 2]).all() and np.isfinite(found[29, 2])
 
 
+def test_what_is_equal_on_paper_is_not_put_in_order_by_rounding(market):
+    market.fields["low"][:, :5] = np.array([1.1, 2.3, 3.7, 0.7, 9.9])  # five coins that stand still have a covariance of exactly zero
+    assert (value(market, "covariance(low, close, 5)")[10:, :5] == 0.0).all()
+    assert (value(market, "(rank(close) + 0.2) - (0.2 + rank(close))") == 0.0).all()
+    assert (value(market, "0.1 + 0.2 < 0.3 * close / close") == 0.0).all() and (value(market, "0.1 + 0.2 == 0.3 * close / close") == 1.0).all()
+    np.testing.assert_allclose(value(market, "ts_rank(1.1 * open / open * 3 - 0.3, 5)")[4:], 0.6)  # five equal days
+
+
+def test_a_coin_that_lost_almost_everything_keeps_its_correlations(market):
+    """Its early prices must not drown the moves of today."""
+    price = market.fields["close"][:, 0]
+    wanted = pd.Series(price[40:]).rolling(5).corr(pd.Series(market.fields["volume"][40:, 0]))[4:]
+    price[40:] *= 1e-7
+    np.testing.assert_allclose(value(market, "correlation(close, volume, 5)")[44:, 0], wanted, rtol=1e-4, atol=1e-5)
+
+
+def test_the_largest_power_stays_the_largest(market):
+    found = value(market, "signedpower(0.05 * close / close, 0 - 1000)")
+    assert (found > 1e299).all()
+
+
 def test_sums_over_the_contracts(market):
     x = value(market, "scale(indneutralize(close, IndClass.sector))")
-    np.testing.assert_allclose(x.sum(axis=1), 0.0, atol=1e-12)
-    np.testing.assert_allclose(np.abs(x).sum(axis=1), 1.0)
-    np.testing.assert_allclose(np.abs(value(market, "scale(close, 3)")).sum(axis=1), 3.0)
+    np.testing.assert_allclose(x.sum(axis=1), 0.0, atol=1e-9)
+    np.testing.assert_allclose(np.abs(x).sum(axis=1), 1.0, rtol=1e-9)
+    np.testing.assert_allclose(np.abs(value(market, "scale(close, 3)")).sum(axis=1), 3.0, rtol=1e-9)
 
 
 def test_comparisons_without_a_value_have_none(market):
@@ -113,6 +134,20 @@ def test_a_portfolio_is_neutral_and_needs_ten_contracts():
     assert found.iloc[0].is_monotonic_increasing
 
 
+def test_the_short_way_to_the_profits_is_the_long_one():
+    """With a contract that starts late, one that stops, and one day without a trade."""
+    rng, days = np.random.default_rng(4), pd.date_range("2020-01-01", periods=40)
+    table = lambda x: pd.DataFrame(x, days).add_prefix("C")
+    price = table(np.exp(np.cumsum(rng.normal(0.0, 0.05, (40, 14)), axis=0)))
+    price.iloc[:10, 0], price.iloc[30:, 1], price.iloc[20, 2] = np.nan, np.nan, np.nan
+    b = code.board.Board(*[None] * 7, paid=table(rng.normal(0.0, 0.001, (40, 14))).where(price.notna()), tick=price * 0.0, later={5: price})
+    member = price.notna() & (np.arange(40) >= 3)[:, None]
+    weights = code.portfolio(table(rng.normal(size=(40, 14))), member)
+    wanted = code.result(weights, b, price.notna() * 5.0)["earned"]
+    pd.testing.assert_series_equal(code.earned_by(weights, code.gains(b, member)), wanted, check_names=False)
+    assert wanted.index[0] == days[1] and wanted.isna().sum() == 3 and wanted.iloc[3:].abs().min() > 0.0
+
+
 def test_average_sharpe_and_its_error():
     """Forty strategies that share half of their variance: the error must count that."""
     rng, true, found, errors = np.random.default_rng(5), 0.05, [], []
@@ -128,10 +163,10 @@ def test_average_correlation_and_its_error():
     rng, found, errors = np.random.default_rng(6), [], []
     for _ in range(200):
         x = np.sqrt(0.3) * rng.standard_normal((500, 1)) + np.sqrt(0.7) * rng.standard_normal((500, 20))
-        test = code.average_correlation(pd.DataFrame(x), np.ones(500, bool))
+        test = code.unshared(pd.DataFrame(x), np.ones(500, bool))
         found.append(test.estimate)
         errors.append(test.std_error)
-    assert abs(np.mean(found) - 30.0) < 1.0 and 0.85 < np.mean(errors) / np.std(found) < 1.15
+    assert abs(np.mean(found) - 70.0) < 1.0 and 0.85 < np.mean(errors) / np.std(found) < 1.15
 
 
 def test_a_falling_sharpe_ratio_is_seen_and_late_starters_are_no_problem():
@@ -146,11 +181,11 @@ def test_a_falling_sharpe_ratio_is_seen_and_late_starters_are_no_problem():
 
 def test_the_best_are_chosen_from_finished_days_only():
     days = pd.date_range("2020-12-20", "2021-02-10")
-    kept = pd.DataFrame({1: 0.0, 2: 0.001}, days[:-1])
-    kept.loc["2020-12-31", 1] = 100.0  # ends five minutes into the first of January, when the choice is made
+    kept = pd.DataFrame({1: 0.0, 2: 0.001}, days[1:])
+    kept.loc["2021-01-01", 1] = 100.0  # ends five minutes into the first of January, when the choice is made
     chosen = pd.DataFrame(code.best(kept, days, {"past": 5, "number": 1}), days, [1, 2])
     assert (chosen.loc[:"2020-12-31"] == 0.0).all().all() and (chosen.loc["2021-01-01":"2021-01-31", 2] == 1.0).all()
-    kept.loc["2020-12-30", 1] = 100.0
+    kept.loc["2020-12-31", 1] = 100.0
     assert (pd.DataFrame(code.best(kept, days, {"past": 5, "number": 1}), days, [1, 2]).loc["2021-01-01":"2021-01-31", 1] == 1.0).all()
 
 
