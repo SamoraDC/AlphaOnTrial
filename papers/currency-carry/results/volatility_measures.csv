@@ -1,3 +1,5 @@
 Months,Volatility of,Loss %,t,Correlation of the two
 1983-12 to 2009-12,stocks of all countries (authors),0.846023,1.93841,0.16182
 1983-12 to 2009-12,US stocks (French),2.07181,4.45469,0.16182
+2010-01 to 2021-05,stocks of all countries (authors),1.73535,2.17163,0.773961
+2010-01 to 2021-05,US stocks (French),0.504406,1.07504,0.773961
