@@ -41,7 +41,7 @@ def test_compare_reports_a_consistent_story():
 
 def test_compare_without_an_effect_to_start_from():
     out = decay.compare(make(-0.2), make(0.4), 0.0, 20.0)
-    assert out["kept"] is None and out["half_life_years"] is None
+    assert out["kept"] is None and out["half_life_years"] is None and out["power"] is None and out["power_of_halving"] is None
 
 
 @pytest.mark.parametrize("before,after,verdict", [
@@ -55,6 +55,7 @@ def test_compare_without_an_effect_to_start_from():
     (make(1.0), make(-0.5), decay.REVERSED),
     (make(0.1), make(2.0), decay.NO_BASE),  # nothing was there in the sample
     (make(-0.59, error=0.095), make(0.5), decay.NO_BASE),
+    (make(-0.5), make(-0.5), decay.NO_BASE),  # nothing turned round
     (make(1.0), make(0.9, n=1, error=0.0), decay.TOO_FEW),
     (make(1.0), make(0.9, n=23), decay.TOO_FEW),
     (make(1.0), make(0.3, freedom=3), decay.INCONCLUSIVE),  # t = 3 with three degrees of freedom
