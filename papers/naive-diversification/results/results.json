@@ -1,0 +1,244 @@
+{
+ "slug": "naive-diversification",
+ "sealed": true,
+ "design_sha256": "280efeca9700cf13f3f863828760d71ba438f99341cb3b21a974ec93c21d822c",
+ "engine_sha256": "e7f614bc2b50495d132aed2aeff4af37c2787f3f7b80b3ad48aeea6c69cc0f82",
+ "openings": [
+  {
+   "inherited": true,
+   "opened": "2026-12-24",
+   "effects": [
+    "equal_minus_mean_variance",
+    "equal_minus_all_models"
+   ],
+   "note": "for one of its four data sets, the ten industries, in a quick calculation of the search that proposed the paper"
+  },
+  {
+   "inherited": true,
+   "opened": "2026-12-24",
+   "effects": [
+    "industries_minus_market"
+   ],
+   "note": "only the side of equal weights, not that of the market, in the same calculation"
+  }
+ ],
+ "verdict": {
+  "reproduction": "partly"
+ },
+ "effects": {
+  "equal_minus_mean_variance": {
+   "windows": {
+    "in_sample": {
+     "from": "1973-07-31",
+     "to": "2004-11-30",
+     "estimate": 0.0533808,
+     "std_error": 0.0568164,
+     "t": 0.939531,
+     "n": 377,
+     "freedom": 20.0,
+     "interval": [
+      -0.0651362,
+      0.171898
+     ],
+     "clear": false,
+     "net": null,
+     "details": {
+      "Industry": 0.06744,
+      "MKT/SMB/HML": 0.00543556,
+      "FF-1-factor": 0.14949,
+      "FF-4-factor": -0.00884281
+     }
+    }
+   },
+   "verdict": {
+    "reproduction": "partly"
+   },
+   "ours_over_published": 0.99964
+  },
+  "equal_minus_all_models": {
+   "windows": {
+    "in_sample": {
+     "from": "1973-07-31",
+     "to": "2004-11-30",
+     "estimate": 0.0317048,
+     "std_error": 0.0313036,
+     "t": 1.01282,
+     "n": 377,
+     "freedom": 20.0,
+     "interval": [
+      -0.0335934,
+      0.0970029
+     ],
+     "clear": false,
+     "net": null,
+     "details": {
+      "Industry": 0.0359331,
+      "MKT/SMB/HML": 0.0492544,
+      "FF-1-factor": 0.0368862,
+      "FF-4-factor": 0.0047454
+     }
+    }
+   },
+   "verdict": {
+    "reproduction": "partly"
+   },
+   "ours_over_published": 1.00015
+  },
+  "mean_variance_with_cash": {
+   "windows": {
+    "in_sample": {
+     "from": "1973-07-31",
+     "to": "2004-11-30",
+     "estimate": 0.0751888,
+     "std_error": 0.0528892,
+     "t": 1.42163,
+     "n": 377,
+     "freedom": 20.0,
+     "interval": [
+      -0.0351361,
+      0.185514
+     ],
+     "clear": false,
+     "net": null,
+     "details": {
+      "Industry": -0.107938,
+      "MKT/SMB/HML": -0.0274003,
+      "FF-1-factor": 0.205535,
+      "FF-4-factor": 0.230558
+     }
+    }
+   },
+   "verdict": {
+    "reproduction": "partly"
+   },
+   "ours_over_published": 0.99985
+  },
+  "price_of_past_averages": {
+   "windows": {
+    "in_sample": {
+     "from": "1973-07-31",
+     "to": "2004-11-30",
+     "estimate": 0.0820287,
+     "std_error": 0.0385569,
+     "t": 2.12747,
+     "n": 377,
+     "freedom": 20.0,
+     "interval": [
+      0.00160047,
+      0.162457
+     ],
+     "clear": true,
+     "net": null,
+     "details": {
+      "Industry": 0.0747342,
+      "MKT/SMB/HML": 0.140883,
+      "FF-1-factor": -0.0430879,
+      "FF-4-factor": 0.155585
+     }
+    }
+   },
+   "verdict": {
+    "reproduction": "reproduced"
+   },
+   "ours_over_published": 1.00035
+  },
+  "least_risk_minus_equal": {
+   "windows": {
+    "in_sample": {
+     "from": "1973-07-31",
+     "to": "2004-11-30",
+     "estimate": 0.0518835,
+     "std_error": 0.0271971,
+     "t": 1.90769,
+     "n": 377,
+     "freedom": 20.0,
+     "interval": [
+      -0.00484861,
+      0.108616
+     ],
+     "clear": false,
+     "net": null,
+     "details": {
+      "Industry": 0.00722335,
+      "MKT/SMB/HML": 0.0252292,
+      "FF-1-factor": -0.0076598,
+      "FF-4-factor": 0.182741
+     }
+    }
+   },
+   "verdict": {
+    "reproduction": "partly"
+   },
+   "ours_over_published": 0.999682
+  },
+  "industries_minus_market": {
+   "windows": {
+    "in_sample": {
+     "from": "1973-07-31",
+     "to": "2004-11-30",
+     "estimate": 0.021538,
+     "std_error": 0.0112118,
+     "t": 1.92102,
+     "n": 377,
+     "freedom": 20.0,
+     "interval": [
+      -0.00184936,
+      0.0449254
+     ],
+     "clear": false,
+     "net": {
+      "estimate": 0.0190753,
+      "std_error": 0.0111174,
+      "t": 1.7158,
+      "n": 377,
+      "freedom": 20.0,
+      "interval": [
+       -0.00411526,
+       0.0422658
+      ],
+      "clear": false
+     },
+     "details": {
+      "Industry": 0.021538
+     }
+    }
+   },
+   "verdict": {
+    "reproduction": "partly"
+   },
+   "ours_over_published": 1.00177
+  }
+ },
+ "sources": [
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/10_Industry_Portfolios_CSV.zip",
+   "sha256": "33f09b685ca024356d8240c4e9c7be3d4c445687a275714b9b94d64aefbb1ad1",
+   "bytes": 119077,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/25_Portfolios_5x5_CSV.zip",
+   "sha256": "2620276e6c6bc05e53ced0e329e4285ade808c5f27e195e4bf4615a87e1b1e81",
+   "bytes": 549792,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Momentum_Factor_CSV.zip",
+   "sha256": "ea83a1f0152077a624330ebe273e38b7e2c817c51950acf5365fd299b25ac60b",
+   "bytes": 5612,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_CSV.zip",
+   "sha256": "f1a8f8fbe751f733e5d4382744cbf0732160a288f10af8aba400867d8fa029ba",
+   "bytes": 13094,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://www.dropbox.com/s/nfvvdvcxg4lzvn2/DGU_Replication_Code_and_Data.zip?dl=1",
+   "sha256": "d7a1fffc774c0fddea80dead8a1832a57704df769f0277ddf22c5170ca0b2213",
+   "bytes": 492242,
+   "retrieved": "2026-12-24"
+  }
+ ]
+}
