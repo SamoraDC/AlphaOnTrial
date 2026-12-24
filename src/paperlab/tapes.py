@@ -1,11 +1,10 @@
 """
-Trades of Binance on the grid of the shared order books, to see whether one exchange moves before the other.
+Market orders on Binance on the days of the shared order books, to see whether one exchange moves before the other.
 
-``read`` gives 864,000 rows, one per 0.1 s: the last price at the end of the step, and number, size and worst price of the
-market orders of each side inside it, as in ``books``. The clock is that of Binance's matching engine. How far it is
-from the clock of Bybit is not known, so a study that uses both shows its result for shifts of some tenths of a second.
-A row holds trades up to its end, later than the book of Bybit in the same row: use the row before (``arena.known_to``
-does not apply, there is no phase).
+``read`` gives one row per market order: ``time`` in ms after midnight UTC (the matching engine), ``side`` (1 when a buyer
+crossed the spread), ``size`` in coins, ``last`` and ``worst`` price of its fills. ``arena.tape`` puts them on the grid of a Bybit
+contract, each order in the row whose book was sent after it. How far the clocks of the two exchanges are apart is not
+known, so a study that uses both shows its result for shifts of some tenths of a second.
 
 Like ``books`` this file holds nothing but the reduction: a change of it makes every day be downloaded again.
 """
@@ -19,7 +18,7 @@ import pandas as pd
 import pyarrow as pa
 import pyarrow.csv
 
-from paperlab import books, sources
+from paperlab import sources
 
 ARCHIVE = "https://data.binance.vision/data/{market}/daily/aggTrades/{symbol}/{symbol}-aggTrades-{date}.zip"
 COLUMNS = ["id", "price", "size", "first", "last", "time", "buyer_is_maker", "best_match"]
@@ -37,16 +36,15 @@ def read(symbol: str, date: str, market: str = "futures/um") -> pd.DataFrame:
 
 
 def reduce(file: Path, date: str) -> pd.DataFrame:
+    """Prints of the same instant and side belong to one market order."""
     time, price, size, side = _trades(file, int(pd.Timestamp(date).timestamp()) * 1000)
-    starts = np.flatnonzero(np.r_[True, (np.diff(time) != 0) | (np.diff(side) != 0)])  # prints of one order together
-    orders = pd.DataFrame({"time": time[starts], "side": side[starts], "size": np.add.reduceat(size, starts),
-                           "worst": side[starts] * np.maximum.reduceat(side * price, starts)})
-    grid = books.on_grid(orders, 100)
-    row = np.clip(np.ceil(time / 100).astype(int) - 1, 0, len(grid) - 1)
-    last = np.full(len(grid), np.nan)
-    last[row] = price  # the last one of a step wins
-    grid.insert(0, "price", pd.Series(last).ffill())
-    return books._short(grid)
+    starts = np.flatnonzero(np.r_[True, (np.diff(time) != 0) | (np.diff(side) != 0)])
+    ends = np.r_[starts[1:], len(time)] - 1
+    sizes = np.add.reduceat(size, starts).astype(np.float32)
+    bits = sizes.view(np.uint32)
+    bits[:] = (bits + (1 << 10)) & 0xFFFFF800  # four digits are enough for sizes
+    return pd.DataFrame({"time": time[starts], "side": side[starts].astype(np.int8), "size": sizes, "last": price[ends],
+                         "worst": side[starts] * np.maximum.reduceat(side * price, starts)})
 
 
 def _trades(file: Path, midnight: int) -> tuple:
