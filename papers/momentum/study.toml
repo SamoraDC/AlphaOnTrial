@@ -19,6 +19,7 @@ fidelity = "similar"
 note = "11 months of past returns, one month skipped, held for one month; the paper holds for three months without a gap"
 
 # Average trading cost of a value-weighted momentum strategy, 1963-2013: Novy-Marx and Velikov (2016), Table 3.
+# It belongs to the version weighted by size, which is the one that can be traded.
 # It is a historical average, so it probably overstates today's cost. No fee for borrowing shares is included.
 [costs]
 pct_month = 0.65
@@ -62,6 +63,7 @@ unit = "% per month"
 id = "weighted_by_size"
 label = "Winners minus losers, stocks weighted by size"
 unit = "% per month"
+tradable = true
 
 [proof]
 module = "Momentum"
@@ -72,5 +74,5 @@ says = [
 ]
 
 [summary]
-note = "About half of the published return is left since 1990, but so unevenly that nobody can call it alive or dead; costs take most of the rest."
+note = "About half of the published return is left since 1990, but so unevenly that these data can call it neither alive nor dead; costs take most of the rest."
 who_pays = "Holders of past losers and people who sell winners early, most likely because they do not want to admit a loss; followers of the rule pay in crashes such as 2009."
