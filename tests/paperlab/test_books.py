@@ -168,6 +168,14 @@ def test_levels_depth_and_costs_come_from_the_best_200_levels(reduced):
     assert compared > 100
 
 
+def test_the_rows_before_a_full_book_still_see_the_old_one(reduced):
+    states, _, tables, day = reduced
+    moment = next(m[0] for i, m in enumerate(day) if m[1] == "snapshot" and i > 0) - MIDNIGHT
+    row = int(np.ceil(moment / 100)) - 2
+    assert np.isfinite(tables["tenths"].loc[row, ["bid_10k", "ask_10k"]].to_numpy(float)).all()
+    assert np.isfinite(tables["seconds"].loc[int(np.ceil(moment / 1000)) - 2, ["bid_reach", "ask_cost_10k"]].to_numpy(float)).all()
+
+
 def test_distance_to_the_average_price_of_a_large_order(monkeypatch, tmp_path):
     """400,000 dollars against a book with 100,000 on each level; in an inverse contract the sizes are dollars already."""
     bids, asks = {100_000 - k: 100.0 for k in range(1, 9)}, {100_000 + k: 100.0 for k in range(1, 9)}
@@ -175,8 +183,10 @@ def test_distance_to_the_average_price_of_a_large_order(monkeypatch, tmp_path):
     book, _ = write(tmp_path, [(MIDNIGHT + 500, "snapshot", 1, bids, asks)], trades)
     row = books.replay(book, MIDNIGHT, "linear", False, PROGRAM)[0]["tenths"].iloc[7]
     coins = 300 + (400_000 - 100 * sum(1000 + k / 100 for k in (1, 2, 3))) / 1000.04
-    assert np.isclose(row["ask_liq"], (400_000 / coins / 1000.01 - 1) * 1e4, rtol=1e-6) and 0.1 < row["bid_liq"] < 0.2
-    assert np.isnan(books.replay(book, MIDNIGHT, "inverse", False, PROGRAM)[0]["tenths"].iloc[7]["ask_liq"])
+    assert np.isclose(row["ask_400k"], (400_000 / coins / 1000.01 - 1) * 1e4, rtol=1e-6) and 0.1 < row["bid_400k"] < 0.2
+    assert row["ask_10k"] == row["bid_10k"] == 0.0  # the best level alone holds more
+    inverse = books.replay(book, MIDNIGHT, "inverse", False, PROGRAM)[0]["tenths"].iloc[7]
+    assert np.isnan(inverse["ask_400k"]) and np.isnan(inverse["ask_10k"])  # 800 dollars in all
 
 
 def test_trades_of_one_instant_are_one_order_and_meet_the_quotes_sent_before(reduced):
@@ -197,12 +207,18 @@ def test_trades_of_one_instant_are_one_order_and_meet_the_quotes_sent_before(red
         assert np.isnan(order["bid"]) if not earlier else np.isclose(order["bid"], earlier[-1][1][0][0][0] / 100)
 
 
-def test_trades_on_the_grid(reduced):
+def test_trades_are_counted_with_the_first_book_that_follows_them(reduced):
     _, _, tables, _ = reduced
     orders, tenths = tables["orders"], tables["tenths"]
+    known, phase = [], 100
+    for row, last in enumerate(tenths["last"][:700]):
+        phase = last if last >= 0 else phase
+        known.append(100 * row + phase)  # up to this moment row is known
+    own_row = [next(row for row, moment in enumerate(known) if moment >= time) for time in orders["time"]]
+    assert (np.array(own_row) != np.ceil(orders["time"] / 100) - 1).any()
     for name, sign, extreme in (("buy", 1, "buy_high"), ("sell", -1, "sell_low")):
         own = orders[orders["side"] == sign]
-        rows = np.ceil(own["time"] / 100).astype(int) - 1
+        rows = np.array(own_row)[orders["side"] == sign]
         assert np.allclose(own.groupby(rows)["size"].sum(), tenths[name][tenths[f"{name}_orders"] > 0], rtol=5e-4)
         assert tenths[f"{name}_orders"].sum() == len(own)
         assert np.allclose(sign * (sign * own["worst"]).groupby(rows).max(), tenths[extreme].dropna())
