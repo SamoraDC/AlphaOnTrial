@@ -79,7 +79,7 @@ def test_the_account_step_by_step(small):
     for k in range(79):
         last = np.where(np.isnan(price[k]), last, price[k])
         want = np.where(np.isnan(last), 0.0, weights.to_numpy()[k])
-        change, held = np.abs(want - held), want
+        change, held = np.abs(want - held), want  # held: what the prices made of the shares since the last trade
         following = np.where(np.isnan(price[k + 1]), last, price[k + 1])
         gain = np.where(np.isnan(last), 0.0, following / last - 1.0)
         paid = np.nan_to_num(small.paid.to_numpy()[k + 1])
@@ -88,7 +88,20 @@ def test_the_account_step_by_step(small):
         assert np.isclose(row["long"] + row["short"], held @ gain) and np.isclose(row["funding"], -held @ paid)
         assert np.isclose(row["cost"], step_cost) and np.isclose(row["turnover"], change.sum())
         assert np.isclose(row["net"], held @ gain - held @ paid - step_cost)
+        held = held * (1.0 + gain) / (1.0 + held @ gain - held @ paid)
     assert len(got) == 79
+
+
+def test_keeping_the_same_shares_costs_trades_and_buying_once_costs_none(small):
+    flat = small._replace(paid=small.paid * 0.0)
+    costs, names = board.cost(flat, fee=5.0), flat.close.columns
+    alive = [name for name in names if name not in ("C3", "C5")]
+    even = pd.DataFrame(0.5 / len(alive), flat.close.index, names).where(flat.close.notna(), 0.0)
+    even[["C3", "C5"]] = 0.0
+    assert (board.trade(even, flat, costs)["turnover"].iloc[1:] > 1e-4).all()
+    worth = 0.5 / len(alive) * flat.later[5][alive] / flat.later[5][alive].iloc[0]
+    bought = worth.div(0.5 + worth.sum(axis=1), axis=0).reindex(columns=names, fill_value=0.0)  # half of the money stays in cash
+    assert np.allclose(board.trade(bought, flat, costs)["turnover"].iloc[1:], 0.0, atol=1e-12)
 
 
 def test_reach_finds_a_signal_that_works_and_none_in_noise(small):
