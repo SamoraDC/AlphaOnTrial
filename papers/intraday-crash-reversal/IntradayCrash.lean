@@ -1,14 +1,17 @@
 module
 
 public import Common
+public import Mathlib.MeasureTheory.Integral.Average
+public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
 
 /-!
 # Zawadowski, Andor and Kertész (2006): why a price that crashed may come back, and when that pays
 
 The authors name two readings of the rebound. In both a fall is partly news, which stays, and partly pressure, which passes: sellers
 who overreact or who must sell. From this they conclude that the rebound grows in proportion to the fall (section 2.2), and they measure the
-proportion. The first theorem says what this number is. The second says why somebody is paid for buying: whoever takes over what
-others must sell carries a risk, and the rebound is the reward that makes him take all of it. The third is the condition for a profit.
+proportion with averages over events picked by different filters. The first theorem says what this number is. The second says why somebody is
+paid for buying: whoever takes over what others must sell carries a risk, and the rebound is the reward that makes him take all of it. The third
+says that the averages of all filters lie on one line, as the authors argue, and where on it a profit begins.
 -/
 
 @[expose] public section
@@ -75,9 +78,31 @@ theorem the_rebound_pays_the_risk {rebound cost aversion variance sold : ℝ} {n
 
 end Reward
 
-/-- **The condition between gain and loss.** If the price is expected to take back the part `share` of a fall, buying it pays after costs
-exactly for falls larger than the cost divided by that part. -/
-theorem pays_iff_the_fall_is_large {share fall cost : ℝ} (some_pressure : 0 < share) : 0 < share * fall - cost ↔ cost / share < fall := by
-  rw [div_lt_iff₀' some_pressure, sub_pos]
+section Filter
+
+variable {Ω : Type*} {everything : MeasurableSpace Ω} {P : Measure Ω} [IsProbabilityMeasure P]
+
+/-- **Every filter lies on one line, and the line decides between gain and loss.** `known` is what everybody knows at minute 0, the fall
+included. If the later rise expected then is the part `share` of the fall, so that the rest cannot be foreseen, then whatever rule picks the
+events from what is known, their average rise is that part of their average fall (the line of Figure 2). Buying them pays after costs on average
+exactly when the average fall is larger than the cost divided by the part. Correlated normal moves with mean zero are an example. -/
+theorem pays_iff_the_average_fall_is_large {known : MeasurableSpace Ω} (earlier : known ≤ everything) {fall later : Ω → ℝ} {share cost : ℝ}
+    (hl : Integrable later P) (linear : P[later | known] =ᵐ[P] fun ω => share * fall ω) (some_pressure : 0 < share)
+    {filter : Set Ω} (seen : MeasurableSet[known] filter) (happens : P filter ≠ 0) :
+    ⨍ ω in filter, later ω ∂P = share * ⨍ ω in filter, fall ω ∂P ∧
+      (0 < ⨍ ω in filter, (later ω - cost) ∂P ↔ cost / share < ⨍ ω in filter, fall ω ∂P) := by
+  have finite : P filter ≠ ⊤ := measure_ne_top P filter
+  have total : ∫ ω in filter, later ω ∂P = share * ∫ ω in filter, fall ω ∂P := by
+    rw [← setIntegral_condExp earlier hl seen, ← integral_const_mul]
+    exact integral_congr_ae (ae_restrict_of_ae linear)
+  have line : ⨍ ω in filter, later ω ∂P = share * ⨍ ω in filter, fall ω ∂P := by
+    rw [setAverage_eq, setAverage_eq, total, smul_eq_mul, smul_eq_mul]; ring
+  have positive : 0 < P.real filter := ENNReal.toReal_pos happens finite
+  have left : ⨍ ω in filter, (later ω - cost) ∂P = ⨍ ω in filter, later ω ∂P - cost := by
+    rw [setAverage_eq, setAverage_eq, integral_sub hl.integrableOn (integrable_const cost), setIntegral_const, smul_eq_mul, smul_eq_mul, smul_eq_mul]
+    field_simp
+  exact ⟨line, by rw [left, line, div_lt_iff₀' some_pressure, sub_pos]⟩
+
+end Filter
 
 end IntradayCrash
