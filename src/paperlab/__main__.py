@@ -1,0 +1,57 @@
+"""
+python -m paperlab run STUDY...       estimate what the study may see now
+python -m paperlab finalize STUDY...  open the later data; the design must be on the remote branch
+python -m paperlab report [--check]   rewrite the generated tables; --check fails if one was old
+python -m paperlab proofs [--write]   build the Lean proofs and list their axioms; --write updates lakefile.toml
+"""
+
+import argparse
+import sys
+from typing import Any, Dict
+
+from paperlab import proofs, report
+from paperlab.study import ROOT, Study
+
+
+def show(study: Study, results: Dict[str, Any]) -> None:
+    print(f"{study.slug}: {'sealed' if results['sealed'] else 'open'}, verdict {results['verdict']}")
+    for name, effect in results["effects"].items():
+        published = study.effects[name].get("published")
+        print(f"  {name} [{study.effects[name]['unit']}] published {report.number(published)}")
+        for window, test in effect["windows"].items():
+            net = f"   after costs {report.with_t(test['net'])}" if test["net"] else ""
+            print(f"    {window:18} {test['from']} to {test['to']}  {report.with_t(test):>16}  n={test['n']}{net}")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(prog="paperlab", description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("command", choices=["run", "finalize", "report", "proofs"])
+    parser.add_argument("studies", nargs="*")
+    parser.add_argument("--check", action="store_true")
+    parser.add_argument("--write", action="store_true")
+    options = parser.parse_args()
+    if options.command == "report":
+        changed = report.write_all()
+        print("\n".join(changed) if changed else "every table is current")
+        return int(options.check and bool(changed))
+    if options.command == "proofs":
+        found = report.studies()
+        if options.write:
+            (ROOT / "lakefile.toml").write_text(proofs.lakefile(found))
+        wrong = proofs.problems(found)
+        print("\n".join(wrong) if wrong else f"{len(proofs.proofs(found))} studies: every theorem is proved")
+        return int(bool(wrong))
+    for name in options.studies:
+        study = Study(name)
+        results = study.finalize() if options.command == "finalize" else study.run()
+        from paperlab import figures  # drawing needs matplotlib, the statistics do not
+
+        main_effect = next(e for e in study.last_effects if e.id == study.main)
+        figures.draw(study, main_effect, study.path / "results" / "effect.svg")
+        show(study, results)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
