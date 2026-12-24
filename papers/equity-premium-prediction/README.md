@@ -4,7 +4,12 @@ Welch and Goyal (2008), [A Comprehensive Look at The Empirical Performance of Eq
 *Review of Financial Studies* 21(4), 1455–1508. We used the journal version, on [Amit Goyal's page](https://sites.google.com/view/agoyal145)
 with the data; the [first](https://doi.org/10.3386/w10483) is of May 2004. Welch wrote an [R script](https://www.ivo-welch.org/professional/goyal-welch/).
 
-> **Resumo.** TODO after opening
+> **Resumo.** Dividendos, lucros, juros e outros indicadores famosos prometiam prever quanto a bolsa renderia acima do juro de
+> curto prazo, mas o artigo mostra que eles erram um pouco mais do que quem espera sempre a média do passado. Refizemos a conta:
+> 0,22 ponto de erro a mais por ano (0,23 no artigo), pouco demais para ter certeza. De 2006 a 2025 eles voltaram a errar mais
+> (0,31), mas vinte previsões anuais não bastam para um veredito. Lucro não foi demonstrado: o melhor sinal do artigo passou de um
+> ganho de 0,14% para uma perda de 0,05% ao mês, também incerta. Quem paga é quem sai da bolsa porque ela parece cara: deixou de
+> ganhar 0,51% ao mês, que ficou com quem manteve as ações. Descontado o risco menor que correu, a perda já não é clara.
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
@@ -35,22 +40,24 @@ Data: 3 public files, addresses and hashes in `results/results.json`. The design
 
 ## The claim
 
-The equity premium is what stocks earn above Treasury bills. Many papers say that it can be forecast from dividends or earnings
-relative to prices, from interest rates, or from the shares that companies issue. Welch and Goyal fit a line through all earlier
-years, use it to forecast the next one, and compare the miss with that of the average premium so far. Twelve of 17 models do not
-even fit the past significantly, nearly all miss by more than the past average, and after 1975 none does better. The authors
-conclude that the relations were unstable. In the same issue Campbell and Thompson ([2008](https://doi.org/10.1093/rfs/hhm055))
-answer that a small gain is left once senseless forecasts, such as a negative premium, are ruled out. The paper tests that too.
+The equity premium is what stocks earn above Treasury bills. Many papers forecast it from dividends or earnings relative to
+prices, from interest rates, or from share issues. Welch and Goyal fit a line through all earlier years, forecast the next one,
+and compare the miss with that of the past average. Of the 17 models that we repeat, twelve do not even fit the past significantly
+and most miss by more than the past average; after 1975 none does better. The authors call most models unstable or even spurious.
+Campbell and Thompson ([2008](https://doi.org/10.1093/rfs/hhm055)) find a small gain once negative premiums and other senseless
+forecasts are ruled out.
 
 ## Reproduction
 
 With the workbook behind the paper our code comes within 0.02 of all 65 printed fits, errors and timing gains we compared, and
 gives the same stars for significance ([`agreement.csv`](results/agreement.csv), [`predictors.csv`](results/predictors.csv)). All
-other numbers use today's workbook, with a few revised series: the fit of investment to capital rose from 6.6% to 8.7%.
+other numbers use today's workbook, in which a few series were revised. The regression on "all" predictors gives the printed
+numbers only without the dividend yield, almost a copy of the dividend-price ratio.
 
-The verdict is only *partly* because our main number, though of the printed size, cannot be told apart from zero. The paper gives
-no test of it either: it shows that the predictors do not help, not that they surely hurt. The strong evidence is the pattern over
-time: two thirds of the predictors helped for a generation after the war, none in the next.
+The verdict is only *partly* because our main number, though of the printed size, cannot be told from zero. The paper shows that
+predictors do not help, not that they hurt. The table shows more: two thirds of them were ahead from 1946 to 1975, though not
+clearly on average, and none from 1976 to 2005, when their extra error is just clear. But the authors chose 1975 after seeing the
+data.
 
 <!-- table periods -->
 | Years | Error of the past average | Dividend-price ratio | t of the ratio | Average predictor | t of the average predictor | Beat the past average |
@@ -62,54 +69,81 @@ time: two thirds of the predictors helped for a generation after the war, none i
 <!-- /table -->
 
 *Extra error: the typical miss (root mean squared error) of the model minus that of the past average, in points of return per
-year. A predictor counts if it has forecasts for nine tenths of the years. With 30 forecasts only a t beyond 3.2 is clear.*
-
-Two details differ from the text of the paper. The regression on "all" predictors gives the printed numbers only without the
-dividend yield, almost a copy of the dividend-price ratio. Table 3 uses data to 2005, not to 2004 as its note says. Welch's later
-script takes the ratio, not its logarithm; with his definitions our forecasts equal his in every year.
+year. Predictors with forecasts for nine tenths of the years. With 30 forecasts only a t beyond 3.2 is clear, with 20 beyond 4.3.
+The past average shown is the one compared with the dividend-price ratio.*
 
 ## After the sample
 
-TODO after opening. Known beforehand: 20 yearly forecasts are fewer than the 24 this repository asks for, so the main verdict will
-be *too few data* whatever happens. The interval and the monthly timers have to speak.
+The effect here is a failure, and we see no sign that it faded. In a typical year from 2006 to 2025 the average predictor missed
+by 17.8 points and the past average by 17.5. The interval of the difference runs from −0.39 to 1.01, so a small advantage of the
+predictors is possible too. Twenty yearly forecasts are fewer than the 24 this repository asks for: *too few data*. With four more
+it would be *nothing to follow*, because the extra error was not clear in the sample either. An extra error like that of the
+sample would stand out with a probability of only 13%, so "142% left" does not show that the failure grew.
+
+Five of 16 predictors beat the past average: investment to capital, stock variance, the bill rate, the long-term yield and
+inflation. The best has p = 0.02, but 0.39 once we allow for sixteen tries, and its data are revised for years. Prices relative to
+dividends, earnings or book value were the worst of four kinds, but not clearly bad: 0.90 points of extra error (t = 1.7,
+[`kinds.csv`](results/kinds.csv)).
 
 ## Can it be traded?
 
-TODO after opening
+A profit is not shown. The reason is the size of the effect, not its cost; twenty years are also too few to rule out a small gain.
+The term spread, long minus short interest rates, was the best of 18 timers in the paper: 0.14% per month. After 2005 it lost
+0.054% (interval −0.24% to 0.13%), and 0.059% after costs. We charge 0.19% of what is traded, half of a round trip in large stocks
+according to Keim and Madhavan (1997), as quoted on p. 1491. The average of our 14 timers gained 0.007% before costs and lost
+0.003% after them ([`timers.csv`](results/timers.csv)). Nine were ahead of the patient investor below, none clearly. All hold only
+the S&P 500 and Treasury bills.
 
 ## Who pays
 
 **In the authors' view** the loser is the market timer who trusts the fit of the past. "By assuming that the equity premium was
 'like it always has been,' an investor would have done just as well" (p. 1504). They do not say who gains.
 
-**In the data** we compare two investors of Table 3. Both hold more stocks, up to 150% of their money, when they expect a higher
-premium. The *timer* believes the dividend-price ratio, the *patient investor* always expects the past average. From 1947 to 2005
-the timer held 53% in stocks and the patient investor 125%. The timer gave up 0.39% of his money per month to whoever held
-those stocks, got 0.08% back when he held more, and his lower risk was worth 0.21%: a loss of 0.10%. TODO after opening
+**In the data** we compare two investors of Table 3, who hold more stocks, up to 150% of their money, when they expect more. The
+*timer* believes the dividend-price ratio, the *patient investor* always expects the past average. From 1947 to 2005 the timer
+held 53% in stocks and the patient investor 125%. The timer gave up 0.39% of his money per month to whoever held those stocks, got
+0.08% back when he held more, and his lower risk was worth 0.21%: a loss of 0.10%. Since 2006 he held 46% against 116%, and gave
+up 0.51% per month (interval 0.08% to 0.93%). His lower risk was worth 0.28%, so the net loss of 0.22% is not clear. The clear
+part only says that stocks rose while he held few of them, not that he chose worse months than chance would.
 
-**Why they accept it.** For a generation it paid, and failure is hard to see: the average predictor misses by 16.1 points in a
-typical year, the past average by 15.9. Of 237 newsletters that advised how much to hold in stocks, few beat a fixed mix of the
-same risk ([Graham and Harvey, 1996](https://doi.org/10.1016/0304-405X%2896%2900878-1)).
+**Who they are.** Funds that shift between stocks and bonds are the nearest real case: 28 of 142 earned more than a fixed mix in
+the 18 months to June 2013 (Morningstar, reported by [CBS
+News](https://www.cbsnews.com/news/do-tactical-allocation-funds-add-value)). Surveyed investors are most optimistic after prices
+have risen, when such models expect little (Greenwood and Shleifer, [2014](https://doi.org/10.1093/rfs/hht082)). *So the timer
+probably sells to optimists who follow the trend (hypothesis).*
 
-**What changed.** TODO after opening
+**Why they accept it** *(hypothesis).* The signals seemed to work for a generation, and failure is hard to see: the average
+predictor misses by 16.1 points in a typical year of the sample, the past average by 15.9. The habit is old: of 237 newsletters
+that told readers when to hold stocks from 1980 to 1992, few earned more than a fixed mix of the same risk ([Graham and Harvey,
+1996](https://doi.org/10.1016/0304-405X%2896%2900878-1)).
+
+**What changed.** The failure is older than the paper: none of 16 predictors beat the past average from 1976 to 2005. So its
+publication in 2008 did not start it. Costs do not explain it either, since a forecast error contains none. Our numbers cannot
+separate the other sources: luck in the original searches, investors who learned from earlier papers, risks or an economy that
+changed. Other papers offer evidence for the last. From 1983 US companies were freer to buy back shares and did so instead of
+raising dividends (Grullon and Michaely, [2002](https://doi.org/10.1111/1540-6261.00474)). Price ratios moved to new average
+levels, which explains their poor forecasts (Lettau and Van Nieuwerburgh, [2008](https://doi.org/10.1093/rfs/hhm074)). From 1989
+to 2017, 40% of the growth of US share values came from income that moved to shareholders, mostly from wages (Greenwald, Lettau
+and Ludvigson, [2025](https://doi.org/10.1086/734089)). *Old ratios may have read this as overpricing (hypothesis).*
 
 ## What Lean proves
 
 [`EquityPremium.lean`](EquityPremium.lean) computes, for any number of years, how much better than the past average a fitted line
 is expected to forecast: the squared distance of the predictor from its average, times the squared true slope less the sampling
 variance of the fitted slope. So a real relation can still lose. The paper's diagnosis (p. 1464) follows: with a stable relation
-more years can only help the line, so a model that is expected to win early and to lose late has changed. It does not show that a
-relation changed in the US market. It takes the path of the predictor as given, although a surprise moves prices and price ratios
-together (Stambaugh, [1999](https://doi.org/10.1016/S0304-405X%2899%2900041-0)).
+more years never turn an expected winner into an expected loser, so a model that is expected to win early and to lose late has
+changed. It does not show that this happened in the market. It assumes surprises of constant size, unrelated from year to year,
+and takes the path of the predictor as given, although a surprise moves prices and ratios together (Stambaugh,
+[1999](https://doi.org/10.1016/S0304-405X%2899%2900041-0)).
 
 ## Deviations and limits
 
-- **The main number is our average of 16 printed ones;** the paper prints none, but its claim is about all.
-- **The t-statistics are ours,** a rough guide for nested forecasts like these; the p-values in `predictors.csv` allow for that.
-- **Left out:** *cay*, whose past every update rewrites; model selection; five-year forecasts; and four rows of
-  Table 3: three lack usable monthly data, and the ten-year average of earnings could not be matched.
-- **The data flatter the predictors a little,** as in the paper: December earnings are published in spring, and investment is
-  revised for years. The timer borrows at the bill rate. The term spread is the best of 18 timers, chosen after the fact.
+- **The main number is our average of 16 printed ones.** The t-statistics are ours, a rough guide for nested forecasts like these;
+  the p-values in `predictors.csv` allow for that.
+- **Left out:** *cay* (consumption against wealth), which every update rewrites; model selection; five-year forecasts; part of Table 3.
+- **The data flatter the predictors slightly,** as in the paper: earnings come out in spring, timers borrow at the bill rate.
 - **What was known when the design was written.** The [authors' update](https://doi.org/10.1093/rfs/hhae044) to 2021 says that
-  only a few predictors still work, and [Welch's page](https://www.ivo-welch.org/research/) that stocks beat bills by 9.5 points a year
-  from 2006 to 2025. We checked which later columns are filled, not what they say.
+  only a few predictors still work, and [Welch's page](https://www.ivo-welch.org/research/) that stocks beat bills by 9.5 points a
+  year from 2006 to 2025. We checked which later columns are filled, not what they say.
+- **What could overturn this:** more years, or a better use of the predictors. We average the errors of 16 forecasters; Rapach,
+  Strauss and Zhou ([2010](https://doi.org/10.1093/rfs/hhp063)) average their forecasts and report a gain (not tested here).
