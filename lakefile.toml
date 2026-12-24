@@ -1,7 +1,7 @@
 # Written by `python -m paperlab proofs --write` from the [proof] tables of the studies.
 name = "papers"
 version = "0.1.0"
-defaultTargets = ["Common", "BettingAgainstBeta", "BitcoinMomentum", "CurrencyCarry", "EquityPremium", "Har", "MarketMaking", "Momentum", "NaiveDiversification", "OrderFlowImbalance", "PublicationDecay", "ShortTermReversal", "ValueAndSize"]
+defaultTargets = ["Common", "BettingAgainstBeta", "BettingAgainstBetaOutcome", "BitcoinMomentum", "BitcoinMomentumOutcome", "CurrencyCarry", "CurrencyCarryOutcome", "EquityPremium", "EquityPremiumOutcome", "Har", "HarOutcome", "MarketMaking", "MarketMakingOutcome", "Momentum", "MomentumOutcome", "NaiveDiversification", "NaiveDiversificationOutcome", "OrderFlowImbalance", "PublicationDecay", "PublicationDecayOutcome", "ShortTermReversal", "ShortTermReversalOutcome", "ValueAndSize", "ValueAndSizeOutcome"]
 
 [[require]]
 name = "mathlib"
@@ -17,7 +17,15 @@ name = "BettingAgainstBeta"
 srcDir = "papers/betting-against-beta"
 
 [[lean_lib]]
+name = "BettingAgainstBetaOutcome"
+srcDir = "papers/betting-against-beta"
+
+[[lean_lib]]
 name = "BitcoinMomentum"
+srcDir = "papers/bitcoin-momentum"
+
+[[lean_lib]]
+name = "BitcoinMomentumOutcome"
 srcDir = "papers/bitcoin-momentum"
 
 [[lean_lib]]
@@ -25,7 +33,15 @@ name = "CurrencyCarry"
 srcDir = "papers/currency-carry"
 
 [[lean_lib]]
+name = "CurrencyCarryOutcome"
+srcDir = "papers/currency-carry"
+
+[[lean_lib]]
 name = "EquityPremium"
+srcDir = "papers/equity-premium-prediction"
+
+[[lean_lib]]
+name = "EquityPremiumOutcome"
 srcDir = "papers/equity-premium-prediction"
 
 [[lean_lib]]
@@ -33,7 +49,15 @@ name = "Har"
 srcDir = "papers/har-volatility"
 
 [[lean_lib]]
+name = "HarOutcome"
+srcDir = "papers/har-volatility"
+
+[[lean_lib]]
 name = "MarketMaking"
+srcDir = "papers/market-making"
+
+[[lean_lib]]
+name = "MarketMakingOutcome"
 srcDir = "papers/market-making"
 
 [[lean_lib]]
@@ -41,7 +65,15 @@ name = "Momentum"
 srcDir = "papers/momentum"
 
 [[lean_lib]]
+name = "MomentumOutcome"
+srcDir = "papers/momentum"
+
+[[lean_lib]]
 name = "NaiveDiversification"
+srcDir = "papers/naive-diversification"
+
+[[lean_lib]]
+name = "NaiveDiversificationOutcome"
 srcDir = "papers/naive-diversification"
 
 [[lean_lib]]
@@ -53,9 +85,21 @@ name = "PublicationDecay"
 srcDir = "papers/publication-decay"
 
 [[lean_lib]]
+name = "PublicationDecayOutcome"
+srcDir = "papers/publication-decay"
+
+[[lean_lib]]
 name = "ShortTermReversal"
 srcDir = "papers/short-term-reversal"
 
 [[lean_lib]]
+name = "ShortTermReversalOutcome"
+srcDir = "papers/short-term-reversal"
+
+[[lean_lib]]
 name = "ValueAndSize"
+srcDir = "papers/value-and-size"
+
+[[lean_lib]]
+name = "ValueAndSizeOutcome"
 srcDir = "papers/value-and-size"
