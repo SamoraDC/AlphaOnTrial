@@ -3,10 +3,11 @@ Regressions on a table of months by assets with fixed effects.
 
 Errors follow the idea of Driscoll and Kraay (1998): the products of regressors and residuals
 are summed inside each month, so assets may move together, and the long-run variance of the
-monthly sums is the one of ``stats``.
+monthly sums is the one of ``stats``. Months in which a regressor is not zero, such as the later
+years of a dummy, get a variance of their own.
 """
 
-from typing import List, Sequence
+from typing import List, NamedTuple, Sequence
 
 import numpy as np
 
@@ -46,18 +47,20 @@ def fixed_effects(y: np.ndarray, regressors: Sequence[np.ndarray], months: bool 
     residual = target - sum(b * column for b, column in zip(beta, z))
     kept = use.any(axis=1)  # months without data carry no information
     scores = np.stack([(column * residual).sum(axis=1)[kept] for column in z], axis=1)
-    covariance = bread @ (stats.long_run_covariance(scores) * len(scores)) @ bread
-    return Fit(beta, covariance, int(use.sum()), stats.cosine_terms(len(scores)))
+    active = np.stack([((column != 0) & use).any(axis=1)[kept] for column in regressors], axis=1)
+    return Fit(beta, scores @ bread, active, int(use.sum()))
 
 
-class Fit:
-    def __init__(self, beta: np.ndarray, covariance: np.ndarray, n: int, freedom: float):
-        self.beta, self.covariance, self.n, self.freedom = beta, covariance, n, freedom
+class Fit(NamedTuple):
+    beta: np.ndarray
+    influence: np.ndarray  # of each month (row) on each coefficient
+    active: np.ndarray  # months in which each regressor is not zero for some asset
+    n: int
 
     def combination(self, weights: Sequence[float]) -> Test:
         """A weighted sum of the coefficients."""
         w = np.asarray(weights, dtype=float)
-        return stats.make_test(w @ self.beta, float(np.sqrt(w @ self.covariance @ w)), self.n, self.freedom)
+        return stats.influence_test(w @ self.beta, self.influence @ w, self.active[:, w != 0].any(axis=1), self.n)
 
     @property
     def tests(self) -> List[Test]:
