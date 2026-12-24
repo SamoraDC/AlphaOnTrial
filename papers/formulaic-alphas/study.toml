@@ -1,0 +1,94 @@
+# Written before any day after 2020-12-31 was used in this study. What was known by then is in README.md, "Deviations and limits".
+
+[paper]
+title = "101 Formulaic Alphas"
+short = "The 101 formulas"
+authors = ["Zura Kakushadze"]
+year = 2016
+journal = "Wilmott"
+journal_short = "Wilmott"
+reference = "2016(84), 72-80"
+doi = "10.1002/wilm.10525"
+published = "2016-01"
+sample = ["2010-01", "2013-12"]
+topic = "Statistical arbitrage"
+
+# The stocks and days of the paper belong to WorldQuant. The futures of Binance begin in 2019, our candles in 2020: every day used
+# here comes after the formulas were in print. 2020 was used to write the code, the days since 2021 are the test.
+[windows]
+development = ["2020-01-01", "2020-12-31"]
+
+[data]
+sources = [
+  "Binance public archive: five-minute candles and funding of all 935 USDT futures listed since 2020, delisted ones included",
+  "The article on arXiv, from which the program reads the formulas",
+]
+fidelity = "transfer"
+note = "US stocks, 2010 to 2013, returns of WorldQuant that are not public; here all futures of coins that anybody can trade"
+
+# Known each midnight: the 50 contracts with the largest traded value of the last 30 days, at least 60 days old.
+[universe]
+top = 50
+days = 30
+age = 60
+
+# Fee by date from catalogue/fees.csv, plus one price step, plus one basis point, on everything bought or sold.
+[costs]
+client = "regular"
+extra_bp = 1.0
+
+# The ten formulas with the highest average after costs over the past year, chosen anew each month.
+[picked]
+number = 10
+past = 365
+
+# Table 1: median and mean of the 101 formulas.
+[published]
+sharpe = [2.224, 2.265]
+turnover = [0.4752, 0.5456]
+holding_days = [2.104, 2.391]
+correlation = [14.31, 15.86]
+
+[figure]
+block_years = 0.25
+
+[[effect]]
+id = "sharpe"
+label = "Average Sharpe ratio of the formulas"
+unit = "a year"
+published = 2.265
+where = "Table 1, mean"
+main = true
+
+[[effect]]
+id = "mix"
+label = "All formulas in equal parts"
+unit = "% per year"
+tradable = true
+
+[[effect]]
+id = "picked"
+label = "The ten best of the past year, chosen anew each month"
+unit = "% per year"
+
+[[effect]]
+id = "correlation"
+label = "Average correlation of two formulas"
+unit = "%"
+published = 15.86
+where = "Table 1, mean; abstract"
+
+[[effect]]
+id = "fade"
+label = "Change of the average Sharpe ratio from one year to the next"
+unit = "per year"
+
+[proof]
+module = "FormulaicAlphas"
+theorems = ["FormulaicAlphas.sharpe_of_mix", "FormulaicAlphas.correlation_sets_the_ceiling", "FormulaicAlphas.the_mix_trades_less", "FormulaicAlphas.pays_iff"]
+says = [
+  "Formulas that are alike and have the correlation ρ with each other have together the Sharpe ratio of one of them times the root of n / (1 + (n − 1) ρ).",
+  "However many formulas are added, the mix never passes the ratio of one divided by the root of the correlation.",
+  "The mix never trades more than its formulas do on average, since a purchase of one is set off against a sale of another.",
+  "A portfolio earns money after costs exactly when what it earns per dollar traded exceeds the cost of trading a dollar.",
+]
