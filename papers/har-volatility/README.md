@@ -9,23 +9,27 @@ Corsi (2009), [A Simple Approximate Long-Memory Model of Realized Volatility](ht
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
 | --- | --- | --- |
-| **reproduced** | **sealed** | **sealed** |
+| **reproduced** | **holds** | **not a strategy** |
 
-| Estimate (t) | Published | Ours, in sample |
-| --- | ---: | ---: |
-|  | 1990-01 to 2007-07 | 2000-01 to 2007-07 |
-| **Variation of tomorrow's volatility explained, S&P 500**, % | 69.6 | 68.1 (9.7)\* |
-| Error saved by the weekly and monthly averages two weeks ahead, S&P 500, % of the AR(1) error | 39.3 | 38.0 (2.8) |
-| The same saving, Treasury bond futures, % of the AR(1) error | 24.2 |  |
-| The same saving, Swiss franc against the dollar, % of the AR(1) error | 36.6 |  |
-| Weight of the weekly average in tomorrow's volatility, S&P 500, points per point (data 1996-02 to 2007-07) | 0.34 (7.3)\* | 0.29 (4.4)\* |
-| Weight of the monthly average in tomorrow's volatility, S&P 500, points per point (data 1996-02 to 2007-07) | 0.22 (6.5)\* | 0.26 (5.8)\* |
+| Estimate (t) | Published | Ours, in sample | After the sample | Sample end to publication | After publication |
+| --- | ---: | ---: | ---: | ---: | ---: |
+|  | 1990-01 to 2007-07 | 2000-01 to 2007-07 | 2007-08 to 2026-10 | 2007-08 to 2009-03 | 2009-04 to 2026-10 |
+| **Variation of tomorrow's volatility explained, S&P 500**, % | 69.6 | 68.1 (9.7)\* | 72.7 (14.9)\* | 71.4 (22.7)\* | 65.9 (10.4)\* |
+| Error saved by the weekly and monthly averages two weeks ahead, S&P 500, % of the AR(1) error | 39.3 | 38.0 (2.8) | 20.4 (2.9)\* | 26.7 (9.5) | 18.7 (2.0) |
+| The same saving, Treasury bond futures, % of the AR(1) error (data 2015-11 to 2023-05) | 24.2 |  | 12.5 (1.1) |  | 12.5 (1.1) |
+| The same saving, Swiss franc against the dollar, % of the AR(1) error (data 2012-11 to 2023-05) | 36.6 |  | 30.6 (3.4)\* |  | 30.6 (3.4)\* |
+| Weight of the weekly average in tomorrow's volatility, S&P 500, points per point (data 1996-02 to 2026-10) | 0.34 (7.3)\* | 0.29 (4.4)\* | 0.34 (4.6)\* | 0.44 (2.5)\* | 0.31 (3.7)\* |
+| Weight of the monthly average in tomorrow's volatility, S&P 500, points per point (data 1996-02 to 2026-10) | 0.22 (6.5)\* | 0.26 (5.8)\* | 0.092 (1.8) | 0.074 (0.7) | 0.072 (1.2) |
 
 \* the 95% interval excludes “no effect”.
 
+- Left after the sample: **107%** of the effect in the sample (95% interval 80% to 149%). The drop is −4.63 (t = −0.54, p = 0.70).
+- Half-life, if it decayed exponentially from the end of the sample: none, the estimate did not fall (95% interval 28.1 to never).
+- What these data can show: an unchanged effect would come out above zero with probability 100%; the smallest effect found with 80% is 15.9. The loss of half of it would show as a drop with probability 97%, and as *decayed* less often, since it must also stay above zero.
+
 ![Variation of tomorrow's volatility explained, S&P 500 over time](results/effect.svg)
 
-Data: 5 public files, addresses and hashes in `results/results.json`. The later data are still sealed.
+Data: 5 public files, addresses and hashes in `results/results.json`. The design was public in commit `88469ce` before the later data were opened on 2026-12-24.
 <!-- /results -->
 
 ## The claim
@@ -43,12 +47,12 @@ volatility from five-minute returns by the [Risk Lab](https://dachxiu.chicagoboo
 A model needs 1,000 days before its first forecast. We find 68.1% explained against 69.6%, and 38.0% of the error saved against 39.3%.
 
 <!-- table horizons -->
-| Forecast | Explained %, paper | Explained %, ours | Saved %, paper | Saved %, ours | ARFIMA (HAR = 100), paper | ARFIMA (HAR = 100), ours |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Tomorrow | 69.6 | 68.1 | 7.27 | 11.9 | 112 | 100 |
-| Days 5 to 10 | 69.8 | 69.3 | 37.0 | 41.7 | 107 | 93.9 |
-| Days 10 to 20 | 62.7 | 62.9 | 39.3 | 38.0 | 102 | 94.4 |
-| Days 1 to 10 |  | 77.4 |  | 42.3 |  | 93.9 |
+| Forecast | Explained %, paper | Explained %, ours | Explained %, later | Saved %, paper | Saved %, ours | Saved %, later | ARFIMA (HAR = 100), paper | ARFIMA (HAR = 100), ours | ARFIMA (HAR = 100), later |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Tomorrow | 69.6 | 68.1 | 72.7 | 7.27 | 11.9 | 5.87 | 112 | 100 | 103 |
+| Days 5 to 10 | 69.8 | 69.3 | 52.0 | 37.0 | 41.7 | 20.6 | 107 | 93.9 | 101 |
+| Days 10 to 20 | 62.7 | 62.9 | 35.7 | 39.3 | 38.0 | 20.4 | 102 | 94.4 | 99.1 |
+| Days 1 to 10 |  | 77.4 | 65.6 |  | 42.3 | 21.1 |  | 93.9 | 102 |
 <!-- /table -->
 
 *Explained: share of the variation that HAR forecasts (R2). Saved: how much smaller its average error is than the AR(1)'s. ARFIMA: its
