@@ -145,4 +145,5 @@ note = "Leaning against the inventory cuts risk by more than half on real bitcoi
 who_pays = "In the model, traders in a hurry; on Binance, the slow dealer himself, whose quotes are filled mostly when the price is running through them."
 kind = "market making"
 horizon = "3 minutes"
+fades = "the cut in risk held, the profit became a loss"
 why = "Leaning against the inventory cuts the risk as promised, but real prices keep moving against a filled quote by more than the half-spread it earned."
