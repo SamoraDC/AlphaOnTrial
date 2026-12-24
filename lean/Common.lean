@@ -3,7 +3,9 @@ module
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.MeasureTheory.Integral.Prod
 public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Probability.Moments.Variance
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Positivity
 
@@ -18,11 +20,14 @@ public import Mathlib.Tactic.Positivity
   filled ones earn less than all of them. A test that fills every order is too good.
 * `equilibrium`, `gap_left`, `competition_leaves_the_cost`: traders who compete for the same gap close it down to
   their cost and no further. An effect can stay visible before costs and pay nothing after them.
+* `variance_of_average`, `observations_needed`: how many years it takes to tell an effect from luck.
+* `no_exit_pays`, `fast_enough_iff`, `speed_does_not_help`: when no moment of closing a trade covers its cost, how
+  fast a trader must be before a signal is used up, and when no speed helps.
 -/
 
 @[expose] public section
 
-open MeasureTheory
+open MeasureTheory ProbabilityTheory
 
 namespace Common
 
@@ -189,5 +194,71 @@ theorem competition_leaves_the_cost (gap cost impact : ℝ) (positive : 0 < impa
       (Filter.tendsto_atTop_add_const_right _ (1 : ℝ) tendsto_natCast_atTop_atTop))
 
 end Crowding
+
+section Evidence
+
+/-- The average of `n` observations that are not correlated with each other has the variance of one of them divided by `n`. -/
+theorem variance_of_average {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P] {n : ℕ}
+    (some_data : 0 < n) {x : Fin n → Ω → ℝ} {σ : ℝ} (square : ∀ i, MemLp (x i) 2 P) (same : ∀ i, Var[x i; P] = σ ^ 2)
+    (unrelated : ∀ i j, i ≠ j → cov[x i, x j; P] = 0) :
+    Var[fun ω => (∑ i, x i ω) / n; P] = σ ^ 2 / n := by
+  have total : Var[∑ i, x i; P] = n * σ ^ 2 := by
+    rw [variance_sum square]
+    calc ∑ i, ∑ j, cov[x i, x j; P] = ∑ i : Fin n, σ ^ 2 := by
+          refine Finset.sum_congr rfl fun i _ => ?_
+          rw [Finset.sum_eq_single_of_mem i (Finset.mem_univ i) fun j _ h => unrelated i j h.symm,
+            covariance_self (square i).aemeasurable, same i]
+      _ = n * σ ^ 2 := by simp
+  have shape : (fun ω => (∑ i, x i ω) / n) = fun ω => (n : ℝ)⁻¹ * (∑ i, x i) ω := by
+    funext ω; simp [div_eq_inv_mul]
+  have positive : (n : ℝ) ≠ 0 := by positivity
+  rw [shape, variance_const_mul, total]
+  field_simp
+
+/-- The t-value to expect from `n` observations (months, years) of an effect with this mean, when one observation has the
+standard deviation `σ`: the mean divided by the standard deviation of the average. -/
+noncomputable def expectedT (mean σ n : ℝ) : ℝ := mean / (σ / √n)
+
+/-- If `n` observations of an effect are expected to give the t-value `t`, the same effect gives `z` with
+`n * (z / t) ^ 2` observations and not with fewer. -/
+theorem observations_needed {mean σ n m z : ℝ} (effect : 0 < mean) (noise : 0 < σ) (some_data : 0 < n) (more : 0 ≤ m)
+    (goal : 0 < z) : z ≤ expectedT mean σ m ↔ n * (z / expectedT mean σ n) ^ 2 ≤ m := by
+  have root : 0 < √n := Real.sqrt_pos.2 some_data
+  have left : expectedT mean σ m = mean * √m / σ := by unfold expectedT; field_simp
+  have right : n * (z / expectedT mean σ n) ^ 2 = (z * σ / mean) ^ 2 := by
+    unfold expectedT
+    have : (√n) ^ 2 = n := Real.sq_sqrt some_data.le
+    field_simp
+    exact this.symm
+  rw [left, right, le_div_iff₀ noise, ← div_le_iff₀' effect, Real.le_sqrt (by positivity) more]
+
+end Evidence
+
+section Costs
+
+/-- A trade can be closed after any number of periods. If the gains of its good periods together do not reach the cost of the round
+trip, no moment of closing leaves a profit, whatever comes between the good periods. -/
+theorem no_exit_pays (gain : ℕ → ℝ) {cost : ℝ} {n : ℕ} (small : ∑ j ∈ Finset.range n, max (gain j) 0 ≤ cost) {h : ℕ} (close : h ≤ n) :
+    ∑ j ∈ Finset.range h, gain j - cost ≤ 0 := by
+  have a : ∑ j ∈ Finset.range h, gain j ≤ ∑ j ∈ Finset.range h, max (gain j) 0 := Finset.sum_le_sum fun j _ => le_max_left _ _
+  have b : ∑ j ∈ Finset.range h, max (gain j) 0 ≤ ∑ j ∈ Finset.range n, max (gain j) 0 :=
+    Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono close) fun j _ _ => le_max_right _ _
+  linarith
+
+/-- A signal is worth `total` to a trader without delay and fades like `exp (-delay / life)`. After costs it pays exactly those
+whose delay is shorter than `life * log (total / cost)`. -/
+theorem fast_enough_iff {total cost life delay : ℝ} (worth : 0 < total) (costly : 0 < cost) (lives : 0 < life) :
+    cost < total * Real.exp (-delay / life) ↔ delay < life * Real.log (total / cost) := by
+  rw [← div_lt_iff₀' worth, ← Real.log_lt_iff_lt_exp (by positivity), Real.log_div costly.ne' worth.ne', Real.log_div worth.ne' costly.ne',
+    lt_div_iff₀ lives]
+  constructor <;> intro h <;> linarith
+
+/-- If the signal is worth no more than the cost, no speed helps. -/
+theorem speed_does_not_help {total cost life delay : ℝ} (worth : 0 < total) (small : total ≤ cost) (lives : 0 < life) (late : 0 ≤ delay) :
+    total * Real.exp (-delay / life) ≤ cost := by
+  have : Real.exp (-delay / life) ≤ 1 := Real.exp_le_one_iff.2 (div_nonpos_of_nonpos_of_nonneg (neg_nonpos.2 late) lives.le)
+  nlinarith
+
+end Costs
 
 end Common
