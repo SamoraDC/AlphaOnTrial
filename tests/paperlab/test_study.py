@@ -166,7 +166,7 @@ def test_any_change_after_opening_seals_the_study_again(box, change):
         box.study.finalize()
     box.publish()
     assert len(box.study.finalize()["openings"]) == 2 and not report.stale([box.study])
-    assert "opened 1 time(s) before in an earlier form" in report.study_block(box.study, report.load(box.study))
+    assert "corrected after that, so it is no longer blind; the numbers above come from commit" in report.study_block(box.study, report.load(box.study))
 
 
 def test_prose_and_proofs_do_not_seal(box):
