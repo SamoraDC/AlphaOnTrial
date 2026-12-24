@@ -1,7 +1,7 @@
 Who,Share of value %,Half-spread earned,Price moves against it,Result,t
-"Resting order, any trade",100,1.65496,2.18508,-0.530123,-13.3775
-… hit by a trade with the last imbalance,55.7247,1.7419,2.08941,-0.347509,-27.6926
-… hit by a trade against it,44.2721,1.54121,2.31404,-0.772829,-6.86044
-"Follower of a strong imbalance, one minute",,,,0.457317,10.1231
+"Resting order, any trade",100,2.30873,2.92938,-0.620653,-8.3998
+… hit by a trade with the last imbalance,55.9865,2.42818,3.19929,-0.771114,-4.89147
+… hit by a trade against it,43.9879,2.16254,2.60032,-0.437778,-3.68174
+"Follower of a strong imbalance, one minute",,,,0.407277,4.32462
 Fee of a market order,,,,-5,
 Fee of a resting order,,,,-2,
