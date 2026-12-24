@@ -1,0 +1,17 @@
+# Written by `python -m paperlab proofs --write` from the [proof] tables of the studies.
+name = "papers"
+version = "0.1.0"
+defaultTargets = ["Common", "PublicationDecay"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "Common"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "PublicationDecay"
+srcDir = "papers/publication-decay"
