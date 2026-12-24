@@ -134,3 +134,6 @@ says = [
 [summary]
 note = "Leaning against the inventory cuts risk by more than half on real bitcoin prices too, but the profit of the simulation turns into a loss even before fees."
 who_pays = "In the model, traders in a hurry; on Binance, the slow dealer himself, whose quotes are filled mostly when the price is running through them."
+kind = "market making"
+horizon = "3 minutes"
+why = "Leaning against the inventory cuts the risk as promised, but real prices keep moving against a filled quote by more than the half-spread it earned."
