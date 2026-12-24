@@ -105,3 +105,6 @@ says = [
 [summary]
 note = "Before costs the bet still earns 0.50% a month since 2012, but whether it shrank is open. After costs no profit is shown: the paper's version loses most or all of it, and the version weighted by size is too noisy."
 who_pays = "Investors who want more than the market but may not or will not borrow, so they hold high-beta stocks that pay too little for their risk."
+kind = "low risk"
+horizon = "a month"
+why = "The gain is still there before costs, but it needs borrowed money and much trading in small companies, and in the paper's version that costs as much as it earns."
