@@ -33,7 +33,7 @@ Corsi (2009), [A Simple Approximate Long-Memory Model of Realized Volatility](ht
 
 ![Variation of tomorrow's volatility explained, S&P 500 over time](results/effect.svg)
 
-Data: 5 public files, addresses and hashes in `results/results.json`. The design was public in commit `88469ce` before the later data were opened on 2026-12-24.
+Data: 5 public files, addresses and hashes in `results/results.json`. The design was public in commit `88469ce` before the later data were opened on 2026-12-24. The shared statistics or data readers were corrected after the opening, and all numbers were computed again.
 <!-- /results -->
 
 ## The claim
