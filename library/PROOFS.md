@@ -24,7 +24,7 @@ Lean checks that the statements follow, a reader has to judge whether they say s
   (`fast_enough_iff`). If it is worth no more than the cost, no speed helps (`speed_does_not_help`).
 
 <!-- proofs: written by `python -m paperlab report`, do not edit -->
-**89 theorems** about 19 papers.
+**94 theorems** about 21 papers.
 
 ## Betting against beta
 
@@ -106,8 +106,7 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 
 - Formulas that are alike and have the correlation ρ with each other have together the Sharpe ratio of one of them times the root of n / (1 + (n − 1) ρ). (`sharpe_of_mix`)
 - However many formulas are added, the mix never passes the ratio of one divided by the root of the correlation. (`correlation_sets_the_ceiling`)
-- The mix never trades more than its formulas do on average, since a purchase of one is set off against a sale of another. (`the_mix_trades_less`)
-- A portfolio earns money after costs exactly when what it earns per dollar traded exceeds the cost of trading a dollar. (`pays_iff`)
+- Because purchases of one formula are set off against sales of another, the mix pays after costs whenever its formulas pay on average, also when it is scaled up to use the whole capital. (`the_mix_pays_first`)
 
 **What decided the outcome**: the later data are still sealed.
 
@@ -169,6 +168,16 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 - If the price has no drift and fills are not more likely before a good move than before a bad one, a filled quote earns at most its distance from the market price, less the fee. (`keeps_at_most_the_distance`)
 - Even in the year with the widest quotes that distance was half of what a regular customer pays per trade. (`no_year_pays_the_regular_fee`)
 - Before any fee, a dealer who keeps what symmetric quotes kept needs a rebate of more than three and a half half-spreads per trade. (`lost_before_any_fee`)
+
+## Mechanical arbitrage
+
+**The argument of the paper**, [`MechanicalArbitrage.lean`](../papers/mechanical-arbitrage/MechanicalArbitrage.lean), in the words of [the report](../papers/mechanical-arbitrage/README.md#what-lean-proves):
+
+- Even when everybody sees the news at the same moment, exactly one spread balances the market, and it is above zero: investors pay for the races. (`public_news_costs_a_spread`)
+- Faster technology or more firms change neither the spread nor the prize for being first; all that is spent on speed is paid by investors. (`speed_does_not_shrink_the_prize`)
+- A pair trade that catches the closing of a gap pays exactly when the gap exceeds what the book takes for four orders and four fees. (`gap_pays_iff`)
+
+**What decided the outcome**: the later data are still sealed.
 
 ## Momentum
 
@@ -246,6 +255,16 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 **What decided the outcome**, [`ShortTermReversalOutcome.lean`](../papers/short-term-reversal/ShortTermReversalOutcome.lean), in the words of [the report](../papers/short-term-reversal/README.md#what-lean-proves):
 
 - On whichever day of the month the bet is closed, its gain since 1988 stays below the cost of getting in and out, also at the lower cost since 2001. (`no_day_of_closing_pays`)
+
+## 151 Trading Strategies
+
+**The argument of the paper**, [`TradingStrategies.lean`](../papers/trading-strategies-151/TradingStrategies.lean), in the words of [the report](../papers/trading-strategies-151/README.md#what-lean-proves):
+
+- Betting against the past return earns what the average of all contracts carries over to the next period, less what each contract carries over by itself, less the spread of their average returns. (`three_sources`)
+- If no return says anything about a later one and every contract keeps its own average, betting against the past still loses that spread, and following it earns as much. (`without_memory`)
+- Of a rule and its opposite at most one earns after costs, and both lose exactly when the gain or loss before costs is smaller than the cost. (`rule_and_its_opposite`)
+
+**What decided the outcome**: the later data are still sealed.
 
 ## Value and size
 
