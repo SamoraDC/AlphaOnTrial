@@ -30,8 +30,8 @@ the paper's own sample or on made-up data.
 sample, and a run stops when an effect or a table reaches further. Any change of `study.toml` or of a file of code closes the study
 again, until the new version is pushed and `finalize` runs once more. Only `[summary]`, `[proof]`, Markdown and Lean files may change
 freely. A change after opening is allowed when it fixes an error; the program records it and the report explains it under "Deviations
-and limits". Commit `results/openings.json` right after an opening. A change of `src/paperlab` does not close a study, but all results
-must be computed again with `run`.
+and limits". Commit `results/openings.json` right after an opening. A change of `src/paperlab` does not close a study, but the results of
+all studies that use the changed file must be computed again with `run`.
 
 If the numbers of the sample move when the later data are opened, the report says so in bold: something looked ahead. The reverse is not
 true. The seal is a safety net and no proof: a mean, a quantile or a coefficient taken from a file that you parse yourself, before
@@ -78,7 +78,7 @@ Topics: `Stock selection`, `Market timing and calendar`, `Market microstructure`
 
 ## The code
 
-- Public data only. Use the readers in `paperlab.library` and `paperlab.crypto`, or `paperlab.sources.fetch` for another
+- Public data only. Use the readers in `paperlab.library`, `paperlab.crypto` and `paperlab.books`, or `paperlab.sources.fetch` for another
   address. Everything read goes through `study.visible` at once.
 - No look-ahead: a position may use only what was known when it was taken. Lag the signal, not the return. Beware of
   series that are revised or estimated on the full sample, of prices that are monthly averages, and of assets that
@@ -99,6 +99,27 @@ Topics: `Stock selection`, `Market timing and calendar`, `Market microstructure`
   sealed, so it may only reduce them row by row or day by day. Cut the result with `study.visible`.
 - Random numbers need a fixed seed. Two runs must give the same `results.json`.
 - Do not edit `src/paperlab` for one study.
+
+## Studies on order books
+
+All studies of market microstructure use the same days, contracts, delays and fees, so that their strategies can be compared.
+
+- **Data.** `paperlab.books` has the order books and trades of Bybit in steps of 0.1 second, `paperlab.tapes` the trades of Binance in the
+  same steps. The shared calendar is every 15th day from 2023-01-19 to 2026-12-14 (`arena.CALENDAR`), for eight USDT perpetuals, the
+  inverse Bitcoin contract and, from 2025-05-08, three spot pairs. Contracts were chosen by rules from outside before any result.
+- **Windows.** If the paper's own days are free, they are `in_sample`. Otherwise `development = ["2023-01-19", "2023-06-08"]`, ten shared
+  days for writing the code; the 86 days after them are the test. A second calendar, seven days later (`arena.RESERVE`), is refused by
+  the readers. It is kept for one last test of whatever survives.
+- **The yardstick.** `paperlab.arena` measures every signal in the same way: how far it sees, how fast it is used up, what is left after
+  0.1 to 1 second of delay, after the spread and after fees, and what resting orders earn under three rules for being filled. Read its
+  first page: a delay of zero, a signal made from trades, and two contracts with different phases all have traps.
+- **What every study shows** in `tables(study)`, from `arena.standard`: `horizon` (reach of the signal and half-life within the day), `delay` (what a
+  taker keeps), `calendar` (half-years: does it fade?) and `contracts`. The paper's own numbers come first; these tables follow.
+- **Observations are days**, not trades or seconds: average within a contract and day, then over the contracts, then test the days.
+- **Can it be traded?** The effect with `net` has at least 0.1 second of delay and the fee of a regular client. The best public fee goes
+  into a table. Our data show no queue, so an order that waits gets a range, from the front of the queue to a trade beyond its price. If
+  zero lies inside the range, the answer is that these data cannot decide.
+- The same days serve many studies. A design says which results on them its author already knew.
 
 ## The report
 
