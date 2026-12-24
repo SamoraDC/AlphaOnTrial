@@ -19,11 +19,19 @@ is not to knock papers down. It is to learn what works, where, for how long, and
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | [Currency carry](papers/currency-carry/README.md) | Lustig et al. (2011), RFS | % per year | 5.08 | 5.00 | 0.34 (0.2) | 7% | 0.34 (0.2) | inconclusive |
 
+Who pays:
+
+- **Currency carry**: Most likely those who owe high-rate currencies and pay for foreign money; perhaps also savers who hold low-rate currencies as shelter from crises.
+
 ### Crypto
 
 | Study | Paper | Unit | Published | Ours, in sample | After the sample (t) | Left | After costs (t) | Verdict |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | [Bitcoin momentum](papers/bitcoin-momentum/README.md) | Liu and Tsyvinski (2021), RFS | % next week per 1% this week | 0.19 | 0.19 | 0.12 (2.2)\* | 61% | 4.97 → 3.72 (1.8) | still positive |
+
+Who pays:
+
+- **Bitcoin momentum**: Probably large, early holders who sell into a rise to take their gain and miss the next week's extra gain; this is a hypothesis.
 
 ### Market microstructure
 
@@ -37,11 +45,19 @@ is not to knock papers down. It is to learn what works, where, for how long, and
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | [Forecasting the stock market](papers/equity-premium-prediction/README.md) | Welch and Goyal (2008), RFS | points per year | 0.23 | 0.22 | 0.31 (1.9) | 142% | −0.054 → −0.059 (−0.7) | too few data |
 
+Who pays:
+
+- **Forecasting the stock market**: Investors who leave stocks because a model calls them expensive: they miss the reward for risk, which goes to those who hold on. After counting their lower risk, the loss is not clear.
+
 ### Portfolio choice
 
 | Study | Paper | Unit | Published | Ours, in sample | After the sample (t) | Left | After costs (t) | Verdict |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | [Equal weights against optimised ones](papers/naive-diversification/README.md) | DeMiguel et al. (2009), RFS | monthly Sharpe ratio | 0.053 | 0.053 | 0.026 (0.4) | 49% | 0.0011 → −0.0017 (−0.1) | nothing to follow |
+
+Who pays:
+
+- **Equal weights against optimised ones**: Probably investors who trust their own estimates and trade too much; their costs go to brokers and dealers. The paper names nobody on the other side.
 
 ### Stock selection
 
@@ -54,7 +70,10 @@ is not to knock papers down. It is to learn what works, where, for how long, and
 
 Who pays:
 
+- **Betting against beta**: Investors who want more than the market but may not or will not borrow, so they hold high-beta stocks that pay too little for their risk.
 - **Momentum**: Holders of past losers and people who sell winners early, most likely because they do not want to admit a loss; followers of the rule pay in crashes such as 2009.
+- **Short-term reversal**: Hurried sellers of falling stocks, whose loss no longer shows, and those who own or buy stocks that just rose, whose loss still does.
+- **Value and size**: In the sample, most likely buyers of popular growth stocks, among them fund managers; from 2007 to 2020 those who bet on cheap companies.
 
 ### The effect of publication
 
@@ -71,6 +90,10 @@ Who pays:
 | Study | Paper | Unit | Published | Ours, in sample | After the sample (t) | Left | After costs (t) | Verdict |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | [Volatility from three averages (HAR)](papers/har-volatility/README.md) | Corsi (2009), JFEC | % | 69.6 | 68.1 | 72.7 (14.9)\* | 107% | n/a | holds |
+
+Who pays:
+
+- **Volatility from three averages (HAR)**: Nobody: it forecasts the size of the moves, not their direction, and no trade was tested.
 
 \* the 95% interval excludes “no effect”.
 
