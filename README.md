@@ -11,7 +11,7 @@ is not to knock papers down. It is to learn what works, where, for how long, and
 ## Scoreboard
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
-**12 studies.** Reproduction: reproduced 9, partly 2, not testable 1. After the sample: holds 3, present 1, still positive 2, decayed 1, inconclusive 3, nothing to follow 1, too few data 1. Tradable after costs: not shown 7, no 2, not a strategy 3.
+**13 studies.** Reproduction: reproduced 9, partly 2, not testable 2. After the sample: holds 3, present 1, still positive 2, decayed 1, inconclusive 3, absent 1, nothing to follow 1, too few data 1. Tradable after costs: not shown 7, no 3, not a strategy 3.
 
 ### Bonds, currencies and commodities
 
@@ -64,6 +64,16 @@ Who pays:
 Who pays:
 
 - **Equal weights against optimised ones**: Probably investors who trust their own estimates and trade too much; their costs go to brokers and dealers. The paper names nobody on the other side.
+
+### Statistical arbitrage
+
+| Study | Paper | Unit | Published | Ours, in sample | After the sample (t) | Left | After costs (t) | Verdict |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| [Buying an hour's crash](papers/intraday-crash-reversal/README.md) | Zawadowski et al. (2006), QF | % | 1.93 | other data | −0.13 (−1.7) | – | −0.070 → −0.38 (−5.1)\* | absent |
+
+Who pays:
+
+- **Buying an hour's crash**: Whoever buys the crash at once: he gets no rebound and pays the fees and the spread; that he also lost to the sellers is not shown.
 
 ### Stock selection
 
