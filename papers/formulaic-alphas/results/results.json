@@ -2,7 +2,7 @@
  "slug": "formulaic-alphas",
  "sealed": true,
  "design_sha256": "7c56e4481a9b3f1fdbf40bacc62b589589f59172b99155d3706c0ea171c0ac3a",
- "engine_sha256": "21eb1f3acb30b29b4f392ec914749e6d960bdfd837aaf10a1d4b010783166728",
+ "engine_sha256": "73f3d4b5f96aaacc0748aa61beeacb9df67e1d3ca3f13771e3f44ccb3830dd8e",
  "openings": [],
  "verdict": {
   "reproduction": "not testable"
