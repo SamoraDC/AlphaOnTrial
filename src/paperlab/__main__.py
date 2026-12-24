@@ -19,7 +19,7 @@ from paperlab.study import ROOT, Study
 
 def show(study: Study, results: Dict[str, Any]) -> None:
     print(f"{study.slug}: {'sealed' if results['sealed'] else 'open'}, verdict {results['verdict']}")
-    for line in results.get("moved_when_opened", []):
+    for line in (study.opening or {}).get("moved", []):
         print(f"  MOVED WHEN OPENED: {line}")
     for name, effect in results["effects"].items():
         published = study.effects[name].get("published")
