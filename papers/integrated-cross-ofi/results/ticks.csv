@@ -1,0 +1,4 @@
+Price step,Contracts and days,"Same minute, best price %","Same minute, ten levels %","Next minute, own flow, LASSO %","Next minute, all contracts, LASSO %","Move after a forecast, bp","Book, bp"
+below 1 bp,21,45.2016,47.8713,-10.7268,-13.5693,-0.310034,0.127754
+1 to 5 bp,48,64.0038,78.7212,-11.9597,-14.664,-0.0431229,4.47971
+above 5 bp,11,58.2957,85.2953,-11.5862,-17.3796,0.883579,18.5363
