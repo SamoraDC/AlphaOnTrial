@@ -1,7 +1,10 @@
 [
  {
-  "design_commit": "875fbf2",
-  "design_sha256": "protocol version 3 of the old project (legacy/config/research/protocol.toml)",
-  "opened": "2026-12-23"
+  "inherited": true,
+  "opened": "2026-12-23",
+  "effects": [
+   "reversal"
+  ],
+  "note": "in the old project, under the protocol of commit `875fbf2`"
  }
 ]
