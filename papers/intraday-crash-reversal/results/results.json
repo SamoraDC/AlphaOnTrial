@@ -1,8 +1,8 @@
 {
  "slug": "intraday-crash-reversal",
  "sealed": true,
- "design_sha256": "b3ce0d4349486bfc45a43e5b0d2ec8d64e660a497a15e36c8a0d0bb8867e5830",
- "engine_sha256": "2cc00c09eabecd44c9e8f61650742f34884bb9351d2df99c8e0beea625d27b47",
+ "design_sha256": "7a8d2cc4533ec73bc8e7042a3c4b2e18c3b05b095f60ab253358a5ca0a12ef92",
+ "engine_sha256": "f8dcda93b0e0dd89793b8c78638e1165a2735848f3db797f6caa0d34b2f00926",
  "openings": [],
  "verdict": {
   "reproduction": "not testable"
@@ -24,14 +24,14 @@
      ],
      "clear": false,
      "net": {
-      "estimate": 0.259226,
-      "std_error": 0.241848,
-      "t": 1.07185,
+      "estimate": 0.260647,
+      "std_error": 0.243953,
+      "t": 1.06843,
       "n": 101,
       "freedom": 8.0,
       "interval": [
-       -0.298477,
-       0.816928
+       -0.301909,
+       0.823203
       ],
       "clear": false
      },
@@ -83,14 +83,14 @@
      ],
      "clear": false,
      "net": {
-      "estimate": 0.190599,
-      "std_error": 0.211495,
-      "t": 0.901202,
+      "estimate": 0.19202,
+      "std_error": 0.212057,
+      "t": 0.905512,
       "n": 101,
       "freedom": 8.0,
       "interval": [
-       -0.297108,
-       0.678307
+       -0.296984,
+       0.681025
       ],
       "clear": false
      },
@@ -131,14 +131,14 @@
     "development": {
      "from": "2020-03-08",
      "to": "2020-12-30",
-     "estimate": 0.559232,
-     "std_error": 0.18731,
-     "t": 2.9856,
-     "n": 101,
+     "estimate": 0.609543,
+     "std_error": 0.221448,
+     "t": 2.75254,
+     "n": 95,
      "freedom": 8.0,
      "interval": [
-      0.127295,
-      0.99117
+      0.0988836,
+      1.1202
      ],
      "clear": true,
      "net": null,
@@ -150,22 +150,33 @@
    },
    "ours_over_published": null
   },
-  "fade": {
+  "every_crash": {
    "windows": {
     "development": {
      "from": "2020-03-08",
      "to": "2020-12-30",
-     "estimate": 131.074,
-     "std_error": 224.621,
-     "t": 0.583534,
-     "n": 101,
+     "estimate": 1.16671,
+     "std_error": 0.210415,
+     "t": 5.54479,
+     "n": 102,
      "freedom": 8.0,
      "interval": [
-      -386.902,
-      649.05
+      0.681489,
+      1.65193
      ],
-     "clear": false,
-     "net": null,
+     "clear": true,
+     "net": {
+      "estimate": 0.911667,
+      "std_error": 0.213482,
+      "t": 4.27046,
+      "n": 102,
+      "freedom": 8.0,
+      "interval": [
+       0.419377,
+       1.40396
+      ],
+      "clear": true
+     },
      "details": {}
     }
    },
@@ -173,6 +184,13 @@
   }
  },
  "sources": [
+  {
+   "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/",
+   "files": 4363,
+   "sha256": "122df54d16f2acb3ba32bf22c0a7b6d770f719569fa8c241ce3740287c46d1a4",
+   "bytes": 3779623,
+   "retrieved": "2026-12-24"
+  },
   {
    "url": "https://data.binance.vision/data/futures/um/monthly/klines/",
    "files": 5935,
