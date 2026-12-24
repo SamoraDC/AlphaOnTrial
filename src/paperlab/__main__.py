@@ -1,7 +1,8 @@
 """
 python -m paperlab run STUDY...       estimate what the study may see now
 python -m paperlab finalize STUDY...  open the later data; the design must be on the remote branch
-python -m paperlab report [--check]   rewrite the generated tables; --check fails if one was old
+python -m paperlab report [STUDY...]   rewrite the generated tables of these studies, or of all and the front page;
+                                      --check fails if one was old
 python -m paperlab numbers [STUDY...]  numbers in the prose that no result contains, for a person to check
 python -m paperlab prove STUDY...      check the Lean proof of these studies alone
 python -m paperlab proofs [--write]   build the Lean proofs and list their axioms; --write updates lakefile.toml
@@ -34,7 +35,8 @@ def main() -> int:
     parser.add_argument("--write", action="store_true")
     options = parser.parse_args()
     if options.command == "report":
-        changed = report.write_all()
+        chosen = [Study(name) for name in options.studies]
+        changed = [name for study in chosen for name in report.write_study(study)] if chosen else report.write_all()
         print("\n".join(changed) if changed else "every table is current")
         return int(options.check and bool(changed))
     if options.command == "numbers":
