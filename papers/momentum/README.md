@@ -94,8 +94,10 @@ since; people who did not own the winners missed 0.63% and 0.29%. Since 1990 nei
 
 **Why they accept it.** Many investors sell winners to lock in a gain and hold losers to avoid admitting a loss. Grinblatt
 and Han ([2005](https://doi.org/10.1016/j.jfineco.2004.10.006)) show that such holders slow down the price, and that a
-measure of their unrealised gains explains momentum in US stocks. These sellers do not compare themselves with a
-strategy; they see only their own gain or loss. *This is evidence from another paper, not from our data.*
+measure of their unrealised gains explains momentum in US stocks. Hong, Lim and Stein
+([2000](https://doi.org/10.1111/0022-1082.00206)) add that bad news travels slowly: momentum is stronger in stocks that few
+analysts follow, above all among losers. These sellers and holders do not compare themselves with a strategy; they see
+only their own gain or loss. *This is evidence from other papers, not from our data.*
 
 **What changed.** The most likely single break is in October 2002, close to decimal prices and to the growth of funds that
 trade such signals, but the test cannot confirm that there was a break at all (p = 0.31). A handful of months weighs as much
