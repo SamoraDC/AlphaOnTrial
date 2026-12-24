@@ -227,6 +227,13 @@ def test_a_transfer_hides_everything_but_the_development_days(box):
     assert "other data" in report.scoreboard([box.study])
 
 
+def test_a_transfer_with_few_development_days_still_gives_a_table(box):
+    box.write("study.toml", DESIGN.replace('in_sample = ["1970-01", "1989-12"]', 'development = ["1970-01", "1970-06"]'))
+    text = report.study_block(box.study, box.study.run())
+    table = [line for line in text.splitlines() if line.startswith("|") and "Reproduction" not in line][2:]
+    assert "Published" in table[0] and {line.count("|") for line in table[:4]} == {3}
+
+
 def test_a_study_without_later_data_does_not_break_the_front_page(box):
     box.write("replicate.py", CODE.replace('"2020-12-31"', '"1989-12-31"'))
     box.publish()
