@@ -9,24 +9,28 @@ with the data; the [first](https://doi.org/10.3386/w10483) is of May 2004. Welch
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
 | --- | --- | --- |
-| **partly** | **sealed** | **sealed** |
+| **partly** | **too few data** | **not shown** |
 
-| Estimate (t) | Published | Ours, in sample |
-| --- | ---: | ---: |
-|  | 1872-01 to 2005-12 | 1965-12 to 2005-12 |
-| **Extra forecast error, average of 16 predictors**, points per year | 0.23 | 0.22 (0.8) |
-| Extra forecast error, dividend-price ratio since 1892, points per year (data 1892-12 to 2005-12) | 0.11 | 0.11 (0.5) |
-| Extra forecast error, all predictors in one regression, points per year | 6.19 | 6.25 (2.8)\* |
-| Loss of a market timer who follows the dividend-price ratio, % per month (data 1947-12 to 2005-12) | 0.10 | 0.10 (0.6) |
-| … paid by the timer in months with fewer stocks than the patient investor, % per month (data 1947-12 to 2005-12) |  | 0.39 (2.3)\* |
-| Gain of a market timer who follows the term spread, the best of 18, % per month (data 1947-12 to 2005-12) | 0.14 | 0.14 (1.3) |
-| … the same after trading costs |  | 0.14 (1.2) |
+| Estimate (t) | Published | Ours, in sample | After the sample | Sample end to publication | After publication |
+| --- | ---: | ---: | ---: | ---: | ---: |
+|  | 1872-01 to 2005-12 | 1965-12 to 2005-12 | 2006-12 to 2025-12 |  | 2008-12 to 2025-12 |
+| **Extra forecast error, average of 16 predictors**, points per year | 0.23 | 0.22 (0.8) | 0.31 (1.9) |  | 0.30 (1.5) |
+| Extra forecast error, dividend-price ratio since 1892, points per year (data 1892-12 to 2025-12) | 0.11 | 0.11 (0.5) | 0.75 (1.2) |  | 0.72 (1.1) |
+| Extra forecast error, all predictors in one regression, points per year | 6.19 | 6.25 (2.8)\* | 4.52 (1.2) |  | 4.77 (0.9) |
+| Loss of a market timer who follows the dividend-price ratio, % per month (data 1947-12 to 2025-12) | 0.10 | 0.10 (0.6) | 0.22 (0.9) | −0.12 (−0.2) | 0.27 (1.2) |
+| … paid by the timer in months with fewer stocks than the patient investor, % per month (data 1947-12 to 2025-12) |  | 0.39 (2.3)\* | 0.51 (2.5)\* | 0.13 (0.2) | 0.56 (2.9)\* |
+| Gain of a market timer who follows the term spread, the best of 18, % per month (data 1947-12 to 2025-12) | 0.14 | 0.14 (1.3) | −0.054 (−0.6) | −0.34 (−1.5) | −0.011 (−0.1) |
+| … the same after trading costs |  | 0.14 (1.2) | −0.059 (−0.7) | −0.35 (−1.5) | −0.014 (−0.2) |
 
 \* the 95% interval excludes “no effect”.
 
+- Left after the sample: **142%** of the effect in the sample (no interval, the effect in the sample is not clearly above zero). The drop is −0.092 (t = −0.28, p = 0.61).
+- Half-life, if it decayed exponentially from the end of the sample: none, the estimate did not fall.
+- What these data can show: an unchanged effect would come out above zero with probability 13%; the smallest effect found with 80% is 0.92. The loss of half of it would show as a drop with probability 9%, and as *decayed* less often, since it must also stay above zero.
+
 ![Extra forecast error, average of 16 predictors over time](results/effect.svg)
 
-Data: 3 public files, addresses and hashes in `results/results.json`. The later data are still sealed.
+Data: 3 public files, addresses and hashes in `results/results.json`. The design was public in commit `88469ce` before the later data were opened on 2026-12-24.
 <!-- /results -->
 
 ## The claim
@@ -54,6 +58,7 @@ time: two thirds of the predictors helped for a generation after the war, none i
 | 1892–1945 | 21.2 | 0.20 | 1.34 | 0.24 | 2.18 | 1 of 4 |
 | 1946–1975 | 17.4 | −0.60 | −0.98 | −0.37 | −1.28 | 10 of 15 |
 | 1976–2005 | 14.0 | 0.74 | 0.92 | 0.71 | 3.37 | 0 of 16 |
+| 2006–2025 | 17.7 | 0.75 | 1.16 | 0.31 | 1.91 | 5 of 16 |
 <!-- /table -->
 
 *Extra error: the typical miss (root mean squared error) of the model minus that of the past average, in points of return per
