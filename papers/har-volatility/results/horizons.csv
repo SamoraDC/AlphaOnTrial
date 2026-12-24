@@ -1,0 +1,5 @@
+Forecast,"Explained %, paper","Explained %, ours","Saved %, paper","Saved %, ours","ARFIMA (HAR = 100), paper","ARFIMA (HAR = 100), ours"
+Tomorrow,69.6,68.0542,7.26864,11.9237,111.596,100.176
+Days 5 to 10,69.8,69.3254,36.9859,41.7487,107.421,93.9052
+Days 10 to 20,62.7,62.938,39.2572,38.0409,101.682,94.4233
+Days 1 to 10,,77.4013,,42.2611,,93.9441
