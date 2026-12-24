@@ -125,6 +125,11 @@ for *k* days ahead keeps at least the share *s*^*k* of the smallest of these dis
 the largest. It ends at the mean: no true long memory, as the paper says (p. 184). Lean does not show that such traders exist. With our
 in-sample weights (an example, not the proof) 70% is left after 20 days, with yesterday alone 0.36% ([table](results/memory.csv)).
 
+**Why it held.** [`HarOutcome.lean`](HarOutcome.lean) puts the measured weights into the theorem on memory. After the sample the weight of the month fell
+from 0.26 to 0.092 and that of the day rose from 0.39 to 0.50, but the sum of the three changed by less than 0.001
+([table](results/series.csv)). In the model, volatility that was above its mean for 22 days is therefore still expected to keep more than half of the
+smallest distance ten trading days later. The weights are estimates; the theorem takes them as exact.
+
 ## Deviations and limits
 
 - **What could overturn it.** The main number is an R2: a crisis raises it, and it forgives a constant error. Option prices may do better.
