@@ -1,8 +1,7 @@
-"""Binance trades on the grid: old and new forms of the file, one order at several prices, the last price of a step."""
+"""Market orders on Binance: old and new forms of the file, one order at several prices."""
 
 import zipfile
 
-import numpy as np
 import pytest
 
 from paperlab import tapes
@@ -22,13 +21,10 @@ def file(folder, header: bool, micro: bool, spot: bool, lines=LINES):
 
 @pytest.mark.parametrize("header, micro, spot", [(True, False, False), (False, False, False), (False, True, True)])
 def test_all_forms_of_the_file(header, micro, spot, tmp_path):
-    grid = tapes.reduce(file(tmp_path, header, micro, spot), "2023-02-03")
-    assert len(grid) == 864_000 and list(grid["price"][:3]) == [100.2, 100.3, 100.3] and grid["price"].iloc[-1] == 100.4
-    first, second, last = grid.iloc[0], grid.iloc[1], grid.iloc[-1]
-    assert (first["buy"], first["buy_orders"], first["buy_high"]) == (4.5, 2, 100.2)
-    assert (first["sell"], first["sell_orders"], first["sell_low"]) == (4.0, 1, 99.8)
-    assert (second["buy"], second["buy_orders"]) == (1.0, 1) and np.isnan(second["sell_low"])
-    assert (last["sell"], last["sell_orders"]) == (7.0, 1)
+    orders = tapes.reduce(file(tmp_path, header, micro, spot), "2023-02-03")
+    assert list(orders["time"]) == [5, 90, 100, 101, 86_400_000] and list(orders["side"]) == [1, -1, 1, 1, -1]
+    assert list(orders["size"]) == [3.5, 4.0, 1.0, 1.0, 7.0]
+    assert list(orders["last"]) == [100.1, 99.8, 100.2, 100.3, 100.4] and list(orders["worst"]) == [100.1, 99.8, 100.2, 100.3, 100.4]
 
 
 def test_a_file_out_of_order_or_without_sides_is_refused(tmp_path):
