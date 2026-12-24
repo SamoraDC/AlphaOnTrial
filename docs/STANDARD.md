@@ -71,10 +71,13 @@ If somebody saw later results before the design existed, `results/openings.json`
 [costs]          # whatever replicate.py needs, with the source in a comment
 [[effect]]       # id, label, unit, published, published_t, where, main = true, tradable = true, null = 0.0
 [proof]          # module, theorems = ["Module.name"], says = ["one plain sentence per theorem"]
+[summary]        # after the opening: note, who_pays, kind = "momentum", horizon = "10 seconds", why = "why it worked or failed"
 ```
 
+The `[summary]` fills the line of the study in the [library of strategies](../library/README.md). Each sentence must follow from the report.
+
 Topics: `Stock selection`, `Market timing and calendar`, `Market microstructure`, `Crypto`, `Volatility and risk`,
-`Bonds, currencies and commodities`, `Portfolio choice`, `The effect of publication`.
+`Bonds, currencies and commodities`, `Portfolio choice`, `Statistical arbitrage`, `The effect of publication`.
 
 ## The code
 
