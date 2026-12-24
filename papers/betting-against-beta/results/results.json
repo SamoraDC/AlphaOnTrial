@@ -1,0 +1,239 @@
+{
+ "slug": "betting-against-beta",
+ "sealed": true,
+ "design_sha256": "0a385f40b4b1b61b47e49f5edbbac0ab62f4404cd8ae7c91b665b7effced3171",
+ "engine_sha256": "e5d94966c7fd5f80fc8e2c1d2e12953db5193aa9aa0e9809207955e4092a6dc8",
+ "openings": [
+  {
+   "inherited": true,
+   "opened": "2026-12-24",
+   "effects": [
+    "factor"
+   ],
+   "note": "by an agent that surveyed data sources"
+  }
+ ],
+ "verdict": {
+  "reproduction": "reproduced"
+ },
+ "effects": {
+  "factor": {
+   "windows": {
+    "in_sample": {
+     "from": "1930-12-31",
+     "to": "2012-03-31",
+     "estimate": 0.676297,
+     "std_error": 0.184238,
+     "t": 3.67077,
+     "n": 976,
+     "freedom": 39.0,
+     "interval": [
+      0.30364,
+      1.04895
+     ],
+     "clear": true,
+     "net": {
+      "estimate": 0.0420557,
+      "std_error": 0.184238,
+      "t": 0.228268,
+      "n": 976,
+      "freedom": 39.0,
+      "interval": [
+       -0.330602,
+       0.414713
+      ],
+      "clear": false
+     },
+     "details": {
+      "sharpe": 0.703352
+     }
+    }
+   },
+   "verdict": {
+    "reproduction": "reproduced"
+   },
+   "ours_over_published": 0.966139
+  },
+  "alpha": {
+   "windows": {
+    "in_sample": {
+     "from": "1930-12-31",
+     "to": "2012-03-31",
+     "estimate": 0.540855,
+     "std_error": 0.156899,
+     "t": 3.44715,
+     "n": 976,
+     "freedom": 39.0,
+     "interval": [
+      0.223496,
+      0.858214
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "reproduced"
+   },
+   "ours_over_published": 0.983373
+  },
+  "abroad": {
+   "windows": {
+    "in_sample": {
+     "from": "1987-02-28",
+     "to": "2012-03-31",
+     "estimate": 0.756621,
+     "std_error": 0.243875,
+     "t": 3.10249,
+     "n": 302,
+     "freedom": 18.0,
+     "interval": [
+      0.244258,
+      1.26898
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "reproduced"
+   },
+   "ours_over_published": 1.18222
+  },
+  "by_size": {
+   "windows": {
+    "in_sample": {
+     "from": "1963-07-31",
+     "to": "2012-03-31",
+     "estimate": 0.337818,
+     "std_error": 0.165688,
+     "t": 2.03888,
+     "n": 585,
+     "freedom": 27.0,
+     "interval": [
+      -0.00214524,
+      0.677782
+     ],
+     "clear": false,
+     "net": {
+      "estimate": 0.22016,
+      "std_error": 0.164885,
+      "t": 1.33523,
+      "n": 585,
+      "freedom": 27.0,
+      "interval": [
+       -0.118157,
+       0.558477
+      ],
+      "clear": false
+     },
+     "details": {
+      "dollars_bought": 1.40419,
+      "dollars_sold": 0.634351
+     }
+    }
+   },
+   "verdict": {
+    "reproduction": "not reproduced"
+   },
+   "ours_over_published": 0.662389
+  },
+  "low_beta_side": {
+   "windows": {
+    "in_sample": {
+     "from": "1963-07-31",
+     "to": "2012-03-31",
+     "estimate": 0.24573,
+     "std_error": 0.0936425,
+     "t": 2.62413,
+     "n": 585,
+     "freedom": 27.0,
+     "interval": [
+      0.0535918,
+      0.437869
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {}
+  },
+  "funding": {
+   "windows": {
+    "in_sample": {
+     "from": "1986-02-28",
+     "to": "2012-03-31",
+     "estimate": 1.87654,
+     "std_error": 1.16997,
+     "t": 1.60393,
+     "n": 314,
+     "freedom": 12.4337,
+     "interval": [
+      -0.662765,
+      4.41585
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "partly"
+   },
+   "ours_over_published": 0.987654
+  }
+ },
+ "sources": [
+  {
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=TEDRATE",
+   "sha256": "291d6007c287e3a1a56fff7879dcfa5aaa44620bc0a68cb2ab8ccf032795c99d",
+   "bytes": 148321,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/25_Portfolios_ME_BETA_5x5_CSV.zip",
+   "sha256": "701e60d0e479afd528af6f2c939d5ee30ce848b4aeea2faa02f8ca53df5f7d0c",
+   "bytes": 464644,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Momentum_Factor_CSV.zip",
+   "sha256": "ea83a1f0152077a624330ebe273e38b7e2c817c51950acf5365fd299b25ac60b",
+   "bytes": 5612,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_5_Factors_2x3_CSV.zip",
+   "sha256": "d261c5ca313a95388bd06ccbd619ab2ea89e903460542ae7b3afe1ee8e4a9422",
+   "bytes": 11961,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_CSV.zip",
+   "sha256": "f1a8f8fbe751f733e5d4382744cbf0732160a288f10af8aba400867d8fa029ba",
+   "bytes": 13094,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Portfolios_Formed_on_BETA_CSV.zip",
+   "sha256": "55bb3fec45e05f862bbc0b94729f743dd5b6863d631071a53d7582dde299f6db",
+   "bytes": 116331,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://www.aqr.com/-/media/AQR/Documents/Insights/Data-Sets/Betting-Against-Beta-Equity-Factors-Monthly.xlsx",
+   "sha256": "25a13e0df8a0a085f3361e929c44460308d7b9d4d4b3a159d41127cc41bbd636",
+   "bytes": 2509894,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://www.aqr.com/-/media/AQR/Documents/Insights/Data-Sets/Betting-Against-Beta-Original-Paper-Data.xlsx",
+   "sha256": "b660025cafe439d1d7ea282e37caab0426a25a0c14330a0914e1c01f549023c1",
+   "bytes": 148357,
+   "retrieved": "2026-12-24"
+  }
+ ]
+}
