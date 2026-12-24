@@ -36,7 +36,7 @@ was published; the portfolios are the authors' own ([library](https://mba.tuck.d
 
 ![Value: high minus low book-to-market over time](results/effect.svg)
 
-Data: 26 public files, addresses and hashes in `results/results.json`. Later data seen before this design existed, on 2026-12-23, in the old project, under the protocol of commit `875fbf2`: *Value: high minus low book-to-market; Size: small minus big companies*. The design was public in commit `88469ce` before the later data were opened on 2026-12-24.
+Data: 26 public files, addresses and hashes in `results/results.json`. Later data seen before this design existed, on 2026-12-23, in the old project, under the protocol of commit `875fbf2`: *Value: high minus low book-to-market; Size: small minus big companies*. The design was public in commit `88469ce` before the later data were opened on 2026-12-24. The shared statistics or data readers were corrected after the opening, and all numbers were computed again.
 <!-- /results -->
 
 ## The claim
