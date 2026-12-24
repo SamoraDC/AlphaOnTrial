@@ -1,0 +1,1007 @@
+{
+ "slug": "realized-spread-term",
+ "sealed": true,
+ "design_sha256": "3d5ecd9931131a18826d5a5f69027438b131b3b932d392777996539774774dc8",
+ "engine_sha256": "1aa83b15cbd37a2788d3a194ac3c4807a71f77a1c00406ed2380f97a902c1469",
+ "openings": [],
+ "verdict": {
+  "reproduction": "not testable"
+ },
+ "effects": {
+  "after_one_second": {
+   "windows": {},
+   "verdict": {
+    "reproduction": "not testable"
+   },
+   "ours_over_published": null
+  },
+  "slope": {
+   "windows": {},
+   "verdict": {
+    "reproduction": "not testable"
+   },
+   "ours_over_published": null
+  },
+  "coarse_steps": {
+   "windows": {},
+   "verdict": {}
+  },
+  "size_matters": {
+   "windows": {},
+   "verdict": {}
+  },
+  "resting_order": {
+   "windows": {},
+   "verdict": {}
+  },
+  "yearly_decline": {
+   "windows": {},
+   "verdict": {
+    "reproduction": "not testable"
+   },
+   "ours_over_published": null
+  }
+ },
+ "sources": [
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2023-01-19.csv.gz",
+   "sha256": "628a7450bf950047fa1145fbd05afdc01b97566738a60551b2a99da2248057fb",
+   "bytes": 22722022,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2023-02-03.csv.gz",
+   "sha256": "c2aa203b43905130c8c6b4c4f85e4c02c1fb96873bb6b4ff08b304b342180f2f",
+   "bytes": 27358009,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2023-02-18.csv.gz",
+   "sha256": "968deed11b843b1a9bcc7f64e9da53782fca23ddc425b28398921a34bcac19d9",
+   "bytes": 21900367,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2023-03-05.csv.gz",
+   "sha256": "56ce1cea696c3f8e1c893fc72fd62cd8165828aa7dc0c867ed57c07cd49e0c4e",
+   "bytes": 17851582,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2023-03-20.csv.gz",
+   "sha256": "8f4a277c80fb38bb2d32af1b237c8dbf46a2f3287f976b74a9c20a08f8313270",
+   "bytes": 68766341,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2023-04-04.csv.gz",
+   "sha256": "4c5f3ba628f888e6a9a6ae3f65319cfae7fb56da6f32fc66bfd4bf63b8295b73",
+   "bytes": 33987668,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2023-04-19.csv.gz",
+   "sha256": "ff50c91c89bd99d98f23b33e8a49b5af28338b5399018e42b027ccc08dceabc8",
+   "bytes": 55950959,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2023-05-04.csv.gz",
+   "sha256": "65a08753489229c0c1281ff56a5511f28e5a58ba3c4413b3bc11585375593250",
+   "bytes": 32656945,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2023-05-19.csv.gz",
+   "sha256": "8873a1b9a9f86f802ca2514fd279ebc57bfd6f79ec57161dccbb986e7802fffe",
+   "bytes": 21159998,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2023-06-03.csv.gz",
+   "sha256": "c12be1c12ef51ad4cd2fb5ce65eba572e9977864003eb9aa7e2b4483fdfbce31",
+   "bytes": 11396536,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/DOGEUSDT/DOGEUSDT2023-01-19.csv.gz",
+   "sha256": "851b8b416858954c599a3457f0bf46aa4865f17ec2be8d5fe2a650404457dd8d",
+   "bytes": 3384340,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/DOGEUSDT/DOGEUSDT2023-02-03.csv.gz",
+   "sha256": "c67d191b7905b499a5092b1f82e6da8f68361279fc742f78f14e264623d31bfd",
+   "bytes": 4882440,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/DOGEUSDT/DOGEUSDT2023-02-18.csv.gz",
+   "sha256": "8b59f72d52c11154f1a0001f2f944b4d66353395866bad33b53115655fd1c096",
+   "bytes": 3726335,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/DOGEUSDT/DOGEUSDT2023-03-05.csv.gz",
+   "sha256": "9e64eb56bbe1296d0b1ab3da70b27dd79e64cdf33904d567141ab32f360f1a7f",
+   "bytes": 2562372,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/DOGEUSDT/DOGEUSDT2023-03-20.csv.gz",
+   "sha256": "208f9ff90c49dfe2980a8c53629c8527497aafbb57e00b336f7a40a9477f5823",
+   "bytes": 5405275,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/DOGEUSDT/DOGEUSDT2023-04-04.csv.gz",
+   "sha256": "447b649e5e4542dbd6f280d99a1995cafb3db246a7f751758c1d144347a40bc8",
+   "bytes": 52765585,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/DOGEUSDT/DOGEUSDT2023-04-19.csv.gz",
+   "sha256": "7ef4d5aee8f49ea8b7c81fdd27a33e992308068b711660a43fbc6868f964c180",
+   "bytes": 21443482,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/DOGEUSDT/DOGEUSDT2023-05-04.csv.gz",
+   "sha256": "d5034ff130e5e441eb526d740d5e18ee7c9e8bec63e46850dd7b4c02125d5cde",
+   "bytes": 4207529,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/DOGEUSDT/DOGEUSDT2023-05-19.csv.gz",
+   "sha256": "1376c80de0ff35b6ba39ca3e5be783579b938789da94a349062786a68cba812e",
+   "bytes": 2082829,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/DOGEUSDT/DOGEUSDT2023-06-03.csv.gz",
+   "sha256": "325fb3ac7d7bc1205eb88118b82c241cfe19d3178150c7e56c2e1f1df7b69f71",
+   "bytes": 1169919,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ENJUSDT/ENJUSDT2023-01-19.csv.gz",
+   "sha256": "516474d3a0959e5187574b66063332d664fefdecfcab039d4a9b2df75aac89ca",
+   "bytes": 8276651,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ENJUSDT/ENJUSDT2023-02-03.csv.gz",
+   "sha256": "58c46d80da0a55aed7cfb1ea842e793c68f2963bde9829ac49636e3587dff2de",
+   "bytes": 281494,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ENJUSDT/ENJUSDT2023-02-18.csv.gz",
+   "sha256": "238d84e6f25a42d6a122ca41e7f8943a7d5fd92fcfd09fd0a72b7ed830ee8bec",
+   "bytes": 264581,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ENJUSDT/ENJUSDT2023-03-05.csv.gz",
+   "sha256": "d8c8ba55fd28eebddc7a222bb8056be4b2f7ccd9a708b22c51afa42910fe20d8",
+   "bytes": 237419,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ENJUSDT/ENJUSDT2023-03-20.csv.gz",
+   "sha256": "38c7a8e2e5f240dea0dc5f551fccc3c977d0b71976d8314eb574eeaf173a39d9",
+   "bytes": 799238,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ENJUSDT/ENJUSDT2023-04-04.csv.gz",
+   "sha256": "24512ea4596cfdddcbbadfa3f816f12943efed7b5bdfd39751a1026ea60f5893",
+   "bytes": 359532,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ENJUSDT/ENJUSDT2023-04-19.csv.gz",
+   "sha256": "97acce504a2825a241d5de47c1936580768f0000d0bf28f804c7b6f0caa7488f",
+   "bytes": 1119511,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ENJUSDT/ENJUSDT2023-05-04.csv.gz",
+   "sha256": "9ba26947367aa60293101d2d87055e052fd7cff7d84b75344e1687959568a1ef",
+   "bytes": 168333,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ENJUSDT/ENJUSDT2023-05-19.csv.gz",
+   "sha256": "4879d3467f14c9036bf2871356b5502c131dff776ff10aa9c92efa3813713e28",
+   "bytes": 186638,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ENJUSDT/ENJUSDT2023-06-03.csv.gz",
+   "sha256": "86428acad9f846dc035a7cceacaf0b76ca93c317dc8911328f752b34633dfa69",
+   "bytes": 124960,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETCUSDT/ETCUSDT2023-01-19.csv.gz",
+   "sha256": "4470b84454aa99f57e877a7be1ca133af725aa97059d551ff43a15dd5ca84b1e",
+   "bytes": 911272,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETCUSDT/ETCUSDT2023-02-03.csv.gz",
+   "sha256": "2259fe5a89866793bc02199f0f24c8667ec7cccf7c49e11d2f7ae4b3ccf2020b",
+   "bytes": 3402085,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETCUSDT/ETCUSDT2023-02-18.csv.gz",
+   "sha256": "fe0900da72e0676b86307ca7cb1e5b5f000469459899f18648e756ececcca268",
+   "bytes": 1203070,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETCUSDT/ETCUSDT2023-03-05.csv.gz",
+   "sha256": "91a80a7cd5dc82e4ee410259fdcf84f1f7ea92ee22ca4891fb2b85e5fcdf02ee",
+   "bytes": 680089,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETCUSDT/ETCUSDT2023-03-20.csv.gz",
+   "sha256": "01ff1a3eba69f4151c898f3ca8ef973855a33fc5c41d64ad9922ba23409f7a4e",
+   "bytes": 2016547,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETCUSDT/ETCUSDT2023-04-04.csv.gz",
+   "sha256": "70bcc98223e30a32c66c459ce41f1161a5b2bc338882c8b78518c39133d9c9f5",
+   "bytes": 1744253,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETCUSDT/ETCUSDT2023-04-19.csv.gz",
+   "sha256": "4dd90f3b8d7e423ab86969f44e8a4a524882ff62589065a28e0e545c7964c7ba",
+   "bytes": 3271736,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETCUSDT/ETCUSDT2023-05-04.csv.gz",
+   "sha256": "9c1af3c9704b49ec723662633f8fdf48fb761f392403677ae4113a6605c62a05",
+   "bytes": 526351,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETCUSDT/ETCUSDT2023-05-19.csv.gz",
+   "sha256": "e7c25c43d54e6bfd2ca056a98de6c9e1c8c6c62dfcda5e1fa29c57fb79b59bbb",
+   "bytes": 455330,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETCUSDT/ETCUSDT2023-06-03.csv.gz",
+   "sha256": "82d4ef602fb3057670c9bf150227ee5168305defa0aa2d240245ba6c36c236e1",
+   "bytes": 448686,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETHUSDT/ETHUSDT2023-01-19.csv.gz",
+   "sha256": "e3aeb051f7f75091678a5602e3f74a176a76df11d38d3b3ff204521730a8829f",
+   "bytes": 18973066,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETHUSDT/ETHUSDT2023-02-03.csv.gz",
+   "sha256": "f66ced022493151a916312f406e33d370bac5af2eb590254c4b07f59f62c096f",
+   "bytes": 18990721,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETHUSDT/ETHUSDT2023-02-18.csv.gz",
+   "sha256": "7024ab9d57b6730280bdc6f57b3349d35aa908d95f0ec34a39d60b6f7a44139b",
+   "bytes": 11409307,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETHUSDT/ETHUSDT2023-03-05.csv.gz",
+   "sha256": "4305560d48645d800fcc2dc1f2fe11e370c258d1e04d59f6dc8290ab8bd2d6fd",
+   "bytes": 9844399,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETHUSDT/ETHUSDT2023-03-20.csv.gz",
+   "sha256": "4c976e3e41ca37bd091eed9e315336be0b179ac913e24f2670c8a4f7a5ff2795",
+   "bytes": 23346196,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETHUSDT/ETHUSDT2023-04-04.csv.gz",
+   "sha256": "637a4d30cf36c4b5859653ce5d729204fae8753d498571a9c0432ce23bb85607",
+   "bytes": 22867772,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETHUSDT/ETHUSDT2023-04-19.csv.gz",
+   "sha256": "8f46775fd589a678f28ee72418ddf8f0a82d1fa84f949772881376bcf95acde4",
+   "bytes": 31876619,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETHUSDT/ETHUSDT2023-05-04.csv.gz",
+   "sha256": "a0ef07eae52d77aba4bbec27f3c3aca341e7b1fe7eba863471de297fef4124b0",
+   "bytes": 13413632,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETHUSDT/ETHUSDT2023-05-19.csv.gz",
+   "sha256": "65771443cdbb924f9a1a3e5f63e1a9cab8a6c7d3d3398732d80c43d4d3196a18",
+   "bytes": 7801253,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETHUSDT/ETHUSDT2023-06-03.csv.gz",
+   "sha256": "848f7a42cd4591352dee0a02f0292d8a73c2b23f32dab38d90f6fa57e425887f",
+   "bytes": 5997302,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/LTCUSDT/LTCUSDT2023-01-19.csv.gz",
+   "sha256": "be78d40f2d9114641205e0b43b2ebe6130432c7004ec5addaa7681cfb8ac7aad",
+   "bytes": 1215699,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/LTCUSDT/LTCUSDT2023-02-03.csv.gz",
+   "sha256": "704b35150bb48691cffeb73862ff078c4b7228aceb212d52ca3a9c8639084391",
+   "bytes": 2257746,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/LTCUSDT/LTCUSDT2023-02-18.csv.gz",
+   "sha256": "675ea8cfc8f746125c87c71f0866d7c8788803c215196fc8eb035787394c2d6a",
+   "bytes": 1263566,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/LTCUSDT/LTCUSDT2023-03-05.csv.gz",
+   "sha256": "2d09b6173a6cc355f6d7b5891096170e16cc9ebddc2934da10c9aef586580f4d",
+   "bytes": 1252121,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/LTCUSDT/LTCUSDT2023-03-20.csv.gz",
+   "sha256": "9794452f3d4eebaf79437837079fb709f0d375b38106281fcc39fdfed84644b5",
+   "bytes": 3152430,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/LTCUSDT/LTCUSDT2023-04-04.csv.gz",
+   "sha256": "5447009181f6b4325da342704e14d2f2928d80811fab5b1643b6186a10d880a8",
+   "bytes": 2953076,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/LTCUSDT/LTCUSDT2023-04-19.csv.gz",
+   "sha256": "9795f8917966f0510729e9afc4f4b6ad4b6a617e4fa721b1726cd56984fb1783",
+   "bytes": 7421870,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/LTCUSDT/LTCUSDT2023-05-04.csv.gz",
+   "sha256": "9defb7813f3daf35857b4f2eaa72d38666f22466f6d6792d80253d8742b2f3d3",
+   "bytes": 1463325,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/LTCUSDT/LTCUSDT2023-05-19.csv.gz",
+   "sha256": "e3485b199a4de91789f5ce35281240f46fc2e83b4e7dde19f542890d38ff4ec2",
+   "bytes": 3042312,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/LTCUSDT/LTCUSDT2023-06-03.csv.gz",
+   "sha256": "708d6ba5e6526665b07612bb4e3f556acd395a6a5de0803d486d599084e56ac6",
+   "bytes": 2748791,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ROSEUSDT/ROSEUSDT2023-01-19.csv.gz",
+   "sha256": "d0122a6c4ae3ce30c384f6b1219df9c790c0cd310df5354ae153617046435331",
+   "bytes": 188931,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ROSEUSDT/ROSEUSDT2023-02-03.csv.gz",
+   "sha256": "5fd705f614d2a8ca6697046785da4fa36723fa3ed8e73eb49966bac8c7ef37d1",
+   "bytes": 169622,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ROSEUSDT/ROSEUSDT2023-02-18.csv.gz",
+   "sha256": "0865d8e8ffb7dabbf5f6aa990bdce89975a25cf0797f8170fa3212442341c64c",
+   "bytes": 721763,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ROSEUSDT/ROSEUSDT2023-03-05.csv.gz",
+   "sha256": "ab8c92e5a23308e851f409ec0e4205d21146904d8009b1630db9e7ff42586d13",
+   "bytes": 576127,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ROSEUSDT/ROSEUSDT2023-03-20.csv.gz",
+   "sha256": "870a949daea761614f8d68e93002008951eba7f04bbaade4a4fae682f74d3f12",
+   "bytes": 1061425,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ROSEUSDT/ROSEUSDT2023-04-04.csv.gz",
+   "sha256": "38af67d68b8cf11ca69e03db87c36fddfd250a4c4f81a3abf611e02e08b282c2",
+   "bytes": 565757,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ROSEUSDT/ROSEUSDT2023-04-19.csv.gz",
+   "sha256": "5a550b2e1900113e005948fbe2a2676f31a9547f6236c6844700a92be8f069a3",
+   "bytes": 3262555,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ROSEUSDT/ROSEUSDT2023-05-04.csv.gz",
+   "sha256": "bc89e699c303086f84ca4f7211f0e9c2a233c48f58c65ade73a878076d251f01",
+   "bytes": 585456,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ROSEUSDT/ROSEUSDT2023-05-19.csv.gz",
+   "sha256": "a42049b11c4cf1abe3ac62871e033ddc467db6bde59147f6466396bfa4c6e9cc",
+   "bytes": 408169,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ROSEUSDT/ROSEUSDT2023-06-03.csv.gz",
+   "sha256": "81a5cd3d7c48b87b241fd0c248e82e400cff1cba33965265802cad1e5121ef51",
+   "bytes": 522094,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/XRPUSDT/XRPUSDT2023-01-19.csv.gz",
+   "sha256": "706d603ad44088aa776624c64aff8ffd4370f8dca3d2c20265c0e3668314669e",
+   "bytes": 4854098,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/XRPUSDT/XRPUSDT2023-02-03.csv.gz",
+   "sha256": "5319ed1e39e846ef38a6c20d81877cbfb4d0e3d3ce4b819c590655c58f744c06",
+   "bytes": 3868022,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/XRPUSDT/XRPUSDT2023-02-18.csv.gz",
+   "sha256": "c8840aaa20c0aba66d6147a665c7366d142dbba5354dc09dd977a85f6ec38046",
+   "bytes": 1907682,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/XRPUSDT/XRPUSDT2023-03-05.csv.gz",
+   "sha256": "20b1c39177f8fd47d18ace4b1e49543938dedb33660ed5b66a96ec793268bad3",
+   "bytes": 2298297,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/XRPUSDT/XRPUSDT2023-03-20.csv.gz",
+   "sha256": "b2c1f318d9d18205501b37a9c97ba74e7598e7bacdcaf6df520bb7c8197ac47a",
+   "bytes": 8284430,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/XRPUSDT/XRPUSDT2023-04-04.csv.gz",
+   "sha256": "defce0b13d4a99d92f56a8b6078feebd60d5ca698079ce67f5995a82e8f95bef",
+   "bytes": 9684328,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/XRPUSDT/XRPUSDT2023-04-19.csv.gz",
+   "sha256": "5037d0e023ada6a2b5aa23e489dcf392eec7cfca7eaeb5c3294d22b56e5ee047",
+   "bytes": 27050061,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/XRPUSDT/XRPUSDT2023-05-04.csv.gz",
+   "sha256": "ca605388295b11fb8dfabd92b356fd1ecd3036941e759a36e4203b1c5ff4a0d4",
+   "bytes": 7290177,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/XRPUSDT/XRPUSDT2023-05-19.csv.gz",
+   "sha256": "a87b6d22b67eb72c24fa1ecf3406ce83402930e1bfeaa15b2b6356d30d8d90e2",
+   "bytes": 17633295,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/XRPUSDT/XRPUSDT2023-06-03.csv.gz",
+   "sha256": "c66f2d0ddb6eb97b5f15fcd0d3586b8e45608923df6f4da29eab399b4eafdba5",
+   "bytes": 11252496,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2023-01-19_BTCUSDT_ob500.data.zip",
+   "sha256": "9679056578ab57aa6018aaeb15d25de572effa15f78a9cfe9589b6d069510255",
+   "bytes": 70417192,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2023-02-03_BTCUSDT_ob500.data.zip",
+   "sha256": "fffb0bc19b3440db968f5772b3930c70e70fe406daf483ec89051e752c2b25b2",
+   "bytes": 94645036,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2023-02-18_BTCUSDT_ob500.data.zip",
+   "sha256": "70fbe1196c1b45d86fc464df9a62408ebb793b5c089c846d06e7524c8fc08c73",
+   "bytes": 92344846,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2023-03-05_BTCUSDT_ob500.data.zip",
+   "sha256": "d06f7512e7e4aa3a881a2f8ccc0dfb8a06792314558c7ca412ba331462d5a96d",
+   "bytes": 84554264,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2023-03-20_BTCUSDT_ob500.data.zip",
+   "sha256": "caf2a89da1c1a69eeda4e6780dc932ae4286aba6b2fb74e2011da26eaf01f162",
+   "bytes": 219949722,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2023-04-04_BTCUSDT_ob500.data.zip",
+   "sha256": "dd1256e5977e143bbba268d2598acb887d65618d6fed0c388e44aca6873096e4",
+   "bytes": 116981386,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2023-04-19_BTCUSDT_ob500.data.zip",
+   "sha256": "8074a2d838c8a40a8b918fbb70cd3c227faadba4ef3a2df460c9a87f69318fee",
+   "bytes": 125507783,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2023-05-04_BTCUSDT_ob500.data.zip",
+   "sha256": "4ebe0141d322ac181a9212eeb6517baa9dd9edc093414fe2aa14a269bb17e696",
+   "bytes": 116093331,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2023-05-19_BTCUSDT_ob500.data.zip",
+   "sha256": "5df4673f8e22ddefac3911c1ed9e45bbc6e45bc58f07d01040ae6f3ecae9cf05",
+   "bytes": 91081247,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2023-06-03_BTCUSDT_ob500.data.zip",
+   "sha256": "135397b202ccaf6172824082bdd559dd0d3e023e156670ebaea1a7cbee063023",
+   "bytes": 66201865,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/DOGEUSDT/2023-01-19_DOGEUSDT_ob500.data.zip",
+   "sha256": "f1af2a225ab88b440cc748c33e807d8b6f3a9c20fd1a5d7fc116d3866998f67a",
+   "bytes": 45897253,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/DOGEUSDT/2023-02-03_DOGEUSDT_ob500.data.zip",
+   "sha256": "7c9293c1e097d7bd0087aa09baecca264a8a51c01693e8158bfda7a86e664f8e",
+   "bytes": 56319470,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/DOGEUSDT/2023-02-18_DOGEUSDT_ob500.data.zip",
+   "sha256": "ce382ae0d38379dca59ae43b25bda23d8dce9b4e0af58c23a172b7fcee78fdf4",
+   "bytes": 41224668,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/DOGEUSDT/2023-03-05_DOGEUSDT_ob500.data.zip",
+   "sha256": "9f4d48a04ad6d14f5722914076462c6f1608ff68286f4c9e3095b25cb9cf0420",
+   "bytes": 29120706,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/DOGEUSDT/2023-03-20_DOGEUSDT_ob500.data.zip",
+   "sha256": "00e5aeda2f22ba1e959a4645fe3f5dda64575d62b5045beaa64eb94b8f2c15e4",
+   "bytes": 47395312,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/DOGEUSDT/2023-04-04_DOGEUSDT_ob500.data.zip",
+   "sha256": "bcf5d0af3929564ac5ca8ba5f48ed831f142c5628afdb04939cbca3d469b5e4c",
+   "bytes": 119193908,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/DOGEUSDT/2023-04-19_DOGEUSDT_ob500.data.zip",
+   "sha256": "83ea293aefca196b297a555c74c4b75a7011f2d9a956b3e9c74ee39b98cafa7d",
+   "bytes": 56748388,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/DOGEUSDT/2023-05-04_DOGEUSDT_ob500.data.zip",
+   "sha256": "e17af834cfe5806acb95952540acdf0391e05a82041f0d3ebeadc2d351322ad5",
+   "bytes": 24694983,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/DOGEUSDT/2023-05-19_DOGEUSDT_ob500.data.zip",
+   "sha256": "2622feab28e41eb29173e63bcc40f05028dca3033016f109e0fe541cb7d250e8",
+   "bytes": 20566586,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/DOGEUSDT/2023-06-03_DOGEUSDT_ob500.data.zip",
+   "sha256": "16eac7444c5af28963f0ae9d57272a21ffef0b10be41d25cd567b64c7118c9d1",
+   "bytes": 15712510,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ENJUSDT/2023-01-19_ENJUSDT_ob500.data.zip",
+   "sha256": "6478accbac01acd9dc173f699b99cc20d2cb8c67547e49240d2c9f53482a12ac",
+   "bytes": 30329044,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ENJUSDT/2023-02-03_ENJUSDT_ob500.data.zip",
+   "sha256": "564c706de18f7db40127aa539f33276b8e982e554c47d9aa6c94943702a000d1",
+   "bytes": 13540389,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ENJUSDT/2023-02-18_ENJUSDT_ob500.data.zip",
+   "sha256": "afb57f391f11b948fcbd93c563f23506b08c9b25306d5ce7280ad6c4e20349f7",
+   "bytes": 12171389,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ENJUSDT/2023-03-05_ENJUSDT_ob500.data.zip",
+   "sha256": "6ea378ca1de5184bfa80a7fc40b05aa57c65e2f966727c56d904dd8b338a6d7d",
+   "bytes": 12765679,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ENJUSDT/2023-03-20_ENJUSDT_ob500.data.zip",
+   "sha256": "f2ea33e87c7bbb0b77a523c0fbc18207489d6f4ade96d1eb602b0900ea242cf8",
+   "bytes": 21921892,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ENJUSDT/2023-04-04_ENJUSDT_ob500.data.zip",
+   "sha256": "677eee40cfc705cf0f95aa142cca06676544af493c0dbe84657d105da86c581e",
+   "bytes": 12094259,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ENJUSDT/2023-04-19_ENJUSDT_ob500.data.zip",
+   "sha256": "e988e94963ba96c77e6c92393e72e6897ac27467de5c4db7d6f5c7606d99f822",
+   "bytes": 14848894,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ENJUSDT/2023-05-04_ENJUSDT_ob500.data.zip",
+   "sha256": "ac4355e9d6d802f1e5a215a01fa598d44ed8f364cd2003479d96880a5149fa66",
+   "bytes": 7665569,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ENJUSDT/2023-05-19_ENJUSDT_ob500.data.zip",
+   "sha256": "84add62a691f9a750662f7e16e0046ed4b78e0ff7631ee5531bc42fefdb14267",
+   "bytes": 7854488,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ENJUSDT/2023-06-03_ENJUSDT_ob500.data.zip",
+   "sha256": "c197c76ed8c03489aa0cb21d5670556bd2bec4871ff6c2fbba7ceb897913aecd",
+   "bytes": 6579071,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETCUSDT/2023-01-19_ETCUSDT_ob500.data.zip",
+   "sha256": "69129caa3744c112f37997f3d20a51612370b77059531d81eab45a472cfab815",
+   "bytes": 36692289,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETCUSDT/2023-02-03_ETCUSDT_ob500.data.zip",
+   "sha256": "2e15ccaa1ccfc611200deb4c89cf4d34d09873ef5c1edd8803168a56d41cc09f",
+   "bytes": 55917892,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETCUSDT/2023-02-18_ETCUSDT_ob500.data.zip",
+   "sha256": "c75834734b6f1a2ac36bb9aea143a5cf7d0d4a9eeda1ce7d1dd6b0756494cd87",
+   "bytes": 31579438,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETCUSDT/2023-03-05_ETCUSDT_ob500.data.zip",
+   "sha256": "c145f2a4c587311456ab147ea4e8fbb152b65a6b7134180ab4ed2fcdee40be3c",
+   "bytes": 25489889,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETCUSDT/2023-03-20_ETCUSDT_ob500.data.zip",
+   "sha256": "a29854b9884153c7c8e7b22472059e1b208374d19743e48ebc2996d6260632fa",
+   "bytes": 50964233,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETCUSDT/2023-04-04_ETCUSDT_ob500.data.zip",
+   "sha256": "8925f713fbf3d65df341792e763ea69277fcd15743bbb4fcaad0ecb3c9aafbe6",
+   "bytes": 33900367,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETCUSDT/2023-04-19_ETCUSDT_ob500.data.zip",
+   "sha256": "ebfab79bc54d1a678f085a6e5d04ad9787f01fa906a6767dfa8f96bf52364e53",
+   "bytes": 25523603,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETCUSDT/2023-05-04_ETCUSDT_ob500.data.zip",
+   "sha256": "3a4779eb8acd9258159cc13ef2245f4735420fc13e611ce27c17e7eebdbae443",
+   "bytes": 13172797,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETCUSDT/2023-05-19_ETCUSDT_ob500.data.zip",
+   "sha256": "47e594a092ff364223b735bfa53b7f2b5738f39b77650a55e533f76a3d752ebf",
+   "bytes": 11606730,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETCUSDT/2023-06-03_ETCUSDT_ob500.data.zip",
+   "sha256": "27aff1fd3521f6141cfaf3db6bf34399805b5a64915f80a7c50868ee2d29c3cf",
+   "bytes": 8039985,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETHUSDT/2023-01-19_ETHUSDT_ob500.data.zip",
+   "sha256": "c9cdacedafbd6947b1990d12bdfe9843b9f70c1dd5794af6c123ca1abd39939a",
+   "bytes": 123439041,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETHUSDT/2023-02-03_ETHUSDT_ob500.data.zip",
+   "sha256": "8074439afbad4fecee57c7eeb7b5e56bbe7b9e4e4db86c8712f1143df4702304",
+   "bytes": 131102363,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETHUSDT/2023-02-18_ETHUSDT_ob500.data.zip",
+   "sha256": "6127811733dfc8dca55b0ef5b327ea10d283c8603e94ffb3795e38ff05050354",
+   "bytes": 76716234,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETHUSDT/2023-03-05_ETHUSDT_ob500.data.zip",
+   "sha256": "5f7df08d040d95476b251bbf49975a622e48d8888c3b01b76c8a88b86d9653a3",
+   "bytes": 70289736,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETHUSDT/2023-03-20_ETHUSDT_ob500.data.zip",
+   "sha256": "6e7b9b94babbc5739335e8312089b21272a29e13faa7566f35821c4de3f5e101",
+   "bytes": 159507804,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETHUSDT/2023-04-04_ETHUSDT_ob500.data.zip",
+   "sha256": "bcb1242e2c01ac857a2031ae4d98ff5c3d06e7c9d1baec87dc7ec32f6feafa4b",
+   "bytes": 96533984,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETHUSDT/2023-04-19_ETHUSDT_ob500.data.zip",
+   "sha256": "9b8096d2db5bd532ce6fd7fc527430affa6be6a862256bb655a0ad83eec1a5b7",
+   "bytes": 117833488,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETHUSDT/2023-05-04_ETHUSDT_ob500.data.zip",
+   "sha256": "14df6a4e4aa6313bdedcf495b3059989afdbb6063121a06f9cfc8a19c872776b",
+   "bytes": 86884459,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETHUSDT/2023-05-19_ETHUSDT_ob500.data.zip",
+   "sha256": "f6945200b25d127b2b937d34f995ce3a7041133e5ebf05f619568af6916889bb",
+   "bytes": 69640472,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETHUSDT/2023-06-03_ETHUSDT_ob500.data.zip",
+   "sha256": "710b4e61ec659f14a989ef9aebf824f611a4a532c8d47515a2bb7aee7b2d57e4",
+   "bytes": 48369347,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/LTCUSDT/2023-01-19_LTCUSDT_ob500.data.zip",
+   "sha256": "bfbe06f47cbfd1360ce7675d5ed009466727d852a952a945813ea949da0c53ca",
+   "bytes": 34900370,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/LTCUSDT/2023-02-03_LTCUSDT_ob500.data.zip",
+   "sha256": "8a4fb08e6759e359f7a8f034c3215b1d2ae1a102f39b4f62f5d26d27b72d81a5",
+   "bytes": 41618204,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/LTCUSDT/2023-02-18_LTCUSDT_ob500.data.zip",
+   "sha256": "f36b1aaff8d2821236fc717612f23f8cad6ec3395af4f47b8610b3fc9410a38c",
+   "bytes": 31537095,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/LTCUSDT/2023-03-05_LTCUSDT_ob500.data.zip",
+   "sha256": "43eef409d0bfa639e4b4897d0920e2d82b830aaf5301a57b31cb6b7d439ca428",
+   "bytes": 28951295,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/LTCUSDT/2023-03-20_LTCUSDT_ob500.data.zip",
+   "sha256": "fd993a96b54ef2377a00c30d969dca6d02dce6a96b4076f53aedbf724dcd0e4f",
+   "bytes": 49824734,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/LTCUSDT/2023-04-04_LTCUSDT_ob500.data.zip",
+   "sha256": "a75a239c6ec7e80e9cb3899340fa6097ce3d70dec2fdb550a970542bddddb93a",
+   "bytes": 36844084,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/LTCUSDT/2023-04-19_LTCUSDT_ob500.data.zip",
+   "sha256": "202956983ee78815fdcb786706b5e1602ef146fa606432842b9b784f735b6dfe",
+   "bytes": 40866249,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/LTCUSDT/2023-05-04_LTCUSDT_ob500.data.zip",
+   "sha256": "b7f8442742be7d158a7f17ab37bfe2fe9b3433f51f8fc7ed6eb6a8a3888fe25f",
+   "bytes": 23513248,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/LTCUSDT/2023-05-19_LTCUSDT_ob500.data.zip",
+   "sha256": "234465ed26d50f510d061f2832f3a5cd98bb90d4f10a95d274c08c219ae80b90",
+   "bytes": 28997133,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/LTCUSDT/2023-06-03_LTCUSDT_ob500.data.zip",
+   "sha256": "72d82c33c1bd37253d356501c60cd9d9d547bbf880c3a302c1735dd394ef5c44",
+   "bytes": 23576005,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ROSEUSDT/2023-01-19_ROSEUSDT_ob500.data.zip",
+   "sha256": "86e48a65b0999803b5ba8e98aac59257619fc01c1b619329c2afdcfc8c575173",
+   "bytes": 10482736,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ROSEUSDT/2023-02-03_ROSEUSDT_ob500.data.zip",
+   "sha256": "46461ce836c8caf4bd033db313189f6b68cef0ac9748dde2ec04994074689931",
+   "bytes": 22071505,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ROSEUSDT/2023-02-18_ROSEUSDT_ob500.data.zip",
+   "sha256": "486098dc3c48172894a04a5fb618012e8a320788f6f1982c81fc3d950d17ec05",
+   "bytes": 17742031,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ROSEUSDT/2023-03-05_ROSEUSDT_ob500.data.zip",
+   "sha256": "d7eaafdc7157e34891e0569ca4ad1c74b18dc03d2f862903997b233e5fddf164",
+   "bytes": 11697328,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ROSEUSDT/2023-03-20_ROSEUSDT_ob500.data.zip",
+   "sha256": "e6df446379bf133544fb4a7fd225e9f7eb2eb408338993d9b0b1bc5498d396b3",
+   "bytes": 67215176,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ROSEUSDT/2023-04-04_ROSEUSDT_ob500.data.zip",
+   "sha256": "7ce0245056e24810f2927a1e06c5e792d70be3fadabc7d39b1d45b9681cfa2ab",
+   "bytes": 27570693,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ROSEUSDT/2023-04-19_ROSEUSDT_ob500.data.zip",
+   "sha256": "21f480fd7130133ddbe48ec599b84f7b0933910de48abd20103dbe2adca1635a",
+   "bytes": 26838693,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ROSEUSDT/2023-05-04_ROSEUSDT_ob500.data.zip",
+   "sha256": "5c202c7555c1ee96f5eecc7723f0b84665a6cd3c8ab0dcc509d1b1d2ec5e6bd9",
+   "bytes": 10526137,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ROSEUSDT/2023-05-19_ROSEUSDT_ob500.data.zip",
+   "sha256": "4e63fbef51e4cf842db80cef2c4f1eb0fca50f383593b4912be68195cac162a2",
+   "bytes": 8636812,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ROSEUSDT/2023-06-03_ROSEUSDT_ob500.data.zip",
+   "sha256": "94b658e12a2cbaf4f9186fd61bb2cb2b4a68b238001a6475630e91d4616a40c6",
+   "bytes": 5964197,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/XRPUSDT/2023-01-19_XRPUSDT_ob500.data.zip",
+   "sha256": "56ca364eb760365d840d8741fb856000b5a41b0186111a90da36d1796dd6ffc5",
+   "bytes": 38785642,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/XRPUSDT/2023-02-03_XRPUSDT_ob500.data.zip",
+   "sha256": "465ea4e8bbbbc8bc3e9994f1eb1dc593f76de570ba560baf86b6592ce1f84fbe",
+   "bytes": 33189141,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/XRPUSDT/2023-02-18_XRPUSDT_ob500.data.zip",
+   "sha256": "a33d3f671952c05c67d42161681d69d7fc125ef7bc2600f1a038c3c08d5bc331",
+   "bytes": 29108260,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/XRPUSDT/2023-03-05_XRPUSDT_ob500.data.zip",
+   "sha256": "078a32c1d30ede9ef11460b3498d65dda40d388b614e4fa380d8c59593ec94e4",
+   "bytes": 27099399,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/XRPUSDT/2023-03-20_XRPUSDT_ob500.data.zip",
+   "sha256": "a663f2efa816e009597092091af7a72316852755130ab676bd027247b1a0d4c4",
+   "bytes": 50838147,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/XRPUSDT/2023-04-04_XRPUSDT_ob500.data.zip",
+   "sha256": "4fc09f50e010d9b772ea2d89b882fd50f5555388d65f615ad7772739041352cb",
+   "bytes": 45197760,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/XRPUSDT/2023-04-19_XRPUSDT_ob500.data.zip",
+   "sha256": "89deb1f12907ba91b9a8d7e249a715864ee9379e9d21d84c103a9c49e2ed9728",
+   "bytes": 42328430,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/XRPUSDT/2023-05-04_XRPUSDT_ob500.data.zip",
+   "sha256": "cf58ec09648f5b4e9bc3a2e9ee87861dfeb5d560288d79e2b8ed67188c2a216c",
+   "bytes": 28271048,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/XRPUSDT/2023-05-19_XRPUSDT_ob500.data.zip",
+   "sha256": "bd41597817f5563739d194e62c14d434bdfa470888db26076d448fd605df664f",
+   "bytes": 34800109,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/XRPUSDT/2023-06-03_XRPUSDT_ob500.data.zip",
+   "sha256": "42a32139e23decb4f2bdc81d77d25ccc4059d40cf758acd10d67ca197fe438e9",
+   "bytes": 22351618,
+   "retrieved": "2026-12-24"
+  }
+ ]
+}
