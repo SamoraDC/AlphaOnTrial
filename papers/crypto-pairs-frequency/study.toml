@@ -1,0 +1,127 @@
+# Written before any day after 2019-09-30 was used in this study. What was known by then is in README.md, "Deviations and limits".
+
+[paper]
+title = "Pairs Trading in Cryptocurrency Markets"
+short = "Pairs of coins"
+authors = ["Miroslav Fil", "Ladislav Kristoufek"]
+year = 2020
+journal = "IEEE Access"
+journal_short = "IEEE Access"
+reference = "8, 172644-172651"
+doi = "10.1109/ACCESS.2020.3024619"
+published = "2020-09"
+topic = "Statistical arbitrage"
+
+[windows]
+in_sample = ["2018-01", "2019-09"]
+
+[data]
+sources = [
+  "Binance public archive: five-minute candles of the paper's 26 coins against bitcoin, spot market",
+  "Binance public archive: five-minute candles and funding of all USDT futures, for the version that can be traded",
+]
+fidelity = "same"
+note = "the same exchange, coins and days; the authors used the live interface, we use the archive of the same trades"
+
+# Footnote 2 of the paper.
+[spot]
+coins = ["ADA", "ARN", "BAT", "BNB", "DGD", "ELF", "ENJ", "EOS", "ETC", "ETH", "ICX", "IOTA", "LINK", "LTC", "MDA", "MTL", "NEO", "QTUM",
+         "TRX", "WAVES", "WTC", "XLM", "XMR", "XRP", "XVG", "ZRX"]
+months = ["2018-01", "2026-11"]
+
+# Table 1, five minutes. The lags in candles of the table of waiting times.
+[rule]
+formation_days = 6
+trading_days = 3
+step_days = 3
+lag = 1
+pairs = 20
+lags = [0, 1, 2, 3, 6, 12]
+
+[hourly]
+bar = "1h"
+formation_days = 20
+trading_days = 10
+step_days = 10
+
+[daily]
+bar = "1D"
+formation_days = 120
+trading_days = 60
+step_days = 30
+
+# 30 basis points, charged twice when a pair is opened and closed (thesis, section 3.5): the paper's own cost.
+# Futures: each of the four trades pays the fee of the day (catalogue/fees.csv), a price step and one basis point,
+# and each open position its funding. The table of contracts also has the next 26 and a wait of
+# half an hour (lags in candles). Contracts on other
+# stable coins do not move against the dollar and are left out.
+[costs]
+pct_per_trade = 0.60
+client = "regular"
+extra_bp = 1.0
+lags = [1, 6]
+pegged = ["USDC", "BUSD", "TUSD", "FDUSD", "USDP", "USDE", "DAI"]
+
+# Tables 2 and 3, monthly profit in percent.
+[published]
+five_minutes = 11.61
+random = 6.54
+no_lag = 16.80
+no_cost = 22.87
+hourly = 3.10
+daily = -0.07
+# Table 2, five minutes, distance.
+trades = 14.8
+used = 89.85
+met = 37.15
+days = 1.6
+
+[figure]
+block_years = 0.5
+
+[[effect]]
+id = "five_minutes"
+label = "Profit of pairs of coins, looked at every five minutes"
+unit = "% per month"
+published = 11.61
+where = "Table 2, 5-minute, distance"
+main = true
+
+[[effect]]
+id = "beyond_random"
+label = "… beyond pairs drawn at random"
+unit = "% per month"
+published = 5.07            # 11.61 - 6.54
+where = "Table 2, 5-minute, distance less random"
+
+[[effect]]
+id = "next_trade"
+label = "… at the next price at which somebody traded"
+unit = "% per month"
+
+[[effect]]
+id = "hourly"
+label = "Profit when looked at every hour"
+unit = "% per month"
+published = 3.10
+where = "Table 2, hourly, distance"
+
+[[effect]]
+id = "futures"
+label = "The rule on the 26 most traded futures"
+unit = "% per month"
+tradable = true
+
+[[effect]]
+id = "fade"
+label = "Change of the profit per year"
+unit = "% of the average"
+
+[proof]
+module = "CryptoPairs"
+theorems = ["CryptoPairs.profit_when_they_meet", "CryptoPairs.sure_iff_equally_restless", "CryptoPairs.pays_iff_the_gap_is_wide"]
+says = [
+  "When a pair comes together, the profit is the gap at the opening, less what the dear coin was expected to gain on the other, plus a bet on the direction of the market.",
+  "The gain of a pair that comes together is sure whatever the market does exactly when both coins have the same standard deviation and the gap exceeds the difference of their old trends.",
+  "For two equally restless coins the trade pays exactly when the gap at the opening exceeds the cost and the difference of the old trends, divided by the standard deviation.",
+]
