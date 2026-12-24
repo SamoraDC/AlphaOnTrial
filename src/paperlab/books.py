@@ -13,14 +13,16 @@ A day of one contract is up to 200 MB of messages. ``read`` turns it into tables
 Row k of a table with steps of S ms covers (k S, (k + 1) S] after midnight UTC. Its state is never later than the end of
 the step. The clock of the book is the time at which Bybit sent the message, a few milliseconds after the matching
 engine; the clock of the trades is the engine. Changes come in batches of about 0.1 s: what happens inside a batch is
-seen only as a sum. So the trades of a row are often newer than its quotes, and a quote may already be gone: whoever
-acts on the trades of row k meets the quotes of row k + 1 at the earliest.
+seen only as a sum.
 
 The batches of a contract come at the same phase of the step all day, and every contract has its own: 6 ms after the
-start of a step for one, 75 ms for another. ``last`` gives this time (-1 without a message). Whoever compares two
-contracts must use it, or the phase looks like one leading the other. ``arena.known_to`` does so.
+start of a step for one, 75 ms for another. ``last`` gives this time (-1 without a message). In ``tenths`` a trade after the
+last message of its step is counted in the next step, so that book and trades of a row are of one moment, and the
+next row is one message later. Whoever compares two contracts must use ``last`` too, or the phase looks like one
+leading the other: ``arena.known_to`` does so.
 
-``bid_liq`` and ``ask_liq`` are basis points from the best price to the average price of an order of 400,000 dollars.
+``bid_10k`` and ``ask_10k`` are basis points from the best price to the average price of an order of 10,000 dollars that
+sells to the bids or buys from the asks, ``bid_400k`` and ``ask_400k`` the same for 400,000 dollars.
 ``price`` is the average price of a market order; its value is size times price, for inverse contracts the size itself.
 ``hidden`` is the part of the size that met orders for retail clients, which the book does not show, and
 ``hidden_price`` their average price.
@@ -67,8 +69,8 @@ BANDS = (1, 2, 5, 10, 20, 50)  # basis points from the mid-price
 ORDERS = ("10k", "100k", "1m")  # dollars
 SIDES = ("bid", "ask")
 QUOTES = ["time", "bid", "ask", "bid_size", "ask_size"]
-STATE = ["bid", "ask", "bid_size", "ask_size", "bid_5", "ask_5", "bid_liq", "ask_liq", "flow", "flow_2to5", "flow_6to10",
-         "updates", "last", "sent_after"]
+STATE = ["bid", "ask", "bid_size", "ask_size", "bid_5", "ask_5", "bid_10k", "ask_10k", "bid_400k", "ask_400k",
+         "flow", "flow_2to5", "flow_6to10", "updates", "last", "sent_after"]
 LEVEL = [f"{side}_{what}_{k}" for side in SIDES for what in ("gap", "size") for k in LEVELS]
 SECOND = [*LEVEL]
 SECOND += [f"{side}_{what}" for side in SIDES
@@ -130,7 +132,7 @@ def _reduce(book: Path, trades: Path, date: str, market: str, deep: bool, progra
     midnight = int(pd.Timestamp(date).timestamp()) * 1000
     tables, notes = replay(book, midnight, market, deep, program)
     orders = market_orders(*_trades(trades, midnight), tables.pop("quotes"), in_dollars=market == "inverse")
-    tables["tenths"] = pd.concat([tables["tenths"], on_grid(orders, 100)], axis=1)
+    tables["tenths"] = pd.concat([tables["tenths"], on_grid(orders, tables["tenths"]["last"].to_numpy())], axis=1)
     notes = pd.DataFrame([{**notes, "orders": len(orders)}])
     return {name: _short(table) for name, table in {**tables, "orders": orders, "notes": notes}.items()}
 
@@ -241,11 +243,16 @@ def market_orders(time: np.ndarray, price: np.ndarray, size: np.ndarray, side: n
     return out
 
 
-def on_grid(orders: pd.DataFrame, step: int) -> pd.DataFrame:
-    """What traded inside each step: number and size of the orders of each side, highest price paid, lowest price got."""
-    rows = DAY // step
-    row = np.clip(np.ceil(orders["time"].to_numpy() / step).astype(int) - 1, 0, rows - 1)
-    out = {}
+def step_of(time: np.ndarray, last: np.ndarray) -> np.ndarray:
+    """The step of 0.1 s in which each instant (ms) is known together with the book: after the last message, the next one."""
+    row = np.clip(np.ceil(time / 100.0).astype(int) - 1, 0, len(last) - 1)
+    phase = pd.Series(np.where(last >= 0, last, np.nan)).ffill().fillna(100.0).to_numpy()
+    return np.minimum(row + (time > 100.0 * row + phase[row]), len(last) - 1)
+
+
+def on_grid(orders: pd.DataFrame, last: np.ndarray) -> pd.DataFrame:
+    """What traded in each step: number and size of the orders of each side, highest price paid, lowest price got."""
+    rows, row, out = len(last), step_of(orders["time"].to_numpy(), last), {}
     for name, sign in (("buy", 1), ("sell", -1)):
         own = np.flatnonzero(orders["side"].to_numpy() == sign)
         out[name] = np.bincount(row[own], orders["size"].to_numpy(float)[own], minlength=rows).astype(np.float32)
