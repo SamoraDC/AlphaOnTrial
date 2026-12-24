@@ -2,7 +2,7 @@
  "slug": "crypto-pairs-frequency",
  "sealed": true,
  "design_sha256": "4ac543a498cc22718401cdc87b1da9eda3ff03b9d6f183449c782f3eba72bf01",
- "engine_sha256": "80dab376f292ec0a97d4190084b3a74620a763a947f99fa7314e72de8eea4f4b",
+ "engine_sha256": "23930b2483f5370cf93e9110c567b847fdafe50a19905f7c5ff5c9d1d1747172",
  "openings": [],
  "verdict": {
   "reproduction": "partly"
