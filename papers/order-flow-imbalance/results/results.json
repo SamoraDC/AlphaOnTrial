@@ -2,7 +2,7 @@
  "slug": "order-flow-imbalance",
  "sealed": false,
  "design_sha256": "d6149d0ede99540d2b48f0229131be996f47cf997870b3204fae886cc5c079c7",
- "engine_sha256": "78789f82c93780554620a3bcec70d4fc5f5c7c7e9eaed6c9575c1719b2cee8bb",
+ "engine_sha256": "440944cc97cdbdf1cac73ae72e3452bf2f00357fccec2d6aba50b1672811f362",
  "openings": [
   {
    "design_commit": "88469ceb86ea5cc97384aeb794469c1fc05dca20",
