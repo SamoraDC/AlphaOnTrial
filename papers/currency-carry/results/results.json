@@ -1,0 +1,233 @@
+{
+ "slug": "currency-carry",
+ "sealed": true,
+ "design_sha256": "b14042ae4ab4262c7ce6835ca62535df2b1f5c116c4e2dfd02a7057aadeae3d9",
+ "engine_sha256": "e5d94966c7fd5f80fc8e2c1d2e12953db5193aa9aa0e9809207955e4092a6dc8",
+ "openings": [
+  {
+   "inherited": true,
+   "opened": "2026-12-24",
+   "effects": [
+    "high_minus_low"
+   ],
+   "note": "in a rough check while papers were being chosen, with months up to 2021-05"
+  }
+ ],
+ "verdict": {
+  "reproduction": "reproduced"
+ },
+ "effects": {
+  "high_minus_low": {
+   "windows": {
+    "in_sample": {
+     "from": "1983-11-30",
+     "to": "2009-12-31",
+     "estimate": 5.00213,
+     "std_error": 1.73155,
+     "t": 2.88881,
+     "n": 314,
+     "freedom": 18.0,
+     "interval": [
+      1.36428,
+      8.63999
+     ],
+     "clear": true,
+     "net": {
+      "estimate": 5.00213,
+      "std_error": 1.73155,
+      "t": 2.88881,
+      "n": 314,
+      "freedom": 18.0,
+      "interval": [
+       1.36428,
+       8.63999
+      ],
+      "clear": true
+     },
+     "details": {
+      "sharpe": 0.552357,
+      "deviation": 9.05597,
+      "worst_month": -10.6586
+     }
+    }
+   },
+   "verdict": {
+    "reproduction": "reproduced"
+   },
+   "ours_over_published": 0.984672
+  },
+  "high_rate_side": {
+   "windows": {
+    "in_sample": {
+     "from": "1983-11-30",
+     "to": "2009-12-31",
+     "estimate": 7.12557,
+     "std_error": 2.31451,
+     "t": 3.07866,
+     "n": 314,
+     "freedom": 18.0,
+     "interval": [
+      2.26298,
+      11.9882
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "reproduced"
+   },
+   "ours_over_published": 1.14929
+  },
+  "low_rate_side": {
+   "windows": {
+    "in_sample": {
+     "from": "1983-11-30",
+     "to": "2009-12-31",
+     "estimate": 1.87317,
+     "std_error": 2.24407,
+     "t": 0.834719,
+     "n": 314,
+     "freedom": 18.0,
+     "interval": [
+      -2.84145,
+      6.58778
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "reproduced"
+   },
+   "ours_over_published": 0.803935
+  },
+  "interest_kept": {
+   "windows": {
+    "in_sample": {
+     "from": "1983-12-31",
+     "to": "2009-12-31",
+     "estimate": 70.7511,
+     "std_error": 14.9062,
+     "t": 4.74641,
+     "n": 313,
+     "freedom": 18.0,
+     "interval": [
+      39.4343,
+      102.068
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "reproduced"
+   },
+   "ours_over_published": 0.993696
+  },
+  "volatility_loss": {
+   "windows": {
+    "in_sample": {
+     "from": "1983-12-31",
+     "to": "2009-12-31",
+     "estimate": 0.846023,
+     "std_error": 0.436452,
+     "t": 1.93841,
+     "n": 313,
+     "freedom": 18.0,
+     "interval": [
+      -0.0709298,
+      1.76297
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "not reproduced"
+   },
+   "ours_over_published": 0.716968
+  },
+  "policy_rates": {
+   "windows": {
+    "in_sample": {
+     "from": "1983-11-30",
+     "to": "2009-12-31",
+     "estimate": 4.72586,
+     "std_error": 2.07587,
+     "t": 2.27657,
+     "n": 314,
+     "freedom": 18.0,
+     "interval": [
+      0.364615,
+      9.0871
+     ],
+     "clear": true,
+     "net": {
+      "estimate": 1.92842,
+      "std_error": 2.11266,
+      "t": 0.912796,
+      "n": 314,
+      "freedom": 18.0,
+      "interval": [
+       -2.5101,
+       6.36695
+      ],
+      "clear": false
+     },
+     "details": {
+      "sharpe": 0.478385,
+      "deviation": 9.87877,
+      "worst_month": -17.0069
+     }
+    }
+   },
+   "verdict": {
+    "reproduction": "reproduced"
+   },
+   "ours_over_published": 0.803717
+  }
+ },
+ "sources": [
+  {
+   "url": "https://data.bis.org/static/bulk/WS_CBPOL_csv_col.zip",
+   "sha256": "3b6083d6c3ff64e603890ded24f69aa1895fea1039667b73468f7c9adadbb54d",
+   "bytes": 284869,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.bis.org/static/bulk/WS_XRU_csv_col.zip",
+   "sha256": "7237be933cc31e6375ee7bf4aa61007da0ddbfae90314ebd2aba0650ca9cc235",
+   "bytes": 4889833,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_CSV.zip",
+   "sha256": "f1a8f8fbe751f733e5d4382744cbf0732160a288f10af8aba400867d8fa029ba",
+   "bytes": 13094,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_daily_CSV.zip",
+   "sha256": "22ddbe90cb8a14084074524f6c5c2b7d64f79ae31c7575143cefc0e68e0199fa",
+   "bytes": 178487,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://web.mit.edu/adrienv/www/CurrencyPortfolios.xls",
+   "sha256": "e08676e399a3c80714e55bd980350892785e8091f483af0784197fd815612d74",
+   "bytes": 536064,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://web.mit.edu/adrienv/www/Data_for_AugmentedUIP_allcountries.xls",
+   "sha256": "f939969335608c8b06b6287a5430d3e8a9b8c729c0645b2b84422388c18dd42e",
+   "bytes": 2232320,
+   "retrieved": "2026-12-24"
+  }
+ ]
+}
