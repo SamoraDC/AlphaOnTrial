@@ -107,3 +107,31 @@ def test_a_sealed_study_shows_nothing_after_the_sample(data, monkeypatch):
     monkeypatch.setattr(code, "monthly_costs", lambda study, d: pd.DataFrame(0.1, index=d.dates, columns=d.signals.index))
     tables = code.tables(SimpleNamespace(design=design, sealed=True))
     assert list(tables) == ["signals"] and not [c for c in tables["signals"] if "fter" in c or c == "Verdict"]
+
+
+def test_the_counts_in_the_text_are_those_of_the_table():
+    """Sentences with numbers that no generated table shows."""
+    folder = FILE.parent
+    text = " ".join((folder / "README.md").read_text(encoding="utf-8").split())
+    signals = pd.read_csv(folder / "results" / "signals.csv")
+    good = signals[signals["In sample t"] >= 1.96]
+    clean = good[good["Published %"].notna()]
+    weighted = good[good["Value-weighted after sample %"].notna()]
+    priced = good[good["After costs %"].notna()]
+    ratio = 100 * (clean["In sample %"] / clean["Published %"]).median()
+    count = good["Verdict"].value_counts()
+    above = lambda column: int((good[column] > 1.96).sum())  # noqa: E731
+    for sentence in (
+        f"Of the {len(signals)} signals, {len(good)} are significant again",
+        f"our median is {ratio:.0f}% of it",
+        f"So {count['holds'] + count['decayed']} signals are still clearly above zero, {count['vanished']} are clearly gone, "
+        f"and for {count['inconclusive']} the later years are too noisy to say",
+        f"{(signals['Adjusted p'] < 0.05).sum()} signals pass at a false discovery rate of 5%",
+        f"earns {weighted['Value-weighted after sample %'].mean():.2f}% per month after its sample instead of "
+        f"{weighted['After sample %'].mean():.2f}%",
+        f"{above('Value-weighted after sample t')} of {len(weighted)} are above zero instead of {above('After sample t')}",
+        f"For {len(priced)} signals there is an estimate",
+        f"falls from {priced['After sample %'].mean():.2f}% to {priced['After costs %'].mean():.2f}% per month",
+        f"and {(priced['After costs t'] > 1.96).sum()} stay above zero",
+    ):
+        assert sentence in text, sentence
