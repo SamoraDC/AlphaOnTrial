@@ -9,24 +9,28 @@ authors' code and data are on the [page of Lorenzo Garlappi](https://sites.googl
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
 | --- | --- | --- |
-| **partly** | **sealed** | **sealed** |
+| **partly** | **nothing to follow** | **not shown** |
 
-| Estimate (t) | Published | Ours, in sample |
-| --- | ---: | ---: |
-|  | 1973-07 to 2004-11 | 1973-07 to 2004-11 |
-| **Equal weights minus mean-variance weights**, monthly Sharpe ratio | 0.053 | 0.053 (0.9) |
-| Equal weights minus the average of the 12 models, monthly Sharpe ratio | 0.032 | 0.032 (1.0) |
-| Mean-variance free to hold cash or borrow, minus equal weights, monthly Sharpe ratio | 0.075 | 0.075 (1.4) |
-| Long-only portfolios: past averages ignored minus used, monthly Sharpe ratio | 0.082 | 0.082 (2.1)\* |
-| Least risk without short sales minus equal weights, monthly Sharpe ratio | 0.052 | 0.052 (1.9) |
-| Ten industries and the market in equal parts, minus the market alone, monthly Sharpe ratio | 0.021 | 0.022 (1.9) |
-| … the same after trading costs |  | 0.019 (1.7) |
+| Estimate (t) | Published | Ours, in sample | Before the sample | After the sample | Sample end to publication | After publication |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+|  | 1973-07 to 2004-11 | 1973-07 to 2004-11 | 1937-01 to 1973-06 | 2004-12 to 2026-10 | 2004-12 to 2009-05 | 2009-06 to 2026-10 |
+| **Equal weights minus mean-variance weights**, monthly Sharpe ratio | 0.053 | 0.053 (0.9) | 0.14 (0.6) | 0.026 (0.4) | −0.074 (−0.4) | 0.051 (0.7) |
+| Equal weights minus the average of the 12 models, monthly Sharpe ratio | 0.032 | 0.032 (1.0) | 0.037 (0.4) | 0.021 (0.6) | −0.0066 (−0.1) | 0.029 (0.8) |
+| Mean-variance free to hold cash or borrow, minus equal weights, monthly Sharpe ratio | 0.075 | 0.075 (1.4) | 0.056 (0.9) | −0.0049 (−0.1) | 0.19 (1.2) | −0.059 (−0.8) |
+| Long-only portfolios: past averages ignored minus used, monthly Sharpe ratio | 0.082 | 0.082 (2.1)\* | 0.00012 (0.0) | −0.060 (−1.4) | −0.0055 (−0.1) | −0.065 (−1.2) |
+| Least risk without short sales minus equal weights, monthly Sharpe ratio | 0.052 | 0.052 (1.9) | 0.014 (0.6) | −0.044 (−2.1) | −0.0046 (−0.1) | −0.053 (−2.0) |
+| Ten industries and the market in equal parts, minus the market alone, monthly Sharpe ratio | 0.021 | 0.022 (1.9) | 0.016 (2.1)\* | 0.0011 (0.1) | 0.024 (1.2) | −0.0047 (−0.2) |
+| … the same after trading costs |  | 0.019 (1.7) | 0.014 (1.9) | −0.0017 (−0.1) | 0.022 (1.1) | −0.0076 (−0.4) |
 
 \* the 95% interval excludes “no effect”.
 
+- Left after the sample: **49%** of the effect in the sample (no interval, the effect in the sample is not clearly above zero). The drop is 0.027 (t = 0.30, p = 0.38).
+- Half-life, if it decayed exponentially from the end of the sample: 9.25 years.
+- What these data can show: an unchanged effect would come out above zero with probability 11%; the smallest effect found with 80% is 0.21. The loss of half of it would show as a drop with probability 9%, and as *decayed* less often, since it must also stay above zero.
+
 ![Equal weights minus mean-variance weights over time](results/effect.svg)
 
-Data: 5 public files, addresses and hashes in `results/results.json`. Later data seen before this design existed, on 2026-12-24, for one of its four data sets, the ten industries, in a quick calculation of the search that proposed the paper: *Equal weights minus mean-variance weights; Equal weights minus the average of the 12 models*. Later data seen before this design existed, on 2026-12-24, only the side of equal weights, not that of the market, in the same calculation: *Ten industries and the market in equal parts, minus the market alone*. The later data are still sealed.
+Data: 5 public files, addresses and hashes in `results/results.json`. Later data seen before this design existed, on 2026-12-24, for one of its four data sets, the ten industries, in a quick calculation of the search that proposed the paper: *Equal weights minus mean-variance weights; Equal weights minus the average of the 12 models*. Later data seen before this design existed, on 2026-12-24, only the side of equal weights, not that of the market, in the same calculation: *Ten industries and the market in equal parts, minus the market alone*. The design was public in commit `d4e5d92` before the later data were opened on 2026-12-24.
 <!-- /results -->
 
 ## The claim
