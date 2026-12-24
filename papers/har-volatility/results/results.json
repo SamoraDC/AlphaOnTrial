@@ -1,0 +1,154 @@
+{
+ "slug": "har-volatility",
+ "sealed": true,
+ "design_sha256": "8dbcd1d25e7bead25a60c58744bd93b61254ad42ca6d21d63f9dbe2f0682d650",
+ "engine_sha256": "e5d94966c7fd5f80fc8e2c1d2e12953db5193aa9aa0e9809207955e4092a6dc8",
+ "openings": [],
+ "verdict": {
+  "reproduction": "reproduced"
+ },
+ "effects": {
+  "explained_tomorrow": {
+   "windows": {
+    "in_sample": {
+     "from": "2000-01-19",
+     "to": "2007-07-31",
+     "estimate": 68.0542,
+     "std_error": 7.02866,
+     "t": 9.68239,
+     "n": 31,
+     "freedom": 3.0,
+     "interval": [
+      45.6859,
+      90.4225
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "reproduced"
+   },
+   "ours_over_published": 0.977791
+  },
+  "saved_in_stocks": {
+   "windows": {
+    "in_sample": {
+     "from": "2000-02-15",
+     "to": "2007-07-31",
+     "estimate": 38.0409,
+     "std_error": 13.7712,
+     "t": 2.76236,
+     "n": 31,
+     "freedom": 3.0,
+     "interval": [
+      -5.78505,
+      81.8669
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "partly"
+   },
+   "ours_over_published": 0.967962
+  },
+  "saved_in_bonds": {
+   "windows": {},
+   "verdict": {
+    "reproduction": "not testable"
+   },
+   "ours_over_published": null
+  },
+  "saved_in_the_franc": {
+   "windows": {},
+   "verdict": {
+    "reproduction": "not testable"
+   },
+   "ours_over_published": null
+  },
+  "weight_of_the_week": {
+   "windows": {
+    "in_sample": {
+     "from": "1996-02-01",
+     "to": "2007-07-31",
+     "estimate": 0.28925,
+     "std_error": 0.0650052,
+     "t": 4.44964,
+     "n": 2893,
+     "freedom": 81.0,
+     "interval": [
+      0.15991,
+      0.41859
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "reproduced"
+   },
+   "ours_over_published": 0.843293
+  },
+  "weight_of_the_month": {
+   "windows": {
+    "in_sample": {
+     "from": "1996-02-01",
+     "to": "2007-07-31",
+     "estimate": 0.256514,
+     "std_error": 0.0444927,
+     "t": 5.76531,
+     "n": 2893,
+     "freedom": 81.0,
+     "interval": [
+      0.167988,
+      0.345041
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "reproduced"
+   },
+   "ours_over_published": 1.14515
+  }
+ },
+ "sources": [
+  {
+   "url": "https://cran.r-project.org/src/contrib/Archive/HARModel/HARModel_1.0.tar.gz",
+   "sha256": "5140beed3835c3295a531d950abd4671ab294141764267f74be6972722964a9f",
+   "bytes": 670867,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://dachxiu.chicagobooth.edu/data.php?ticker=84398",
+   "sha256": "01a599e7a9d8e2314ad25fbc14c42cddf0d66da68411ea5c6ee9dc4d78be49e1",
+   "bytes": 741021,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://dachxiu.chicagobooth.edu/data.php?ticker=ES&ft=1",
+   "sha256": "96cc4ef2e0a50322c62469acd96d3a8f4d20845062c3cf012652751d996235e4",
+   "bytes": 725150,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://dachxiu.chicagobooth.edu/data.php?ticker=SF&ft=1",
+   "sha256": "0d492c1d9cb07a43366f05f3c6dd635d7acfc37372b4a36b53d9d8f6c054b372",
+   "bytes": 429438,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://dachxiu.chicagobooth.edu/data.php?ticker=US&ft=1",
+   "sha256": "fb7426a2122472dc405c52f68c00ce296b8dac6b4fd8e5e8f902bb16e66b81fe",
+   "bytes": 340299,
+   "retrieved": "2026-12-24"
+  }
+ ]
+}
