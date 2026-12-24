@@ -2,7 +2,7 @@
  "slug": "publication-decay",
  "sealed": false,
  "design_sha256": "682e0d25d4ffa7844ed8aa175edbfd7bbf2cd0914fad9e2f143c2630c17e6629",
- "engine_sha256": "e5d94966c7fd5f80fc8e2c1d2e12953db5193aa9aa0e9809207955e4092a6dc8",
+ "engine_sha256": "e7f614bc2b50495d132aed2aeff4af37c2787f3f7b80b3ad48aeea6c69cc0f82",
  "openings": [
   {
    "design_commit": "1c58de8d1a727c3591b796ef30637cd3eebd7720",
@@ -19,7 +19,8 @@
    "design_commit": "eed3cb971a4f158be28e47de7f315896cf4b5fbb",
    "design_sha256": "682e0d25d4ffa7844ed8aa175edbfd7bbf2cd0914fad9e2f143c2630c17e6629",
    "engine_sha256": "e4f9f556ed74040d165880b988e52f07c3ce6e1ce36e328f58b262adc47a3dba",
-   "opened": "2026-12-24"
+   "opened": "2026-12-24",
+   "moved": []
   }
  ],
  "verdict": {
@@ -111,12 +112,12 @@
     "drop_p": 0.72084,
     "half_life_years": "infinite",
     "half_life_interval": [
-     6.44324,
+     6.37641,
      "infinite"
     ],
-    "power": 0.879266,
-    "power_of_halving": 0.362793,
-    "detectable": 43.6534
+    "power": 0.870853,
+    "power_of_halving": 0.370201,
+    "detectable": 43.976
    },
    "break": null
   },
@@ -190,9 +191,9 @@
      0.0,
      "infinite"
     ],
-    "power": 0.0233718,
-    "power_of_halving": 0.0452517,
-    "detectable": 173.671
+    "power": 0.0788757,
+    "power_of_halving": 0.0875243,
+    "detectable": 179.651
    },
    "break": null
   },
@@ -258,11 +259,11 @@
     "drop": 7.34972,
     "drop_t": 0.205603,
     "drop_p": 0.420136,
-    "half_life_years": 5.40702,
+    "half_life_years": 5.34637,
     "half_life_interval": null,
-    "power": 0.03865,
-    "power_of_halving": 0.0591703,
-    "detectable": 103.969
+    "power": 0.0593743,
+    "power_of_halving": 0.0739736,
+    "detectable": 105.204
    },
    "break": null
   },
@@ -372,14 +373,14 @@
     "drop": 0.0445076,
     "drop_t": 0.447189,
     "drop_p": 0.330417,
-    "half_life_years": 27.7756,
+    "half_life_years": 27.5671,
     "half_life_interval": [
-     2.42288,
+     2.37582,
      "infinite"
     ],
-    "power": 0.928253,
-    "power_of_halving": 0.455203,
-    "detectable": 0.270701
+    "power": 0.912957,
+    "power_of_halving": 0.467952,
+    "detectable": 0.274246
    },
    "break": null
   },
@@ -464,12 +465,12 @@
     "drop_p": 0.6353,
     "half_life_years": "infinite",
     "half_life_interval": [
-     0.707773,
+     0.657569,
      "infinite"
     ],
-    "power": 0.321409,
-    "power_of_halving": 0.156667,
-    "detectable": 0.308519
+    "power": 0.357957,
+    "power_of_halving": 0.169735,
+    "detectable": 0.312561
    },
    "break": null
   }
