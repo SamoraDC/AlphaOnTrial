@@ -102,6 +102,15 @@ says = [
   "Over all investors alphas add up to zero: if betas differ, those whose limit binds more than average pay those whose limit binds less.",
 ]
 
+[proof.outcome]
+module = "BettingAgainstBetaOutcome"
+theorems = ["BettingAgainstBetaOutcome.borrowing_does_not_help", "BettingAgainstBetaOutcome.the_cost_decides", "BettingAgainstBetaOutcome.forty_years"]
+says = [
+  "Borrowing multiplies gain and cost alike: the bet pays exactly when the cost per dollar traded is below the gain per dollar.",
+  "The later gain of 0.50% a month lies between two measured costs, 0.29% for 2008 to 2017 and 0.63% for 1968 to 2017.",
+  "What is left at the lower cost is expected to stand out from luck only after more than 40 years.",
+]
+
 [summary]
 note = "Before costs the bet still earns 0.50% a month since 2012, but whether it shrank is open. After costs no profit is shown: the paper's version loses most or all of it, and the version weighted by size is too noisy."
 who_pays = "Investors who want more than the market but may not or will not borrow, so they hold high-beta stocks that pay too little for their risk."
