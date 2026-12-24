@@ -91,3 +91,7 @@ says = [
   "If only estimates above a bar are published, later data show less on average even when no effect has changed.",
   "The fall before publication is at least the selection bias, and the extra fall after it contains none.",
 ]
+
+[summary]
+note = "The average stock signal earns 59 percent less after publication, as the paper said; about a third of the signals that reproduce are still clearly above zero before costs."
+who_pays = "Mostly holders of overpriced stocks that are hard to sell short: two thirds of what is left comes from the short side."
