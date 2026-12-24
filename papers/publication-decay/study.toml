@@ -91,6 +91,15 @@ says = [
   "The fall before publication is at least the selection bias, and the extra fall after it contains none.",
 ]
 
+[proof.outcome]
+module = "PublicationDecayOutcome"
+theorems = ["PublicationDecayOutcome.what_is_left_covers_the_cost", "PublicationDecayOutcome.their_cost_is_at_most", "PublicationDecayOutcome.most_is_left_where_trading_is_hard"]
+says = [
+  "When equal traders compete for a return, however many they are, what they leave is at least their cost.",
+  "If the average return after publication is the rest of such a competition, trading one of these signals costs the competitors at most 0.31% a month.",
+  "Two thirds of what is left lies on the short side, where the stock must also be borrowed.",
+]
+
 [summary]
 note = "The average stock signal earns 59 percent less after publication, as the paper said; more than a quarter of the signals that reproduce are still clearly above zero before costs."
 who_pays = "Mostly holders of overpriced stocks that are hard to sell short: two thirds of what is left comes from the short side."
