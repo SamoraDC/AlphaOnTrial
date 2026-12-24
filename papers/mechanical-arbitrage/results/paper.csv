@@ -1,0 +1,11 @@
+Number,Paper,Development days,Later days
+"Profit promised by a gap, median, bp",0.65,0.809216,
+"… mean, bp",0.74,0.949829,
+"… 99th percentile, bp",1.8,2.77228,
+"Profit kept, mean, bp",,0.890065,
+"Gaps a day, mean",801,5457.11,
+Gaps that closed in time %,99.99,96.6353,
+Opened by the liquid contract %,88.56,62.5698,
+Correlation over 0.1 s,0.4633,0.348274,
+Correlation over 1 s,0.6893,0.703329,
+Correlation over 60 s,0.9798,0.958653,
