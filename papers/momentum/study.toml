@@ -73,6 +73,15 @@ says = [
   "If the first two are absent, a positive expected profit means that prices absorb company news slowly.",
 ]
 
+[proof.outcome]
+module = "MomentumOutcome"
+theorems = ["MomentumOutcome.pays_iff_crashes_are_rare", "MomentumOutcome.the_later_years_are_such_a_bet", "MomentumOutcome.thirteen_crashes_take_it_all"]
+says = [
+  "A bet that earns a little in most months and loses much in a few earns something on average exactly when the crashes are rarer than a threshold given by the two sizes.",
+  "The averages after the sample are such a bet, with four losses of about 37% in 442 months.",
+  "With thirteen such months instead of four nothing would be left, before costs.",
+]
+
 [summary]
 note = "About half of the published return is left since 1990, but so unevenly that these data can call it neither alive nor dead; costs take most of the rest."
 who_pays = "Holders of past losers and people who sell winners early, most likely because they do not want to admit a loss; followers of the rule pay in crashes such as 2009."
