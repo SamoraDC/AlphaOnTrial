@@ -17,7 +17,7 @@ is not to knock papers down. It is to learn what works, where, for how long, and
 
 | Study | Paper | Unit | Published | Ours, in sample | After the sample (t) | Left | After costs (t) | Verdict |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| [Momentum](papers/momentum/README.md) | Jegadeesh and Titman (1993), JF | % per month | 1.31 | 1.33 | 0.70 (1.9) | 53% | 0.19 (0.6) | inconclusive |
+| [Momentum](papers/momentum/README.md) | Jegadeesh and Titman (1993), JF | % per month | 1.31 | 1.33 | 0.70 (1.9) | 53% | 0.84 → 0.19 (0.6) | inconclusive |
 
 Who pays:
 
@@ -34,6 +34,8 @@ Who pays:
 - **Decay of published stock signals**: Mostly holders of overpriced stocks that are hard to sell short: two thirds of what is left comes from the short side.
 
 \* the 95% interval excludes “no effect”.
+
+a → b: the version of the strategy that can be traded is another one than in the row; its result before and after costs.
 <!-- /results -->
 
 The [catalogue](catalogue/README.md) lists the papers that public data can test, and [`docs/DATA.md`](docs/DATA.md) says which free
@@ -46,8 +48,9 @@ sources can be trusted for what.
 2. **Reproduction.** Our number in the paper's sample against the published one.
 3. **The design becomes public.** Only when it is in a commit on the remote branch does `paperlab finalize` open the later
    years. The commit and the hash of the design are recorded in `results/openings.json`. Any later change of the design or
-   the code closes the study again until the new version is public too, and adds another record. Only the first opening is
-   blind, and every report says how many there were.
+   of the study's own code closes it again until the new version is public too, and adds another record. A correction of the shared
+   statistics does not close a study, but every result must be computed again. Only the first opening is blind, and every report
+   says how many there were.
 4. **Later data.** The same estimate after the sample, split at the publication date, with trading costs where the paper
    proposes a strategy.
 5. **Verdict by rule.** The same code judges every study. Nobody writes a verdict by hand.
@@ -63,24 +66,26 @@ are one-sided tests at 5%. What cannot be shown is called open, not dead.
 
 | Question | Answers |
 | --- | --- |
-| Reproduction | **reproduced**: 75% to 133% of the published size, and above zero unless the paper's own number was not. **partly**: only one of the two. **not reproduced**. **not testable**: the paper's data are not public. |
+| Reproduction | **reproduced**: 75% to 133% of the published size, and above zero unless the paper's own number was not. **partly**: above zero, but only one of the two. **not reproduced**. **not testable**: the paper's data are not public. |
 | After the sample | **holds**: above zero, and more than half of the effect in the sample. **decayed**: above zero, but smaller than in the sample. **still positive**: above zero, but neither of these can be shown. **mostly gone**: not above zero, and less than half. **inconclusive**: not above zero, but half or more may still be there. **reversed**: below zero. **nothing to follow**: our own number in the sample was not above zero. |
-| In another market | **present**, **absent**, **inconclusive** or **reversed**, for papers whose data are not public. Only presence is judged, because a different size may come from the market and not from time. |
-| Tradable after costs | **yes**: the version that can be traded earned something after costs, after the sample. **no**: it lost. **not shown**: neither is clear. **not a strategy**: the paper proposes none. |
+| In another market | For papers whose data are not public. **present**: above zero. **absent**: not above zero, and less than half of the published size; a smaller effect may still be there. **inconclusive**: neither can be shown. **reversed**: below zero. A smaller size alone is not called decay, because it may come from the market and not from time. |
+| Tradable after costs | **yes**: the version that can be traded earned something after costs, after the sample. **no**: it lost. **not shown**: neither is clear. **not a strategy**: the paper proposes none. **not tested**: the costs are not known for most of the later years. |
+
+Fewer than 24 later observations give **too few data**.
 
 How to read them:
 
-- **Many answers are open because the data are short.** An effect as strong as momentum, with 37 later years, gets the right word
-  about 87% of the time when nothing changed or when nothing is left, but only 56% when half is left. For a typical published signal most answers are
-  *still positive* or *inconclusive*.
+- **Many answers are open because the data are short.** Take an effect with the size and the volatility of momentum and 37 later years.
+  The rules find the exact word in about half of the cases when nothing changed or when nothing is left, and in less than one case in
+  ten when half is left. Otherwise they say *inconclusive* or *still positive*.
 - **Some decay is luck, not time.** Papers get published because their sample was good. If the true effect stands two standard errors
   above zero and never changes, the median share left is still only about three quarters.
 - **Standard errors** allow for observations that depend on each other and stay honest in short windows (equal-weighted cosine
   estimator with Student's t; [Lazarus, Lewis, Stock and Watson 2018](https://doi.org/10.1080/07350015.2018.1506926)). Slopes and ratios
   that a few weeks decide, such as a crisis, get a larger error and fewer degrees of freedom.
 
-*Left* is the later effect as a share of the effect in our own reproduction. Every report gives its interval, the half-life, what
-the data could have shown and, with 180 observations or more, the most likely break.
+*Left* is the later effect as a share of the effect in our own reproduction. Reports with the paper's own sample give its interval,
+the half-life and what the data could have shown; for a mean return with 180 observations or more also the most likely break.
 
 ## Running it
 
