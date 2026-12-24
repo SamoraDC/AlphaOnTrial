@@ -1,8 +1,10 @@
 """
 Readers of the data sources that several studies share.
 
-Returns are decimals, one row per period, indexed by the last day of the period.
-A study must pass what it reads through ``study.visible``.
+Returns are decimals, one row per period, indexed by the last day of the period. That is the day a
+return is earned, not always the day a number is known: read the warnings of each reader. A study
+passes what it reads through ``study.visible`` at once; while it is sealed, the readers marked
+``limited`` stop at the end of the sample by themselves.
 """
 
 import io
@@ -15,7 +17,7 @@ from typing import Dict, List, Tuple
 import numpy as np
 import pandas as pd
 
-from paperlab.sources import fetch, forget_file
+from paperlab.sources import fetch, forget_file, limited
 
 FRENCH = "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/{name}_CSV.zip"
 OPENAP = "https://huggingface.co/datasets/OpenSourceAP/CrossSection/resolve/Data-Release-2026.10/{path}"
@@ -31,6 +33,7 @@ _FRENCH_ROW = re.compile(r"^\s*(\d{8}|\d{6}|\d{4})\s*,")
 # ------------------------------------------------------ Kenneth French's library
 
 
+@limited
 def french_tables(name: str) -> List[Tuple[str, pd.DataFrame]]:
     """Every table of a file, as (title, frame) in file order; annual tables have year-end dates."""
     with zipfile.ZipFile(fetch(FRENCH.format(name=name))) as archive:
@@ -48,6 +51,8 @@ def parse_french(text: str) -> List[Tuple[str, pd.DataFrame]]:
         columns = [c.strip() for c in lines[i].split(",")[1:]]
         dates, rows = [], []
         i += 1
+        while i < len(lines) and not lines[i].strip():  # some headers are followed by a blank line
+            i += 1
         while i < len(lines) and _FRENCH_ROW.match(lines[i]):
             date, *values = lines[i].split(",")
             dates.append(date.strip())
@@ -87,6 +92,7 @@ def openap_signals() -> pd.DataFrame:
     return pd.read_csv(fetch(OPENAP.format(path="SignalDoc.csv"))).set_index("Acronym")
 
 
+@limited
 def openap(path: str = "Portfolios/Full Sets OP/PredictorLSretWide.parquet") -> pd.DataFrame:
     """One of their parquet files as stored: returns in percent, dates in a column."""
     return pd.read_parquet(fetch(OPENAP.format(path=path.replace(" ", "%20"))))
@@ -102,6 +108,7 @@ def openap_long_short() -> pd.DataFrame:
 # -------------------------------------------------------------- single series
 
 
+@limited
 def fred(series: str) -> pd.Series:
     """
     A FRED series as published; missing values dropped.
@@ -113,11 +120,14 @@ def fred(series: str) -> pd.Series:
     return frame.iloc[:, 0].dropna().rename(series)
 
 
+@limited
 def yahoo(symbol: str, end: str) -> pd.DataFrame:
     """
     Daily open, high, low, close, volume and ``adjusted`` close up to ``end``.
 
-    Use ``adjusted`` only for returns: its level contains later dividends.
+    No level is the price of that day: all are divided by later splits, and ``adjusted`` also
+    contains later dividends. Use them for returns only. The terms of Yahoo forbid automated
+    collection without permission; prefer another source.
     """
     stamp = int((pd.Timestamp(end) + pd.Timedelta(days=1)).timestamp())
     payload = json.loads(fetch(YAHOO.format(symbol=symbol, end=stamp)).read_text())
@@ -134,11 +144,14 @@ def parse_yahoo(payload: Dict) -> pd.DataFrame:
     return frame[~frame.index.duplicated(keep="last")].sort_index()
 
 
+@limited
 def binance_klines(symbol: str, interval: str, first: str, last: str, market: str = "spot") -> pd.DataFrame:
     """
     Candles from Binance's public files, indexed by the last instant of each candle.
 
-    ``market`` is 'spot' or 'futures/um'. Times are UTC. Months are 'YYYY-MM'.
+    ``market`` is 'spot' or 'futures/um'. Times are UTC. Months are 'YYYY-MM'. Hours without
+    trading, for example in February 2018, are absent and not marked, and the candles after an
+    outage may start at an odd minute: look at the time between rows before taking returns.
     """
     parts = []
     for month in pd.period_range(first, last, freq="M"):
@@ -171,6 +184,7 @@ SHILLER = ("https://img1.wsimg.com/blobby/go/e5e77e0b-59d1-44d9-ab25-4763ac982e5
 FED_CURVE = "https://www.federalreserve.gov/data/yield-curve-tables/feds200628.csv"
 
 
+@limited
 def aqr(file: str, sheet: str) -> pd.DataFrame:
     """One sheet of an AQR workbook, for example ``Betting-Against-Beta-Equity-Factors-Monthly``, in decimals."""
     return parse_aqr(pd.read_excel(fetch(AQR.format(file=file)), sheet_name=sheet, header=None))
@@ -183,6 +197,12 @@ def parse_aqr(raw: pd.DataFrame) -> pd.DataFrame:
         raise ValueError("this sheet has no dates in its first column")
     first = int(np.argmax(dates.notna()))
     names = [str(c).strip() for c in raw.iloc[first - 1, 1:]]
+    if sum(re.fullmatch(r"-?\d*\.\d+(e-?\d+)?", n) is not None for n in names) > len(names) / 2:
+        raise ValueError("the row above the first known date holds numbers: this sheet writes its dates in another way")
+    known = [n for n in names if n != "nan"]
+    if len(set(known)) < len(known):  # several blocks side by side, named in the row above
+        blocks = raw.iloc[first - 2, 1:].ffill()
+        names = [n if n == "nan" else f"{str(b).strip()}: {n}" for b, n in zip(blocks, names)]
     frame = raw.iloc[:, 1:][dates.notna()].apply(pd.to_numeric, errors="coerce")
     frame.columns, frame.index = names, dates[dates.notna()]
     if len(frame) > 1 and np.median(np.diff(frame.index.to_numpy()).astype("timedelta64[D]").astype(int)) > 25:
@@ -191,10 +211,12 @@ def parse_aqr(raw: pd.DataFrame) -> pd.DataFrame:
 
 
 def _aqr_date(value: object) -> pd.Timestamp:
-    """The workbooks use real dates, month/day/year and yearmonth."""
+    """The workbooks use real dates, month/day/year, yearmonth and, before 1900, year-month-day as text."""
     if isinstance(value, datetime):
         return pd.Timestamp(value)
     text = str(value).strip()
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", text):
+        return pd.Timestamp(text)
     if re.fullmatch(r"(19|20)\d{4}", text):
         return pd.Timestamp(f"{text[:4]}-{text[4:]}-01") + pd.offsets.MonthEnd(0)
     if re.fullmatch(r"\d{1,2}/\d{1,2}/\d{4}", text):
@@ -202,7 +224,8 @@ def _aqr_date(value: object) -> pd.Timestamp:
     return pd.NaT
 
 
-def global_q(file: str = "q5_factors_monthly_2024") -> pd.DataFrame:
+@limited
+def global_q(file: str = "q5_factors_monthly_2025") -> pd.DataFrame:
     """The q factors of Hou, Xue and Zhang in decimals; the site may answer with a web page instead."""
     url = GLOBAL_Q.format(file=file)
     text = fetch(url).read_text()
@@ -217,8 +240,15 @@ def global_q(file: str = "q5_factors_monthly_2024") -> pd.DataFrame:
     return frame / 100.0
 
 
+@limited
 def goyal_welch(sheet: str = "Monthly") -> pd.DataFrame:
-    """Predictors of the equity premium, updated yearly; 'Monthly', 'Quarterly' or 'Annual'."""
+    """
+    Predictors of the equity premium, updated yearly; 'Monthly', 'Quarterly' or 'Annual'.
+
+    Not all of it was known on its date. Monthly dividends and earnings are interpolated between
+    quarter ends, so the first two months of a quarter contain a part of its end; earnings are
+    published months later; inflation has the label of its own month and is published in the next.
+    """
     frame = pd.read_excel(fetch(GOOGLE_SHEET.format(id=GOYAL_WELCH)), sheet_name=sheet)
     key = frame.pop(frame.columns[0]).astype(int).astype(str)
     if sheet == "Monthly":
@@ -230,8 +260,15 @@ def goyal_welch(sheet: str = "Monthly") -> pd.DataFrame:
     return frame.apply(pd.to_numeric, errors="coerce")
 
 
+@limited
 def shiller() -> pd.DataFrame:
-    """Shiller's monthly S&P composite since 1871. Prices are averages of the month, not closing prices."""
+    """
+    Shiller's monthly S&P composite since 1871. Prices are averages of the month, not closing prices.
+
+    Dividends and earnings are interpolated between quarter ends and look ahead by up to two
+    months, as in ``goyal_welch``. The last row is the running month: price and rate of one day,
+    and the last two values of ``cpi`` are guesses. The ``real_`` columns are in today's dollars.
+    """
     raw = pd.read_excel(fetch(SHILLER), sheet_name="Data", header=None)
     head = int((raw.iloc[:, 0].astype(str).str.strip() == "Date").to_numpy().argmax())
     names = ["date", "price", "dividend", "earnings", "cpi", "date_fraction", "rate_10y", "real_price", "real_dividend",
@@ -245,6 +282,7 @@ def shiller() -> pd.DataFrame:
     return frame.apply(pd.to_numeric, errors="coerce")
 
 
+@limited
 def fed_yields() -> pd.DataFrame:
     """Daily Treasury curve of Gurkaynak, Sack and Wright: SVENY01 is the one-year zero yield, in percent."""
     text = fetch(FED_CURVE).read_text()
@@ -252,6 +290,7 @@ def fed_yields() -> pd.DataFrame:
     return pd.read_csv(io.StringIO(text[start:]), index_col="Date", parse_dates=True, na_values=["NA", -999.99])
 
 
+@limited
 def liu_wu_yields() -> pd.DataFrame:
     """Monthly zero yields of Liu and Wu, one column per maturity in months, continuously compounded, in percent."""
     raw = pd.read_excel(fetch(GOOGLE_SHEET.format(id=LIU_WU)), header=None)
