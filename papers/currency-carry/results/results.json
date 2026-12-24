@@ -2,7 +2,7 @@
  "slug": "currency-carry",
  "sealed": true,
  "design_sha256": "b14042ae4ab4262c7ce6835ca62535df2b1f5c116c4e2dfd02a7057aadeae3d9",
- "engine_sha256": "e5d94966c7fd5f80fc8e2c1d2e12953db5193aa9aa0e9809207955e4092a6dc8",
+ "engine_sha256": "e7f614bc2b50495d132aed2aeff4af37c2787f3f7b80b3ad48aeea6c69cc0f82",
  "openings": [
   {
    "inherited": true,
