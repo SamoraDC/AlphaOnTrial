@@ -119,3 +119,6 @@ says = [
 [summary]
 note = "From 2010 to May 2021 the carry trade earned almost nothing after costs, but eleven years are too few to call it dead; a version with central bank rates still earned something before costs, up to 2026."
 who_pays = "Most likely those who owe high-rate currencies and pay for foreign money; perhaps also savers who hold low-rate currencies as shelter from crises."
+kind = "carry"
+horizon = "a month"
+why = "Since 2010 high-rate currencies fell by about as much as their extra interest paid, so almost nothing was left; eleven years cannot say whether that lasts."
