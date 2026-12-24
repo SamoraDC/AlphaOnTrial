@@ -4,6 +4,7 @@ python -m paperlab finalize STUDY...  open the later data; the design must be on
 python -m paperlab report [STUDY...]   rewrite the generated tables of these studies, or of all and the front page;
                                       --check fails if one was old
 python -m paperlab numbers [STUDY...]  numbers in the prose that no result contains, for a person to check
+python -m paperlab article DOI...      the reference and where the article can be read legally
 python -m paperlab prove STUDY...      check the Lean proof of these studies alone
 python -m paperlab proofs [--write]   build the Lean proofs and list their axioms; --write updates lakefile.toml
 """
@@ -12,7 +13,7 @@ import argparse
 import sys
 from typing import Any, Dict
 
-from paperlab import numbers, proofs, report
+from paperlab import articles, numbers, proofs, report
 from paperlab.study import ROOT, Study
 
 
@@ -29,7 +30,7 @@ def show(study: Study, results: Dict[str, Any]) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(prog="paperlab", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=["run", "finalize", "report", "numbers", "prove", "proofs"])
+    parser.add_argument("command", choices=["run", "finalize", "report", "numbers", "article", "prove", "proofs"])
     parser.add_argument("studies", nargs="*")
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--write", action="store_true")
@@ -42,6 +43,9 @@ def main() -> int:
     if options.command == "numbers":
         chosen = [Study(name) for name in options.studies] or report.studies()
         print("\n".join(line for study in chosen for line in numbers.unmatched(study)) or "every number has a source")
+        return 0
+    if options.command == "article":
+        print("\n".join(articles.describe(doi) for doi in options.studies))
         return 0
     if options.command == "prove":
         said = {name: proofs.check_one(Study(name)) for name in options.studies}
