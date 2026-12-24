@@ -43,6 +43,32 @@ def test_aqr_names_are_found_without_a_date_heading():
     assert library.parse_aqr(raw)["TSMOM"].iloc[0] == 0.04
 
 
+def test_aqr_monthly_sheets_end_on_the_last_day_of_the_month():
+    raw = pd.DataFrame([[None, "TSMOM"], [datetime(1985, 1, 31), 0.04], [datetime(1985, 3, 29), 0.01], [datetime(1985, 4, 30), 0.0]])
+    assert list(library.parse_aqr(raw).index.day) == [31, 31, 30]
+    daily = pd.DataFrame([[None, "TSMOM"], [datetime(1985, 1, 30), 0.04], [datetime(1985, 1, 31), 0.01], [datetime(1985, 2, 1), 0.0]])
+    assert list(library.parse_aqr(daily).index.day) == [30, 31, 1]
+    with pytest.raises(ValueError, match="no dates"):
+        library.parse_aqr(pd.DataFrame([["Disclosures", None], ["text", None]]))
+
+
+def test_a_web_page_instead_of_data_is_not_kept(tmp_path, monkeypatch):
+    monkeypatch.setattr(sources, "CACHE", tmp_path / "raw")
+    pages = [b"<html>robot check</html>", b"year,month,R_F\n1967,1,0.39\n"]
+    monkeypatch.setattr(sources, "_download", lambda url, file, headers, timeout: (file.write_bytes(pages.pop(0)), ("abc", 3))[1])
+    with pytest.raises(ValueError, match="web page"):
+        library.global_q("made_up")
+    assert library.global_q("made_up").loc["1967-01-31", "R_F"] == pytest.approx(0.0039)
+
+
+def test_bybit_files_that_run_backwards_are_turned_around(monkeypatch):
+    rows = pd.DataFrame({"timestamp": [3.0, 2.0, 2.0, 1.0], "side": ["Buy", "Sell", "Buy", "Buy"], "size": 1, "price": [13, 12, 11, 10]})
+    for frame in (rows, rows[::-1]):
+        monkeypatch.setattr(crypto.pd, "read_csv", lambda path, compression, frame=frame: frame.copy())
+        monkeypatch.setattr(crypto, "fetch", lambda url: url)
+        assert list(crypto.bybit_trades("X", "2021-02-01")["price"]) == [10, 11, 12, 13]
+
+
 def test_yahoo_days_use_the_time_of_the_exchange():
     quote = {"open": [1, 2, None], "high": [1, 2, None], "low": [1, 2, None], "close": [1, 2, None], "volume": [5, 6, None]}
     stamps = [int(pd.Timestamp(d, tz="America/New_York").timestamp()) for d in ("2024-01-02 09:30", "2024-01-03 09:30", "2024-01-04")]
@@ -56,7 +82,8 @@ def test_binance_candles_in_milliseconds_and_microseconds(scale, header):
     opened = 1735689600000 * scale
     closed = opened + 60_000 * scale - 1
     frame = library.parse_klines(f"{header}{opened},1,2,0.5,1.5,10,{closed},15,3,4,6,0\n")
-    assert frame.index[0] == pd.Timestamp("2025-01-01 00:01:00") and frame["close"].iloc[0] == 1.5
+    last = pd.Timestamp("2025-01-01 00:00:59.999999" if scale > 1 else "2025-01-01 00:00:59.999")
+    assert frame.index[0] == last and frame["close"].iloc[0] == 1.5
     assert frame["opened"].iloc[0] == pd.Timestamp("2025-01-01") and "ignore" not in frame
 
 
@@ -84,21 +111,45 @@ def test_binance_files_with_and_without_a_header():
         assert frame["price"].iloc[0] == 100.5 and crypto._times(frame["time"])[0] == pd.Timestamp("2023-11-14 22:13:20")
 
 
-def test_reduced_tables_are_made_once_and_remember_their_sources(tmp_path, monkeypatch):
+class Calls:
+    def __init__(self):
+        self.files = []
+
+
+@pytest.fixture
+def offline(tmp_path, monkeypatch):
     monkeypatch.setattr(sources, "CACHE", tmp_path / "raw")
     monkeypatch.setattr(sources, "_download", lambda url, file, headers, timeout: (file.write_bytes(b"raw"), ("abc", 3))[1])
-    calls = []
+    sources.forget_used()
+    yield tmp_path
+    sources.forget_used()
+
+
+def test_reduced_tables_are_made_once_and_remember_their_sources(offline):
+    calls = Calls()
 
     def make():
-        calls.append(sources.fetch("https://example.invalid/big.zip"))
+        calls.files.append(sources.fetch("https://example.invalid/big.zip"))
         return pd.DataFrame({"x": [1.0]})
 
-    sources.forget_used()
-    sources.fetch("https://example.invalid/other.csv")
     for _ in range(2):
-        assert sources.cached("a", make, keep_raw=False)["x"].iloc[0] == 1.0
-        assert [r["url"][-9:] for r in sources.used()] == ["d/big.zip", "other.csv"]
         sources.forget_used()
         sources.fetch("https://example.invalid/other.csv")
-    assert len(calls) == 1 and not calls[0].exists()
-    sources.forget_used()
+        assert sources.cached("a", make, keep_raw=False)["x"].iloc[0] == 1.0
+        assert [r["url"][-9:] for r in sources.used()] == ["d/big.zip", "other.csv"]
+    assert len(calls.files) == 1 and not calls.files[0].exists()
+
+
+def test_reduced_tables_are_not_shared_by_accident(offline):
+    """The same name with another value, or in another study, is another table."""
+    tables = [sources.cached("same", lambda value=value: pd.DataFrame({"x": [value]}))["x"].iloc[0] for value in (1.0, 2.0)]
+    assert tables == [1.0, 2.0]
+    made = []
+    for study in ("one", "two"):
+        file = offline / study / "replicate.py"
+        file.parent.mkdir()
+        file.write_text("import pandas as pd\ndef make():\n    return pd.DataFrame({'x': ['%s']})\n" % study)
+        scope = {}
+        exec(compile(file.read_text(), str(file), "exec"), scope)
+        made.append(sources.cached("same", scope["make"])["x"].iloc[0])
+    assert made == ["one", "two"]
