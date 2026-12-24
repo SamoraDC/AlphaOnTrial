@@ -18,12 +18,12 @@ def effects(study):
     equal, by_size = spreads(study)
     january = equal.spread.index.month == 1
     return [
-        mean_effect("winners_minus_losers", equal.spread, net=by_size.spread - study.design["costs"]["pct_month"] / 100.0),
+        mean_effect("winners_minus_losers", equal.spread),
         mean_effect("outside_january", equal.spread[~january]),
         mean_effect("january_loss", -equal.spread[january]),
         mean_effect("winners_side", equal.long_side),
         mean_effect("losers_side", equal.short_side),
-        mean_effect("weighted_by_size", by_size.spread),
+        mean_effect("weighted_by_size", by_size.spread, net=by_size.spread - study.design["costs"]["pct_month"] / 100.0),
     ]
 
 
@@ -51,4 +51,4 @@ def tables(study):
     })
     worst = frame.nsmallest(8, "Winners minus losers %") * 100.0
     worst.insert(0, "Month", worst.index.strftime("%Y-%m"))
-    return {"worst_months": worst, "without_crashes": without_crashes(study)}
+    return {"worst_months": worst} if study.sealed else {"worst_months": worst, "without_crashes": without_crashes(study)}
