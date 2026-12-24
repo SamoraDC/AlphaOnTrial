@@ -127,6 +127,10 @@ module = "EquityPremium"
 theorems = ["EquityPremium.expected_gain", "EquityPremium.late_failure_means_change", "EquityPremium.assumptions_are_possible"]
 says = [
   "The expected gain of the regression over the past average is the squared signal times the squared slope less the sampling variance of the fitted slope.",
-  "A regression that is expected to win early and to lose later has changed in between; a lack of data hurts early forecasts, not late ones.",
+  "A regression that is expected to win early and to lose later has changed by then: with a stable relation, more years never turn an expected winner into an expected loser.",
   "All these assumptions can hold together, for every line, every path of the predictor and every pattern of changes.",
 ]
+
+[summary]
+note = "On average, sixteen famous predictors again missed the US stock market by a little more than its own past average did, but twenty yearly forecasts are too few to tell."
+who_pays = "Investors who leave stocks because a model calls them expensive: they miss the reward for risk, which goes to those who hold on. After counting their lower risk, the loss is not clear."
