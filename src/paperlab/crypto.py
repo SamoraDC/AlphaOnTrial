@@ -98,6 +98,8 @@ def rebuild(lines: Iterator[bytes], levels: int) -> Iterator[Book]:
 def bybit_trades(symbol: str, date: str) -> pd.DataFrame:
     """Trades of one day in time order: price, size and ``sign`` of the taker."""
     frame = pd.read_csv(fetch(BYBIT_TRADES.format(symbol=symbol, date=date)), compression="gzip")
+    if frame["timestamp"].iloc[0] > frame["timestamp"].iloc[-1]:
+        frame = frame[::-1]  # files of the first years run backwards, also inside the same second
     out = pd.DataFrame({"price": frame["price"], "size": frame["size"], "sign": np.where(frame["side"] == "Buy", 1, -1)})
     out.index = pd.to_datetime(frame["timestamp"].astype(float), unit="s")
     return out.sort_index(kind="stable")
