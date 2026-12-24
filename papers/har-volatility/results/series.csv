@@ -1,5 +1,9 @@
 Volatility from,Numbers,Days,Explained tomorrow %,Saved %,ARFIMA error (HAR = 100),Weight of the day,Weight of the week,Weight of the month
 "Fund, five-minute returns","Ours, in sample",2000-01 to 2007-07,68.0542,38.0409,94.4233,0.389717,0.28925,0.256514
+"Fund, five-minute returns",After the sample,2007-08 to 2026-10,72.683,20.3896,99.1147,0.502356,0.341534,0.0922789
 "Fund, every trade","Ours, in sample",2000-01 to 2007-07,70.6493,38.893,97.591,0.392826,0.278425,0.251249
+"Fund, every trade",After the sample,2007-08 to 2026-10,79.6764,19.5484,99.8061,0.560421,0.333581,0.0541773
 "E-mini futures, five-minute returns","Ours, in sample",2001-10 to 2007-07,76.788,46.2859,90.1741,0.318655,0.39061,0.216557
+"E-mini futures, five-minute returns",After the sample,2007-08 to 2023-05,75.8299,24.9661,105.065,0.550311,0.28806,0.10756
 "Pit futures, five-minute returns","Ours, in sample",2001-05 to 2007-07,76.1954,45.2839,94.4078,0.372733,0.330537,0.229411
+"Pit futures, five-minute returns",After the sample,2007-08 to 2013-08,74.8762,33.9368,100.671,0.420402,0.418833,0.111431
