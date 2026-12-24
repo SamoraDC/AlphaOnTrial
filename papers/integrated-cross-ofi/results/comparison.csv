@@ -1,0 +1,9 @@
+R² out of sample %,Paper,Development,"Noise, 8 assets","Noise, 100 assets"
+"Same minute: own flow, best price",64.64,58.2834,,
+"… best price, all contracts",66.03,60.5694,,
+"… own flow, ten levels",83.83,71.527,,
+"… ten levels, all contracts",83.62,74.2666,,
+"Next minute: own flow, least squares",-37,-75.4235,-50.4098,-50.0891
+"… all contracts, LASSO",-10,-14.75,-12.8493,-14.2386
+"… own flow, LASSO",,-11.5847,-10.4703,-10.748
+"… own flow, the others' from 12 hours away, LASSO",,-13.1126,-12.8493,-14.2386
