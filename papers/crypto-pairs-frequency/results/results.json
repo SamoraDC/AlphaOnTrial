@@ -1,0 +1,139 @@
+{
+ "slug": "crypto-pairs-frequency",
+ "sealed": true,
+ "design_sha256": "4ac543a498cc22718401cdc87b1da9eda3ff03b9d6f183449c782f3eba72bf01",
+ "engine_sha256": "80dab376f292ec0a97d4190084b3a74620a763a947f99fa7314e72de8eea4f4b",
+ "openings": [],
+ "verdict": {
+  "reproduction": "partly"
+ },
+ "effects": {
+  "five_minutes": {
+   "windows": {
+    "in_sample": {
+     "from": "2018-01-09",
+     "to": "2019-09-28",
+     "estimate": 7.98625,
+     "std_error": 2.10588,
+     "t": 3.79235,
+     "n": 210,
+     "freedom": 14.0,
+     "interval": [
+      3.46958,
+      12.5029
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "partly"
+   },
+   "ours_over_published": 0.687877
+  },
+  "beyond_random": {
+   "windows": {
+    "in_sample": {
+     "from": "2018-01-09",
+     "to": "2019-09-28",
+     "estimate": 5.18321,
+     "std_error": 1.6399,
+     "t": 3.16069,
+     "n": 210,
+     "freedom": 14.0,
+     "interval": [
+      1.66598,
+      8.70044
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "reproduced"
+   },
+   "ours_over_published": 1.02233
+  },
+  "next_trade": {
+   "windows": {
+    "in_sample": {
+     "from": "2018-01-09",
+     "to": "2019-09-28",
+     "estimate": 10.6429,
+     "std_error": 2.34359,
+     "t": 4.54127,
+     "n": 210,
+     "freedom": 14.0,
+     "interval": [
+      5.61637,
+      15.6694
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {}
+  },
+  "hourly": {
+   "windows": {
+    "in_sample": {
+     "from": "2018-01-30",
+     "to": "2019-09-22",
+     "estimate": 3.31147,
+     "std_error": 0.996851,
+     "t": 3.32194,
+     "n": 61,
+     "freedom": 6.0,
+     "interval": [
+      0.87227,
+      5.75068
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "reproduced"
+   },
+   "ours_over_published": 1.06822
+  },
+  "futures": {
+   "windows": {},
+   "verdict": {}
+  },
+  "fade": {
+   "windows": {
+    "in_sample": {
+     "from": "2018-01-09",
+     "to": "2019-09-28",
+     "estimate": -80.7967,
+     "std_error": 50.211,
+     "t": -1.60914,
+     "n": 210,
+     "freedom": 14.0,
+     "interval": [
+      -188.489,
+      26.8952
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {}
+  }
+ },
+ "sources": [
+  {
+   "url": "https://data.binance.vision/data/spot/monthly/klines/",
+   "files": 2312,
+   "sha256": "0673015a90526fc8ae4c7f663849ffd45dff7fc4d870e968b4da598d7981d53c",
+   "bytes": 585438468,
+   "retrieved": "2026-12-24"
+  }
+ ]
+}
