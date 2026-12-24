@@ -13,7 +13,7 @@ from typing import Any, Dict, List, Optional
 
 import pandas as pd
 
-from paperlab import catalogue, decay
+from paperlab import catalogue, decay, shelf
 from paperlab.study import PAPERS, ROOT, Study, engine_sha256
 
 START, END = "<!-- results: written by `python -m paperlab report`, do not edit -->", "<!-- /results -->"
@@ -331,7 +331,8 @@ def write_all() -> List[str]:
     changed = [name for study in found for name in write_study(study)] + catalogue.write(ROOT / "catalogue", found)
     if insert(ROOT / "README.md", scoreboard(found)):
         changed.append("README.md")
-    return changed
+    made = {study.slug: load(study) for study in found if (study.path / "results" / "results.json").exists()}
+    return changed + shelf.write(ROOT / "library", found, made)
 
 
 def stale(found: List[Study]) -> List[str]:
@@ -343,4 +344,4 @@ def stale(found: List[Study]) -> List[str]:
                 out.append(f"{study.slug}: results are older than the design or the shared code, run it again")
             if not (study.path / "README.md").exists():
                 out.append(f"{study.slug}: has results but no report")
-    return out + catalogue.missing(ROOT / "catalogue", found)
+    return out + catalogue.missing(ROOT / "catalogue", found) + (shelf.missing(found) if (ROOT / "library").exists() else [])
