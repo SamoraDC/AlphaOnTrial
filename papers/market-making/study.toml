@@ -131,6 +131,15 @@ says = [
   "If only a falling price fills the bid and the price has no drift, the shares bought earn nothing or lose on average.",
 ]
 
+[proof.outcome]
+module = "MarketMakingOutcome"
+theorems = ["MarketMakingOutcome.keeps_at_most_the_distance", "MarketMakingOutcome.no_year_pays_the_regular_fee", "MarketMakingOutcome.lost_before_any_fee"]
+says = [
+  "If the price has no drift and fills are not more likely before a good move than before a bad one, a filled quote earns at most its distance from the market price, less the fee.",
+  "Even in the year with the widest quotes that distance was half of what a regular customer pays per trade.",
+  "Before any fee, a dealer who keeps what symmetric quotes kept needs a rebate of more than three and a half half-spreads per trade.",
+]
+
 [summary]
 note = "Leaning against the inventory cuts risk by more than half on real bitcoin prices too, but the profit of the simulation turns into a loss even before fees."
 who_pays = "In the model, traders in a hurry; on Binance, the slow dealer himself, whose quotes are filled mostly when the price is running through them."
