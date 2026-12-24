@@ -2,7 +2,7 @@
  "slug": "publication-decay",
  "sealed": false,
  "design_sha256": "682e0d25d4ffa7844ed8aa175edbfd7bbf2cd0914fad9e2f143c2630c17e6629",
- "engine_sha256": "b6228b470d1df72b6abdcf910a68c211593533f6ddbf556365fc960eb0d98363",
+ "engine_sha256": "9689c2cee5b3902d31bdbf8ce607b928925cc8f42918e526dc539b6f33e497bb",
  "openings": [
   {
    "design_commit": "1c58de8d1a727c3591b796ef30637cd3eebd7720",
