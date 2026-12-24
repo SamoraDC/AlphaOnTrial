@@ -1,0 +1,207 @@
+{
+ "slug": "equity-premium-prediction",
+ "sealed": true,
+ "design_sha256": "a5ad5d62d5440ef283b4d9b41fe7063baae929e4d238cf55e1049e05bd51786e",
+ "engine_sha256": "e5d94966c7fd5f80fc8e2c1d2e12953db5193aa9aa0e9809207955e4092a6dc8",
+ "openings": [],
+ "verdict": {
+  "reproduction": "partly"
+ },
+ "effects": {
+  "average_predictor": {
+   "windows": {
+    "in_sample": {
+     "from": "1965-12-31",
+     "to": "2005-12-31",
+     "estimate": 0.220099,
+     "std_error": 0.281211,
+     "t": 0.782684,
+     "n": 41,
+     "freedom": 4.0,
+     "interval": [
+      -0.560667,
+      1.00086
+     ],
+     "clear": false,
+     "net": null,
+     "details": {
+      "error_of_the_average": 15.8713,
+      "error_of_the_model": 16.0914
+     }
+    }
+   },
+   "verdict": {
+    "reproduction": "partly"
+   },
+   "ours_over_published": 0.956952
+  },
+  "dividend_price": {
+   "windows": {
+    "in_sample": {
+     "from": "1892-12-31",
+     "to": "2005-12-31",
+     "estimate": 0.113984,
+     "std_error": 0.251781,
+     "t": 0.452711,
+     "n": 114,
+     "freedom": 9.0,
+     "interval": [
+      -0.455585,
+      0.683553
+     ],
+     "clear": false,
+     "net": null,
+     "details": {
+      "error_of_the_average": 18.5575,
+      "error_of_the_model": 18.6714
+     }
+    }
+   },
+   "verdict": {
+    "reproduction": "partly"
+   },
+   "ours_over_published": 1.03622
+  },
+  "all_at_once": {
+   "windows": {
+    "in_sample": {
+     "from": "1965-12-31",
+     "to": "2005-12-31",
+     "estimate": 6.25023,
+     "std_error": 2.24007,
+     "t": 2.7902,
+     "n": 41,
+     "freedom": 4.0,
+     "interval": [
+      0.0308061,
+      12.4697
+     ],
+     "clear": true,
+     "net": null,
+     "details": {
+      "error_of_the_average": 15.8711,
+      "error_of_the_model": 22.1214
+     }
+    }
+   },
+   "verdict": {
+    "reproduction": "reproduced"
+   },
+   "ours_over_published": 1.00973
+  },
+  "timer_loss": {
+   "windows": {
+    "in_sample": {
+     "from": "1947-12-31",
+     "to": "2005-12-31",
+     "estimate": 0.104442,
+     "std_error": 0.169024,
+     "t": 0.617913,
+     "n": 697,
+     "freedom": 31.0,
+     "interval": [
+      -0.240285,
+      0.449169
+     ],
+     "clear": false,
+     "net": null,
+     "details": {
+      "stocks": 53.2863,
+      "stocks_of_the_patient": 124.696,
+      "months_with_fewer": 75.7532,
+      "months_with_more": 18.9383,
+      "return_given_up": 0.317215,
+      "worth_of_lower_risk": 0.212773
+     }
+    }
+   },
+   "verdict": {
+    "reproduction": "partly"
+   },
+   "ours_over_published": 1.04442
+  },
+  "timer_sells": {
+   "windows": {
+    "in_sample": {
+     "from": "1947-12-31",
+     "to": "2005-12-31",
+     "estimate": 0.39445,
+     "std_error": 0.172979,
+     "t": 2.28034,
+     "n": 697,
+     "freedom": 31.0,
+     "interval": [
+      0.0416573,
+      0.747244
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {}
+  },
+  "best_timer": {
+   "windows": {
+    "in_sample": {
+     "from": "1947-12-31",
+     "to": "2005-12-31",
+     "estimate": 0.144001,
+     "std_error": 0.110376,
+     "t": 1.30464,
+     "n": 697,
+     "freedom": 31.0,
+     "interval": [
+      -0.0811119,
+      0.369115
+     ],
+     "clear": false,
+     "net": {
+      "estimate": 0.135432,
+      "std_error": 0.108835,
+      "t": 1.24438,
+      "n": 697,
+      "freedom": 31.0,
+      "interval": [
+       -0.0865378,
+       0.357402
+      ],
+      "clear": false
+     },
+     "details": {
+      "stocks": 124.444,
+      "stocks_of_the_patient": 124.696,
+      "months_with_fewer": 28.1205,
+      "months_with_more": 33.5725,
+      "return_given_up": -0.14566,
+      "worth_of_lower_risk": -0.00165895
+     }
+    }
+   },
+   "verdict": {
+    "reproduction": "partly"
+   },
+   "ours_over_published": 1.00001
+  }
+ },
+ "sources": [
+  {
+   "url": "https://docs.google.com/spreadsheets/d/1qwpl2R_DNujpU5YUkk8lacP1tTeMb9iJ/export?format=xlsx",
+   "sha256": "8d210b779442a5a9206702060aac67c1de4283186c0f167ebdb4488d149be872",
+   "bytes": 485064,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://drive.google.com/uc?export=download&id=1T0pCslc2vxMDt7EFGI0MJ6mndeQvObBT",
+   "sha256": "7917e2627d1daeb917bc3460ca9ad23be1d109c6b0e5370dbc92cecf3d16e20d",
+   "bytes": 751104,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://www.ivo-welch.org/professional/goyal-welch/goyal-welch-plots.R",
+   "sha256": "b5a060758e5fdd5f8b0a53ad76150b43c805d828a8009d3e1f7eb261355d3a63",
+   "bytes": 4138,
+   "retrieved": "2026-12-24"
+  }
+ ]
+}
