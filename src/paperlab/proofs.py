@@ -5,12 +5,13 @@ A proof counts only if the study's own file states it as a theorem and Lean acce
 ``sorry`` and with no axiom beyond the three that ordinary mathematics in Lean uses. A person
 has to see whether the statement says something and whether its assumptions can hold together.
 
-A theorem about the outcome of a study uses numbers that were measured. Lean cannot know them,
+A study has two proofs: [proof] in study.toml names the one of the mechanism, [proof.outcome] the one of
+what came of it. A theorem about the outcome uses numbers that were measured. Lean cannot know them,
 so the file says where each one comes from and ``mismeasured`` compares it with the results:
 
     -- measured: reversal.after_sample.net.estimate
     def kept : ℚ := -2.01
-    -- measured: delay[Delay, s = 0.1][Spread]
+    -- measured: delay[Contract = BTCUSDT; Delay, s = 0.1][Spread]
     def spread : ℚ := 0.045
 """
 
@@ -24,7 +25,7 @@ import time
 from contextlib import contextmanager
 from fractions import Fraction
 from pathlib import Path
-from typing import Dict, Iterator, List, Optional
+from typing import Any, Dict, Iterator, List, Optional
 
 import pandas as pd
 
@@ -42,7 +43,9 @@ MEASURED = re.compile(r"^[ \t]*-- measured: (.+?)[ \t]*\n(?:[ \t]*(?:/--.*?-/|@\
 SHARED = ["Common.active_returns_sum_to_zero", "Common.gain_is_paid_by_the_others",
           "Common.noise_above_threshold_nonneg", "Common.published_estimates_overstate",
           "Common.falling_against_rising", "Common.filled_orders_earn_less",
-          "Common.equilibrium", "Common.gap_left", "Common.competition_leaves_the_cost"]
+          "Common.equilibrium", "Common.gap_left", "Common.competition_leaves_the_cost",
+          "Common.variance_of_average", "Common.observations_needed", "Common.no_exit_pays",
+          "Common.fast_enough_iff", "Common.speed_does_not_help"]
 HEAD = """# Written by `python -m paperlab proofs --write` from the [proof] tables of the studies.
 name = "papers"
 version = "0.1.0"
@@ -59,12 +62,18 @@ srcDir = "lean"
 """
 
 
+def parts(study: Study) -> List[Dict[str, Any]]:
+    """The proof of the mechanism and, once the results are known, that of the outcome."""
+    proof = study.design.get("proof")
+    return [] if proof is None else [proof, *([proof["outcome"]] if "outcome" in proof else [])]
+
+
 def proofs(studies: List[Study]) -> Dict[str, Study]:
     """Module name to study."""
     found: Dict[str, Study] = {}
     for study in studies:
-        if "proof" in study.design:
-            name = study.design["proof"]["module"]
+        for part in parts(study):
+            name = part["module"]
             if name in found or name == "Common":
                 other = found[name].slug if name in found else "lean/Common.lean"
                 raise ValueError(f"{study.slug} and {other} both use the Lean module {name}; one proof would never be checked")
@@ -73,21 +82,27 @@ def proofs(studies: List[Study]) -> Dict[str, Study]:
 
 
 def unstated(study: Study) -> List[str]:
-    """What is missing between the [proof] table of a study and its Lean file."""
-    proof = study.design["proof"]
-    file, theorems = study.path / f"{proof['module']}.lean", proof.get("theorems", [])
-    if not file.exists():
-        return [f"{study.slug}: {file.name} is missing"]
-    if not theorems or len(theorems) != len(proof.get("says", [])):
-        return [f"{study.slug}: every theorem needs one plain sentence in proof.says"]
-    text = file.read_text(encoding="utf-8")
-    return [f"{study.slug}: {file.name} does not state {name} as a theorem" for name in theorems
-            if not re.search(STATED.format(re.escape(name.rsplit(".", 1)[-1])), text, re.MULTILINE)]
+    """What is missing between the [proof] tables of a study and its Lean files."""
+    out = []
+    for part in parts(study):
+        file, theorems = study.path / f"{part['module']}.lean", part.get("theorems", [])
+        if not file.exists():
+            out.append(f"{study.slug}: {file.name} is missing")
+        elif not theorems or len(theorems) != len(part.get("says", [])):
+            out.append(f"{study.slug}: every theorem of {file.name} needs one plain sentence in 'says'")
+        else:
+            text = file.read_text(encoding="utf-8")
+            out += [f"{study.slug}: {file.name} does not state {name} as a theorem" for name in theorems
+                    if not re.search(STATED.format(re.escape(name.rsplit(".", 1)[-1])), text, re.MULTILINE)]
+    return out
 
 
 def mismeasured(study: Study) -> List[str]:
-    """Numbers of the Lean file that are not the ones of the results, or whose place in the results does not exist."""
-    file = study.path / f"{study.design['proof']['module']}.lean"
+    """Numbers of the Lean files that are not the ones of the results, or whose place in the results does not exist."""
+    return [line for part in parts(study) for line in _mismeasured(study, study.path / f"{part['module']}.lean")]
+
+
+def _mismeasured(study: Study, file: Path) -> List[str]:
     text, out = file.read_text(encoding="utf-8"), []
     found = MEASURED.findall(text)
     if len(found) != len(re.findall(r"^[ \t]*-- measured:", text, re.MULTILINE)):
@@ -113,14 +128,19 @@ def _literal(written: str) -> tuple:
 
 
 def _look_up(study: Study, place: str) -> float:
-    """'effect.window.estimate' or 'effect.window.net.estimate' in results.json, 'table[Column = value][Column]' in a table."""
-    table = re.fullmatch(r"([\w-]+)\[(.+) = (.+)\]\[(.+)\]", place)
+    """
+    'effect.window.estimate' or 'effect.window.net.estimate' in results.json, 'table[Column = value][Column]' in a table;
+    'table[Column = value; Other column = value][Column]' if one column does not name the row.
+    """
+    table = re.fullmatch(r"([\w-]+)\[(.+)\]\[(.+)\]", place)
     if table:
-        frame = pd.read_csv(study.path / "results" / f"{table[1]}.csv", dtype=str, keep_default_na=False)
-        rows = frame[frame[table[2]] == table[3]]
+        rows = pd.read_csv(study.path / "results" / f"{table[1]}.csv", dtype=str, keep_default_na=False)
+        for condition in table[2].split("; "):
+            column, _, value = condition.partition(" = ")
+            rows = rows[rows[column] == value]
         if len(rows) != 1:
             raise ValueError(f"{len(rows)} rows")
-        return float(rows[table[4]].iloc[0])
+        return float(rows[table[3]].iloc[0])
     effect, window, *path = place.split(".")
     value = json.loads((study.path / "results" / "results.json").read_text(encoding="utf-8"))["effects"][effect]["windows"][window]
     for key in path:
@@ -143,9 +163,9 @@ def problems(studies: List[Study], build: bool = True) -> List[str]:
     if (ROOT / "lakefile.toml").read_text() != lakefile(studies):
         out.append("lakefile.toml is old: run python -m paperlab proofs --write")
     theorems = list(SHARED)
-    for study in found.values():
+    for study in {study.slug: study for study in found.values()}.values():  # a study with two proofs counts once
         out += unstated(study) or mismeasured(study)
-        theorems += study.design["proof"].get("theorems", [])
+        theorems += [t for part in parts(study) for t in part.get("theorems", [])]
     if out or not build:
         return out
     run = subprocess.run(["lake", "build"], cwd=ROOT, capture_output=True, text=True)
@@ -178,10 +198,18 @@ def check_one(study: Study, slots: int = 2) -> str:
     wrong = unstated(study) or mismeasured(study)
     if wrong:
         return "\n".join(wrong)
-    proof = study.design["proof"]
+    return "\n".join(filter(None, (_check(study, part, slots) for part in parts(study))))
+
+
+def _check(study: Study, proof: Dict[str, Any], slots: int) -> str:
     source = (study.path / f"{proof['module']}.lean").read_text(encoding="utf-8")
     prints = "\n".join(f"#print axioms {t}" for t in proof["theorems"])
+    own = [p["module"] for p in parts(study) if re.search(rf"^(?:public )?import {p['module']}$", source, re.MULTILINE)]
     with _one_of(slots), tempfile.TemporaryDirectory() as folder:
+        if own:  # the proof of the outcome may build on that of the mechanism
+            made = subprocess.run(["lake", "build", *own], cwd=ROOT, capture_output=True, text=True)
+            if made.returncode:
+                return made.stdout + made.stderr
         file = Path(folder) / f"{proof['module']}.lean"
         file.write_text(f"{source}\n{prints}\n", encoding="utf-8")
         run = subprocess.run(["lake", "env", "lean", str(file)], cwd=ROOT, capture_output=True, text=True, timeout=900)
