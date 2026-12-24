@@ -37,7 +37,7 @@ The authors publish [their data](https://web.mit.edu/adrienv/www/Data.html); we 
 
 ![High-rate minus low-rate currencies, after bid-ask spreads over time](results/effect.svg)
 
-Data: 6 public files, addresses and hashes in `results/results.json`. Later data seen before this design existed, on 2026-12-24, in a rough check while papers were being chosen, with months up to 2021-05: *High-rate minus low-rate currencies, after bid-ask spreads*. The design was public in commit `88469ce` before the later data were opened on 2026-12-24.
+Data: 6 public files, addresses and hashes in `results/results.json`. Later data seen before this design existed, on 2026-12-24, in a rough check while papers were being chosen, with months up to 2021-05: *High-rate minus low-rate currencies, after bid-ask spreads*. The design was public in commit `88469ce` before the later data were opened on 2026-12-24. The shared statistics or data readers were corrected after the opening, and all numbers were computed again.
 <!-- /results -->
 
 ## The claim
