@@ -1,11 +1,22 @@
 {
  "slug": "market-making",
- "sealed": true,
+ "sealed": false,
  "design_sha256": "0b231959d1c7193b66e14415304ec5c671fc0a1cb206fda9d157de4de60610cb",
  "engine_sha256": "e7f614bc2b50495d132aed2aeff4af37c2787f3f7b80b3ad48aeea6c69cc0f82",
- "openings": [],
+ "openings": [
+  {
+   "design_commit": "88469ceb86ea5cc97384aeb794469c1fc05dca20",
+   "design_sha256": "0b231959d1c7193b66e14415304ec5c671fc0a1cb206fda9d157de4de60610cb",
+   "engine_commit": "d4e5d92c23ae76ae52db92674e139ed8e300a21b",
+   "engine_sha256": "e7f614bc2b50495d132aed2aeff4af37c2787f3f7b80b3ad48aeea6c69cc0f82",
+   "opened": "2026-12-24",
+   "moved": []
+  }
+ ],
  "verdict": {
-  "reproduction": "reproduced"
+  "reproduction": "reproduced",
+  "after_sample": "holds",
+  "tradable": "no"
  },
  "effects": {
   "less_risk": {
@@ -25,12 +36,64 @@
      "clear": true,
      "net": null,
      "details": {}
+    },
+    "after_sample": {
+     "from": "2018-01-03",
+     "to": "2026-10-31",
+     "estimate": 56.5461,
+     "std_error": 1.79772,
+     "t": 31.4543,
+     "n": 1049,
+     "freedom": 41.0,
+     "interval": [
+      52.9155,
+      60.1767
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    },
+    "after_publication": {
+     "from": "2018-01-03",
+     "to": "2026-10-31",
+     "estimate": 56.5461,
+     "std_error": 1.79772,
+     "t": 31.4543,
+     "n": 1049,
+     "freedom": 41.0,
+     "interval": [
+      52.9155,
+      60.1767
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
     }
    },
    "verdict": {
-    "reproduction": "reproduced"
+    "reproduction": "reproduced",
+    "after_sample": "holds"
    },
-   "ours_over_published": 1.07275
+   "ours_over_published": 1.07275,
+   "decay": {
+    "kept": 1.09815,
+    "kept_interval": [
+     1.02724,
+     1.1692
+    ],
+    "drop": -5.05403,
+    "drop_t": -2.79389,
+    "drop_p": 0.996094,
+    "half_life_years": "infinite",
+    "half_life_interval": [
+     "infinite",
+     "infinite"
+    ],
+    "power": 1.0,
+    "power_of_halving": 1.0,
+    "detectable": 5.15835
+   },
+   "break": null
   },
   "less_inventory": {
    "windows": {
@@ -49,12 +112,64 @@
      "clear": true,
      "net": null,
      "details": {}
+    },
+    "after_sample": {
+     "from": "2018-01-03",
+     "to": "2026-10-31",
+     "estimate": 53.8677,
+     "std_error": 1.64262,
+     "t": 32.7938,
+     "n": 1049,
+     "freedom": 41.0,
+     "interval": [
+      50.5504,
+      57.185
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    },
+    "after_publication": {
+     "from": "2018-01-03",
+     "to": "2026-10-31",
+     "estimate": 53.8677,
+     "std_error": 1.64262,
+     "t": 32.7938,
+     "n": 1049,
+     "freedom": 41.0,
+     "interval": [
+      50.5504,
+      57.185
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
     }
    },
    "verdict": {
-    "reproduction": "reproduced"
+    "reproduction": "reproduced",
+    "after_sample": "decayed"
    },
-   "ours_over_published": 0.99337
+   "ours_over_published": 0.99337,
+   "decay": {
+    "kept": 0.827897,
+    "kept_interval": [
+     0.776811,
+     0.879015
+    ],
+    "drop": 11.198,
+    "drop_t": 6.79142,
+    "drop_p": 1.51158e-08,
+    "half_life_years": 55.2249,
+    "half_life_interval": [
+     41.2603,
+     80.9526
+    ],
+    "power": 1.0,
+    "power_of_halving": 1.0,
+    "detectable": 4.7133
+   },
+   "break": null
   },
   "profit": {
    "windows": {
@@ -73,12 +188,86 @@
      "clear": true,
      "net": null,
      "details": {}
+    },
+    "after_sample": {
+     "from": "2018-01-03",
+     "to": "2026-10-31",
+     "estimate": -94.6311,
+     "std_error": 13.2605,
+     "t": -7.13632,
+     "n": 1049,
+     "freedom": 41.0,
+     "interval": [
+      -121.411,
+      -67.851
+     ],
+     "clear": true,
+     "net": {
+      "estimate": -1350.3,
+      "std_error": 121.666,
+      "t": -11.0984,
+      "n": 1049,
+      "freedom": 41.0,
+      "interval": [
+       -1596.01,
+       -1104.59
+      ],
+      "clear": true
+     },
+     "details": {}
+    },
+    "after_publication": {
+     "from": "2018-01-03",
+     "to": "2026-10-31",
+     "estimate": -94.6311,
+     "std_error": 13.2605,
+     "t": -7.13632,
+     "n": 1049,
+     "freedom": 41.0,
+     "interval": [
+      -121.411,
+      -67.851
+     ],
+     "clear": true,
+     "net": {
+      "estimate": -1350.3,
+      "std_error": 121.666,
+      "t": -11.0984,
+      "n": 1049,
+      "freedom": 41.0,
+      "interval": [
+       -1596.01,
+       -1104.59
+      ],
+      "clear": true
+     },
+     "details": {}
     }
    },
    "verdict": {
-    "reproduction": "reproduced"
+    "reproduction": "reproduced",
+    "after_sample": "reversed"
    },
-   "ours_over_published": 0.998135
+   "ours_over_published": 0.998135,
+   "decay": {
+    "kept": -1.08725,
+    "kept_interval": [
+     -1.39494,
+     -0.779561
+    ],
+    "drop": 181.669,
+    "drop_t": 13.6999,
+    "drop_p": 3.388e-17,
+    "half_life_years": 0.0,
+    "half_life_interval": [
+     0.0,
+     0.0
+    ],
+    "power": 0.999996,
+    "power_of_halving": 0.943182,
+    "detectable": 38.0494
+   },
+   "break": null
   },
   "given_up": {
    "windows": {
@@ -97,12 +286,64 @@
      "clear": true,
      "net": null,
      "details": {}
+    },
+    "after_sample": {
+     "from": "2018-01-03",
+     "to": "2026-10-31",
+     "estimate": -9.90083,
+     "std_error": 2.17383,
+     "t": -4.55455,
+     "n": 1049,
+     "freedom": 41.0,
+     "interval": [
+      -14.291,
+      -5.51069
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    },
+    "after_publication": {
+     "from": "2018-01-03",
+     "to": "2026-10-31",
+     "estimate": -9.90083,
+     "std_error": 2.17383,
+     "t": -4.55455,
+     "n": 1049,
+     "freedom": 41.0,
+     "interval": [
+      -14.291,
+      -5.51069
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
     }
    },
    "verdict": {
-    "reproduction": "reproduced"
+    "reproduction": "reproduced",
+    "after_sample": "reversed"
    },
-   "ours_over_published": 0.964388
+   "ours_over_published": 0.964388,
+   "decay": {
+    "kept": -2.23183,
+    "kept_interval": [
+     -3.22969,
+     -1.24141
+    ],
+    "drop": 14.337,
+    "drop_t": 6.58968,
+    "drop_p": 3.09073e-08,
+    "half_life_years": 0.0,
+    "half_life_interval": [
+     0.0,
+     0.0
+    ],
+    "power": 0.513103,
+    "power_of_halving": 0.260404,
+    "detectable": 6.23755
+   },
+   "break": null
   },
   "kept": {
    "windows": {
@@ -121,9 +362,84 @@
      "clear": true,
      "net": null,
      "details": {}
+    },
+    "after_sample": {
+     "from": "2018-01-03",
+     "to": "2026-10-31",
+     "estimate": -354.083,
+     "std_error": 63.5956,
+     "t": -5.56773,
+     "n": 1049,
+     "freedom": 41.0,
+     "interval": [
+      -482.517,
+      -225.649
+     ],
+     "clear": true,
+     "net": {
+      "estimate": -4035.54,
+      "std_error": 588.381,
+      "t": -6.85872,
+      "n": 1049,
+      "freedom": 41.0,
+      "interval": [
+       -5223.8,
+       -2847.28
+      ],
+      "clear": true
+     },
+     "details": {}
+    },
+    "after_publication": {
+     "from": "2018-01-03",
+     "to": "2026-10-31",
+     "estimate": -354.083,
+     "std_error": 63.5956,
+     "t": -5.56773,
+     "n": 1049,
+     "freedom": 41.0,
+     "interval": [
+      -482.517,
+      -225.649
+     ],
+     "clear": true,
+     "net": {
+      "estimate": -4035.54,
+      "std_error": 588.381,
+      "t": -6.85872,
+      "n": 1049,
+      "freedom": 41.0,
+      "interval": [
+       -5223.8,
+       -2847.28
+      ],
+      "clear": true
+     },
+     "details": {}
     }
    },
-   "verdict": {}
+   "verdict": {
+    "after_sample": "reversed"
+   },
+   "decay": {
+    "kept": -3.54168,
+    "kept_interval": [
+     -4.82638,
+     -2.25703
+    ],
+    "drop": 454.059,
+    "drop_t": 7.13977,
+    "drop_p": 5.23509e-09,
+    "half_life_years": 0.0,
+    "half_life_interval": [
+     0.0,
+     0.0
+    ],
+    "power": 0.335536,
+    "power_of_halving": 0.19167,
+    "detectable": 182.48
+   },
+   "break": null
   },
   "less_risk_bold": {
    "windows": {
@@ -142,13 +458,330 @@
      "clear": true,
      "net": null,
      "details": {}
+    },
+    "after_sample": {
+     "from": "2018-01-03",
+     "to": "2026-10-31",
+     "estimate": 21.5263,
+     "std_error": 2.12022,
+     "t": 10.1529,
+     "n": 1049,
+     "freedom": 41.0,
+     "interval": [
+      17.2445,
+      25.8082
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    },
+    "after_publication": {
+     "from": "2018-01-03",
+     "to": "2026-10-31",
+     "estimate": 21.5263,
+     "std_error": 2.12022,
+     "t": 10.1529,
+     "n": 1049,
+     "freedom": 41.0,
+     "interval": [
+      17.2445,
+      25.8082
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
     }
    },
    "verdict": {
-    "reproduction": "reproduced"
+    "reproduction": "reproduced",
+    "after_sample": "decayed"
    },
-   "ours_over_published": 1.07858
+   "ours_over_published": 1.07858,
+   "decay": {
+    "kept": 0.623691,
+    "kept_interval": [
+     0.499565,
+     0.74792
+    ],
+    "drop": 12.9881,
+    "drop_t": 6.10968,
+    "drop_p": 1.45288e-07,
+    "half_life_years": 22.0029,
+    "half_life_interval": [
+     14.9189,
+     35.8567
+    ],
+    "power": 1.0,
+    "power_of_halving": 1.0,
+    "detectable": 6.08372
+   },
+   "break": null
   }
  },
- "sources": []
+ "sources": [
+  {
+   "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1s/BTCUSDT-1s-2018-01.zip",
+   "sha256": "b1d65951a5bc1637611b717650f6629258188179a4bbc343ae76a7586fbb81fb",
+   "bytes": 62732640,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1s/BTCUSDT-1s-2018-04.zip",
+   "sha256": "7d6bf0608422c0692e766bf26c019a35c247206ce98829937f2abc5894ce688b",
+   "bytes": 62803046,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1s/BTCUSDT-1s-2018-07.zip",
+   "sha256": "b4b3448184ed5800d0cd9ddb9f9c68abecd015172c3c104739703d182023e5f5",
+   "bytes": 61734167,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1s/BTCUSDT-1s-2018-10.zip",
+   "sha256": "368588567835c1b62d93fda76fa472624c97d8230dbcece91bf4b6af9963e507",
+   "bytes": 51101594,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1s/BTCUSDT-1s-2019-01.zip",
+   "sha256": "50f0f22177a1edef3c11122536224086bb07323a39836f90eba98c1580f5f529",
+   "bytes": 66843971,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1s/BTCUSDT-1s-2019-04.zip",
+   "sha256": "bb6bfedebc619d23aa167a598269b705bef71099eb8f141a2a7af1cd42ca3701",
+   "bytes": 68587690,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1s/BTCUSDT-1s-2019-07.zip",
+   "sha256": "c16b7c3b8ca72cf5dfa5af58c9baf6d015ea2c7628b916ce5097c2f5be76a3c5",
+   "bytes": 88818950,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1s/BTCUSDT-1s-2019-10.zip",
+   "sha256": "4dcdfee8ba5f85170bcc18a5a4d0a65daccca0d38b9e8cd08e11182f694878c7",
+   "bytes": 88273128,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1s/BTCUSDT-1s-2020-01.zip",
+   "sha256": "b5df1cb5602b15718837c823ed9fdd8de3fb76c28a0e13deb507ea70572f73c4",
+   "bytes": 87113305,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1s/BTCUSDT-1s-2020-04.zip",
+   "sha256": "0ab67dbebcfcc3cc99a9fdb20add38661ffaf433727283b867fb6a0573ba6f44",
+   "bytes": 87069392,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1s/BTCUSDT-1s-2020-07.zip",
+   "sha256": "a1b23654e651bfc8e8f508dc14685f9b2a105babf26e4fa747e30faf63f57124",
+   "bytes": 84271031,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1s/BTCUSDT-1s-2020-10.zip",
+   "sha256": "738df12874b07ed2ff5cdfa67022ab50311808a6574dfc6d6ae67bf586b0a8be",
+   "bytes": 82530571,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1s/BTCUSDT-1s-2021-01.zip",
+   "sha256": "6ab2d508b0a471cad2bdbbc658e9b655425e9698b722637195bc317b6c23695a",
+   "bytes": 115704654,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1s/BTCUSDT-1s-2021-04.zip",
+   "sha256": "9123872389c50342bf82c46d3d2ad784383e2eb9483478b44b084024436be07e",
+   "bytes": 105761886,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1s/BTCUSDT-1s-2021-07.zip",
+   "sha256": "d53265c3267abc1e604d4dde3dfba2c3d0d64e4468046fdad2e11666e8d48e8b",
+   "bytes": 99881009,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1s/BTCUSDT-1s-2021-10.zip",
+   "sha256": "6209d44ebe4cbbffa89a9cb32fab6d7321367b407422473ad8448fa3bfb71be7",
+   "bytes": 99632568,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1s/BTCUSDT-1s-2022-01.zip",
+   "sha256": "e3807fa72a4db34970af1855759f09415af19ce6da61b822a2906489caa82c68",
+   "bytes": 94250687,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1s/BTCUSDT-1s-2022-04.zip",
+   "sha256": "e01fbdfd182946946b9a6720d34c85dae93a5647621c6bf645168b01d181a30f",
+   "bytes": 80911982,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1s/BTCUSDT-1s-2022-07.zip",
+   "sha256": "f68dbdd695dd553ab91d62a798d3c78481ffdc129d05588622fbc26fade16b8f",
+   "bytes": 107746039,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1s/BTCUSDT-1s-2022-10.zip",
+   "sha256": "5f1aa0d16fb4d6c2613ac5dfdaf82b72f9b209f5a6145067d738854ecb4fd8e6",
+   "bytes": 112665950,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1s/BTCUSDT-1s-2023-01.zip",
+   "sha256": "8002872857b97d8afbc651db236508bf2cb0f2b0015757b84e5f8e0a6104249f",
+   "bytes": 114201125,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1s/BTCUSDT-1s-2023-04.zip",
+   "sha256": "33496d26dfe05574c00277b8f8e992c66a961a3b94b33cf572ffeabaa43e52f8",
+   "bytes": 78913821,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1s/BTCUSDT-1s-2023-07.zip",
+   "sha256": "6794e36c2dc6035989b16e938df753317d3068d91a68ebe23b14333c403e9bab",
+   "bytes": 69218670,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1s/BTCUSDT-1s-2023-10.zip",
+   "sha256": "2789a5ea57c96f71c6e8d35973cfc49a6371c69ea48d4784cab4f30298154354",
+   "bytes": 76017522,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1s/BTCUSDT-1s-2024-01.zip",
+   "sha256": "4a0601460020ed96ddb87cf51ed0da3630db07c570ebbc975f7b5d7d7ecf8a48",
+   "bytes": 84184316,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1s/BTCUSDT-1s-2024-04.zip",
+   "sha256": "e57321c03b5500e695d6ae61d51be6530194847471f47f1092e48c5ccad95771",
+   "bytes": 83873442,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1s/BTCUSDT-1s-2024-07.zip",
+   "sha256": "d56c82c60fe498c97aa346d1537c05397e2e426b1d91ec3a403f984cf46042b0",
+   "bytes": 78764341,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1s/BTCUSDT-1s-2024-10.zip",
+   "sha256": "87ec9e37d673ebedae8d184f28c017e5669e25f0e243ea9a8db20a7683d34124",
+   "bytes": 77466160,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1s/BTCUSDT-1s-2025-01.zip",
+   "sha256": "ff21e9f872d3aab90c2a49dbbcc0d897c418766f999e666159a876a3d15a1482",
+   "bytes": 85034592,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1s/BTCUSDT-1s-2025-04.zip",
+   "sha256": "48b2ec2f5445f90f9b6cf2e1fb175054da321085f7f63c79940d7dda4261a581",
+   "bytes": 77124241,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1s/BTCUSDT-1s-2025-07.zip",
+   "sha256": "3cd2adc09ae3dcb02ca83df3291d8dfcb9526ded2fceb264020442f111114b56",
+   "bytes": 75828848,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1s/BTCUSDT-1s-2025-10.zip",
+   "sha256": "8f3418d67742462889845792da1547dbb3b5519eb2fba995f1af82e5c11451f6",
+   "bytes": 79961694,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1s/BTCUSDT-1s-2026-01.zip",
+   "sha256": "3b9c0de1d9583384a57b5205ff847a42921551ddea24a241c3b60cb8496632dc",
+   "bytes": 73740462,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1s/BTCUSDT-1s-2026-04.zip",
+   "sha256": "6eb17c1e9497554adb582825f7b832eb69dc467f8ba06ee5fab4c2a3eee7a008",
+   "bytes": 70037930,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1s/BTCUSDT-1s-2026-07.zip",
+   "sha256": "ef9ed3197a51703e99f827df7476c8c370d5a5ac5d109bb467e2046c74386900",
+   "bytes": 71564495,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1s/BTCUSDT-1s-2026-10.zip",
+   "sha256": "aef1cad0dd4572016098fd082e33cf9434ca6f6f1006d0eacc1462afcc707839",
+   "bytes": 70760288,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/1s/ETHUSDT-1s-2025-01.zip",
+   "sha256": "065f2c714643f4435f3a09651cdf9455209ec1fa8efe7d42610c391406ad5f7c",
+   "bytes": 77685700,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/1s/ETHUSDT-1s-2025-04.zip",
+   "sha256": "5a4b18408c6063305dc18368dba5c50c4e6fc0dbba1136a8cec6a4833bc12396",
+   "bytes": 71274296,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/1s/ETHUSDT-1s-2025-07.zip",
+   "sha256": "9447b4a113ac10287da85d306b6ad0d506c6abd7309e4effb0234967fa3a2be0",
+   "bytes": 76565201,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/1s/ETHUSDT-1s-2025-10.zip",
+   "sha256": "d96ba8539522a9ec55263acc1781cc13ec6ce7d4ff70a3f4572d71f783f4640d",
+   "bytes": 75899488,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/1s/ETHUSDT-1s-2026-01.zip",
+   "sha256": "25250805e9e151f2cdabc19ecacc4a8ab6e644ace7ea751456601e1d5dd69590",
+   "bytes": 63280095,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/1s/ETHUSDT-1s-2026-04.zip",
+   "sha256": "e66fa294bc98985e01013bb705ce1c554216702da3b787e099c218ef6b7f0d33",
+   "bytes": 59205390,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/1s/ETHUSDT-1s-2026-07.zip",
+   "sha256": "093f882bd1c0bea9367e0c4a6a50ea82b9d7d6274f5c62a1810d15b39a958d39",
+   "bytes": 61509863,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/1s/ETHUSDT-1s-2026-10.zip",
+   "sha256": "593e189ceab7c4b11c7c24e653724dd2471db531717e920ac09532608d99a7ae",
+   "bytes": 58931821,
+   "retrieved": "2026-12-24"
+  }
+ ]
 }
