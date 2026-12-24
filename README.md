@@ -11,27 +11,7 @@ is not to knock papers down. It is to learn what works, where, for how long, and
 ## Scoreboard
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
-**2 studies.** Reproduction: reproduced 2. After the sample: holds 1, inconclusive 1. Tradable after costs: no 1, not a strategy 1.
-
-### Do published effects last?
-
-| Study | Paper | Unit | Published | Ours, in sample | After the sample (t) | Left | After costs (t) | Verdict |
-| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| [Decay of published stock signals](papers/publication-decay/README.md) | McLean and Pontiff (2016), JF | % of its in-sample return | 57.9 | 48.5 | 59.2 (5.0) | 122% | n/a | holds |
-
-Who pays:
-
-- **Decay of published stock signals**: Mostly holders of overpriced stocks that are hard to sell short: two thirds of what is left comes from the short side.
-
-### Stock selection
-
-| Study | Paper | Unit | Published | Ours, in sample | After the sample (t) | Left | After costs (t) | Verdict |
-| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| [Momentum](papers/momentum/README.md) | Jegadeesh and Titman (1993), JF | % per month | 1.31 | 1.33 | 0.70 (1.9) | 53% | 0.19 (0.5) | inconclusive |
-
-Who pays:
-
-- **Momentum**: Holders of past losers and people who sell winners early, most likely because they do not want to admit a loss; followers of the rule pay in crashes such as 2009.
+No finished study yet.
 <!-- /results -->
 
 ## How a study works
@@ -40,8 +20,8 @@ Who pays:
    the costs and every effect to be measured. The code can only see the paper's own sample.
 2. **Reproduction.** Our number in the paper's sample against the published one.
 3. **The design becomes public.** Only when it is in a commit on the remote branch does `paperlab finalize` open the later
-   years. The commit and the hash of the design are recorded in `results/openings.json`; a later change of the code adds
-   another record.
+   years. The commit and the hash of the design are recorded in `results/openings.json`. Any later change of the design or
+   the code closes the study again until the new version is public too, and adds another record.
 4. **Later data.** The same estimate after the sample, split at the publication date, with trading costs where the paper
    proposes a strategy.
 5. **Verdict by rule.** The same code judges every study. Nobody writes a verdict by hand.
@@ -52,14 +32,28 @@ Who pays:
 
 ### Verdicts
 
+Every word needs evidence. "Above zero" means that the whole 95% interval is; "smaller", "more than half" and "less than half"
+are one-sided tests at 5%. What cannot be shown is called open, not dead.
+
 | Question | Answers |
 | --- | --- |
-| Reproduction | **reproduced**: same sign, between 75% and 133% of the published size, and significant if the paper's number was. **partly**: same sign, but only one of the two. **not reproduced**. **not testable**: the paper's data are not public. |
-| After the sample | Is the effect still above zero (95% interval)? Is it smaller than in the sample (one-sided 5%)? **holds**: yes, no. **decayed**: yes, yes. **vanished**: no, yes. **inconclusive**: no, no. **reversed**: below zero. |
-| Tradable after costs | Whether the version after trading costs was above zero after the sample. |
+| Reproduction | **reproduced**: 75% to 133% of the published size, and above zero unless the paper's own number was not. **partly**: only one of the two. **not reproduced**. **not testable**: the paper's data are not public. |
+| After the sample | **holds**: above zero, and more than half of the effect in the sample. **decayed**: above zero, but smaller than in the sample. **still positive**: above zero, but neither of these can be shown. **mostly gone**: not above zero, and less than half. **inconclusive**: not above zero, but half or more may still be there. **reversed**: below zero. **nothing to follow**: our own number in the sample was not above zero. |
+| In another market | **present**, **absent**, **inconclusive** or **reversed**, for papers whose data are not public. Only presence is judged, because a different size may come from the market and not from time. |
+| Tradable after costs | **yes**: the version that can be traded earned something after costs, after the sample. **no**: it lost. **not shown**: neither is clear. **not a strategy**: the paper proposes none. |
 
-Standard errors allow for autocorrelation (Newey–West). *Left* is the later effect as a share of the effect in our own
-reproduction; every report gives its interval, the half-life, the most likely break and the power of the test.
+How to read them:
+
+- **Many answers are open because the data are short.** An effect as strong as momentum, with 37 later years, gets the right word
+  about 87% of the time when nothing changed or when nothing is left, but only 56% when half is left. For a typical published signal most answers are
+  *still positive* or *inconclusive*.
+- **Some decay is luck, not time.** Papers get published because their sample was good. If the true effect stands two standard errors
+  above zero and never changes, the median share left is still only about three quarters.
+- **Standard errors** allow for observations that depend on each other and stay honest in short windows (equal-weighted cosine
+  estimator with Student's t; [Lazarus, Lewis, Stock and Watson 2018](https://doi.org/10.1080/07350015.2018.1506926)).
+
+*Left* is the later effect as a share of the effect in our own reproduction. Every report gives its interval, the half-life, what
+the data could have shown and, with 180 observations or more, the most likely break.
 
 ## Running it
 
@@ -80,6 +74,7 @@ Data and articles are not in the repository: they belong to their publishers. Th
 - Not blind: these papers are famous, and what happened to many of them later was already known when the designs were
   written. Fixing the design in public first limits tuning; it does not erase that knowledge.
 - Not peer review: studies, reviews and proofs were written by AI agents under the direction of the owner of the
-  repository. Lean checks the proofs; nobody but the reader has checked the interpretation.
+  repository. Lean checks the proofs, and other agents re-checked the statistics and found errors, which are corrected and told in the reports. No
+  person but the reader has checked the interpretation.
 
 The trading project that used to live here is in [`legacy/`](legacy/README.md).
