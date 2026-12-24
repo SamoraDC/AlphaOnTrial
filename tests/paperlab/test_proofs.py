@@ -1,5 +1,10 @@
-"""The check of the Lean axioms must notice a missing or an unfinished proof."""
+"""The checks of the proofs must notice a missing, an unfinished and an empty one."""
 
+from types import SimpleNamespace
+
+import pytest
+
+from paperlab import proofs
 from paperlab.proofs import axiom_problems
 
 PRINTED = """'A.good' depends on axioms: [propext,
@@ -19,3 +24,32 @@ def test_finished_proofs_pass():
 def test_unfinished_missing_and_trusted_code_are_reported():
     found = axiom_problems(["A.unfinished", "A.computed", "A.absent"], PRINTED)
     assert ["sorryAx" in found[0], "ofReduceBool" in found[1], "does not know" in found[2]] == [True] * 3
+
+
+LEAN = """namespace A
+/-- text -/
+public theorem good (n : ℕ) : n = n := rfl
+@[simp] theorem Inner.nested : True := trivial
+lemma helper' : 1 = 1 := rfl
+def claim : Prop := 1 = 2
+end A
+"""
+
+
+def study(folder, theorems, module="A", slug="s"):
+    (folder / f"{module}.lean").write_text(LEAN)
+    return SimpleNamespace(slug=slug, path=folder, design={"proof": {"module": module, "theorems": theorems, "says": ["x"] * len(theorems)}})
+
+
+def test_only_theorems_stated_in_the_file_of_the_study_count(tmp_path):
+    assert proofs.unstated(study(tmp_path, ["A.good", "A.Inner.nested", "A.helper'"])) == []
+    wrong = proofs.unstated(study(tmp_path, ["A.claim", "Nat.add_comm", "A.helper", "A.goo"]))
+    assert [line.split("state ")[1].split(" as")[0] for line in wrong] == ["A.claim", "Nat.add_comm", "A.helper", "A.goo"]
+    assert "one plain sentence" in proofs.unstated(study(tmp_path, []))[0]
+
+
+def test_two_studies_cannot_share_a_module(tmp_path):
+    with pytest.raises(ValueError, match="second and first both use the Lean module A"):
+        proofs.proofs([study(tmp_path, ["A.good"], slug="first"), study(tmp_path, ["A.good"], slug="second")])
+    with pytest.raises(ValueError, match="lean/Common.lean"):
+        proofs.proofs([study(tmp_path, ["A.good"], module="Common")])
