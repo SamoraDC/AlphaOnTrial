@@ -79,8 +79,10 @@ Topics: `Stock selection`, `Market timing and calendar`, `Market microstructure`
   appear in the data because they survived.
 - `mean_effect(id, returns, net=...)` covers a mean return. For anything else build an `Effect` whose `estimate`
   takes a mask over `dates` and returns a `stats.Test`, or `None` when the window says nothing. Use the
-  standard errors of `paperlab.stats`; if the paper needs others, write them, give `make_test` their degrees of freedom and test them
-  against a reference.
+  tests of `paperlab.stats`: `mean_test`, `regression`, `ratio_test` for one sum over another (errors of two forecasts, a
+  share of something), `sharpe_test`, `sharpe_difference`, `influence_test` for anything else whose error is a sum over dates.
+  Slopes and ratios are often carried by a few weeks, such as a crisis; the first two know that, a formula of your own does not.
+  If the paper needs another test, write it, give `make_test` its degrees of freedom and check it against a reference.
 - **Overlapping returns and slow predictors** (a dividend yield, an interest rate) make every standard error too small. Show with
   made-up data like the paper's that a false claim appears about 5% of the time, or use non-overlapping returns.
 - Missing values stay missing. Never fill a gap with zero, and never let a day without data count as a day without a return.
