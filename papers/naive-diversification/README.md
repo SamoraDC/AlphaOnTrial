@@ -1,10 +1,14 @@
 # Do equal weights beat optimised portfolios?
 
 DeMiguel, Garlappi and Uppal (2009), [Optimal Versus Naive Diversification: How Inefficient is the 1/N Portfolio
-Strategy?](https://doi.org/10.1093/rfs/hhm075), *Review of Financial Studies* 22(5), 1915–1953. The journal version, its appendix and the
-authors' code and data are on the [page of Lorenzo Garlappi](https://sites.google.com/site/lorenzogarlappi/). We run that code.
+Strategy?](https://doi.org/10.1093/rfs/hhm075), *Review of Financial Studies* 22(5), 1915–1953. The journal version, its appendix and the authors' code
+and data are on the [page of Lorenzo Garlappi](https://sites.google.com/site/lorenzogarlappi/). We run that code.
 
-> **Resumo.** TODO after opening
+> **Resumo.** O artigo compara dividir o dinheiro em partes iguais com carteiras "ótimas" e conclui que nenhuma é sempre melhor. O programa dos autores
+> nos deu os mesmos números, mas a vantagem média das partes iguais sobre a otimização clássica (0,053 no índice de Sharpe mensal, o ganho dividido pela
+> oscilação) já não se distinguia da sorte na própria amostra: não há efeito para seguir. De dezembro de 2004 a outubro de 2026 ela foi de 0,026, também
+> dentro do acaso e medida em outra edição dos dados. Desde 2004, partes iguais de dez setores não mostraram ganho sobre o mercado. Quem perde é quem
+> confia nas próprias estimativas: na otimização sem limites, os custos levam todo o ganho.
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
@@ -35,80 +39,110 @@ Data: 5 public files, addresses and hashes in `results/results.json`. Later data
 
 ## The claim
 
-In theory one divides money by estimating the average return of each asset and how they move together, and then computing the best mix:
-mean-variance optimisation. The authors compare 14 ways of doing so with the rule that needs no estimate, the same amount in each of N
-assets (1/N). In seven data sets none is consistently better than 1/N. The yardstick is the Sharpe ratio: the average return above Treasury
-bills divided by its standard deviation, here per month. The authors blame estimation error: by their formula, beating 1/N takes about
-3000 months of data with 25 assets and 6000 with 50 (abstract).
+Mean-variance optimisation estimates the average return of each asset and how they move together, and computes the best mix. The authors compare 14 ways
+of doing so with the rule that needs no estimate, the same amount in each of N assets (1/N). In seven data sets none is consistently better. The
+yardstick is the monthly Sharpe ratio: the average return above Treasury bills divided by its standard deviation, the usual monthly swing. A gap times
+that swing is the extra return per month at equal risk. The authors blame estimation error: beating 1/N takes about 3000 months of data with 25 assets
+and 6000 with 50 (abstract).
 
 ## Reproduction
 
-Every month the rules look at the past 120 months and invest for the next one. With the authors' data, their program gives all 84 Sharpe
-ratios of Table 3 to the last printed digit, and all 72 p-values. Our effects average the four data sets that Kenneth French's
-[library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html) still updates; the paper prints no average.
+The rules look at the past 120 months and invest for the next one. The authors' program and data give all 84 Sharpe ratios and 72 p-values of Table 3 to
+the last printed digit. Our effects average the four data sets that Kenneth French's
+[library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html) still updates. The verdict is *partly*: the main difference equals
+the published one but cannot be told apart from zero. The paper agrees: one of its four p-values is below 0.05. Single months carry it:
 
-The verdict is *partly* because the main difference equals the published one but cannot be told apart from zero. The paper agrees: one of
-its four p-values is below 0.05. The famous number also hangs on single months:
-
-<!-- table by_data_set: Data set, Published, Ours, Today's library, Heaviest month, Return of mv in it %, Share of its variance % -->
-| Data set | Published | Ours | Today's library | Heaviest month | Return of mv in it % | Share of its variance % |
+<!-- table by_data_set: Data set, Ours, Today's library, After the sample, Heaviest month, Return of mv in it %, Share of its variance % -->
+| Data set | Ours | Today's library | After the sample | Heaviest month | Return of mv in it % | Share of its variance % |
 | --- | ---: | ---: | ---: | --- | ---: | ---: |
-| Industry | 0.067 | 0.067 | 0.16 | 1975-04 | 1,661 | 41.7 |
-| MKT/SMB/HML | 0.0054 | 0.0054 | 0.021 | 1974-10 | −12.9 | 10.3 |
-| FF-1-factor | 0.15 | 0.15 | 0.16 | 1976-05 | −3,019 | 44.3 |
-| FF-4-factor | −0.0088 | −0.0088 | 0.089 | 1995-10 | 838 | 45.6 |
-| Average | 0.053 | 0.053 | 0.11 |  |  |  |
+| Industry | 0.067 | 0.16 | 0.14 | 1975-04 | 1,661 | 41.7 |
+| MKT/SMB/HML | 0.0054 | 0.021 | −0.040 | 1974-10 | −12.9 | 10.3 |
+| FF-1-factor | 0.15 | 0.16 | −0.033 | 1976-05 | −3,019 | 44.3 |
+| FF-4-factor | −0.0088 | 0.089 | 0.034 | 1995-10 | 838 | 45.6 |
+| Average | 0.053 | 0.11 | 0.026 |  |  |  |
 <!-- /table -->
 
-*Equal weights minus mean-variance (mv), and the month that adds most to the variance of mv. The sets: ten industries; the size and value
-factors; 20 portfolios of stocks sorted by size and value; the same 20 with the size, value and momentum factors. Each includes the market.*
+*Equal weights minus mean-variance (mv): in the sample with the authors' files (ours) and with today's library, then after it. Then the month of the
+sample that adds most to its variance. The sets: ten industries; the size and value factors; 20 portfolios of stocks sorted by size and value; the same
+20 with the size, value and momentum factors. Each includes the market.*
 
-The paper divides the mean-variance weights by their sum. When the sum is close to zero the positions become enormous: one month lost 3019%,
-thirty times the wealth. Such months decide the Sharpe ratio of 31 years. So today's edition of the same library, with slightly revised
-returns, gives twice the difference (0.107 against 0.053).
-
-An investor who may hold cash or borrow does not need that division. In this case (appendix, Table 17) optimisation *beats* 1/N by 0.075 on
-average, thanks to the last two sets. But it trades 244 times the wealth every month (Table 19): at 0.5% (p. 1929) nothing would be left.
+The paper divides the mean-variance weights by their sum. When the sum is near zero the positions explode: one month lost 3019%, thirty times the
+wealth. Such a rule reacts strongly to small corrections of the data: in the same months today's library gives twice the difference (0.107 against
+0.053). An investor who may hold cash or borrow need not divide, and optimisation is then ahead of 1/N by 0.075 (appendix, Table 17), not clearly (t =
+1.4). But trading 244 times the wealth a month (Table 19) at 0.5% (p. 1929) leaves nothing.
 
 ## After the sample
 
-TODO after opening
+*Nothing to follow*: the main difference was not clearly above zero in the paper's own years, so there is no proven effect whose loss could be measured.
+Later it is 0.026 (interval −0.12 to 0.17): it may be gone, unchanged or larger. The test is weak: it shows an unchanged effect with 11% probability,
+the loss of half with 9%. All blue intervals of the figure include zero.
+
+Do not read "49% left" as a speed of decay. The source changes after the sample, from the authors' files to today's library. In the sample today's
+library gives 0.107, not 0.053, and the later 0.026 is a quarter of that. Before publication it was −0.074, afterwards 0.051, both within chance. Only
+the industries still favour equal weights (0.14); in the other sets the gap is at most 0.04 either way. Two of the five side results fell by more than
+chance usually explains:
+
+- **Ignoring past averages.** Without short sales, looking only at risk beat using past average returns too by 0.082, the only effect clear in the
+  sample, and only just (t = 2.1). Later it is −0.060, *mostly gone*: at most 46% is left (p = 0.011 for the fall). From 1937 to 1973 it was zero.
+- **Least risk against equal weights** went from 0.052, not clear, to −0.044 (p = 0.004 for the fall; verdict *nothing to follow*).
+
+We name these two after seeing all six, so their p-values flatter them. Both falls come from the two sets with the size and value factors. In a side
+calculation, not stored, the least-risk rule holds much of these factors, which earned about nothing after 2004.
 
 ## Can it be traded?
 
-We test the simplest case, industries and market in equal parts against the market alone. Fund fees are not counted. The other sets hold
-factors or portfolios of small companies, whose own trading costs are not in the data. TODO after opening, with the table `rules`
+We test the simplest case: ten industries and the market in equal parts, against the market alone. No profit is shown. After the sample the gain is
+0.0011 before costs and −0.0017 after them (interval −0.034 to 0.031). The reason is the size of the effect, not the cost, which takes only 0.003 at
+0.5% per trade (p. 1929). The data are also short: an effect had to reach 0.046, twice that of the sample, to be found with 80% probability. Nothing is
+sold short, and large companies dominate each industry, so capacity should not bind a private investor. Fund fees are not counted.
 
 ## Who pays
 
-**In the authors' view** nobody is on the other side; the paper names no counterparty. The loser is the investor who trusts his own
-estimates: "the gain from optimal diversification is more than offset by estimation error" (p. 1915). A large part of it comes from the
-average returns (p. 1939). The authors do not recommend 1/N either; for them it is a benchmark (p. 1917).
+**In the authors' view** the paper names no counterparty. The loser trusts his own estimates: "the gain from optimal diversification is more than offset
+by estimation error" (p. 1915), above all in the average returns (p. 1939). 1/N is a benchmark, not advice (p. 1917).
 
-**In the data.** TODO after opening
-**Why they accept it.** TODO after opening
-**What changed.** TODO after opening
+**In the data** there are two possible losers.
+- *The optimiser.* Plain mean-variance trades thousands of times its wealth a month on average, and costs erase its whole Sharpe ratio. The one without
+  short sales trades 20% a month and had 0.122 after costs in the sample, against 0.171 for equal weights. Later this gap is gone: 0.148 against 0.145
+  ([table](results/rules.csv); these gaps are not tested). His costs go to brokers and dealers.
+- *The holder of the largest industries.* Before costs all investors together earn the market (Sharpe,
+  [1991](https://web.stanford.edu/~wfsharpe/art/active/active.htm)). If equal parts earn more, those who own more of the large industries earn less.
+  Until 2004 equal parts were ahead by a little (0.022 per unit of risk, not clear); since then no lead is visible (0.001).
+
+**Why they accept it.** *Our data:* the loss is hard to see; 377 months do not tell the main difference from luck. *Other papers:* optimising is the
+standard tool; Modern Portfolio Theory is the main framework among 219 automatic advisers (Beketov, Lehmann and Wittke,
+[2018](https://doi.org/10.1057/s41260-018-0092-9)). That this keeps investors with it is a hypothesis. Part of the loss may be avoidable: Kirby and Ostdiek
+([2012](https://doi.org/10.1017/S0022109012000117)) blame a design with extreme turnover, Kritzman, Page and Turkington
+([2010](https://doi.org/10.2469/faj.v66.n2.6)) forecasts from short samples.
+
+**What changed.** Four things can shrink an effect: luck in the sample, readers who learned of it, new costs or rules, a risk or a loser that went away.
+In the main difference nothing is clear enough to separate them.
+- *Luck* may explain the past averages: only just clear in the sample, missing before 1973.
+- *Readers* leave no trace that these data could show. *Hypothesis:* an estimation error is no wrong price that others could trade away.
+- *Trading became cheaper:* one way at least 1% from 1953 to 1975, below 0.5% from 1991 to 2000 (Jones, [2002](https://doi.org/10.2139/ssrn.313681)).
+  Our falls are before costs.
+- *Small and cheap companies* may have lost their lead. Three of the four sets lean towards them. The Sharpe ratio of equal weights went from 0.174 in
+  the sample to 0.147, that of the market from 0.114 to 0.188 (our data, not tested). Fama and French ([2021](https://doi.org/10.1093/rapstu/raaa021))
+  find much lower value premiums in the second half of 1963 to 2019, but cannot exclude chance. That this moved our side results is a hypothesis.
 
 ## What Lean proves
 
-[`NaiveDiversification.lean`](NaiveDiversification.lean) proves section 4 of the paper. First, the expected loss of any rule is the average
-squared distance, measured in risk, between its portfolio and the best one. Second, Proposition 1: optimising loses less than 1/N if and
-only if `k S*² − S_ew² − h > 0`, where `S*` and `S_ew` are the Sharpe ratios of the best portfolio and of 1/N, and `k` and `h` measure the
-estimation error. Third, the number of the abstract: with 0.15 and 0.12, the values for the US market in Figure 1, optimising needs more
-than 3000 months for 25 assets and 6000 for 50. An example with normal returns and known covariances satisfies every assumption.
-When the covariances are estimated too, two facts about normal returns are assumed: averages and covariances are estimated independently,
-and the first two moments of the inverse covariances. The formula is for the version with cash. Not proved: Table 3 and the other 13 models.
+[`NaiveDiversification.lean`](NaiveDiversification.lean) proves the core of section 4. The expected loss of any rule is the average squared distance,
+measured in risk, between its portfolio and the best one. Proposition 1: optimising loses less than 1/N if and only if `k S*² > S_ew² + h`, where `S*`
+and `S_ew` are the Sharpe ratios of the best portfolio and of 1/N, and `k` and `h` measure the estimation error. With 0.15 and 0.12, the values for the
+US market in Figure 1, this takes more than 3000 months for 25 assets and 6000 for 50. An example with known covariances satisfies every assumption.
+When they are estimated too, two facts about normal returns are assumed: averages and covariances are estimated independently, and the size and spread
+of the estimated inverse. The formula allows cash. Not proved: the case of known averages, that markets are like this, Table 3.
 
 ## Deviations and limits
 
-- **Which data.** The months of the paper come from the authors' files, all others from today's library. We knew the difference when we decided this.
-- **Two errors of the authors,** which we keep. In February 2000 the size and value factors have the wrong sign, compared with five editions
-  of the library from 2005 to 2020; with the right signs the main difference is 0.064. And their program counts trades as if the old weights
-  had moved with the returns of the new month. For the industries in equal parts this does not change the third digit.
-- **A stricter test.** When one month carries a Sharpe ratio, the usual error is too small. In made-up markets our 95% intervals miss the right
-  answer in 1% to 6% of the cases, the usual ones in up to 15% ([table](results/false_alarms.csv)). But the main difference has only t = 0.9
-  in the sample. So the verdict on the later data can only be *nothing to follow*, or *reversed*.
-- **Already known.** The search that proposed this paper had tried the ten industries on 2004-12 to 2026-10: monthly Sharpe ratios of 0.190
-  for 1/N, 0.168 for least variance, 0.046 for mean-variance (weights scaled in another way). They enter the first two effects; the first is
-  also one side of industries minus market. The article was online 17 months before the issue.
-- **Left out:** S&P sectors and country indices after the sample (no free update), certainty equivalents and turnover.
+- **What could overturn this.** Single months, and the edition of the library: the months of the paper come from the authors' files, all others from
+  today's library. We knew the difference when we chose this. The factors differ with the date of download (Akey, Robertson and Simutin,
+  [2026](https://doi.org/10.1093/rof/rfag002)). A side calculation, not stored, gives the same verdicts with today's edition in both periods.
+- **Two errors of the authors,** kept. In February 2000 the size and value factors have the wrong sign against five editions from 2005 to 2020;
+  corrected, the main difference is 0.064. They also count trades with the returns of the wrong month, which matters little for industries.
+- **A stricter test.** In made-up markets our 95% intervals miss the right answer in 1% to 6% of the cases, the usual ones in up to 15%; with real
+  months drawn anew, 7% and 13% ([table](results/false_alarms.csv)).
+- **Already known.** The search that proposed the paper had tried the industries to 2026-10: 0.190 for 1/N, 0.168 for least variance, 0.046 for
+  mean-variance. So the 0.14 of the industries was known. The article was online 17 months before the issue and was presented from 2004 (p. 1915).
+- **Left out:** S&P sectors and country indices after the sample (no free update), and the paper's second yardstick, the certainty equivalent.
