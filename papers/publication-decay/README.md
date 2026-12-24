@@ -6,10 +6,11 @@ McLean and Pontiff (2016), [Does Academic Research Destroy Stock Return Predicta
 
 > **Resumo.** O artigo mostra que um sinal de ações rende, em média, 58% menos depois de publicado. Refizemos a conta
 > com 212 sinais de 141 artigos: a queda é de 49% no período dos autores e de 59% nos doze anos seguintes (2014–2025).
-> O sinal médio não morreu: ainda rende 0,31% ao mês antes de custos, contra 0,69% na amostra original. Mas pesando
-> as ações pelo tamanho sobra 0,19%, e com custos estimados quase nada. Olhando um sinal de cada vez, para dois terços
-> deles os dados ainda não permitem dizer se o efeito acabou. Dois terços do que resta em média vêm das ações vendidas:
-> quem paga é quem segura ações caras que são difíceis de vender a descoberto.
+> O sinal médio não morreu: ainda rende 0,31% ao mês antes de custos, contra 0,69% na amostra original. Nos 151 sinais que
+> se reproduzem e têm dados para isso, pesar as ações pelo tamanho corta o rendimento posterior de 0,39% para 0,19%, e com
+> custos estimados sobra quase nada. Olhando um a um os 152 que se reproduzem, para dois terços os dados ainda não permitem
+> dizer se o efeito acabou. Dois terços do que resta em média vêm das ações vendidas: quem paga é quem segura ações caras
+> que são difíceis de vender a descoberto.
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
@@ -29,12 +30,12 @@ McLean and Pontiff (2016), [Does Academic Research Destroy Stock Return Predicta
 \* the 95% interval excludes “no effect”.
 
 - Left after the sample: **122%** of the effect in the sample (95% interval 56% to 245%). The drop is −10.7 (t = −0.59, p = 0.72).
-- Half-life, if it decayed exponentially from the end of the sample: none, the estimate did not fall (95% interval 6.44 to never).
-- What these data can show: an unchanged effect would be found with probability 88%, a loss of half with 36%. The smallest effect found with 80% is 43.7.
+- Half-life, if it decayed exponentially from the end of the sample: none, the estimate did not fall (95% interval 6.38 to never).
+- What these data can show: an unchanged effect would come out above zero with probability 87%; the smallest effect found with 80% is 44.0. The loss of half of it would show as a drop with probability 37%, and as *decayed* less often, since it must also stay above zero.
 
 ![Fall of the average signal after publication over time](results/effect.svg)
 
-Data: 5 public files, addresses and hashes in `results/results.json`. The design was public in commit `1c58de8` before the later data were opened on 2026-12-24. It was corrected after that, so it is no longer blind; the numbers above come from commit `eed3cb9` (opening 3, 2026-12-24). The deviations below say what changed.
+Data: 5 public files, addresses and hashes in `results/results.json`. The design was public in commit `1c58de8` before the later data were opened on 2026-12-24. It was corrected after that, so it is no longer blind; the design used here is that of commit `eed3cb9` (opening 3, 2026-12-24). The deviations below say what changed. The shared statistics or data readers were corrected after the opening, and all numbers were computed again.
 <!-- /results -->
 
 The effect here is itself a fall, so "left: 122%" means that the fall became larger. All 212 signals, one by one:
@@ -55,8 +56,8 @@ told apart from zero (t = 1.4). In our set most of the loss happens before the p
 
 The signals themselves are close to the originals. Where the paper prints a plain long-short return, for 73 signals, our
 median is 93% of it. With the textbook t-statistic 186 of the 212 reach 1.96 in their own sample. We use a stricter error, which
-allows for months that depend on each other and for short samples; by that measure 152 are clearly above zero, and only these are
-followed below.
+allows for months that depend on each other and for short samples; by that measure 152 are clearly above zero. The averages below use all signals; the count of verdicts and the section on trading
+are limited to these 152.
 
 ## After the sample
 
@@ -93,12 +94,11 @@ That is the average of many signals. One at a time, the rule used in every study
 | Verdict | Signals |
 | --- | ---: |
 | inconclusive | 98 |
-| nothing to follow | 59 |
+| nothing to follow | 60 |
 | still positive | 20 |
 | decayed | 17 |
 | mostly gone | 10 |
 | holds | 6 |
-| reversed | 1 |
 | too few data | 1 |
 <!-- /table -->
 
@@ -189,7 +189,7 @@ It does not prove that markets work this way. The independence of effects and er
   64 to 43. The estimates themselves did not move.
 - **What was known when the design was written.** The paper's own results end in 2013. On the same day an AI agent
   surveying data sources had computed later averages for these signals; its summary, which the author of this design
-  read, named six that looked strong since 2015 (SmileSlope, EarningsStreak, XFIN, ShareIss1Y, ShareIss5Y, roaq and GP).
+  read, named seven that looked strong since 2015 (SmileSlope, EarningsStreak, XFIN, ShareIss1Y, ShareIss5Y, roaq and GP).
   The design makes no choice that depends on a signal.
 - **The signals themselves are a selection.** Papers that found nothing were not published and are not here.
 - Some signals stop early: seven built on option prices in January 2023, five others (Activism1, Activism2, Governance,
