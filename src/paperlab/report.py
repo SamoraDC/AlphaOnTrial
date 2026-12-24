@@ -16,7 +16,8 @@ from paperlab import decay
 from paperlab.study import PAPERS, ROOT, Study
 
 START, END = "<!-- results: written by `python -m paperlab report`, do not edit -->", "<!-- /results -->"
-TABLE = re.compile(r"<!-- table (\S+) -->\n.*?<!-- /table -->", re.DOTALL)  # results/NAME.csv goes in between
+# Between the marks goes results/NAME.csv, all of it or the columns listed after a colon.
+TABLE = re.compile(r"<!-- table ([\w-]+)(?:: ([^>]*?))? -->\n.*?<!-- /table -->", re.DOTALL)
 WINDOWS = [
     ("in_sample", "Ours, in sample"),
     ("before_sample", "Before the sample"),
@@ -89,8 +90,9 @@ def _decay_text(effect: Dict[str, Any]) -> str:
         between = ""
         if d["half_life_interval"]:
             between = " (95% interval " + " to ".join(years_text(v) for v in d["half_life_interval"]) + ")"
-        lines.append(f"- Half-life, if the decay was exponential from the end of the sample: "
-                     f"{years_text(d['half_life_years'])} years{between}.")
+        life = years_text(d["half_life_years"])
+        lines.append("- Half-life, if the decay was exponential from the end of the sample: "
+                     f"{'none, the estimate did not fall' if life == 'never' else life + ' years'}{between}.")
     if effect.get("break"):
         b = effect["break"]
         lines.append(f"- Most likely single break since the start of the sample: {b['date'][:7]}, from "
@@ -192,7 +194,7 @@ def _totals_text(totals: Counter) -> str:
     if not totals["studies"]:
         return "No finished study yet."
     count = lambda kind, names: ", ".join(f"{n} {totals[(kind, n)]}" for n in names if totals[(kind, n)])  # noqa: E731
-    return (f"**{totals['studies']} studies.** Reproduction: "
+    return (f"**{totals['studies']} stud{'y' if totals['studies'] == 1 else 'ies'}.** Reproduction: "
             f"{count('reproduction', [decay.REPRODUCED, decay.PARTLY, decay.NOT_REPRODUCED, decay.NOT_TESTABLE])}. "
             f"After the sample: "
             f"{count('after', [decay.HOLDS, decay.DECAYED, decay.VANISHED, decay.INCONCLUSIVE, decay.REVERSED])}. "
@@ -212,14 +214,15 @@ def insert(file: Path, block: str) -> bool:
     return new != text
 
 
-def table_block(file: Path) -> str:
+def table_block(file: Path, columns: Optional[List[str]] = None) -> str:
     """A saved table as Markdown; numbers are aligned to the right."""
     frame = pd.read_csv(file, keep_default_na=False, na_values=[""])
+    frame = frame[columns] if columns else frame
     numeric = [pd.api.types.is_numeric_dtype(frame[c]) for c in frame.columns]
     whole = [n and (frame[c].dropna() % 1 == 0).all() for c, n in zip(frame.columns, numeric)]
     lines = ["| " + " | ".join(frame.columns) + " |", "| " + " | ".join("---:" if n else "---" for n in numeric) + " |"]
     for row in frame.itertuples(index=False):
-        cells = ["" if pd.isna(v) else f"{v:.0f}" if w else number(v) if n else str(v)
+        cells = ["" if pd.isna(v) else f"{v:.0f}" if w else number(v) if n else str(v).replace("|", "/")
                  for v, n, w in zip(row, numeric, whole)]
         lines.append("| " + " | ".join(cells) + " |")
     return "\n".join(lines)
@@ -227,9 +230,14 @@ def table_block(file: Path) -> str:
 
 def insert_tables(file: Path) -> bool:
     """Refresh every saved table that a page of a study shows; True if one changed."""
+
+    def fresh(found: re.Match) -> str:
+        head = found[0].split("\n", 1)[0]
+        columns = [c.strip() for c in found[2].split(",")] if found[2] else None
+        return f"{head}\n{table_block(file.parent / 'results' / (found[1] + '.csv'), columns)}\n<!-- /table -->"
+
     text = file.read_text(encoding="utf-8")
-    new = TABLE.sub(lambda m: f"<!-- table {m[1]} -->\n{table_block(file.parent / 'results' / f'{m[1]}.csv')}\n"
-                              f"<!-- /table -->", text)
+    new = TABLE.sub(fresh, text)
     if new != text:
         file.write_text(new, encoding="utf-8")
     return new != text
