@@ -10,25 +10,30 @@ theirs, but we use [the factor that they publish](https://www.aqr.com/Insights/D
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
 | --- | --- | --- |
-| **reproduced** | **sealed** | **sealed** |
+| **reproduced** | **still positive** | **not shown** |
 
-| Estimate (t) | Published | Ours, in sample |
-| --- | ---: | ---: |
-|  | 1926-01 to 2012-03 | 1930-12 to 2012-03 |
-| **Betting against beta, US stocks**, % per month | 0.70 (7.1)\* | 0.68 (3.7)\* |
-| … the same after trading costs |  | 0.042 (0.2) |
-| The same, beyond market, size, value and momentum, % per month | 0.55 (5.6)\* | 0.54 (3.4)\* |
-| The same outside the US, % per month (data 1987-02 to 2012-03) | 0.64 (4.7)\* | 0.76 (3.1)\* |
-| The same in the US with stocks weighted by size, % per month (data 1963-07 to 2012-03) | 0.51 (5.2)\* | 0.34 (2.0) |
-| … the same after trading costs |  | 0.22 (1.3) |
-| Low-beta stocks leveraged to the risk of the market, minus the market, % per month (data 1963-07 to 2012-03) |  | 0.25 (2.6)\* |
-| Loss of the US factor when the TED spread rises by one point, % per month (data 1986-02 to 2012-03) | 1.90 (2.6)\* | 1.88 (1.6) |
+| Estimate (t) | Published | Ours, in sample | After the sample | Sample end to publication | After publication |
+| --- | ---: | ---: | ---: | ---: | ---: |
+|  | 1926-01 to 2012-03 | 1930-12 to 2012-03 | 2012-04 to 2026-10 | 2012-04 to 2014-01 | 2014-02 to 2026-10 |
+| **Betting against beta, US stocks**, % per month | 0.70 (7.1)\* | 0.68 (3.7)\* | 0.50 (2.9)\* | 1.23 (8.4)\* | 0.39 (2.3)\* |
+| … the same after trading costs |  | 0.042 (0.2) | −0.14 (−0.8) | 0.60 (4.1)\* | −0.24 (−1.4) |
+| The same, beyond market, size, value and momentum, % per month | 0.55 (5.6)\* | 0.54 (3.4)\* | 0.46 (2.0) |  | 0.38 (1.5) |
+| The same outside the US, % per month (data 1987-02 to 2026-10) | 0.64 (4.7)\* | 0.76 (3.1)\* | 0.77 (3.7)\* | 1.12 (4.0)\* | 0.72 (3.2)\* |
+| The same in the US with stocks weighted by size, % per month (data 1963-07 to 2026-10) | 0.51 (5.2)\* | 0.34 (2.0) | 0.48 (1.7) | 0.79 (2.5) | 0.44 (1.4) |
+| … the same after trading costs |  | 0.22 (1.3) | 0.36 (1.3) | 0.67 (2.2) | 0.32 (1.0) |
+| Low-beta stocks leveraged to the risk of the market, minus the market, % per month (data 1963-07 to 2026-10) |  | 0.25 (2.6)\* | 0.23 (1.2) | 0.29 (1.4) | 0.22 (1.0) |
+| Loss of the US factor when the TED spread rises by one point, % per month (data 1986-02 to 2021-12) | 1.90 (2.6)\* | 1.88 (1.6) | 6.39 (1.1) |  | 6.30 (1.1) |
 
 \* the 95% interval excludes “no effect”.
 
+- Left after the sample: **74%** of the effect in the sample (95% interval 21% to 193%). The drop is 0.18 (t = 0.71, p = 0.24).
+- Half-life, if it decayed exponentially from the end of the sample: 15.6 years (95% interval 2.10 to never).
+- What these data can show: an unchanged effect would come out above zero with probability 95%; the smallest effect found with 80% is 0.52. The loss of half of it would show as a drop with probability 37%, and as *decayed* less often, since it must also stay above zero.
+- Most likely single break: 1957-07, from 0.32 to 0.78, p = 0.68 (searched from 1935-10 to 2022-01).
+
 ![Betting against beta, US stocks over time](results/effect.svg)
 
-Data: 8 public files, addresses and hashes in `results/results.json`. Later data seen before this design existed, on 2026-12-24, by an agent that surveyed data sources: *Betting against beta, US stocks*. The later data are still sealed.
+Data: 8 public files, addresses and hashes in `results/results.json`. Later data seen before this design existed, on 2026-12-24, by an agent that surveyed data sources: *Betting against beta, US stocks*. The design was public in commit `88469ce` before the later data were opened on 2026-12-24.
 <!-- /results -->
 
 ## The claim
