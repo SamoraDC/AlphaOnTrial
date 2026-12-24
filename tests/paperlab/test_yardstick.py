@@ -83,10 +83,16 @@ def test_tables_treat_the_days_as_observations(results):
     assert np.isclose(lost.estimate, -200.0 / kept.mean(), rtol=0.02) and lost.t < -20
 
 
-def test_a_day_without_one_contract_does_not_change_the_mix(results):
-    results.loc[results.index[5], "take_0.1"] = np.nan  # contract B on the third day
+def test_a_day_counts_when_half_of_the_contracts_have_a_value(results):
+    results = pd.concat([results, results[results["contract"] == "A"].assign(contract="C"), results[results["contract"] == "B"].assign(contract="D")])
+    results = results.reset_index(drop=True)
+    third, fourth = (results["day"] == pd.Timestamp(day) for day in ("2023-08-02", "2023-08-17"))
+    results.loc[third & results["contract"].isin(["B", "D"]), "take_0.1"] = np.nan
+    results.loc[fourth & (results["contract"] != "A"), "take_0.1"] = np.nan
     days = yardstick.by_day(results, "take_0.1")
-    assert len(days) == 59 and pd.Timestamp("2023-08-02") not in days.index
+    assert len(days) == 59 and pd.Timestamp("2023-08-17") not in days.index
+    assert np.isclose(days["2023-08-02"], results.loc[third & results["contract"].isin(["A", "C"]), "take_0.1"].mean())
+    assert len(yardstick.by_day(results.assign(empty=np.nan), "empty")) == 0
 
 
 def test_correlations_add_the_days_first():
