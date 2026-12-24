@@ -91,8 +91,9 @@ def draw(study: Study, effect: Effect, file: Path) -> None:
     for side in ("top", "right", "left"):
         axis.spines[side].set_visible(False)
     axis.tick_params(length=0)
-    if found and (found[-1].middle - found[0].middle).days > 3000:
-        axis.xaxis.set_major_locator(mdates.YearLocator(10))
+    shown = (found[-1].middle - found[0].middle).days / 365.25 if found else 0.0
+    if shown > 6:
+        axis.xaxis.set_major_locator(mdates.YearLocator(2 if shown < 16 else 5 if shown < 45 else 10))
         axis.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
     else:
         axis.xaxis.set_major_formatter(mdates.ConciseDateFormatter(axis.xaxis.get_major_locator()))
