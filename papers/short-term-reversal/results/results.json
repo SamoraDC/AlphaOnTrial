@@ -1,0 +1,242 @@
+{
+ "slug": "short-term-reversal",
+ "sealed": true,
+ "design_sha256": "b056ffc658b97c72e90e69d7954d77b8678f75ddb5597754c0538ade3a69e403",
+ "engine_sha256": "e7f614bc2b50495d132aed2aeff4af37c2787f3f7b80b3ad48aeea6c69cc0f82",
+ "openings": [
+  {
+   "inherited": true,
+   "opened": "2026-12-23",
+   "effects": [
+    "reversal",
+    "weighted_by_size"
+   ],
+   "note": "in the old project, under the protocol of commit `875fbf2`"
+  }
+ ],
+ "verdict": {
+  "reproduction": "reproduced"
+ },
+ "effects": {
+  "reversal": {
+   "windows": {
+    "in_sample": {
+     "from": "1934-01-31",
+     "to": "1987-12-31",
+     "estimate": 2.37683,
+     "std_error": 0.325776,
+     "t": 7.29592,
+     "n": 648,
+     "freedom": 29.0,
+     "interval": [
+      1.71055,
+      3.04312
+     ],
+     "clear": true,
+     "net": null,
+     "details": {
+      "plain_average": 2.70556
+     }
+    }
+   },
+   "verdict": {
+    "reproduction": "reproduced"
+   },
+   "ours_over_published": 1.19439
+  },
+  "one_day_later": {
+   "windows": {
+    "in_sample": {
+     "from": "1963-01-31",
+     "to": "1987-12-31",
+     "estimate": 2.04819,
+     "std_error": 0.357721,
+     "t": 5.72567,
+     "n": 300,
+     "freedom": 17.0,
+     "interval": [
+      1.29347,
+      2.80291
+     ],
+     "clear": true,
+     "net": null,
+     "details": {
+      "plain_average": 2.19508
+     }
+    }
+   },
+   "verdict": {
+    "reproduction": "partly"
+   },
+   "ours_over_published": 1.89647
+  },
+  "losers_side": {
+   "windows": {
+    "in_sample": {
+     "from": "1934-01-31",
+     "to": "1987-12-31",
+     "estimate": 1.1002,
+     "std_error": 0.211607,
+     "t": 5.19927,
+     "n": 648,
+     "freedom": 29.0,
+     "interval": [
+      0.667418,
+      1.53299
+     ],
+     "clear": true,
+     "net": null,
+     "details": {
+      "plain_average": 2.46981
+     }
+    }
+   },
+   "verdict": {
+    "reproduction": "reproduced"
+   },
+   "ours_over_published": 1.14605
+  },
+  "winners_side": {
+   "windows": {
+    "in_sample": {
+     "from": "1934-01-31",
+     "to": "1987-12-31",
+     "estimate": 1.27663,
+     "std_error": 0.139973,
+     "t": 9.12054,
+     "n": 648,
+     "freedom": 29.0,
+     "interval": [
+      0.990352,
+      1.56291
+     ],
+     "clear": true,
+     "net": null,
+     "details": {
+      "plain_average": 0.235741
+     }
+    }
+   },
+   "verdict": {
+    "reproduction": "reproduced"
+   },
+   "ours_over_published": 1.2516
+  },
+  "weighted_by_size": {
+   "windows": {
+    "in_sample": {
+     "from": "1934-01-31",
+     "to": "1987-12-31",
+     "estimate": 0.999634,
+     "std_error": 0.251464,
+     "t": 3.97525,
+     "n": 648,
+     "freedom": 29.0,
+     "interval": [
+      0.485331,
+      1.51394
+     ],
+     "clear": true,
+     "net": {
+      "estimate": -0.650366,
+      "std_error": 0.251464,
+      "t": -2.58632,
+      "n": 648,
+      "freedom": 29.0,
+      "interval": [
+       -1.16467,
+       -0.136064
+      ],
+      "clear": true
+     },
+     "details": {
+      "plain_average": 1.18616
+     }
+    }
+   },
+   "verdict": {}
+  },
+  "same_month_last_year": {
+   "windows": {
+    "in_sample": {
+     "from": "1934-01-31",
+     "to": "1987-12-31",
+     "estimate": 1.11918,
+     "std_error": 0.140707,
+     "t": 7.95401,
+     "n": 648,
+     "freedom": 29.0,
+     "interval": [
+      0.831405,
+      1.40696
+     ],
+     "clear": true,
+     "net": null,
+     "details": {
+      "plain_average": 1.12734
+     }
+    }
+   },
+   "verdict": {
+    "reproduction": "reproduced"
+   },
+   "ours_over_published": 1.20342
+  }
+ },
+ "sources": [
+  {
+   "url": "https://huggingface.co/datasets/OpenSourceAP/CrossSection/resolve/2020.07/PortCosts/allportretdeccost.parquet",
+   "sha256": "7dcf21a411fde365cc870ec77656962b14ad32c6a6ecc4c3f3107a57bb21af25",
+   "bytes": 50710404,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://huggingface.co/datasets/OpenSourceAP/CrossSection/resolve/2020.07/PortCosts/allportretdecvwcost.parquet",
+   "sha256": "89fc5412e2457b6ae7f276445d70a2569317123b4c913545849423066a263cad",
+   "bytes": 53086335,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://huggingface.co/datasets/OpenSourceAP/CrossSection/resolve/Data-Release-2026.10/DailyPortfolios/Predictor.parquet",
+   "sha256": "10b8d719cd0f323693b34d28040e47007070d585ff20e453fbd577bc61f4fd8b",
+   "bytes": 252218603,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://huggingface.co/datasets/OpenSourceAP/CrossSection/resolve/Data-Release-2026.10/Portfolios/Full%20Sets%20Alt/PredictorAltPorts_LiqScreen_NYSEonly.parquet",
+   "sha256": "dcacda8ab441054295fcf2145ac99d64f60fe3ec8aa85d998d9b3fc03bf0580a",
+   "bytes": 18168656,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://huggingface.co/datasets/OpenSourceAP/CrossSection/resolve/Data-Release-2026.10/Portfolios/Full%20Sets%20OP/PredictorPortsFull.parquet",
+   "sha256": "76599d94beab94cc8973d8a126e8efbed98ee79f677738c55b2389f17387ba96",
+   "bytes": 18651119,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/10_Portfolios_Prior_1_0_CSV.zip",
+   "sha256": "1765ec7a593a80d66395877d95813871f16303c2ff4840c6eb969263080ada91",
+   "bytes": 121268,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/25_Portfolios_ME_Prior_1_0_CSV.zip",
+   "sha256": "40cb5ae6ed7e7532a6dd076683dc2712c6bb7ce2cc55e969b46ec0b18d48fa90",
+   "bytes": 412923,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_CSV.zip",
+   "sha256": "f1a8f8fbe751f733e5d4382744cbf0732160a288f10af8aba400867d8fa029ba",
+   "bytes": 13094,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_daily_CSV.zip",
+   "sha256": "22ddbe90cb8a14084074524f6c5c2b7d64f79ae31c7575143cefc0e68e0199fa",
+   "bytes": 178487,
+   "retrieved": "2026-12-24"
+  }
+ ]
+}
