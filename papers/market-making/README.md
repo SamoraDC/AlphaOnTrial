@@ -1,10 +1,13 @@
 # Should a market maker lean against his inventory?
 
-Avellaneda and Stoikov (2008), [High-frequency trading in a limit order book](https://doi.org/10.1080/14697680701381228),
-*Quantitative Finance* 8(3), 217–224. The [journal version](https://math.nyu.edu/inmemoriam/avellaneda/HighFrequencyTrading.pdf)
+Avellaneda and Stoikov (2008), [High-frequency trading in a limit order book](https://doi.org/10.1080/14697680701381228), *Quantitative Finance* 8(3), 217–224. The [journal version](https://math.nyu.edu/inmemoriam/avellaneda/HighFrequencyTrading.pdf)
 is open at the university of the first author. No code by the authors was found, on their pages or by a search.
 
-> **Resumo.** TODO after opening
+> **Resumo.** O artigo simula quem mantém ofertas de compra e de venda e as desloca contra o próprio estoque: metade do risco por 5% menos
+> lucro. Refizemos a simulação e os números batem. Com preços reais do bitcoin (Binance, 2018–2026) a regra ainda corta 57% do risco, mas o
+> lucro vira prejuízo: 0,52 centésimo de 1% por negócio antes das taxas e 11 com a taxa comum de 0,1%, portanto não dá para operar. No
+> modelo paga quem tem pressa; no mercado real pagou o próprio formador de mercado lento, cuja oferta costuma ser aceita quando o preço está
+> passando por ela. Em 2018, em 2019 e nos meses sem taxa (2022–2023) ele quase empatou, sempre antes de qualquer taxa.
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
@@ -36,18 +39,15 @@ Data: 44 public files, addresses and hashes in `results/results.json`. The desig
 
 ## The claim
 
-A market maker, or dealer, offers to buy at one price, the bid, and to sell at a higher one, the ask. He earns the distance
-between them, the spread. Meanwhile he holds shares, or owes them, while the price moves. The authors' rule has two steps. First he
-asks what one more share is worth to him: the more he holds, the less. Then he puts bid and ask around this price instead of the
-market price: his quotes *lean* against his inventory. *Symmetric* quotes are as far apart, but centred on the market price.
-
-In 1000 simulated sessions leaning earns 65.0 dollars instead of 68.4, with a standard deviation (the risk) of 6.6 instead of 12.7
-(Table 1, p. 222): half of the risk for 5% less profit.
+A market maker, or dealer, offers to buy at one price, the bid, and to sell at a higher one, the ask. He earns this spread, but holds shares
+while the price moves. The more he holds, the less one more share is worth to him. The authors put bid and ask around this personal price:
+they *lean* against his inventory. *Symmetric* quotes, equally far apart, sit around the market price. In 1000 simulated sessions leaning
+earns 65.0 dollars instead of 68.4, with a risk (standard deviation) of 6.6 instead of 12.7 (Table 1, p. 222).
 
 ## Reproduction
 
-The paper uses no market data, so its simulation can be repeated (p. 222). At each of 200 steps the price moves up or down by a fixed
-amount, and an order reaches a quote with a probability that falls with its distance.
+The paper uses no market data, so its simulation can be repeated (p. 222). At each of 200 steps the price moves up or down by a fixed amount,
+and an order reaches a quote with a probability that falls with its distance.
 <!-- table paper_tables: Risk aversion, Quotes, Profit (paper), Profit (ours), Its std (paper), Its std (ours), Std of final inventory (paper), Std of final inventory (ours) -->
 | Risk aversion | Quotes | Profit (paper) | Profit (ours) | Its std (paper) | Its std (ours) | Std of final inventory (paper) | Std of final inventory (ours) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -58,59 +58,88 @@ amount, and an order reaches a quote with a probability that falls with its dist
 | γ = 1 | inventory | 31.4 | 31.5 | 5.00 | 4.85 | 1.70 | 1.64 |
 | γ = 1 | symmetric | 44.0 | 43.8 | 11.0 | 10.8 | 5.10 | 5.18 |
 <!-- /table -->
-
-Dollars and shares per session; "inventory" quotes lean. The paper runs 1000 sessions, we run 43,200, so our t-values are huge.
-Everything matches: the largest gap is 2.1 standard errors, about what chance gives among 24 numbers. An older
-[draft](https://people.orie.cornell.edu/sfs33/LimitOrderBook.pdf) is still online with other numbers (5.89 against 13.43 in Table 1).
+Dollars and shares per session; "inventory" quotes lean. The paper runs 1000 sessions, we run 43,200, so our t-values are huge. The largest
+gap is 2.1 standard errors, about what chance gives among 24 numbers.
 
 ## After the sample
 
-Both rules quote bitcoin against dollars (BTCUSDT) on Binance, in the first month of every quarter from 2018 to 2026. A step is one
-second and a session has 200 steps, as in the paper. Prices and trades are real. Our bid counts as filled only when somebody sells
-below it, because the exchange would have had to fill us first; the ask likewise. The day before tells how often and how far
-orders reach, and how much the price moves. One share held at the start of a session moves both quotes by 0.6 times the average
-reach of an order, as in Table 1. **The sample is a simulation, dated between the day the journal received the article and its
-final form; the later data are a market.** A loss between them is the distance between model and market, not the wear of time, and
-a "half-life" means nothing here. TODO after opening
+Both rules quote bitcoin against dollars (BTCUSDT) on Binance, in the first month of every quarter from 2018 to 2026, once a second in
+sessions of 200 seconds. Prices and trades are real. Our bid counts as filled only when somebody sells below it, our ask when somebody buys
+above it. The quotes use the numbers of the day before. **The sample is a simulation and the later data are a market**: "holds" and "reversed"
+compare a model with reality, and nothing here says how fast an effect was lost. The data begin almost ten years after publication.
+
+**The cut in risk holds**: more than half of it is there. It is 56.5% (interval 52.9% to 60.2%) and above 44% in every year, but only 45.6%
+since 2025. The paper's simulation with the average numbers of bitcoin promises 71.5% (`results/assumption.csv`), so the market gives less
+than the model. Two side results are smaller than in the simulation (*decayed*): the cuts in final inventory and for a dealer who hardly minds
+risk. **The profit is reversed.** Instead of earning 87 half-spreads per session the dealer loses 95, before any fee. Leaning gives up nothing
+here: it loses 9.9 half-spreads less than symmetric quotes. A losing business gets steadier.
+<!-- table by_year: Year, Half-spread (bp), Less risk %, Kept per trade %, t (kept), Profit per session -->
+| Year | Half-spread (bp) | Less risk % | Kept per trade % | t (kept) | Profit per session |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 2018 | 5.14 | 54.8 | 4.12 | 3.36 | −2.58 |
+| 2019 | 1.91 | 65.5 | 6.82 | 3.83 | −0.87 |
+| 2020 | 0.79 | 61.6 | −69.4 | −3.19 | −32.9 |
+| 2021 | 1.16 | 69.0 | −55.2 | −9.12 | −44.4 |
+| 2022 | 0.75 | 65.0 | −123 | −2.32 | −51.8 |
+| 2023 | 0.32 | 50.5 | −763 | −4.60 | −143 |
+| 2024 | 0.36 | 51.1 | −573 | −9.50 | −185 |
+| 2025 | 0.32 | 46.4 | −708 | −6.60 | −189 |
+| 2026 | 0.24 | 44.8 | −840 | −8.54 | −185 |
+<!-- /table -->
+*One bp is 0.01%. "Kept": part of the half-spread that symmetric quotes keep; 100 in the model, 0 breaks even. "Profit": quotes that lean, in
+half-spreads. Recent numbers are huge because the half-spread is tiny: over all years, quotes that lean lose 0.52 bp per trade.*
 
 ## Can it be traded?
 
-The verdict belongs to the row "Profit of the quotes that lean". The paper has no fees. We charge 0.1% per trade in all years, the
-[rate of a regular customer](https://www.binance.com/en/support/announcement/28356ec3f2e241eeb8aa0d9c5c524df5), also for the
-shares left at the end of a session, which are sold at once. Binance asked no fee for this pair from
-[8 July 2022](https://www.binance.com/en/support/announcement/binance-launches-zero-fee-bitcoin-trading-10435147c55d4a40b64fcbf43cb46329) to
-[22 March 2023](https://www.binance.com/en/support/announcement/updates-on-zero-fee-bitcoin-trading-busd-zero-maker-fee-promotion-be13a645cca643d28eab5b9b34f2dc36);
-`results/checks.csv` shows those months alone. TODO after opening
+No: the effect itself is a loss, and the fee comes on top; data are not lacking. We charge 0.1% per trade, the [rate of a regular customer](https://www.binance.com/en/support/announcement/28356ec3f2e241eeb8aa0d9c5c524df5),
+also for the shares left at the end: the loss grows to 11.1 bp per trade. With the 0.012% that the largest customers pay since June 2023 it is
+1.90 bp; quotes moved out by the fee lose as well (`results/fees.csv`). Capacity is unknown; borrowing bitcoin is not charged.
 
 ## Who pays
 
-**In the authors' view.** They do not say who loses. The other side is a stream of market orders: traders who accept a worse price
-to trade at once. In the model these orders know nothing about the next move, so the dealer keeps the whole distance he quotes.
-The authors name the other danger, "the asymmetric information risk arising from informed traders", and leave it out (p. 217).
-**In the data, why they accept it, what changed.** TODO after opening
+**In the authors' view.** They do not say who loses. The other side is a stream of market orders: traders who accept a worse price to trade at
+once. In the model these orders know nothing about the next move, so the dealer keeps the whole distance he quotes. The authors name the other
+danger, "the asymmetric information risk arising from informed traders", and leave it out (p. 217).
+
+**In the data** the loser is the dealer who follows the rule; whoever hits his quotes gains, before his own fee. Orders that know nothing
+would leave him all of the half-spread. Symmetric quotes keep −354%: when the second of the trade ends, the price is already two half-spreads
+beyond his quote, and it does not come back (`results/after_the_trade.csv`). *Evidence.* That fast traders pick off old quotes is a
+*hypothesis*, since our data show no names. Others saw the same pattern with real orders. With 232,897 small live orders on Binance's bitcoin
+perpetual (a future without an end date), Albers and others ([2025](https://arxiv.org/abs/2502.18625)) find that the likelier a fill, the worse the return after it; simple
+two-sided quotes lost almost 60% in about three days. In London stocks, races for old quotes are about 20% of the volume (Aquilina, Budish and
+O'Neill, [2022](https://doi.org/10.1093/qje/qjab032)).
+
+**Why they accept it.** Impatient traders pay for speed, as the model assumes. A slow dealer may be misled by what he sees (*hypothesis*): the
+most common round trip ends in a small gain, and larger losses eat it up (Albers and others, *evidence from another market*). Dealers who last
+probably cancel faster (*hypothesis*).
+
+**What changed.** Only a rule of the exchange can be tied to the result. Binance asked no fee for this pair from [8 July 2022](https://www.binance.com/en/support/announcement/binance-launches-zero-fee-bitcoin-trading-10435147c55d4a40b64fcbf43cb46329) to [22 March
+2023](https://www.binance.com/en/support/announcement/updates-on-zero-fee-bitcoin-trading-busd-zero-maker-fee-promotion-be13a645cca643d28eab5b9b34f2dc36). In those months (83 days of our data), under the same rule for fills, symmetric quotes kept 4.13% (t = 2.8); quotes that lean earned
+2.53 half-spreads, not clearly above zero (t = 1.9; `results/checks.csv`). Galati ([2024](https://doi.org/10.1016/j.jbankfin.2024.107222), Table 2) compares the week before with the week
+after the start: what dealers kept went from −1.86 to 0.51 bp and the spread from 0.29 to 1.70 bp, while two other exchanges moved far less.
+*Evidence.* In 2018 and 2019 symmetric quotes also kept a little. The perpetual opened in [September 2019](https://www.binance.com/en/blog/all/leverage-and-derivatives-overview-of-binance-futures-in-2019-421499824684900356) and soon outgrew spot trading;
+news may since reach the spot price from there. *Hypothesis: only the dates agree.* Our numbers exclude a lucky sample, since the simulation
+can be repeated. They cannot separate faster rivals, narrower spreads and the perpetual, nor say what readers of the paper did.
 
 ## What Lean proves
 
-[`MarketMaking.lean`](MarketMaking.lean) follows the two steps for a dealer with exponential utility who keeps his shares to the
-end. Two prices exist at which one share more or less changes nothing for him, and their middle is the market price minus a term
-proportional to his shares (equation 8). Weighing a better price against fewer trades gives exactly one best bid and one best ask,
-those of equations (29) and (30). With them he sells more often than he buys when he holds shares, and the reverse when he owes
-them, which is why his risk falls. Two more theorems in the file ask what a trade earns on average: the whole distance if orders
-are independent of the price, as in the paper; nothing or less if a bid is filled only when the price itself falls to it. Not
-proved: by how much the risk falls, and that these quotes are the best for a dealer who goes on trading. The paper gets there with
-an approximation for small inventories (section 3.2) whose error it does not bound.
+[`MarketMaking.lean`](MarketMaking.lean) is about a dealer who dislikes risk (exponential utility) and keeps his shares to the end. Two prices exist at which
+one share more or less changes nothing for him; their middle falls with his shares (equation 8). There is one best bid and one best ask,
+equations (29) and (30). With them he sells more often than he buys when he holds shares, and the reverse when he owes them. Two more theorems
+say what a trade earns on average: the whole distance if orders are independent of a price without drift; nothing or less if only a falling
+price fills the bid. Not proved: that the risk of the profit falls, or by how much, and that these quotes are best if he goes on trading
+(section 3.2).
 
 ## Deviations and limits
 
-- **Another market.** The paper is about a dealer in stocks; Binance [publishes every trade](https://data.binance.vision/) since 2017,
-  and we know of no free record of that length for stocks. A risk aversion of 0.1 per dollar means nothing for another price and
-  length of session, so we keep what one share does to the quotes, in units of the average reach of an order.
-- **One pair of quotes per second**, close to the limit of the exchange for one account,
-  [200,000 orders](https://data-api.binance.vision/api/v3/exchangeInfo?symbol=BTCUSDT) a day. We also test quotes one second late.
-- **Fills are simulated.** Nobody reacts to our orders, the last trade stands for the mid-price and values the shares left at the end,
-  quotes are not rounded to the tick, and an order beyond the market trades at the market price (in the paper at its own, worse one).
-  The very cautious dealer of Table 3 often trades like that, so we repeat him in the simulation only.
-- **One month in three**, chosen by rule. Left out: days without trades, and days after one with trades in under half of its seconds.
-- **Known when the design was written:** the rules of the exchange, and that a fee of 0.1% is many times the usual spread of bitcoin,
-  so a loss after fees was expected. Also an abstract about live orders on another bitcoin contract
-  ([2025](https://arxiv.org/abs/2502.18625)): the likelier a fill, the worse the return after it. No choice was based on it.
+- **What could overturn the result:** quotes set on the true mid-price, renewed faster, or measured on the last minutes instead of the day
+  before. Four of the six worst days are Mondays, quoted on the numbers of a quiet Sunday (`results/worst_days.csv`). Quotes one second late
+  also lose (−149%), and so does ether (−227% since 2025). We reject this rule with these inputs, not market making.
+- **Another market.** The paper is about stocks, without a free record like that of [Binance](https://data.binance.vision/). For another price its risk aversion means
+  nothing, so we keep what one share does to the quotes at the start: 0.6 times the average reach of an order. Two new orders a second are
+  close to the limit of [200,000 orders](https://data-api.binance.vision/api/v3/exchangeInfo?symbol=BTCUSDT) a day.
+- **Fills are simulated.** Nobody reacts to us. The last trade stands for the mid-price, and an order beyond the market trades at the market
+  price (in the paper at its own, worse one). The dealer of Table 3 often does, so he is only simulated.
+- **Days left out:** two months in three, by rule, the first day of a month, and days after one with trades in under half of its seconds.
+- **Known when the design was written:** the abstract of Albers and others, and that the fee is many times the spread, so a loss after fees
+  was expected.
