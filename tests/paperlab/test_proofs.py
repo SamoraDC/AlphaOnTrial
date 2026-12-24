@@ -94,3 +94,15 @@ def test_a_wrong_number_or_place_is_reported(measured, old, new, problem):
     (measured.path / "A.lean").write_text(NUMBERS.replace(old, new))
     found = proofs.mismeasured(measured)
     assert len(found) == 1 and problem in found[0]
+
+
+def test_the_proof_of_the_outcome_is_checked_like_the_first(measured):
+    (measured.path / "A.lean").write_text(LEAN)
+    measured.design["proof"]["outcome"] = {"module": "B", "theorems": ["B.kept"], "says": ["x"]}
+    assert proofs.unstated(measured) == ["s: B.lean is missing"]
+    (measured.path / "results" / "delay.csv").write_text('Contract,Delay,Spread\nBTC,0.1,2.25\nBTC,1,3\nXRP,0.1,9\n')
+    (measured.path / "B.lean").write_text("-- measured: delay[Contract = BTC; Delay = 0.1][Spread]\ndef spread : ℚ := 2.25\ntheorem kept : True := trivial\n")
+    assert proofs.unstated(measured) == [] and proofs.mismeasured(measured) == []
+    (measured.path / "B.lean").write_text("-- measured: delay[Contract = BTC][Spread]\ndef spread : ℚ := 2.25\n")
+    assert "2 rows" in proofs.mismeasured(measured)[0] and "does not state B.kept" in proofs.unstated(measured)[0]
+    assert set(proofs.proofs([measured])) == {"A", "B"} and '[[lean_lib]]\nname = "B"' in proofs.lakefile([measured])
