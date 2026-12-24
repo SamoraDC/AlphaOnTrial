@@ -176,9 +176,13 @@ cannot know a measurement, so the file says where each one comes from, and `prov
 def gain : ℚ := 1.19
 ```
 
-The place is `effect.window.estimate`, `effect.window.net.estimate`, or `table[Column = value][Column]` for a file in `results/`. Arithmetic with
-measured numbers is not a theorem about a market: the general statement comes first, and the report says which of its assumptions the data
-support and which stay a hypothesis. If the outcome is open, the theorem says what would have to be true, not what is.
+The place is `effect.window.estimate`, `effect.window.net.estimate`, or `table[Column = value][Column]` for a file in `results/` (with `;` between
+two conditions if one does not name the row). The mechanism is entered under `[proof]` in `study.toml`, the outcome under `[proof.outcome]`, each with
+`module`, `theorems` and one plain sentence per theorem in `says`. [`library/PROOFS.md`](../library/PROOFS.md) shows them all; `lean/Common.lean` has facts for
+both, such as how many years of data an effect needs and how fast a trader must be.
+
+Arithmetic with measured numbers is not a theorem about a market: the general statement comes first, and the report says which of its
+assumptions the data support and which stay a hypothesis. If the outcome is open, the theorem says what would have to be true, not what is.
 
 - Name the objects as the paper does and explain each hypothesis in a comment. The hypotheses must be possible together:
   a theorem about nothing is not a proof. When in doubt, add an example that satisfies them.
