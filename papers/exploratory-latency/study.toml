@@ -1,0 +1,88 @@
+[paper]
+title = "The good, the bad, and latency: exploratory trading on Bybit and Binance"
+short = "What a backtest without delay invents"
+authors = "Albers, Cucuringu, Howison and Shestopaloff"
+year = 2025
+journal = "Quantitative Finance"
+journal_short = "QF"
+reference = "25(6), 919-947"
+doi = "10.1080/14697688.2025.2515933"
+published = "2025-06"
+topic = "Market microstructure"
+
+[windows]
+in_sample = ["2023-04-14", "2023-04-21"]
+
+[data]
+sources = ["Bybit order book archive", "Bybit trades", "Binance trades"]
+fidelity = "similar"
+note = """The contract, the week and the hours of the paper: Bybit's inverse Bitcoin perpetual, 14 April 2023 19:43 to 21 April
+2023 20:10 UTC. The authors' own orders are private. We see a book every 0.1 second, they one every 0.02 to 0.2. We use three
+of their nine markets, which made 62% of their trigger events, and last trades of Binance where they have quotes. Contracts: the
+paper's rules run on the paper's contract on every shared day. The lead of Binance over Bybit as a plain number runs on the
+eight shared USDT perpetuals too, chosen from outside; tables give the price step of each, measured each day."""
+
+[costs]
+# Fees of the day from catalogue/fees.csv: an inverse contract, a client without discount, two market orders per round trip.
+# An order of 10,000 dollars walks through the book it meets at least 0.1 s after the trigger.
+client = "regular"
+delay = 0.1
+
+[yardstick]
+strong = 0.99   # the authors took the same quantile of their own signal for a threshold (section 7.1)
+seconds = 2.0   # three quarters of the paper's horizons are shorter than 2.01 s (Table 4)
+
+[figure]
+block_years = 1
+
+[[effect]]
+id = "leadlag"
+label = "Lead-lag orders: gain after ten trigger events, at the price last seen"
+unit = "basis points per order"
+published = 2.086
+published_t = 22.4   # ours: 2.086 over 2.330 / sqrt(624)
+where = "Table 8, PnL1, naive, Lead-Lag"
+main = true
+
+[[effect]]
+id = "imbalance"
+label = "Book imbalance orders: the same gain"
+unit = "basis points per order"
+published = 1.834
+published_t = 20.4   # ours: 1.834 over 1.941 / sqrt(466)
+where = "Table 8, PnL1, naive, Orderbook Imbalance"
+
+[[effect]]
+id = "winners_missed"
+label = "Lead-lag: gain of all orders on paper less the gain of those that are filled"
+unit = "basis points per order"
+published = 0.631
+where = "Table 8, PnL1, Lead-Lag, naive 2.086 less actual 1.455"
+
+[[effect]]
+id = "round_trip"
+label = "Lead-lag as traded: round trip with orders of 10,000 dollars, 0.1 s late, through the book"
+unit = "basis points per round trip"
+published = 1.782
+published_t = 1.84   # ours: 1.782 over 24.138 / sqrt(624)
+where = "Table 9, PnL2, actual, Lead-Lag (smallest orders, a few milliseconds late)"
+tradable = true
+
+[[effect]]
+id = "other_contracts"
+label = "Eight other contracts: what an order 0.1 s late still catches of the lead of Binance in 2 s, at mid-prices"
+unit = "basis points per round trip"
+
+[[effect]]
+id = "fade"
+label = "The same, change per year"
+unit = "% of its average"
+
+[proof]
+module = "ExploratoryLatency"
+theorems = ["ExploratoryLatency.fillChance_strictAnti", "ExploratoryLatency.Strategy.backtest_too_good", "ExploratoryLatency.Strategy.pays_iff"]
+says = [
+  "In the paper's lottery for a quote, every further rival lowers the chance that our order is filled.",
+  "If larger gains bring more rivals, the orders that are filled earn less on average than the backtest says.",
+  "The strategy earns money exactly when its paper gain covers the cost of a trade and what the backtest invents; if the paper gain does not cover the cost, the strategy cannot earn money.",
+]
