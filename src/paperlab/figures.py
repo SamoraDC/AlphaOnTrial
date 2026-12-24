@@ -17,7 +17,8 @@ from paperlab.study import Effect, Study  # noqa: E402
 INK, MUTED, GRID, BAND = "#191919", "#666666", "#e4e4e4", "#f3f3f3"
 IN_SAMPLE, LATER = "#8f8f8f", "#257de0"
 MINIMUM_OBSERVATIONS = 12
-plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "svg.hashsalt": "paperlab", "text.color": INK,
+# Text stays text in the file: a tenth of the size, and it can be read and searched.
+plt.rcParams.update({"font.family": ["DejaVu Sans", "sans-serif"], "font.size": 9, "svg.hashsalt": "paperlab", "svg.fonttype": "none", "text.color": INK,
                      "axes.edgecolor": GRID, "xtick.color": MUTED, "ytick.color": MUTED})
 
 
@@ -33,9 +34,11 @@ def blocks(study: Study, effect: Effect, years: float) -> List[Block]:
     """
     Blocks counted from the end of the sample, backwards and forwards, so that none mixes both.
 
-    A rest shorter than half a block at either end joins its neighbour.
+    A rest shorter than half a block at either end joins its neighbour. A sealed study shows only
+    the window that it may estimate.
     """
     dates = effect.dates
+    allowed = np.logical_or.reduce(list(study.windows(dates).values()) or [np.zeros(len(dates), bool)])
     origin = study.sample[1] if study.sample else study.development[1]
     age = (dates - origin).total_seconds().to_numpy() / (365.25 * 86400.0)
     number = np.where(age <= 0, np.ceil(age / years) - 1, np.floor(age / years)).astype(int)
@@ -45,7 +48,7 @@ def blocks(study: Study, effect: Effect, years: float) -> List[Block]:
             number[rest] = inside
     out = []
     for k in np.unique(number):
-        mask = number == k
+        mask = (number == k) & allowed
         if mask.sum() < MINIMUM_OBSERVATIONS:
             continue
         test = effect.estimate(mask)
