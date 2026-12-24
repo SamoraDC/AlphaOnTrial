@@ -1,0 +1,7 @@
+"At every trigger, both sides",Paper,Ours
+"Trigger events of the three markets, thousands",962.63,1604.16
+Seconds from a trigger to the later price,1.48,1.7436
+Orders that miss the price seen %,1.354,9.19051
+… when the price then moves against the order or stays %,0.088,0.19544
+… when it moves in favour %,,48.3882
+"Slippage per basis point of later gain, bp",0.0486,0.598997
