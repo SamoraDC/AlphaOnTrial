@@ -77,7 +77,7 @@ def load(study) -> Data:
 
 
 def _means(y: np.ndarray, cells: np.ndarray) -> Tuple[float, np.ndarray, np.ndarray]:
-    """Average of the signals' means, its error split by month, and the signals used."""
+    """Average of the signals' means, the influence of each month on it, and the signals used."""
     use = cells & ~np.isnan(y)
     count = use.sum(axis=0)
     who = count > 0
@@ -88,21 +88,17 @@ def _means(y: np.ndarray, cells: np.ndarray) -> Tuple[float, np.ndarray, np.ndar
     return means.mean(), (np.where(use, y - means, 0.0) / count).sum(axis=1) / len(count), who
 
 
-def _test(estimate: float, by_month: np.ndarray) -> Test:
+def _test(estimate: float, by_month: np.ndarray, window: np.ndarray) -> Test:
     """Signals may move together inside a month and months may be related."""
     if np.isnan(estimate):
         return stats.make_test(np.nan, np.nan, 0)
-    by_month = by_month[by_month != 0.0]  # months without data
-    n = len(by_month)
-    if n < 2:
-        return stats.make_test(estimate, 0.0, n)
-    variance = stats.long_run_covariance(by_month[:, None])[0, 0] * n
-    return stats.make_test(estimate, float(np.sqrt(variance)), n, stats.cosine_terms(n))
+    known = by_month != 0.0  # months with data
+    return stats.influence_test(estimate, by_month[known], window[known], int(known.sum()))
 
 
 def mean_of_means(y: np.ndarray, cells: np.ndarray) -> Test:
     estimate, by_month, _ = _means(y, cells)
-    return _test(estimate, by_month)
+    return _test(estimate, by_month, cells.any(axis=1))
 
 
 def left(data: "Data", cells: np.ndarray) -> Test:
@@ -110,7 +106,7 @@ def left(data: "Data", cells: np.ndarray) -> Test:
     top, top_by_month, who = _means(data.long_short, cells)
     bottom, bottom_by_month, _ = _means(data.long_short, data.sample & who)
     ratio = top / bottom
-    return _test(ratio, (top_by_month - ratio * bottom_by_month) / bottom).scaled(100.0)
+    return _test(ratio, (top_by_month - ratio * bottom_by_month) / bottom, cells.any(axis=1)).scaled(100.0)
 
 
 def decline(data: Data, months: np.ndarray, weights: tuple, month_effects: bool = False) -> Optional[Test]:
