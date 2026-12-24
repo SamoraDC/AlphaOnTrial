@@ -1,7 +1,8 @@
 {
  "slug": "publication-decay",
- "sealed": false,
- "design_sha256": "f8914942237466fc310247f7fd2aa20c6998b5a614fb8241a8096bb0ecbf1717",
+ "sealed": true,
+ "design_sha256": "26540c4502e4a0f0f482b6d3b66544f1adc65623c961dd9ca66feec608e9939a",
+ "engine_sha256": "a4a091b4b3d5b6e4991acfe51cd4240fc0ab19939d72de5be13c585e06483ca2",
  "openings": [
   {
    "design_commit": "1c58de8d1a727c3591b796ef30637cd3eebd7720",
@@ -9,238 +10,97 @@
    "opened": "2026-12-24"
   }
  ],
+ "verdict": {
+  "reproduction": "reproduced"
+ },
  "effects": {
   "decline_after_publication": {
    "windows": {
     "in_sample": {
      "from": "1926-01-31",
      "to": "2013-12-31",
-     "estimate": 48.5239,
-     "std_error": 11.4528,
-     "t": 4.23687,
-     "n": 109177,
+     "estimate": 48.526,
+     "std_error": 10.5079,
+     "t": 4.61803,
+     "n": 109141,
+     "freedom": 41.0,
      "interval": [
-      26.0769,
-      70.971
+      27.3048,
+      69.7472
      ],
-     "net": null,
-     "details": {}
-    },
-    "after_sample": {
-     "from": "2014-01-31",
-     "to": "2025-12-31",
-     "estimate": 59.2244,
-     "std_error": 11.8818,
-     "t": 4.98446,
-     "n": 103893,
-     "interval": [
-      35.9365,
-      82.5124
-     ],
-     "net": null,
-     "details": {}
-    },
-    "until_publication": {
-     "from": "2014-01-31",
-     "to": "2016-02-29",
-     "estimate": 42.2344,
-     "std_error": 18.2614,
-     "t": 2.31277,
-     "n": 79730,
-     "interval": [
-      6.44269,
-      78.0261
-     ],
-     "net": null,
-     "details": {}
-    },
-    "after_publication": {
-     "from": "2016-03-31",
-     "to": "2025-12-31",
-     "estimate": 62.631,
-     "std_error": 13.5388,
-     "t": 4.62602,
-     "n": 98507,
-     "interval": [
-      36.0953,
-      89.1667
-     ],
+     "clear": true,
      "net": null,
      "details": {}
     }
    },
    "verdict": {
-    "reproduction": "reproduced",
-    "after_sample": "holds",
-    "tradable": "not a strategy"
+    "reproduction": "reproduced"
    },
-   "ours_over_published": 0.838065,
-   "decay": {
-    "kept": 1.22052,
-    "kept_interval": [
-     0.653353,
-     2.45228
-    ],
-    "drop": -10.7005,
-    "drop_t": -0.648403,
-    "drop_p": 0.741638,
-    "half_life_years": "infinite",
-    "half_life_interval": [
-     9.02376,
-     "infinite"
-    ],
-    "power": 0.983161,
-    "detectable": 33.2879
-   },
-   "break": null
+   "ours_over_published": 0.8381
   },
   "decline_before_publication": {
    "windows": {
     "in_sample": {
      "from": "1926-01-31",
      "to": "2013-12-31",
-     "estimate": 33.6106,
-     "std_error": 9.42338,
-     "t": 3.56672,
-     "n": 109177,
+     "estimate": 33.612,
+     "std_error": 11.552,
+     "t": 2.90962,
+     "n": 109141,
+     "freedom": 41.0,
      "interval": [
-      15.1411,
-      52.0801
+      10.2822,
+      56.9419
      ],
-     "net": null,
-     "details": {}
-    },
-    "after_sample": {
-     "from": "2014-01-31",
-     "to": "2025-12-31",
-     "estimate": 51.667,
-     "std_error": 42.9981,
-     "t": 1.20161,
-     "n": 103893,
-     "interval": [
-      -32.6077,
-      135.942
-     ],
-     "net": null,
-     "details": {}
-    },
-    "until_publication": {
-     "from": "2014-01-31",
-     "to": "2016-02-29",
-     "estimate": 31.488,
-     "std_error": 54.0784,
-     "t": 0.582267,
-     "n": 79730,
-     "interval": [
-      -74.5036,
-      137.48
-     ],
+     "clear": true,
      "net": null,
      "details": {}
     }
    },
    "verdict": {
-    "reproduction": "reproduced",
-    "after_sample": "inconclusive",
-    "tradable": "not a strategy"
+    "reproduction": "reproduced"
    },
-   "ours_over_published": 1.30274,
-   "decay": {
-    "kept": 1.53723,
-    "kept_interval": [
-     -1.0337,
-     5.43814
-    ],
-    "drop": -18.0565,
-    "drop_t": -0.410201,
-    "drop_p": 0.659171,
-    "half_life_years": "infinite",
-    "half_life_interval": [
-     0.0,
-     "infinite"
-    ],
-    "power": 0.119341,
-    "detectable": 120.463
-   },
-   "break": null
+   "ours_over_published": 1.30279
   },
   "decline_from_publication": {
    "windows": {
     "in_sample": {
      "from": "1926-01-31",
      "to": "2013-12-31",
-     "estimate": 14.9134,
-     "std_error": 11.5934,
-     "t": 1.28636,
-     "n": 109177,
+     "estimate": 14.914,
+     "std_error": 10.7845,
+     "t": 1.38291,
+     "n": 109141,
+     "freedom": 41.0,
      "interval": [
-      -7.80934,
-      37.6361
+      -6.86577,
+      36.6938
      ],
-     "net": null,
-     "details": {}
-    },
-    "after_sample": {
-     "from": "2014-01-31",
-     "to": "2025-12-31",
-     "estimate": 7.55738,
-     "std_error": 41.537,
-     "t": 0.181943,
-     "n": 103893,
-     "interval": [
-      -73.8536,
-      88.9684
-     ],
-     "net": null,
-     "details": {}
-    },
-    "until_publication": {
-     "from": "2014-01-31",
-     "to": "2016-02-29",
-     "estimate": 10.7464,
-     "std_error": 41.2916,
-     "t": 0.260255,
-     "n": 79730,
-     "interval": [
-      -70.1837,
-      91.6764
-     ],
+     "clear": false,
      "net": null,
      "details": {}
     }
    },
    "verdict": {
-    "reproduction": "not reproduced",
-    "after_sample": "inconclusive",
-    "tradable": "not a strategy"
+    "reproduction": "not reproduced"
    },
-   "ours_over_published": 0.46459,
-   "decay": {
-    "kept": 0.506753,
-    "kept_interval": null,
-    "drop": 7.35597,
-    "drop_t": 0.170575,
-    "drop_p": 0.432279,
-    "half_life_years": 5.33843,
-    "half_life_interval": null,
-    "power": 0.0546966,
-    "detectable": 116.369
-   },
-   "break": null
+   "ours_over_published": 0.46461
   },
   "decline_with_month_effects": {
    "windows": {
     "in_sample": {
      "from": "1926-01-31",
      "to": "2013-12-31",
-     "estimate": 38.1313,
-     "std_error": 14.8801,
-     "t": 2.56257,
-     "n": 109177,
+     "estimate": 38.2504,
+     "std_error": 15.4615,
+     "t": 2.4739,
+     "n": 109141,
+     "freedom": 41.0,
      "interval": [
-      8.9668,
-      67.2959
+      7.02514,
+      69.4756
      ],
+     "clear": true,
      "net": null,
      "details": {}
     }
@@ -248,7 +108,7 @@
    "verdict": {
     "reproduction": "partly"
    },
-   "ours_over_published": 0.71541
+   "ours_over_published": 0.717643
   },
   "return_after_publication": {
    "windows": {
@@ -256,83 +116,23 @@
      "from": "1926-01-31",
      "to": "2013-12-31",
      "estimate": 0.325487,
-     "std_error": 0.0706589,
-     "t": 4.60646,
+     "std_error": 0.0461466,
+     "t": 7.05334,
      "n": 480,
+     "freedom": 24.0,
      "interval": [
-      0.186998,
-      0.463976
+      0.230245,
+      0.420729
      ],
-     "net": null,
-     "details": {}
-    },
-    "after_sample": {
-     "from": "2014-01-31",
-     "to": "2025-12-31",
-     "estimate": 0.28098,
-     "std_error": 0.0670019,
-     "t": 4.19361,
-     "n": 144,
-     "interval": [
-      0.149658,
-      0.412301
-     ],
-     "net": null,
-     "details": {}
-    },
-    "until_publication": {
-     "from": "2014-01-31",
-     "to": "2016-02-29",
-     "estimate": 0.402125,
-     "std_error": 0.120192,
-     "t": 3.34568,
-     "n": 26,
-     "interval": [
-      0.166552,
-      0.637697
-     ],
-     "net": null,
-     "details": {}
-    },
-    "after_publication": {
-     "from": "2016-03-31",
-     "to": "2025-12-31",
-     "estimate": 0.25452,
-     "std_error": 0.0781693,
-     "t": 3.25601,
-     "n": 118,
-     "interval": [
-      0.101311,
-      0.40773
-     ],
+     "clear": true,
      "net": null,
      "details": {}
     }
    },
    "verdict": {
-    "reproduction": "reproduced",
-    "after_sample": "holds",
-    "tradable": "not a strategy"
+    "reproduction": "reproduced"
    },
-   "ours_over_published": 1.23291,
-   "decay": {
-    "kept": 0.863259,
-    "kept_interval": [
-     0.4217,
-     1.68647
-    ],
-    "drop": 0.0445076,
-    "drop_t": 0.457073,
-    "drop_p": 0.323809,
-    "half_life_years": 27.5671,
-    "half_life_interval": [
-     4.01146,
-     "infinite"
-    ],
-    "power": 0.998122,
-    "detectable": 0.187712
-   },
-   "break": null
+   "ours_over_published": 1.23291
   },
   "short_side_after_publication": {
    "windows": {
@@ -340,81 +140,20 @@
      "from": "1926-01-31",
      "to": "2013-12-31",
      "estimate": 0.177325,
-     "std_error": 0.0784678,
-     "t": 2.25984,
+     "std_error": 0.0734027,
+     "t": 2.41578,
      "n": 480,
+     "freedom": 24.0,
      "interval": [
-      0.0235307,
-      0.331119
+      0.0258289,
+      0.328821
      ],
-     "net": null,
-     "details": {}
-    },
-    "after_sample": {
-     "from": "2014-01-31",
-     "to": "2025-12-31",
-     "estimate": 0.220955,
-     "std_error": 0.0811506,
-     "t": 2.72277,
-     "n": 144,
-     "interval": [
-      0.0619024,
-      0.380007
-     ],
-     "net": null,
-     "details": {}
-    },
-    "until_publication": {
-     "from": "2014-01-31",
-     "to": "2016-02-29",
-     "estimate": 0.462418,
-     "std_error": 0.151791,
-     "t": 3.04641,
-     "n": 26,
-     "interval": [
-      0.164913,
-      0.759924
-     ],
-     "net": null,
-     "details": {}
-    },
-    "after_publication": {
-     "from": "2016-03-31",
-     "to": "2025-12-31",
-     "estimate": 0.169766,
-     "std_error": 0.0922051,
-     "t": 1.84118,
-     "n": 118,
-     "interval": [
-      -0.0109528,
-      0.350485
-     ],
+     "clear": true,
      "net": null,
      "details": {}
     }
    },
-   "verdict": {
-    "after_sample": "holds",
-    "tradable": "not a strategy"
-   },
-   "decay": {
-    "kept": 1.24605,
-    "kept_interval": [
-     0.309729,
-     9.74761
-    ],
-    "drop": -0.0436299,
-    "drop_t": -0.386505,
-    "drop_p": 0.650439,
-    "half_life_years": "infinite",
-    "half_life_interval": [
-     2.6997,
-     "infinite"
-    ],
-    "power": 0.589076,
-    "detectable": 0.22735
-   },
-   "break": null
+   "verdict": {}
   }
  },
  "sources": [
@@ -448,10 +187,5 @@
    "bytes": 183100,
    "retrieved": "2026-12-24"
   }
- ],
- "verdict": {
-  "reproduction": "reproduced",
-  "after_sample": "holds",
-  "tradable": "not a strategy"
- }
+ ]
 }
