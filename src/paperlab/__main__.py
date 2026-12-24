@@ -60,7 +60,8 @@ def main() -> int:
         if options.write:
             (ROOT / "lakefile.toml").write_text(proofs.lakefile(found))
         wrong = proofs.problems(found)
-        print("\n".join(wrong) if wrong else f"{len(proofs.proofs(found))} studies: every theorem is proved")
+        count = len({study.slug for study in proofs.proofs(found).values()})
+        print("\n".join(wrong) if wrong else f"{count} studies: every theorem is proved")
         return int(bool(wrong))
     for name in options.studies:
         study = Study(name)
