@@ -39,6 +39,10 @@ Who pays:
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | [Market making](papers/market-making/README.md) | Avellaneda and Stoikov (2008), QF | % of the risk of symmetric quotes | 48.0 | 51.5 | 56.5 (31.5)\* | 110% | −94.6 → −1,350 (−11.1)\* | holds |
 
+Who pays:
+
+- **Market making**: In the model, traders in a hurry; on Binance, the slow dealer himself, whose quotes are filled mostly when the price is running through them.
+
 ### Market timing and calendar
 
 | Study | Paper | Unit | Published | Ours, in sample | After the sample (t) | Left | After costs (t) | Verdict |
