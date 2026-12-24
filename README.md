@@ -11,7 +11,7 @@ is not to knock papers down. It is to learn what works, where, for how long, and
 ## Scoreboard
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
-**2 studies.** Reproduction: reproduced 2. After the sample: holds 1, inconclusive 1. Tradable after costs: not shown 1, not a strategy 1.
+**1 study.** Reproduction: reproduced 1. After the sample: inconclusive 1. Tradable after costs: not shown 1.
 
 ### Stock selection
 
@@ -23,18 +23,11 @@ Who pays:
 
 - **Momentum**: Holders of past losers and people who sell winners early, most likely because they do not want to admit a loss; followers of the rule pay in crashes such as 2009.
 
-### The effect of publication
-
-| Study | Paper | Unit | Published | Ours, in sample | After the sample (t) | Left | After costs (t) | Verdict |
-| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| [Decay of published stock signals](papers/publication-decay/README.md) | McLean and Pontiff (2016), JF | % of its in-sample return | 57.9 | 48.5 | 59.2 (3.5)\* | 122% | n/a | holds |
-
-Who pays:
-
-- **Decay of published stock signals**: Mostly holders of overpriced stocks that are hard to sell short: two thirds of what is left comes from the short side.
-
 \* the 95% interval excludes “no effect”.
 <!-- /results -->
+
+The [catalogue](catalogue/README.md) lists the papers that public data can test, and [`docs/DATA.md`](docs/DATA.md) says which free
+sources can be trusted for what.
 
 ## How a study works
 
@@ -43,7 +36,8 @@ Who pays:
 2. **Reproduction.** Our number in the paper's sample against the published one.
 3. **The design becomes public.** Only when it is in a commit on the remote branch does `paperlab finalize` open the later
    years. The commit and the hash of the design are recorded in `results/openings.json`. Any later change of the design or
-   the code closes the study again until the new version is public too, and adds another record.
+   the code closes the study again until the new version is public too, and adds another record. Only the first opening is
+   blind, and every report says how many there were.
 4. **Later data.** The same estimate after the sample, split at the publication date, with trading costs where the paper
    proposes a strategy.
 5. **Verdict by rule.** The same code judges every study. Nobody writes a verdict by hand.
