@@ -5,7 +5,11 @@ Liu and Tsyvinski (2021), [Risks and Returns of Cryptocurrency](https://doi.org/
 [working paper of August 2018](https://red-files-public.s3.amazonaws.com/meetpapers/2019/paper_160.pdf). We found no code on the
 [page of Yukun Liu](https://www.yukunliu.com/research/). Prices: [Coin Metrics](https://github.com/coinmetrics/data) (CC BY-NC 4.0).
 
-> **Resumo.** TODO after opening
+> **Resumo.** O artigo mostra que, de 2011 a maio de 2018, cada 1% de alta do Bitcoin em uma semana era seguido de mais 0,19% na
+> seguinte. Refizemos a conta e deu 0,19%, quase tudo dos primeiros anos. De junho de 2018 a dezembro de 2026 sobrou 0,12%: acima de
+> zero, mas só com semanas que terminam no domingo, como no artigo; com outro dia final nada é claro. Lucro depois de custos não está
+> demonstrado: o ganho é pequeno e as semanas muito boas são poucas. Quem paga parece ser (é hipótese) o dono antigo de muitos Bitcoins,
+> que vende na alta para realizar o lucro e perde a alta extra da semana seguinte.
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
@@ -37,78 +41,100 @@ Data: 2 public files, addresses and hashes in `results/results.json`. The design
 
 ## The claim
 
-For each 1% that Bitcoin gained in a week, it gained 0.19% more in the next (Table 14): 11.22% after the best fifth of weeks, 2.60%
-after the worst (Table 15). Many Google searches also came before higher prices, while stocks and currencies explained little.
+For each 1% that Bitcoin gained in a week, it gained 0.19% more in the next (Table 14): 11.22% after the best fifth of weeks, 2.60% after
+the worst (Table 15). Many Google searches also came before higher prices, while stocks and currencies explained little.
 
 ## Reproduction
 
-The numbers are there, with the same weeks (Monday to Sunday, midnight UTC) and the price of Coin Metrics instead of CoinDesk. Our
-t-value is 2.4 against 3.7: wild weeks come together and our errors allow for that. With ordinary errors we get 3.9; the bootstrap of
-the paper gives 2.2. We computed the published values of weeks two to four, of the two sides and the t-value of the known cut-offs
-from its tables. The next table forms the groups with hindsight, as in Table 15; "On the line" is what the regression expects.
+The numbers are there, with the same weeks (Monday to Sunday, midnight UTC) and the price of Coin Metrics instead of CoinDesk. Our t-value
+is 2.4 against 3.7: wild weeks come together and our errors allow for that. Ordinary errors give 3.9; the bootstrap of the paper gives
+2.2. After the best fifth of weeks the next one brought 11.1% (paper: 11.22%), after the worst 2.9% (2.60%). The best weeks carry the
+pattern. All five groups, then and since 2018, are in [`groups.csv`](results/groups.csv).
 
-<!-- table groups: Weeks, That week %, Next week in the paper %, Next week %, On the line %, Gains taken %, Extra coins sent % -->
-| Weeks | That week % | Next week in the paper % | Next week % | On the line % | Gains taken % | Extra coins sent % |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Worst fifth | −14.7 | 2.60 | 2.95 | 0.24 | −0.33 | 30.8 |
-| Second | −2.54 | 0.27 | 0.17 | 2.59 | 0.21 | −4.92 |
-| Middle | 1.72 | 1.15 | 1.14 | 3.42 | 0.060 | −1.79 |
-| Fourth | 7.57 | 3.75 | 3.78 | 4.55 | 0.65 | −0.66 |
-| Best fifth | 27.4 | 11.2 | 11.1 | 8.38 | 2.92 | 26.3 |
-<!-- /table -->
-
-- **The effect comes from the first years.** The slope was 0.32 until May 2012, 0.11 in the next two years, and −0.05 and 0.02 in the
-  last four. Five weeks make up 63% of it. Weeks that end on another day than Sunday give less, 0.12 to 0.19.
-- **The check on later years is weak.** For the weeks since 2013 the paper reports "a strong and statistically significant momentum
-  effect" (p. 21). But its t-values ask whether the return after good weeks is above zero, in a market that rose about 3% per week. The
-  gap between good and bad weeks (Tables 16 and 17) has t = 1.3; ours, with cut-offs known in advance, has t = 1.1.
-- **Attention is one episode.** We count readers of the Wikipedia article. The paper finds 2.28% per standard deviation, we find 2.8%,
-  but not clearly above zero: two weeks in December 2017 make up 83% of it.
+- **The effect comes from the first years.** The slope was 0.32 until May 2012, 0.11 in the next two years, and −0.05 and 0.02 in the last
+  four. Five weeks make up 63% of it. Weeks that end on another day than Sunday give less, 0.12 to 0.19.
+- **The check on later years is weak.** The paper reports "a strong and statistically significant momentum effect" since 2013 (p. 21), but
+  tests only whether gains follow good weeks, in a market that rose about 3% per week. The gap between good and bad weeks has t = 1.3 (our
+  sum from Tables 16 and 17); ours, with cut-offs known in advance, has t = 1.1.
+- **Attention is one episode.** We count readers of the Wikipedia article and find 2.8% per standard deviation, against 2.28% for
+  searches. But this is not clearly above zero: two weeks in December 2017 make up 83% of it.
 
 ## After the sample
 
-TODO after opening
+*Still positive* means: above zero, but we cannot say how much is left. The best guess is 61%, and the interval runs from 5% to more than
+all of it. An unchanged effect would nearly always have come out above zero (93%), but the loss of half would have shown as a drop only
+one time in four. The main reason for doubt is **the day on which the week ends**. The paper fixed Sunday, so our test is fair, but we
+know no reason why Sunday should matter. For weeks that end on the other six days the later slope is −0.02 to 0.06, with t of 1.2 at most.
+
+There is no steady decline to see: 0.03 in the first two years, then 0.24 (June 2020 to May 2022), 0.07 and 0.10. None is clearly above
+zero alone, and they are too rough to tell apart. (The figure adds the 29 weeks since to its last point.) The slope was 0.12 before
+publication and 0.11 after. Two to four weeks later it fell from 0.17 to 0.03: *inconclusive*, since all of it may still be there. Unusual
+attention was not followed by gains (−0.43%, t = −0.8): *nothing to follow*, because it was not clear even in the sample. Bitcoin also
+became calmer: a week that was one standard deviation better announced 3.2% more in the sample and 1.0% more since.
 
 ## Can it be traded?
 
-The paper names no costs. Makarov and Schoar ([2020](https://doi.org/10.1016/j.jfineco.2019.07.001),
-[open copy](https://researchonline.lse.ac.uk/id/eprint/100409/), p. 31) put buying and selling at 0.50% to 0.75% for large traders in
-2017 and early 2018. We charge half of the upper end, 0.375%, per trade. The rule with cut-offs from 2011 and 2012, which a trader could
-have written down in advance, buys after better weeks and sells short after worse ones. Even in the sample it was not clearly above zero
-(2.9% per week after costs, t = 0.8). TODO after opening
+The paper names no costs. Makarov and Schoar ([2020](https://doi.org/10.1016/j.jfineco.2019.07.001), [open copy](https://researchonline.lse.ac.uk/id/eprint/100409/), p. 31) put buying and selling at 0.50% to 0.75% for large
+traders in 2017 and early 2018. We charge half of the upper end, 0.375%, per trade. In December 2026 the list price is 0.10% at
+[Binance](https://www.binance.com/en/fee/trading) and 0.80% for the smallest customers of [Kraken](https://www.kraken.com/pro/fees).
+
+- **Following every week: the gain is too small.** Costs take the slope from 0.12 to 0.07, which could be luck (t = 1.4). In the sample
+  the rule could bear 3.9% per trade before nothing was left, since then 0.97%, and since publication 0.73%.
+- **Trading only big weeks: too few data.** This rule buys after good weeks, sells short after bad ones and else waits in cash, with
+  cut-offs from 2011 and 2012 that a trader could have known. The gap between the two sides was 2.9% per week after costs in the sample
+  (t = 0.8) and 3.7% since (t = 1.8). The 5.2% since publication are above zero (t = 2.5) but rest on 11 good and 38 bad weeks: only a hint.
+- **Left out:** the cost of borrowing coins for short sales, and how much money the rule could carry.
 
 ## Who pays
 
 **In the authors' view.** They do not say: the working paper names no loser and no reason why the pattern should last.
-**In the data.** The gain is on one side: after the best weeks Bitcoin earned 7.3% more than in an average week, after the worst only
-0.9% less, which could be luck. So the other side was whoever sold in a good week. The blockchain records when a coin last moved, so its
-gain since then is known when it moves again. In the best weeks these gains were 2.9% of the value of all Bitcoin, in others less than
-0.7%, partly because after a rise the same coins carry larger gains. Coins sent to exchanges rise in the worst weeks too (31%).
 
-**Why they accept it.** Many investors sell winners early. *Other papers* show it: Schatzmann and Haslhofer for Bitcoin
-([2023](https://doi.org/10.1007/s42521-023-00086-w), [open copy](https://arxiv.org/abs/2010.12415)), most clearly from 2017 on, when the
-slope was already gone; Grinblatt and Han ([2005](https://doi.org/10.1016/j.jfineco.2004.10.006)) for US stocks, as a source of momentum.
+**In the data.** The gain is on one side. After the best weeks Bitcoin earned 7.3% more than in an average week, and 2.5% more since 2018
+(t = 3.1); after the worst 0.9% less, which could be luck in both periods. So the other side is whoever sells in a good week. The
+blockchain records when a coin last moved, so its gain since then is known when it moves again. In the best weeks these gains were 2.9% of
+the value of all Bitcoin, in others less than 0.7%, partly because after a rise the same coins carry larger gains. Since 2018 they are
+0.66%: holders still cash in, but less. Coins sent to exchanges do not fit: they rise more in the worst weeks (31%, later 16%) than in
+the best (26%, later 9%).
 
-**What changed.** TODO after opening
+**Who that is.** *Evidence from other papers:* Auer and others ([2023](https://www.bis.org/publ/work1049.htm), pp. 21 and 30) follow the wallets. When the price rises, those
+below one Bitcoin grow and those above 1,000 shrink. At the broker eToro small traders sold winning stocks but kept winning coins (Kogan
+and others, [2024](https://doi.org/10.1016/j.jfineco.2024.103897), [open copy](https://researchonline.lse.ac.uk/id/eprint/122266)). *Our inference:* the loser is mostly a large, early holder or miner who sells into a rise and
+misses the extra gain of one week. Auer and others see it the other way round: large holders cash out at the expense of small ones, and
+about three quarters of the users of exchange apps had probably lost money. Both can be true.
+
+**Why they accept it.** *Evidence:* people like to lock in a gain, as Schatzmann and Haslhofer show for Bitcoin ([2023](https://doi.org/10.1007/s42521-023-00086-w),
+[open copy](https://arxiv.org/abs/2010.12415)), most clearly from 2017 on; Grinblatt and Han ([2005](https://doi.org/10.1016/j.jfineco.2004.10.006)) make this a source of momentum in US stocks. *Hypothesis:* who
+bought at a fraction of the price, or must pay for electricity, wants cash and hardly notices 2.5% when an ordinary week moves the price
+by 6% to 10%.
+
+**What changed.** Four things can shrink an effect: luck in the sample, readers, market rules and costs, a risk or loser that goes away.
+
+- *From June 2014* the slope was close to zero (−0.05 and 0.02), four years before the paper: not the work of its readers. Luck fits,
+  since five weeks made most of the effect; so does a young market growing up. Our numbers cannot separate the two.
+- *December 2017:* [futures](https://www.frbsf.org/research-and-insights/publications/economic-letter/2018/05/how-futures-trading-changed-bitcoin-prices/) made it easier to bet against Bitcoin. Shynkevich ([2021](https://doi.org/10.1002/fut.22164), abstract) finds that rules which follow
+  trends then lost much of their power. Our slope shows no step, but could hide one: 0.02 in the two years to May 2018, 0.03 in the next
+  two. The same holds after the SEC [approved](https://libertystreeteconomics.newyorkfed.org/2024/05/do-exchange-traded-products-improve-bitcoin-trading) Bitcoin funds in *January 2024*: 0.07 in the two years to that May, 0.10 in the next
+  two.
+- *Risk:* the standard deviation of a week fell from 26% in 2011–12 to 6% in 2024–26. *Hypothesis:* a reward for risk shrinks with it.
 
 ## What Lean proves
 
-[`BitcoinMomentum.lean`](BitcoinMomentum.lean) shows that the slope is a profit: whoever adds Bitcoin in proportion to this week's
-return earns, from this timing alone, the slope times the variance of the return, whatever the forecast looks like. The rest assumes
-that, given all that is known, the expected return is a straight line in this week's return. Then the gap between the weeks after two
-groups is the slope times the gap between the groups. And because every coin has an owner, the timing profits, measured in shares of all
-coins, add up to zero: with a positive slope, whoever tends to hold less after better weeks loses. It does not prove that the slope is
-positive or the forecast a line; in the table Bitcoin did better than the line after extreme weeks of both kinds.
+[`BitcoinMomentum.lean`](BitcoinMomentum.lean) shows that the slope is a profit: whoever adds Bitcoin in proportion to this week's return earns, from this
+timing alone, the slope times the variance of the return. Because every coin has an owner, such timing profits, in shares of all coins,
+add up to zero. The rest assumes that, given all that is known, the expected return is a straight line in this week's return. Then the gap
+between the weeks after two groups is the slope times the gap between the groups; and with a positive slope, whoever tends to hold less
+after better weeks loses by it, compared with always holding his average share. It does not prove that the slope is positive or the
+forecast a line.
 
 ## Deviations and limits
 
+- **What could overturn the result.** The interval begins at 0.006, just above zero. Another last day of the week, or leaving out a single
+  large week such as the one to 23 May 2021, would change the verdict (our check on the raw data).
 - **The journal version was not read.** Its numbers may differ, and its sample may include weeks that we call later. We left out Ripple,
-  Ethereum, Twitter counts and searches for "Bitcoin hack".
-- **Readers are not searches.** Wikimedia changed its filter for hidden robots in [April 2020](https://diff.wikimedia.org/2020/10/05/bot-or-not-identifying-fake-traffic-on-wikipedia/)
-  and, for all days since June 20, in [2026](https://wikitech.wikimedia.org/wiki/Data_Platform/Data_Lake/Traffic/BotDetection). A Sunday's count appears hours later.
-- **A coin that moves is not always sold**, and which addresses belong to exchanges was partly learned later.
-- **Costs** are one number for all years; before 2014 trading was probably dearer. Fees for borrowing coins are not included, and the
-  rule trades at the price that gives the signal, as in the paper. Good and bad weeks have the same weight, however many there are.
-- **Known when the design was written.** The working paper was public from [August 2018](https://www.nber.org/papers/w24877). The author,
-  an AI model, knows from its training roughly how Bitcoin moved after 2018 and that later papers disagree about its momentum. A manual
-  of Coin Metrics showed it four prices of March 2023, a search the titles of some later papers. No later estimate was looked up or used.
+  Ethereum, Twitter counts and searches for "Bitcoin hack", and computed some published values from the paper's tables (see `study.toml`).
+- **The data are stand-ins.** Readers are not searches, and Wikimedia changed its filter for robots in [2020](https://diff.wikimedia.org/2020/10/05/bot-or-not-identifying-fake-traffic-on-wikipedia/) and [2026](https://wikitech.wikimedia.org/wiki/Data_Platform/Data_Lake/Traffic/BotDetection). A coin
+  that moves is not always sold.
+- **Costs** are one number for all years; before 2014 trading was probably dearer. The rule trades at the price that gives the signal.
+- **Known when the design was written.** The working paper was public from [August 2018](https://www.nber.org/papers/w24877). The author, an AI model, knows from its
+  training roughly how Bitcoin moved after 2018 and that later papers disagree about its momentum. It had also seen four prices of March
+  2023 and the titles of some later papers. No later estimate was looked up or used.
