@@ -9,7 +9,7 @@ only where the share that is left would mislead. A second page says in plain wor
 from pathlib import Path
 from typing import Any, Dict, List
 
-from paperlab import decay
+from paperlab import decay, stats
 from paperlab.study import Study
 
 START, END = "<!-- shelves: written by `python -m paperlab report`, do not edit -->", "<!-- /shelves -->"
@@ -37,6 +37,24 @@ def shelf(verdict: Dict[str, str]) -> str:
     return THERE if after in (decay.HOLDS, decay.POSITIVE, decay.DECAYED, decay.PRESENT) else OPEN
 
 
+def together(studies: List[Study], results: Dict[str, Dict[str, Any]]) -> str:
+    """What is left when all strategies are tested at once: with many of them a few look good by luck (Holm's correction, 5%)."""
+    names, tests = [], []
+    for study in studies:
+        found = results.get(study.slug)
+        net = found and not found["sealed"] and (found["effects"][study.traded]["windows"].get("after_sample") or {}).get("net")
+        if net and shelf(found["verdict"]) != LAWS:
+            names.append(study.design["paper"].get("short", study.slug))
+            tests.append(stats.make_test(net["estimate"], net["std_error"], net["n"], net.get("freedom") or stats.ALWAYS))
+    if not tests:
+        return ""
+    left = [(name, test.estimate) for name, test, p in zip(names, tests, stats.holm([stats.p_two_sided(test) for test in tests])) if p < 0.05]
+    said = [f"{len(own) or 'none'} still {what}{'' if len(own) > 1 else 's'}{more}" + (f" ({', '.join(own)})" if own else "")
+            for what, more, own in (("earn", " something", [n for n, e in left if e > 0]), ("lose", "", [n for n, e in left if e < 0]))]
+    return (f"**Counted together.** {len(tests)} of them were traded on paper after costs. If none of these earned or lost anything, luck alone would still put "
+            f"{0.025 * len(tests):.1f} on the shelf of those that work. After a correction for {len(tests)} tests at once, {' and '.join(said)}.")
+
+
 def page(studies: List[Study], results: Dict[str, Dict[str, Any]]) -> str:
     """All shelves; within a shelf the shortest holding times come first."""
     from paperlab.report import number, percent, with_t
@@ -62,6 +80,8 @@ def page(studies: List[Study], results: Dict[str, Dict[str, Any]]) -> str:
             after_costs, fades, note.get("who_pays", ""), note.get("why", "")]) + " |"))
     count = sum(len(own) for own in rows.values())
     parts = [f"**{count} strategies and laws**: " + ", ".join(f"{SHELVES[name][0].lower()} {len(own)}" for name, own in rows.items() if own) + ".", ""]
+    joint = together(studies, results)
+    parts += [joint, ""] if joint else []
     for name, own in rows.items():
         if own:
             title, text = SHELVES[name]
