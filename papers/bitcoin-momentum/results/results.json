@@ -2,7 +2,7 @@
  "slug": "bitcoin-momentum",
  "sealed": false,
  "design_sha256": "e2d96486ba475fc758f10760aa04ce732c3e6e7e51dccef53b71689a58379d2c",
- "engine_sha256": "69b99cfb0eaf24eab3b4f9618a6becc8bcf0d11773a98df27b0f0576536feacc",
+ "engine_sha256": "bbe73c436a1c3b48f4a54c7cad2e3f6221d27c2590fd7abbf27bfb038288b634",
  "openings": [
   {
    "design_commit": "88469ceb86ea5cc97384aeb794469c1fc05dca20",
