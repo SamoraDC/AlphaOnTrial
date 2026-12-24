@@ -10,25 +10,30 @@ of the typeset article. The authors publish [their data](https://web.mit.edu/adr
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
 | --- | --- | --- |
-| **reproduced** | **sealed** | **sealed** |
+| **reproduced** | **inconclusive** | **not shown** |
 
-| Estimate (t) | Published | Ours, in sample |
-| --- | ---: | ---: |
-|  | 1983-11 to 2009-12 | 1983-11 to 2009-12 |
-| **High-rate minus low-rate currencies, after bid-ask spreads**, % per year | 5.08 (2.9)\* | 5.00 (2.9)\* |
-| … the same after trading costs |  | 5.00 (2.9)\* |
-| High-rate currencies against the dollar, before costs, % per year | 6.20 (3.3)\* | 7.13 (3.1)\* |
-| The dollar against low-rate currencies, before costs, % per year | 2.33 (1.4) | 1.87 (0.8) |
-| Part of the interest gap that exchange rates did not take back, % of the gap | 71.2 | 70.8 (4.7)\* |
-| Loss of the spread when stock market volatility rises, % per month and unit of log volatility | 1.18 | 0.85 (1.9) |
-| Developed currencies ranked on central bank rates, % per year | 5.88 (3.1)\* | 4.73 (2.3)\* |
-| … the same after trading costs |  | 1.93 (0.9) |
+| Estimate (t) | Published | Ours, in sample | Before the sample | After the sample | Sample end to publication | After publication |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+|  | 1983-11 to 2009-12 | 1983-11 to 2009-12 |  | 2010-01 to 2021-05 | 2010-01 to 2011-11 | 2011-12 to 2021-05 |
+| **High-rate minus low-rate currencies, after bid-ask spreads**, % per year | 5.08 (2.9)\* | 5.00 (2.9)\* |  | 0.34 (0.2) | −3.68 (−0.7) | 1.15 (0.5) |
+| … the same after trading costs |  | 5.00 (2.9)\* |  | 0.34 (0.2) | −3.68 (−0.7) | 1.15 (0.5) |
+| High-rate currencies against the dollar, before costs, % per year | 6.20 (3.3)\* | 7.13 (3.1)\* |  | 0.86 (0.5) | 1.87 (0.2) | 0.66 (0.3) |
+| The dollar against low-rate currencies, before costs, % per year | 2.33 (1.4) | 1.87 (0.8) |  | 1.10 (0.5) | −3.79 (−0.8) | 2.09 (1.0) |
+| Part of the interest gap that exchange rates did not take back, % of the gap (data 1983-12 to 2020-04) | 71.2 | 70.8 (4.7)\* |  | 18.5 (0.5) | −44.0 (−0.4) | 30.4 (0.8) |
+| Loss of the spread when stock market volatility rises, % per month and unit of log volatility | 1.18 | 0.85 (1.9) |  | 1.74 (2.2) | 0.098 (0.1) | 2.02 (2.1) |
+| Developed currencies ranked on central bank rates, % per year (data 1973-04 to 2026-11) | 5.88 (3.1)\* | 4.73 (2.3)\* | 1.59 (0.6) | 2.58 (2.2)\* | −0.97 (−0.3) | 3.03 (2.5)\* |
+| … the same after trading costs |  | 1.93 (0.9) | −2.31 (−0.9) | 1.28 (1.1) | −3.13 (−0.9) | 1.85 (1.6) |
 
 \* the 95% interval excludes “no effect”.
 
+- Left after the sample: **7%** of the effect in the sample (95% interval −120% to 153%). The drop is 4.66 (t = 1.79, p = 0.043).
+- Half-life, if it decayed exponentially from the end of the sample: 0.54 years (95% interval 0 to never).
+- What these data can show: an unchanged effect would come out above zero with probability 64%; the smallest effect found with 80% is 6.05. The loss of half of it would show as a drop with probability 24%, and as *decayed* less often, since it must also stay above zero.
+- Most likely single break: 2007-07, from 5.81 to −0.20, p = 0.45 (searched from 1987-09 to 2017-08).
+
 ![High-rate minus low-rate currencies, after bid-ask spreads over time](results/effect.svg)
 
-Data: 6 public files, addresses and hashes in `results/results.json`. Later data seen before this design existed, on 2026-12-24, in a rough check while papers were being chosen, with months up to 2021-05: *High-rate minus low-rate currencies, after bid-ask spreads*. The later data are still sealed.
+Data: 6 public files, addresses and hashes in `results/results.json`. Later data seen before this design existed, on 2026-12-24, in a rough check while papers were being chosen, with months up to 2021-05: *High-rate minus low-rate currencies, after bid-ask spreads*. The design was public in commit `88469ce` before the later data were opened on 2026-12-24.
 <!-- /results -->
 
 ## The claim
