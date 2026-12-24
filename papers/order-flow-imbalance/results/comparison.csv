@@ -1,9 +1,9 @@
-Average,Paper,BAC and CVX 2011,Binance development
-Half-hours,13650,572,1240
-"R² of order flow, every quote %",65,,68.6703
-… ten quotes a second %,,,62.7495
-… one quote a second %,,58.2559,53.8613
-… without the quotes that change a price %,,,58.9165
-R² of trades alone %,32,,49.4259
-R² of both %,67,,79.3678
-Exponent of depth,0.98,1.12321,0.906235
+Average,Paper,BAC and CVX 2011,Binance development,Binance later,Bybit later
+Half-hours,13650,572,1240,17610,6480
+"R² of order flow, every quote %",65,,68.6703,67.6644,
+… ten quotes a second %,,,62.7495,61.1641,62.1794
+… one quote a second %,,58.2559,53.8613,51.4586,51.8109
+… without the quotes that change a price %,,,58.9165,58.7723,
+R² of trades alone %,32,,49.4259,41.6357,
+R² of both %,67,,79.3678,76.8874,
+Exponent of depth,0.98,1.12321,0.906235,1.15211,1.23245
