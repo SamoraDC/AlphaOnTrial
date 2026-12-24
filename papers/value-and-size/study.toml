@@ -94,6 +94,14 @@ says = [
   "If the factors can be bought and no mix of them is free of risk, they explain every expected return exactly when all intercepts of the regressions are zero.",
 ]
 
+[proof.outcome]
+module = "ValueAndSizeOutcome"
+theorems = ["ValueAndSizeOutcome.more_than_a_century", "ValueAndSizeOutcome.the_whole_premium_would_not_show"]
+says = [
+  "With the premium and the variation of the years after the sample, it takes more than 127 years until the premium is expected to stand out from luck.",
+  "Even the whole premium of the sample would be expected to come to a t-value of only 1.7 in the 35 later years.",
+]
+
 [summary]
 note = "Cheap companies still earned more on average after 1991, but the swings are so large that the premium may be whole or gone; the size premium was never clear, and no profit after costs is shown."
 who_pays = "In the sample, most likely buyers of popular growth stocks, among them fund managers; from 2007 to 2020 those who bet on cheap companies."
