@@ -97,7 +97,7 @@ Costs are an estimate that exists for some signals only. More columns are in [`r
 | RD | R&D over market cap | Chan, Lakonishok and Sougiannis (2001) | JF | 1975–1995 | 1.01 | 3.46 | 0.67 | 1.27 | 65.8 |  | inconclusive |
 | RDAbility | R&D ability | Cohen, Diether and Malloy (2013) | RFS | 1980–2009 | 0.30 | 1.37 | 0.27 | 1.20 |  |  | nothing to follow |
 | RDS | Real dirty surplus | Landsman et al. (2011) | AR | 1976–2003 | 0.50 | 3.51 | −0.066 | −0.45 | −13.1 | −0.12 | mostly gone |
-| RDcap | R&D capital-to-assets | Li (2011) | RFS | 1980–2007 | 0.43 | 1.48 | −0.0009 | −0.0021 |  | −0.25 | nothing to follow |
+| RDcap | R&D capital-to-assets | Li (2011) | RFS | 1980–2007 | 0.43 | 1.48 | −0.00091 | −0.0021 |  | −0.25 | nothing to follow |
 | RevenueSurprise | Revenue Surprise | Jegadeesh and Livnat (2006) | JAE | 1987–2003 | 0.73 | 5.56 | 0.41 | 3.09 | 55.2 |  | decayed |
 | RoE | net income / book equity | Haugen and Baker (1996) | JFE | 1979–1993 | 0.33 | 2.02 | 0.36 | 1.67 |  |  | nothing to follow |
 | SP | Sales-to-price | Barbee, Mukherji and Raines (1996) | FAJ | 1979–1991 | 0.72 | 1.49 | 0.92 | 2.59 |  | 0.77 | nothing to follow |
@@ -154,7 +154,7 @@ Costs are an estimate that exists for some signals only. More columns are in [`r
 | CitationsRD | Citations to RD expenses | Hirschleifer, Hsu and Li (2013) | JFE | 1982–2008 | 0.21 | 1.61 | 0.18 | 0.85 |  |  | nothing to follow |
 | CustomerMomentum | Customer momentum | Cohen and Frazzini (2008) | JF | 1980–2004 | 1.09 | 3.47 | 0.40 | 1.74 | 36.6 |  | inconclusive |
 | FirmAge | Firm age based on CRSP | Barry and Brown (1984) | JFE | 1931–1980 | −0.016 | −0.15 | −0.16 | −1.24 |  |  | nothing to follow |
-| Governance | Governance Index | Gompers, Ishii and Metrick (2003) | QJE | 1990–1999 | 0.52 | 1.23 | −0.96 | −2.63 |  |  | reversed |
+| Governance | Governance Index | Gompers, Ishii and Metrick (2003) | QJE | 1990–1999 | 0.52 | 1.23 | −0.96 | −2.63 |  |  | nothing to follow |
 | Herf | Industry concentration (sales) | Hou and Robinson (2006) | JF | 1963–2001 | 0.22 | 1.45 | −0.090 | −0.64 |  |  | nothing to follow |
 | HerfAsset | Industry concentration (assets) | Hou and Robinson (2006) | JF | 1963–2001 | 0.18 | 0.99 | −0.24 | −1.79 |  |  | nothing to follow |
 | HerfBE | Industry concentration (equity) | Hou and Robinson (2006) | JF | 1963–2001 | 0.22 | 1.21 | −0.17 | −1.25 |  |  | nothing to follow |
