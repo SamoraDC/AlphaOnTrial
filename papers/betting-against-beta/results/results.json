@@ -2,7 +2,7 @@
  "slug": "betting-against-beta",
  "sealed": false,
  "design_sha256": "0a385f40b4b1b61b47e49f5edbbac0ab62f4404cd8ae7c91b665b7effced3171",
- "engine_sha256": "e7f614bc2b50495d132aed2aeff4af37c2787f3f7b80b3ad48aeea6c69cc0f82",
+ "engine_sha256": "3672faca08ea83d88f7ddd8a1bebad8c1889c2091a17f19506082b80ab643cea",
  "openings": [
   {
    "inherited": true,
