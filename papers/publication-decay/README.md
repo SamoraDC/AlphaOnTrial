@@ -137,10 +137,10 @@ expensive (Tables V and VI).
 
 Someone who holds the short side of an average signal loses 0.39% per month against comparable stocks in the original samples
 and 0.21% after publication. Someone who does not own the long side misses 0.30%, later 0.10%. The buying side was corrected more
-than the selling side: two thirds of what is left comes from stocks that are too expensive.
+than the selling side, not by a clear margin: two thirds of what is left comes from stocks that are too expensive.
 
 **Why they accept it.** Overpriced stocks tend to be small, volatile and popular with individual investors. Whoever owns
-them is usually not comparing them with a factor model, and a pessimist has to borrow the share before he can sell it.
+them is usually not comparing them with a factor model, and a pessimist has to borrow the share before selling it.
 Miller ([1977](https://doi.org/10.1111/j.1540-6261.1977.tb03317.x)) showed that prices then reflect the optimists. Our split agrees
 with this explanation but does not prove it.
 
@@ -170,17 +170,16 @@ bad years 2016 to 2020 and the recovery after 2021 show that decay is not a smoo
 
 ## What Lean proves
 
-[`PublicationDecay.lean`](PublicationDecay.lean) proves that selection alone produces a fall. True effects and errors are
-independent, and a study is published when effect plus error exceeds a bar. Then the average published estimate is at least
-the average true effect behind it, so later data look worse even if no trader ever reads the paper. A second, elementary
-theorem writes down the authors' accounting: the fall before publication is at least the selection part, and the extra fall
-after publication contains none of it.
+[`PublicationDecay.lean`](PublicationDecay.lean) assumes that effect and luck are independent and that a signal is published when their sum
+exceeds a bar. Later data then show less, with no trader involved, exactly when luck decides for some signals. The fall before
+publication is at least this luck, unless something else raised the return. The extra fall is the work of readers only if the
+calendar had taken just as much before publication, which the table above makes doubtful. Comparing with signals still in
+their samples, inside the same month, removes a calendar that hit both groups alike; the 38% still contain the luck.
 
-It does not prove that markets work this way. The independence of effects and errors is an assumption.
-
-**Why the fall stops above zero.** [`PublicationDecayOutcome.lean`](PublicationDecayOutcome.lean): when equal traders compete for a return, what they leave is at
-least their cost, however many they are. If the later average of 0.31% per month is such a rest, trading one of these signals costs
-them no more than that. Two thirds of it, 0.21%, lie on the short side, where the stock must also be borrowed ([table](results/sides.csv)).
+**Why the fall may stop above zero.** [`PublicationDecayOutcome.lean`](PublicationDecayOutcome.lean): equal traders who compete for a return that was worth its
+cost push it down to this cost, never below. If 0.31% per month is such a rest, which we cannot test, trading costs them no more than
+that. The short side keeps 54% of its in-sample return, the long side 33% ([table](results/sides.csv)): in this model its cost takes a
+larger part, or fewer compete there. But this gap is within its error and may be chance.
 
 ## Deviations and limits
 
