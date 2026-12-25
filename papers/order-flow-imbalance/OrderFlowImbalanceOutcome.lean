@@ -114,9 +114,9 @@ theorem the_measured_law_forecasts_little [IsProbabilityMeasure P] {now next pri
     norm_num [explained] at this ⊢
     linarith
 
-/-- If the next flow is balanced on average and independent of the present flow, no rule that trades on the present flow gains anything, even where
-the law is exact and before any cost. `rule` turns the flow into a position and may have any shape. As always, an average that does not exist counts
-as zero in Lean, so this says something about rules and flows whose averages are finite. -/
+/-- If the next flow is balanced on average and independent of the present flow, no rule that trades on the present flow gains anything on average,
+even where the law is exact and before any cost. `rule` turns the flow into a position and may have any shape. As always, an average that does not
+exist counts as zero in Lean, so this says something about rules and flows whose averages are finite. -/
 theorem an_exact_law_can_forecast_nothing {now next : Ω → ℝ} (measurable_now : AEMeasurable now P)
     (measurable_next : AEStronglyMeasurable next P) (no_repetition : now ⟂ᵢ[P] next) (balanced : ∫ ω, next ω ∂P = 0)
     {rule : ℝ → ℝ} (measurable_rule : Measurable rule) (β : ℝ) :
