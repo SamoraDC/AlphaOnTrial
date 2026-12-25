@@ -16,9 +16,9 @@ public import Mathlib.Tactic.Positivity
 /-!
 # Albers, Cucuringu, Howison and Shestopaloff (2025): why a backtest without delay earns too much
 
-A signal that everybody sees sends several traders to the same quote, while its makers try to withdraw it. Whose message is
-handled first is a lottery, section 5.1 of the paper; we count the orders of arrival and get its formula. The larger the later gain, the more
-rivals come. So the winners are missed more often than the losers, and the average order that is filled earns less than the average order on paper.
+A signal that everybody sees sends several traders to the same quote, while its makers try to withdraw it. Whose message is handled first is a lottery
+(section 5.1 of the paper). We count the orders of arrival and get the paper's formula. The larger the later gain, the more rivals come. So the
+winners are missed more often than the losers, and the average order that is filled earns less than the average order on paper.
 -/
 
 @[expose] public section
@@ -121,7 +121,7 @@ theorem place_of_late {p : Arrival n m} (h : Late p) : (p ours : ℕ) = m := by
   simpa using this
 
 open Classical in
-/-- Then the withdrawals can come in any order, and so can the rivals after us. -/
+/-- If we are late, the withdrawals before us can come in any order, and so can the rivals after us. -/
 theorem card_late (n m : ℕ) : #{p : Arrival n m | Late p} = m.factorial * n.factorial := by
   let base : Arrival n m := (Equiv.sumCongr (Equiv.refl _) (finSuccEquiv n).symm).trans finSumFinEquiv
   have withdrawals : ∀ j : Fin m, (base (.inl j) : ℕ) = j := fun j => by simp [base]
@@ -264,8 +264,8 @@ theorem fillChance_succ_lt {makers : ℕ} (some_maker : 1 ≤ makers) (takers : 
 theorem fillChance_strictAnti {makers : ℕ} (some_maker : 1 ≤ makers) : StrictAnti fun takers => fillChance takers makers :=
   strictAnti_nat_of_succ_lt (fillChance_succ_lt some_maker)
 
-/-- **The lottery for a quote.** If all orders of arrival are equally likely, our chance is equation (16), and with at least one maker who
-withdraws every further rival lowers it. In a market the order is not quite random: whoever is faster wins more often. -/
+/-- **The lottery for a quote.** If all orders of arrival are equally likely, our chance is equation (16), and with at least one maker who withdraws
+every further rival lowers it. In a real market the order is not completely random: whoever is faster wins more often. -/
 theorem lottery {makers : ℕ} (some_maker : 1 ≤ makers) :
     (∀ takers, lotteryChance takers makers = fillChance takers makers) ∧ StrictAnti fun takers => lotteryChance takers makers := by
   refine ⟨fun takers => lotteryChance_eq takers makers, ?_⟩
@@ -336,8 +336,8 @@ noncomputable def profit (cost : ℝ) : ℝ := ∑ s, S.weight s * S.fill s * (S
 theorem filled_pos [Nonempty Moment] : 0 < S.filled :=
   sum_pos (fun s _ => mul_pos (S.weight_pos s) (fillChance_pos S.some_maker _)) univ_nonempty
 
-/-- **What the backtest invents, exactly.** Paper gain minus actual gain compares all pairs of moments: it is large when the
-moment with the larger gain is the one with the smaller chance. -/
+/-- **What the backtest invents, exactly.** The gain on paper minus the actual gain is a sum over all pairs of moments. It is large when the moment
+with the larger gain is the one with the smaller chance of a fill. -/
 theorem invented [Nonempty Moment] :
     S.onPaper - S.actual
       = (∑ s, ∑ t, S.weight s * S.weight t * ((S.gain t - S.gain s) * (S.fill s - S.fill t))) / (2 * S.filled) := by
