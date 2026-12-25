@@ -86,9 +86,9 @@ noncomputable def expectedLoss {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω
 theorem utility_best {γ : ℝ} (hγ : 0 < γ) : T.utility γ (T.best γ) = T.bestSharpeSq / (2 * γ) := by
   simp [T.utility_eq hγ]
 
-/-- **What estimation costs.** Whatever the data and the rule that turns them into a portfolio, the expected loss is the
-average squared distance from the best portfolio, measured in risk. A rule that ignores the data, such as equal weights,
-is always wrong by the same amount; a rule that uses them is wrong by a new amount every time. -/
+/-- **What estimation costs.** Whatever the data and the rule that turns them into a portfolio, the expected loss is the average squared distance from
+the best portfolio, measured in risk, times half of the risk aversion. A rule that ignores the data, such as equal weights, is always wrong by the
+same amount; a rule that uses them is wrong by a new amount every time. -/
 theorem expected_loss_is_distance {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P] {γ : ℝ}
     (hγ : 0 < γ) {x : Ω → Asset → ℝ} (square : ∀ i, MemLp (fun ω => x ω i) 2 P) :
     T.expectedLoss P γ x = γ / 2 * ∫ ω, (x ω - T.best γ) ⬝ᵥ T.risk *ᵥ (x ω - T.best γ) ∂P := by
@@ -349,9 +349,9 @@ theorem months_needed [Nonempty Month] [Nonempty Asset] {γ : ℝ} (hγ : 0 < γ
   have noise : (0 : ℝ) ≤ Fintype.card Asset / Fintype.card Month := by positivity
   nlinarith [mul_nonneg (sub_nonneg.mpr bound) best, mul_nonneg (show 0 ≤ w.spread - 1 by linarith) noise]
 
-/-- **The number in the abstract.** With the Sharpe ratios of the US market in panel E of Figure 1, 0.15 for the best
-portfolio and 0.12 for equal weights, optimising beats equal weights only after more than 3000 months with 25 assets
-and more than 6000 with 50. -/
+/-- **The number in the abstract.** With the Sharpe ratios of the US market in panel E of Figure 1, 0.15 for the best portfolio and 0.12 for equal
+weights, optimising beats equal weights only after more than 3000 months with 25 assets and more than 6000 with 50, if the estimate is not shrunk
+(`honest`, as above). -/
 theorem thousands_of_months [Nonempty Month] [Nonempty Asset] {γ : ℝ} (hγ : 0 < γ) (honest : 1 ≤ w.level)
     (best : T.bestSharpeSq = 0.15 ^ 2) (equal : T.equalSharpeSq = 0.12 ^ 2)
     (wins : ∀ c : ℝ, T.expectedLoss P γ (w.weights γ) < T.expectedLoss P γ fun _ => c • 1) :
