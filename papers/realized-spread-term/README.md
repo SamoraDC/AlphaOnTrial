@@ -2,9 +2,12 @@
 
 Conrad and Wahal (2020), [The term structure of liquidity provision](https://doi.org/10.1016/j.jfineco.2019.09.008), *Journal of Financial Economics* 136(1), 239–259. We read and cite the [open working paper](https://conference.nber.org/conf_papers/f90128/f90128.pdf) of September 2016 and, of the journal version, only the [abstract](https://ideas.repec.org/a/eee/jfinec/v136y2020i1p239-259.html). We found no code.
 
-> **Resumo.** Em ações dos EUA, um segundo depois de cada negócio ainda sobrava 1,46 ponto-base (centésimo de 1%) do valor negociado para quem tinha deixado a oferta no livro (2015). Esses dados são pagos; medimos o mesmo em oito futuros de criptomoedas da
-> Bybit, de junho de 2023 a dezembro de 2026. Ali o lado que espera perde 0,63, antes de qualquer taxa; a média é negativa em cada contrato e em cada semestre, sem mudança clara com o tempo. Não dá para operar com as taxas comuns: só uma devolução acima de 0,63
-> cobriria a perda média, e a Bybit paga no máximo 0,50 aos maiores formadores de mercado nos contratos mais negociados. Quem paga é o dono da ordem parada; mesmo assim, para quem precisa negociar e não sabe para onde o preço vai, esperar primeiro sairia 20% a 30% mais barato que uma ordem a mercado, pelas nossas ordens simuladas.
+> **Summary.** In US stocks, one second after each trade, 1.46 basis points (hundredths of 1%) of the value traded were still left for whoever had
+> put the offer in the book (2015). Those data are sold; we measured the same in eight crypto futures of Bybit, from June 2023 to December 2026.
+> There the waiting side loses 0.63, before any fee; the average is negative in every contract and in every half-year, with no clear change over
+> time. It cannot be traded at the usual fees: only a rebate above 0.63 would cover the average loss, and Bybit pays at most 0.50 to its largest
+> market makers in the most traded contracts. The payer is the owner of the waiting order. Still, for somebody who has to trade and does not know
+> where the price is going, waiting first would be 20% to 30% cheaper than a market order, by our simulated orders.
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
