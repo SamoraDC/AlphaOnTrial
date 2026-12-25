@@ -7,7 +7,7 @@ public import PredictableHorizon
 
 The book still foresees a part of the next move. An order at the market pays the book and two fees for it. How large would that part have to be?
 
-* `share_needed` holds for every rule and every shape of the forecast: whoever acts in a share `q` of all moments can only gain if the part that is
+* `share_needed` holds for every rule and every shape of the forecast: whoever trades the same amount in a share `q` of all moments can only gain if the part that is
   foreseen, times the average squared move, is larger than `q` times the squared cost.
 * `better_forecast_pays_iff` asks the same for one rule whose gain is known: a forecast of the same shape pays exactly when its share is larger than
   the share of now times the square of cost over gain.
@@ -24,7 +24,7 @@ namespace PredictableHorizonOutcome
 variable {Ω : Type*} {book all : MeasurableSpace Ω} {P : Measure Ω} [IsProbabilityMeasure P]
 
 /-- **What a taker needs.** `position` is decided from the book and is at most one unit, long or short; on average it uses at least the share `q` of
-that unit, for example because it acts in a tenth of all moments. If it earns anything after its costs, then `q` times the squared cost is
+that unit, for example because it trades the whole unit in a tenth of all moments. If it earns anything after its costs, then `q` times the squared cost is
 below the squared move that the book foresees: the share foreseen times the average squared move of `n` steps. Nothing is assumed about the shape of the forecast. -/
 theorem share_needed (M : Price book P) {cost q : ℝ} (costly : 0 < cost) {position : Ω → ℝ} (measurable : StronglyMeasurable[book] position)
     (limited : ∀ ω, |position ω| ≤ 1) (often : q ≤ ∫ ω, |position ω| ∂P) {n : ℕ} (some_steps : 0 < n) (moves : 0 < M.v)
@@ -89,8 +89,8 @@ noncomputable def bitcoinNet : ℝ := -10.6126
 noncomputable def cost : ℝ := gain - net
 noncomputable def bitcoinCost : ℝ := bitcoinGain - bitcoinNet
 
-/-- **What would have to be true.** Where the book foresees the measured share of ten seconds and a round trip costs the measured cost, a rule that acts in at
-least a tenth of all moments can only gain if the typical move of ten seconds is above 38 basis points. -/
+/-- **What would have to be true.** Where the book foresees the measured share of ten seconds and a round trip costs the measured cost, a rule that trades
+the same amount in at least a tenth of all moments can only gain if the typical move of ten seconds is above 38 basis points. -/
 theorem move_needed (M : Price book P) {position : Ω → ℝ} (measurable : StronglyMeasurable[book] position) (limited : ∀ ω, |position ω| ≤ 1)
     (often : 1 / 10 ≤ ∫ ω, |position ω| ∂P) {n : ℕ} (some_steps : 0 < n) (moves : 0 < M.v) (seen : M.foreseen n = foreseenPercent / 100)
     (pays : 0 < M.profit cost position n) : 38 ^ 2 < n * M.v := by
