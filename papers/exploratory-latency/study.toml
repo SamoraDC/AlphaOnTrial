@@ -86,3 +86,22 @@ says = [
   "If larger gains bring more rivals, the orders that are filled earn less on average than the backtest says.",
   "The strategy earns money exactly when its paper gain covers the cost of a trade and what the backtest invents; if the paper gain does not cover the cost, the strategy cannot earn money.",
 ]
+
+[proof.outcome]
+module = "ExploratoryLatencyOutcome"
+theorems = ["ExploratoryLatencyOutcome.average_rises_with_the_good_fills", "ExploratoryLatencyOutcome.pays_iff_enough_good_fills", "ExploratoryLatencyOutcome.threshold_rises_with_the_cost", "ExploratoryLatencyOutcome.the_backtest_grew_and_the_money_did_not", "ExploratoryLatencyOutcome.no_speed_would_have_paid"]
+says = [
+  "Whoever gets fewer of the good orders keeps a worse average, although each order is as good as before.",
+  "A strategy pays exactly when it gets more than a certain share of the good orders; if even a good order is not worth its cost, no share is enough.",
+  "The dearer a trade, the larger the share of the good orders that a strategy needs.",
+  "From the paper's week to late 2026 the gain of the backtest more than doubled, while what was filled of it, per order sent, fell to less than a tenth.",
+  "Even the missed orders of the best half-year earned less than two market orders at the lowest public fee, averaged over the years.",
+]
+
+[summary]
+note = "On paper, following Binance on Bybit gained more in 2026 than in 2023, but nearly all of the gain is gone within a tenth of a second: as traded, it left nothing before fees and lost about two fees per round trip."
+who_pays = "The slow follower: he is filled mostly when the price does not move his way, and pays the book and two fees. Where a fast trader wins, the owner of the old quote pays."
+kind = "lead and lag"
+horizon = "2 seconds"
+why = "The price moves before an order arrives, above all when the signal is right; more and faster rivals would explain it, but the data do not name them."
+fades = "on paper it grew; the round trip before fees went from 1.25 to -0.38, which cannot be told from zero"
