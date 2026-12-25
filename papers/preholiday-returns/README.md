@@ -7,11 +7,11 @@ open copy. The numbers come from two papers that quote the article's tables,
 [Ko and Yang (2024)](https://doi.org/10.1561/104.00000111) ([copy](https://cfr.ivo-welch.info/published/papers/ko2021pre.pdf));
 they agree wherever both quote a number. We found no code of the author.
 
-> **Resumo.** De 1963 a 1982, a bolsa americana subia no pregão antes de um feriado 0,34% a mais do que num dia comum; esses oito dias por ano traziam
-> um terço do ganho. Nós confirmamos isso com quase os mesmos dados. Depois da amostra sobraram 0,096%, e desde a publicação 0,076%, que já pode ser
-> sorte; só nas menores empresas ficou a maior parte, mas ali comprar e vender é mais caro e o preço de fechamento pode enganar. Ficar na bolsa só
-> nesses dias não mostra lucro depois dos custos (0,030% por feriado) e rende bem menos do que ficar o ano todo. Quem paga é quem vende um dia cedo
-> demais, talvez para não atravessar o feriado com ações; isso é uma hipótese, os nossos dados não mostram quem vende.
+> **Summary.** From 1963 to 1982 the US stock market rose 0.34% more on the trading day before a holiday than on an ordinary day; these eight days a
+> year brought a third of the gain. We confirmed this with almost the same data. After the sample 0.096% was left, and since publication 0.076%,
+> which may already be luck; only the smallest companies kept most of it, but there buying and selling is dearer and the closing price can mislead.
+> Holding stocks only on these days shows no profit after costs (0.030% per holiday) and earns much less than staying invested all year. The payer
+> is whoever sells one day too early, perhaps to avoid holding stocks over the holiday; this is a hypothesis, our data do not show who sells.
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
