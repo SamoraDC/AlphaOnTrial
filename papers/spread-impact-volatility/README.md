@@ -33,7 +33,7 @@ markets](https://doi.org/10.1080/14697680701344515), *Quantitative Finance* 8(1)
 
 ![Spread against the line on which fast market making earns nothing over time](results/effect.svg)
 
-Data: 1,569 public files, addresses and hashes in `results/results.json`. The design was public in commit `00b3cfc` before the later data were opened on 2026-12-25.
+Data: 1,569 public files, addresses and hashes in `results/results.json`. What is made from the data of [Binance Vision](https://data.binance.vision/) keeps its licence, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The design was public in commit `00b3cfc` before the later data were opened on 2026-12-25.
 <!-- /results -->
 
 ## The claim
