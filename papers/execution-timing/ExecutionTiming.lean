@@ -132,9 +132,9 @@ theorem change_until (fine : ∀ k, Integrable (S k) P) (σ : Rule F N) :
     integral_finsetSum _ fun k _ => (foreseen_integrable k).indicator (there k)]
   exact sum_congr rfl fun k _ => average_on_known fine k (σ.known k).compl
 
-/-- **What an order that comes `L` steps late is worth.** (a) Its average saving is the fall foreseen after its *arrival*. (b) The delay costs the
-fall foreseen between decision and arrival. (c) No rule saves more than all foreseen falls together. (d) If nothing is foreseen, no rule saves
-anything, at any speed. -/
+/-- **What an order that comes `L` steps late is worth.** (a) Its average saving, against a sale at the last step and at mid-prices, is the fall
+foreseen after its *arrival*. (b) The delay costs the fall foreseen between decision and arrival. (c) No rule saves more than all foreseen falls
+together. (d) If nothing is foreseen, no rule saves anything, at any speed. -/
 theorem saving_is_the_forecast (fine : ∀ k, Integrable (S k) P) (σ : Rule F N) (L : ℕ) :
     (∫ ω, (at_ S (σ.late L) ω - S N ω) ∂P = -∫ ω, ∑ k ∈ range N, {ω | σ.step ω + L ≤ k}.indicator (foreseen P F S k) ω ∂P) ∧
     (∫ ω, (at_ S σ ω - at_ S (σ.late L) ω) ∂P
