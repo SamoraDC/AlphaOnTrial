@@ -11,8 +11,8 @@ risk and any distribution; the gains of different days are not correlated.
 * To *replace* holding always, a chosen day must earn more than a bar: the cost of its round trip, plus the *root* of the days' share of
   the risk times what the whole year earns per chosen day. The bar rises when the other days begin to pay.
 * To deserve *more money* on top of holding always, it needs much less: the share of the risk itself instead of its root.
-* Closing prices hide the spread. If shares close nearer to the asking price before a holiday, the gain on paper is above what anybody who buys and
-  sells at the quoted prices can have, by at least the whole spread.
+* Closing prices hide the spread. If shares close nearer to the asking price before a holiday, the gain on paper is higher than what anybody who buys
+  and sells at the quoted prices can get, by at least the whole spread.
 
 The last theorem puts the measured numbers on the two sides of the bar.
 -/
@@ -43,9 +43,9 @@ def tilted (H : Finset Day) (extra cost : ℝ) (ω : Ω) : ℝ := Y.always ω + 
 
 variable [IsProbabilityMeasure P]
 
-/-- **The bar for leaving the market.** Holding stocks only on the days in `H` has a higher Sharpe ratio than holding them always exactly
-when these days earn, on average, more than the bar. So the rule can fail for three reasons: the days earn less, trading is dear, or the
-rest of the year earns more. -/
+/-- **The bar for leaving the market.** Holding stocks only on the days in `H` has a higher Sharpe ratio than holding them always exactly when these
+days earn, on average, more than the bar. So the rule can fail for three reasons: the days earn less, trading is expensive, or the rest of the year
+earns more. -/
 theorem rule_wins_iff {H : Finset Day} (some_day : H.Nonempty) (cost : ℝ) (stocks_pay : 0 < ∑ t, Y.mean t) :
     sharpe P Y.always < sharpe P (Y.only H cost) ↔ bar cost √(Y.shareOfRisk H) (yearPerDay Y H) < average Y H := by
   have some : (0 : ℝ) < #H := by exact_mod_cast some_day.card_pos
@@ -158,9 +158,10 @@ variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasur
 /-- **What closing prices hide.** A share is worth `v₀` at one close and `v₁` at the next. Its last trade lies at the asking price (side 1),
 at the bid (side -1) or between them, half a spread `half` away at most. `paper` is the average gain from close to close.
 
-1. Whoever buys at the asking price and sells at the bid has less: a spread, and half a spread for each step of the average close towards the asking price.
+1. Anybody who buys at the asking price and sells at the bid gets less: a whole spread less, and half a spread more for each step of the average close
+   towards the asking price.
 2. So such a trader never has more than the paper shows.
-3. If the second close lies as near to the asking price as the first or nearer, the trader lacks at least the whole spread; a gain on paper
+3. If the second close lies as near to the asking price as the first or nearer, the trader gets less by at least the whole spread; a gain on paper
    that is no larger than the spread is then no gain at all.
 
 Values and closes may depend on each other in any way. -/
