@@ -6,7 +6,7 @@ Rebuild everything on your own computer and check it against what is published h
     python rebuild.py --data --keep-raw   also keep the original files of the exchanges
     python rebuild.py --check             download nothing, check what is already here
 
-Needs Python 3.12 or later, Rust (https://rustup.rs), 35 GB of disk (170 GB more with --keep-raw) and patience: about
+Needs Python 3.12 or later, Rust (https://rustup.rs), 40 GB of disk (170 GB more with --keep-raw) and patience: about
 150 GB are downloaded from the public archives of Bybit and Binance, reduced day by day and deleted again. Lean
 (https://lean-lang.org) is only needed for the proofs. Works on Windows, Linux and macOS. No account and no key.
 
