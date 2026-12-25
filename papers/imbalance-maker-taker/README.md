@@ -1,110 +1,193 @@
 # If the order book tells the next price, why do takers and makers both lose?
 
 Albers, Cucuringu, Howison and Shestopaloff (2025), [The Market Maker's Dilemma: Navigating the Fill Probability vs. Post-Fill Returns
-Trade-Off](https://doi.org/10.48550/arXiv.2502.18625), working paper. We read [version 2](https://arxiv.org/pdf/2502.18625v2) of 23 November 2025 (its tables and pages);
-version 1 is of February 2025. We found no journal version (Crossref) and no code (the article, GitHub, a web search).
+Trade-Off](https://doi.org/10.48550/arXiv.2502.18625), working paper, February 2025. We read [version 2](https://arxiv.org/pdf/2502.18625v2) of November
+2025. We found no journal version and no code.
 
-> **Resumo.** TODO after opening
+> **Resumo.** O desequilíbrio do livro do Bitcoin (há mais volume esperando na compra ou na venda?) costuma acertar o próximo preço e mesmo assim dá
+> prejuízo dos dois lados: quem executa a mercado ganha 1,04 ponto-base (0,01%) por ida e volta e paga 3 de taxa; quem deixa ordem parada é executado
+> quando o preço vira contra ele. Reproduzimos as duas perdas (a primeira: 1,91 contra 1,96), mas não a estratégia do artigo que ganhava. De 2024 a
+> 2026, em outra bolsa, a primeira perda continuou em 1,93; esse "holds" é quase todo taxa, e o ganho antes dela também ficou: 1,07. Não dá para
+> operar: em oito contratos, com 0,1 segundo de atraso e taxa comum, perdem-se 22,6 por ida e volta. Quem paga, pela nossa estimativa das filas, é a
+> ordem parada no meio ou no fim, e a bolsa cobra dos dois.
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
 | --- | --- | --- |
-| **reproduced** | **sealed** | **sealed** |
+| **reproduced** | **holds** | **no** |
 
-| Estimate (t) | Published | Ours, in sample |
-| --- | ---: | ---: |
-|  | 2024-02-12 to 2024-02-19 | 2024-02 to 2024-02 |
-| **Loss of the imbalance taker after the paper's fees**, basis points per round trip | 1.96 (124.7)\* | 1.91 (131.2)\* |
-| Gain of the imbalance taker before fees, basis points per round trip | 1.04 (65.9)\* | 1.09 (75.0)\* |
-| Loss of the maker who always quotes, after the paper's rebate, basis points per round trip | 0.43 (18.3)\* | 0.48 (17.8)\* |
-| Gain of the maker who waits for a reversal, after the paper's rebate, basis points per round trip | 0.71 (1.8) | −0.78 (−2.7) |
-| Gain of the imbalance taker 0.1 s late, eight contracts, at mid-prices, basis points per round trip |  |  |
-| Change per year of that gain, % of the average |  |  |
+| Estimate (t) | Published | Ours, in sample | After the sample | Sample end to publication | After publication |
+| --- | ---: | ---: | ---: | ---: | ---: |
+|  | 2024-02-12 to 2024-02-19 | 2024-02 to 2024-02 | 2024-02 to 2026-12 | 2024-02 to 2025-02 | 2025-03 to 2026-12 |
+| **Loss of the imbalance taker after the paper's fees**, basis points per round trip | 1.96 (124.7)\* | 1.91 (131.2)\* | 1.93 (42.0)\* | 1.86 (40.9)\* | 1.97 (29.9)\* |
+| Gain of the imbalance taker before fees, basis points per round trip | 1.04 (65.9)\* | 1.09 (75.0)\* | 1.07 (23.2)\* | 1.14 (25.1)\* | 1.03 (15.5)\* |
+| Loss of the maker who always quotes, after the paper's rebate, basis points per round trip | 0.43 (18.3)\* | 0.48 (17.8)\* | 0.78 (16.9)\* | 0.87 (15.3)\* | 0.74 (9.1)\* |
+| Gain of the maker who waits for a reversal, after the paper's rebate, basis points per round trip | 0.71 (1.8) | −0.78 (−2.7) | −0.30 (−0.2) | −1.78 (−1.5) | 0.54 (0.3) |
+| Gain of the imbalance taker 0.1 s late, eight contracts, at mid-prices, basis points per round trip |  |  | 1.07 (27.0)\* | 1.02 (11.7)\* | 1.10 (17.8)\* |
+| … the same after trading costs |  |  | −22.6 (−11.5)\* | −18.2 (−38.1)\* | −25.1 (−11.7)\* |
+| Change per year of that gain, % of the average |  |  | 6.66 (1.1) | 32.2 (2.0) | 4.36 (0.4) |
 
 \* the 95% interval excludes “no effect”.
 
+- Left after the sample: **101%** of the effect in the sample (95% interval 95% to 107%). The drop is −0.023 (t = −0.48, p = 0.68).
+- Half-life, if it decayed exponentially from the end of the sample: none, the estimate did not fall (95% interval 20.1 to never).
+- What these data can show: an unchanged effect would come out above zero with probability 100%; the smallest effect found with 80% is 0.15. The loss of half of it would show as a drop with probability 100%, and as *decayed* less often, since it must also stay above zero.
+
 ![Loss of the imbalance taker after the paper's fees over time](results/effect.svg)
 
-Data: 176 public files, addresses and hashes in `results/results.json`. The later data are still sealed.
+Data: 1552 public files, addresses and hashes in `results/results.json`. The design was public in commit `6cc00ca` before the later data were opened on 2026-12-25.
 <!-- /results -->
 
 ## The claim
-The *imbalance* compares the two best queues of an order book: +1 when all size waits to buy, −1 when all waits to sell. It foretells the next price change. The authors sent 232,897 small orders of
-their own to the Bitcoin future of Binance, 12 to 19 February 2024, and ran simple rules on them for 79 hours (Table 2, with the best fees of that time: 1.5 basis points for a *taker*, who trades at
-once, and a rebate of 0.5 for a *maker*, whose order waits):
-- **The taker** buys when the imbalance is above 0.5, sells below −0.5 and holds one unit at most. He earns about 1 basis point (0.01%) per round trip, pays 3 and loses 1.96.
-- **The basic maker** quotes on both sides, or only to close the unit he holds, and loses 0.43. Makers who follow the imbalance lose 0.47 and 0.49. This is the *dilemma*: an order in the queue is
-  filled when the price turns against it and left behind when the price runs its way.
-- **The way out** would be quotes against the imbalance when a model of 173 signals expects a *reversal*. That earned 0.71 to 1.21 at the three highest of 15 thresholds (Table 4).
+**The headline number is a loss, mostly fees; the number to watch is the gain before them.** The *imbalance* compares the two best queues of an order
+book: +1 when all size waits to buy, −1 when all waits to sell. The authors sent 232,897 small orders to Binance's Bitcoin future, 12 to 19 February
+2024, and tested simple rules on 79 hours of that week (p. 22, Table 2). A *taker*, who trades at once, then paid at best 1.5 basis points (bp,
+0.01%); a *maker*, whose order waits, got a rebate of 0.5.
+- **The taker** buys when the imbalance is above 0.5 and sells below −0.5. He earns 1.04 bp per round trip, pays 3 and loses 1.96.
+- **The basic maker** quotes on both sides, or only to close what he holds, and loses 0.43; those who follow the imbalance lose no less. The
+  *dilemma*: a waiting order is filled when the price turns against it and left behind when it runs its way.
+- **The way out** would be quotes against the imbalance when a model of 173 signals expects a *reversal*; this earned 0.71 to 1.21 at the three
+  highest of 15 thresholds (Table 4).
 
 ## Reproduction
-The quotes and trades of that week are free, the authors' own orders are not. We replayed all eight days from Binance's archive.
-<!-- table taker: The taker looks and trades, Paper, Our week, After the paper's fees, Lowest 79 hours, Highest 79 hours, Trades a day (ours) -->
-| The taker looks and trades | Paper | Our week | After the paper's fees | Lowest 79 hours | Highest 79 hours | Trades a day (ours) |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| ten times a second, at once | 1.04 | 1.10 | −1.90 | 1.06 | 1.12 | 16,960 |
-| … 0.1 s later |  | 0.81 | −2.19 | 0.77 | 0.87 | 16,960 |
-| … 0.5 s later |  | 0.47 | −2.53 | 0.39 | 0.60 | 16,960 |
-| every 2 s, at once |  | 1.08 | −1.92 | 1.03 | 1.12 | 6,549 |
-| every 10 s, at once |  | 1.02 | −1.98 | 0.96 | 1.09 | 2,001 |
-| at every quote, at once |  | 0.33 | −2.67 | 0.32 | 0.36 | 61,773 |
-<!-- /table -->
-- **The taker is matched**: 1.09 before fees against 1.04, and a loss of 1.91 against 1.96, averages over blocks of eight hours. The paper does not date its 79 hours; any such window gives much the
-  same. The loss alone says little, since 3 of it are fees; the gain is the test.
-- **How often he looks** the paper does not say. It has 5,750 trades a day. Who looks every two seconds has 6,549 and earns the same as with ten looks a second, 1.08. Only who reads every quote
-  earns less, 0.33: he follows every flicker. **Delay matters**: 0.1 second takes a quarter of the gain, 0.5 more than half; the paper ignores it (footnote 14).
+**The taker and the makers are matched, the reversal is not.** We replayed that week's free quotes and trades, not the authors' orders.
+- **The taker** ([table](results/taker.csv)): 1.09 before fees against 1.04 (1.06 to 1.12 in any 79 hours). Ours looks ten times a second and makes
+  three times as many round trips (16,960 a day against 5,750). Looking every two seconds, he makes about as many as the paper's and gains 1.08;
+  reacting to every single quote he would gain only 0.33. A delay of 0.1 second, ignored in the paper (footnote 14), takes a quarter.
+- **The makers.** Our data show no places in the queue, so there are four rules for a fill: first in the queue (the kindest), a *middle* estimate
+  (cancelled orders leave evenly around him), its end, and only when the price passes. With the middle, named in the design, the basic maker loses
+  0.48 (average over blocks) against 0.43, but he trades [more often](results/counts.csv): 15,613 round trips a day against 3,835 (Table 2) or 7,690
+  (Table 4).
 
-Our data show no places in the queue, so every maker has four rules for his fills: first in the queue, a *middle* estimate (cancelled orders leave evenly from before and behind him), the end of the
-queue, and only when the price passes him. The round trips include two rebates of 0.5.
-<!-- table makers -->
-| Maker | Paper | Filled: front | Filled: middle | Filled: back | Filled: through |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Orders that are filled, % | 54.6 | 89.6 | 60.1 | 58.1 | 50.4 |
-| Price five seconds after a fill, bp | −0.80 | −0.12 | −0.71 | −0.75 | −0.92 |
-| … after an order that was not filled |  | 0.96 | 0.96 | 0.96 | 0.96 |
-| … after a fill on the days the model has not seen | −0.74 | −0.10 | −0.67 | −0.71 | −0.89 |
-| … if it expects a reversal | −0.62 | −0.40 | −0.57 | −0.58 | −0.74 |
-| Always quotes, bp per round trip | −0.43 | 0.89 | −0.49 | −0.60 | −0.96 |
-| Follows the imbalance | −0.47 | 1.78 | −0.55 | −0.74 | −1.14 |
-| … and cancels when it turns | −0.49 | 1.82 | −0.55 | −0.64 | −0.97 |
-| Waits for a reversal | 0.71 | −0.24 | −0.68 | −0.69 | −1.10 |
-| … with orders 0.1 s late |  | −0.074 | −0.74 | −0.76 | −1.27 |
+<!-- table makers: Maker, Paper, Filled: front, Filled: middle, Filled: back -->
+| Maker | Paper | Filled: front | Filled: middle | Filled: back |
+| --- | ---: | ---: | ---: | ---: |
+| Orders that are filled, % | 54.6 | 89.6 | 60.1 | 58.1 |
+| Price five seconds after a fill, bp | −0.80 | −0.12 | −0.71 | −0.75 |
+| … after an order that was not filled |  | 0.96 | 0.96 | 0.96 |
+| … after a fill on the days the model has not seen | −0.74 | −0.10 | −0.67 | −0.71 |
+| … if it expects a reversal | −0.62 | −0.40 | −0.57 | −0.58 |
+| Always quotes, bp per round trip | −0.43 | 0.89 | −0.49 | −0.60 |
+| Follows the imbalance | −0.47 | 1.78 | −0.55 | −0.74 |
+| … and cancels when it turns | −0.49 | 1.82 | −0.55 | −0.64 |
+| Waits for a reversal | 0.71 | −0.24 | −0.68 | −0.69 |
+| … with orders 0.1 s late |  | −0.074 | −0.74 | −0.76 |
 <!-- /table -->
-- **The makers are matched** under the middle rule: the basic one loses 0.48 on average over the blocks, against 0.43. He would earn if he were always first. He makes 15,612 round trips a day. The
-  paper has 3,835 in Table 2 but 7,690 in Table 4; it sent 33,271 orders a day, ours, who need no time for a new one, 161,811. Orders that were not filled would have earned 0.96: the dilemma is
-  there.
-- **The reversal is not matched.** Our model, fitted on the first four days and tried on the last four, picks slightly better orders than all of these days, −0.57 against −0.67 after five seconds;
-  the paper has −0.62 against −0.74 (Table 3). But its round trips lose 0.78 (95% interval −2.04 to 0.48). The paper's 0.71 is not clear either: 327 a day with a standard deviation of 13.69 over 3.5
-  days give a t of 1.8 against zero. Its p-value of 0.016 compares with the basic maker.
+*The paper's week. The last five rows include two rebates of 0.5.*
+- **The reversal.** Our model, fitted on four days and tried on the other four, picks slightly better orders than average, as in the paper (Table 3),
+  but its round trips lose 0.78 (95% interval −2.04 to 0.48). The paper's 0.71 is not clear either: t = 1.8 against zero by its Table 4.
 
 ## After the sample
-TODO after opening
+***Holds* means that the taker still loses: 1.93 bp per round trip with the paper's fees, on 69 days of another exchange, Bybit.** The gain before
+them holds too: 1.07 (interval 0.96 to 1.18), 98% of the sample's (88% to 108%). It was 1.14 until the paper came out, 1.03 since (not tested); the
+loss of half could not have been missed.
+
+<!-- table makers_bybit: Maker, Paper, Filled: front, Filled: middle, Filled: back -->
+| Maker | Paper | Filled: front | Filled: middle | Filled: back |
+| --- | ---: | ---: | ---: | ---: |
+| Orders that are filled, % | 54.6 | 80.7 | 56.1 | 54.4 |
+| Price five seconds after a fill, bp | −0.80 | −0.28 | −0.87 | −0.91 |
+| … after an order that was not filled |  | 1.04 | 1.04 | 1.04 |
+| … after a fill on the days the model has not seen | −0.74 | −0.28 | −0.87 | −0.91 |
+| … if it expects a reversal | −0.62 | −1.23 | −1.52 | −1.54 |
+| Always quotes, bp per round trip | −0.43 | 0.63 | −0.81 | −0.91 |
+| Follows the imbalance | −0.47 | 1.30 | −0.87 | −1.02 |
+| … and cancels when it turns | −0.49 | 1.53 | −1.03 | −1.08 |
+| Waits for a reversal | 0.71 | −0.57 | −1.16 | −1.24 |
+| … with orders 0.1 s late |  | −0.50 | −1.58 | −1.58 |
+<!-- /table -->
+*Bitcoin on Bybit, after the paper's week. Here all fills are added up; the table at the top averages days.*
+
+- **The dilemma in two numbers.** Five seconds after a fill the price is 0.87 against the order; an order cancelled unfilled would have been 1.04
+  ahead. All orders together are worth about nothing, −0.03: the prices are not against the maker, the choice of his fills is.
+- **The basic maker** loses 0.78, after 0.48 in the paper's week. Much of that is probably the exchange: on the [one day
+  compared](results/same_day.csv) he lost 0.49 on Binance and 0.73 on Bybit; the taker gained 1.08 and 1.06.
+- **On Bybit itself both shrank** ([half-years](results/calendar.csv), not tested; the code was written on early 2023): the maker's loss from 1.22 in
+  early 2023 to 0.67 in late 2026, the taker's gain from 1.44 to 0.92. The "change per year" of +6.7% (t = 1.1) covers eight contracts, 0.1 s late,
+  after the paper's week. Their gain fell before that, from 2.58 to 0.91 in early 2024; no change is shown since.
+- **The reversal is neither shown nor refuted.** Later it makes −0.30 (t = −0.2, interval −3.44 to 2.85), with the paper's 0.71 well inside. The test
+  is weak: few orders pass, and our model, fitted once on ten days of 2023, chose worse fills than the average. "Nothing to follow" judges our copy.
 
 ## Can it be traded?
-TODO after opening
+**No: the costs are many times the gain, and more data would not change that.**
+- **Taking.** On eight contracts, 0.1 second late, the rule gains 1.07 at mid-prices. With 10,000 dollars through the book and two
+  [fees](../../catalogue/fees.csv) of a regular client, 5.5 each, −22.6 is left (interval −27.4 to −17.8): 51 lost in each of two thin books, ENJ and
+  ROSE, 10.3 to 18.4 in the other six ([table](results/contracts.csv)). In Bitcoin tiny orders like the paper's keep 0.79 before fees, 10,000 dollars
+  0.69. That needs a fee below 0.4 a side; the lowest public one is 1.25.
+- **Speed** does not save it. Half of the ten-second move is over after one second, and it does not come back within an hour
+  ([table](results/horizon.csv)), but even at once the taker in Bitcoin gains only 1.07.
+- **Waiting.** The first in the queue earned 0.63 always quoting, 1.30 and 1.53 with the imbalance (not tested). Without the two rebates −0.37, 0.30
+  and 0.53 are left. A regular client pays 2 per filled order instead and loses in every row. Further back these rules lose even with the rebates.
+- **Capacity.** The authors call their reversal profits "likely not scalable" (p. 36).
 
 ## Who pays
-**In the authors' view.** The maker who quotes without looking. It is "a quick path to bankruptcy due to negative price drift" (p. 20), taken by newcomers whom the rebates seduce (p. 22). The taker
-who hits him loses too, to "the persistent wealth extraction via exchange fees" (p. 36). TODO after opening: in the data, why they accept it, what changed.
+**In the authors' view.** The maker who quotes without looking, on "a quick path to bankruptcy due to negative price drift" (p. 20): novices seduced
+by rebates (p. 22). The exchange earns from all (p. 36).
+
+**In the data** the waiting order pays the taker, and both pay the exchange. Five seconds after a Bitcoin trade with an order from the middle of the
+queue the taker is 0.87 ahead (*evidence*, by our fill rule). Both lose when that lies between rebate and taker's fee, a gap as wide as what the
+exchange keeps:
+- *the paper's fees*, a gap of 1 bp: the maker loses 0.37, the taker 0.63;
+- *best public tier*, December 2026, 1.25: 0.87 and 0.38;
+- *regular clients*, 7.5: 2.87 and 4.63.
+
+That is per *filled* order; with the paper's rebate an order *sent* loses 0.21, for 44% are never filled. **First the place in the queue decides, then
+the signal**, by our fill rules. The first loses only 0.28 after a fill, less than the rebate, and the imbalance adds to his gain; in the middle it
+adds none. The authors' real orders agree: in a long queue with the imbalance on their side they lost 0.06 within a second in the first tenth and 0.78
+in the last quarter, before the rebate; in short queues the place mattered less (Table 1). [Another rule](../imbalance-market-making) shows the same
+order of places on the same days; the first one's gain there may be luck.
+
+**Why they accept it.**
+- *Novices* take the rebate for income, say the authors, without data.
+- *Whoever has to trade anyway* pays [20% to 30%](../realized-spread-term) less if he waits first, by our simulated orders. How many do is unknown.
+- *Hypotheses:* losses at the back buy the first places, which are earned by waiting while the imbalance is against the order (p. 25); the taker needs
+  the trade now, or earns on another position.
+
+**What changed.** Little, and so the loss stayed. *Luck* did not make the taker's number: it came again on another exchange. *Readers* cannot be seen:
+the fall on Bybit began before the paper. *Costs* fell only for large clients. *The loser* is still there, but on Bybit loses less than in early 2023,
+perhaps because prices move less (*a hypothesis*): the move after a strong imbalance fell from 1.83 to 1.04 (eight contracts).
+- *Taker's fees.* The best public tier paid 2.5 at the end of 2023, 1.8 from [August
+  2024](https://announcements.bybit.com/en/article/updates-on-trading-fee-structure-new-pro-6-level-and-reduced-taker-fees-blt3feaedeb0f604f56/), 1.5
+  from [August 2025](https://announcements.bybit.com/en/article/bybit-fee-structure-update-for-pro-and-market-maker-clients-blt06875b6d623e7581/) and
+  1.25 from [December
+  2026](https://announcements.bybit.com/en/article/new-fee-structure-rpi-phase-out-passive-liquidity-protection-plan--arta469efa4263c/). All exceed
+  the gain per side.
+- *Rebates.* The largest makers got 0.25 in Bitcoin from August 2025, later 0.40, and get
+  [0.50](https://www.bybit.com/en/help-center/article/Introduction-to-the-Market-Maker-Incentive-Program) only since 7 December 2026 (announcements
+  above). From August 2025 to then the paper's 0.5 was kinder than Bybit's; the middle of the queue needs 0.87.
+- *Speed.* Round trips for institutions fell from 30 to 5 milliseconds, announced on [9 December
+  2025](https://www.aap.com.au/aapreleases/cision20251209ae42250). The basic maker's loss did not jump (0.68, then 0.65).
 
 ## What Lean proves
-[`ImbalanceMakerTaker.lean`](ImbalanceMakerTaker.lean) takes two facts from section 6: the price passes an order only after filling it, and leaves it behind when it runs the other way.
-1. *Who gets the moves* (`who_gets_the_moves`). The expected profit of an order sent is the half-spread plus the rebate, times the chance of a fill, less all bad moves. Good moves do not appear in
-   it: a signal that finds more of them is worth nothing to the maker. The taker gets them and pays.
-2. *A fill is bad news* (`fills_are_bad_news`). If the price can move against the order at all, the average move after a fill is a loss, and after a missed order it is none.
-3. *When both lose* (`both_lose_iff`). Maker and taker of a trade together lose the fee less the rebate. Both lose exactly when the average move after the trade lies between the half-spread plus the
-   rebate and the half-spread plus the fee. With the paper's fees the gap is 1 basis point.
+**The mechanism.** [`ImbalanceMakerTaker.lean`](ImbalanceMakerTaker.lean) needs two facts about the next price change (section 6): the price passes an
+order only after filling it, and leaves it behind when it runs the other way.
+1. `who_gets_the_moves`: an order sent brings the half-spread plus the rebate, times the chance of a fill, less all bad moves. The good moves go to
+   the taker, who pays for them.
+2. `fills_are_bad_news`: if the price can move against the order at all, the average move with a fill is a loss, and without one it is none.
+3. `both_lose_iff`: maker and taker both lose exactly when the average move after the trade lies between the half-spread plus the rebate and the
+   half-spread plus the fee.
 
-Not proved: that the two facts hold beyond the next price change, that the average move lies in the gap (the tables measure it), and anything about a maker who can foresee reversals.
+The two facts speak of the *next* change. Seconds later markets break them: a missed order may fall back, a filled one recover.
+
+**What went wrong.** [`ImbalanceMakerTakerOutcome.lean`](ImbalanceMakerTakerOutcome.lean) begins without these two facts: anything may decide who is
+filled. The maker earns exactly when his rebate exceeds the average loss after a fill (`fills_decide`); what the missed orders were worth never
+reaches him. With the measured averages a test that fills by a coin shows a gain, the orders that the market fills lose, and only a rebate above 0.87
+would have helped (`the_choice_of_fills_ate_the_rebate`). *For a trader: a backtest that fills blindly can get the sign wrong, and a signal must
+improve the fills, not the misses.* If a price that moved against two orders has filled both, a place further in front is worth exactly the fills that
+only it gets, and none of these is bad (`worth_of_a_place`; this needs the first fact again, so it holds at the next price change and only roughly
+later). At the measured moves both sides lose at all three fees above; the first in the queue gains per fill with the paper's rebate and loses without
+it (`who_loses_at_which_fees`).
+
+The data do not show that our middle place is a real one or that a position can be closed at the mid-price.
 
 ## Deviations and limits
-- **The later days come from another exchange.** Binance's files of quotes end on 30 March 2024, so later days are the shared days of Bybit. Only 13 February 2024 is on both (`results/same_day.csv`,
-  complete after the opening): a verdict such as *decayed* or *holds* mixes time and exchange. Published numbers are compared for Bitcoin; the version that can be traded runs on eight perpetuals.
-  Their price steps run from 0.06 to 12 basis points, so the coarsest, ENJ, weighs most in the average gain; `results/calendar.csv` shows both groups.
-- **Published t-values** are ours, as if round trips were independent. **Our taker** closes and opens the opposite unit at the same quote; the paper does not say how its taker turns.
-- **The reversal model** has 156 signals, not 173: without the cost of an order of 500,000 dollars and the time between trades. It learns from all orders, not only those likely to be filled, and
-  lets the paper's share of them through, 2.65%. On Bybit it is fitted once, on the ten development days.
-- **What could overturn the result:** a real place near the front of long queues, a rebate above the drift after a fill, or signals that the best quotes do not show.
-- **Known when the design was written:** the development days and the paper's week (12 February under all four rules before we named the middle one); our studies of [order
-  flow](../order-flow-imbalance) and [market making](../market-making), with later days; the authors' run of August 2024 with "essentially identical" results (p. 10). The shared days between were
-  not read. The taker who looks every 2 or 10 seconds was added after seeing 12 February.
+- **What could overturn the result:** a real place near the front of long queues (ours is a rule, no measurement), a rebate above the loss after a
+  fill, or signals beyond the best quotes.
+- **The later days come from another exchange.** Binance's files of quotes end on 30 March 2024. *Holds* mixes time and exchange. The tradable version
+  leaves out trades for which the book was too thin, which flatters it.
+- **Published t-values** are ours, as if round trips were independent. **Our taker** turns from long to short at one quote; the paper's follows "the
+  same inventory-balancing approach as the maker strategies" (p. 23) and may close first.
+- **The reversal model** has 156 of the 173 signals and learns from all orders, not only those likely to be filled.
+- **Known when the design was written:** the development days; the paper's week (12 February under all four fill rules before we chose the middle);
+  later days in our studies of [order flow](../order-flow-imbalance) and [market making](../market-making); the authors' equal results of August 2024
+  (p. 10).
