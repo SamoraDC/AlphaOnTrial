@@ -3,7 +3,8 @@
 Every finished study of this repository, on the shelf where its results put it. The rules are those of the [front page](../README.md#verdicts): a
 strategy *works* only if its result after costs is clearly above zero in the time after the paper's sample. One column says who pays for the gain,
 another why the strategy worked or failed; the reports say which part of that is evidence and which part is a hypothesis. [What is proved](PROOFS.md)
-about each of them in Lean is on a page of its own.
+about each of them in Lean is on a page of its own. Numbers made from data of others keep the terms of their providers, those from Binance Vision
+CC BY-NC-SA 4.0 ([list](../docs/DATA.md)).
 
 ## What the studies teach so far
 
