@@ -1,11 +1,11 @@
-Average,Paper,Development
-"Saving, no delay, % of the spread",40.0769,75.3414
-… 0.1 s late,21.6154,64.8833
-… 2 s late,13.5385,36.9623
-… when the rule sees the book of another hour,,-1.04107
-"Standard deviation of one lot, % of the spread",63,464.193
-Seconds until the order,,21.0753
-"Orders in the last second, %",,11.9741
-"Part of the saving that the imbalance explains, %",,89.0886
-Minutes,5649,64080
-"10,000 dollars, 0.1 s late, after fees, bp",,0.364497
+Average,Paper,Development,Later days
+"Saving, no delay, % of the spread",40.0769,75.3414,72.0294
+… 0.1 s late,21.6154,64.8833,58.605
+… 2 s late,13.5385,36.9623,25.379
+… when the rule sees the book of another hour,,-1.04107,0.200937
+"Standard deviation of one lot, % of the spread",63,464.193,695.142
+Seconds until the order,,21.0753,15.7441
+"Orders in the last second, %",,11.9741,6.34535
+"Part of the saving that the imbalance explains, %",,89.0886,94.2092
+Minutes,5649,64080,463072
+"10,000 dollars, 0.1 s late, after fees, bp",,0.364497,0.312943
