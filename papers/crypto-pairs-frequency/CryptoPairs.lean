@@ -7,13 +7,13 @@ public import Mathlib.Probability.Martingale.Basic
 /-!
 # Fil and Kristoufek (2020): what a pair that comes together really earns
 
-The rule takes from the price changes of each coin their average in the formation period, divides them by their standard deviation in that
-period, adds them up and compares the two sums. It opens a pair when the sums have drifted apart and closes it when they meet again, with one
+The rule subtracts from the price changes of each coin their average in the formation period, divides the result by their standard deviation in that
+period, adds these numbers up and compares the two sums. It opens a pair when the sums have drifted apart and closes it when they meet again, with one
 dollar on each side. It is said to be neutral: whatever the market does, the gap closes and pays.
 
-The first two theorems take a pair that has come together and say how far this is true. The third does not take the meeting for granted. It
-splits the gap into parts that tend to close, each at its own pace, and a part that does not, and says what is left for a trader who comes
-late. All returns are logarithmic and small, as in the rule itself.
+The first two theorems take a pair that has come together and say how far this is true. The third does not assume that the two coins meet again. It
+splits the gap into parts that tend to close, each at its own pace, and a part that does not, and says what is left for a trader who comes late. All
+returns are logarithmic and small, as in the rule itself.
 -/
 
 @[expose] public section
@@ -25,14 +25,14 @@ namespace CryptoPairs
 /-- Profit of a dollar long in the coin that fell behind and a dollar short in the other, when these are their returns. -/
 def profit (behind ahead : ℝ) : ℝ := behind - ahead
 
-/-- The two sums meet again: `ahead` and `behind` are the returns while the pair is open, `m` and `k` what the coins would have gained in
-that time at their average pace of the formation period, `a` and `b` the standard deviations of their price changes, and `s` is the gap at
-the opening, in these units. -/
+/-- The two sums meet again. Here `ahead` and `behind` are the returns while the pair is open, `m` and `k` are what the coins would have gained in
+that time at their average pace of the formation period, `a` and `b` are the standard deviations of their price changes, and `s` is the gap at the
+opening, in units of these standard deviations. -/
 def Meet (a b m k s ahead behind : ℝ) : Prop := (ahead - m) / a - (behind - k) / b = -s
 
-/-- **A pair that has come together.** The profit before costs is the gap, turned into returns with the standard deviation of the dear coin,
-less the lead that the old trends gave to that coin, plus a bet on the direction of the market. The bet is absent for every market only if
-both coins are equally restless. -/
+/-- **A pair that has come together.** The profit before costs is the gap, turned into returns with the standard deviation of the coin that ran ahead,
+less the lead that the old trends gave to that coin, plus a bet on the direction of the market. This bet disappears in every market only if both coins
+are equally volatile. -/
 theorem profit_when_they_meet {a b m k s ahead behind : ℝ} (ha : 0 < a) (hb : 0 < b) (meet : Meet a b m k s ahead behind) :
     profit behind ahead = a * s - (m - k) + (1 - a / b) * (behind - k) := by
   have : ahead = m + a * ((behind - k) / b - s) := by
@@ -43,9 +43,9 @@ theorem profit_when_they_meet {a b m k s ahead behind : ℝ} (ha : 0 < a) (hb : 
   field_simp
   ring
 
-/-- **When is it neutral?** The gain before costs is sure, whatever the market does, exactly when the two coins are equally restless and the
-gap, turned into returns, is wider than the difference of the old trends. Otherwise a pair can come together and earn nothing or lose, before any cost.
-Two real coins hardly ever have the same standard deviation, so the sure gain is a borderline case and the bet is the rule. -/
+/-- **When is it neutral?** The gain before costs is sure, whatever the market does, exactly when the two coins are equally volatile and the gap,
+turned into returns, is wider than the difference of the old trends. Otherwise a pair can come together and earn nothing or lose, even before costs.
+Two real coins hardly ever have the same standard deviation, so the sure gain is an exception and the bet is the normal case. -/
 theorem sure_iff_equally_restless {a b m k s : ℝ} (ha : 0 < a) (hb : 0 < b) :
     (∀ ahead behind : ℝ, Meet a b m k s ahead behind → 0 < profit behind ahead) ↔ a = b ∧ m - k < a * s := by
   constructor
@@ -78,15 +78,15 @@ theorem sure_iff_equally_restless {a b m k s : ℝ} (ha : 0 < a) (hb : 0 < b) :
     rw [profit_when_they_meet ha ha meet, div_self ha.ne']
     linarith
 
-/-- The gap between two coins, in returns, at each look at the prices: what a dollar in the dear coin and a dollar in the other have drifted apart.
-It has parts that tend to close, such as the push of a trader in a hurry (quickly) and the link between the coins (slowly), and a part that
-does not, such as news about one coin. -/
+/-- The gap between two coins, in returns, at each look at the prices: how far a dollar in the coin that ran ahead and a dollar in the other have
+drifted apart. It has parts that tend to close, such as the price pressure of a trader in a hurry (which closes quickly) and a gap between two linked
+coins (which closes slowly), and a part that does not, such as news about one coin. -/
 structure Gap {Ω : Type*} [m : MeasurableSpace Ω] (P : Measure Ω) (Part : Type*) where
   /-- What is known at each look. -/
   known : Filtration ℕ m
   /-- The parts of the gap that tend to close. -/
   closing : Part → ℕ → Ω → ℝ
-  /-- Share of a part that is still open one look later, on average. -/
+  /-- The share of each part that is still open one look later, on average. -/
   left : Part → ℝ
   /-- The part of the gap that does not close. -/
   lasting : ℕ → Ω → ℝ
@@ -108,8 +108,8 @@ def width (t : ℕ) (ω : Ω) : ℝ := G.lasting t ω + ∑ i, G.closing i t ω
 /-- Profit after costs, with a dollar on each side, of a pair signalled at look `t`, opened `late` looks after the signal and closed `held` looks after that. -/
 def net (cost : ℝ) (t late held : ℕ) (ω : Ω) : ℝ := G.width (t + late) ω - G.width (t + late + held) ω - cost
 
-/-- What a trader who comes `late` looks after the signal can still earn on average before costs: the closing parts that are left then. `signal`
-holds the cases in which the rule opens a pair; it can be any rule that uses only what is known at that look. -/
+/-- What a trader who comes `late` looks after the signal can still earn on average before costs: the closing parts that are left at that moment.
+`signal` holds the cases in which the rule opens a pair; it can be any rule that uses only what is known at that look. -/
 noncomputable def worth (signal : Set Ω) (t late : ℕ) : ℝ := ∑ i, G.left i ^ late * ⨍ ω in signal, G.closing i t ω ∂P
 
 omit [Fintype Part] in
@@ -152,7 +152,7 @@ theorem average_net [IsFiniteMeasure P] {signal : Set Ω} {t : ℕ} (seen : Meas
   rw [split, parts, parts, setAverage_const happens (measure_ne_top _ _)]
   ring
 
-/-- With the same holding time, whoever comes later earns on average no more. -/
+/-- With the same holding time, whoever comes later does not earn more on average. -/
 theorem later_earns_no_more [IsFiniteMeasure P] {signal : Set Ω} {t : ℕ} (seen : MeasurableSet[G.known t] signal) (happens : P signal ≠ 0)
     (open_ : ∀ i, 0 ≤ ⨍ ω in signal, G.closing i t ω ∂P) (cost : ℝ) (held : ℕ) :
     Antitone fun late => ⨍ ω in signal, G.net cost t late held ω ∂P := fun a b h => by
@@ -167,10 +167,10 @@ theorem later_earns_no_more [IsFiniteMeasure P] {signal : Set Ω} {t : ℕ} (see
 
 end Gap
 
-/-- **Coming back together is not enough: the trader must be in time.** On average the closing parts are open at the signal (`open_`). Then there
-is a holding time that pays on average exactly when the closing parts still open on arrival exceed the cost, and this holds up to one
-last delay, if at all, and never after it. Waiting longer for the pair to close cannot make up for coming late, and a gap that only news has
-opened pays nobody. The holding time is fixed in advance; that a trader could wait for a lucky swing is not covered. -/
+/-- **Coming back together is not enough: the trader must be in time.** Assume that on average the closing parts are open at the signal (`open_`).
+Then there is a holding time that pays on average exactly when the closing parts still open when the trader arrives exceed the cost. This is true up
+to one last delay, if at all, and never after it. Holding the pair for longer cannot make up for coming late, and a gap that was opened only by news
+pays nobody. The holding time is fixed in advance; that a trader could wait for a lucky swing is not covered. -/
 theorem only_the_early_are_paid {Ω Part : Type*} [MeasurableSpace Ω] [Fintype Part] {P : Measure Ω} [IsFiniteMeasure P] (G : Gap P Part)
     {signal : Set Ω} {t : ℕ} (seen : MeasurableSet[G.known t] signal) (happens : P signal ≠ 0)
     (open_ : ∀ i, 0 ≤ ⨍ ω in signal, G.closing i t ω ∂P) {cost : ℝ} (costly : 0 < cost) :
@@ -205,12 +205,12 @@ theorem only_the_early_are_paid {Ω Part : Type*} [MeasurableSpace Ω] [Fintype 
   · intro h
     exact not_le.1 (Nat.find_min over h)
 
-/-- The hypotheses can hold together: a gap of three units closes because the dear coin falls by three. -/
+/-- The hypotheses can hold together: a gap of three units closes because the coin that ran ahead falls by three. -/
 example : Meet 1 1 0 0 3 (-3) 0 ∧ profit 0 (-3) = 3 := by
   unfold Meet profit
   norm_num
 
-/-- The hypotheses of the third theorem can hold together, and a single look can decide. A gap of three halves at every look and a round trip
+/-- The hypotheses of the third theorem can hold together, and a single look can decide. A gap of three units halves at every look, and a round trip
 costs two: there is a profit for whoever comes at once and none for whoever comes one look later. -/
 example : ∃ G : Gap (Measure.dirac (0 : ℝ)) (Fin 1),
     (∃ held, 0 < ⨍ ω in Set.univ, G.net 2 0 0 held ω ∂(Measure.dirac 0))
