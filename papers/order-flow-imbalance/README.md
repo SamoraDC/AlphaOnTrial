@@ -28,7 +28,7 @@ Tables and pages below refer to that third version. We searched and found no cod
 
 \* the 95% interval excludes “no effect”.
 
-- Size against the published number: 104% (95% interval 100% to 108%). Another market or period is used, so a difference may come from the market and not from time.
+- Distance from "no effect" (0.56), as a share of the same distance in the paper: 104% (95% interval 100% to 108%). Another market or period is used, so a difference may come from the market and not from time.
 
 ![Price changes explained by order flow imbalance over time](results/effect.svg)
 
@@ -189,9 +189,9 @@ points for these four, and 3 to 7 for the others ([table](results/contracts.csv)
 law times the squared correlation of one flow with the next, if the present flow predicts nothing of what the law leaves unexplained. With our 67.7%,
 a correlation of 0.1 leaves less than 0.7%. The paper calls that correlation small (p. 7); we tested neither the correlation nor the condition.
 Without the condition, a flow that never repeats could still forecast up to the third that the law leaves open. If the law is exact and the next flow
-is balanced and independent of the present one, no rule gains anything. *Following* gains exactly when the slope of the law times the flow that the
-trader catches, plus what the trader predicts of the rest, exceeds the costs. Even 24 times our 0.41 would not pay two fees of 5. *Waiting:* if each
-kind of fill loses what we measured, the highest rebate, 0.5, is enough only if less than a fifth of the filled value comes from trades in the
+is balanced and independent of the present one, no rule gains anything on average. *Following* gains exactly when the slope of the law times the flow
+that the trader catches, plus what the trader predicts of the rest, exceeds the costs. Even 24 times our 0.41 would not pay two fees of 5. *Waiting:*
+if each kind of fill loses what we measured, the highest rebate, 0.5, is enough only if less than a fifth of the filled value comes from trades in the
 direction of the flow; in the whole market it was 56%.
 
 ## Deviations and limits
