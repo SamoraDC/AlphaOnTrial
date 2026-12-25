@@ -1,6 +1,6 @@
-Measure,Paper hold,Paper rule,Hold,Rule,Rule at random times,Random times as good %
-"Return, % per year",9.75,10.66,9.74759,10.4896,7.84091,0.786782
-"Standard deviation of yearly returns, %",19.91,15.38,19.9158,15.3783,16.5355,9.12667
-Sharpe ratio from these two and 4%,0.29,0.43,0.288594,0.422,0.231505,0.708104
-"Largest loss from a peak, %",-83.66,-49.98,-84.5067,-50.6458,-75.5925,3.77655
-"Ulcer index, %",20.33,11.7,21.02,11.919,17.8787,7.08104
+Measure,Paper hold,Paper rule,Hold,Rule,Rule at random times,Random times as good %,Later: Hold,Later: Rule,Later: Rule at random times,Later: Random times as good %
+"Return, % per year",9.75,10.66,9.74759,10.4896,7.84091,0.786782,11.1215,9.154,8.85617,42.6778
+"Standard deviation of yearly returns, %",19.91,15.38,19.9158,15.3783,16.5355,9.12667,17.308,13.008,15.6022,6.27615
+Sharpe ratio from these two and 4%,0.29,0.43,0.288594,0.422,0.231505,0.708104,0.411457,0.396219,0.310915,25.1046
+"Largest loss from a peak, %",-83.66,-49.98,-84.5067,-50.6458,-75.5925,3.77655,-50.2159,-21.8079,-46.3758,5.43933
+"Ulcer index, %",20.33,11.7,21.02,11.919,17.8787,7.08104,11.9828,7.41714,11.6075,13.8075
