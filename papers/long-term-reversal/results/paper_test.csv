@@ -1,0 +1,4 @@
+Returns,Test periods,Losers %,Winners %,Difference %,"t, formula of the paper","t, monthly returns",Periods above zero
+Paper,16,19.6,-5,24.6,2.2,,
+"Ours, sample",16,31.0281,-17.8494,48.8775,3.40025,3.0509,13
+"Ours, later",15,4.92,-9.716,14.636,1.45164,1.09522,10

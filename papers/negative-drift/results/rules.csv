@@ -1,0 +1,8 @@
+An order is filled,Filled % (paper),Filled %,Fills a day,Half-spread (steps),Drift (steps),Profit per fill (bp),t,After fees (bp),Narrow steps: profit per fill,Narrow steps: after fees
+Every market order fills it (technique 1),85,31.3362,15109.2,0.735975,1.35843,-0.999322,-3.97427,-3.16281,-0.475211,-2.50034
+First market order after a random time (technique 2),30,12.1389,4630.88,0.671798,1.40282,-1.31867,-4.99678,-3.86137,-0.558461,-2.63715
+Adverse moves and a coin (technique 3),65,42.7506,14605.5,0.377124,1.34978,-1.67227,-15.7445,-3.78162,-1.04559,-3.06428
+Estimated place in the queue,60,41.5647,14217.7,0.396017,1.41553,-1.82051,-17.4159,-3.93431,-1.14388,-3.16497
+First in the queue,,49.2144,20549.1,0.458997,1.14474,-1.06758,-4.37611,-3.162,-0.470242,-2.47724
+Last in the queue,,40.7578,13851.8,0.383821,1.45894,-1.94751,-17.7061,-4.06607,-1.22675,-3.25046
+Only when the price passes,,39.8322,13245.3,0.342724,1.51405,-2.13283,-16.3363,-4.25616,-1.34066,-3.36755

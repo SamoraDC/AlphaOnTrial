@@ -1,0 +1,132 @@
+[
+ {
+  "design_commit": "6f71ab7c4a580870b9dffaf888a79493ce460aff",
+  "design_sha256": "fe16c40c66709f57da0a2c63595b76dcf552fec8822a9965cb4d7bdc517b08db",
+  "engine_commit": "6f71ab7c4a580870b9dffaf888a79493ce460aff",
+  "engine_sha256": "f4c2675e8f485bbaa943e6d3cf55b8d021dcbcfa7d507f06b12493cb462b4d82",
+  "opened": "2026-12-24",
+  "sealed": {
+   "sharpe": {
+    "development": {
+     "n": 305,
+     "estimate": 0.885142,
+     "std_error": 0.239662,
+     "net": {
+      "estimate": 0.528386,
+      "std_error": 0.261365,
+      "t": 2.02164,
+      "n": 305,
+      "freedom": 18.0,
+      "interval": [
+       -0.0207212,
+       1.07749
+      ],
+      "clear": false
+     },
+     "details": {}
+    }
+   },
+   "momentum": {
+    "development": {
+     "n": 261,
+     "estimate": 75.833,
+     "std_error": 58.0234,
+     "net": {
+      "estimate": 73.3615,
+      "std_error": 58.0473,
+      "t": 1.26382,
+      "n": 261,
+      "freedom": 16.0,
+      "interval": [
+       -49.6934,
+       196.416
+      ],
+      "clear": false
+     },
+     "details": {}
+    }
+   },
+   "trend": {
+    "development": {
+     "n": 305,
+     "estimate": 71.2996,
+     "std_error": 64.8101,
+     "net": {
+      "estimate": 61.4465,
+      "std_error": 65.2493,
+      "t": 0.941718,
+      "n": 305,
+      "freedom": 18.0,
+      "interval": [
+       -75.6372,
+       198.53
+      ],
+      "clear": false
+     },
+     "details": {}
+    }
+   },
+   "reversal": {
+    "development": {
+     "n": 305,
+     "estimate": -27.9403,
+     "std_error": 37.1555,
+     "net": {
+      "estimate": -61.5267,
+      "std_error": 36.5951,
+      "t": -1.68128,
+      "n": 305,
+      "freedom": 18.0,
+      "interval": [
+       -138.41,
+       15.3568
+      ],
+      "clear": false
+     },
+     "details": {}
+    }
+   },
+   "carry": {
+    "development": {
+     "n": 305,
+     "estimate": 115.874,
+     "std_error": 61.3228,
+     "net": {
+      "estimate": 110.697,
+      "std_error": 61.0384,
+      "t": 1.81357,
+      "n": 305,
+      "freedom": 18.0,
+      "interval": [
+       -17.5398,
+       238.934
+      ],
+      "clear": false
+     },
+     "details": {}
+    }
+   },
+   "combined": {
+    "development": {
+     "n": 176,
+     "estimate": 29.7186,
+     "std_error": 48.8878,
+     "net": {
+      "estimate": 7.09407,
+      "std_error": 49.3233,
+      "t": 0.143828,
+      "n": 176,
+      "freedom": 12.0,
+      "interval": [
+       -100.372,
+       114.56
+      ],
+      "clear": false
+     },
+     "details": {}
+    }
+   }
+  },
+  "moved": []
+ }
+]

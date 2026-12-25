@@ -1,0 +1,111 @@
+# Written before any month after 2013 was read. What was known by then is in README.md, "Deviations and limits".
+
+[paper]
+title = "Does Academic Research Destroy Stock Return Predictability?"
+short = "Decay of published stock signals"
+authors = ["R. David McLean", "Jeffrey Pontiff"]
+year = 2016
+journal = "The Journal of Finance"
+journal_short = "JF"
+reference = "71(1), 5-32"
+doi = "10.1111/jofi.12365"
+published = "2016-02"
+topic = "The effect of publication"
+
+[windows]
+in_sample = ["1926-01", "2013-12"]
+
+[data]
+sources = ["Open Source Asset Pricing, October 2026 release (Chen and Zimmermann), CC BY 4.0"]
+fidelity = "similar"
+note = "212 signals of 141 papers instead of 97, each built as in its own paper instead of quintiles; dates by year instead of month"
+
+# Per signal: "in sample" = the years its paper used; "until publication" = later years up to the year of
+# publication; "after publication" = every later year. Signals need the first of these many months.
+[signals]
+minimum_months = 36
+minimum_signals = 10         # for every pooled number
+clean_tests = ["port sort", "LS port"]   # published returns comparable with a long-short spread
+
+# Costs: effective spreads and turnover of decile portfolios by the same authors, 2020 release, to 2017-12.
+# Later months use the average of the last 60 months. Only for signals whose decile spread moves with the
+# strategy of the paper inside its sample. Renamed signals were matched the same way.
+[costs]
+minimum_correlation = 0.6
+later_months = 60
+renamed = { STreversal = "Mom1m", LRreversal = "Mom36m", ResidualMomentum = "ResidualMomentum11m", MomSeasonShort = "MomSeasAlt1a", Mom12mOffSeason = "MomSeasAlt1n" }
+
+[figure]
+block_years = 5
+
+[[effect]]
+id = "decline_after_publication"
+label = "Fall of the average signal after publication"
+unit = "% of its in-sample return"
+published = 57.9             # 0.337 / 0.582
+published_t = 3.74           # 0.337 / 0.090
+where = "Table II, column 1, over the mean in Table I"
+main = true
+
+[[effect]]
+id = "decline_before_publication"
+label = "Fall between the end of the sample and publication"
+unit = "% of its in-sample return"
+published = 25.8             # 0.150 / 0.582
+published_t = 1.95
+where = "Table II, column 1, over the mean in Table I"
+
+[[effect]]
+id = "decline_from_publication"
+label = "Extra fall that comes with publication"
+unit = "% of its in-sample return"
+published = 32.1             # (0.337 - 0.150) / 0.582
+published_t = 2.26           # from the p-value 0.024 of S = P
+where = "Table II, column 1"
+
+[[effect]]
+id = "decline_with_month_effects"
+label = "Fall after publication, against signals not yet published in the same month"
+unit = "% of its in-sample return"
+published = 53.3             # 0.310 / 0.582
+published_t = 2.54
+where = "Table III, column 4"
+
+[[effect]]
+id = "return_after_publication"
+label = "Average return after publication"
+unit = "% per month"
+published = 0.264
+where = "Table I"
+
+[[effect]]
+id = "short_side_after_publication"
+label = "Part earned on the short side after publication"
+unit = "% per month"
+
+[proof]
+module = "PublicationDecay"
+theorems = ["PublicationDecay.selection_alone_lowers_later_returns", "PublicationDecay.first_fall_bounds_the_bias", "PublicationDecay.extra_fall_is_learned_iff"]
+says = [
+  "If luck is independent of the true effect and only estimates above a bar are published, later data show less on average with no trader involved, exactly when luck decides for some of the signals.",
+  "The fall before publication is at least the average luck of the published signals, exactly when traders and the calendar together did not raise the return in those months.",
+  "The extra fall after publication contains no luck, but it is the work of readers only if the calendar had taken just as much before publication as after it; comparing with signals still inside their samples in the same months removes a calendar that hit both groups alike, but not the luck in the fall since the sample.",
+]
+
+[proof.outcome]
+module = "PublicationDecayOutcome"
+theorems = ["PublicationDecayOutcome.what_is_left_covers_the_cost", "PublicationDecayOutcome.their_cost_is_at_most", "PublicationDecayOutcome.more_is_left_where_dearer_or_less_crowded", "PublicationDecayOutcome.short_side_is_dearer_or_less_crowded"]
+says = [
+  "When equal traders compete for a return that was worth its cost, more of them leave less, down to their cost and never below it.",
+  "If the average return after publication is what such a competition has left, trading one of these signals costs the competitors at most 0.31% a month.",
+  "Of two returns that were worth their cost, the one that keeps a larger part of itself loses a larger part to trading costs or has fewer competitors; with equally many traders the cost alone decides.",
+  "The short side keeps 54% of its in-sample return and the long side 33%: if both are what such a competition has left, and luck inflated both alike, trading takes a larger part of the original return on the short side, or fewer compete there; the gap between the two shares is within its error, so it may be chance.",
+]
+
+[summary]
+note = "The average stock signal earns 59 percent less after publication, as the paper said; more than a quarter of the signals that reproduce are still clearly above zero before costs."
+who_pays = "Mostly holders of overpriced stocks that are hard to sell short: two thirds of what is left comes from the short side."
+kind = "stock signals"
+horizon = "months"
+why = "In the paper the signals earned about four tenths of their in-sample return after publication, and since 2014 they have done so again; the paper puts at most 26 points of the fall down to luck and the rest to investors who read it."
+fades = "the fall itself: 59% less than in the sample"

@@ -1,0 +1,891 @@
+{
+ "slug": "industry-momentum",
+ "sealed": false,
+ "design_sha256": "2decfbd4cb1aa7e859f0eeae48bcb6a57128674916af23b81c2ad4fd147928a7",
+ "engine_sha256": "3a1cc9aa8e1fc46a93394661f2170dc2075b1c37d1305a184655d2f87979c1f3",
+ "openings": [
+  {
+   "inherited": true,
+   "opened": "2026-12-23",
+   "effects": [
+    "industry_momentum"
+   ],
+   "note": "in the old project, under the protocol of commit `875fbf2`"
+  },
+  {
+   "design_commit": "0c856f44a990a0cfd4b6db740c88b08bd7d03ffb",
+   "design_sha256": "2decfbd4cb1aa7e859f0eeae48bcb6a57128674916af23b81c2ad4fd147928a7",
+   "engine_commit": "72256b73ceb352afbaa4b56537003af9782f452c",
+   "engine_sha256": "3a1cc9aa8e1fc46a93394661f2170dc2075b1c37d1305a184655d2f87979c1f3",
+   "opened": "2026-12-25",
+   "moved": []
+  }
+ ],
+ "verdict": {
+  "reproduction": "not reproduced",
+  "after_sample": "nothing to follow",
+  "tradable": "not shown"
+ },
+ "effects": {
+  "industry_momentum": {
+   "windows": {
+    "in_sample": {
+     "from": "1963-07-31",
+     "to": "1995-07-31",
+     "estimate": 0.300704,
+     "std_error": 0.175518,
+     "t": 1.71324,
+     "n": 385,
+     "freedom": 21.0,
+     "interval": [
+      -0.0643045,
+      0.665713
+     ],
+     "clear": false,
+     "net": {
+      "estimate": 0.114773,
+      "std_error": 0.178549,
+      "t": 0.64281,
+      "n": 385,
+      "freedom": 21.0,
+      "interval": [
+       -0.25654,
+       0.486086
+      ],
+      "clear": false
+     },
+     "details": {
+      "turnover": 0.546856,
+      "cost": 0.185931
+     }
+    },
+    "before_sample": {
+     "from": "1927-06-30",
+     "to": "1963-06-30",
+     "estimate": 0.304478,
+     "std_error": 0.200542,
+     "t": 1.51828,
+     "n": 433,
+     "freedom": 22.0,
+     "interval": [
+      -0.111421,
+      0.720376
+     ],
+     "clear": false,
+     "net": {
+      "estimate": 0.114131,
+      "std_error": 0.205398,
+      "t": 0.555658,
+      "n": 433,
+      "freedom": 22.0,
+      "interval": [
+       -0.311838,
+       0.540101
+      ],
+      "clear": false
+     },
+     "details": {
+      "turnover": 0.559843,
+      "cost": 0.190347
+     }
+    },
+    "after_sample": {
+     "from": "1995-08-31",
+     "to": "2026-10-31",
+     "estimate": 0.365203,
+     "std_error": 0.157738,
+     "t": 2.31525,
+     "n": 375,
+     "freedom": 20.0,
+     "interval": [
+      0.0361676,
+      0.694238
+     ],
+     "clear": true,
+     "net": {
+      "estimate": 0.174994,
+      "std_error": 0.158829,
+      "t": 1.10177,
+      "n": 375,
+      "freedom": 20.0,
+      "interval": [
+       -0.156318,
+       0.506305
+      ],
+      "clear": false
+     },
+     "details": {
+      "turnover": 0.55944,
+      "cost": 0.190209
+     }
+    },
+    "until_publication": {
+     "from": "1995-08-31",
+     "to": "1999-08-31",
+     "estimate": 0.575147,
+     "std_error": 0.501011,
+     "t": 1.14797,
+     "n": 49,
+     "freedom": 5.0,
+     "interval": [
+      -0.712743,
+      1.86304
+     ],
+     "clear": false,
+     "net": {
+      "estimate": 0.38906,
+      "std_error": 0.511397,
+      "t": 0.760779,
+      "n": 49,
+      "freedom": 5.0,
+      "interval": [
+       -0.925528,
+       1.70365
+      ],
+      "clear": false
+     },
+     "details": {
+      "turnover": 0.547315,
+      "cost": 0.186087
+     }
+    },
+    "after_publication": {
+     "from": "1999-09-30",
+     "to": "2026-10-31",
+     "estimate": 0.333647,
+     "std_error": 0.182905,
+     "t": 1.82415,
+     "n": 326,
+     "freedom": 18.0,
+     "interval": [
+      -0.0506221,
+      0.717916
+     ],
+     "clear": false,
+     "net": {
+      "estimate": 0.142818,
+      "std_error": 0.183999,
+      "t": 0.776189,
+      "n": 326,
+      "freedom": 18.0,
+      "interval": [
+       -0.243749,
+       0.529385
+      ],
+      "clear": false
+     },
+     "details": {
+      "turnover": 0.561262,
+      "cost": 0.190829
+     }
+    }
+   },
+   "verdict": {
+    "reproduction": "not reproduced",
+    "after_sample": "nothing to follow"
+   },
+   "ours_over_published": 0.699312,
+   "decay": {
+    "kept": 1.21449,
+    "kept_interval": null,
+    "drop": -0.0644988,
+    "drop_t": -0.27332,
+    "drop_p": 0.607006,
+    "half_life_years": "infinite",
+    "half_life_interval": null,
+    "power": 0.442253,
+    "power_of_halving": 0.154276,
+    "detectable": 0.464612
+   },
+   "break": {
+    "date": "2008-07-31",
+    "before": 0.437337,
+    "after": 0.0752727,
+    "statistic": 1.48037,
+    "p": 0.970989,
+    "searched": [
+     "1966-09-30",
+     "2023-09-30"
+    ]
+   }
+  },
+  "winners_side": {
+   "windows": {
+    "in_sample": {
+     "from": "1963-07-31",
+     "to": "1995-07-31",
+     "estimate": 0.233694,
+     "std_error": 0.119562,
+     "t": 1.95458,
+     "n": 385,
+     "freedom": 21.0,
+     "interval": [
+      -0.0149492,
+      0.482337
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    },
+    "before_sample": {
+     "from": "1927-06-30",
+     "to": "1963-06-30",
+     "estimate": 0.120643,
+     "std_error": 0.122307,
+     "t": 0.986392,
+     "n": 433,
+     "freedom": 22.0,
+     "interval": [
+      -0.133007,
+      0.374292
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    },
+    "after_sample": {
+     "from": "1995-08-31",
+     "to": "2026-10-31",
+     "estimate": 0.266501,
+     "std_error": 0.136144,
+     "t": 1.95749,
+     "n": 375,
+     "freedom": 20.0,
+     "interval": [
+      -0.0174908,
+      0.550492
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    },
+    "until_publication": {
+     "from": "1995-08-31",
+     "to": "1999-08-31",
+     "estimate": 0.235374,
+     "std_error": 0.254674,
+     "t": 0.924217,
+     "n": 49,
+     "freedom": 5.0,
+     "interval": [
+      -0.419287,
+      0.890035
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    },
+    "after_publication": {
+     "from": "1999-09-30",
+     "to": "2026-10-31",
+     "estimate": 0.271179,
+     "std_error": 0.160775,
+     "t": 1.6867,
+     "n": 326,
+     "freedom": 18.0,
+     "interval": [
+      -0.0665969,
+      0.608955
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "not reproduced",
+    "after_sample": "nothing to follow"
+   },
+   "ours_over_published": 0.64915,
+   "decay": {
+    "kept": 1.14038,
+    "kept_interval": null,
+    "drop": -0.0328067,
+    "drop_t": -0.181061,
+    "drop_p": 0.571384,
+    "half_life_years": "infinite",
+    "half_life_interval": null,
+    "power": 0.372316,
+    "power_of_halving": 0.156051,
+    "detectable": 0.401008
+   },
+   "break": {
+    "date": "1980-03-31",
+    "before": 0.491092,
+    "after": 0.163735,
+    "statistic": 2.24374,
+    "p": 0.872717,
+    "searched": [
+     "1966-09-30",
+     "2023-09-30"
+    ]
+   }
+  },
+  "losers_side": {
+   "windows": {
+    "in_sample": {
+     "from": "1963-07-31",
+     "to": "1995-07-31",
+     "estimate": 0.0670101,
+     "std_error": 0.107793,
+     "t": 0.621653,
+     "n": 385,
+     "freedom": 21.0,
+     "interval": [
+      -0.157159,
+      0.291179
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    },
+    "before_sample": {
+     "from": "1927-06-30",
+     "to": "1963-06-30",
+     "estimate": 0.183835,
+     "std_error": 0.119489,
+     "t": 1.53851,
+     "n": 433,
+     "freedom": 22.0,
+     "interval": [
+      -0.0639692,
+      0.431639
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    },
+    "after_sample": {
+     "from": "1995-08-31",
+     "to": "2026-10-31",
+     "estimate": 0.0987022,
+     "std_error": 0.145892,
+     "t": 0.676541,
+     "n": 375,
+     "freedom": 20.0,
+     "interval": [
+      -0.205624,
+      0.403028
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    },
+    "until_publication": {
+     "from": "1995-08-31",
+     "to": "1999-08-31",
+     "estimate": 0.339773,
+     "std_error": 0.44946,
+     "t": 0.755958,
+     "n": 49,
+     "freedom": 5.0,
+     "interval": [
+      -0.815601,
+      1.49515
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    },
+    "after_publication": {
+     "from": "1999-09-30",
+     "to": "2026-10-31",
+     "estimate": 0.0624676,
+     "std_error": 0.154862,
+     "t": 0.403376,
+     "n": 326,
+     "freedom": 18.0,
+     "interval": [
+      -0.262885,
+      0.38782
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "reproduced",
+    "after_sample": "nothing to follow"
+   },
+   "ours_over_published": 0.957287,
+   "decay": {
+    "kept": 1.47295,
+    "kept_interval": null,
+    "drop": -0.0316921,
+    "drop_t": -0.174714,
+    "drop_p": 0.568874,
+    "half_life_years": "infinite",
+    "half_life_interval": null,
+    "power": 0.0639747,
+    "power_of_halving": 0.0716685,
+    "detectable": 0.429722
+   },
+   "break": {
+    "date": "2002-10-31",
+    "before": 0.16611,
+    "after": -0.0533756,
+    "statistic": 1.51243,
+    "p": 0.968372,
+    "searched": [
+     "1966-09-30",
+     "2023-09-30"
+    ]
+   }
+  },
+  "one_month": {
+   "windows": {
+    "in_sample": {
+     "from": "1963-07-31",
+     "to": "1995-07-31",
+     "estimate": 1.093,
+     "std_error": 0.19121,
+     "t": 5.71622,
+     "n": 385,
+     "freedom": 21.0,
+     "interval": [
+      0.695354,
+      1.49064
+     ],
+     "clear": true,
+     "net": {
+      "estimate": 0.050813,
+      "std_error": 0.20204,
+      "t": 0.2515,
+      "n": 385,
+      "freedom": 21.0,
+      "interval": [
+       -0.369352,
+       0.470978
+      ],
+      "clear": false
+     },
+     "details": {
+      "turnover": 3.06524,
+      "cost": 1.04218
+     }
+    },
+    "before_sample": {
+     "from": "1926-08-31",
+     "to": "1963-06-30",
+     "estimate": 0.772784,
+     "std_error": 0.291106,
+     "t": 2.65465,
+     "n": 443,
+     "freedom": 23.0,
+     "interval": [
+      0.170585,
+      1.37498
+     ],
+     "clear": true,
+     "net": {
+      "estimate": -0.288309,
+      "std_error": 0.303833,
+      "t": -0.948906,
+      "n": 443,
+      "freedom": 23.0,
+      "interval": [
+       -0.916836,
+       0.340218
+      ],
+      "clear": false
+     },
+     "details": {
+      "turnover": 3.12086,
+      "cost": 1.06109
+     }
+    },
+    "after_sample": {
+     "from": "1995-08-31",
+     "to": "2026-10-31",
+     "estimate": 0.366009,
+     "std_error": 0.181656,
+     "t": 2.01485,
+     "n": 375,
+     "freedom": 20.0,
+     "interval": [
+      -0.0129183,
+      0.744936
+     ],
+     "clear": false,
+     "net": {
+      "estimate": -0.726401,
+      "std_error": 0.19055,
+      "t": -3.81213,
+      "n": 375,
+      "freedom": 20.0,
+      "interval": [
+       -1.12388,
+       -0.328921
+      ],
+      "clear": true
+     },
+     "details": {
+      "turnover": 3.21297,
+      "cost": 1.09241
+     }
+    },
+    "until_publication": {
+     "from": "1995-08-31",
+     "to": "1999-08-31",
+     "estimate": 0.521837,
+     "std_error": 0.494852,
+     "t": 1.05453,
+     "n": 49,
+     "freedom": 5.0,
+     "interval": [
+      -0.75022,
+      1.79389
+     ],
+     "clear": false,
+     "net": {
+      "estimate": -0.580164,
+      "std_error": 0.524997,
+      "t": -1.10508,
+      "n": 49,
+      "freedom": 5.0,
+      "interval": [
+       -1.92971,
+       0.769384
+      ],
+      "clear": false
+     },
+     "details": {
+      "turnover": 3.24118,
+      "cost": 1.102
+     }
+    },
+    "after_publication": {
+     "from": "1999-09-30",
+     "to": "2026-10-31",
+     "estimate": 0.342587,
+     "std_error": 0.189036,
+     "t": 1.81229,
+     "n": 326,
+     "freedom": 18.0,
+     "interval": [
+      -0.0545626,
+      0.739736
+     ],
+     "clear": false,
+     "net": {
+      "estimate": -0.748381,
+      "std_error": 0.198004,
+      "t": -3.77963,
+      "n": 326,
+      "freedom": 18.0,
+      "interval": [
+       -1.16437,
+       -0.332391
+      ],
+      "clear": true
+     },
+     "details": {
+      "turnover": 3.20873,
+      "cost": 1.09097
+     }
+    }
+   },
+   "verdict": {
+    "reproduction": "reproduced",
+    "after_sample": "inconclusive"
+   },
+   "ours_over_published": 1.04095,
+   "decay": {
+    "kept": 0.334868,
+    "kept_interval": [
+     -0.0074992,
+     0.777187
+    ],
+    "drop": 0.726987,
+    "drop_t": 2.75643,
+    "drop_p": 0.00434218,
+    "half_life_years": 7.72029,
+    "half_life_interval": [
+     0.0,
+     41.0814
+    ],
+    "power": 0.999911,
+    "power_of_halving": 0.652778,
+    "detectable": 0.535061
+   },
+   "break": {
+    "date": "1986-10-31",
+    "before": 1.29746,
+    "after": 0.407623,
+    "statistic": 9.37634,
+    "p": 0.0586917,
+    "searched": [
+     "1966-09-30",
+     "2023-09-30"
+    ]
+   }
+  },
+  "explained": {
+   "windows": {
+    "in_sample": {
+     "from": "1963-07-31",
+     "to": "1995-07-31",
+     "estimate": 0.290506,
+     "std_error": 0.174308,
+     "t": 1.66663,
+     "n": 385,
+     "freedom": 21.0,
+     "interval": [
+      -0.0719866,
+      0.652999
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    },
+    "before_sample": {
+     "from": "1927-06-30",
+     "to": "1963-06-30",
+     "estimate": 0.401894,
+     "std_error": 0.240913,
+     "t": 1.66821,
+     "n": 433,
+     "freedom": 22.0,
+     "interval": [
+      -0.0977292,
+      0.901518
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    },
+    "after_sample": {
+     "from": "1995-08-31",
+     "to": "2025-12-31",
+     "estimate": 0.392936,
+     "std_error": 0.170585,
+     "t": 2.30346,
+     "n": 365,
+     "freedom": 20.0,
+     "interval": [
+      0.0371012,
+      0.74877
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    },
+    "until_publication": {
+     "from": "1995-08-31",
+     "to": "1999-08-31",
+     "estimate": 0.408178,
+     "std_error": 0.382272,
+     "t": 1.06777,
+     "n": 49,
+     "freedom": 5.0,
+     "interval": [
+      -0.574484,
+      1.39084
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    },
+    "after_publication": {
+     "from": "1999-09-30",
+     "to": "2025-12-31",
+     "estimate": 0.375172,
+     "std_error": 0.208669,
+     "t": 1.79793,
+     "n": 316,
+     "freedom": 18.0,
+     "interval": [
+      -0.0632248,
+      0.813568
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "partly",
+    "after_sample": "nothing to follow"
+   },
+   "ours_over_published": 0.968354,
+   "decay": {
+    "kept": 1.35259,
+    "kept_interval": null,
+    "drop": -0.102429,
+    "drop_t": -0.419981,
+    "drop_p": 0.661654,
+    "half_life_years": "infinite",
+    "half_life_interval": null,
+    "power": 0.367463,
+    "power_of_halving": 0.144783,
+    "detectable": 0.502453
+   },
+   "break": null
+  },
+  "beyond_stocks": {
+   "windows": {
+    "in_sample": {
+     "from": "1963-07-31",
+     "to": "1995-07-31",
+     "estimate": -0.389105,
+     "std_error": 0.120402,
+     "t": -3.23171,
+     "n": 385,
+     "freedom": 21.0,
+     "interval": [
+      -0.639495,
+      -0.138715
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    },
+    "before_sample": {
+     "from": "1927-06-30",
+     "to": "1963-06-30",
+     "estimate": -0.14533,
+     "std_error": 0.130134,
+     "t": -1.11677,
+     "n": 433,
+     "freedom": 22.0,
+     "interval": [
+      -0.415212,
+      0.124551
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    },
+    "after_sample": {
+     "from": "1995-08-31",
+     "to": "2026-10-31",
+     "estimate": 0.0207796,
+     "std_error": 0.170927,
+     "t": 0.12157,
+     "n": 375,
+     "freedom": 20.0,
+     "interval": [
+      -0.335768,
+      0.377327
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    },
+    "until_publication": {
+     "from": "1995-08-31",
+     "to": "1999-08-31",
+     "estimate": -0.198453,
+     "std_error": 0.55571,
+     "t": -0.357116,
+     "n": 49,
+     "freedom": 5.0,
+     "interval": [
+      -1.62695,
+      1.23004
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    },
+    "after_publication": {
+     "from": "1999-09-30",
+     "to": "2026-10-31",
+     "estimate": 0.0389381,
+     "std_error": 0.18015,
+     "t": 0.216143,
+     "n": 326,
+     "freedom": 18.0,
+     "interval": [
+      -0.339542,
+      0.417418
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "not reproduced",
+    "after_sample": "nothing to follow"
+   },
+   "ours_over_published": -1.94553,
+   "decay": {
+    "kept": null,
+    "kept_interval": null,
+    "drop": -0.409885,
+    "drop_t": -1.96046,
+    "drop_p": 0.971171,
+    "half_life_years": null,
+    "half_life_interval": null,
+    "power": null,
+    "power_of_halving": null,
+    "detectable": 0.50346
+   },
+   "break": null
+  }
+ },
+ "sources": [
+  {
+   "url": "https://huggingface.co/datasets/OpenSourceAP/CrossSection/resolve/Data-Release-2026.10/Portfolios/Full%20Sets%20Alt/PredictorAltPorts_HoldPer_6.parquet",
+   "sha256": "c58d86a24e204929881d57b8b44024f19b10ca620b16e63f4d71bdf499714443",
+   "bytes": 18906511,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://huggingface.co/datasets/OpenSourceAP/CrossSection/resolve/Data-Release-2026.10/Portfolios/Full%20Sets%20Alt/PredictorAltPorts_QuintilesEW.parquet",
+   "sha256": "23c6ef46efc8458491f250ae5c437426cee3ac5f6cc4645601c25b8ae6c263d8",
+   "bytes": 13717986,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://huggingface.co/datasets/OpenSourceAP/CrossSection/resolve/Data-Release-2026.10/Portfolios/Full%20Sets%20Alt/PredictorAltPorts_QuintilesVW.parquet",
+   "sha256": "1c3f424e8b5839226d88b856daed888567f7e5d760a47fc4849ebc65ecd04c93",
+   "bytes": 13896457,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/10_Industry_Portfolios_CSV.zip",
+   "sha256": "33f09b685ca024356d8240c4e9c7be3d4c445687a275714b9b94d64aefbb1ad1",
+   "bytes": 119077,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/12_Industry_Portfolios_CSV.zip",
+   "sha256": "3b8d703f4835e549c044dc94e404d1270fcfb712a6cbffef95bd5ae3ca2e2e7c",
+   "bytes": 139331,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/17_Industry_Portfolios_CSV.zip",
+   "sha256": "59d3017bea9998db136b88f15c9dde46176fb6754d0b5c7955d6496b948ad222",
+   "bytes": 187655,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/30_Industry_Portfolios_CSV.zip",
+   "sha256": "8a31da81e7c9b2857a7ab3c2c73a1b75fdea094793e56eecaa45ec3cdfa1b0cd",
+   "bytes": 314686,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/49_Industry_Portfolios_CSV.zip",
+   "sha256": "13935b0f6e099f8c37561e111a9c4c4e8658b9be53e52db540f96ff3c8c1522e",
+   "bytes": 490180,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Momentum_Factor_CSV.zip",
+   "sha256": "ea83a1f0152077a624330ebe273e38b7e2c817c51950acf5365fd299b25ac60b",
+   "bytes": 5612,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_CSV.zip",
+   "sha256": "f1a8f8fbe751f733e5d4382744cbf0732160a288f10af8aba400867d8fa029ba",
+   "bytes": 13094,
+   "retrieved": "2026-12-24"
+  }
+ ]
+}

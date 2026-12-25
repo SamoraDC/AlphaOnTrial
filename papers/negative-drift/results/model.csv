@@ -1,0 +1,8 @@
+Average,Paper,Development: wide steps,Development: narrow steps,Later days: wide steps,Later days: narrow steps
+"Price against the order, chance per second",0.0173,0.0461378,0.0834032,0.116663,0.182862
+Fill in a second without such a move (R),0.018,0.0120731,0.0327397,0.0334415,0.0798812
+"Fill in a second with such a move, %",99,95.2271,99.6187,74.7226,93.2488
+"Loss from the formula, price steps",0.48,0.757772,0.721778,0.811966,0.705779
+… with moves of their average size,,0.985429,7.86771,1.16848,17.4794
+"Loss seen in the seconds with a fill, price steps",0.45,0.958177,6.60468,1.2937,14.8635
+"Loss in the second from the last book before the fill, price steps",0.42,1.02755,9.04817,1.41553,21.0161

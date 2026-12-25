@@ -1,0 +1,7 @@
+Days,Client,Trades per year,Price bp,Funding bp,Interest bp,Cost bp,Net bp per trade,Net % per year
+in sample,"maker, fees of the paper, every order filled",296.787,32.2784,26.2938,-0.666173,16.347,41.5591,24.6684
+in sample,"at the market, best public client",793.537,12.0735,53.7165,-0.814196,18.7263,46.2496,12.2336
+in sample,"at the market, regular client",217.107,27.7438,126.731,-0.162319,34.8479,119.465,8.64555
+later,"maker, fees of the paper, every order filled",16.8913,30.2706,56.0946,-14.9825,17.2702,54.1125,1.82806
+later,"at the market, best public client",49.9396,11.8152,103.139,-20.039,25.6975,69.218,1.15224
+later,"at the market, regular client",2.93763,33.2763,320.332,-55.6285,62.0285,235.952,0.231046

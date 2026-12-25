@@ -1,0 +1,102 @@
+[paper]
+title = "Are Seasonal Anomalies Real? A Ninety-Year Perspective"
+short = "Turn of the month"
+authors = ["Josef Lakonishok", "Seymour Smidt"]
+year = 1988
+journal = "The Review of Financial Studies"
+journal_short = "RFS"
+reference = "1(4), 403-425"
+doi = "10.1093/rfs/1.4.403"
+published = "1988-10"
+topic = "Market timing and calendar"
+
+[windows]
+in_sample = ["1897-01", "1986-06"]
+
+[data]
+sources = [
+  "MeasuringWorth: daily closing value of the Dow Jones Industrial Average, from 1885-02-16",
+  "Kenneth French data library: daily US market with dividends and bill rate, daily portfolios by company size, from 1926-07",
+]
+fidelity = "similar"
+note = "The same index, from the tables of its publisher; the article prints 1,052 months, we have all 1,070 in which the exchange opened"
+
+[rule]
+days = 4             # the last trading day of a month and the first three of the next
+pressure = [9, 5]    # from the ninth to the fifth trading day before the end of the month, a group of days in the paper's table
+
+# The paper takes off no costs. This is the cost of the test in the old project: 0.05% of the money moved, each way. The CME Group,
+# in The Hedge Fund Journal of April 2015, counts 0.065% for a round trip of 100 million dollars in the largest S&P 500 fund and 0.03% in the future
+# (https://thehedgefundjournal.com/the-big-picture-d1/), so 0.10% is on the safe side today. For most of the sample it is far too
+# low: nobody could buy the whole index in one cheap trade.
+[costs]
+pct_round_trip = 0.10
+
+[figure]
+block_years = 10
+
+[[effect]]
+id = "turn_excess"
+label = "The four days minus four average days, Dow"
+unit = "% per month"
+published = 0.412
+where = "pp. 418-419, as quoted by Pham (2005): 0.473 for the four days less 0.0612 for an average period of four days"
+main = true
+
+[[effect]]
+id = "rest_loses"
+label = "Loss on all other days of the month, Dow"
+unit = "% per month"
+published = 0.124
+where = "pp. 418-419, as quoted by Ramsundhar (2008): 0.473 for the four days less 0.349 for the whole month"
+
+[[effect]]
+id = "week_before"
+label = "Loss on the ninth to the fifth trading day before the end of the month, Dow"
+unit = "% per month"
+published = 0.16
+where = "pp. 418-419, as quoted by Pham (2005): five days with an average of -0.032"
+
+[[effect]]
+id = "outside_january"
+label = "The four days minus four average days, without the turn of the year, Dow"
+unit = "% per month"
+
+[[effect]]
+id = "whole_market"
+label = "The four days minus four average days, whole market with dividends"
+unit = "% per month"
+tradable = true
+
+[[effect]]
+id = "smallest_companies"
+label = "The four days minus four average days, smallest tenth of companies"
+unit = "% per month"
+
+[proof]
+module = "TurnOfTheMonth"
+theorems = ["TurnOfTheMonth.Search.chosen_rule_disappoints", "TurnOfTheMonth.PaymentCycle.rest_loses_iff", "TurnOfTheMonth.PaymentCycle.payers_lose"]
+says = [
+  "If the true average of every rule stays the same and the new data do not depend on the old, the rule that was best in the data that were searched earns, on average, no more in new data than it showed there, and less if no rule was sure to win.",
+  "The rest of the month loses exactly when payments push the price up around its turn by more than value rises on all other days.",
+  "People who must sell before a date and buy back after it never gain from their timing, and lose whenever their trades move the price.",
+]
+
+[proof.outcome]
+module = "TurnOfTheMonthOutcome"
+theorems = ["TurnOfTheMonthOutcome.rule_wins_iff", "TurnOfTheMonthOutcome.other_days_worth_holding_iff", "TurnOfTheMonthOutcome.rest_gains_what_the_window_loses", "TurnOfTheMonthOutcome.what_moved", "TurnOfTheMonthOutcome.excess_is_pressure", "TurnOfTheMonthOutcome.the_other_days_pay_again"]
+says = [
+  "If the market earns more than bills on average, then for any distribution of returns and any choice of days, a rule that holds the market only on some days has a higher Sharpe ratio after costs than holding always exactly when it keeps a larger share of the premium than of the swings.",
+  "If a rule that holds the market only on some days earns more than bills on average, some money in the market on the other days raises its Sharpe ratio exactly when these days earn more than a hurdle set by their covariance with the chosen days, that is, by how closely the two move together. If the two are unrelated, it is enough that the other days earn anything.",
+  "If trades for payment dates move to other days of the month, the other days gain exactly what the chosen days lose; whatever they gain beyond that is matched by a higher rise of the market's value over the month.",
+  "The other days get back in full the pressure that leaves the chosen days, whether it moved or only became smaller. This pressure is what the chosen days lost plus the extra rise of the market's value on them, so in a market that rises faster than before the loss alone shows too little of the move.",
+  "If value rises by the same amount on every day of the month, the gain of the chosen days minus that of the same number of average days is exactly the pressure of the payment trades on them.",
+  "With the measured averages and volatilities taken as true, the rule kept more of the premium than of the swings in the sample and, after costs, no longer does; the other days were not worth holding then and are now; what the four days lost is a little more than a third of what the others gained, and the pressure that left them, if value rises evenly over the month, a little less than half.",
+]
+
+[summary]
+note = "The last trading day of a month and the first three of the next beat four average days of the Dow by 0.41% a month until 1986 and by 0.19% since; the rest of the month, which brought almost nothing before, now brings more than half of the gain."
+who_pays = "Probably funds that must sell before the month ends to have cash for pensions and dividends, and through them their clients. This is evidence from another study, and disputed."
+kind = "market timing"
+horizon = "4 days a month"
+why = "The four days are now less far ahead of the others, because they earn less and the rest of the month earns more, above all the three days just before them; so a rule that leaves the market for the other days gives up half of the premium to avoid half of the swings."

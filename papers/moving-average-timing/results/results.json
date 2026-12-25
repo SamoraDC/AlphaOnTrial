@@ -1,0 +1,674 @@
+{
+ "slug": "moving-average-timing",
+ "sealed": false,
+ "design_sha256": "c8cd6e7eae198f9117fddcc42c0e4b6937db0a284b9d5f7023d7ce946f7bfb4a",
+ "engine_sha256": "3a1cc9aa8e1fc46a93394661f2170dc2075b1c37d1305a184655d2f87979c1f3",
+ "openings": [
+  {
+   "inherited": true,
+   "opened": "2026-12-23",
+   "effects": [
+    "sharpe_gain",
+    "five_classes_sharpe"
+   ],
+   "note": "in the old project, under the protocol of commit `875fbf2`: the first with the US market of Kenneth French, the second with five index funds"
+  },
+  {
+   "design_commit": "9aa16efe0f7d86d1479c354ec616e60524c9bba7",
+   "design_sha256": "c8cd6e7eae198f9117fddcc42c0e4b6937db0a284b9d5f7023d7ce946f7bfb4a",
+   "engine_commit": "72256b73ceb352afbaa4b56537003af9782f452c",
+   "engine_sha256": "3a1cc9aa8e1fc46a93394661f2170dc2075b1c37d1305a184655d2f87979c1f3",
+   "opened": "2026-12-25",
+   "moved": []
+  }
+ ],
+ "verdict": {
+  "reproduction": "partly",
+  "after_sample": "nothing to follow",
+  "tradable": "not shown"
+ },
+ "effects": {
+  "sharpe_gain": {
+   "windows": {
+    "in_sample": {
+     "from": "1900-01-31",
+     "to": "2005-12-31",
+     "estimate": 0.180384,
+     "std_error": 0.099482,
+     "t": 1.81323,
+     "n": 1272,
+     "freedom": 46.0,
+     "interval": [
+      -0.0198629,
+      0.380631
+     ],
+     "clear": false,
+     "net": {
+      "estimate": 0.174861,
+      "std_error": 0.0995542,
+      "t": 1.75644,
+      "n": 1272,
+      "freedom": 46.0,
+      "interval": [
+       -0.0255308,
+       0.375254
+      ],
+      "clear": false
+     },
+     "details": {
+      "hold": 0.404438,
+      "rule": 0.584822,
+      "break_even_cost_pct": 1.60134,
+      "round_trips_per_year": 0.660377
+     }
+    },
+    "before_sample": {
+     "from": "1871-12-31",
+     "to": "1899-12-31",
+     "estimate": 0.241387,
+     "std_error": 0.117636,
+     "t": 2.05198,
+     "n": 337,
+     "freedom": 19.0,
+     "interval": [
+      -0.00482875,
+      0.487603
+     ],
+     "clear": false,
+     "net": {
+      "estimate": 0.232974,
+      "std_error": 0.117736,
+      "t": 1.97878,
+      "n": 337,
+      "freedom": 19.0,
+      "interval": [
+       -0.0134511,
+       0.479399
+      ],
+      "clear": false
+     },
+     "details": {
+      "hold": 0.226213,
+      "rule": 0.467601,
+      "break_even_cost_pct": 1.40202,
+      "round_trips_per_year": 0.676558
+     }
+    },
+    "after_sample": {
+     "from": "2006-01-31",
+     "to": "2025-12-31",
+     "estimate": 0.0572325,
+     "std_error": 0.261104,
+     "t": 0.219195,
+     "n": 240,
+     "freedom": 15.0,
+     "interval": [
+      -0.499296,
+      0.613762
+     ],
+     "clear": false,
+     "net": {
+      "estimate": 0.0498279,
+      "std_error": 0.262074,
+      "t": 0.190129,
+      "n": 240,
+      "freedom": 15.0,
+      "interval": [
+       -0.508771,
+       0.608426
+      ],
+      "clear": false
+     },
+     "details": {
+      "hold": 0.672555,
+      "rule": 0.729788,
+      "break_even_cost_pct": 0.384319,
+      "round_trips_per_year": 0.75
+     }
+    },
+    "until_publication": {
+     "from": "2006-01-31",
+     "to": "2007-01-31",
+     "estimate": 0.0,
+     "std_error": 1.08645e-17,
+     "t": 0.0,
+     "n": 13,
+     "freedom": 2.0,
+     "interval": [
+      -4.6746e-17,
+      4.6746e-17
+     ],
+     "clear": false,
+     "net": {
+      "estimate": 0.0,
+      "std_error": 1.08645e-17,
+      "t": 0.0,
+      "n": 13,
+      "freedom": 2.0,
+      "interval": [
+       -4.6746e-17,
+       4.6746e-17
+      ],
+      "clear": false
+     },
+     "details": {
+      "hold": 1.91081,
+      "rule": 1.91081,
+      "break_even_cost_pct": -20.0,
+      "round_trips_per_year": 0.0
+     }
+    },
+    "after_publication": {
+     "from": "2007-02-28",
+     "to": "2025-12-31",
+     "estimate": 0.0454259,
+     "std_error": 0.272183,
+     "t": 0.166895,
+     "n": 227,
+     "freedom": 14.0,
+     "interval": [
+      -0.538349,
+      0.629201
+     ],
+     "clear": false,
+     "net": {
+      "estimate": 0.0377893,
+      "std_error": 0.273126,
+      "t": 0.138358,
+      "n": 227,
+      "freedom": 14.0,
+      "interval": [
+       -0.548009,
+       0.623587
+      ],
+      "clear": false
+     },
+     "details": {
+      "hold": 0.655423,
+      "rule": 0.700848,
+      "break_even_cost_pct": 0.296295,
+      "round_trips_per_year": 0.792952
+     }
+    }
+   },
+   "verdict": {
+    "reproduction": "partly",
+    "after_sample": "nothing to follow"
+   },
+   "ours_over_published": 1.28846,
+   "decay": {
+    "kept": 0.317282,
+    "kept_interval": null,
+    "drop": 0.123152,
+    "drop_t": 0.440751,
+    "drop_p": 0.332116,
+    "half_life_years": 4.62977,
+    "half_life_interval": null,
+    "power": 0.094714,
+    "power_of_halving": 0.09125,
+    "detectable": 0.782753
+   },
+   "break": null
+  },
+  "calmer_than_chance": {
+   "windows": {
+    "in_sample": {
+     "from": "1900-01-31",
+     "to": "2005-12-31",
+     "estimate": 16.0383,
+     "std_error": 6.04792,
+     "t": 2.1393,
+     "n": 1272,
+     "freedom": 46.0,
+     "interval": [
+      3.8645,
+      28.2122
+     ],
+     "clear": true,
+     "net": null,
+     "details": {
+      "time_invested_pct": 69.6541,
+      "volatility_cut_pct": 32.4068,
+      "volatility_in": 14.3781,
+      "volatility_out": 23.9295,
+      "mean_in": 0.844716,
+      "mean_out": 0.0448204
+     }
+    },
+    "before_sample": {
+     "from": "1871-12-31",
+     "to": "1899-12-31",
+     "estimate": 10.5355,
+     "std_error": 4.44686,
+     "t": 1.67208,
+     "n": 337,
+     "freedom": 19.0,
+     "interval": [
+      1.22814,
+      19.8429
+     ],
+     "clear": false,
+     "net": null,
+     "details": {
+      "time_invested_pct": 70.0297,
+      "volatility_cut_pct": 26.7982,
+      "volatility_in": 9.4667,
+      "volatility_out": 13.4234,
+      "mean_in": 0.442262,
+      "mean_out": -0.35045
+     }
+    },
+    "after_sample": {
+     "from": "2006-01-31",
+     "to": "2025-12-31",
+     "estimate": 19.2722,
+     "std_error": 5.09832,
+     "t": 3.17206,
+     "n": 240,
+     "freedom": 15.0,
+     "interval": [
+      8.40535,
+      30.139
+     ],
+     "clear": true,
+     "net": null,
+     "details": {
+      "time_invested_pct": 80.0,
+      "volatility_cut_pct": 29.4915,
+      "volatility_in": 11.8133,
+      "volatility_out": 24.2108,
+      "mean_in": 0.807326,
+      "mean_out": 0.991538
+     }
+    },
+    "after_publication": {
+     "from": "2007-02-28",
+     "to": "2025-12-31",
+     "estimate": 18.8707,
+     "std_error": 4.91272,
+     "t": 3.21017,
+     "n": 227,
+     "freedom": 14.0,
+     "interval": [
+      8.33395,
+      29.4074
+     ],
+     "clear": true,
+     "net": null,
+     "details": {
+      "time_invested_pct": 78.8546,
+      "volatility_cut_pct": 29.7336,
+      "volatility_in": 12.1564,
+      "volatility_out": 24.2108,
+      "mean_in": 0.803496,
+      "mean_out": 0.991538
+     }
+    }
+   },
+   "verdict": {
+    "after_sample": "still positive"
+   },
+   "decay": {
+    "kept": 1.24994,
+    "kept_interval": [
+     0.383765,
+     19.5401
+    ],
+    "drop": -3.23383,
+    "drop_t": -0.408821,
+    "drop_p": 0.657838,
+    "half_life_years": "infinite",
+    "half_life_interval": [
+     5.87424,
+     "infinite"
+    ],
+    "power": 0.660253,
+    "power_of_halving": 0.201163,
+    "detectable": 15.2841
+   },
+   "break": null
+  },
+  "loss_avoided": {
+   "windows": {
+    "in_sample": {
+     "from": "1900-01-31",
+     "to": "2004-09-30",
+     "estimate": -0.0448204,
+     "std_error": 0.316238,
+     "t": -0.14173,
+     "n": 386,
+     "freedom": 21.0,
+     "interval": [
+      -0.702473,
+      0.612832
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    },
+    "before_sample": {
+     "from": "1873-10-31",
+     "to": "1898-05-31",
+     "estimate": 0.35045,
+     "std_error": 0.393963,
+     "t": 0.88955,
+     "n": 101,
+     "freedom": 8.0,
+     "interval": [
+      -0.558031,
+      1.25893
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    },
+    "after_sample": {
+     "from": "2008-01-31",
+     "to": "2025-05-31",
+     "estimate": -0.991538,
+     "std_error": 1.34434,
+     "t": -0.737565,
+     "n": 48,
+     "freedom": 5.0,
+     "interval": [
+      -4.44727,
+      2.4642
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    },
+    "after_publication": {
+     "from": "2008-01-31",
+     "to": "2025-05-31",
+     "estimate": -0.991538,
+     "std_error": 1.34434,
+     "t": -0.737565,
+     "n": 48,
+     "freedom": 5.0,
+     "interval": [
+      -4.44727,
+      2.4642
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "after_sample": "nothing to follow"
+   },
+   "decay": {
+    "kept": null,
+    "kept_interval": null,
+    "drop": 0.946717,
+    "drop_t": 0.685513,
+    "drop_p": 0.260268,
+    "half_life_years": null,
+    "half_life_interval": null,
+    "power": null,
+    "power_of_halving": null,
+    "detectable": 4.72388
+   },
+   "break": {
+    "date": "1932-06-30",
+    "before": 1.42792,
+    "after": -0.924697,
+    "statistic": 9.84437,
+    "p": 0.0373248,
+    "searched": [
+     "1910-10-31",
+     "2008-05-31"
+    ]
+   }
+  },
+  "five_classes_calmer": {
+   "windows": {
+    "in_sample": {
+     "from": "1975-11-30",
+     "to": "2005-12-31",
+     "estimate": 3.29978,
+     "std_error": 1.04727,
+     "t": 3.15086,
+     "n": 362,
+     "freedom": 20.0,
+     "interval": [
+      1.11522,
+      5.48434
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    },
+    "after_sample": {
+     "from": "2006-01-31",
+     "to": "2025-05-31",
+     "estimate": 14.5343,
+     "std_error": 4.5491,
+     "t": 3.19498,
+     "n": 233,
+     "freedom": 15.0,
+     "interval": [
+      4.83812,
+      24.2305
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    },
+    "after_publication": {
+     "from": "2007-02-28",
+     "to": "2025-05-31",
+     "estimate": 14.4719,
+     "std_error": 4.37209,
+     "t": 3.31006,
+     "n": 220,
+     "freedom": 14.0,
+     "interval": [
+      5.09466,
+      23.849
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "after_sample": "holds"
+   },
+   "decay": {
+    "kept": 4.40462,
+    "kept_interval": [
+     1.45191,
+     13.6229
+    ],
+    "drop": -11.2345,
+    "drop_t": -2.40666,
+    "drop_p": 0.985972,
+    "half_life_years": "infinite",
+    "half_life_interval": [
+     "infinite",
+     "infinite"
+    ],
+    "power": 0.100282,
+    "power_of_halving": 0.0958432,
+    "detectable": 13.6376
+   },
+   "break": null
+  },
+  "five_classes_sharpe": {
+   "windows": {
+    "in_sample": {
+     "from": "1975-11-30",
+     "to": "2005-12-31",
+     "estimate": 0.1373,
+     "std_error": 0.103108,
+     "t": 1.33161,
+     "n": 362,
+     "freedom": 20.0,
+     "interval": [
+      -0.0777794,
+      0.35238
+     ],
+     "clear": false,
+     "net": {
+      "estimate": 0.127468,
+      "std_error": 0.102852,
+      "t": 1.23934,
+      "n": 362,
+      "freedom": 20.0,
+      "interval": [
+       -0.0870769,
+       0.342013
+      ],
+      "clear": false
+     },
+     "details": {
+      "hold": 0.692491,
+      "rule": 0.829791
+     }
+    },
+    "after_sample": {
+     "from": "2006-01-31",
+     "to": "2025-05-31",
+     "estimate": 0.242619,
+     "std_error": 0.199828,
+     "t": 1.21414,
+     "n": 233,
+     "freedom": 15.0,
+     "interval": [
+      -0.183305,
+      0.668542
+     ],
+     "clear": false,
+     "net": {
+      "estimate": 0.228106,
+      "std_error": 0.200416,
+      "t": 1.13816,
+      "n": 233,
+      "freedom": 15.0,
+      "interval": [
+       -0.19907,
+       0.655283
+      ],
+      "clear": false
+     },
+     "details": {
+      "hold": 0.439164,
+      "rule": 0.681783
+     }
+    },
+    "until_publication": {
+     "from": "2006-01-31",
+     "to": "2007-01-31",
+     "estimate": 0.073301,
+     "std_error": 0.099472,
+     "t": 0.736901,
+     "n": 13,
+     "freedom": 2.0,
+     "interval": [
+      -0.354693,
+      0.501295
+     ],
+     "clear": false,
+     "net": {
+      "estimate": 0.0682933,
+      "std_error": 0.09761,
+      "t": 0.699655,
+      "n": 13,
+      "freedom": 2.0,
+      "interval": [
+       -0.351689,
+       0.488275
+      ],
+      "clear": false
+     },
+     "details": {
+      "hold": 2.10405,
+      "rule": 2.17736
+     }
+    },
+    "after_publication": {
+     "from": "2007-02-28",
+     "to": "2025-05-31",
+     "estimate": 0.211033,
+     "std_error": 0.199796,
+     "t": 1.05624,
+     "n": 220,
+     "freedom": 14.0,
+     "interval": [
+      -0.217486,
+      0.639552
+     ],
+     "clear": false,
+     "net": {
+      "estimate": 0.196173,
+      "std_error": 0.200393,
+      "t": 0.978941,
+      "n": 220,
+      "freedom": 14.0,
+      "interval": [
+       -0.233628,
+       0.625975
+      ],
+      "clear": false
+     },
+     "details": {
+      "hold": 0.393957,
+      "rule": 0.60499
+     }
+    }
+   },
+   "verdict": {
+    "reproduction": "not reproduced",
+    "after_sample": "nothing to follow"
+   },
+   "ours_over_published": 0.305111,
+   "decay": {
+    "kept": 1.76707,
+    "kept_interval": null,
+    "drop": -0.105319,
+    "drop_t": -0.468372,
+    "drop_p": 0.678021,
+    "half_life_years": "infinite",
+    "half_life_interval": null,
+    "power": 0.0941212,
+    "power_of_halving": 0.0887491,
+    "detectable": 0.599058
+   },
+   "break": null
+  }
+ },
+ "sources": [
+  {
+   "url": "https://docs.google.com/spreadsheets/d/1qwpl2R_DNujpU5YUkk8lacP1tTeMb9iJ/export?format=xlsx",
+   "sha256": "8d210b779442a5a9206702060aac67c1de4283186c0f167ebdb4488d149be872",
+   "bytes": 485064,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_International_Indices.zip",
+   "sha256": "6292f7eadfbd7f7dbe9a3fd08d4181f59509973ee4a222040c34b0e4223a687b",
+   "bytes": 407914,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://www.aqr.com/-/media/AQR/Documents/Insights/Data-Sets/Commodities-for-the-Long-Run-Index-Level-Data-Monthly.xlsx",
+   "sha256": "eeb89c65fa7dca2bfbbebb7af2cbecade7b470d6a4da52883e9413a162b5fe75",
+   "bytes": 454950,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://www.federalreserve.gov/data/yield-curve-tables/feds200628.csv",
+   "sha256": "0f99ff4155d398351baed2413037ef511bd54991757fe27657d446f39d7d3614",
+   "bytes": 16694173,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://www.reit.com/sites/default/files/returns/MonthlyHistoricalReturns.xls",
+   "sha256": "f46b31d6dd8237da83aa67d6c04c3e7b97c520194dfd0c63d6890d3c13e61c02",
+   "bytes": 540160,
+   "retrieved": "2026-12-24"
+  }
+ ]
+}

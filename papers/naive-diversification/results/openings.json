@@ -1,0 +1,121 @@
+[
+ {
+  "inherited": true,
+  "opened": "2026-12-24",
+  "effects": [
+   "equal_minus_mean_variance",
+   "equal_minus_all_models"
+  ],
+  "note": "for one of its four data sets, the ten industries, in a quick calculation of the search that proposed the paper"
+ },
+ {
+  "inherited": true,
+  "opened": "2026-12-24",
+  "effects": [
+   "industries_minus_market"
+  ],
+  "note": "only the side of equal weights, not that of the market, in the same calculation"
+ },
+ {
+  "design_commit": "d4e5d92c23ae76ae52db92674e139ed8e300a21b",
+  "design_sha256": "280efeca9700cf13f3f863828760d71ba438f99341cb3b21a974ec93c21d822c",
+  "engine_commit": "d4e5d92c23ae76ae52db92674e139ed8e300a21b",
+  "engine_sha256": "e7f614bc2b50495d132aed2aeff4af37c2787f3f7b80b3ad48aeea6c69cc0f82",
+  "opened": "2026-12-24",
+  "sealed": {
+   "equal_minus_mean_variance": {
+    "in_sample": {
+     "n": 377,
+     "estimate": 0.0533808,
+     "std_error": 0.0568164,
+     "net": null,
+     "details": {
+      "Industry": 0.06744,
+      "MKT/SMB/HML": 0.00543556,
+      "FF-1-factor": 0.14949,
+      "FF-4-factor": -0.00884281
+     }
+    }
+   },
+   "equal_minus_all_models": {
+    "in_sample": {
+     "n": 377,
+     "estimate": 0.0317048,
+     "std_error": 0.0313036,
+     "net": null,
+     "details": {
+      "Industry": 0.0359331,
+      "MKT/SMB/HML": 0.0492544,
+      "FF-1-factor": 0.0368862,
+      "FF-4-factor": 0.0047454
+     }
+    }
+   },
+   "mean_variance_with_cash": {
+    "in_sample": {
+     "n": 377,
+     "estimate": 0.0751888,
+     "std_error": 0.0528892,
+     "net": null,
+     "details": {
+      "Industry": -0.107938,
+      "MKT/SMB/HML": -0.0274003,
+      "FF-1-factor": 0.205535,
+      "FF-4-factor": 0.230558
+     }
+    }
+   },
+   "price_of_past_averages": {
+    "in_sample": {
+     "n": 377,
+     "estimate": 0.0820287,
+     "std_error": 0.0385569,
+     "net": null,
+     "details": {
+      "Industry": 0.0747342,
+      "MKT/SMB/HML": 0.140883,
+      "FF-1-factor": -0.0430879,
+      "FF-4-factor": 0.155585
+     }
+    }
+   },
+   "least_risk_minus_equal": {
+    "in_sample": {
+     "n": 377,
+     "estimate": 0.0518835,
+     "std_error": 0.0271971,
+     "net": null,
+     "details": {
+      "Industry": 0.00722335,
+      "MKT/SMB/HML": 0.0252292,
+      "FF-1-factor": -0.0076598,
+      "FF-4-factor": 0.182741
+     }
+    }
+   },
+   "industries_minus_market": {
+    "in_sample": {
+     "n": 377,
+     "estimate": 0.021538,
+     "std_error": 0.0112118,
+     "net": {
+      "estimate": 0.0190753,
+      "std_error": 0.0111174,
+      "t": 1.7158,
+      "n": 377,
+      "freedom": 20.0,
+      "interval": [
+       -0.00411526,
+       0.0422658
+      ],
+      "clear": false
+     },
+     "details": {
+      "Industry": 0.021538
+     }
+    }
+   }
+  },
+  "moved": []
+ }
+]

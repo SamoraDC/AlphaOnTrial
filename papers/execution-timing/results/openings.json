@@ -1,0 +1,18 @@
+[
+ {
+  "design_commit": "579763bd00659006b23100ea6fd9bcbe4bdd0439",
+  "design_sha256": "2c4e57cdb1559401959e0216a7f49c9f1d42b301a603263300c34aacd6821c91",
+  "engine_commit": "72256b73ceb352afbaa4b56537003af9782f452c",
+  "engine_sha256": "0722ffa84e0310b388af31455d9f6c675474aeceee2ab51e6699c8580dccc311",
+  "opened": "2026-12-25",
+  "sealed": {
+   "saving": {},
+   "latency": {},
+   "must_trade": {},
+   "owner": {},
+   "beyond_waiting": {},
+   "fade": {}
+  },
+  "moved": []
+ }
+]

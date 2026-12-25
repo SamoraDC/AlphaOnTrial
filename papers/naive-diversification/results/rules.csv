@@ -1,0 +1,7 @@
+Rule,Published,Ours,After costs,Traded per month %,With today's library,After the sample,After the sample and costs
+Equal weights,0.174225,0.174215,0.171035,2.03299,0.176458,0.147357,0.144736
+The market portfolio,0.1138,0.113771,0.113771,0,0.116306,0.18842,0.18842
+"Least variance, no short sales",0.2261,0.226099,0.21745,4.51171,0.230393,0.103377,0.0976141
+"Mean-variance, no short sales",0.144075,0.14407,0.122104,20.2548,0.142823,0.163385,0.148129
+Mean-variance,0.12085,0.120835,-4.09675e-05,333822,0.0690545,0.121147,-0.065898
+"Mean-variance, free to hold cash or borrow",0.2494,0.249404,-0.348474,24368.7,0.221434,0.142502,-0.210659

@@ -1,0 +1,126 @@
+# Written before any week after May 2018 was estimated. What was known by then is in README.md, "Deviations and limits".
+# Published numbers and places refer to the working paper of August 13, 2018; the journal version could not be opened.
+
+[paper]
+title = "Risks and Returns of Cryptocurrency"
+short = "Bitcoin momentum"
+authors = ["Yukun Liu", "Aleh Tsyvinski"]
+year = 2021
+journal = "The Review of Financial Studies"
+journal_short = "RFS"
+reference = "34(6), 2689-2727"
+doi = "10.1093/rfs/hhaa113"
+published = "2021-06"
+topic = "Crypto"
+
+[windows]
+in_sample = ["2011-01", "2018-05"]
+
+[data]
+sources = [
+  "Coin Metrics community data, CC BY-NC 4.0: daily price of Bitcoin, market value, realised value, new coins, coins sent to exchanges",
+  "Wikimedia page views of the English article 'Bitcoin', from July 2015",
+]
+fidelity = "similar"
+note = "same weeks and same coin; price of Coin Metrics instead of CoinDesk, Wikipedia views instead of Google searches"
+
+# Makarov and Schoar (2020, JFE, accepted version, pp. 30-31): buying on one exchange, moving the coins and selling on another
+# costs large traders 0.50 to 0.75 percent; fees are 0.10 to 0.25 percent of a trade, spreads 0.01 to 0.10 percent. Half of the
+# upper end is charged per trade.
+[costs]
+one_way_pct = 0.375
+
+[rules]
+cutoffs_from = ["2011-01", "2012-12"]   # Table 17: groups fixed with "the first two years of data"
+
+# Whole columns of the paper, for the tables of the report.
+[published]
+slope_by_day = [0.06, -0.02, 0.03, 0.02, 0.07, 0.08, -0.03]   # Table 14, Panel A
+slope_by_week = [0.19, 0.22, 0.21, 0.09]                      # Table 14, Panel B
+next_week = [2.60, 0.27, 1.15, 3.75, 11.22]                   # Table 15, from the worst fifth to the best
+attention_by_week = [2.28, 3.03, 1.31, 0.88, 1.47, -0.39, -2.22]   # Table 24, Panel B
+
+[figure]
+block_years = 2
+
+[[effect]]
+id = "weekly_slope"
+label = "Slope of next week's return on this week's"
+unit = "% next week per 1% this week"
+published = 0.19
+published_t = 3.73           # ordinary errors; 2.17 with the paper's bootstrapped errors
+where = "Table 14, Panel B, column 1"
+main = true
+
+[[effect]]
+id = "weeks_two_to_four"
+label = "The same slope two to four weeks later, average"
+unit = "% per week per 1% this week"
+published = 0.173            # (0.22 + 0.21 + 0.09) / 3
+where = "Table 14, Panel B, columns 2 to 4"
+
+[[effect]]
+id = "after_best_weeks"
+label = "Next week after the best fifth of weeks minus the average week"
+unit = "% per week"
+published = 7.42             # 11.22 minus the mean of the five groups, 3.80
+where = "Table 15"
+
+[[effect]]
+id = "after_worst_weeks"
+label = "Average week minus next week after the worst fifth"
+unit = "% per week"
+published = 1.20             # 3.80 - 2.60
+where = "Table 15"
+
+[[effect]]
+id = "known_cutoffs"
+label = "Best minus worst weeks, with cut-offs known since 2012"
+unit = "% per week"
+published = 4.53
+published_t = 1.31           # from the t-statistics of the two groups, 2.70 and 1.82
+where = "Table 17"
+tradable = true              # the only version whose rule a trader could have written down in advance
+
+[[effect]]
+id = "attention"
+label = "Next week's return after unusual attention"
+unit = "% per standard deviation"
+published = 2.28
+published_t = 2.38
+where = "Table 24, Panel B: Google searches in the weeks since August 2015"
+
+[summary]
+note = "A good week for Bitcoin was still followed by a slightly better one after May 2018, but only for weeks that end on Sunday, and no profit is shown after costs."
+who_pays = "Probably large, early holders who sell into a rise to take their gain and miss the next week's extra gain; this is a hypothesis."
+kind = "momentum"
+horizon = "a week"
+why = "The rise after a good week is smaller than before and depends on a few very good weeks; after fees and spread it is uncertain."
+
+[proof]
+module = "BitcoinMomentum"
+theorems = [
+  "BitcoinMomentum.slope_is_timing_profit",
+  "BitcoinMomentum.groups_show_the_slope",
+  "BitcoinMomentum.who_pays",
+]
+says = [
+  "The regression slope is the profit of holding more Bitcoin after better weeks, in units of the variance, whatever is held to begin with.",
+  "Suppose that the expected return is a straight line in this week's return. Take two groups of weeks that can be recognised when the week ends, for example the best and the worst. The average returns of the weeks that follow them differ by the slope times the difference between the average returns of the two groups.",
+  "Timing profits, in shares of all coins, add up to zero; if the expected return rises in a straight line with this week's return, whoever tends to hold less after better weeks loses and whoever tends to hold more gains.",
+]
+
+[proof.outcome]
+module = "BitcoinMomentumOutcome"
+theorems = [
+  "BitcoinMomentumOutcome.pays_iff_prices_swing_enough",
+  "BitcoinMomentumOutcome.calmer_prices_pay_less",
+  "BitcoinMomentumOutcome.calmer_prices_did_more",
+  "BitcoinMomentumOutcome.pays_on_average_not_surely",
+]
+says = [
+  "If the slope is positive, the timing of the rule earns more than its costs exactly when the weekly swing (the standard deviation of a week's return) exceeds the fee times the churn, divided by the slope. Churn is the average size of the change from one weekly return to the next, in units of the swing.",
+  "If all returns shrink by the same factor and nothing else changes, the slope stays, the gain of the rule shrinks with the square of the factor and its trades only with the factor, so with the same fee there is a swing below which it no longer pays.",
+  "By the measured averages the rule can now bear only a quarter of the fee that it could bear before; the later swings alone would have left half of it, the later slope alone 61%, the later churn alone 83%.",
+  "By the measured averages the rule pays its fee since 2018 and would need only 39% of the actual swing; but if its profit and noise stay as they are, a t-value of 2 takes more than 976 weeks, and we have 447.",
+]

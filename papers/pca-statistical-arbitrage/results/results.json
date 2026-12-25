@@ -1,0 +1,336 @@
+{
+ "slug": "pca-statistical-arbitrage",
+ "sealed": false,
+ "design_sha256": "ad40cb97cb1c636fa07d731477b680a5c12d6d62d0fa18cea8821e69b8115951",
+ "engine_sha256": "f4c2675e8f485bbaa943e6d3cf55b8d021dcbcfa7d507f06b12493cb462b4d82",
+ "openings": [
+  {
+   "design_commit": "4908e2d975cfe4a62574206f80fdc4062eec76cf",
+   "design_sha256": "ad40cb97cb1c636fa07d731477b680a5c12d6d62d0fa18cea8821e69b8115951",
+   "engine_commit": "6f71ab7c4a580870b9dffaf888a79493ce460aff",
+   "engine_sha256": "f4c2675e8f485bbaa943e6d3cf55b8d021dcbcfa7d507f06b12493cb462b4d82",
+   "opened": "2026-12-24",
+   "moved": []
+  }
+ ],
+ "verdict": {
+  "reproduction": "not testable",
+  "after_sample": "absent",
+  "tradable": "not shown"
+ },
+ "effects": {
+  "residuals": {
+   "windows": {
+    "development": {
+     "from": "2020-01-03",
+     "to": "2020-12-31",
+     "estimate": -2.9656,
+     "std_error": 1.02546,
+     "t": -2.89197,
+     "n": 282,
+     "freedom": 17.0,
+     "interval": [
+      -5.12912,
+      -0.802071
+     ],
+     "clear": true,
+     "net": {
+      "estimate": -3.03013,
+      "std_error": 1.03083,
+      "t": -2.93949,
+      "n": 282,
+      "freedom": 17.0,
+      "interval": [
+       -5.205,
+       -0.855259
+      ],
+      "clear": true
+     },
+     "details": {}
+    },
+    "after_sample": {
+     "from": "2021-01-01",
+     "to": "2026-12-01",
+     "estimate": -0.400612,
+     "std_error": 0.331716,
+     "t": -1.20769,
+     "n": 2161,
+     "freedom": 66.0,
+     "interval": [
+      -1.0629,
+      0.261681
+     ],
+     "clear": false,
+     "net": {
+      "estimate": -0.512045,
+      "std_error": 0.331199,
+      "t": -1.54603,
+      "n": 2161,
+      "freedom": 66.0,
+      "interval": [
+       -1.17331,
+       0.149216
+      ],
+      "clear": false
+     },
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "not testable",
+    "after_sample": "absent"
+   },
+   "ours_over_published": null,
+   "over_published": -0.278203,
+   "over_published_interval": [
+    -0.738128,
+    0.181723
+   ]
+  },
+  "five_factors": {
+   "windows": {
+    "development": {
+     "from": "2020-01-03",
+     "to": "2020-12-31",
+     "estimate": -3.83241,
+     "std_error": 0.888291,
+     "t": -4.31436,
+     "n": 285,
+     "freedom": 17.0,
+     "interval": [
+      -5.70654,
+      -1.95827
+     ],
+     "clear": true,
+     "net": {
+      "estimate": -3.95318,
+      "std_error": 0.888715,
+      "t": -4.4482,
+      "n": 285,
+      "freedom": 17.0,
+      "interval": [
+       -5.82821,
+       -2.07816
+      ],
+      "clear": true
+     },
+     "details": {}
+    },
+    "after_sample": {
+     "from": "2021-01-01",
+     "to": "2026-12-01",
+     "estimate": -0.640215,
+     "std_error": 0.411942,
+     "t": -1.55414,
+     "n": 2161,
+     "freedom": 66.0,
+     "interval": [
+      -1.46268,
+      0.182255
+     ],
+     "clear": false,
+     "net": {
+      "estimate": -0.788631,
+      "std_error": 0.408848,
+      "t": -1.92891,
+      "n": 2161,
+      "freedom": 66.0,
+      "interval": [
+       -1.60492,
+       0.0276605
+      ],
+      "clear": false
+     },
+     "details": {}
+    }
+   },
+   "verdict": {
+    "after_sample": "inconclusive"
+   }
+  },
+  "trading_time": {
+   "windows": {
+    "development": {
+     "from": "2020-01-03",
+     "to": "2020-12-31",
+     "estimate": -2.5818,
+     "std_error": 1.05594,
+     "t": -2.44503,
+     "n": 227,
+     "freedom": 14.0,
+     "interval": [
+      -4.84656,
+      -0.317037
+     ],
+     "clear": true,
+     "net": {
+      "estimate": -2.6567,
+      "std_error": 1.05417,
+      "t": -2.52017,
+      "n": 227,
+      "freedom": 14.0,
+      "interval": [
+       -4.91767,
+       -0.395719
+      ],
+      "clear": true
+     },
+     "details": {}
+    },
+    "after_sample": {
+     "from": "2021-01-01",
+     "to": "2026-12-01",
+     "estimate": -0.488216,
+     "std_error": 0.376804,
+     "t": -1.29568,
+     "n": 2161,
+     "freedom": 66.0,
+     "interval": [
+      -1.24053,
+      0.264097
+     ],
+     "clear": false,
+     "net": {
+      "estimate": -0.600222,
+      "std_error": 0.377023,
+      "t": -1.592,
+      "n": 2161,
+      "freedom": 66.0,
+      "interval": [
+       -1.35297,
+       0.152529
+      ],
+      "clear": false
+     },
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "not testable",
+    "after_sample": "absent"
+   },
+   "ours_over_published": null,
+   "over_published": -0.610271,
+   "over_published_interval": [
+    -1.55066,
+    0.330121
+   ]
+  },
+  "four_hours": {
+   "windows": {
+    "development": {
+     "from": "2020-01-01",
+     "to": "2020-12-31",
+     "estimate": -2.57575,
+     "std_error": 1.01946,
+     "t": -2.52659,
+     "n": 1719,
+     "freedom": 57.0,
+     "interval": [
+      -4.61717,
+      -0.534324
+     ],
+     "clear": true,
+     "net": {
+      "estimate": -3.10638,
+      "std_error": 0.994397,
+      "t": -3.12388,
+      "n": 1719,
+      "freedom": 57.0,
+      "interval": [
+       -5.09763,
+       -1.11514
+      ],
+      "clear": true
+     },
+     "details": {}
+    },
+    "after_sample": {
+     "from": "2021-01-01",
+     "to": "2026-12-01",
+     "estimate": -1.75276,
+     "std_error": 0.452468,
+     "t": -3.87378,
+     "n": 12961,
+     "freedom": 220.0,
+     "interval": [
+      -2.64449,
+      -0.861036
+     ],
+     "clear": true,
+     "net": {
+      "estimate": -2.43866,
+      "std_error": 0.448678,
+      "t": -5.4352,
+      "n": 12961,
+      "freedom": 220.0,
+      "interval": [
+       -3.32291,
+       -1.5544
+      ],
+      "clear": true
+     },
+     "details": {}
+    }
+   },
+   "verdict": {
+    "after_sample": "reversed"
+   }
+  },
+  "quiet": {
+   "windows": {
+    "development": {
+     "from": "2020-08-18",
+     "to": "2020-12-31",
+     "estimate": -6.96968,
+     "std_error": 0.887708,
+     "t": -7.85132,
+     "n": 23,
+     "freedom": 3.0,
+     "interval": [
+      -9.79476,
+      -4.1446
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    },
+    "after_sample": {
+     "from": "2021-01-01",
+     "to": "2026-11-27",
+     "estimate": 0.389152,
+     "std_error": 0.936177,
+     "t": 0.415682,
+     "n": 740,
+     "freedom": 32.0,
+     "interval": [
+      -1.51778,
+      2.29608
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "after_sample": "inconclusive"
+   }
+  }
+ },
+ "sources": [
+  {
+   "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/",
+   "files": 22525,
+   "sha256": "bc3ddb5d9bf0cf260ec941dd8ef45b770ba8fcda1d386160204d281bd9e18f35",
+   "bytes": 23150247,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/monthly/klines/",
+   "files": 24050,
+   "sha256": "1e6ef56502bd8e1a3387a20b8c7677f7b38ee1a4a33cba34e8d134d255733967",
+   "bytes": 7128760843,
+   "retrieved": "2026-12-24"
+  }
+ ]
+}

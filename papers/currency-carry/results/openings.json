@@ -1,0 +1,104 @@
+[
+ {
+  "inherited": true,
+  "opened": "2026-12-24",
+  "effects": [
+   "high_minus_low"
+  ],
+  "note": "in a rough check while papers were being chosen, with months up to 2021-05"
+ },
+ {
+  "design_commit": "88469ceb86ea5cc97384aeb794469c1fc05dca20",
+  "design_sha256": "b14042ae4ab4262c7ce6835ca62535df2b1f5c116c4e2dfd02a7057aadeae3d9",
+  "engine_commit": "d4e5d92c23ae76ae52db92674e139ed8e300a21b",
+  "engine_sha256": "e7f614bc2b50495d132aed2aeff4af37c2787f3f7b80b3ad48aeea6c69cc0f82",
+  "opened": "2026-12-24",
+  "sealed": {
+   "high_minus_low": {
+    "in_sample": {
+     "n": 314,
+     "estimate": 5.00213,
+     "std_error": 1.73155,
+     "net": {
+      "estimate": 5.00213,
+      "std_error": 1.73155,
+      "t": 2.88881,
+      "n": 314,
+      "freedom": 18.0,
+      "interval": [
+       1.36428,
+       8.63999
+      ],
+      "clear": true
+     },
+     "details": {
+      "sharpe": 0.552357,
+      "deviation": 9.05597,
+      "worst_month": -10.6586
+     }
+    }
+   },
+   "high_rate_side": {
+    "in_sample": {
+     "n": 314,
+     "estimate": 7.12557,
+     "std_error": 2.31451,
+     "net": null,
+     "details": {}
+    }
+   },
+   "low_rate_side": {
+    "in_sample": {
+     "n": 314,
+     "estimate": 1.87317,
+     "std_error": 2.24407,
+     "net": null,
+     "details": {}
+    }
+   },
+   "interest_kept": {
+    "in_sample": {
+     "n": 313,
+     "estimate": 70.7511,
+     "std_error": 14.9062,
+     "net": null,
+     "details": {}
+    }
+   },
+   "volatility_loss": {
+    "in_sample": {
+     "n": 313,
+     "estimate": 0.846023,
+     "std_error": 0.436452,
+     "net": null,
+     "details": {}
+    }
+   },
+   "policy_rates": {
+    "in_sample": {
+     "n": 314,
+     "estimate": 4.72586,
+     "std_error": 2.07587,
+     "net": {
+      "estimate": 1.92842,
+      "std_error": 2.11266,
+      "t": 0.912796,
+      "n": 314,
+      "freedom": 18.0,
+      "interval": [
+       -2.5101,
+       6.36695
+      ],
+      "clear": false
+     },
+     "details": {
+      "sharpe": 0.478385,
+      "deviation": 9.87877,
+      "worst_month": -17.0069
+     }
+    }
+   }
+  },
+  "moved": []
+ }
+]

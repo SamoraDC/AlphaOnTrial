@@ -1,0 +1,11 @@
+Maker,Paper,Filled: front,Filled: middle,Filled: back,Filled: through
+"Orders that are filled, %",54.5524,80.6824,56.1347,54.4019,51.2099
+"Price five seconds after a fill, bp",-0.8,-0.281794,-0.871447,-0.913784,-1.01924
+… after an order that was not filled,,1.04099,1.04454,1.04454,1.04672
+… after a fill on the days the model has not seen,-0.74,-0.281794,-0.871447,-0.913784,-1.01924
+… if it expects a reversal,-0.62,-1.22518,-1.5177,-1.5359,-1.7492
+"Always quotes, bp per round trip",-0.4307,0.63001,-0.814415,-0.911276,-1.11343
+Follows the imbalance,-0.4705,1.2975,-0.873197,-1.02392,-1.22508
+… and cancels when it turns,-0.4921,1.53135,-1.02589,-1.07838,-1.22041
+Waits for a reversal,0.71,-0.570485,-1.16393,-1.24455,-1.67907
+… with orders 0.1 s late,,-0.498527,-1.58214,-1.57701,-1.96595

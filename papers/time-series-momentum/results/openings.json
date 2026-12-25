@@ -1,0 +1,85 @@
+[
+ {
+  "design_commit": "9aa16efe0f7d86d1479c354ec616e60524c9bba7",
+  "design_sha256": "c91ed7b065af3839ac2af05a90319cdb069faa653452d474f61055938a52a5ef",
+  "engine_commit": "72256b73ceb352afbaa4b56537003af9782f452c",
+  "engine_sha256": "3a1cc9aa8e1fc46a93394661f2170dc2075b1c37d1305a184655d2f87979c1f3",
+  "opened": "2026-12-25",
+  "sealed": {
+   "alpha": {
+    "in_sample": {
+     "n": 300,
+     "estimate": 1.2362,
+     "std_error": 0.213163,
+     "net": null,
+     "details": {}
+    }
+   },
+   "gain": {
+    "in_sample": {
+     "n": 300,
+     "estimate": 1.42295,
+     "std_error": 0.182787,
+     "net": {
+      "estimate": 0.704083,
+      "std_error": 0.201279,
+      "t": 3.49805,
+      "n": 300,
+      "freedom": 17.0,
+      "interval": [
+       0.279422,
+       1.12874
+      ],
+      "clear": true
+     },
+     "details": {
+      "sharpe": 1.38489,
+      "cost": 0.718862,
+      "growth_of_100": 5760.79,
+      "growth_with_bills": 16750.9
+     }
+    }
+   },
+   "beyond_relative": {
+    "in_sample": {
+     "n": 300,
+     "estimate": 0.825109,
+     "std_error": 0.158731,
+     "net": null,
+     "details": {}
+    }
+   },
+   "smile": {
+    "in_sample": {
+     "n": 100,
+     "estimate": 1.81955,
+     "std_error": 1.0109,
+     "net": null,
+     "details": {
+      "plain_t": 3.7581,
+      "without_best_quarter": 1.43669
+     }
+    }
+   },
+   "speculators_follow": {
+    "in_sample": {
+     "n": 276,
+     "estimate": 5.20556,
+     "std_error": 0.946834,
+     "net": null,
+     "details": {}
+    }
+   },
+   "hedgers_pay": {
+    "in_sample": {
+     "n": 275,
+     "estimate": 0.0468413,
+     "std_error": 0.0375946,
+     "net": null,
+     "details": {}
+    }
+   }
+  },
+  "moved": []
+ }
+]

@@ -1,0 +1,4 @@
+Contract,"Kept per gap, bp","Promised, median",Gaps a day,"Seconds open, median",Gone in the next book %,Correlation 0.1 s,Correlation 1 s,"Price step, bp",… of the perpetual,Dollars at the best price,Before fees at 0.1 s,After regular fees,Days above zero %
+BTC inverse,0.725425,0.677546,11822.7,3.65291,19.8544,0.447901,0.794752,0.0574247,0.0163911,7146.99,-0.0247741,-22.153,100
+BTC spot,0.559522,0.580697,8058.62,4.51282,38.7183,0.526384,0.881521,0.0123079,0.0123135,15912.7,0.329497,-30.6705,100
+ETH spot,0.606061,0.602466,13508.2,1.92564,47.873,0.515572,0.895031,0.0414794,0.0415001,3504.48,-0.598934,-31.5989,100

@@ -1,0 +1,149 @@
+# Written before any month after December 2009 was used.
+
+[paper]
+title = "Time series momentum"
+short = "Trend following"
+authors = ["Tobias J. Moskowitz", "Yao Hua Ooi", "Lasse Heje Pedersen"]
+year = 2012
+journal = "Journal of Financial Economics"
+journal_short = "JFE"
+reference = "104(2), 228-250"
+doi = "10.1016/j.jfineco.2011.11.003"
+published = "2012-05"
+topic = "Market timing and calendar"
+
+[windows]
+in_sample = ["1985-01", "2009-12"]
+
+[data]
+sources = [
+  "AQR data library: time series momentum, original paper data (the sample) and monthly update (the years after it)",
+  "AQR data library: value and momentum everywhere, original paper data and monthly update; market returns in the betting-against-beta file",
+  "Kenneth French data library: research factors and momentum factor",
+  "CFTC public reporting interface: Commitments of Traders, legacy report, futures only, weekly from 1986",
+  "Federal Reserve: exchange rates (through FRED) and the Treasury yield curve",
+]
+fidelity = "same"
+note = "The sample uses the authors' own monthly returns, the later years the update of their firm, which rebuilds the whole history each time. The test of positions is ours, on 12 US contracts"
+
+# Cost of one trade in percent of its value until 1992, from 1993 to 2002 and since 2003: Hurst, Ooi and Pedersen (2017), "A
+# Century of Evidence on Trend-Following Investing", Exhibit B1. Two of its authors wrote our paper, so the costs are those of a
+# large and skilled trader. They leave out the change from an expiring contract to the next; we charge it as two full trades.
+# A position is 40% divided by the volatility of the contract (equation 5); volatilities, % a year, are from Table 1.
+# Those are averages of the whole sample, and calm months need larger positions. "calm" allows for that: with equation (1) the average
+# position was 1.03 to 1.36 times the one from the average volatility, 1.16 on average, for the US stock market, six exchange rates
+# and Treasury yields of 2, 5, 7 and 20 years, 1985-2009. We charge 1.2.
+# A trend changes sign with probability arccos(11/12)/pi = 13% a month when prices are a random walk; real trends last longer.
+# "resized" is the monthly change of a position because volatility changes: 6 to 8% in the same series. We charge 10%.
+# No management fee is charged.
+[costs]
+periods_end = ["1992-12", "2002-12"]
+resized = 0.10
+calm = 1.2
+
+[costs.CM]
+one_way = [0.58, 0.19, 0.10]
+rolls_per_year = 12
+contracts = 24
+volatility = [23.50, 32.51, 17.14, 32.38, 38.62, 27.39, 24.37, 24.35, 34.72, 33.18, 21.37, 33.78, 26.01, 53.30, 35.76, 20.95, 31.11, 27.26, 24.59, 25.39, 42.87, 37.36, 25.11, 24.76]
+
+[costs.EQ]
+one_way = [0.34, 0.11, 0.06]
+rolls_per_year = 4
+contracts = 9
+volatility = [18.33, 20.41, 21.84, 20.87, 24.59, 18.66, 19.18, 17.77, 15.45]
+
+[costs.FI]
+one_way = [0.06, 0.02, 0.01]
+rolls_per_year = 4
+contracts = 13
+volatility = [2.57, 8.53, 1.53, 3.22, 5.74, 11.70, 7.36, 5.40, 9.12, 1.86, 4.25, 9.30, 18.56]
+
+[costs.FX]
+one_way = [0.18, 0.06, 0.03]
+rolls_per_year = 4
+contracts = 12
+volatility = [10.86, 11.21, 6.29, 11.66, 10.56, 12.01, 11.06, 12.33, 10.32]
+
+[positions]
+days_until_known = 7    # the report of a Tuesday comes out on Friday; the oldest ones took longer
+minimum_contracts = 4
+
+[[effect]]
+id = "alpha"
+label = "Trend following beyond market, size, value and momentum"
+unit = "% per month"
+published = 1.58
+published_t = 7.99
+where = "Table 3, Panel A, monthly, intercept"
+main = true
+
+[[effect]]
+id = "gain"
+label = "Trend following, all of its gain"
+unit = "% per month"
+tradable = true
+
+[[effect]]
+id = "beyond_relative"
+label = "Trend following beyond relative momentum in the same markets, at 10% volatility"
+unit = "% per month"
+published = 0.76
+published_t = 5.90
+where = "Table 5, Panel A, first row, intercept; the volatility of 10% is our inference"
+
+[[effect]]
+id = "smile"
+label = "Extra gain when stocks move much: coefficient on the squared quarterly return of the market"
+unit = "coefficient"
+published = 1.99
+published_t = 3.88
+where = "Table 3, Panel C, first row, MSCI World squared"
+
+[[effect]]
+id = "speculators_follow"
+label = "Speculators' yearly change of position in the direction of the past year's price"
+unit = "% of open interest"
+
+[[effect]]
+id = "hedgers_pay"
+label = "Next month's return after speculators bought 10 points from the others in a year"
+unit = "% per month"
+published = 0.07
+published_t = 2.67
+where = "Table 6, change in net speculator position, alone; coefficient 0.007 per one, that is 0.07% per 10 points"
+
+[proof]
+module = "TimeSeriesMomentum"
+theorems = [
+  "TimeSeriesMomentum.trend_following_earns",
+  "TimeSeriesMomentum.relative_momentum_earns",
+  "TimeSeriesMomentum.gain_needs_continuation",
+]
+says = [
+  "If the average return of each market stays the same, trend following in proportion to the past return earns the average covariance of each market with its own past year (how strongly the two move together), plus a part that needs no trend: twelve times the average squared expected return.",
+  "If the average return of each market stays the same, relative momentum earns the average covariance of each market with its own past year, less the sum of all covariances, between and within markets, divided by the square of the number of markets, plus twelve times the variance of expected returns across markets.",
+  "If no market earns anything on average, trend following earns something on average exactly when markets, on average over all of them, continue their own past year: the average covariance of a market with its own past is above zero.",
+]
+
+[proof.outcome]
+module = "TimeSeriesMomentumOutcome"
+theorems = [
+  "TimeSeriesMomentumOutcome.traded_rule_pays_iff",
+  "TimeSeriesMomentumOutcome.three_causes_of_a_loss",
+  "TimeSeriesMomentumOutcome.what_is_left_of_the_trends",
+  "TimeSeriesMomentumOutcome.a_century_to_tell",
+]
+says = [
+  "The rule that was traded, which looks only at the direction of the past year, earns the share of a past move that continues, times the size of the moves, plus a part that needs no trend; it pays exactly when the first part exceeds the costs minus the second.",
+  "Before costs its gain in the same markets can fall for three reasons only: a smaller share of a move continues, markets move less relative to their volatility, or the part that needs no trend shrinks.",
+  "If the measured gains are the true averages and the part that needs no trend stayed the same and is not negative, trends pay at most 31% of what they paid before 2010, and alone they cover the costs only if that part is below 0.19% a month.",
+  "If the gain after costs is what the later years show, it takes more than 96 years until a t-value of two can be expected.",
+]
+
+[summary]
+note = "Following the trend of each market earned 1.24% a month beyond known factors until 2009 and 0.29% since, which can no longer be distinguished from zero; after costs a profit is not shown."
+who_pays = "In the paper, firms that use futures to get rid of a risk; in the 12 contracts that we could test this was never clear, and since 2010 we do not see anybody pay."
+kind = "trend"
+horizon = "a month"
+why = "The gain fell before costs and before the article was printed, most likely around 2009; others find that prices moved less and turned more often, but the cause is not proved."

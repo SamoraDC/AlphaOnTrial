@@ -1,0 +1,169 @@
+# Written before any month after November 2004 was used in this study. What was known by then is in README.md, "Deviations and limits".
+
+[paper]
+title = "Optimal Versus Naive Diversification: How Inefficient is the 1/N Portfolio Strategy?"
+short = "Equal weights against optimised ones"
+authors = ["Victor DeMiguel", "Lorenzo Garlappi", "Raman Uppal"]
+year = 2009
+journal = "The Review of Financial Studies"
+journal_short = "RFS"
+reference = "22(5), 1915-1953"
+doi = "10.1093/rfs/hhm075"
+published = "2009-05"
+topic = "Portfolio choice"
+
+[windows]
+in_sample = ["1973-07", "2004-11"]   # the months that are judged; the data start in 1963-07 and the first 120 only feed the estimates
+
+[data]
+sources = [
+  "Kenneth French data library: 10 industries, 25 portfolios of size and book-to-market, the three factors and momentum",
+  "The authors' replication archive: their MATLAB code and the six data sets of Table 3",
+]
+fidelity = "same"
+note = "months of the paper: the authors' own files; other months: today's edition of the same library; their S&P sectors and country indices end in 2002 and 2001 and serve only to check Table 3"
+
+# Linked from the page of Lorenzo Garlappi, https://sites.google.com/site/lorenzogarlappi/. It carries no licence, so
+# it is fetched when needed and not kept here. A file with another hash is not run.
+[authors_code]
+url = "https://www.dropbox.com/s/nfvvdvcxg4lzvn2/DGU_Replication_Code_and_Data.zip?dl=1"
+sha256 = "d7a1fffc774c0fddea80dead8a1832a57704df769f0277ddf22c5170ca0b2213"
+
+# The benchmark case of the paper: 120 past months, one month held, risk aversion 1.
+[method]
+window_months = 120
+
+# Of every dollar bought or sold: the paper, page 1929, after Balduzzi and Lynch (1999). Trading a broad US portfolio is
+# cheaper today. What it costs to keep each portfolio of the library as it is defined is not included.
+[costs]
+pct_of_trade = 0.50
+
+# Other numbers of the paper, printed next to ours in the tables. Columns of Table 3: S&P sectors, industries,
+# countries, MKT/SMB/HML, FF-1-factor, FF-4-factor.
+[published]
+with_cash = [0.0274, 0.1966, 0.3678, 0.4058]   # appendix of the authors, Table 17, mv, the four updated data sets
+
+[published.table3]
+"1/N" = [0.1876, 0.1353, 0.1277, 0.2240, 0.1623, 0.1753]
+"mv (in sample)" = [0.3848, 0.2124, 0.2090, 0.2851, 0.5098, 0.5364]
+"mv" = [0.0794, 0.0679, -0.0332, 0.2186, 0.0128, 0.1841]
+"bs" = [0.0811, 0.0719, -0.0297, 0.2536, 0.0138, 0.1791]
+"dm" = [0.1410, 0.0581, 0.0707, 0.0016, 0.0004, 0.2355]
+"min" = [0.0820, 0.1554, 0.1490, 0.2493, 0.2778, -0.0183]
+"vw" = [0.1444, 0.1138, 0.1239, 0.1138, 0.1138, 0.1138]
+"mp" = [0.1863, 0.0533, 0.0984, -0.0002, 0.1238, 0.1230]
+"mv-c" = [0.0892, 0.0678, 0.0848, 0.1084, 0.1977, 0.2024]
+"bs-c" = [0.1075, 0.0819, 0.0848, 0.1514, 0.1955, 0.2062]
+"min-c" = [0.0834, 0.1425, 0.1501, 0.2493, 0.1546, 0.3580]
+"g-min-c" = [0.1371, 0.1451, 0.1429, 0.2467, 0.1615, 0.3028]
+"mv-min" = [0.0683, 0.0772, -0.0353, 0.2546, -0.0079, 0.1757]
+"ew-min" = [0.1208, 0.1576, 0.1407, 0.2503, 0.2608, -0.0161]
+
+# The same table: p-value of the difference from 1/N.
+[published.table3_p]
+"mv" = [0.12, 0.17, 0.03, 0.46, 0.02, 0.45]
+"bs" = [0.09, 0.19, 0.03, 0.25, 0.02, 0.48]
+"dm" = [0.08, 0.14, 0.08, 0.00, 0.01, 0.17]
+"min" = [0.05, 0.30, 0.21, 0.23, 0.01, 0.01]
+"vw" = [0.09, 0.01, 0.43, 0.00, 0.01, 0.00]
+"mp" = [0.44, 0.04, 0.15, 0.00, 0.08, 0.03]
+"mv-c" = [0.09, 0.03, 0.17, 0.02, 0.02, 0.27]
+"bs-c" = [0.14, 0.06, 0.15, 0.09, 0.03, 0.25]
+"min-c" = [0.01, 0.41, 0.16, 0.23, 0.35, 0.00]
+"g-min-c" = [0.08, 0.31, 0.19, 0.25, 0.47, 0.00]
+"mv-min" = [0.05, 0.21, 0.01, 0.22, 0.01, 0.50]
+"ew-min" = [0.07, 0.21, 0.18, 0.17, 0.00, 0.01]
+
+# Pages 1939 to 1941, Figure 1: Sharpe ratio of the best portfolio, of 1/N, number of assets, months needed ("about", "more than").
+[published.figure1]
+months = [
+  [0.40, 0.20, 25, 200], [0.40, 0.20, 50, 600], [0.40, 0.20, 100, 1200],
+  [0.40, 0.10, 25, 270], [0.40, 0.10, 50, 530], [0.40, 0.10, 100, 1060],
+  [0.20, 0.10, 25, 1000], [0.20, 0.10, 50, 2000], [0.20, 0.05, 50, 1500],
+  [0.15, 0.12, 25, 3000], [0.15, 0.12, 50, 6000], [0.15, 0.08, 25, 1600], [0.15, 0.08, 50, 3200],
+]
+
+# Every effect is a difference of Sharpe ratios (average return above Treasury bills over its standard deviation, per
+# month), averaged over the four data sets that Kenneth French's library still updates: Industry, MKT/SMB/HML,
+# FF-1-factor and FF-4-factor. The paper prints a p-value per data set and none for the average.
+
+[[effect]]
+id = "equal_minus_mean_variance"
+label = "Equal weights minus mean-variance weights"
+unit = "monthly Sharpe ratio"
+published = 0.0534           # average of 0.0674, 0.0054, 0.1495 and -0.0088
+where = "Table 3, 1/N minus mv, average of the four data sets"
+main = true
+
+[[effect]]
+id = "equal_minus_all_models"
+label = "Equal weights minus the average of the 12 models"
+unit = "monthly Sharpe ratio"
+published = 0.0317           # average of 0.0359, 0.0492, 0.0369 and 0.0048
+where = "Table 3, 1/N minus the mean of the 12 models reported, average of the four data sets"
+
+[[effect]]
+id = "mean_variance_with_cash"
+label = "Mean-variance free to hold cash or borrow, minus equal weights"
+unit = "monthly Sharpe ratio"
+published = 0.0752           # average of -0.1079, -0.0274, 0.2055 and 0.2305
+where = "Appendix of the authors, Table 17, mv minus 1/N, average of the four data sets"
+
+[[effect]]
+id = "price_of_past_averages"
+label = "Long-only portfolios: past averages ignored minus used"
+unit = "monthly Sharpe ratio"
+published = 0.0820           # average of 0.0747, 0.1409, -0.0431 and 0.1556
+where = "Table 3, min-c minus mv-c, average of the four data sets"
+
+[[effect]]
+id = "least_risk_minus_equal"
+label = "Least risk without short sales minus equal weights"
+unit = "monthly Sharpe ratio"
+published = 0.0519           # average of 0.0072, 0.0253, -0.0077 and 0.1827
+where = "Table 3, min-c minus 1/N, average of the four data sets"
+
+# The only one that a person can follow with things that are for sale: industry funds. The other data sets hold bets on
+# factors or portfolios of small companies, whose own trading costs are not in the data.
+[[effect]]
+id = "industries_minus_market"
+label = "Ten industries and the market in equal parts, minus the market alone"
+unit = "monthly Sharpe ratio"
+published = 0.0215           # 0.1353 - 0.1138
+where = "Table 3, Industry, 1/N minus vw"
+tradable = true
+
+[proof]
+module = "NaiveDiversification"
+theorems = [
+  "NaiveDiversification.Truth.expected_loss_is_distance",
+  "NaiveDiversification.Window.proposition_one",
+  "NaiveDiversification.Window.thousands_of_months",
+]
+says = [
+  "The expected loss of any rule is the average squared distance, measured in risk, between its portfolio and the best one, times half of the investor's risk aversion.",
+  "If past months are uncorrelated and alike, and the estimated covariances err as they do for normal returns, optimising on past data has a smaller expected loss than equal weights exactly when the following holds (the paper's Proposition 1): the squared Sharpe ratio of the best portfolio, times a factor k of at most one for errors in the covariances, is larger than the squared Sharpe ratio of equal weights plus an amount h for errors in the averages.",
+  "Under the same conditions, with the paper's Sharpe ratios for the US market, and if the investor does not shrink the estimated weights towards zero, optimising needs more than 3000 months to beat equal weights with 25 assets and more than 6000 with 50.",
+]
+
+[proof.outcome]
+module = "NaiveDiversificationOutcome"
+theorems = [
+  "NaiveDiversificationOutcome.net_scaling_has_no_average",
+  "NaiveDiversificationOutcome.more_months_do_not_help",
+  "NaiveDiversificationOutcome.gross_scaling_is_bounded",
+  "NaiveDiversificationOutcome.more_than_a_century",
+]
+says = [
+  "Suppose that the net sum of long and short weights falls into any range just above zero with a chance at least proportional to the length of the range, while the raw position and its gain or loss do not vanish too. Then weights divided by that sum, as in the paper, have no finite average position and no finite average return.",
+  "In that case more months do not help: the average position over the months grows without bound, if months a whole estimation window apart are independent and alike.",
+  "Weights divided by the sum of their absolute values never move more than the asset that moves most, and without short sales both ways of dividing are the same.",
+  "Even if the variation were finite and constant, a true lead as large as the one in the paper's 31 years could be expected to stand out from luck only after more than 141 years.",
+]
+
+[summary]
+note = "The published lead of equal weights over optimised ones is matched exactly, but it cannot be told apart from luck, either in the sample or since; since 2004 equal parts of ten industries have shown no gain over the market."
+who_pays = "Probably investors who trust their own estimates and trade too much; their costs go to brokers and dealers. The paper names nobody on the other side."
+kind = "portfolio rule"
+horizon = "a month"
+why = "The paper blames errors in the estimated averages for the poor optimised portfolios. It also divides their weights by a net sum that can be almost zero, so a few single months weigh heavily in the result; the lead of equal weights was never clear of luck."

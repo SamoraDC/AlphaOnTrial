@@ -1,0 +1,112 @@
+# Written before any book or trade after 2023-06-08 was read. What was known by then is in README.md, "Deviations and limits".
+
+[paper]
+title = "The term structure of liquidity provision"
+short = "Term structure of realized spreads"
+authors = ["Jennifer Conrad", "Sunil Wahal"]
+year = 2020
+journal = "Journal of Financial Economics"
+journal_short = "JFE"
+reference = "136(1), 239-259"
+doi = "10.1016/j.jfineco.2019.09.008"
+published = "2020-04"
+sample = ["2010-01", "2017-12"]
+topic = "Market microstructure"
+
+# The trades and quotes of US stocks (TAQ) are sold by the NYSE. The code was written on the ten shared development days.
+[windows]
+development = ["2023-01-19", "2023-06-08"]
+
+[data]
+sources = ["Bybit public archive: order books every 0.1 second and every trade of eight USDT perpetuals"]
+fidelity = "transfer"
+note = "the quotes of all US stocks are not public; crypto futures publish the same kind of data"
+
+# Contracts: the eight shared USDT perpetuals (arena.LINEAR). The inverse Bitcoin contract would count Bitcoin twice, the spot pairs begin in
+# 2025 and pay five times the fee. Every day the four with the larger price step, measured against the price, are the "coarse" half: that is the
+# nearest thing to the small stocks of the paper, where a trade also pays a wide spread. A rule by rank is defined on every day; a fixed limit is not.
+# Horizons, waiting time and the groups of orders are in reduce.py.
+[method]
+follow = 15.0                # seconds: "the majority of the price impact ... within 15 (60) seconds" for large (small) stocks, published abstract
+final = 60.0
+
+# Resting orders pay the maker fee on the way in, 10,000 dollars at the market with the taker fee on the way out; the fees of a regular client on
+# that day come from paperlab.fees (catalogue/fees.csv, with sources). Resting on both legs is a guess about a second fill: it is only in a table.
+[costs]
+client = "regular"
+
+[figure]
+block_years = 0.5
+
+[[effect]]
+id = "after_one_second"
+label = "What the passive side has left one second after a trade"
+unit = "basis points of the dollars traded, all contracts together"
+published = 1.46             # 2015, the last year of the version we could read (1.5 in its abstract); the journal has 1.0 for 2017 after 0.1 s
+where = "Section 3.2, p. 11, and Figure 2 of the working paper of September 2016 (2015, all stocks, one second); its Figure 3 shows about 0.9"
+main = true
+
+[[effect]]
+id = "slope"
+label = "How fast that falls within the first second"
+unit = "basis points per second, average contract"
+published = 0.65
+published_t = 4.6            # 0.65 / 0.14
+where = "Table 2, working paper: slope of large stocks in 2015, sign reversed"
+
+[[effect]]
+id = "coarse_steps"
+label = "What is left after one second: contracts with coarse price steps minus those with fine ones"
+unit = "basis points"
+where = "No such number. Nearest, Section 4.6 and Table 9 of the working paper: a spread of one cent, the smallest step, adds 3.31 bp in large stocks below 10 dollars (2015)"
+
+# Who pays the passive side and who takes it back? The first average is about orders, the second about money, so the difference is above zero
+# when small orders leave more behind than large ones.
+[[effect]]
+id = "size_matters"
+label = "What is left after one second: every order alike minus every dollar alike"
+unit = "basis points, average contract"
+
+# The order joins the end of the queue and nobody ahead of it cancels (rule "back" of arena.rest): the honest assumption for a newcomer whose
+# 10,000 dollars must be filled in full. The other three rules are in the table "maker".
+[[effect]]
+id = "resting_order"
+label = "Profit of a filled resting order that is closed one second later"
+unit = "basis points per fill, average contract"
+tradable = true
+
+# yardstick.fade gives the change in percent of the average, which has no meaning when the average is below zero, as it was on the
+# development days. So the effect is in basis points, the unit of the paper; the percentages of the losses are in the table "fade".
+[[effect]]
+id = "yearly_decline"
+label = "Yearly fall of what is left after one second"
+unit = "basis points per year, all contracts together"
+published = 0.129            # (1.9 - 1.0) / 7
+where = "Published abstract: 1.9 bp in 2010 and 1.0 bp in 2017, after 0.1 second"
+
+[proof]
+module = "RealizedSpreadTerm"
+theorems = ["RealizedSpreadTerm.expected_realized_spread", "RealizedSpreadTerm.zero_profit_horizon", "RealizedSpreadTerm.waiting_order_earns_iff"]
+says = [
+  "Suppose that some traders know where the price will go, that the quotes learn it after a random time (exponential law), large news as fast as small news, and that nothing else moves the price for or against the trade on average. Then the expected realized spread is the half-spread minus an impact, and it falls all the time if the news costs the passive side anything on average.",
+  "In this model, if the news takes more in the end than the half-spread, the passive side has a profit on average before one moment and a loss after it, and quotes that learn twice as fast halve that time.",
+  "In the same model, if the news does not help the passive side on average, a waiting order earns after costs exactly when the half-spread exceeds all costs and either the news takes no more than the difference or the order is closed in time; if the costs reach the half-spread, no speed helps.",
+]
+
+[proof.outcome]
+module = "RealizedSpreadTermOutcome"
+theorems = ["RealizedSpreadTermOutcome.resting_pays_iff", "RealizedSpreadTermOutcome.the_average_dollar_loses", "RealizedSpreadTermOutcome.waiting_is_cheaper_iff", "RealizedSpreadTermOutcome.waiting_was_cheaper"]
+says = [
+  "Resting orders earn money on average exactly when what they earn at the fill plus the rebate exceeds the average move of the price against them, however the two are distributed.",
+  "With the averages that we measured the price moved half as much again as the passive side had earned, so only a rebate above 0.63 basis points would turn the loss into a profit, and that is more than the exchange pays anyone in its most traded contracts.",
+  "Somebody who must buy pays less by waiting first exactly when the expected rise is smaller than the chance of a fill times what a filled order saves; if no rise is expected, exactly when the loss per fill and the maker's fee are less than the half-spread and the taker's fee.",
+  "An average buyer who is filled as often as our simulated orders, and loses as much on a fill, should hurry only when expecting a rise of more than 2.1 basis points (3.3 with coarse price steps), over three times the 0.63 that our signal predicts on average; without a view this buyer pays 70% to 80% of what a market order costs.",
+]
+
+[summary]
+note = "In US stocks 1.46 basis points of every dollar traded were left to the passive side one second after a trade; on eight crypto futures from 2023 to 2026 the passive side lost 0.63, before any fee. The average was below zero in every contract and every half-year."
+who_pays = "The owners of resting orders: within a second the price moves further against them than they earned at the fill, and what traders in a hurry gain from it goes to the exchange as fees."
+kind = "market making"
+horizon = "1 second"
+why = "In the most traded contracts the spread is one tiny price step, and the price moved half as much again as the passive side earned at the fill; only a rebate above 0.63 basis points would have covered it."
+fades = "no clear change: a loss of 0.5 to 0.8 in every half-year"

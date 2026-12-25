@@ -1,0 +1,134 @@
+# Written before this code saw a month after 2009. Later results that were already known are in results/openings.json and
+# in README.md, "Deviations and limits". Published numbers: accepted manuscript of 3 May 2011, sample 1983-11 to 2009-12.
+
+[paper]
+title = "Common Risk Factors in Currency Markets"
+short = "Currency carry"
+authors = ["Hanno Lustig", "Nikolai Roussanov", "Adrien Verdelhan"]
+year = 2011
+journal = "Review of Financial Studies"
+journal_short = "RFS"
+reference = "24(11), 3731-3777"
+doi = "10.1093/rfs/hhr068"
+published = "2011-11"
+topic = "Bonds, currencies and commodities"
+
+[windows]
+in_sample = ["1983-11", "2009-12"]
+
+[data]
+sources = [
+  "Authors' currency portfolios before and after bid-ask spreads, 1983-11 to 2021-05 (page of Adrien Verdelhan)",
+  "Authors' monthly spot changes and forward discounts of 39 currencies, 1983-11 to 2020-04 (same page)",
+  "Bank for International Settlements: central bank policy rates and US dollar exchange rates",
+]
+fidelity = "same"
+note = "the authors' file holds ordinary returns, as in Table IV, while Table I is in logs; the last effect uses policy rates instead"
+
+# The authors charge the bid-ask spread of every contract every month, from quotes of Barclays and Reuters. They call
+# this conservative, because Reuters spreads are about twice those between dealers (p. 8). The policy-rate version pays
+# what their developed currencies paid in the same month; outside their file, the average of its nearest months.
+[costs]
+nearest_months = 60
+
+# The 15 developed currencies of the paper in its alphabetical order. The first ranking is at the end of March 1973,
+# when they began to float. A central bank that states no rate for some months keeps its last one; this happens only in
+# Japan, from March 1999 to February 2006 and from May 2013 to August 2016.
+[policy_rates]
+first = "1973-03"
+last = "2026-11"
+areas = ["AU", "BE", "CA", "DK", "XM", "FR", "DE", "IT", "JP", "NL", "NZ", "NO", "SE", "CH", "GB"]
+replaced_by_the_euro = ["BE", "FR", "DE", "IT", "NL"]
+last_ranking_before_the_euro = "1998-12"
+
+# Table I of the paper, Panel I: portfolios 1 to 6, logs, % per year.
+[table_one]
+interest_gap = [-2.97, -1.23, -0.09, 1.00, 2.67, 9.01]
+spot_change = [-0.64, -0.92, -0.95, -2.57, -0.60, 2.82]
+excess_return = [-2.33, -0.31, 0.86, 3.57, 3.27, 6.20]
+
+# Table I, spreads against portfolio 1 after costs: portfolio, mean, standard deviation, printed standard error.
+[table_one_spreads]
+all = [
+  [2, -0.10, 5.40, 0.30], [3, 0.78, 5.32, 0.30], [4, 3.42, 6.15, 0.35], [5, 2.91, 6.75, 0.38], [6, 4.54, 9.05, 0.51],
+]
+developed = [[2, -0.09, 7.20, 0.41], [3, 2.04, 7.11, 0.40], [4, 1.51, 8.04, 0.45], [5, 3.09, 9.66, 0.54]]
+
+[figure]
+block_years = 5
+
+# Published t: the mean over (standard deviation / square root of 26.2 years), both from Table I. The standard errors
+# printed there divide the annual deviation by the square root of the number of months and are too small.
+
+[[effect]]
+id = "high_minus_low"
+label = "High-rate minus low-rate currencies, after bid-ask spreads"
+unit = "% per year"
+published = 5.08
+published_t = 2.87           # 5.08 / (9.05 / sqrt(26.2))
+where = "Table IV, Panel I, all countries, row Mean (4.54 in logs in Table I)"
+main = true
+
+[[effect]]
+id = "high_rate_side"
+label = "High-rate currencies against the dollar, before costs"
+unit = "% per year"
+published = 6.20
+published_t = 3.26           # 6.20 / (9.73 / sqrt(26.2))
+where = "Table I, Panel I, portfolio 6, without b-a (logs)"
+
+[[effect]]
+id = "low_rate_side"
+label = "The dollar against low-rate currencies, before costs"
+unit = "% per year"
+published = 2.33
+published_t = 1.45           # 2.33 / (8.23 / sqrt(26.2))
+where = "Table I, Panel I, portfolio 1 with the opposite sign, without b-a (logs)"
+
+[[effect]]
+id = "interest_kept"
+label = "Part of the interest gap that exchange rates did not take back"
+unit = "% of the gap"
+published = 71.2             # 8.53 / (9.01 + 2.97)
+where = "Table I, Panel I: excess return over forward discount, portfolio 6 minus 1"
+
+[[effect]]
+id = "volatility_loss"
+label = "Loss of the spread when stock market volatility rises"
+unit = "% per month and unit of log volatility"
+published = 1.18             # 0.37 + 0.81
+where = "Table XIII, Panel I, all countries, portfolio 1 minus 6"
+
+[[effect]]
+id = "policy_rates"
+label = "Developed currencies ranked on central bank rates"
+unit = "% per year"
+published = 5.88
+published_t = 3.12           # 5.88 / (9.64 / sqrt(26.2))
+where = "Table I, Panel II, portfolio 5 minus 1, without b-a (logs, ranked on forward discounts)"
+
+[proof]
+module = "CurrencyCarry"
+theorems = ["CurrencyCarry.carry_premium", "CurrencyCarry.lower_rate_lower_premium", "CurrencyCarry.carry_is_world_shock"]
+says = [
+  "In the paper's model, lending in some currencies and borrowing in others earns a premium for the world shock only: the investor's exposure to it, times how much more exposed the countries are whose currencies are borrowed.",
+  "If volatility lowers interest rates, a country whose loading on world risk (its lasting sensitivity to it) and whose present volatility are both at least those of another has no higher rate, and its currency no higher premium.",
+  "What surprises the carry trader is the world shock, plus a remainder of the countries' own shocks whose variance is at most a bound that shrinks as both groups grow.",
+]
+
+[proof.outcome]
+module = "CurrencyCarryOutcome"
+theorems = ["CurrencyCarryOutcome.pays_iff_exposed_enough", "CurrencyCarryOutcome.calm_leaves_the_part_kept", "CurrencyCarryOutcome.less_was_kept", "CurrencyCarryOutcome.luck_is_enough"]
+says = [
+  "In the paper's model, between two equally volatile countries, the part of the interest gap that the trader keeps on average is the trader's own exposure to the world shock divided by the middle of the exposures of the two countries. The trade pays on average exactly when this part exceeds the cost as a part of the gap.",
+  "If the variances of all shocks in the model fall by the same factor, the interest gap and the expected return fall by that factor too, and the part kept stays the same.",
+  "From publication to April 2020 the trader kept 37% of the gap instead of 75%, and costs took 22%; if the averages of the sample were what one could expect and the gap had shrunk by such a calm alone, 5.1% a year before costs could still have been expected, not the 2.5% that was earned.",
+  "If nothing had changed, two independent estimates of the part kept, with our standard errors, would on average be further apart (in squared distance) than ours are (71% and 30%, in logs), so luck is enough to explain the fall.",
+]
+
+[summary]
+note = "From 2010 to May 2021 the carry trade earned almost nothing after costs, but eleven years are too few to call it dead; a version with central bank rates still earned something before costs, up to 2026."
+who_pays = "Most likely those who owe high-rate currencies and pay for foreign money; perhaps also savers who hold low-rate currencies as shelter from crises."
+kind = "carry"
+horizon = "a month"
+why = "Since 2010 high-rate currencies fell by about as much as their extra interest paid, so almost nothing was left; eleven years cannot say whether that lasts."

@@ -1,0 +1,112 @@
+# Written before any day after 2020-12-31 was used in this study. What was known by then is in README.md, "Deviations and limits".
+
+[paper]
+title = "101 Formulaic Alphas"
+short = "The 101 formulas"
+authors = ["Zura Kakushadze"]
+year = 2016
+journal = "Wilmott"
+journal_short = "Wilmott"
+reference = "2016(84), 72-80"
+doi = "10.1002/wilm.10525"
+published = "2016-07"  # the issue of the journal; the formulas were on arXiv from 5 January 2016
+sample = ["2010-01", "2013-12"]
+topic = "Statistical arbitrage"
+
+# The stocks and days of the paper belong to WorldQuant. The futures of Binance begin in 2019, our candles in 2020: every day used
+# here comes after the formulas were in print. 2020 was used to write the code, the days since 2021 are the test.
+[windows]
+development = ["2020-01-01", "2020-12-31"]
+
+[data]
+sources = [
+  "Binance public archive: five-minute candles and funding of all 935 USDT futures listed since 2020, delisted ones included, and from December 2025 those on shares, metals and oil too",
+  "The article on arXiv, from which the program reads the formulas",
+]
+fidelity = "transfer"
+note = "US stocks, 2010 to 2013, returns of WorldQuant that are not public; here futures of Binance, most of them on coins, that anybody can trade"
+
+# Known each midnight: the 50 contracts with the largest traded value of the last 30 days, at least 60 days old.
+[universe]
+top = 50
+days = 30
+age = 60
+
+# Fee by date from catalogue/fees.csv, plus one price step, plus one basis point, on everything bought or sold.
+[costs]
+client = "regular"
+extra_bp = 1.0
+
+# The ten formulas with the highest average after costs over the past year, chosen anew each month.
+[picked]
+number = 10
+past = 365
+
+# Table 1: median and mean of the 101 formulas.
+[published]
+sharpe = [2.224, 2.265]
+turnover = [0.4752, 0.5456]
+holding_days = [2.104, 2.391]
+correlation = [14.31, 15.86]
+
+[figure]
+block_years = 0.25
+
+[[effect]]
+id = "sharpe"
+label = "Average Sharpe ratio of the formulas"
+unit = "a year"
+published = 2.265
+where = "Table 1, mean"
+main = true
+
+[[effect]]
+id = "mix"
+label = "All formulas in equal parts"
+unit = "% per year"
+tradable = true
+
+[[effect]]
+id = "picked"
+label = "The ten best of the past year, chosen anew each month"
+unit = "% per year"
+
+[[effect]]
+id = "unshared"
+label = "What two formulas do not share: 100 less their average correlation"
+unit = "%"
+published = 84.14
+where = "Table 1, 100 less the mean of 15.86; abstract"
+
+[[effect]]
+id = "fade"
+label = "Change of the average Sharpe ratio from one year to the next"
+unit = "per year"
+
+[proof]
+module = "FormulaicAlphas"
+theorems = ["FormulaicAlphas.sharpe_of_mix", "FormulaicAlphas.correlation_sets_the_ceiling", "FormulaicAlphas.the_mix_pays_first"]
+says = [
+  "Take n formulas that are alike and have the same correlation ρ, not below zero, with each other. Mixed in equal parts, they have the Sharpe ratio of one of them times the square root of n / (1 + (n − 1) ρ).",
+  "However many such formulas are added, if they do not lose and ρ is above zero, their mix never exceeds the Sharpe ratio of one formula divided by the square root of the correlation.",
+  "Because purchases of one formula are set off against sales of another, the mix pays after costs whenever its formulas pay on average, even when it is scaled up to use the whole capital.",
+]
+
+[proof.outcome]
+module = "FormulaicAlphasOutcome"
+theorems = ["FormulaicAlphasOutcome.a_mix_gains_iff", "FormulaicAlphasOutcome.gain_of_changing_weights", "FormulaicAlphasOutcome.mixing_keeps_the_sign", "FormulaicAlphasOutcome.netting_cannot_save_it", "FormulaicAlphasOutcome.not_even_with_luck"]
+says = [
+  "However many formulas are mixed, with any fixed weights that add up to one and any correlation, the mix is expected to earn something exactly when the average formula and what the weights know (how much more weight the better formulas get) add up to more than zero.",
+  "This stays true when the weights are chosen anew again and again: the mix earns what the average formula earns plus what the weights know.",
+  "Mixing formulas that are alike keeps the sign of their ratio of gain to risk: it multiplies a gain and turns nothing into nothing.",
+  "If the formulas earn nothing on average before costs, setting off purchases against sales cannot save their mix in equal parts: it loses as soon as it trades.",
+  "With the measured averages, even if the formulas were alike and better than measured by twice the standard error, they would have, together, too little gain per unit of risk to pay the costs of our mix.",
+]
+
+[summary]
+note = "On futures of Binance the 101 formulas earned nothing before costs from 2021 to 2026, and their mix lost 26% a year after costs; we found the low correlation of the paper, but not its gain."
+who_pays = "We saw nobody who pays the followers of the formulas; they themselves pay the exchange and those who quote the prices."
+kind = "many rules"
+horizon = "a day"
+why = "The average formula earned nothing before costs, and mixing spreads the risk but cannot add a gain that is not there; trading nearly the whole capital every day turned this into a large loss."
+fades = "nothing was there to fade"

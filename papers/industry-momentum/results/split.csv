@@ -1,0 +1,9 @@
+Portfolios,Months,Stock momentum %,t,Explained %,Share explained,Left %,t of what is left,Industry momentum %,Not explained by stocks %,t of that
+"our strategy, held six months",In the sample,0.799353,2.9001,0.290506,36.3427,0.508847,2.43874,0.300704,-0.0712595,-0.585838
+"our strategy, held six months",After the sample,0.504543,1.74292,0.392936,77.8794,0.111608,0.372508,0.38504,0.171308,0.958632
+"fifths by size, monthly",In the sample,0.799353,2.9001,0.0627556,7.8508,0.736598,3.55759,0.0829356,-0.326542,-2.0686
+"fifths by size, monthly",After the sample,0.504543,1.74292,0.400957,79.4693,0.103586,0.349066,0.413318,0.179375,0.924023
+"fifths, equal weights, monthly",In the sample,0.637469,2.59483,0.249229,39.0967,0.38824,1.89792,0.310805,0.117907,0.865804
+"fifths, equal weights, monthly",After the sample,0.858151,3.02998,0.540557,62.9909,0.317594,0.91484,0.578291,0.242019,1.23762
+"held six months, equal weights",In the sample,0.541082,1.77574,0.324057,59.8905,0.217025,0.960378,0.242666,0.110225,0.948239
+"held six months, equal weights",After the sample,0.91599,2.24117,0.558253,60.9453,0.357738,0.827371,0.487174,0.226358,1.07283

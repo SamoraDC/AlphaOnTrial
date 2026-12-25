@@ -1,0 +1,978 @@
+{
+ "slug": "value-and-size",
+ "sealed": false,
+ "design_sha256": "66668fbb9c55a2d53dc0fcde722e76b26d4aac39ed9f4c9085ea30d3e2a5a7d4",
+ "engine_sha256": "d8d7f43407fbe8e05651b0b7d445d47860559f02f4ce26d14408cd6f3c30aabe",
+ "openings": [
+  {
+   "inherited": true,
+   "opened": "2026-12-23",
+   "effects": [
+    "value",
+    "size"
+   ],
+   "note": "in the old project, under the protocol of commit `875fbf2`"
+  },
+  {
+   "design_commit": "88469ceb86ea5cc97384aeb794469c1fc05dca20",
+   "design_sha256": "66668fbb9c55a2d53dc0fcde722e76b26d4aac39ed9f4c9085ea30d3e2a5a7d4",
+   "engine_commit": "d4e5d92c23ae76ae52db92674e139ed8e300a21b",
+   "engine_sha256": "e7f614bc2b50495d132aed2aeff4af37c2787f3f7b80b3ad48aeea6c69cc0f82",
+   "opened": "2026-12-24",
+   "moved": []
+  }
+ ],
+ "verdict": {
+  "reproduction": "reproduced",
+  "after_sample": "inconclusive",
+  "tradable": "not shown"
+ },
+ "effects": {
+  "value": {
+   "windows": {
+    "in_sample": {
+     "from": "1963-07-31",
+     "to": "1991-12-31",
+     "estimate": 0.377222,
+     "std_error": 0.158371,
+     "t": 2.38189,
+     "n": 342,
+     "freedom": 19.0,
+     "interval": [
+      0.0457476,
+      0.708697
+     ],
+     "clear": true,
+     "net": {
+      "estimate": 0.322222,
+      "std_error": 0.158371,
+      "t": 2.0346,
+      "n": 342,
+      "freedom": 19.0,
+      "interval": [
+       -0.00925243,
+       0.653697
+      ],
+      "clear": false
+     },
+     "details": {}
+    },
+    "before_sample": {
+     "from": "1926-07-31",
+     "to": "1963-06-30",
+     "estimate": 0.45036,
+     "std_error": 0.238681,
+     "t": 1.88687,
+     "n": 444,
+     "freedom": 23.0,
+     "interval": [
+      -0.0433891,
+      0.94411
+     ],
+     "clear": false,
+     "net": {
+      "estimate": 0.39536,
+      "std_error": 0.238681,
+      "t": 1.65644,
+      "n": 444,
+      "freedom": 23.0,
+      "interval": [
+       -0.0983891,
+       0.88911
+      ],
+      "clear": false
+     },
+     "details": {}
+    },
+    "after_sample": {
+     "from": "1992-01-31",
+     "to": "2026-10-31",
+     "estimate": 0.233278,
+     "std_error": 0.223655,
+     "t": 1.04303,
+     "n": 418,
+     "freedom": 22.0,
+     "interval": [
+      -0.230554,
+      0.697109
+     ],
+     "clear": false,
+     "net": {
+      "estimate": 0.178278,
+      "std_error": 0.223655,
+      "t": 0.797111,
+      "n": 418,
+      "freedom": 22.0,
+      "interval": [
+       -0.285554,
+       0.642109
+      ],
+      "clear": false
+     },
+     "details": {}
+    },
+    "until_publication": {
+     "from": "1992-01-31",
+     "to": "1993-02-28",
+     "estimate": 2.365,
+     "std_error": 1.69239,
+     "t": 1.39743,
+     "n": 14,
+     "freedom": 2.0,
+     "interval": [
+      -4.91677,
+      9.64677
+     ],
+     "clear": false,
+     "net": {
+      "estimate": 2.31,
+      "std_error": 1.69239,
+      "t": 1.36493,
+      "n": 14,
+      "freedom": 2.0,
+      "interval": [
+       -4.97177,
+       9.59177
+      ],
+      "clear": false
+     },
+     "details": {}
+    },
+    "after_publication": {
+     "from": "1993-03-31",
+     "to": "2026-10-31",
+     "estimate": 0.159406,
+     "std_error": 0.2158,
+     "t": 0.738673,
+     "n": 404,
+     "freedom": 21.0,
+     "interval": [
+      -0.289376,
+      0.608188
+     ],
+     "clear": false,
+     "net": {
+      "estimate": 0.104406,
+      "std_error": 0.2158,
+      "t": 0.483808,
+      "n": 404,
+      "freedom": 21.0,
+      "interval": [
+       -0.344376,
+       0.553188
+      ],
+      "clear": false
+     },
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "reproduced",
+    "after_sample": "inconclusive"
+   },
+   "ours_over_published": 0.943056,
+   "decay": {
+    "kept": 0.618409,
+    "kept_interval": [
+     -0.754483,
+     5.42572
+    ],
+    "drop": 0.143945,
+    "drop_t": 0.525252,
+    "drop_p": 0.301214,
+    "half_life_years": 22.9338,
+    "half_life_interval": [
+     0.0,
+     "infinite"
+    ],
+    "power": 0.36436,
+    "power_of_halving": 0.16635,
+    "detectable": 0.655662
+   },
+   "break": {
+    "date": "2007-02-28",
+    "before": 0.473709,
+    "after": -0.0895781,
+    "statistic": 4.31208,
+    "p": 0.476417,
+    "searched": [
+     "1966-09-30",
+     "2023-09-30"
+    ]
+   }
+  },
+  "size": {
+   "windows": {
+    "in_sample": {
+     "from": "1963-07-31",
+     "to": "1991-12-31",
+     "estimate": 0.259298,
+     "std_error": 0.235398,
+     "t": 1.10153,
+     "n": 342,
+     "freedom": 19.0,
+     "interval": [
+      -0.233396,
+      0.751992
+     ],
+     "clear": false,
+     "net": {
+      "estimate": 0.202298,
+      "std_error": 0.235398,
+      "t": 0.859388,
+      "n": 342,
+      "freedom": 19.0,
+      "interval": [
+       -0.290396,
+       0.694992
+      ],
+      "clear": false
+     },
+     "details": {}
+    },
+    "before_sample": {
+     "from": "1926-07-31",
+     "to": "1963-06-30",
+     "estimate": 0.197162,
+     "std_error": 0.178289,
+     "t": 1.10585,
+     "n": 444,
+     "freedom": 23.0,
+     "interval": [
+      -0.171658,
+      0.565982
+     ],
+     "clear": false,
+     "net": {
+      "estimate": 0.140162,
+      "std_error": 0.178289,
+      "t": 0.78615,
+      "n": 444,
+      "freedom": 23.0,
+      "interval": [
+       -0.228658,
+       0.508982
+      ],
+      "clear": false
+     },
+     "details": {}
+    },
+    "after_sample": {
+     "from": "1992-01-31",
+     "to": "2026-10-31",
+     "estimate": 0.0498086,
+     "std_error": 0.125404,
+     "t": 0.397186,
+     "n": 418,
+     "freedom": 22.0,
+     "interval": [
+      -0.210263,
+      0.30988
+     ],
+     "clear": false,
+     "net": {
+      "estimate": -0.00719139,
+      "std_error": 0.125404,
+      "t": -0.0573459,
+      "n": 418,
+      "freedom": 22.0,
+      "interval": [
+       -0.267263,
+       0.25288
+      ],
+      "clear": false
+     },
+     "details": {}
+    },
+    "until_publication": {
+     "from": "1992-01-31",
+     "to": "1993-02-28",
+     "estimate": 0.390714,
+     "std_error": 0.631057,
+     "t": 0.619143,
+     "n": 14,
+     "freedom": 2.0,
+     "interval": [
+      -2.3245,
+      3.10593
+     ],
+     "clear": false,
+     "net": {
+      "estimate": 0.333714,
+      "std_error": 0.631057,
+      "t": 0.528818,
+      "n": 14,
+      "freedom": 2.0,
+      "interval": [
+       -2.3815,
+       3.04893
+      ],
+      "clear": false
+     },
+     "details": {}
+    },
+    "after_publication": {
+     "from": "1993-03-31",
+     "to": "2026-10-31",
+     "estimate": 0.037995,
+     "std_error": 0.131239,
+     "t": 0.28951,
+     "n": 404,
+     "freedom": 21.0,
+     "interval": [
+      -0.234931,
+      0.310922
+     ],
+     "clear": false,
+     "net": {
+      "estimate": -0.019005,
+      "std_error": 0.131239,
+      "t": -0.144812,
+      "n": 404,
+      "freedom": 21.0,
+      "interval": [
+       -0.291931,
+       0.253922
+      ],
+      "clear": false
+     },
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "reproduced",
+    "after_sample": "nothing to follow"
+   },
+   "ours_over_published": 0.960364,
+   "decay": {
+    "kept": 0.19209,
+    "kept_interval": null,
+    "drop": 0.20949,
+    "drop_t": 0.785436,
+    "drop_p": 0.219254,
+    "half_life_years": 4.66396,
+    "half_life_interval": null,
+    "power": 0.506845,
+    "power_of_halving": 0.121017,
+    "detectable": 0.367631
+   },
+   "break": {
+    "date": "1969-02-28",
+    "before": 1.06597,
+    "after": 0.0549495,
+    "statistic": 6.76609,
+    "p": 0.180497,
+    "searched": [
+     "1966-09-30",
+     "2023-09-30"
+    ]
+   }
+  },
+  "value_side": {
+   "windows": {
+    "in_sample": {
+     "from": "1963-07-31",
+     "to": "1991-12-31",
+     "estimate": 0.193441,
+     "std_error": 0.0717192,
+     "t": 2.6972,
+     "n": 342,
+     "freedom": 19.0,
+     "interval": [
+      0.0433309,
+      0.343551
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    },
+    "before_sample": {
+     "from": "1926-07-31",
+     "to": "1963-06-30",
+     "estimate": 0.256378,
+     "std_error": 0.13511,
+     "t": 1.89756,
+     "n": 444,
+     "freedom": 23.0,
+     "interval": [
+      -0.0231173,
+      0.535874
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    },
+    "after_sample": {
+     "from": "1992-01-31",
+     "to": "2026-10-31",
+     "estimate": 0.117971,
+     "std_error": 0.103098,
+     "t": 1.14427,
+     "n": 418,
+     "freedom": 22.0,
+     "interval": [
+      -0.0958401,
+      0.331783
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    },
+    "until_publication": {
+     "from": "1992-01-31",
+     "to": "1993-02-28",
+     "estimate": 1.14509,
+     "std_error": 0.901268,
+     "t": 1.27053,
+     "n": 14,
+     "freedom": 2.0,
+     "interval": [
+      -2.73276,
+      5.02293
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    },
+    "after_publication": {
+     "from": "1993-03-31",
+     "to": "2026-10-31",
+     "estimate": 0.0823782,
+     "std_error": 0.0988789,
+     "t": 0.833122,
+     "n": 404,
+     "freedom": 21.0,
+     "interval": [
+      -0.123252,
+      0.288008
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "after_sample": "inconclusive"
+   },
+   "decay": {
+    "kept": 0.609857,
+    "kept_interval": [
+     -0.55872,
+     3.42258
+    ],
+    "drop": 0.0754697,
+    "drop_t": 0.600923,
+    "drop_p": 0.275725,
+    "half_life_years": 22.2212,
+    "half_life_interval": [
+     0.0,
+     "infinite"
+    ],
+    "power": 0.434215,
+    "power_of_halving": 0.187176,
+    "detectable": 0.302239
+   },
+   "break": {
+    "date": "2007-02-28",
+    "before": 0.225916,
+    "after": -0.0113307,
+    "statistic": 3.56062,
+    "p": 0.614864,
+    "searched": [
+     "1966-09-30",
+     "2023-09-30"
+    ]
+   }
+  },
+  "growth_side": {
+   "windows": {
+    "in_sample": {
+     "from": "1963-07-31",
+     "to": "1991-12-31",
+     "estimate": 0.183651,
+     "std_error": 0.0888092,
+     "t": 2.06793,
+     "n": 342,
+     "freedom": 19.0,
+     "interval": [
+      -0.00222884,
+      0.369531
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    },
+    "before_sample": {
+     "from": "1926-07-31",
+     "to": "1963-06-30",
+     "estimate": 0.194006,
+     "std_error": 0.10913,
+     "t": 1.77776,
+     "n": 444,
+     "freedom": 23.0,
+     "interval": [
+      -0.0317462,
+      0.419758
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    },
+    "after_sample": {
+     "from": "1992-01-31",
+     "to": "2026-10-31",
+     "estimate": 0.115726,
+     "std_error": 0.126712,
+     "t": 0.913302,
+     "n": 418,
+     "freedom": 22.0,
+     "interval": [
+      -0.147058,
+      0.378511
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    },
+    "until_publication": {
+     "from": "1992-01-31",
+     "to": "1993-02-28",
+     "estimate": 1.22011,
+     "std_error": 0.792105,
+     "t": 1.54034,
+     "n": 14,
+     "freedom": 2.0,
+     "interval": [
+      -2.18804,
+      4.62826
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    },
+    "after_publication": {
+     "from": "1993-03-31",
+     "to": "2026-10-31",
+     "estimate": 0.0774554,
+     "std_error": 0.123638,
+     "t": 0.626471,
+     "n": 404,
+     "freedom": 21.0,
+     "interval": [
+      -0.179663,
+      0.334574
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "after_sample": "nothing to follow"
+   },
+   "decay": {
+    "kept": 0.630142,
+    "kept_interval": [
+     -1.23007,
+     51.818
+    ],
+    "drop": 0.0679248,
+    "drop_t": 0.438974,
+    "drop_p": 0.331575,
+    "half_life_years": 23.9631,
+    "half_life_interval": [
+     0.0,
+     "infinite"
+    ],
+    "power": 0.283137,
+    "power_of_halving": 0.144147,
+    "detectable": 0.371466
+   },
+   "break": {
+    "date": "2007-02-28",
+    "before": 0.247879,
+    "after": -0.0778852,
+    "statistic": 4.56635,
+    "p": 0.434101,
+    "searched": [
+     "1966-09-30",
+     "2023-09-30"
+    ]
+   }
+  },
+  "shared_movement": {
+   "windows": {
+    "in_sample": {
+     "from": "1963-07-31",
+     "to": "1991-12-31",
+     "estimate": 13.9847,
+     "std_error": 1.55448,
+     "t": 8.99642,
+     "n": 342,
+     "freedom": 19.0,
+     "interval": [
+      10.7312,
+      17.2383
+     ],
+     "clear": true,
+     "net": null,
+     "details": {
+      "market_alone": 79.3753,
+      "three_factors": 93.3601
+     }
+    },
+    "before_sample": {
+     "from": "1926-07-31",
+     "to": "1963-06-30",
+     "estimate": 10.9517,
+     "std_error": 2.18828,
+     "t": 5.00468,
+     "n": 444,
+     "freedom": 23.0,
+     "interval": [
+      6.42485,
+      15.4785
+     ],
+     "clear": true,
+     "net": null,
+     "details": {
+      "market_alone": 80.3492,
+      "three_factors": 91.3009
+     }
+    },
+    "after_sample": {
+     "from": "1992-01-31",
+     "to": "2026-10-31",
+     "estimate": 20.782,
+     "std_error": 4.07769,
+     "t": 5.09652,
+     "n": 418,
+     "freedom": 22.0,
+     "interval": [
+      12.3254,
+      29.2386
+     ],
+     "clear": true,
+     "net": null,
+     "details": {
+      "market_alone": 68.4456,
+      "three_factors": 89.2276
+     }
+    },
+    "after_publication": {
+     "from": "1993-03-31",
+     "to": "2026-10-31",
+     "estimate": 20.3701,
+     "std_error": 4.13486,
+     "t": 4.92642,
+     "n": 404,
+     "freedom": 21.0,
+     "interval": [
+      11.7712,
+      28.969
+     ],
+     "clear": true,
+     "net": null,
+     "details": {
+      "market_alone": 68.9563,
+      "three_factors": 89.3264
+     }
+    }
+   },
+   "verdict": {
+    "reproduction": "reproduced",
+    "after_sample": "holds"
+   },
+   "ours_over_published": 0.920049,
+   "decay": {
+    "kept": 1.48605,
+    "kept_interval": [
+     0.862475,
+     2.26933
+    ],
+    "drop": -6.79725,
+    "drop_t": -1.5576,
+    "drop_p": 0.934753,
+    "half_life_years": "infinite",
+    "half_life_interval": [
+     79.5299,
+     "infinite"
+    ],
+    "power": 0.905994,
+    "power_of_halving": 0.467657,
+    "detectable": 11.9541
+   },
+   "break": null
+  },
+  "earnings_yield_explained": {
+   "windows": {
+    "in_sample": {
+     "from": "1963-07-31",
+     "to": "1991-12-31",
+     "estimate": 0.57904,
+     "std_error": 0.201839,
+     "t": 2.86883,
+     "n": 342,
+     "freedom": 19.0,
+     "interval": [
+      0.156587,
+      1.00149
+     ],
+     "clear": true,
+     "net": null,
+     "details": {
+      "market_alone": 0.493614,
+      "market_alone_t": 2.37884,
+      "three_factors": -0.0854264,
+      "three_factors_t": -0.701035
+     }
+    },
+    "before_sample": {
+     "from": "1951-07-31",
+     "to": "1963-06-30",
+     "estimate": 0.232692,
+     "std_error": 0.177144,
+     "t": 1.31357,
+     "n": 144,
+     "freedom": 10.0,
+     "interval": [
+      -0.162011,
+      0.627394
+     ],
+     "clear": false,
+     "net": null,
+     "details": {
+      "market_alone": 0.897869,
+      "market_alone_t": 3.2506,
+      "three_factors": 0.665177,
+      "three_factors_t": 2.89668
+     }
+    },
+    "after_sample": {
+     "from": "1992-01-31",
+     "to": "2026-10-31",
+     "estimate": 0.263877,
+     "std_error": 0.246064,
+     "t": 1.07239,
+     "n": 418,
+     "freedom": 22.0,
+     "interval": [
+      -0.246428,
+      0.774182
+     ],
+     "clear": false,
+     "net": null,
+     "details": {
+      "market_alone": 0.290021,
+      "market_alone_t": 1.19684,
+      "three_factors": 0.0261435,
+      "three_factors_t": 0.202464
+     }
+    },
+    "after_publication": {
+     "from": "1993-03-31",
+     "to": "2026-10-31",
+     "estimate": 0.196448,
+     "std_error": 0.24465,
+     "t": 0.802978,
+     "n": 404,
+     "freedom": 21.0,
+     "interval": [
+      -0.312328,
+      0.705225
+     ],
+     "clear": false,
+     "net": null,
+     "details": {
+      "market_alone": 0.235883,
+      "market_alone_t": 0.96428,
+      "three_factors": 0.039435,
+      "three_factors_t": 0.300014
+     }
+    }
+   },
+   "verdict": {
+    "reproduction": "reproduced",
+    "after_sample": "inconclusive"
+   },
+   "ours_over_published": 0.933936,
+   "decay": {
+    "kept": 0.455715,
+    "kept_interval": [
+     -0.479839,
+     2.33958
+    ],
+    "drop": 0.315163,
+    "drop_t": 0.990285,
+    "drop_p": 0.163965,
+    "half_life_years": 13.0576,
+    "half_life_interval": [
+     0.0,
+     "infinite"
+    ],
+    "power": 0.613993,
+    "power_of_halving": 0.226523,
+    "detectable": 0.721356
+   },
+   "break": null
+  }
+ },
+ "sources": [
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/Historical_Archives/08%202005%20Update/ftp/F-F_Research_Data_Factors_TXT.zip",
+   "sha256": "5788b202778d8249dfdc279590374f81f19432cd7576932d6df6ef8131a2c74a",
+   "bytes": 11538,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/Historical_Archives/08%202006%20Update/ftp/F-F_Research_Data_Factors_TXT.zip",
+   "sha256": "6e240321b8b0d53e262e1b00f9750af828a09a66b5335fad0bdcbc8e45674ebb",
+   "bytes": 11690,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/Historical_Archives/08%202007%20Update/ftp/F-F_Research_Data_Factors_TXT.zip",
+   "sha256": "acc4cc3b2c051cc67e715ab75ef2015657b8bace2be9557c05668da9fcbf1185",
+   "bytes": 11820,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/Historical_Archives/08%202008%20Update/ftp/F-F_Research_Data_Factors_TXT.zip",
+   "sha256": "dd5d9315661b11013a30b04f53e7df7b233a8bf6c8cf20db69b314650f3a76b3",
+   "bytes": 12006,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/Historical_Archives/08%202011%20Update/ftp/F-F_Research_Data_Factors_TXT.zip",
+   "sha256": "0e5dea60156bc913ee2e3211b5d2b48e0fa89e0f2202f5604440d222b7f03465",
+   "bytes": 12377,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/Historical_Archives/08%202012%20Update/ftp/F-F_Research_Data_Factors_TXT.zip",
+   "sha256": "6e5704ebe46d2d57ad5d446a57a52a8137220f0252215ace541e44395ea72f67",
+   "bytes": 12535,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/Historical_Archives/08%202013%20Update/ftp/F-F_Research_Data_Factors_TXT.zip",
+   "sha256": "c0023f35b3e9798354aba9ba2645c86a42e4c4fdb21f85991f228735ab931b7d",
+   "bytes": 12614,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/Historical_Archives/08%202014%20Update/ftp/F-F_Research_Data_Factors_TXT.zip",
+   "sha256": "e778483cfcf4041821601433a5e470fd4b255082fa0355b35f70307a515f68e9",
+   "bytes": 12735,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/Historical_Archives/08%202015%20Update/ftp/F-F_Research_Data_Factors_CSV.zip",
+   "sha256": "d40f89a404b677d1bb071b1554acaa71ec50c7d50b46b1c2037e55230b0d1b4c",
+   "bytes": 12995,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/Historical_Archives/08%202016%20Update/ftp/F-F_Research_Data_Factors_CSV.zip",
+   "sha256": "7b5ae5d6f7d1c70b42de134a70937a34b7665ec7d8a714d1dad96bd7ae13b7ec",
+   "bytes": 13094,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/Historical_Archives/08%202017%20Update/ftp/F-F_Research_Data_Factors_CSV.zip",
+   "sha256": "26369097fe46248596152eedcccc7a3ec6aed755884f34af26a6797c498d21d4",
+   "bytes": 13253,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/Historical_Archives/08%202018%20Update/ftp/F-F_Research_Data_Factors_CSV.zip",
+   "sha256": "ba64a9e1f9ab063d49e42f33650811244814c6396414996de5c2377f742e74e0",
+   "bytes": 13441,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/Historical_Archives/08%202019%20Update/ftp/F-F_Research_Data_Factors_CSV.zip",
+   "sha256": "4c9701e4812baa9b5f6b13f0a8522ff38dea76aba8abfba52f7531ca1f134de4",
+   "bytes": 13577,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/Historical_Archives/08%202020%20Update/ftp/F-F_Research_Data_Factors_CSV.zip",
+   "sha256": "c0c3726daab4ea744924791243013fac97db9ac8b4c4abb1ef89613bd281e145",
+   "bytes": 13689,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/Historical_Archives/08%202021%20Update/ftp/F-F_Research_Data_Factors_CSV.zip",
+   "sha256": "81c676f216c5844bef2b9db8055a4f6bd988ca177d273026ab726a6152acb083",
+   "bytes": 13820,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/Historical_Archives/08%202022%20Update/ftp/F-F_Research_Data_Factors_CSV.zip",
+   "sha256": "846a6d2330504803faf710c608ca17ea0d71abb51a3859595f7fa95d2874dfb0",
+   "bytes": 13923,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/Historical_Archives/08%202023%20Update/ftp/F-F_Research_Data_Factors_CSV.zip",
+   "sha256": "77d9137fd2d9cc0a5afa17bac8305861ce994e7e74284c76fa925fe61f942d7f",
+   "bytes": 12724,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/Historical_Archives/08%202024%20Update/ftp/F-F_Research_Data_Factors_CSV.zip",
+   "sha256": "0b04328f5d25a6037281de3d7778ebd3932aebffba6fd4eb3fdfec44d4ba5a06",
+   "bytes": 12929,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/Historical_Archives/08%202025%20Update/ftp/F-F_Research_Data_Factors_CSV.zip",
+   "sha256": "b70e34975273b2bb267236fc59679a3252cbae3dc4c8bec8d44ea14a3d9ce17e",
+   "bytes": 12885,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/Historical_Archives/09%202009%20Update/ftp/F-F_Research_Data_Factors_TXT.zip",
+   "sha256": "de8e6df768137657f4ee2afecbd1f02d44a7c6bc21995e4172429453bafbe91f",
+   "bytes": 12146,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/Historical_Archives/09%202010%20Update/ftp/F-F_Research_Data_Factors_TXT.zip",
+   "sha256": "a7e253e394d406186ee72ae8d37aecd73b1df36b1617513bb02aeefc2d5bc6b4",
+   "bytes": 12249,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/Historical_Archives/09%202026%20Update/ftp/F-F_Research_Data_Factors_CSV.zip",
+   "sha256": "593f4fbef03181bc0b22ff6292f217689dd1fb79355049ca905d95b262040a66",
+   "bytes": 13065,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/25_Portfolios_5x5_CSV.zip",
+   "sha256": "2620276e6c6bc05e53ced0e329e4285ade808c5f27e195e4bf4615a87e1b1e81",
+   "bytes": 549792,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/6_Portfolios_2x3_CSV.zip",
+   "sha256": "9b2df595953a45509158ce7f3d5efbf0a652024f55bf0c3e7e0974e24cf1d088",
+   "bytes": 149538,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_CSV.zip",
+   "sha256": "f1a8f8fbe751f733e5d4382744cbf0732160a288f10af8aba400867d8fa029ba",
+   "bytes": 13094,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Portfolios_Formed_on_E-P_CSV.zip",
+   "sha256": "415972278d479514fe04f5771a4c6ee4d847814a4979031426045f0c79d07398",
+   "bytes": 164301,
+   "retrieved": "2026-12-24"
+  }
+ ]
+}

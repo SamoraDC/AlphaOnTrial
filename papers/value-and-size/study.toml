@@ -1,0 +1,115 @@
+# The value and size premiums and their published numbers come from the protocol of the old project
+# (legacy/config/research/protocol.toml), which opened the later data for these two on 2026-12-23. The other effects
+# were chosen after that, before any later number of theirs was computed. The costs were raised after that, see below.
+
+[paper]
+title = "Common risk factors in the returns on stocks and bonds"
+short = "Value and size"
+authors = ["Eugene F. Fama", "Kenneth R. French"]
+year = 1993
+journal = "Journal of Financial Economics"
+journal_short = "JFE"
+reference = "33(1), 3-56"
+doi = "10.1016/0304-405X(93)90023-5"
+published = "1993-02"
+topic = "Stock selection"
+
+[windows]
+in_sample = ["1963-07", "1991-12"]
+
+[data]
+sources = ["Kenneth French data library: the three factors, the 6 and the 25 portfolios of size and book-to-market, the portfolios of earnings yield"]
+fidelity = "same"
+note = "the authors' own portfolios, rebuilt since then from corrected data; the two bond factors and the bond portfolios are left out"
+
+# Average cost of trading HML and SMB themselves with small orders, 1963-2013: 5.45 and 5.66 basis points per month in
+# Novy-Marx and Velikov (2016), section 3.2, rounded up. The old project used 0.05 and 0.04, which their Table 3 gives
+# for tenths of the market, a different portfolio. No fee for borrowing shares is included.
+[costs]
+value_pct_month = 0.055
+size_pct_month = 0.057
+
+[regressions]
+minimum_months = 60          # with fewer months the regressions of the last two effects say nothing
+
+# Other numbers of the paper, printed next to ours in the tables.
+[published]
+means = { "Mkt-RF" = 0.43, SMB = 0.27, HML = 0.40 }                  # Table 2
+t_values = { "Mkt-RF" = 1.76, SMB = 1.73, HML = 2.91 }               # Table 2
+january = { SMB = 2.79, HML = 2.50 }                                 # Table 10, a + b
+other_months = { SMB = 0.05, HML = 0.21 }                            # Table 10, a
+mean_error = { "Market alone" = 0.260, "Market, size and value" = 0.088 }   # Table 9a, average absolute intercept
+r2 = { "Market alone" = 0.779, "Market, size and value" = 0.931 }    # Tables 4 and 6, average
+
+[[effect]]
+id = "value"
+label = "Value: high minus low book-to-market"
+unit = "% per month"
+published = 0.40
+published_t = 2.91
+where = "Table 2, HML"
+main = true
+
+[[effect]]
+id = "size"
+label = "Size: small minus big companies"
+unit = "% per month"
+published = 0.27
+published_t = 1.73
+where = "Table 2, SMB"
+
+[[effect]]
+id = "value_side"
+label = "Value companies minus the average group"
+unit = "% per month"
+
+[[effect]]
+id = "growth_side"
+label = "Average group minus growth companies"
+unit = "% per month"
+
+[[effect]]
+id = "shared_movement"
+label = "Movement of 25 portfolios explained by size and value, beyond the market"
+unit = "points of R²"
+published = 15.2             # 93.1 - 77.9
+where = "Tables 4 and 6, average R² of the 25 stock portfolios"
+
+[[effect]]
+id = "earnings_yield_explained"
+label = "Earnings-yield premium explained by size and value, beyond the market"
+unit = "% per month"
+published = 0.62             # (0.46 + 0.20) - (0.08 - 0.04)
+where = "Table 11, highest minus lowest E/P: intercept of regression (i) minus that of regression (ii)"
+
+[proof]
+module = "ValueAndSize"
+theorems = [
+  "ValueAndSize.unexplained_premiums_are_bounded", "ValueAndSize.value_premium_needs_shared_risk",
+  "ValueAndSize.zero_intercepts_iff_priced",
+]
+says = [
+  "If one value of a dollar prices every stock and company news can be diversified away, the squares of the premiums that common risks do not explain add up to no more than a fixed number, however many stocks there are.",
+  "Under the same assumptions, if two separate groups of equally many companies with equal weights differ in expected return, and the groups are large enough for the size of this gap, then they differ in their average sensitivity to a common risk.",
+  "If the factors can be bought and no mix of them is free of risk, they explain every expected return exactly when all intercepts of the regressions are zero.",
+]
+
+[proof.outcome]
+module = "ValueAndSizeOutcome"
+theorems = [
+  "ValueAndSizeOutcome.fair_premium_is_slow_to_see", "ValueAndSizeOutcome.fair_pay_needed",
+  "ValueAndSizeOutcome.more_than_a_century", "ValueAndSizeOutcome.the_whole_premium_would_not_show",
+]
+says = [
+  "If one value of a dollar prices every stock and the returns of different months are not correlated, no strategy with weights fixed in advance, of however many stocks, is expected to reach a t-value of z in fewer months than z² divided by the square of the best monthly return per unit of risk that this value allows.",
+  "Such a strategy can be expected to stand out from luck in the 418 later months only if fair prices allow a yearly Sharpe ratio above 0.33, and to reach the t-value that value had in the 342 months of the sample only if they allow one above 0.44.",
+  "With the premium and the variation of the years after the sample, it takes more than 127 years before the premium is expected to stand out from luck.",
+  "Even the whole premium of the sample would be expected to come to a t-value of only 1.7 in the 35 later years.",
+]
+
+[summary]
+note = "Cheap companies still earned more on average after 1991, but the swings are so large that the premium may be as large as before or gone; the size premium was never clear, and no profit after costs is shown."
+who_pays = "In the sample, most likely buyers of popular growth stocks, among them fund managers; from 2007 to 2020 those who bet on cheap companies."
+kind = "value"
+horizon = "a year"
+why = "The premium swings so much that 35 years cannot tell; most of the loss from 2007 to 2020 came from growth stocks becoming more expensive."

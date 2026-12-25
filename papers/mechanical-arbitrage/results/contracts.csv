@@ -1,0 +1,5 @@
+Contract,"Move after 5 s, bp","Price step, bp",Events a day,"One leg at 0.1 s, mid-prices",After regular fees,Days above zero %
+BTCUSD inverse,0.460686,0.0574247,5217.3,0.58566,-11.2777,100
+BTCUSDT linear,-0.0836945,0.0163911,5165.43,-0.0644751,-11.1856,29.0698
+BTCUSDT spot,0.250305,0.0123079,5849.73,0.179698,-19.971,77.1429
+ETHUSDT spot,0.354871,0.0414794,7102.02,0.2042,-20.5805,82.8571

@@ -1,0 +1,77 @@
+[
+ {
+  "design_commit": "80a9469514c9a0c5ff64d4965620c6df51e4471a",
+  "design_sha256": "4232f77843f8f71ce56d1bef9a04596eb4c91f2f278fe2a3660d1c8f3f255355",
+  "engine_commit": "6f71ab7c4a580870b9dffaf888a79493ce460aff",
+  "engine_sha256": "d6cbd2669e2afba658cd70aa96dac30e774b5b619fce9d2ce51ee9dcc65a1a93",
+  "opened": "2026-12-25",
+  "sealed": {
+   "high": {
+    "in_sample": {
+     "n": 36598,
+     "estimate": 4.13421,
+     "std_error": 0.559654,
+     "net": null,
+     "details": {}
+    }
+   },
+   "free": {
+    "in_sample": {
+     "n": 36598,
+     "estimate": 12.8673,
+     "std_error": 1.48011,
+     "net": null,
+     "details": {}
+    }
+   },
+   "five": {
+    "in_sample": {
+     "n": 1525,
+     "estimate": 27.4011,
+     "std_error": 5.37314,
+     "net": null,
+     "details": {}
+    }
+   },
+   "gap": {
+    "in_sample": {
+     "n": 1525,
+     "estimate": 82.7596,
+     "std_error": 8.55014,
+     "net": null,
+     "details": {}
+    }
+   },
+   "pushed": {
+    "in_sample": {
+     "n": 4566,
+     "estimate": 0.396284,
+     "std_error": 0.0334697,
+     "net": null,
+     "details": {}
+    }
+   },
+   "taker": {
+    "in_sample": {
+     "n": 1350,
+     "estimate": 11.1675,
+     "std_error": 4.00954,
+     "net": {
+      "estimate": 8.64555,
+      "std_error": 3.42919,
+      "t": 2.52117,
+      "n": 1350,
+      "freedom": 48.0,
+      "interval": [
+       1.75071,
+       15.5404
+      ],
+      "clear": true
+     },
+     "details": {}
+    }
+   }
+  },
+  "moved": []
+ }
+]

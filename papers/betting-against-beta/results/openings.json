@@ -1,0 +1,101 @@
+[
+ {
+  "inherited": true,
+  "opened": "2026-12-24",
+  "effects": [
+   "factor"
+  ],
+  "note": "by an agent that surveyed data sources"
+ },
+ {
+  "design_commit": "88469ceb86ea5cc97384aeb794469c1fc05dca20",
+  "design_sha256": "0a385f40b4b1b61b47e49f5edbbac0ab62f4404cd8ae7c91b665b7effced3171",
+  "engine_commit": "d4e5d92c23ae76ae52db92674e139ed8e300a21b",
+  "engine_sha256": "e7f614bc2b50495d132aed2aeff4af37c2787f3f7b80b3ad48aeea6c69cc0f82",
+  "opened": "2026-12-24",
+  "sealed": {
+   "factor": {
+    "in_sample": {
+     "n": 976,
+     "estimate": 0.676297,
+     "std_error": 0.184238,
+     "net": {
+      "estimate": 0.0420557,
+      "std_error": 0.184238,
+      "t": 0.228268,
+      "n": 976,
+      "freedom": 39.0,
+      "interval": [
+       -0.330602,
+       0.414713
+      ],
+      "clear": false
+     },
+     "details": {
+      "sharpe": 0.703352
+     }
+    }
+   },
+   "alpha": {
+    "in_sample": {
+     "n": 976,
+     "estimate": 0.540855,
+     "std_error": 0.156899,
+     "net": null,
+     "details": {}
+    }
+   },
+   "abroad": {
+    "in_sample": {
+     "n": 302,
+     "estimate": 0.756621,
+     "std_error": 0.243875,
+     "net": null,
+     "details": {}
+    }
+   },
+   "by_size": {
+    "in_sample": {
+     "n": 585,
+     "estimate": 0.337818,
+     "std_error": 0.165688,
+     "net": {
+      "estimate": 0.22016,
+      "std_error": 0.164885,
+      "t": 1.33523,
+      "n": 585,
+      "freedom": 27.0,
+      "interval": [
+       -0.118157,
+       0.558477
+      ],
+      "clear": false
+     },
+     "details": {
+      "dollars_bought": 1.40419,
+      "dollars_sold": 0.634351
+     }
+    }
+   },
+   "low_beta_side": {
+    "in_sample": {
+     "n": 585,
+     "estimate": 0.24573,
+     "std_error": 0.0936425,
+     "net": null,
+     "details": {}
+    }
+   },
+   "funding": {
+    "in_sample": {
+     "n": 314,
+     "estimate": 1.87654,
+     "std_error": 1.16997,
+     "net": null,
+     "details": {}
+    }
+   }
+  },
+  "moved": []
+ }
+]

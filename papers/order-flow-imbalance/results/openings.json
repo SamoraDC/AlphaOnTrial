@@ -1,0 +1,18 @@
+[
+ {
+  "design_commit": "88469ceb86ea5cc97384aeb794469c1fc05dca20",
+  "design_sha256": "d6149d0ede99540d2b48f0229131be996f47cf997870b3204fae886cc5c079c7",
+  "engine_commit": "d4e5d92c23ae76ae52db92674e139ed8e300a21b",
+  "engine_sha256": "e7f614bc2b50495d132aed2aeff4af37c2787f3f7b80b3ad48aeea6c69cc0f82",
+  "opened": "2026-12-24",
+  "sealed": {
+   "order_flow": {},
+   "beyond_trades": {},
+   "depth_exponent": {},
+   "still_there": {},
+   "resting_order_loss": {},
+   "on_bybit": {}
+  },
+  "moved": []
+ }
+]

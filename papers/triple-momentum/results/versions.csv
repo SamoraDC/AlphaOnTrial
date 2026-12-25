@@ -1,0 +1,6 @@
+Stocks,Revenue %,Earnings %,Price %,Three %,t,Later: Revenue %,Later: Earnings %,Later: Price %,Later: Three %,Later: t
+"fifths, every stock counts the same, as in the paper",0.605566,0.618995,0.51019,0.578251,4.44066,0.433312,0.219481,0.907223,0.520005,3.39591
+"fifths, weighted by size",-0.0555341,0.127844,0.573636,0.215315,1.6233,0.144421,0.0854105,0.294263,0.174698,0.916104
+"tenths, only stocks above 5 dollars",0.388922,0.699441,1.43056,0.839642,5.84339,0.293302,0.202159,0.688411,0.394624,2.72874
+"tenths, without the smallest fifth of the NYSE",0.147192,0.33295,1.03383,0.504656,2.99515,0.257563,0.0395511,0.744201,0.347105,2.33853
+"tenths, only the NYSE",0.14917,0.360641,0.742952,0.417588,2.19702,0.265861,0.0835024,1.11724,0.488867,2.92792

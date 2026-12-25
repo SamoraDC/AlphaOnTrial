@@ -1,0 +1,7 @@
+Filled,Fills a day,Half-spread,Price moves against it,Before fees,t,Closing,After regular fees,After the best fees,Sharpe before fees
+every market order (paper),12257.9,1.8345,0.808545,1.02595,3.79523,0.32961,-1.4487,0.645624,23.714
+"cautious, by chance (paper)",1127.32,1.85453,1.75307,0.101457,0.821674,0.875666,-3.44998,-1.02045,-1.01722
+first in the queue,10392.2,1.80303,1.42541,0.377627,1.44089,0.243413,-1.97693,0.0953077,9.20428
+middle of the queue,4257.36,1.79627,3.18562,-1.38935,-11.8857,0.392681,-3.98119,-1.85119,-24.936
+end of the queue,4159.46,1.79181,3.3129,-1.52109,-10.3097,0.413034,-4.14425,-2.00713,-25.4566
+only when the price passes,4026.38,1.79019,3.48784,-1.69765,-10.2333,0.476745,-4.40049,-2.2524,-25.9184

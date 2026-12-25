@@ -1,0 +1,6 @@
+Probability of the model,Contracts,Share of the orders %,Hits %,"Price with the forecast after a hit, bp","Price against it after a miss, bp","On average, bp","Cost of a round trip, bp",Hits needed %
+50 to 60%,8,32.2537,54.5884,1.66191,1.34321,0.309577,22.5381,794.685
+60 to 70%,8,29.943,64.7278,2.01741,0.998615,0.967666,22.5381,780.388
+70 to 80%,8,21.9238,74.8586,2.26884,0.667013,1.53649,22.5381,790.404
+80 to 90%,8,11.3153,82.1684,2.49016,0.389739,2.01193,22.5381,796.131
+90% or more,8,4.56418,90.7772,2.79347,-0.335942,2.57496,22.5381,903.432

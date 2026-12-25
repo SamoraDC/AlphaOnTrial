@@ -1,0 +1,101 @@
+[paper]
+title = "The Pre-FOMC Announcement Drift"
+short = "Pre-FOMC drift"
+authors = ["David O. Lucca", "Emanuel Moench"]
+year = 2015
+journal = "The Journal of Finance"
+journal_short = "JF"
+reference = "70(1), 329-371"
+doi = "10.1111/jofi.12196"
+published = "2015-02"
+topic = "Market timing and calendar"
+
+[windows]
+in_sample = ["1994-09", "2011-03"]
+
+[data]
+sources = [
+  "Kenneth French data library: daily US market and bill rate; daily European market",
+  "San Francisco Fed, US Monetary Policy Event-Study Database: dates and hours of the meetings, S&P 500 around the announcement",
+  "Federal Reserve Board, historical materials: meetings of 1980 to 1993",
+  "FRED: closing value of the VIX",
+]
+fidelity = "similar"
+note = "Close to close on the day of the announcement instead of 2 pm to 2 pm; the paper prints the same measure for the CRSP market in its appendix"
+
+# 0.05% of the money moved each way, as in papers/turn-of-the-month and papers/preholiday-returns. This is on the safe side: an order of
+# 100 million dollars in the largest S&P 500 fund costs 0.065% for a round trip (twice 1.25 basis points of commission and 2.0 of market
+# impact), the E-mini future 0.03%. CME Group in The Hedge Fund Journal, April 2015, https://thehedgefundjournal.com/the-big-picture-d1/
+[costs]
+pct_round_trip = 0.10
+
+[figure]
+block_years = 3
+
+[[effect]]
+id = "meeting_day"
+label = "Market above bills on the day of a Fed announcement"
+unit = "% per meeting"
+published = 0.36
+published_t = 3.7
+where = "Table B.3 of the staff report, CRSP value weighted: 2.90% a year over 8 meetings; t from the Sharpe ratio of 0.92 and 132 meetings"
+main = true
+
+[[effect]]
+id = "against_other_days"
+label = "The same minus all other days"
+unit = "% per meeting"
+published = 0.35
+published_t = 3.5
+where = "Table B.3 of the staff report, CRSP value weighted, FOMC dummy"
+
+[[effect]]
+id = "without_announcement"
+label = "Announcement day without the minutes around the announcement"
+unit = "% per meeting"
+published = 0.335
+published_t = 5.6
+where = "Table 2, column 5: S&P 500 from the close to 2 pm"
+
+[[effect]]
+id = "europe_before_news"
+label = "European market above bills, closed before the announcement"
+unit = "% per meeting"
+
+[[effect]]
+id = "more_when_afraid"
+label = "Extra return when the VIX is one standard deviation higher"
+unit = "% per meeting"
+published = 0.31
+published_t = 3.9
+where = "Table 9, column 5: VIX two days before, without 29 October 2008"
+
+[[effect]]
+id = "sharpe_gain"
+label = "Sharpe ratio of holding only these days, minus holding always"
+unit = "per year"
+
+[proof]
+module = "PreFomcDrift"
+theorems = ["PreFomcDrift.calendar_beats_always_iff", "PreFomcDrift.no_timetable_beats_always_iff", "PreFomcDrift.absent_share"]
+says = [
+  "If returns of different days are uncorrelated and the market earns something, holding only chosen days has a better Sharpe ratio than holding always exactly when their share of the premium exceeds the square root of their share of the variance.",
+  "There is exactly one case in which no timetable fixed in advance beats holding always: the market earns no less than bills, and every day pays in proportion to the risk that it adds. So if the market earns more than bills, a calendar that wins shows that some day pays more than its share of the risk.",
+  "If a high premium comes only from investors who step aside, the share of the capacity to bear risk that is absent is one minus the ordinary premium per unit of variance divided by that of the day.",
+]
+
+[proof.outcome]
+module = "PreFomcDriftOutcome"
+theorems = ["PreFomcDriftOutcome.replacing_pays_iff", "PreFomcDriftOutcome.holding_more_pays_iff", "PreFomcDriftOutcome.what_went_wrong"]
+says = [
+  "If returns of different days are uncorrelated and the market earns something, holding only chosen days beats holding always after costs exactly when these days earn more than a bar that rises with what all other days pay.",
+  "Under the same conditions, holding a little more on the chosen days helps exactly when their share of the premium after costs exceeds their share of the variance, which is a much lower bar than its square root.",
+  "With the measured averages, the bar rose from about 0.10% to 0.35% per meeting while the gain fell from 0.36% to 0.13%; either change alone would have left the calendar just ahead before costs. Holding a little more on these days would have helped before costs but not after them.",
+]
+
+[summary]
+note = "The gain on days of Fed announcements fell from 0.36% to 0.13% per meeting, and these data cannot say whether the effect is alive or dead; holding stocks only on these days earned less per unit of risk than holding always, which may be chance."
+who_pays = "Whoever sold stocks before the announcement and bought them back later, perhaps for fear of the news; neither the authors nor our data can name them."
+kind = "market timing"
+horizon = "1 day"
+why = "The meeting days paid less than before and all other days nearly three times as much, so the meetings no longer held enough of the market's gain to make up for staying out on the other days; both changes may be partly chance."

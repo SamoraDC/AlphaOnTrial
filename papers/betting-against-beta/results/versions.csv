@@ -1,0 +1,6 @@
+Factor,Months,Mean %,t,Plain t,Volatility % a year,Sharpe ratio,US market beta,Correlation
+Original file of the authors,1963-07 to 2012-03,0.877474,3.63745,6.56878,11.1923,0.940801,-0.0694299,1
+Their update,1963-07 to 2012-03,0.815985,3.21447,5.75992,11.8695,0.824954,-0.0706645,0.974315
+"Ours, stocks weighted equally",1963-07 to 2012-03,0.548451,3.23158,5.65709,8.12293,0.810226,0.232316,0.517849
+"Ours, stocks weighted by size",1963-07 to 2012-03,0.337818,2.03888,2.47817,11.4214,0.354931,0.138842,0.427927
+"Ours, weighted by size, without leverage",1963-07 to 2012-03,-0.101503,-0.502745,-0.552245,15.3998,-0.0790942,-0.655135,0.392839

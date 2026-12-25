@@ -1,0 +1,5 @@
+Signal,"At mid-prices, bp",t,Half-spreads,Through the book,After regular fees,Round trips a day
+"Side of the next orders, all contracts",0.47916,3.58226,1.30246,5.72536,-16.3079,465.137
+"Side of the next orders, Bitcoin",0.521795,9.8164,0.0204911,0.0779625,-10.622,1058.93
+"Price expected by the model, all contracts",0.373025,2.46114,1.31282,5.80222,-16.4865,817.177
+"Price expected by the model, Bitcoin",0.427595,9.08402,0.018489,0.0841493,-10.7161,1954.44

@@ -1,0 +1,406 @@
+{
+ "slug": "trading-strategies-151",
+ "sealed": false,
+ "design_sha256": "fe16c40c66709f57da0a2c63595b76dcf552fec8822a9965cb4d7bdc517b08db",
+ "engine_sha256": "f4c2675e8f485bbaa943e6d3cf55b8d021dcbcfa7d507f06b12493cb462b4d82",
+ "openings": [
+  {
+   "design_commit": "6f71ab7c4a580870b9dffaf888a79493ce460aff",
+   "design_sha256": "fe16c40c66709f57da0a2c63595b76dcf552fec8822a9965cb4d7bdc517b08db",
+   "engine_commit": "6f71ab7c4a580870b9dffaf888a79493ce460aff",
+   "engine_sha256": "f4c2675e8f485bbaa943e6d3cf55b8d021dcbcfa7d507f06b12493cb462b4d82",
+   "opened": "2026-12-24",
+   "moved": []
+  }
+ ],
+ "verdict": {
+  "reproduction": "not testable",
+  "after_sample": "present",
+  "tradable": "not shown"
+ },
+ "effects": {
+  "sharpe": {
+   "windows": {
+    "development": {
+     "from": "2020-01-03",
+     "to": "2020-12-31",
+     "estimate": 0.885142,
+     "std_error": 0.239662,
+     "t": 3.69329,
+     "n": 305,
+     "freedom": 18.0,
+     "interval": [
+      0.38163,
+      1.38865
+     ],
+     "clear": true,
+     "net": {
+      "estimate": 0.528386,
+      "std_error": 0.261365,
+      "t": 2.02164,
+      "n": 305,
+      "freedom": 18.0,
+      "interval": [
+       -0.0207212,
+       1.07749
+      ],
+      "clear": false
+     },
+     "details": {}
+    },
+    "after_sample": {
+     "from": "2021-01-01",
+     "to": "2026-12-01",
+     "estimate": 0.221021,
+     "std_error": 0.103606,
+     "t": 2.13329,
+     "n": 2161,
+     "freedom": 66.0,
+     "interval": [
+      0.0141656,
+      0.427876
+     ],
+     "clear": true,
+     "net": {
+      "estimate": -0.0328803,
+      "std_error": 0.107253,
+      "t": -0.306566,
+      "n": 2161,
+      "freedom": 66.0,
+      "interval": [
+       -0.247019,
+       0.181258
+      ],
+      "clear": false
+     },
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "not testable",
+    "after_sample": "present"
+   }
+  },
+  "momentum": {
+   "windows": {
+    "development": {
+     "from": "2020-01-03",
+     "to": "2020-12-31",
+     "estimate": 75.833,
+     "std_error": 58.0234,
+     "t": 1.30694,
+     "n": 261,
+     "freedom": 16.0,
+     "interval": [
+      -47.1711,
+      198.837
+     ],
+     "clear": false,
+     "net": {
+      "estimate": 73.3615,
+      "std_error": 58.0473,
+      "t": 1.26382,
+      "n": 261,
+      "freedom": 16.0,
+      "interval": [
+       -49.6934,
+       196.416
+      ],
+      "clear": false
+     },
+     "details": {}
+    },
+    "after_sample": {
+     "from": "2021-01-01",
+     "to": "2026-12-01",
+     "estimate": 49.0191,
+     "std_error": 21.2275,
+     "t": 2.30922,
+     "n": 2161,
+     "freedom": 66.0,
+     "interval": [
+      6.63692,
+      91.4012
+     ],
+     "clear": true,
+     "net": {
+      "estimate": 45.5956,
+      "std_error": 21.1741,
+      "t": 2.15337,
+      "n": 2161,
+      "freedom": 66.0,
+      "interval": [
+       3.32024,
+       87.871
+      ],
+      "clear": true
+     },
+     "details": {}
+    }
+   },
+   "verdict": {
+    "after_sample": "present"
+   }
+  },
+  "trend": {
+   "windows": {
+    "development": {
+     "from": "2020-01-03",
+     "to": "2020-12-31",
+     "estimate": 71.2996,
+     "std_error": 64.8101,
+     "t": 1.10013,
+     "n": 305,
+     "freedom": 18.0,
+     "interval": [
+      -64.8612,
+      207.461
+     ],
+     "clear": false,
+     "net": {
+      "estimate": 61.4465,
+      "std_error": 65.2493,
+      "t": 0.941718,
+      "n": 305,
+      "freedom": 18.0,
+      "interval": [
+       -75.6372,
+       198.53
+      ],
+      "clear": false
+     },
+     "details": {}
+    },
+    "after_sample": {
+     "from": "2021-01-01",
+     "to": "2026-12-01",
+     "estimate": 37.8909,
+     "std_error": 27.0948,
+     "t": 1.39845,
+     "n": 2161,
+     "freedom": 66.0,
+     "interval": [
+      -16.2057,
+      91.9874
+     ],
+     "clear": false,
+     "net": {
+      "estimate": 27.9674,
+      "std_error": 27.2476,
+      "t": 1.02642,
+      "n": 2161,
+      "freedom": 66.0,
+      "interval": [
+       -26.4342,
+       82.369
+      ],
+      "clear": false
+     },
+     "details": {}
+    }
+   },
+   "verdict": {
+    "after_sample": "inconclusive"
+   }
+  },
+  "reversal": {
+   "windows": {
+    "development": {
+     "from": "2020-01-03",
+     "to": "2020-12-31",
+     "estimate": -27.9403,
+     "std_error": 37.1555,
+     "t": -0.751983,
+     "n": 305,
+     "freedom": 18.0,
+     "interval": [
+      -106.001,
+      50.1205
+     ],
+     "clear": false,
+     "net": {
+      "estimate": -61.5267,
+      "std_error": 36.5951,
+      "t": -1.68128,
+      "n": 305,
+      "freedom": 18.0,
+      "interval": [
+       -138.41,
+       15.3568
+      ],
+      "clear": false
+     },
+     "details": {}
+    },
+    "after_sample": {
+     "from": "2021-01-01",
+     "to": "2026-12-01",
+     "estimate": 3.70133,
+     "std_error": 18.9475,
+     "t": 0.195346,
+     "n": 2161,
+     "freedom": 66.0,
+     "interval": [
+      -34.1286,
+      41.5313
+     ],
+     "clear": false,
+     "net": {
+      "estimate": -32.3534,
+      "std_error": 18.9699,
+      "t": -1.70551,
+      "n": 2161,
+      "freedom": 66.0,
+      "interval": [
+       -70.2281,
+       5.52125
+      ],
+      "clear": false
+     },
+     "details": {}
+    }
+   },
+   "verdict": {
+    "after_sample": "inconclusive"
+   }
+  },
+  "carry": {
+   "windows": {
+    "development": {
+     "from": "2020-01-03",
+     "to": "2020-12-31",
+     "estimate": 115.874,
+     "std_error": 61.3228,
+     "t": 1.88957,
+     "n": 305,
+     "freedom": 18.0,
+     "interval": [
+      -12.9608,
+      244.708
+     ],
+     "clear": false,
+     "net": {
+      "estimate": 110.697,
+      "std_error": 61.0384,
+      "t": 1.81357,
+      "n": 305,
+      "freedom": 18.0,
+      "interval": [
+       -17.5398,
+       238.934
+      ],
+      "clear": false
+     },
+     "details": {}
+    },
+    "after_sample": {
+     "from": "2021-01-01",
+     "to": "2026-12-01",
+     "estimate": 14.0442,
+     "std_error": 18.932,
+     "t": 0.741822,
+     "n": 2161,
+     "freedom": 66.0,
+     "interval": [
+      -23.7548,
+      51.8432
+     ],
+     "clear": false,
+     "net": {
+      "estimate": 8.9109,
+      "std_error": 18.9489,
+      "t": 0.470259,
+      "n": 2161,
+      "freedom": 66.0,
+      "interval": [
+       -28.9218,
+       46.7436
+      ],
+      "clear": false
+     },
+     "details": {}
+    }
+   },
+   "verdict": {
+    "after_sample": "inconclusive"
+   }
+  },
+  "combined": {
+   "windows": {
+    "development": {
+     "from": "2020-01-03",
+     "to": "2020-12-31",
+     "estimate": 29.7186,
+     "std_error": 48.8878,
+     "t": 0.607895,
+     "n": 176,
+     "freedom": 12.0,
+     "interval": [
+      -76.7987,
+      136.236
+     ],
+     "clear": false,
+     "net": {
+      "estimate": 7.09407,
+      "std_error": 49.3233,
+      "t": 0.143828,
+      "n": 176,
+      "freedom": 12.0,
+      "interval": [
+       -100.372,
+       114.56
+      ],
+      "clear": false
+     },
+     "details": {}
+    },
+    "after_sample": {
+     "from": "2021-01-01",
+     "to": "2026-12-01",
+     "estimate": 2.42452,
+     "std_error": 13.437,
+     "t": 0.180435,
+     "n": 2161,
+     "freedom": 66.0,
+     "interval": [
+      -24.4034,
+      29.2524
+     ],
+     "clear": false,
+     "net": {
+      "estimate": -19.7673,
+      "std_error": 13.6064,
+      "t": -1.45279,
+      "n": 2161,
+      "freedom": 66.0,
+      "interval": [
+       -46.9335,
+       7.39882
+      ],
+      "clear": false
+     },
+     "details": {}
+    }
+   },
+   "verdict": {
+    "after_sample": "inconclusive"
+   }
+  }
+ },
+ "sources": [
+  {
+   "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/",
+   "files": 22525,
+   "sha256": "bc3ddb5d9bf0cf260ec941dd8ef45b770ba8fcda1d386160204d281bd9e18f35",
+   "bytes": 23150247,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/monthly/klines/",
+   "files": 24050,
+   "sha256": "1e6ef56502bd8e1a3387a20b8c7677f7b38ee1a4a33cba34e8d134d255733967",
+   "bytes": 7128760843,
+   "retrieved": "2026-12-24"
+  }
+ ]
+}

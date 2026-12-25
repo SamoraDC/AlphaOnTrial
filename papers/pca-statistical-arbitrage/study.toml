@@ -1,0 +1,104 @@
+# Written before any day after 2020-12-31 was used in this study. What was known by then is in README.md, "Deviations and limits".
+
+[paper]
+title = "Statistical arbitrage in the US equities market"
+short = "Residuals of common factors"
+authors = ["Marco Avellaneda", "Jeong-Hyun Lee"]
+year = 2010
+journal = "Quantitative Finance"
+journal_short = "QF"
+reference = "10(7), 761-782"
+doi = "10.1080/14697680903124632"
+published = "2010-08"
+sample = ["1997-01", "2007-12"]
+topic = "Statistical arbitrage"
+
+# The stocks of the paper and their history with delisted companies are sold. The futures on coins are another market, and every day of
+# ours lies after the article. 2020 was used to write the code, the days since 2021 are the test.
+[windows]
+development = ["2020-01-01", "2020-12-31"]
+
+[data]
+sources = [
+  "Binance public archive: five-minute candles and funding of all 935 USDT futures listed since 2020, delisted ones included",
+]
+fidelity = "transfer"
+note = "US stocks above a billion dollars, 1997 to 2007, once a day; here futures, nearly all on coins, once a day and every four hours"
+
+# Known at each step: the 50 contracts with the largest traded value of the last 30 days, at least 60 days old.
+[universe]
+top = 50
+days = 30
+age = 60
+# A coin that is worth a dollar hardly moves. The factors divide by the deviation, so that such a coin would fill them.
+pegged = ["USDC", "BUSD", "TUSD", "FDUSD", "USDP", "USDE", "DAI"]
+
+# The paper charges 5 basis points per trade for everything. Ours: the fee by date from catalogue/fees.csv, a price step and one basis point.
+[costs]
+paper_bp = 5.0
+client = "regular"
+extra_bp = 1.0
+
+# Table 19, last column: 15 factors, Sharpe ratio of the whole portfolio.
+[published]
+years = [1997, 1998, 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007]
+sharpe = [1.4, 1.4, 0.2, 2.2, 2.6, 3.4, 0.9, 2.2, 1.2, 1.0, -0.7]
+
+[figure]
+block_years = 0.25
+
+[[effect]]
+id = "residuals"
+label = "Sharpe ratio of the residual strategy (paper: 15 factors; here: factors for 55% of the variance)"
+unit = "a year"
+published = 1.44
+where = "Abstract and Table 19: 15 factors, after 5 basis points per trade"
+main = true
+
+[[effect]]
+id = "five_factors"
+label = "The same with five factors, a fixed number as in the paper"
+unit = "a year"
+
+[[effect]]
+id = "trading_time"
+label = "The same with returns in trading time"
+unit = "a year"
+published = 0.80
+where = "Table 31, 2003 to 2007, 15 factors"
+
+[[effect]]
+id = "four_hours"
+label = "The same every four hours"
+unit = "a year"
+
+[[effect]]
+id = "quiet"
+label = "More gained in a week when the price ran away on little volume"
+unit = "%"
+
+[proof]
+module = "ResidualArbitrage"
+theorems = ["ResidualArbitrage.buying_pays_iff", "ResidualArbitrage.a_pinned_path_always_returns", "ResidualArbitrage.half_of_the_score_is_old"]
+says = [
+  "If the residual is pulled back to a middle that is known, buying pays on average exactly when the score is further below zero than the cost divided by the product of the standard deviation and the part of the distance that comes back.",
+  "The running sum of the residuals begins and ends at zero. For every such path that moves in between, the slope over all steps shows a pull back to the middle, whether there is one or not.",
+  "Take the price of a contract after the common moves are removed. Because the regression has a constant, the score measures how far the midpoint between the first and the last such price of the window is from their average, up to 1/120 of the move over a window of sixty steps: the price of sixty days ago counts as much as that of today.",
+]
+
+[proof.outcome]
+module = "ResidualArbitrageOutcome"
+theorems = ["ResidualArbitrageOutcome.a_bet_on_a_return_pays_iff", "ResidualArbitrageOutcome.small_moves_never_pay", "ResidualArbitrageOutcome.faster_without_more_gain_pays_more", "ResidualArbitrageOutcome.neither_speed_earned_its_costs"]
+says = [
+  "On every path, whoever bets on a return and holds one unit for each unit of distance from a middle earns half of this sum: the squared steps plus the squared distance at the start, less the squared distance at the end. After costs there is a gain exactly when this exceeds the costs.",
+  "If neither the distance at the first such bet nor any step between two decisions is larger than the cost of a round trip, no path leaves a profit; above that size some path does.",
+  "A version that trades k times as much, at no lower price and without gaining more, ends the year behind the slow one by at least k - 1 times the slow one's costs.",
+  "From 2021 to 2026 neither the daily rule nor the one in steps of four hours gained anything before costs on average, and the second traded five and a half times as much, which alone puts it at least 18 percentage points a year behind.",
+]
+
+[summary]
+note = "On the 50 most traded futures of Binance the part of a price that the market does not explain did not come back enough from 2021 to 2026: the Sharpe ratio (gain per unit of risk) was −0.40 a year after the paper's costs, not clearly below zero, against 1.44 published; traded every four hours the rule clearly loses."
+who_pays = "We saw nobody who pays the followers of the rule; they themselves pay the exchange, those who quote the prices and, through funding, the traders on the other side."
+kind = "reversal"
+horizon = "about a week"
+why = "In the first five days after the signal, prices came back on average by less than the cost of a round trip; the same rule, applied six times a day, gained no more and paid about five and a half times the costs."

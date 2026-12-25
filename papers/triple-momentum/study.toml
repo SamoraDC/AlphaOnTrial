@@ -1,0 +1,113 @@
+[paper]
+title = "Does revenue momentum drive or ride earnings or price momentum?"
+short = "Triple momentum"
+authors = ["Hong-Yi Chen", "Sheng-Syan Chen", "Chin-Wen Hsin", "Cheng-Few Lee"]
+year = 2014
+journal = "Journal of Banking & Finance"
+journal_short = "JBF"
+reference = "38, 166-185"
+doi = "10.1016/j.jbankfin.2013.09.021"
+published = "2014-01"
+topic = "Stock selection"
+
+[windows]
+in_sample = ["1974-01", "2009-12"]
+
+[data]
+sources = ["Open Source Asset Pricing, release of October 2026: fifths of all US stocks by revenue surprise, earnings surprise and past return"]
+fidelity = "similar"
+note = "the same three signals and fifths; the stocks that pass all three sorts at once are not public, so the three strategies are held side by side"
+
+# Average trading costs of tenths weighted by size and formed anew each month, 1963 or 1973 to 2013: Novy-Marx and Velikov (2016), Table 3,
+# rows Momentum (return of the last year) and PEAD (SUE). They give no number for revenue surprises, which arrive with the earnings and get
+# their cost.
+# No fee for borrowing shares is included, and trades that cancel between the three strategies are not saved.
+[costs]
+pct_month = { revenue = 0.46, earnings = 0.46, price = 0.65 }
+
+# Percent per month, from the article. "apart": what a signal earns when the other signals of the row are held the same (Table 6: Panel A for
+# all three, Panel B for a pair; there is none for revenue + earnings). "alone" and "crossed": Table 8, Panel A. "together": the spread of
+# the first signal among the stocks that are worst and best by the second (Table 7, Panels A to C).
+# Read the other way round the differences are the same up to rounding: -0.10, 0.77 and 0.48.
+[published]
+alone = { revenue = 0.47, earnings = 0.58, price = 0.72 }
+crossed = { "revenue + price" = 1.09, "earnings + price" = 1.18, "revenue + earnings + price" = 1.44 }
+
+[published.apart]
+"revenue + price" = { revenue = 0.39, price = 0.73 }
+"earnings + price" = { earnings = 0.50, price = 0.70 }
+"revenue + earnings + price" = { revenue = 0.28, earnings = 0.43, price = 0.66 }
+
+[published.together]
+"price, by revenue" = [0.34, 1.08]
+"price, by earnings" = [0.45, 0.92]
+"revenue, by earnings" = [0.43, 0.36]
+
+[[effect]]
+id = "three"
+label = "The three strategies in equal parts"
+unit = "% per month"
+published = 0.59
+where = "Table 8, Panel A: average of 0.47, 0.58 and 0.72"
+main = true
+
+[[effect]]
+id = "revenue"
+label = "Best minus worst fifth by revenue surprise"
+unit = "% per month"
+published = 0.47
+published_t = 4.42
+where = "Table 8, Panel A, Mom(R)"
+
+[[effect]]
+id = "earnings"
+label = "Best minus worst fifth by earnings surprise"
+unit = "% per month"
+published = 0.58
+published_t = 8.17
+where = "Table 8, Panel A, Mom(E)"
+
+[[effect]]
+id = "price"
+label = "Best minus worst fifth by return of the last six months"
+unit = "% per month"
+published = 0.72
+published_t = 3.36
+where = "Table 8, Panel A, Mom(P)"
+
+[[effect]]
+id = "revenue_adds"
+label = "What revenue earns beyond the other two"
+unit = "% per month"
+
+[[effect]]
+id = "by_size"
+label = "The three in equal parts, stocks weighted by size"
+unit = "% per month"
+tradable = true
+
+[proof]
+module = "TripleMomentum"
+theorems = ["TripleMomentum.the_triple_is_the_sum", "TripleMomentum.returns_rise_with_every_signal", "TripleMomentum.what_shows_a_joint_mistake"]
+says = [
+  "The stocks that are best in all three signals beat those that are worst in all three by exactly the sum of three parts, one for each signal, measured among the best and the worst of the other two; this holds for any returns, so the size of the gain never shows a joint mistake.",
+  "If each signal adds its own part and each part rises with its signal, returns rise with each signal at every level of the others; so this pattern does not show that investors misjudge the signals together.",
+  "Signals act jointly exactly when what one of them earns depends on the level of another; a gap between the crossed return and the sum of the averaged parts shows it too, but there can be a joint effect without a gap.",
+]
+
+[proof.outcome]
+module = "TripleMomentumOutcome"
+theorems = ["TripleMomentumOutcome.pays_iff_enough_is_saved", "TripleMomentumOutcome.a_mix_pays_iff_a_part_pays", "TripleMomentumOutcome.one_more_signal_lowers_iff", "TripleMomentumOutcome.the_version_by_size"]
+says = [
+  "Strategies held side by side pay exactly when the share of the trading costs that they save is larger than the share that their average gain leaves uncovered.",
+  "Some division of the capital pays exactly when one strategy alone, held the right way round, would pay with the same share of the costs saved: mixing itself makes no profit.",
+  "One more signal lowers the average return of an equal mix exactly when it earns less than the average of the signals that are there already.",
+  "With the averages after 2009, stocks weighted by size and the historical costs, no division of the capital would have paid unless more than 54.7% of the costs had fallen away; equal parts would have needed about two thirds.",
+]
+
+[summary]
+note = "Before costs the three strategies side by side still earn 0.52% a month since 2010, but the gain from earnings news fell by about two thirds, and with stocks weighted by company size no profit is shown after costs."
+who_pays = "Perhaps private investors in smaller companies who sell on good news and buy on bad news. This is a hypothesis taken from a study of brokerage accounts; our data do not show it."
+kind = "momentum"
+horizon = "1 to 3 months"
+why = "The mix stayed above zero mostly because past returns earned more, which may be chance, while earnings news earned less, perhaps because prices now take it in faster; with stocks weighted by company size, too little is left to pay for the trading."

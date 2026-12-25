@@ -1,0 +1,18 @@
+[
+ {
+  "design_commit": "6f71ab7c4a580870b9dffaf888a79493ce460aff",
+  "design_sha256": "bb1c65e20d28aea15f1c5e84577a32e53c19891d0f6c3899128d26a1a7a94a7e",
+  "engine_commit": "72256b73ceb352afbaa4b56537003af9782f452c",
+  "engine_sha256": "0722ffa84e0310b388af31455d9f6c675474aeceee2ab51e6699c8580dccc311",
+  "opened": "2026-12-24",
+  "sealed": {
+   "gap_profit": {},
+   "follows_volatility": {},
+   "breakdown": {},
+   "stale_quotes": {},
+   "taker": {},
+   "fade": {}
+  },
+  "moved": []
+ }
+]

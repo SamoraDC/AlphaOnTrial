@@ -1,0 +1,106 @@
+[paper]
+title = "The good, the bad, and latency: exploratory trading on Bybit and Binance"
+short = "What a backtest without delay invents"
+authors = "Albers, Cucuringu, Howison and Shestopaloff"
+year = 2025
+journal = "Quantitative Finance"
+journal_short = "QF"
+reference = "25(6), 919-947"
+doi = "10.1080/14697688.2025.2515933"
+published = "2025-06"
+topic = "Market microstructure"
+
+[windows]
+in_sample = ["2023-04-14", "2023-04-21"]
+
+[data]
+sources = ["Bybit order book archive", "Bybit trades", "Binance trades"]
+fidelity = "similar"
+note = """The contract, the week and the hours of the paper: Bybit's inverse Bitcoin perpetual, 14 April 2023 19:43 to 21 April
+2023 20:10 UTC. The authors' own orders are private. We see a book every 0.1 second, they one every 0.02 to 0.2. We use three
+of their nine markets, which made 62% of their trigger events, and last trades of Binance where they have quotes. Contracts: the
+paper's rules run on the paper's contract on every shared day. The lead of Binance over Bybit as a plain number runs on the
+eight shared USDT perpetuals too, chosen from outside; tables give the price step of each, measured each day."""
+
+[costs]
+# Fees of the day from catalogue/fees.csv: an inverse contract, a client without discount, two market orders per round trip.
+# An order of 10,000 dollars walks through the book it meets at least 0.1 s after the trigger.
+client = "regular"
+delay = 0.1
+
+[yardstick]
+strong = 0.99   # the authors took the same quantile of their own signal for a threshold (section 7.1)
+seconds = 2.0   # three quarters of the paper's horizons are shorter than 2.01 s (Table 4)
+
+[figure]
+block_years = 1
+
+[[effect]]
+id = "leadlag"
+label = "Lead-lag orders: gain after ten trigger events, at the price last seen"
+unit = "basis points per order"
+published = 2.086
+published_t = 22.4   # ours: 2.086 over 2.330 / sqrt(624)
+where = "Table 8, PnL1, naive, Lead-Lag"
+main = true
+
+[[effect]]
+id = "imbalance"
+label = "Book imbalance orders: the same gain"
+unit = "basis points per order"
+published = 1.834
+published_t = 20.4   # ours: 1.834 over 1.941 / sqrt(466)
+where = "Table 8, PnL1, naive, Orderbook Imbalance"
+
+[[effect]]
+id = "winners_missed"
+label = "Lead-lag: gain of all orders on paper less the gain of those that are filled"
+unit = "basis points per order"
+published = 0.631
+where = "Table 8, PnL1, Lead-Lag, naive 2.086 less actual 1.455"
+
+[[effect]]
+id = "round_trip"
+label = "Lead-lag as traded: round trip with orders of 10,000 dollars, 0.1 s late, through the book"
+unit = "basis points per round trip"
+published = 1.782
+published_t = 1.84   # ours: 1.782 over 24.138 / sqrt(624)
+where = "Table 9, PnL2, actual, Lead-Lag (smallest orders, a few milliseconds late)"
+tradable = true
+
+[[effect]]
+id = "other_contracts"
+label = "Eight other contracts: what an order 0.1 s late still catches of the lead of Binance in 2 s, at mid-prices"
+unit = "basis points per round trip"
+
+[[effect]]
+id = "fade"
+label = "The same, change per year"
+unit = "% of its average"
+
+[proof]
+module = "ExploratoryLatency"
+theorems = ["ExploratoryLatency.lottery", "ExploratoryLatency.Strategy.backtest_too_good", "ExploratoryLatency.Strategy.pays_iff"]
+says = [
+  "If the messages for a quote are handled in random order and at least one of them withdraws it, the chance that our order is filled is the paper's formula, and every further rival lowers it.",
+  "If luck alone decides who comes first, the number of withdrawals is always the same and a larger gain never brings fewer rivals, the orders that are filled earn on average at most what the backtest says, and less as soon as one larger gain brings more rivals.",
+  "The strategy earns money exactly when its paper gain exceeds the cost of a trade plus what the backtest invents; under the same assumptions, a paper gain that does not exceed the cost never makes money.",
+]
+
+[proof.outcome]
+module = "ExploratoryLatencyOutcome"
+theorems = ["ExploratoryLatencyOutcome.Backtest.pays_iff_enough_races_won", "ExploratoryLatencyOutcome.Backtest.hard_races_need_no_less", "ExploratoryLatencyOutcome.the_backtest_grew_and_the_money_did_not", "ExploratoryLatencyOutcome.races_needed_at_the_public_fee"]
+says = [
+  "Whoever loses money today and becomes faster, winning good and bad races alike, can earn money exactly when the gain of the naive backtest exceeds the cost of a trade. Then they must win a larger share of the lost races than today's loss divided by the sum of this loss and the profit on paper.",
+  "If the missed orders with the larger gains are never the easier ones to get, whoever loses money today earns nothing if they win only this share of the lost races or a smaller one, and nothing at any share if the gain of the backtest does not exceed the cost.",
+  "From the paper's week to late 2026 the gain of the backtest more than doubled, while what the filled orders earned, per order sent, fell to less than a tenth of its first value.",
+  "Take the averages of late 2026, the best half-year on paper. An order that costs at least twice 1.8 basis points, the lowest public fee until December 2026, leaves no profit at any speed, unless the best races are the easier ones. If good and bad races are won alike, it is enough to win about 4% of the races that we lost when an order costs this fee once, and about 32% when it costs twice the fee of 1.5 basis points that holds from 7 December 2026, both before any spread.",
+]
+
+[summary]
+note = "On paper, following Binance on Bybit gained more in 2026 than in 2023, but nearly all of the gain is gone within a tenth of a second: with this delay and orders of 10,000 dollars, the rule earned nothing before fees and lost about two fees per round trip."
+who_pays = "The slow follower, who is filled mostly when the price does not move the right way, and pays for the way through the book and two fees. Where a fast trader wins, the owner of the old quote pays."
+kind = "lead and lag"
+horizon = "2 seconds"
+why = "The price moves before an order arrives, above all when the signal is right; more and faster rivals would explain this, but the data do not show who they are."
+fades = "on paper it grew; the round trip before fees went from 1.25 to −0.38, which cannot be told from zero"

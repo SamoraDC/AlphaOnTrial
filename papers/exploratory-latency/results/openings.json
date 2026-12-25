@@ -1,0 +1,61 @@
+[
+ {
+  "design_commit": "371311b0fa58e8789b49585fe7a8c99c43d30649",
+  "design_sha256": "57ca9c582782ef1cb3f91b6a7ad1bda5b2388cb3dfc9c1f6bd10c14f3ccd6072",
+  "engine_commit": "72256b73ceb352afbaa4b56537003af9782f452c",
+  "engine_sha256": "0722ffa84e0310b388af31455d9f6c675474aeceee2ab51e6699c8580dccc311",
+  "opened": "2026-12-24",
+  "sealed": {
+   "leadlag": {
+    "in_sample": {
+     "n": 170,
+     "estimate": 1.42948,
+     "std_error": 0.292771,
+     "net": null,
+     "details": {}
+    }
+   },
+   "imbalance": {
+    "in_sample": {
+     "n": 170,
+     "estimate": 1.48185,
+     "std_error": 0.132673,
+     "net": null,
+     "details": {}
+    }
+   },
+   "winners_missed": {
+    "in_sample": {
+     "n": 170,
+     "estimate": 0.817419,
+     "std_error": 0.100174,
+     "net": null,
+     "details": {}
+    }
+   },
+   "round_trip": {
+    "in_sample": {
+     "n": 170,
+     "estimate": 1.25384,
+     "std_error": 0.477151,
+     "net": {
+      "estimate": -10.7462,
+      "std_error": 0.477151,
+      "t": -22.5215,
+      "n": 170,
+      "freedom": 12.0,
+      "interval": [
+       -11.7858,
+       -9.70654
+      ],
+      "clear": true
+     },
+     "details": {}
+    }
+   },
+   "other_contracts": {},
+   "fade": {}
+  },
+  "moved": []
+ }
+]

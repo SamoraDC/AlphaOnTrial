@@ -1,0 +1,9 @@
+Market,Forecast,Numbers,AR(1) error,HAR error,HAR R2 %,Saved %
+Treasury bonds,Tomorrow,Paper,2.044,1.886,26.4,7.72994
+Treasury bonds,Tomorrow,After the sample,1.73338,1.59825,65.3724,7.79548
+Treasury bonds,Days 10 to 20,Paper,1.388,1.052,43.8,24.2075
+Treasury bonds,Days 10 to 20,After the sample,2.24836,1.96624,10.8286,12.548
+Swiss franc,Tomorrow,Paper,1.796,1.622,55.1,9.6882
+Swiss franc,Tomorrow,After the sample,1.86927,1.52402,20.5632,18.4699
+Swiss franc,Days 10 to 20,Paper,2.178,1.381,57,36.5932
+Swiss franc,Days 10 to 20,After the sample,2.31818,1.60941,17.1023,30.5743

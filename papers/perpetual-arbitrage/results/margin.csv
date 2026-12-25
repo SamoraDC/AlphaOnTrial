@@ -1,0 +1,11 @@
+Days,Coin,Trades,Median hours,Longest in days,Loss-making trades %,Worst loss while open %,Worst move of the price against the perpetual %,Trades with a move beyond 20% (%)
+in sample,BTC,40,98,67.75,0,2.03771,186.512,12.5
+in sample,ETH,46,54,85.7917,4.34783,0.572192,161.28,23.913
+in sample,BNB,409,9,53.8333,0.733496,1.91969,76.6476,3.66748
+in sample,DOGE,537,4,36.75,0.931099,3.54251,143.337,4.65549
+in sample,ADA,208,13,35.625,0,3.36295,114.919,9.13462
+later,BTC,2,811,33.9583,0,-0,30.6865,50
+later,ETH,5,659,32.875,0,0.0363468,22.9913,20
+later,BNB,21,17,79.875,9.52381,0.264549,70.0055,19.0476
+later,DOGE,10,35,32.9583,0,0.0248125,79.9983,30
+later,ADA,13,9,31.8333,0,0.0802511,130.035,7.69231

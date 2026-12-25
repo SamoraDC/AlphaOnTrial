@@ -1,0 +1,100 @@
+[
+ {
+  "design_commit": "88469ceb86ea5cc97384aeb794469c1fc05dca20",
+  "design_sha256": "a5ad5d62d5440ef283b4d9b41fe7063baae929e4d238cf55e1049e05bd51786e",
+  "engine_commit": "d4e5d92c23ae76ae52db92674e139ed8e300a21b",
+  "engine_sha256": "e7f614bc2b50495d132aed2aeff4af37c2787f3f7b80b3ad48aeea6c69cc0f82",
+  "opened": "2026-12-24",
+  "sealed": {
+   "average_predictor": {
+    "in_sample": {
+     "n": 41,
+     "estimate": 0.220099,
+     "std_error": 0.281211,
+     "net": null,
+     "details": {
+      "error_of_the_average": 15.8713,
+      "error_of_the_model": 16.0914
+     }
+    }
+   },
+   "dividend_price": {
+    "in_sample": {
+     "n": 114,
+     "estimate": 0.113984,
+     "std_error": 0.251781,
+     "net": null,
+     "details": {
+      "error_of_the_average": 18.5575,
+      "error_of_the_model": 18.6714
+     }
+    }
+   },
+   "all_at_once": {
+    "in_sample": {
+     "n": 41,
+     "estimate": 6.25023,
+     "std_error": 2.24007,
+     "net": null,
+     "details": {
+      "error_of_the_average": 15.8711,
+      "error_of_the_model": 22.1214
+     }
+    }
+   },
+   "timer_loss": {
+    "in_sample": {
+     "n": 697,
+     "estimate": 0.104442,
+     "std_error": 0.169024,
+     "net": null,
+     "details": {
+      "stocks": 53.2863,
+      "stocks_of_the_patient": 124.696,
+      "months_with_fewer": 75.7532,
+      "months_with_more": 18.9383,
+      "return_given_up": 0.317215,
+      "worth_of_lower_risk": 0.212773
+     }
+    }
+   },
+   "timer_sells": {
+    "in_sample": {
+     "n": 697,
+     "estimate": 0.39445,
+     "std_error": 0.172979,
+     "net": null,
+     "details": {}
+    }
+   },
+   "best_timer": {
+    "in_sample": {
+     "n": 697,
+     "estimate": 0.144001,
+     "std_error": 0.110376,
+     "net": {
+      "estimate": 0.135432,
+      "std_error": 0.108835,
+      "t": 1.24438,
+      "n": 697,
+      "freedom": 31.0,
+      "interval": [
+       -0.0865378,
+       0.357402
+      ],
+      "clear": false
+     },
+     "details": {
+      "stocks": 124.444,
+      "stocks_of_the_patient": 124.696,
+      "months_with_fewer": 28.1205,
+      "months_with_more": 33.5725,
+      "return_given_up": -0.14566,
+      "worth_of_lower_risk": -0.00165895
+     }
+    }
+   }
+  },
+  "moved": []
+ }
+]

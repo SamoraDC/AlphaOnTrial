@@ -1,0 +1,20 @@
+[
+ {
+  "design_commit": "1c58de8d1a727c3591b796ef30637cd3eebd7720",
+  "design_sha256": "f8914942237466fc310247f7fd2aa20c6998b5a614fb8241a8096bb0ecbf1717",
+  "opened": "2026-12-24"
+ },
+ {
+  "design_commit": "32745cb07ec2cb88fdde2c3b86a094e5bc32dd46",
+  "design_sha256": "26540c4502e4a0f0f482b6d3b66544f1adc65623c961dd9ca66feec608e9939a",
+  "engine_sha256": "a4a091b4b3d5b6e4991acfe51cd4240fc0ab19939d72de5be13c585e06483ca2",
+  "opened": "2026-12-24"
+ },
+ {
+  "design_commit": "eed3cb971a4f158be28e47de7f315896cf4b5fbb",
+  "design_sha256": "682e0d25d4ffa7844ed8aa175edbfd7bbf2cd0914fad9e2f143c2630c17e6629",
+  "engine_sha256": "e4f9f556ed74040d165880b988e52f07c3ce6e1ce36e328f58b262adc47a3dba",
+  "opened": "2026-12-24",
+  "moved": []
+ }
+]

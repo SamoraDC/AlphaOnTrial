@@ -1,0 +1,127 @@
+# Written before any quote after 2023-06-08 was read. What was known by then is in README.md, "Deviations and limits".
+
+[paper]
+title = "The Price Impact of Order Book Events"
+short = "Order flow imbalance"
+authors = ["Rama Cont", "Arseniy Kukanov", "Sasha Stoikov"]
+year = 2014
+journal = "Journal of Financial Econometrics"
+journal_short = "JFEC"
+reference = "12(1), 47-88"
+doi = "10.1093/jjfinec/nbt003"
+published = "2014-01"
+sample = ["2010-04", "2010-04"]
+topic = "Market microstructure"
+
+# The code was written on US quotes of March 2011 and on crypto days up to 2023-06-08. Nothing between the two is read.
+[windows]
+development = ["2011-03-01", "2023-06-08"]
+
+[data]
+sources = [
+  "Binance public archive: every change of the best quotes and every trade of USD-M futures",
+  "Bybit public archive: order books of USDT perpetuals, about ten a second",
+  "Quotes of BAC and CVX in March 2011, published by Stoikov",
+]
+fidelity = "transfer"
+note = "the quotes of 50 US stocks in April 2010 are sold by the NYSE; crypto futures publish the same kind of data"
+
+# The ten USDT perpetuals with the largest traded value in April 2023, the last full month before the quote files begin.
+# The archive runs from 2023-05-16 (a partial day) to 2024-03-30. A step of 8 days lets the weekdays take turns.
+[binance]
+contracts = ["BTCUSDT", "ETHUSDT", "ARBUSDT", "DOGEUSDT", "XRPUSDT", "SOLUSDT", "CFXUSDT", "SXPUSDT", "IDUSDT", "INJUSDT"]
+first = "2023-05-17"
+last = "2024-03-30"
+every = 8
+
+# The first five of the ten, on every sixth of these days, as far as the archive goes: 27 later days, 24 are needed for a verdict.
+[bybit]
+contracts = ["BTCUSDT", "ETHUSDT", "ARBUSDT", "DOGEUSDT", "XRPUSDT"]
+first = "2023-05-17"
+last = "2026-12-22"
+every = 48
+
+# Fees of a regular client for USD-M futures: https://www.binance.com/en/support/faq/360033544231, updated 2026-05-01.
+# The paper proposes no strategy, so no effect has a version after costs; the fees are only a yardstick in a table.
+[costs]
+market_order_bps = 5.0
+resting_order_bps = 2.0
+
+[figure]
+block_years = 0.27           # a block of 98 days holds 12 or 13 sampled days
+
+# Published t: the average over the 50 stocks of the printed table, measured from "no effect", over its standard error across them.
+# Null of an R²: a flow that has nothing to do with the price explains 1/179 = 0.56% of 180 changes by chance.
+
+[[effect]]
+id = "order_flow"
+label = "Price changes explained by order flow imbalance"
+unit = "R² in %"
+published = 65
+published_t = 56.9
+where = "Table 2, average row"
+null = 0.56
+main = true
+
+[[effect]]
+id = "beyond_trades"
+label = "Explained beyond what trades alone explain"
+unit = "points of R²"
+published = 33               # 65 - 32
+published_t = 28.8
+where = "Table 4, panel A, grand mean"
+
+[[effect]]
+id = "depth_exponent"
+label = "Fall of the impact with depth (1 = half the impact at twice the depth)"
+unit = "exponent"
+published = 0.98
+published_t = 40.8
+where = "Table 3, grand mean of lambda"
+
+[[effect]]
+id = "still_there"
+label = "Part of the move still there a minute later"
+unit = "%"
+
+[[effect]]
+id = "resting_order_loss"
+label = "Loss of a filled resting order in ten seconds, net of the half-spread it earned"
+unit = "basis points"
+
+[[effect]]
+id = "on_bybit"
+label = "Price changes explained on Bybit, ten quotes a second"
+unit = "R² in %"
+published = 65
+published_t = 56.9
+where = "Table 2, average row"
+null = 0.56
+
+[proof]
+module = "OrderFlowImbalance"
+theorems = ["OrderFlowImbalance.bid_change", "OrderFlowImbalance.price_change", "OrderFlowImbalance.regression_finds_the_depth"]
+says = [
+  "In the stylised book, if the queue at the best bid is full at the start, the bid moves by the net number of shares added there, divided by the depth and rounded up, whether orders take one level or sweep through several.",
+  "In the stylised book the mid-price changes by the order flow imbalance plus the shares that sweeps took behind the first queue, those of buyers less those of sellers, all divided by twice the depth, with an error below one tick.",
+  "The fewer shares sweeps take behind the first queue and the more the price moves, the better a regression on data from such a book must at least fit, with a slope near one over twice the depth.",
+]
+
+[proof.outcome]
+module = "OrderFlowImbalanceOutcome"
+theorems = ["OrderFlowImbalanceOutcome.forecast_is_law_times_repetition", "OrderFlowImbalanceOutcome.an_exact_law_can_forecast_nothing",
+            "OrderFlowImbalanceOutcome.following_does_not_pay", "OrderFlowImbalanceOutcome.resting_needs_a_rebate"]
+says = [
+  "The correlation of the present flow with the next price change equals that of the law times that of one flow with the next, exactly when the present flow predicts nothing of what the law leaves unexplained; otherwise it differs from this product by at most what these two leave open.",
+  "Where the next flow is balanced and independent of the present flow, no rule that trades on the present flow gains anything on average, even if the law is exact.",
+  "Following gains on average exactly when the slope of the law times the flow that the trader catches, plus what the trader predicts of the rest, exceeds the costs; 24 times the 0.41 basis points that we measured would still not pay two fees of 5.",
+  "If each kind of fill loses what we measured, a resting order loses at any rebate up to 0.43 basis points, and also at the highest rebate, 0.5, unless less than a fifth of the filled value came from trades in the direction of the flow; in the whole market it was 56%.",
+]
+
+[summary]
+note = "The order flow of ten seconds still explains about two thirds of the price change of the same ten seconds, in crypto futures up to 2026. That is a law and not a forecast: following it earned far less than the fees, and resting orders lost before any fee."
+who_pays = "The owners of resting orders: the price moves further against them within ten seconds than they earned at the fill."
+kind = "price impact"
+horizon = "10 seconds"
+why = "The law probably comes from how an order book works, so nobody can trade it away; but it explains the present and not the future, and the little that the flow predicts is far below the fees."
+fades = "not shown: 57% to 68% in the half-years on Bybit, lowest in 2026"

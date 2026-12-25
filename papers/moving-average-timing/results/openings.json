@@ -1,0 +1,103 @@
+[
+ {
+  "inherited": true,
+  "opened": "2026-12-23",
+  "effects": [
+   "sharpe_gain",
+   "five_classes_sharpe"
+  ],
+  "note": "in the old project, under the protocol of commit `875fbf2`: the first with the US market of Kenneth French, the second with five index funds"
+ },
+ {
+  "design_commit": "9aa16efe0f7d86d1479c354ec616e60524c9bba7",
+  "design_sha256": "c8cd6e7eae198f9117fddcc42c0e4b6937db0a284b9d5f7023d7ce946f7bfb4a",
+  "engine_commit": "72256b73ceb352afbaa4b56537003af9782f452c",
+  "engine_sha256": "3a1cc9aa8e1fc46a93394661f2170dc2075b1c37d1305a184655d2f87979c1f3",
+  "opened": "2026-12-25",
+  "sealed": {
+   "sharpe_gain": {
+    "in_sample": {
+     "n": 1272,
+     "estimate": 0.180384,
+     "std_error": 0.099482,
+     "net": {
+      "estimate": 0.174861,
+      "std_error": 0.0995542,
+      "t": 1.75644,
+      "n": 1272,
+      "freedom": 46.0,
+      "interval": [
+       -0.0255308,
+       0.375254
+      ],
+      "clear": false
+     },
+     "details": {
+      "hold": 0.404438,
+      "rule": 0.584822,
+      "break_even_cost_pct": 1.60134,
+      "round_trips_per_year": 0.660377
+     }
+    }
+   },
+   "calmer_than_chance": {
+    "in_sample": {
+     "n": 1272,
+     "estimate": 16.0383,
+     "std_error": 6.04792,
+     "net": null,
+     "details": {
+      "time_invested_pct": 69.6541,
+      "volatility_cut_pct": 32.4068,
+      "volatility_in": 14.3781,
+      "volatility_out": 23.9295,
+      "mean_in": 0.844716,
+      "mean_out": 0.0448204
+     }
+    }
+   },
+   "loss_avoided": {
+    "in_sample": {
+     "n": 386,
+     "estimate": -0.0448204,
+     "std_error": 0.316238,
+     "net": null,
+     "details": {}
+    }
+   },
+   "five_classes_calmer": {
+    "in_sample": {
+     "n": 362,
+     "estimate": 3.29978,
+     "std_error": 1.04727,
+     "net": null,
+     "details": {}
+    }
+   },
+   "five_classes_sharpe": {
+    "in_sample": {
+     "n": 362,
+     "estimate": 0.1373,
+     "std_error": 0.103108,
+     "net": {
+      "estimate": 0.127468,
+      "std_error": 0.102852,
+      "t": 1.23934,
+      "n": 362,
+      "freedom": 20.0,
+      "interval": [
+       -0.0870769,
+       0.342013
+      ],
+      "clear": false
+     },
+     "details": {
+      "hold": 0.692491,
+      "rule": 0.829791
+     }
+    }
+   }
+  },
+  "moved": []
+ }
+]

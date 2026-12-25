@@ -1,0 +1,8 @@
+Factor,Months,Mean %,t,Plain t,Volatility % a year,Sharpe ratio,US market beta,Correlation
+"US, original file, all its months",1929-04 to 2012-03,0.699773,3.98666,7.11723,10.749,0.781217,-0.057078,1
+"US, original file",1930-12 to 2012-03,0.716784,4.05085,7.18759,10.7925,0.796983,-0.0577858,1
+"US, update",1930-12 to 2012-03,0.676297,3.67077,6.34318,11.5384,0.703352,-0.087873,0.972648
+"Abroad, original file",1987-12 to 2012-03,0.636044,2.91112,4.66485,8.07108,0.945664,-0.113559,1
+"Abroad, update",1987-12 to 2012-03,0.835784,3.36639,4.72923,10.4613,0.958715,-0.169309,0.68374
+"The 19 countries of the paper in equal parts, original file",1990-10 to 2012-03,0.528776,2.3444,3.63466,8.09485,0.78387,-0.143511,1
+"The 19 countries of the paper in equal parts, update",1990-10 to 2012-03,1.03807,4.08124,6.1482,9.39459,1.32595,-0.183855,0.893147

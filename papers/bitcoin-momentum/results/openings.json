@@ -1,0 +1,97 @@
+[
+ {
+  "design_commit": "88469ceb86ea5cc97384aeb794469c1fc05dca20",
+  "design_sha256": "e2d96486ba475fc758f10760aa04ce732c3e6e7e51dccef53b71689a58379d2c",
+  "engine_commit": "d4e5d92c23ae76ae52db92674e139ed8e300a21b",
+  "engine_sha256": "e7f614bc2b50495d132aed2aeff4af37c2787f3f7b80b3ad48aeea6c69cc0f82",
+  "opened": "2026-12-24",
+  "sealed": {
+   "weekly_slope": {
+    "in_sample": {
+     "n": 385,
+     "estimate": 0.19334,
+     "std_error": 0.0822168,
+     "net": {
+      "estimate": 0.174526,
+      "std_error": 0.081706,
+      "t": 2.13603,
+      "n": 385,
+      "freedom": 21.0,
+      "interval": [
+       0.0046095,
+       0.344443
+      ],
+      "clear": true
+     },
+     "details": {
+      "ordinary_t": 3.85095,
+      "one_standard_deviation_pct": 3.22212,
+      "timing_profit_pct": 0.536987,
+      "timing_costs_pct": 0.0522524,
+      "break_even_cost_pct": 3.8538
+     }
+    }
+   },
+   "weeks_two_to_four": {
+    "in_sample": {
+     "n": 382,
+     "estimate": 0.172368,
+     "std_error": 0.0621878,
+     "net": null,
+     "details": {}
+    }
+   },
+   "after_best_weeks": {
+    "in_sample": {
+     "n": 385,
+     "estimate": 7.29635,
+     "std_error": 2.88097,
+     "net": null,
+     "details": {}
+    }
+   },
+   "after_worst_weeks": {
+    "in_sample": {
+     "n": 385,
+     "estimate": 0.888355,
+     "std_error": 1.54548,
+     "net": null,
+     "details": {}
+    }
+   },
+   "known_cutoffs": {
+    "in_sample": {
+     "n": 282,
+     "estimate": 3.93937,
+     "std_error": 3.50524,
+     "net": {
+      "estimate": 2.8522,
+      "std_error": 3.52561,
+      "t": 0.808996,
+      "n": 282,
+      "freedom": 17.0,
+      "interval": [
+       -4.58618,
+       10.2906
+      ],
+      "clear": false
+     },
+     "details": {
+      "best_weeks": 53,
+      "worst_weeks": 52
+     }
+    }
+   },
+   "attention": {
+    "in_sample": {
+     "n": 146,
+     "estimate": 2.82039,
+     "std_error": 1.46965,
+     "net": null,
+     "details": {}
+    }
+   }
+  },
+  "moved": []
+ }
+]

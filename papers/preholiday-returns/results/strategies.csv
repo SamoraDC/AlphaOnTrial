@@ -1,0 +1,10 @@
+Window,Strategy,Above bills % per year,Volatility % per year,Sharpe ratio,Sharpe ratio minus always (t),Share of the gain %,Share needed %
+Before the sample,Always in the market,9.50192,19.5386,0.486315,,100,
+Before the sample,"Days before holidays, bills otherwise",3.05005,2.68611,1.13549,2.30869,32.0993,13.7477
+Before the sample,The same after costs,2.24733,2.58853,0.868189,1.37408,23.6514,13.2483
+Sample,Always in the market,2.90179,12.2625,0.23664,,100,
+Sample,"Days before holidays, bills otherwise",2.72125,1.94839,1.39667,3.57493,93.778,15.889
+Sample,The same after costs,1.92103,1.8294,1.05009,2.42368,66.2013,14.9187
+After the sample,Always in the market,9.4028,17.6314,0.533299,,100,
+After the sample,"Days before holidays, bills otherwise",1.03897,2.3777,0.436966,-0.564135,11.0496,13.4856
+After the sample,The same after costs,0.242572,2.35146,0.103158,-2.47934,2.57978,13.3368

@@ -1,0 +1,34 @@
+[
+ {
+  "inherited": true,
+  "opened": "2026-12-23",
+  "effects": [
+   "winners_minus_losers"
+  ],
+  "note": "in the old project, under the protocol of commit `875fbf2`"
+ },
+ {
+  "inherited": true,
+  "opened": "2026-12-24",
+  "effects": [
+   "outside_january",
+   "january_loss",
+   "winners_side",
+   "losers_side",
+   "weighted_by_size"
+  ],
+  "note": "while the first version of this study was written"
+ },
+ {
+  "design_commit": "3938fea5d4dbe8ab28e331aba0225272a6c30d34",
+  "design_sha256": "92020fb482b648e1352f5b7e73207e5c2fc65d15f31a4ed73f6e827a2bf6645c",
+  "opened": "2026-12-24"
+ },
+ {
+  "design_commit": "32745cb07ec2cb88fdde2c3b86a094e5bc32dd46",
+  "design_sha256": "c28054ca21a8207063c0eba2e48951951849bcf66d0fd30cf1b2867fc13710d0",
+  "engine_sha256": "a4a091b4b3d5b6e4991acfe51cd4240fc0ab19939d72de5be13c585e06483ca2",
+  "opened": "2026-12-24",
+  "moved": []
+ }
+]

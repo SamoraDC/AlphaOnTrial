@@ -1,0 +1,91 @@
+[paper]
+title = "Returns to Buying Winners and Selling Losers: Implications for Stock Market Efficiency"
+short = "Momentum"
+authors = ["Narasimhan Jegadeesh", "Sheridan Titman"]
+year = 1993
+journal = "The Journal of Finance"
+journal_short = "JF"
+reference = "48(1), 65-91"
+doi = "10.1111/j.1540-6261.1993.tb04702.x"
+published = "1993-03"
+topic = "Stock selection"
+
+[windows]
+in_sample = ["1965-01", "1989-12"]
+
+[data]
+sources = ["Kenneth French data library: 10 portfolios formed on returns of months t-12 to t-2"]
+fidelity = "similar"
+note = "11 months of past returns, one month skipped, held for one month; the paper holds for three months without a gap"
+
+# Average trading cost of a value-weighted momentum strategy, 1963-2013: Novy-Marx and Velikov (2016), Table 3.
+# It belongs to the version weighted by size, which is the one that can be traded.
+# It is a historical average, so it probably overstates today's cost. No fee for borrowing shares is included.
+[costs]
+pct_month = 0.65
+
+[[effect]]
+id = "winners_minus_losers"
+label = "Winners minus losers"
+unit = "% per month"
+published = 1.31
+published_t = 3.74
+where = "Table I, Panel A, 12 months formation, 3 months holding"
+main = true
+
+[[effect]]
+id = "outside_january"
+label = "Winners minus losers, February to December"
+unit = "% per month"
+published = 1.66
+published_t = 6.67
+where = "Table IV, 6 months formation, 6 months holding"
+
+[[effect]]
+id = "january_loss"
+label = "Loss in January"
+unit = "% per January"
+published = 6.86
+published_t = 3.52
+where = "Table IV, 6 months formation, 6 months holding"
+
+[[effect]]
+id = "winners_side"
+label = "Winners minus the average decile"
+unit = "% per month"
+
+[[effect]]
+id = "losers_side"
+label = "Average decile minus losers"
+unit = "% per month"
+
+[[effect]]
+id = "weighted_by_size"
+label = "Winners minus losers, stocks weighted by size"
+unit = "% per month"
+tradable = true
+
+[proof]
+module = "Momentum"
+theorems = ["Momentum.expected_profit", "Momentum.profit_needs_slow_reaction"]
+says = [
+  "In a one-factor market where no stock follows the factor or another stock with a delay, the expected profit has exactly three sources: differences in expected returns, a factor that repeats itself, and company news absorbed slowly.",
+  "If the first two are absent in such a market, a positive expected profit means that prices absorb company news slowly.",
+]
+
+[proof.outcome]
+module = "MomentumOutcome"
+theorems = ["MomentumOutcome.market_part_loses_when_the_market_turns", "MomentumOutcome.hedge_leaves_slow_news", "MomentumOutcome.pays_iff_crashes_are_rare", "MomentumOutcome.months_after_the_sample"]
+says = [
+  "If betas are fixed, and alphas and past company news are not related to them, the market part of the profit is a loss exactly when the market turns, and its size is the spread of the betas times the past move times the new one.",
+  "If no stock follows the market or another stock with a delay, somebody who knows the fixed betas and hedges them keeps, on average, only alphas and slow news; if beta explains all differences in expected returns, there is something to earn exactly when prices absorb company news slowly.",
+  "For any distribution of returns, a strategy earns something on average exactly when the share of its crash months is below the calm average divided by the calm average plus the crash loss.",
+  "If the other months keep their average, twelve crashes of about 37% in the 442 months after the sample would leave a gain before costs and thirteen would not; four came, and they push the t-value from 3.1 to 1.9 mostly through the average and only a little through the noise.",
+]
+
+[summary]
+note = "About half of the published return is left since 1990, but so unevenly that these data can call it neither alive nor dead; costs take most of the rest."
+who_pays = "Holders of past losers and people who sell winners early, most likely because they do not want to admit a loss; followers of the rule pay in crashes such as 2009."
+kind = "momentum"
+horizon = "a month (in the paper 3 months)"
+why = "Winners were ahead by about half as much as before, which is not clearly more than nothing; weighted by company size, trading takes most of what is left."

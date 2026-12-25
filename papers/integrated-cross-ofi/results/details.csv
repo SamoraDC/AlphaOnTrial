@@ -1,0 +1,7 @@
+R² out of sample %,Paper,Development,Later,"Noise, 8 assets","Noise, 100 assets"
+"Next minute, ten levels: own flow, least squares",-36,-77.4376,-75.0669,-50.4098,-50.0891
+"… all contracts, LASSO",-10,-14.5135,-14.8332,-12.8493,-14.2386
+"… own flow, LASSO",,-11.7074,-11.6454,-10.4703,-10.748
+"Next minute, best price: own flow, LASSO on four earlier days",,0.252145,-0.193737,,
+"… all contracts, LASSO on four earlier days",,0.197574,-0.133707,,
+"… average return of 30 minutes, no flow",,-3.63786,-3.43995,,

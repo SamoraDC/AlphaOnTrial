@@ -1,0 +1,325 @@
+# Written by `python -m paperlab proofs --write` from the [proof] tables of the studies.
+name = "papers"
+version = "0.1.0"
+defaultTargets = ["Common", "BettingAgainstBeta", "BettingAgainstBetaOutcome", "BitcoinLeadLag", "BitcoinLeadLagOutcome", "BitcoinMomentum", "BitcoinMomentumOutcome", "CryptoPairs", "CryptoPairsOutcome", "CurrencyCarry", "CurrencyCarryOutcome", "EquityPremium", "EquityPremiumOutcome", "ExecutionTiming", "ExecutionTimingOutcome", "ExploratoryLatency", "ExploratoryLatencyOutcome", "FormulaicAlphas", "FormulaicAlphasOutcome", "Har", "HarOutcome", "ImbalanceMakerTaker", "ImbalanceMakerTakerOutcome", "ImbalanceMarketMaking", "ImbalanceMarketMakingOutcome", "IndustryMomentum", "IndustryMomentumOutcome", "IntegratedCrossOfi", "IntegratedCrossOfiOutcome", "IntradayCrash", "IntradayCrashOutcome", "LongTermReversal", "LongTermReversalOutcome", "MarketMaking", "MarketMakingOutcome", "MechanicalArbitrage", "MechanicalArbitrageOutcome", "Momentum", "MomentumOutcome", "MovingAverageTiming", "MovingAverageTimingOutcome", "NaiveDiversification", "NaiveDiversificationOutcome", "NegativeDrift", "NegativeDriftOutcome", "NextTradeSign", "NextTradeSignOutcome", "OrderFlowImbalance", "OrderFlowImbalanceOutcome", "PerpetualArbitrage", "PerpetualArbitrageOutcome", "PreFomcDrift", "PreFomcDriftOutcome", "PredictableHorizon", "PredictableHorizonOutcome", "PreholidayReturns", "PreholidayReturnsOutcome", "PropagatorResponse", "PropagatorResponseOutcome", "PublicationDecay", "PublicationDecayOutcome", "RealizedSpreadTerm", "RealizedSpreadTermOutcome", "ResidualArbitrage", "ResidualArbitrageOutcome", "ShortTermReversal", "ShortTermReversalOutcome", "SpreadImpact", "SpreadImpactOutcome", "TimeSeriesMomentum", "TimeSeriesMomentumOutcome", "TradingStrategies", "TradingStrategiesOutcome", "TripleMomentum", "TripleMomentumOutcome", "TurnOfTheMonth", "TurnOfTheMonthOutcome", "ValueAndSize", "ValueAndSizeOutcome"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "Common"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "BettingAgainstBeta"
+srcDir = "papers/betting-against-beta"
+
+[[lean_lib]]
+name = "BettingAgainstBetaOutcome"
+srcDir = "papers/betting-against-beta"
+
+[[lean_lib]]
+name = "BitcoinLeadLag"
+srcDir = "papers/bitcoin-lead-lag"
+
+[[lean_lib]]
+name = "BitcoinLeadLagOutcome"
+srcDir = "papers/bitcoin-lead-lag"
+
+[[lean_lib]]
+name = "BitcoinMomentum"
+srcDir = "papers/bitcoin-momentum"
+
+[[lean_lib]]
+name = "BitcoinMomentumOutcome"
+srcDir = "papers/bitcoin-momentum"
+
+[[lean_lib]]
+name = "CryptoPairs"
+srcDir = "papers/crypto-pairs-frequency"
+
+[[lean_lib]]
+name = "CryptoPairsOutcome"
+srcDir = "papers/crypto-pairs-frequency"
+
+[[lean_lib]]
+name = "CurrencyCarry"
+srcDir = "papers/currency-carry"
+
+[[lean_lib]]
+name = "CurrencyCarryOutcome"
+srcDir = "papers/currency-carry"
+
+[[lean_lib]]
+name = "EquityPremium"
+srcDir = "papers/equity-premium-prediction"
+
+[[lean_lib]]
+name = "EquityPremiumOutcome"
+srcDir = "papers/equity-premium-prediction"
+
+[[lean_lib]]
+name = "ExecutionTiming"
+srcDir = "papers/execution-timing"
+
+[[lean_lib]]
+name = "ExecutionTimingOutcome"
+srcDir = "papers/execution-timing"
+
+[[lean_lib]]
+name = "ExploratoryLatency"
+srcDir = "papers/exploratory-latency"
+
+[[lean_lib]]
+name = "ExploratoryLatencyOutcome"
+srcDir = "papers/exploratory-latency"
+
+[[lean_lib]]
+name = "FormulaicAlphas"
+srcDir = "papers/formulaic-alphas"
+
+[[lean_lib]]
+name = "FormulaicAlphasOutcome"
+srcDir = "papers/formulaic-alphas"
+
+[[lean_lib]]
+name = "Har"
+srcDir = "papers/har-volatility"
+
+[[lean_lib]]
+name = "HarOutcome"
+srcDir = "papers/har-volatility"
+
+[[lean_lib]]
+name = "ImbalanceMakerTaker"
+srcDir = "papers/imbalance-maker-taker"
+
+[[lean_lib]]
+name = "ImbalanceMakerTakerOutcome"
+srcDir = "papers/imbalance-maker-taker"
+
+[[lean_lib]]
+name = "ImbalanceMarketMaking"
+srcDir = "papers/imbalance-market-making"
+
+[[lean_lib]]
+name = "ImbalanceMarketMakingOutcome"
+srcDir = "papers/imbalance-market-making"
+
+[[lean_lib]]
+name = "IndustryMomentum"
+srcDir = "papers/industry-momentum"
+
+[[lean_lib]]
+name = "IndustryMomentumOutcome"
+srcDir = "papers/industry-momentum"
+
+[[lean_lib]]
+name = "IntegratedCrossOfi"
+srcDir = "papers/integrated-cross-ofi"
+
+[[lean_lib]]
+name = "IntegratedCrossOfiOutcome"
+srcDir = "papers/integrated-cross-ofi"
+
+[[lean_lib]]
+name = "IntradayCrash"
+srcDir = "papers/intraday-crash-reversal"
+
+[[lean_lib]]
+name = "IntradayCrashOutcome"
+srcDir = "papers/intraday-crash-reversal"
+
+[[lean_lib]]
+name = "LongTermReversal"
+srcDir = "papers/long-term-reversal"
+
+[[lean_lib]]
+name = "LongTermReversalOutcome"
+srcDir = "papers/long-term-reversal"
+
+[[lean_lib]]
+name = "MarketMaking"
+srcDir = "papers/market-making"
+
+[[lean_lib]]
+name = "MarketMakingOutcome"
+srcDir = "papers/market-making"
+
+[[lean_lib]]
+name = "MechanicalArbitrage"
+srcDir = "papers/mechanical-arbitrage"
+
+[[lean_lib]]
+name = "MechanicalArbitrageOutcome"
+srcDir = "papers/mechanical-arbitrage"
+
+[[lean_lib]]
+name = "Momentum"
+srcDir = "papers/momentum"
+
+[[lean_lib]]
+name = "MomentumOutcome"
+srcDir = "papers/momentum"
+
+[[lean_lib]]
+name = "MovingAverageTiming"
+srcDir = "papers/moving-average-timing"
+
+[[lean_lib]]
+name = "MovingAverageTimingOutcome"
+srcDir = "papers/moving-average-timing"
+
+[[lean_lib]]
+name = "NaiveDiversification"
+srcDir = "papers/naive-diversification"
+
+[[lean_lib]]
+name = "NaiveDiversificationOutcome"
+srcDir = "papers/naive-diversification"
+
+[[lean_lib]]
+name = "NegativeDrift"
+srcDir = "papers/negative-drift"
+
+[[lean_lib]]
+name = "NegativeDriftOutcome"
+srcDir = "papers/negative-drift"
+
+[[lean_lib]]
+name = "NextTradeSign"
+srcDir = "papers/next-trade-sign"
+
+[[lean_lib]]
+name = "NextTradeSignOutcome"
+srcDir = "papers/next-trade-sign"
+
+[[lean_lib]]
+name = "OrderFlowImbalance"
+srcDir = "papers/order-flow-imbalance"
+
+[[lean_lib]]
+name = "OrderFlowImbalanceOutcome"
+srcDir = "papers/order-flow-imbalance"
+
+[[lean_lib]]
+name = "PerpetualArbitrage"
+srcDir = "papers/perpetual-arbitrage"
+
+[[lean_lib]]
+name = "PerpetualArbitrageOutcome"
+srcDir = "papers/perpetual-arbitrage"
+
+[[lean_lib]]
+name = "PreFomcDrift"
+srcDir = "papers/pre-fomc-drift"
+
+[[lean_lib]]
+name = "PreFomcDriftOutcome"
+srcDir = "papers/pre-fomc-drift"
+
+[[lean_lib]]
+name = "PredictableHorizon"
+srcDir = "papers/predictable-horizon"
+
+[[lean_lib]]
+name = "PredictableHorizonOutcome"
+srcDir = "papers/predictable-horizon"
+
+[[lean_lib]]
+name = "PreholidayReturns"
+srcDir = "papers/preholiday-returns"
+
+[[lean_lib]]
+name = "PreholidayReturnsOutcome"
+srcDir = "papers/preholiday-returns"
+
+[[lean_lib]]
+name = "PropagatorResponse"
+srcDir = "papers/propagator-response"
+
+[[lean_lib]]
+name = "PropagatorResponseOutcome"
+srcDir = "papers/propagator-response"
+
+[[lean_lib]]
+name = "PublicationDecay"
+srcDir = "papers/publication-decay"
+
+[[lean_lib]]
+name = "PublicationDecayOutcome"
+srcDir = "papers/publication-decay"
+
+[[lean_lib]]
+name = "RealizedSpreadTerm"
+srcDir = "papers/realized-spread-term"
+
+[[lean_lib]]
+name = "RealizedSpreadTermOutcome"
+srcDir = "papers/realized-spread-term"
+
+[[lean_lib]]
+name = "ResidualArbitrage"
+srcDir = "papers/pca-statistical-arbitrage"
+
+[[lean_lib]]
+name = "ResidualArbitrageOutcome"
+srcDir = "papers/pca-statistical-arbitrage"
+
+[[lean_lib]]
+name = "ShortTermReversal"
+srcDir = "papers/short-term-reversal"
+
+[[lean_lib]]
+name = "ShortTermReversalOutcome"
+srcDir = "papers/short-term-reversal"
+
+[[lean_lib]]
+name = "SpreadImpact"
+srcDir = "papers/spread-impact-volatility"
+
+[[lean_lib]]
+name = "SpreadImpactOutcome"
+srcDir = "papers/spread-impact-volatility"
+
+[[lean_lib]]
+name = "TimeSeriesMomentum"
+srcDir = "papers/time-series-momentum"
+
+[[lean_lib]]
+name = "TimeSeriesMomentumOutcome"
+srcDir = "papers/time-series-momentum"
+
+[[lean_lib]]
+name = "TradingStrategies"
+srcDir = "papers/trading-strategies-151"
+
+[[lean_lib]]
+name = "TradingStrategiesOutcome"
+srcDir = "papers/trading-strategies-151"
+
+[[lean_lib]]
+name = "TripleMomentum"
+srcDir = "papers/triple-momentum"
+
+[[lean_lib]]
+name = "TripleMomentumOutcome"
+srcDir = "papers/triple-momentum"
+
+[[lean_lib]]
+name = "TurnOfTheMonth"
+srcDir = "papers/turn-of-the-month"
+
+[[lean_lib]]
+name = "TurnOfTheMonthOutcome"
+srcDir = "papers/turn-of-the-month"
+
+[[lean_lib]]
+name = "ValueAndSize"
+srcDir = "papers/value-and-size"
+
+[[lean_lib]]
+name = "ValueAndSizeOutcome"
+srcDir = "papers/value-and-size"

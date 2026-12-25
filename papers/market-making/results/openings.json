@@ -1,0 +1,66 @@
+[
+ {
+  "design_commit": "88469ceb86ea5cc97384aeb794469c1fc05dca20",
+  "design_sha256": "0b231959d1c7193b66e14415304ec5c671fc0a1cb206fda9d157de4de60610cb",
+  "engine_commit": "d4e5d92c23ae76ae52db92674e139ed8e300a21b",
+  "engine_sha256": "e7f614bc2b50495d132aed2aeff4af37c2787f3f7b80b3ad48aeea6c69cc0f82",
+  "opened": "2026-12-24",
+  "sealed": {
+   "less_risk": {
+    "in_sample": {
+     "n": 100,
+     "estimate": 51.4921,
+     "std_error": 0.201283,
+     "net": null,
+     "details": {}
+    }
+   },
+   "less_inventory": {
+    "in_sample": {
+     "n": 100,
+     "estimate": 65.0657,
+     "std_error": 0.143234,
+     "net": null,
+     "details": {}
+    }
+   },
+   "profit": {
+    "in_sample": {
+     "n": 100,
+     "estimate": 87.0374,
+     "std_error": 0.0565291,
+     "net": null,
+     "details": {}
+    }
+   },
+   "given_up": {
+    "in_sample": {
+     "n": 100,
+     "estimate": 4.43619,
+     "std_error": 0.0896104,
+     "net": null,
+     "details": {}
+    }
+   },
+   "kept": {
+    "in_sample": {
+     "n": 100,
+     "estimate": 99.9759,
+     "std_error": 0.119847,
+     "net": null,
+     "details": {}
+    }
+   },
+   "less_risk_bold": {
+    "in_sample": {
+     "n": 100,
+     "estimate": 34.5144,
+     "std_error": 0.154152,
+     "net": null,
+     "details": {}
+    }
+   }
+  },
+  "moved": []
+ }
+]
