@@ -1,0 +1,189 @@
+{
+ "slug": "turn-of-the-month",
+ "sealed": true,
+ "design_sha256": "f22202a138a8f6aa83dfc17c467cf3774de7e0d56b17130b5dfa99694e199a2c",
+ "engine_sha256": "3a1cc9aa8e1fc46a93394661f2170dc2075b1c37d1305a184655d2f87979c1f3",
+ "openings": [
+  {
+   "inherited": true,
+   "opened": "2026-12-23",
+   "effects": [
+    "turn_excess",
+    "rest_loses",
+    "whole_market"
+   ],
+   "note": "in the old project, under the protocol of commit `875fbf2`, for the whole market from 1987 on: the four days against all other days, and the averages of the four days and of the month; also the rule with the fund SPY from 1993 on"
+  }
+ ],
+ "verdict": {
+  "reproduction": "reproduced"
+ },
+ "effects": {
+  "turn_excess": {
+   "windows": {
+    "in_sample": {
+     "from": "1897-01-29",
+     "to": "1986-06-27",
+     "estimate": 0.409329,
+     "std_error": 0.0518414,
+     "t": 7.89579,
+     "n": 1070,
+     "freedom": 41.0,
+     "interval": [
+      0.304633,
+      0.514025
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "reproduced"
+   },
+   "ours_over_published": 0.993518
+  },
+  "rest_loses": {
+   "windows": {
+    "in_sample": {
+     "from": "1897-01-29",
+     "to": "1986-06-27",
+     "estimate": -0.0223221,
+     "std_error": 0.172979,
+     "t": -0.129045,
+     "n": 1070,
+     "freedom": 41.0,
+     "interval": [
+      -0.37166,
+      0.327016
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "not reproduced"
+   },
+   "ours_over_published": -0.180017
+  },
+  "week_before": {
+   "windows": {
+    "in_sample": {
+     "from": "1897-01-29",
+     "to": "1986-06-27",
+     "estimate": 0.141606,
+     "std_error": 0.0715094,
+     "t": 1.98025,
+     "n": 1070,
+     "freedom": 41.0,
+     "interval": [
+      -0.00280989,
+      0.286023
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "partly"
+   },
+   "ours_over_published": 0.885039
+  },
+  "outside_january": {
+   "windows": {
+    "in_sample": {
+     "from": "1897-02-26",
+     "to": "1986-06-27",
+     "estimate": 0.388175,
+     "std_error": 0.0577543,
+     "t": 6.72114,
+     "n": 980,
+     "freedom": 39.0,
+     "interval": [
+      0.271355,
+      0.504994
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {}
+  },
+  "whole_market": {
+   "windows": {
+    "in_sample": {
+     "from": "1926-08-30",
+     "to": "1986-06-27",
+     "estimate": 0.487975,
+     "std_error": 0.0555901,
+     "t": 8.77809,
+     "n": 719,
+     "freedom": 32.0,
+     "interval": [
+      0.374742,
+      0.601208
+     ],
+     "clear": true,
+     "net": {
+      "estimate": 0.387975,
+      "std_error": 0.0555901,
+      "t": 6.97921,
+      "n": 719,
+      "freedom": 32.0,
+      "interval": [
+       0.274742,
+       0.501208
+      ],
+      "clear": true
+     },
+     "details": {}
+    }
+   },
+   "verdict": {}
+  },
+  "smallest_companies": {
+   "windows": {
+    "in_sample": {
+     "from": "1926-08-30",
+     "to": "1986-06-27",
+     "estimate": 0.753766,
+     "std_error": 0.131741,
+     "t": 5.72159,
+     "n": 719,
+     "freedom": 32.0,
+     "interval": [
+      0.485419,
+      1.02211
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {}
+  }
+ },
+ "sources": [
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_daily_CSV.zip",
+   "sha256": "22ddbe90cb8a14084074524f6c5c2b7d64f79ae31c7575143cefc0e68e0199fa",
+   "bytes": 178487,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Portfolios_Formed_on_ME_Daily_CSV.zip",
+   "sha256": "cfabd976c95389437765d79d7e799b83138ce30ff20a9456aaac43b90eccfb51",
+   "bytes": 1569708,
+   "retrieved": "2026-12-25"
+  },
+  {
+   "url": "https://www.measuringworth.com/datasets/DJA/export.php?monthStartD=1&dayStartD=1&yearStartD=1885&monthEndD=11&dayEndD=30&yearEndD=2026",
+   "sha256": "58dc5564d1443efd2c2c96c9329a9af7a70087d97945a167693cf25388c68b1f",
+   "bytes": 829269,
+   "retrieved": "2026-12-25"
+  }
+ ]
+}
