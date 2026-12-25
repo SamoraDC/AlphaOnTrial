@@ -90,8 +90,7 @@ any fee. Leaning gives up no profit here: it loses 9.9 half-spreads less than sy
 | 2026 | 0.24 | 44.8 | −840 | −8.54 | −185 |
 <!-- /table -->
 *One bp is 0.01%. "Kept": part of the half-spread that symmetric quotes keep; it is 100 in the model, and at 0 the dealer breaks even. "Profit": what
-quotes that lean earn, in half-spreads. Recent numbers are huge because the half-spread is tiny: over all years, quotes that lean lose 0.52 bp per
-trade.*
+quotes that lean earn, in half-spreads. These are tiny now, so the numbers are huge: over all years such quotes lose 0.52 bp per trade.*
 
 ## Can it be traded?
 
