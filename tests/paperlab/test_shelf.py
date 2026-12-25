@@ -33,6 +33,15 @@ def test_the_page_orders_by_holding_time_and_skips_sealed_studies(tmp_path):
     assert len(shelf.write(tmp_path, studies, results)) == 2 and not shelf.write(tmp_path, studies, results)
 
 
+def test_what_is_left_comes_from_words_from_a_named_effect_or_from_the_program():
+    study, result = made("a", "a day", None, fades="slope")
+    study.effects["slope"] = {"unit": "% per year"}
+    result["effects"]["slope"] = {"windows": {"after_sample": {"estimate": -10.4}}}
+    assert "| −10.4 % per year |" in shelf.page([study], {"a": result})
+    for fades, kept, said in (("gone by 2020", 0.5, "gone by 2020"), ("", 0.5, "50% left"), ("", None, "")):
+        assert shelf._fades(*made("a", "a day", kept, fades=fades)) == said
+
+
 def test_the_kinds_count_what_was_there_and_what_was_earned():
     pairs = [made("a", "a day", 1.0, kind="momentum"), made("b", "a day", 1.0, kind="momentum"), made("c", "a day", 1.0, kind="carry"), made("d", "a day", 1.0, sealed=True)]
     pairs[1][1]["effects"]["m"]["windows"]["after_sample"] = {"estimate": 1.0, "t": 0.5, "clear": False, "net": {"estimate": 2.0, "clear": True}}
