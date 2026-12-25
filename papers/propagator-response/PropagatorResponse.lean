@@ -19,7 +19,7 @@ which the price is the sum of the impacts of all past trades, equation (12), and
 * `Market.unpredictable_iff`: the next price change cannot be forecast exactly when the old trades give back what the expected
   next order brings.
 * `Market.balanced_impact_hides_persistence`: under this balance the response to a trade is the same after one trade and after
-  any number of them, and the variance grows by addition, however persistent the orders are. `Market.balanced_change` says why: only
+  any number of them, and the variances of the price changes add up, however persistent the orders are. `Market.balanced_change` says why: only
   the surprise in an order moves the price. With an impact that stays,
   `Market.permanent_response` says that the response grows with every correlation of the signs, equation (19).
 * `diffusive_iff`: for power laws the balance is `2 β + γ = 1`, equation (23); below it prices trend and above it they turn back.
@@ -137,7 +137,7 @@ theorem unrelated {n : ℕ} (fair : P[M.change n | M.known n] =ᵐ[P] 0) {x : Ω
     _ = 0 := integral_zero _ _
 
 /-- The puzzle and its solution, for orders that follow each other in any way. If the impact of old trades fades by exactly
-what the expected next order brings, nobody can forecast the price, the response to a trade is the same after one trade and
+as much as the expected next order brings, nobody can forecast the price, the response to a trade is the same after one trade and
 after `ℓ` trades, and the variances of the price changes add up as in a random walk. -/
 theorem balanced_impact_hides_persistence (balance : M.Balanced) :
     (∀ n, P[M.change n | M.known n] =ᵐ[P] 0) ∧ (∀ n ℓ, 1 ≤ ℓ → M.response n ℓ = M.response n 1) ∧
@@ -548,7 +548,7 @@ theorem balanced_leaves_nothing (balance : M.Balanced) (n ℓ : ℕ) {cost : ℝ
   exact costly
 
 /-- The most that persistence could ever be worth. Even if the impact of every trade stayed, a rule that holds for `ℓ` trades
-cannot earn anything as long as `ℓ` impacts do not exceed the cost of a round trip: it takes at least cost / impact trades on one side. -/
+cannot earn anything as long as `ℓ` impacts do not exceed the cost of a round trip: it needs more than cost / impact trades on one side. -/
 theorem even_permanent_impact_needs_many_trades (stays : ∀ k, 1 ≤ k → M.impact k = M.impact 1)
     (signs : ∀ n ω, |M.flow n ω| ≤ 1) (n ℓ : ℕ) {cost : ℝ} (few : ℓ * |M.impact 1| ≤ cost) :
     ¬ Pays P (M.known n) (fun ω => M.price (n + ℓ) ω - M.price n ω) cost := by
