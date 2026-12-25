@@ -82,7 +82,8 @@ returns, which the paper uses: 9.1% of the random calendars are as calm. In mont
   is the measure: the paper counts cash at 4%, while bills paid more in most of these years. If we compute the ratio in the paper's way for 1976 to
   2005, the rule raises it from 0.89 to 1.24 with the paper's returns and to 1.14 with ours. Against the actual bill rate, the paper's own returns
   give only 0.68 without the rule and 0.89 with it ([table](results/portfolio.csv)). Our series start in 1975 instead of 1972 and are partly from
-  other sources, but the yearly returns move together (correlation 0.95 without and 0.91 with the rule).
+  other sources (foreign stocks: Kenneth French; bonds: Federal Reserve; commodities: AQR; property: Nareit), but the yearly returns move together
+  (correlation 0.95 without and 0.91 with the rule).
 
 ## After the sample
 
