@@ -2,9 +2,13 @@
 
 Avellaneda and Lee (2010), [Statistical arbitrage in the US equities market](https://doi.org/10.1080/14697680903124632), *Quantitative Finance* 10(7), 761–782. We read the authors' [working paper](https://math.nyu.edu/~avellane/AvellanedaLeeStatArb071108.pdf) of 11 July 2008 and cite its pages. We found no code.
 
-> **Resumo.** O artigo separa a parte do preço de uma ação que o mercado e o setor não explicam e aposta que ela volta ao meio; nos Estados Unidos, de 1997 a 2007, isso rendeu um índice de Sharpe (ganho por unidade de risco) de 1,44 ao ano depois dos custos. Não dá para refazer a conta, porque os
-> dados são pagos; aplicamos a mesma regra aos 50 futuros mais negociados da Binance, quase todos de criptomoedas. De 2021 a 2026 o índice foi de −0,40 com os custos do artigo e de −0,51 com os nossos: o ganho não apareceu, e o prejuízo pode ser acaso. Não há lucro demonstrado, e o motivo é a falta
-> de ganho já antes dos custos; repetida a cada quatro horas, a regra perde com clareza, porque movimenta cinco vezes e meia mais capital e não ganha mais. Não conseguimos mostrar ninguém perdendo para a regra: quem a segue é que paga, à bolsa, a quem oferece os preços e a quem está do outro lado dos contratos.
+> **Summary.** The paper takes the part of a stock's price that the market and the industry do not explain and bets that it returns to the middle;
+> in the United States, from 1997 to 2007, this gave a Sharpe ratio (gain per unit of risk) of 1.44 a year after costs. The calculation cannot be
+> repeated, because the data are sold; we applied the same rule to the 50 most traded futures of Binance, almost all of them on crypto. From 2021 to
+> 2026 the ratio was −0.40 with the paper's costs and −0.51 with ours: the gain did not appear, and the loss may be chance. A profit is not shown,
+> and the reason is that there is no gain even before costs; repeated every four hours, the rule clearly loses, because it trades five and a half
+> times as much capital and earns no more. We could not show anybody losing to the rule: its followers pay, to the exchange, to those who quote the
+> prices and to those on the other side of the contracts.
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
