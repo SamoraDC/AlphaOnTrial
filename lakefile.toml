@@ -1,7 +1,7 @@
 # Written by `python -m paperlab proofs --write` from the [proof] tables of the studies.
 name = "papers"
 version = "0.1.0"
-defaultTargets = ["Common", "BettingAgainstBeta", "BettingAgainstBetaOutcome", "BitcoinLeadLag", "BitcoinLeadLagOutcome", "BitcoinMomentum", "BitcoinMomentumOutcome", "CryptoPairs", "CryptoPairsOutcome", "CurrencyCarry", "CurrencyCarryOutcome", "EquityPremium", "EquityPremiumOutcome", "ExploratoryLatency", "ExploratoryLatencyOutcome", "FormulaicAlphas", "FormulaicAlphasOutcome", "Har", "HarOutcome", "ImbalanceMakerTaker", "ImbalanceMakerTakerOutcome", "ImbalanceMarketMaking", "ImbalanceMarketMakingOutcome", "IndustryMomentum", "IndustryMomentumOutcome", "IntegratedCrossOfi", "IntegratedCrossOfiOutcome", "IntradayCrash", "IntradayCrashOutcome", "LongTermReversal", "LongTermReversalOutcome", "MarketMaking", "MarketMakingOutcome", "MechanicalArbitrage", "MechanicalArbitrageOutcome", "Momentum", "MomentumOutcome", "MovingAverageTiming", "MovingAverageTimingOutcome", "NaiveDiversification", "NaiveDiversificationOutcome", "NegativeDrift", "NegativeDriftOutcome", "OrderFlowImbalance", "OrderFlowImbalanceOutcome", "PerpetualArbitrage", "PerpetualArbitrageOutcome", "PredictableHorizon", "PredictableHorizonOutcome", "PublicationDecay", "PublicationDecayOutcome", "RealizedSpreadTerm", "RealizedSpreadTermOutcome", "ResidualArbitrage", "ResidualArbitrageOutcome", "ShortTermReversal", "ShortTermReversalOutcome", "TimeSeriesMomentum", "TimeSeriesMomentumOutcome", "TradingStrategies", "TradingStrategiesOutcome", "TripleMomentum", "TripleMomentumOutcome", "TurnOfTheMonth", "ValueAndSize", "ValueAndSizeOutcome"]
+defaultTargets = ["Common", "BettingAgainstBeta", "BettingAgainstBetaOutcome", "BitcoinLeadLag", "BitcoinLeadLagOutcome", "BitcoinMomentum", "BitcoinMomentumOutcome", "CryptoPairs", "CryptoPairsOutcome", "CurrencyCarry", "CurrencyCarryOutcome", "EquityPremium", "EquityPremiumOutcome", "ExploratoryLatency", "ExploratoryLatencyOutcome", "FormulaicAlphas", "FormulaicAlphasOutcome", "Har", "HarOutcome", "ImbalanceMakerTaker", "ImbalanceMakerTakerOutcome", "ImbalanceMarketMaking", "ImbalanceMarketMakingOutcome", "IndustryMomentum", "IndustryMomentumOutcome", "IntegratedCrossOfi", "IntegratedCrossOfiOutcome", "IntradayCrash", "IntradayCrashOutcome", "LongTermReversal", "LongTermReversalOutcome", "MarketMaking", "MarketMakingOutcome", "MechanicalArbitrage", "MechanicalArbitrageOutcome", "Momentum", "MomentumOutcome", "MovingAverageTiming", "MovingAverageTimingOutcome", "NaiveDiversification", "NaiveDiversificationOutcome", "NegativeDrift", "NegativeDriftOutcome", "OrderFlowImbalance", "OrderFlowImbalanceOutcome", "PerpetualArbitrage", "PerpetualArbitrageOutcome", "PreFomcDrift", "PredictableHorizon", "PredictableHorizonOutcome", "PreholidayReturns", "PublicationDecay", "PublicationDecayOutcome", "RealizedSpreadTerm", "RealizedSpreadTermOutcome", "ResidualArbitrage", "ResidualArbitrageOutcome", "ShortTermReversal", "ShortTermReversalOutcome", "TimeSeriesMomentum", "TimeSeriesMomentumOutcome", "TradingStrategies", "TradingStrategiesOutcome", "TripleMomentum", "TripleMomentumOutcome", "TurnOfTheMonth", "ValueAndSize", "ValueAndSizeOutcome"]
 
 [[require]]
 name = "mathlib"
@@ -197,12 +197,20 @@ name = "PerpetualArbitrageOutcome"
 srcDir = "papers/perpetual-arbitrage"
 
 [[lean_lib]]
+name = "PreFomcDrift"
+srcDir = "papers/pre-fomc-drift"
+
+[[lean_lib]]
 name = "PredictableHorizon"
 srcDir = "papers/predictable-horizon"
 
 [[lean_lib]]
 name = "PredictableHorizonOutcome"
 srcDir = "papers/predictable-horizon"
+
+[[lean_lib]]
+name = "PreholidayReturns"
+srcDir = "papers/preholiday-returns"
 
 [[lean_lib]]
 name = "PublicationDecay"
