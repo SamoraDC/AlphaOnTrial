@@ -3,11 +3,11 @@
 DeLise (2024), [The Negative Drift of a Limit Order Fill](https://doi.org/10.48550/arXiv.2407.16527), arXiv working paper, version 1, July 2024. We read
 [all of it](https://arxiv.org/pdf/2407.16527); no journal version was found. It links no code, and we found none by the author on the web or on GitHub.
 
-> **Resumo.** O artigo diz que uma ordem parada no livro costuma ser executada justo quando o preço vira contra ela, e que esse movimento come o meio
-> spread que ela queria ganhar. Os dados do artigo são fechados; em futuros de cripto a perda aparece maior: 1,42 passo de preço no segundo da execução,
-> contra 0,45, e não diminuiu com os anos. Parte disso vem da própria regra de execução, mas até o primeiro da fila perde. Não dá para operar: quem entra
-> no fim da fila perde 1,95 centésimo de 1% por ordem executada antes das taxas e 4,07 depois. Paga quem espera no livro; quem tem pressa ganha o
-> movimento, mas o entrega em taxa à bolsa.
+> **Summary.** The paper says that an order waiting in the book tends to be filled just when the price turns against it, and that this move eats the
+> half-spread that it hoped to earn. The paper's data are closed; in crypto futures the loss is larger: 1.42 price steps in the second of the fill,
+> against 0.45, and it did not shrink over the years. Part of it comes from our rule for fills, but even the first in the queue loses. It cannot be
+> traded: whoever joins the end of the queue loses 1.95 hundredths of 1% per filled order before fees and 4.07 after. The payer is whoever waits in
+> the book; whoever is in a hurry gains the move, but hands it to the exchange in fees.
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
