@@ -5,13 +5,13 @@ public import Common
 /-!
 # Fil and Kristoufek (2020) after the sample: the round trip stopped paying, and the last delay that paid shrank
 
-The paper finds that the same rule earns more the more often one looks. A round trip opens a pair and closes it again, which takes four
-trades. The first two theorems say what decides: whether the average round trip gains more than it costs. Looking more often helps
-only if the added round trips do so too. The other two put the measured profits on their side of this condition and
-of the last delay of the mechanism.
+The paper finds that the same rule earns more the more often one looks. A round trip opens a pair and closes it again, which takes four trades. The
+first two theorems say what a profit depends on: whether the average round trip gains more than it costs. Looking more often helps only if the added
+round trips do so too. The other two apply the measured profits: they show on which side of this condition the profits lie, and how the last delay
+that pays has changed.
 
-The profits have an error, so the numbers describe these years and are no law. In the study a dollar is spread over the pairs that were
-traded in a period; this is why every round trip has a weight.
+The profits have an error, so the numbers describe these years and are not a law. In the study a dollar is spread over the pairs that were traded in a
+period, so every round trip has a weight.
 -/
 
 @[expose] public section
@@ -39,9 +39,9 @@ theorem pays_iff_one_trip_pays {s : Finset Trip} {w gain cost : Trip → ℝ} (t
     0 < profit s w gain cost ↔ average s w cost < average s w gain := by
   rw [profit_eq traded, mul_pos_iff_of_pos_left traded, sub_pos]
 
-/-- **More round trips help only if the added ones pay for themselves.** If they do, they can even turn a loss into a profit; if not, they
-leave the profit as it is or lower it. The old round trips keep their weights, which in the study holds only roughly: a pair traded for
-the first time takes a part of the dollar from the others. -/
+/-- **More round trips help only if the added ones pay for themselves.** If they do, they can even turn a loss into a profit; if not, they leave the
+profit as it is or lower it. The theorem assumes that the old round trips keep their weights. In the study this is only roughly true: a pair traded
+for the first time takes a part of the dollar from the others. -/
 theorem more_trips_help_iff_they_pay {s more : Finset Trip} {w gain cost : Trip → ℝ} (new : Disjoint s more)
     (traded : 0 < ∑ i ∈ more, w i) :
     profit s w gain cost < profit (s ∪ more) w gain cost ↔ average more w cost < average more w gain := by
@@ -49,7 +49,7 @@ theorem more_trips_help_iff_they_pay {s more : Finset Trip} {w gain cost : Trip 
   have : profit (s ∪ more) w gain cost = profit s w gain cost + profit more w gain cost := Finset.sum_union new
   rw [this, lt_add_iff_pos_right]
 
-/-- How many times the costs were earned, from the profit before and after them. -/
+/-- How many times the gain covers the costs, computed from the profit before and after costs. -/
 noncomputable def cover (before after : ℝ) : ℝ := before / (before - after)
 
 omit [DecidableEq Trip] in
@@ -108,10 +108,10 @@ noncomputable def hourInSample : ℝ := 0.27772
 -- measured: waits[Minutes waited = 0][Later]
 noncomputable def atOnceLater : ℝ := 3.65041
 
-/-- **The last delay that pays.** `sample w` and `later w` are the average profits after costs, in percent per month, with a wait of `w` minutes.
-Assumed is that they never rise with the wait (`falls`). For a fixed holding time `CryptoPairs.Gap.later_earns_no_more` proves this from the parts
-of the gap that close; the rule of the paper has no fixed holding time, but its profit did fall over all six waits that we measured. In the sample every wait up to an hour paid. Later a trade
-at the very price of the signal still did, but no wait of five minutes or more. -/
+/-- **The last delay that pays.** `sample w` and `later w` are the average profits after costs, in percent per month, with a wait of `w` minutes. We
+assume that they never rise with the wait (`falls`). For a fixed holding time `CryptoPairs.Gap.later_earns_no_more` proves this from the parts of the
+gap that close; the rule of the paper has no fixed holding time, but its profit did fall over all six waits that we measured. In the sample every wait
+up to an hour paid. Later a trade at exactly the price of the signal still paid, but no wait of five minutes or more did. -/
 theorem the_last_delay_shrank {sample later : ℝ → ℝ} (falls : Antitone sample) (falls' : Antitone later) (hour : sample 60 = hourInSample)
     (at_once : later 0 = atOnceLater) (five : later 5 = afterLater) :
     (∀ w ≤ 60, 0 < sample w) ∧ 0 < later 0 ∧ ∀ w ≥ 5, later w < 0 := by
