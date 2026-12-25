@@ -33,7 +33,7 @@ and the appendix of the [first version](https://arxiv.org/abs/2108.09750) of Aug
 
 ![Bybit's inverse Bitcoin perpetual: next 0.5 s explained out of sample over time](results/effect.svg)
 
-Data: 2,496 public files, addresses and hashes in `results/results.json`. The design was public in commit `9aa16ef` before the later data were opened on 2026-12-25.
+Data: 2,496 public files, addresses and hashes in `results/results.json`. What is made from the data of [Binance Vision](https://data.binance.vision/) keeps its licence, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The design was public in commit `9aa16ef` before the later data were opened on 2026-12-25.
 <!-- /results -->
 
 ## The claim
