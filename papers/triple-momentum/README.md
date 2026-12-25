@@ -49,8 +49,8 @@ had. We hold the three strategies side by side, a third of the capital in each. 
 its own (t = 1.8). Two differences pull in opposite directions. Most of our portfolios are renewed every month, those of the paper are held for six. Renewed twice a year, ours earn 0.43%, and once a year 0.34% ([table](results/holding.csv), with tenths for earnings and price).
 And our price strategy has no lower limit for prices, which matters: tenths earn 1.43% with a limit of 5 dollars and 0.54% without.
 
-**Is there a joint mistake?** *The size of the triple strategy does not show one.* When the other two signals stay the same, revenue earns 0.28%, earnings 0.43% and price 0.66% (Table 6). If every signal simply adds its part, the shares that are best in all three earn the sum, 1.37%. The
-paper found 1.44%. (Only Table 6 also holds size and last month's return the same.) The three single strategies add up to more, 1.77%, since good news comes in company. *Table 7 does show something:* price momentum is larger when the company news agrees. It earns 1.08% a month among shares
+**Is there a joint mistake?** *The size of the triple strategy cannot show one, at most a gap between it and the averaged parts.* When the other two signals stay the same, revenue earns 0.28%, earnings 0.43% and price 0.66% (Table 6). If every signal simply adds its part, the shares that are best in all three earn the sum, 1.37%. The
+paper found 1.44%, hardly more. (Only Table 6 also holds size and last month's return the same.) The three single strategies add up to more, 1.77%, since good news comes in company. *Table 7 does show something:* price momentum is larger when the company news agrees. It earns 1.08% a month among shares
 with the best revenue news and 0.34% among those with the worst, which the authors call significant (p. 175). By earnings news it is 0.92% and 0.45%, without a test; the printed cells give 0.22% for the second, but the sign stays. Revenue and earnings do not clearly strengthen each other
 ([table](results/together.csv)).
 
@@ -102,15 +102,15 @@ We add: whoever is slow sells too early after good news and too late after bad.
 shares sold short brought 55% of the gain for revenue, 47% for earnings and 68% for price. So roughly half or more was paid by those who held shares with bad news.
 
 **Why they accept it.** The best candidate is the private investor. Luo, Ravina, Sammon and Viceira ([version of 2022](https://conference.nber.org/conf_papers/f171631/f171631.pdf)) follow almost 3 million US brokerage accounts from 2010 to 2014. Many owners sell after very good earnings
-and others buy after very bad ones, perhaps believing that the market exaggerates. Momentum appears only in the two fifths of shares where private trading is strongest, and more in small companies. Each person holds only a few companies and sees few such surprises, so he hardly learns what the
+and others buy after very bad ones, perhaps believing that the market exaggerates. Momentum appears only in the two fifths of shares where private trading is strongest, and more in small companies. Each person holds only a few companies and sees few such surprises, and so hardly learns what the
 habit costs. Professionals may pay too: with data on funds, Frazzini ([2006](https://doi.org/10.1111/j.1540-6261.2006.00896.x)) finds more drift where holders sit on a gain and the news is good, or on a loss and it is bad. *This is evidence from other papers; that these people pay for our spread
 is a hypothesis.* Part of the price gain may be pay for its [crashes](../momentum).
 
 **What changed**
 
-- *Earnings news is absorbed faster.* Martineau ([2022](https://doi.org/10.1561/104.00000122), [draft](https://cfr.ivo-welch.info/published/papers/martineau2021rest.pdf)) measures news against analysts' forecasts. He finds no drift in the 60 days after earnings since 2006 for all but the smallest companies, and
-  since 2016 for those too. One reason he names is fast traders who change their quotes at once. Our signal compares with the year before. With that measure he finds a drift outside the smallest companies only before 1990, and one of a few days for the smallest. Our 0.040% without the smallest fifth
-  fits; our break in 2008 fits the first measure better than the second; the 0.39% since 2020, after his data end, fits neither. The question is open: two papers of 2025 still see the drift, and Subrahmanyam answers that this comes mostly from the tiniest companies
+- *Earnings news is absorbed faster.* Martineau ([2022](https://doi.org/10.1561/104.00000122), [draft](https://cfr.ivo-welch.info/published/papers/martineau2021rest.pdf)) measures news against analysts' forecasts. The paper finds no drift in the 60 days after earnings since 2006 for all but the smallest companies, and
+  since 2016 for those too. One reason that it names is fast traders who change their quotes at once. Our signal compares with the year before. With that measure the paper finds a drift outside the smallest companies only before 1990, and one of a few days for the smallest. Our 0.040% without the smallest fifth
+  fits; our break in 2008 fits the first measure better than the second; the 0.39% since 2020, after its data end, fits neither. The question is open: two papers of 2025 still see the drift, and Subrahmanyam answers that this comes mostly from the tiniest companies
   ([summary](https://anderson-review.ucla.edu/is-post-earnings-announcement-drift-a-thing-again)).
 - *Trading became cheap.* After prices went to cents in 2001, well-known strategies lost about half of their gain. Chordia, Subrahmanyam and Tong ([2014](https://doi.org/10.1016/j.jacceco.2014.06.001)) link this to hedge funds, short selling and turnover. *For our three: a hypothesis.*
 - *Private investors* were giving up single shares until 2014, and Luo and co-authors expected weaker momentum unless those who came in the pandemic stayed. Price momentum was strong after 2020. *A coincidence in time, not a shown cause.*
@@ -120,18 +120,17 @@ For revenue and price luck would do.
 
 ## What Lean proves
 
-[`TripleMomentum.lean`](TripleMomentum.lean) asks which numbers can show a joint mistake. It first assumes that there is none: every signal adds its own part to the expected return.
+[`TripleMomentum.lean`](TripleMomentum.lean) asks which numbers can show that signals act jointly. Points 1 and 3 hold for any returns.
 
-1. Then the shares that are best in all three beat those that are worst in all three by exactly the sum of the three parts.
-2. Returns still rise with each signal at every level of the others. The paper takes this pattern as evidence (p. 168); it appears without any joint mistake.
-3. Now let earnings and price add something together. The crossed return exceeds the sum only if the best corner gains more than the worst; price momentum is stronger after good earnings only if agreeing signals gain more than contradicting ones. The paper has much of the second only
-   (the theorem holds revenue the same, Table 7 does not).
+1. The size of the crossed return cannot: it is always the sum of three parts, one for each signal, measured among the best and the worst of the other two.
+2. Returns that rise with each signal do not show it either. The paper takes this pattern as evidence (p. 168); it also appears if each signal adds its own part and each part rises with its signal.
+3. The signals act jointly exactly when the gain of one depends on the level of another. A gap between the crossed return and the sum of the averaged parts shows it too; its absence excludes nothing. The paper has much of the first (price earns 1.08% against 0.34% by revenue news, 0.92% against 0.45% by earnings news), little of the second.
 
-The theorems do not say why a signal is followed by returns, nor that a joint part is a *mistake* and no reward for risk. They use the true parts; those of Table 6 may already hold some of a joint part.
+This leaves open whether the first is chance (the authors call only the difference by revenue significant), whether the third signal makes it (Table 7 does not hold it the same), and whether a joint effect is a *mistake*, a reward for risk, or a sign that shares best in both are smaller.
 
-**What went wrong.** [`TripleMomentumOutcome.lean`](TripleMomentumOutcome.lean) looks at strategies side by side. A mix earns the average of its parts and pays the average of their costs, less what is saved. If no part covers its own cost, no division of the capital does. So it was with
-the version by size: 0.14%, 0.085% and 0.29% against costs of 0.46%, 0.46% and 0.65%. Equal parts would have paid only if about two thirds of the costs had fallen away. One more signal lowers the average exactly when it earns less than those already there, as earnings now does. The numbers
-are averages with large errors and the costs are historical: nothing is proved about the true return, about today's cost or about shares that pass all three sorts, which are no mix.
+**What went wrong.** [`TripleMomentumOutcome.lean`](TripleMomentumOutcome.lean) looks at strategies side by side. Mixing itself makes no profit; it can only save trades that cancel. Some division of the capital pays exactly when one strategy alone would, with the same share of its costs saved. By size none
+does: 0.14%, 0.085% and 0.29% against costs of 0.46%, 0.46% and 0.65%. Any mix would have needed more than 54.7% of the costs to fall away, equal parts about two thirds. One more signal lowers the average exactly when it earns less than those already there, as earnings now does. The numbers
+are averages with large errors and the costs are historical: nothing is proved about the true return, today's cost or shares that pass all three sorts, which are no mix.
 
 ## Deviations and limits
 
