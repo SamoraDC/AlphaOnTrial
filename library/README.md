@@ -162,9 +162,9 @@ in Lean is on a page of its own.
 ## The shelves
 
 <!-- shelves: written by `python -m paperlab report`, do not edit -->
-**37 strategies and laws**: works after costs 1, there before costs, no profit shown after them 7, cannot be told yet 12, loses after costs 14, laws and measurements 3.
+**39 strategies and laws**: works after costs 1, there before costs, no profit shown after them 7, cannot be told yet 12, loses after costs 16, laws and measurements 3.
 
-**Counted together.** 34 of them were traded on paper after costs. If none of these earned or lost anything, luck alone would still put 0.9 on the shelf of those that work. After a correction for 34 tests at once, 1 still earns something (Choosing the moment to trade) and 13 still lose (Slow Bitcoin markets, What a backtest without delay invents, Imbalance, taking or making, Market making with queue imbalance, Cross-impact, Buying an hour's crash, Market making, Mechanical arbitrage, Negative drift of limit orders, Side of the next trade, How far the book sees, Term structure of realized spreads, Short-term reversal).
+**Counted together.** 36 of them were traded on paper after costs. If none of these earned or lost anything, luck alone would still put 0.9 on the shelf of those that work. After a correction for 36 tests at once, 1 still earns something (Choosing the moment to trade) and 15 still lose (Slow Bitcoin markets, What a backtest without delay invents, Imbalance, taking or making, Market making with queue imbalance, Cross-impact, Buying an hour's crash, Market making, Mechanical arbitrage, Negative drift of limit orders, Side of the next trade, How far the book sees, Fading impact of trades, Term structure of realized spreads, Short-term reversal, Spread, impact and volatility).
 
 | Kind of strategy | Studies | There later, before costs | Earns after costs | Loses after costs |
 | --- | ---: | ---: | ---: | ---: |
@@ -175,6 +175,7 @@ in Lean is on a page of its own.
 | arbitrage | 2 | 2 | 0 | 1 |
 | lead and lag | 2 | 2 | 0 | 2 |
 | many rules | 2 | 1 | 0 | 1 |
+| other | 2 | 1 | 0 | 2 |
 | price forecast | 2 | 2 | 0 | 2 |
 | trend | 2 | 0 | 0 | 0 |
 | carry | 1 | 0 | 0 | 0 |
@@ -248,6 +249,8 @@ The version that can be traded lost money after costs, and that is not bad luck.
 | [Buying an hour's crash](../papers/intraday-crash-reversal/README.md) | reversal | 1 hour | 1.93 (%) | −0.13 (−1.7) | −0.38 (−5.1)\* (%) | no rebound since 2022 | Whoever buys the crash at once gets no rebound and pays the fees and the spread; a loss to the sellers as well is not shown. | On average nothing of the fall came back, so nothing could pay for two trades; in the most traded contracts the price rose, but a profit after costs is not shown there. |
 | [The 101 formulas](../papers/formulaic-alphas/README.md) | many rules | a day | 2.27 (a year) | −0.0026 (−0.0) | −26.2 (−2.4)\* (% per year) | nothing was there to fade | Nobody was seen to pay the formulas; whoever follows them pays the exchange and those who quote the prices. | The average formula earned nothing before costs, and mixing spreads the risk but cannot add a gain that is not there; trading nearly the whole capital every day did the rest. |
 | [Short-term reversal](../papers/short-term-reversal/README.md) | reversal | a month | 1.99 (% per month) | 0.70 (2.6)\* | −2.01 (−6.6)\* (% per month) | 30% left | Hurried sellers of falling stocks, whose loss no longer shows, and those who own or buy stocks that just rose, whose loss still does. | The rebound is left only in the smallest companies and mostly on the first day, where part of it may be the jump between bid and ask; costs are larger than the gain. |
+| [Fading impact of trades](../papers/propagator-response/README.md) |  |  | 96.0 (% of the response with permanent impact) | 78.9 (41.0)\* | −16.3 (−18.4)\* (basis points per round trip) |  |  | *The report is being written.* |
+| [Spread, impact and volatility](../papers/spread-impact-volatility/README.md) |  |  | 108 (% of the line) | 26.4 (−24.3)\* | −14.7 (−16.4)\* (basis points per fill) |  |  | *The report is being written.* |
 
 ## Laws and measurements
 
