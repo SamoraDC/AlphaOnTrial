@@ -1,0 +1,224 @@
+{
+ "slug": "long-term-reversal",
+ "sealed": true,
+ "design_sha256": "d3546b1d7fd6553b65a8c9b8251a7925bc9bfbb6d8fd267dffdff3a4f3059503",
+ "engine_sha256": "3a1cc9aa8e1fc46a93394661f2170dc2075b1c37d1305a184655d2f87979c1f3",
+ "openings": [
+  {
+   "inherited": true,
+   "opened": "2026-12-23",
+   "effects": [
+    "losers_minus_winners",
+    "weighted_by_size"
+   ],
+   "note": "in the old project, under the protocol of commit `875fbf2`"
+  }
+ ],
+ "verdict": {
+  "reproduction": "partly"
+ },
+ "effects": {
+  "losers_minus_winners": {
+   "windows": {
+    "in_sample": {
+     "from": "1933-01-31",
+     "to": "1980-12-31",
+     "estimate": 1.35771,
+     "std_error": 0.445019,
+     "t": 3.0509,
+     "n": 576,
+     "freedom": 27.0,
+     "interval": [
+      0.444604,
+      2.27081
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "partly"
+   },
+   "ours_over_published": 1.99663
+  },
+  "january_losers": {
+   "windows": {
+    "in_sample": {
+     "from": "1933-01-31",
+     "to": "1980-01-31",
+     "estimate": 6.7915,
+     "std_error": 1.7808,
+     "t": 3.81373,
+     "n": 48,
+     "freedom": 5.0,
+     "interval": [
+      2.2138,
+      11.3692
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "reproduced"
+   },
+   "ours_over_published": 1.21277
+  },
+  "outside_january": {
+   "windows": {
+    "in_sample": {
+     "from": "1933-02-28",
+     "to": "1980-12-31",
+     "estimate": 0.592045,
+     "std_error": 0.385989,
+     "t": 1.53384,
+     "n": 528,
+     "freedom": 26.0,
+     "interval": [
+      -0.201367,
+      1.38546
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "not reproduced"
+   },
+   "ours_over_published": 4.93371
+  },
+  "losers_side": {
+   "windows": {
+    "in_sample": {
+     "from": "1933-01-31",
+     "to": "1980-12-31",
+     "estimate": 0.861892,
+     "std_error": 0.277151,
+     "t": 3.10983,
+     "n": 576,
+     "freedom": 27.0,
+     "interval": [
+      0.293224,
+      1.43056
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "partly"
+   },
+   "ours_over_published": 1.5961
+  },
+  "winners_side": {
+   "windows": {
+    "in_sample": {
+     "from": "1933-01-31",
+     "to": "1980-12-31",
+     "estimate": 0.495817,
+     "std_error": 0.207304,
+     "t": 2.39174,
+     "n": 576,
+     "freedom": 27.0,
+     "interval": [
+      0.0704642,
+      0.921169
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "partly"
+   },
+   "ours_over_published": 3.54155
+  },
+  "weighted_by_size": {
+   "windows": {
+    "in_sample": {
+     "from": "1933-01-31",
+     "to": "1980-12-31",
+     "estimate": 0.721181,
+     "std_error": 0.402802,
+     "t": 1.79041,
+     "n": 576,
+     "freedom": 27.0,
+     "interval": [
+      -0.105301,
+      1.54766
+     ],
+     "clear": false,
+     "net": {
+      "estimate": 0.411181,
+      "std_error": 0.402802,
+      "t": 1.0208,
+      "n": 576,
+      "freedom": 27.0,
+      "interval": [
+       -0.415301,
+       1.23766
+      ],
+      "clear": false
+     },
+     "details": {}
+    }
+   },
+   "verdict": {}
+  }
+ },
+ "sources": [
+  {
+   "url": "https://huggingface.co/datasets/OpenSourceAP/CrossSection/resolve/2020.07/PortCosts/allportretdecvwcost.parquet",
+   "sha256": "89fc5412e2457b6ae7f276445d70a2569317123b4c913545849423066a263cad",
+   "bytes": 53086335,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://huggingface.co/datasets/OpenSourceAP/CrossSection/resolve/Data-Release-2026.10/Portfolios/Full%20Sets%20Alt/PredictorAltPorts_DecilesEW.parquet",
+   "sha256": "1ac9bf64a067d03cbaa39a83b10825f94a00ddd6fa62a480c3f5694e900c6d23",
+   "bytes": 25118736,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://huggingface.co/datasets/OpenSourceAP/CrossSection/resolve/Data-Release-2026.10/Portfolios/Full%20Sets%20Alt/PredictorAltPorts_LiqScreen_NYSEonly.parquet",
+   "sha256": "dcacda8ab441054295fcf2145ac99d64f60fe3ec8aa85d998d9b3fc03bf0580a",
+   "bytes": 18168656,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://huggingface.co/datasets/OpenSourceAP/CrossSection/resolve/Data-Release-2026.10/Portfolios/Full%20Sets%20Alt/PredictorAltPorts_LiqScreen_Price_gt_5.parquet",
+   "sha256": "3fc4d8a4a56cc507859b31da76c39ff2e8cf94d42b5ddada88b158e9b4272a05",
+   "bytes": 18924495,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://huggingface.co/datasets/OpenSourceAP/CrossSection/resolve/Data-Release-2026.10/Portfolios/Full%20Sets%20OP/PredictorPortsFull.parquet",
+   "sha256": "76599d94beab94cc8973d8a126e8efbed98ee79f677738c55b2389f17387ba96",
+   "bytes": 18651119,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/10_Portfolios_Prior_60_13_CSV.zip",
+   "sha256": "61ffbc3d0178dfe5428e4541ca672a9fafc92f80a0cbe977d2e64ce0e79d68d8",
+   "bytes": 113741,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/25_Portfolios_ME_Prior_60_13_CSV.zip",
+   "sha256": "d2fed537c39c710bfe2ccff5fea513972ca7b286518ea0f848cc2fe0474ac83c",
+   "bytes": 421681,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_CSV.zip",
+   "sha256": "f1a8f8fbe751f733e5d4382744cbf0732160a288f10af8aba400867d8fa029ba",
+   "bytes": 13094,
+   "retrieved": "2026-12-24"
+  }
+ ]
+}
