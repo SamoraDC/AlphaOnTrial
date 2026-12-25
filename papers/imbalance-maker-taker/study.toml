@@ -114,7 +114,7 @@ says = [
 module = "ImbalanceMakerTakerOutcome"
 theorems = ["ImbalanceMakerTakerOutcome.fills_decide", "ImbalanceMakerTakerOutcome.worth_of_a_place", "ImbalanceMakerTakerOutcome.the_choice_of_fills_ate_the_rebate", "ImbalanceMakerTakerOutcome.who_loses_at_which_fees"]
 says = [
-  "Whatever decides who is filled, a maker earns exactly when his rebate is larger than the average loss after a fill, and what the missed orders were worth never reaches him.",
+  "Whatever decides who is filled, a maker earns exactly when the rebate is larger than the average loss after a fill, and what the missed orders were worth never reaches the maker.",
   "If a price that has moved against two orders has filled both, the place further in front is worth exactly the fills that only it gets, and in none of them has the price moved against the order.",
   "With the measured averages all orders together are worth about nothing, so a test that fills by a coin shows a gain, while the orders that the market fills lose; only a rebate above 0.87 would have helped.",
   "At the measured move after a fill maker and taker both lose with the paper's fees, with those of regular clients and with the best public ones; the first in the queue gains with the paper's rebate and loses without it.",
