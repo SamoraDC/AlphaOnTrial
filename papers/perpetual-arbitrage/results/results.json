@@ -1,11 +1,22 @@
 {
  "slug": "perpetual-arbitrage",
- "sealed": true,
+ "sealed": false,
  "design_sha256": "4232f77843f8f71ce56d1bef9a04596eb4c91f2f278fe2a3660d1c8f3f255355",
  "engine_sha256": "d6cbd2669e2afba658cd70aa96dac30e774b5b619fce9d2ce51ee9dcc65a1a93",
- "openings": [],
+ "openings": [
+  {
+   "design_commit": "80a9469514c9a0c5ff64d4965620c6df51e4471a",
+   "design_sha256": "4232f77843f8f71ce56d1bef9a04596eb4c91f2f278fe2a3660d1c8f3f255355",
+   "engine_commit": "6f71ab7c4a580870b9dffaf888a79493ce460aff",
+   "engine_sha256": "d6cbd2669e2afba658cd70aa96dac30e774b5b619fce9d2ce51ee9dcc65a1a93",
+   "opened": "2026-12-25",
+   "moved": []
+  }
+ ],
  "verdict": {
-  "reproduction": "reproduced"
+  "reproduction": "reproduced",
+  "after_sample": "decayed",
+  "tradable": "not shown"
  },
  "effects": {
   "high": {
@@ -25,12 +36,64 @@
      "clear": true,
      "net": null,
      "details": {}
+    },
+    "after_sample": {
+     "from": "2024-03-12",
+     "to": "2026-12-01",
+     "estimate": 2.3023,
+     "std_error": 0.385647,
+     "t": 5.96998,
+     "n": 23857,
+     "freedom": 331.0,
+     "interval": [
+      1.54367,
+      3.06093
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    },
+    "after_publication": {
+     "from": "2024-03-12",
+     "to": "2026-12-01",
+     "estimate": 2.3023,
+     "std_error": 0.385647,
+     "t": 5.96998,
+     "n": 23857,
+     "freedom": 331.0,
+     "interval": [
+      1.54367,
+      3.06093
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
     }
    },
    "verdict": {
-    "reproduction": "reproduced"
+    "reproduction": "reproduced",
+    "after_sample": "decayed"
    },
-   "ours_over_published": 1.09082
+   "ours_over_published": 1.09082,
+   "decay": {
+    "kept": 0.556891,
+    "kept_interval": [
+     0.351309,
+     0.847138
+    ],
+    "drop": 1.83191,
+    "drop_t": 2.69533,
+    "drop_p": 0.00359612,
+    "half_life_years": 1.43747,
+    "half_life_interval": [
+     0.713383,
+     5.52383
+    ],
+    "power": 1.0,
+    "power_of_halving": 0.918301,
+    "detectable": 1.08357
+   },
+   "break": null
   },
   "free": {
    "windows": {
@@ -49,12 +112,64 @@
      "clear": true,
      "net": null,
      "details": {}
+    },
+    "after_sample": {
+     "from": "2024-03-12",
+     "to": "2026-12-01",
+     "estimate": 35.4395,
+     "std_error": 1.49479,
+     "t": 23.7087,
+     "n": 23857,
+     "freedom": 331.0,
+     "interval": [
+      32.499,
+      38.38
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    },
+    "after_publication": {
+     "from": "2024-03-12",
+     "to": "2026-12-01",
+     "estimate": 35.4395,
+     "std_error": 1.49479,
+     "t": 23.7087,
+     "n": 23857,
+     "freedom": 331.0,
+     "interval": [
+      32.499,
+      38.38
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
     }
    },
    "verdict": {
-    "reproduction": "reproduced"
+    "reproduction": "reproduced",
+    "after_sample": "holds"
    },
-   "ours_over_published": 1.10449
+   "ours_over_published": 1.10449,
+   "decay": {
+    "kept": 2.75424,
+    "kept_interval": [
+     2.20604,
+     3.59878
+    ],
+    "drop": -22.5722,
+    "drop_t": -10.7303,
+    "drop_p": 1.0,
+    "half_life_years": "infinite",
+    "half_life_interval": [
+     "infinite",
+     "infinite"
+    ],
+    "power": 1.0,
+    "power_of_halving": 0.920849,
+    "detectable": 4.19997
+   },
+   "break": null
   },
   "five": {
    "windows": {
@@ -73,12 +188,74 @@
      "clear": true,
      "net": null,
      "details": {}
+    },
+    "after_sample": {
+     "from": "2024-03-12",
+     "to": "2026-12-01",
+     "estimate": 1.89612,
+     "std_error": 0.78052,
+     "t": 2.42931,
+     "n": 995,
+     "freedom": 39.0,
+     "interval": [
+      0.317373,
+      3.47488
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    },
+    "after_publication": {
+     "from": "2024-03-12",
+     "to": "2026-12-01",
+     "estimate": 1.89612,
+     "std_error": 0.78052,
+     "t": 2.42931,
+     "n": 995,
+     "freedom": 39.0,
+     "interval": [
+      0.317373,
+      3.47488
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
     }
    },
    "verdict": {
-    "reproduction": "reproduced"
+    "reproduction": "reproduced",
+    "after_sample": "decayed"
    },
-   "ours_over_published": 0.836166
+   "ours_over_published": 0.836166,
+   "decay": {
+    "kept": 0.0691987,
+    "kept_interval": [
+     0.0119553,
+     0.151682
+    ],
+    "drop": 25.505,
+    "drop_t": 4.69746,
+    "drop_p": 9.2104e-06,
+    "half_life_years": 0.130533,
+    "half_life_interval": [
+     0.0225519,
+     0.286521
+    ],
+    "power": 1.0,
+    "power_of_halving": 0.80144,
+    "detectable": 2.24242
+   },
+   "break": {
+    "date": "2021-05-23",
+    "before": 66.6236,
+    "after": 5.09903,
+    "statistic": 233.089,
+    "p": 0.001,
+    "searched": [
+     "2020-05-13",
+     "2026-07-29"
+    ]
+   }
   },
   "gap": {
    "windows": {
@@ -97,12 +274,74 @@
      "clear": true,
      "net": null,
      "details": {}
+    },
+    "after_sample": {
+     "from": "2024-03-12",
+     "to": "2026-11-30",
+     "estimate": 36.5956,
+     "std_error": 4.22524,
+     "t": 8.66119,
+     "n": 994,
+     "freedom": 39.0,
+     "interval": [
+      28.0493,
+      45.142
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    },
+    "after_publication": {
+     "from": "2024-03-12",
+     "to": "2026-11-30",
+     "estimate": 36.5956,
+     "std_error": 4.22524,
+     "t": 8.66119,
+     "n": 994,
+     "freedom": 39.0,
+     "interval": [
+      28.0493,
+      45.142
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
     }
    },
    "verdict": {
-    "reproduction": "reproduced"
+    "reproduction": "reproduced",
+    "after_sample": "decayed"
    },
-   "ours_over_published": 1.10346
+   "ours_over_published": 1.10346,
+   "decay": {
+    "kept": 0.442192,
+    "kept_interval": [
+     0.321139,
+     0.6022
+    ],
+    "drop": 46.164,
+    "drop_t": 4.84043,
+    "drop_p": 3.41291e-06,
+    "half_life_years": 0.973986,
+    "half_life_interval": [
+     0.638554,
+     1.68661
+    ],
+    "power": 1.0,
+    "power_of_halving": 0.996024,
+    "detectable": 12.139
+   },
+   "break": {
+    "date": "2021-12-02",
+    "before": 129.883,
+    "after": 39.6961,
+    "statistic": 270.274,
+    "p": 0.001,
+    "searched": [
+     "2020-05-13",
+     "2026-07-28"
+    ]
+   }
   },
   "pushed": {
    "windows": {
@@ -121,12 +360,64 @@
      "clear": true,
      "net": null,
      "details": {}
+    },
+    "after_sample": {
+     "from": "2024-03-12",
+     "to": "2026-11-30",
+     "estimate": 0.0769938,
+     "std_error": 0.0134688,
+     "t": 5.71644,
+     "n": 2982,
+     "freedom": 82.0,
+     "interval": [
+      0.0502,
+      0.103788
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    },
+    "after_publication": {
+     "from": "2024-03-12",
+     "to": "2026-11-30",
+     "estimate": 0.0769938,
+     "std_error": 0.0134688,
+     "t": 5.71644,
+     "n": 2982,
+     "freedom": 82.0,
+     "interval": [
+      0.0502,
+      0.103788
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
     }
    },
    "verdict": {
-    "reproduction": "partly"
+    "reproduction": "partly",
+    "after_sample": "decayed"
    },
-   "ours_over_published": 4.21578
+   "ours_over_published": 4.21578,
+   "decay": {
+    "kept": 0.19429,
+    "kept_interval": [
+     0.123879,
+     0.275879
+    ],
+    "drop": 0.31929,
+    "drop_t": 8.84996,
+    "drop_p": 1.48403e-15,
+    "half_life_years": 0.368709,
+    "half_life_interval": [
+     0.233751,
+     0.536324
+    ],
+    "power": 1.0,
+    "power_of_halving": 0.999934,
+    "detectable": 0.0381833
+   },
+   "break": null
   },
   "taker": {
    "windows": {
@@ -156,9 +447,94 @@
       "clear": true
      },
      "details": {}
+    },
+    "after_sample": {
+     "from": "2024-03-12",
+     "to": "2026-11-30",
+     "estimate": 0.291785,
+     "std_error": 0.246995,
+     "t": 1.18134,
+     "n": 994,
+     "freedom": 39.0,
+     "interval": [
+      -0.20781,
+      0.791379
+     ],
+     "clear": false,
+     "net": {
+      "estimate": 0.231046,
+      "std_error": 0.241445,
+      "t": 0.956929,
+      "n": 994,
+      "freedom": 39.0,
+      "interval": [
+       -0.257323,
+       0.719414
+      ],
+      "clear": false
+     },
+     "details": {}
+    },
+    "after_publication": {
+     "from": "2024-03-12",
+     "to": "2026-11-30",
+     "estimate": 0.291785,
+     "std_error": 0.246995,
+     "t": 1.18134,
+     "n": 994,
+     "freedom": 39.0,
+     "interval": [
+      -0.20781,
+      0.791379
+     ],
+     "clear": false,
+     "net": {
+      "estimate": 0.231046,
+      "std_error": 0.241445,
+      "t": 0.956929,
+      "n": 994,
+      "freedom": 39.0,
+      "interval": [
+       -0.257323,
+       0.719414
+      ],
+      "clear": false
+     },
+     "details": {}
     }
    },
-   "verdict": {}
+   "verdict": {
+    "after_sample": "mostly gone"
+   },
+   "decay": {
+    "kept": 0.0261281,
+    "kept_interval": [
+     -0.0206654,
+     0.129225
+    ],
+    "drop": 10.8757,
+    "drop_t": 2.70732,
+    "drop_p": 0.00467358,
+    "half_life_years": 0.0492371,
+    "half_life_interval": [
+     0.0,
+     0.243625
+    ],
+    "power": 1.0,
+    "power_of_halving": 0.391913,
+    "detectable": 0.709611
+   },
+   "break": {
+    "date": "2021-05-21",
+    "before": 44.5385,
+    "after": 0.463187,
+    "statistic": 156.99,
+    "p": 0.001,
+    "searched": [
+     "2020-10-27",
+     "2026-08-05"
+    ]
+   }
   }
  },
  "sources": [
@@ -178,10 +554,10 @@
   },
   {
    "url": "https://data.binance.vision/data/spot/monthly/klines/",
-   "files": 5401,
-   "sha256": "6c13c62c7e79e72fb93898180665f16973ded2a2e6820d48121cae867fa7bd56",
-   "bytes": 1871764356,
-   "retrieved": "2026-12-24"
+   "files": 5790,
+   "sha256": "651717512bdf2407118ea44810e27e598a6ca361d345cc0ef402dc170867697f",
+   "bytes": 2005125403,
+   "retrieved": "2026-12-25"
   },
   {
    "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_daily_CSV.zip",
