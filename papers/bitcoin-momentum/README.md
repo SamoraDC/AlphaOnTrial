@@ -5,11 +5,11 @@ Liu and Tsyvinski (2021), [Risks and Returns of Cryptocurrency](https://doi.org/
 [working paper of August 2018](https://red-files-public.s3.amazonaws.com/meetpapers/2019/paper_160.pdf). We found no code on the
 [page of Yukun Liu](https://www.yukunliu.com/research/). Prices: [Coin Metrics](https://github.com/coinmetrics/data) (CC BY-NC 4.0).
 
-> **Resumo.** O artigo mostra que, de 2011 a maio de 2018, cada 1% de alta do Bitcoin em uma semana era seguido de mais 0,19% na
-> seguinte. Refizemos a conta e deu 0,19%, quase tudo dos primeiros anos. De junho de 2018 a dezembro de 2026 sobrou 0,12%: acima de
-> zero, mas só com semanas que terminam no domingo, como no artigo; com outro dia final nada é claro. Lucro depois de custos não está
-> demonstrado: o ganho é pequeno e as semanas muito boas são poucas. Quem paga parece ser (é hipótese) o dono antigo de muitos Bitcoins,
-> que vende na alta para realizar o lucro e perde a alta extra da semana seguinte.
+> **Summary.** The paper shows that, from 2011 to May 2018, each 1% that Bitcoin rose in a week was followed by another 0.19% in the next. We
+> repeated the calculation and got 0.19%, almost all of it from the first years. From June 2018 to December 2026, 0.12% was left: above zero, but
+> only with weeks that end on a Sunday, as in the paper; with another last day nothing is clear. A profit after costs is not shown: the gain is
+> small and very good weeks are few. The payer seems to be (a hypothesis) the early owner of many Bitcoins, who sells into the rise to take a profit
+> and misses the extra rise of the next week.
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
