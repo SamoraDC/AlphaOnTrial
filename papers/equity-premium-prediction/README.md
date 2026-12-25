@@ -101,10 +101,10 @@ the S&P 500 and Treasury bills.
 
 **In the data** we compare two investors of Table 3, who hold more stocks, up to 150% of their money, when they expect more. The
 *timer* believes the dividend-price ratio, the *patient investor* always expects the past average. From 1947 to 2005 the timer
-held 53% in stocks and the patient investor 125%. The timer gave up 0.39% of his money per month to whoever held those stocks, got
-0.08% back when he held more, and his lower risk was worth 0.21%: a loss of 0.10%. Since 2006 he held 46% against 116%, and gave
-up 0.51% per month (interval 0.08% to 0.93%). His lower risk was worth 0.28%, so the net loss of 0.22% is not clear. The clear
-part only says that stocks rose while he held few of them, not that he chose worse months than chance would.
+held 53% in stocks and the patient investor 125%. The timer gave up 0.39% of the money per month to whoever held those stocks, got
+0.08% back when holding more, and the lower risk was worth 0.21%: a loss of 0.10%. Since 2006 the timer held 46% against 116%, and gave
+up 0.51% per month (interval 0.08% to 0.93%). The lower risk was worth 0.28%, so the net loss of 0.22% is not clear. The clear
+part only says that stocks rose while the timer held few of them, not that the timer chose worse months than chance would.
 
 **Who they are.** Funds that shift between stocks and bonds are the nearest real case: 28 of 142 earned more than a fixed mix in
 the 18 months to June 2013 (Morningstar, reported by [CBS
@@ -136,9 +136,9 @@ changed. It does not show that this happened in the market. It assumes surprises
 and takes the path of the predictor as given, although a surprise moves prices and ratios together (Stambaugh,
 [1999](https://doi.org/10.1016/S0304-405X%2899%2900041-0)).
 
-**What the timer lacks.** [`EquityPremiumOutcome.lean`](EquityPremiumOutcome.lean): he earns more than an investor who always holds the same share of stocks
-exactly when his skill (the covariance of his share with the return that follows) exceeds the reward for the stocks that he did not
-hold. Since 2006 the skill fell short by 0.51% per month, and his lower risk made good 0.28%. That the loss is not clear remains true.
+**What the timer lacks.** [`EquityPremiumOutcome.lean`](EquityPremiumOutcome.lean): timing earns more than always holding the same share of stocks
+exactly when the skill (the covariance of the timer's share with the return that follows) exceeds the reward for the stocks that were not
+held. Since 2006 the skill fell short by 0.51% per month, and the lower risk made good 0.28%. That the loss is not clear remains true.
 
 ## Deviations and limits
 
