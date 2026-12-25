@@ -6,11 +6,11 @@ public import CurrencyCarry
 /-!
 # Lustig, Roussanov and Verdelhan (2011) after the sample: a smaller gap, and less of it kept
 
-The carry trade collects an interest gap, gives a part of it back through exchange rates and pays the difference between
-buying and selling prices. The textbook rule says that everything is given back. In the model of the paper the part that is
-kept has a meaning: between two equally volatile countries it is the investor's own exposure to the world shock, measured by theirs.
-If the variances of all shocks fall by the same factor, the gap shrinks and this part does not. After publication both were smaller, so such
-a calm alone does not explain it; but the change of the part kept is no larger than what luck would bring. Why less was kept is not proved.
+The carry trade collects an interest gap, gives a part of it back through exchange rates and pays the difference between buying and selling prices.
+The textbook rule says that everything is given back. In the model of the paper the part that is kept has a meaning: between two equally volatile
+countries it is the investor's own exposure to the world shock, divided by the middle of the exposures of the two countries. If the variances of
+all shocks fall by the same factor, the gap shrinks and this part does not. After publication both were smaller, so such a calm alone does not
+explain it; but the change of the part kept is no larger than what luck would bring. Why less was kept is not proved.
 -/
 
 @[expose] public section
@@ -21,18 +21,18 @@ namespace CurrencyCarryOutcome
 
 variable {Ω Country : Type*} [MeasurableSpace Ω] [Fintype Country] [DecidableEq Country] {P : Measure Ω}
 
-/-- Interest that the trader collects: the average rate of the currencies he lends less that of the currencies he borrows. -/
+/-- Interest that the trader collects: the average rate of the currencies they lend less that of the currencies they borrow. -/
 noncomputable def interestGap (E : Economy Country) (S : Shocks P Country) (high low : Finset Country) : ℝ :=
   average high (E.rate S) - average low (E.rate S)
 
-/-- What he expects to earn before costs, in ordinary returns: the premium of the mechanism, `carry_premium`. -/
+/-- What the trader expects to earn before costs, in ordinary returns: the premium of the mechanism, `carry_premium`. -/
 noncomputable def expectedReturn (E : Economy Country) (S : Shocks P Country) (home : Country) (high low : Finset Country) : ℝ :=
   average high (E.premium S home) - average low (E.premium S home)
 
-/-- **What the part kept is, and when it is enough.** Borrow in `low`, lend in `high`. The two countries are equally volatile now, so that
-their rates differ only because of their lasting loadings on world risk. Then the part of the gap that the investor keeps on average is his own
-exposure to the world shock over the middle of the exposures of the two countries. Without exposure of his own he keeps nothing, which is the
-textbook rule. The trade pays on average exactly when this part exceeds the cost as a part of the gap. -/
+/-- **What the part kept is, and when it is enough.** Borrow in `low`, lend in `high`. The two countries are equally volatile now, so that their
+rates differ only because of their lasting loadings on world risk. Then the part of the gap that the investor keeps on average is their own
+exposure to the world shock divided by the middle of the exposures of the two countries. Without exposure of their own they keep nothing, which is
+the textbook rule. The trade pays on average exactly when this part exceeds the cost as a part of the gap. -/
 theorem pays_iff_exposed_enough (E : Economy Country) (S : Shocks P Country) {home high low : Country} (foreign_high : high ≠ home)
     (foreign_low : low ≠ home) (same_state : E.z high = E.z low) (gap : E.rate S low < E.rate S high) (cost : ℝ) :
     let kept := E.worldRisk home / ((E.worldRisk low + E.worldRisk high) / 2)
@@ -116,9 +116,9 @@ noncomputable def returnAfter : ℝ := 2.47946
 -- measured: sources_of_return[Months = 2011-12 to 2020-04][Bid-ask spreads %]
 noncomputable def costAfter : ℝ := 1.51387
 
-/-- **Calm alone does not explain the fall.** From publication to April 2020 the trader kept less than 37% of the gap instead of more than 75%,
-and his costs took more than 22%. Take any economy of the paper in which the gap and the expected return are the averages of the sample, and
-calm it until the gap is the later one. The trade should then still earn more than 5.1% a year before costs. It earned 2.48%. -/
+/-- **Calm alone does not explain the fall.** From publication to April 2020 the trader kept less than 37% of the gap instead of more than 75%, and
+their costs took more than 22%. Take any economy of the paper in which the gap and the expected return are the averages of the sample, and calm it
+until the gap is the later one. The trade should then still earn more than 5.1% a year before costs. It earned 2.48%. -/
 theorem less_was_kept :
     0.75 < returnBefore / gapBefore ∧ returnAfter / gapAfter < 0.37 ∧ 0.22 < costAfter / gapAfter
       ∧ ∀ (E : Economy Country) (S : Shocks P Country) {factor : ℝ} (positive : 0 < factor) {home : Country} {high low : Finset Country},
