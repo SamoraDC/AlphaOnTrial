@@ -18,7 +18,8 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.3", "pytest-xdist>=3.6"]
+dev = ["pytest>=8.3", "pytest-xdist>=3.6", "markdown-it-py>=3"]
+report = ["markdown-it-py>=3", "pikepdf>=9"]  # docs/report/build.py, which also needs node with Playwright
 
 [build-system]
 requires = ["setuptools>=75"]
