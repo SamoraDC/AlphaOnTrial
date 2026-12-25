@@ -104,6 +104,11 @@ in Lean is on a page of its own.
   before improving a model, compare the usual move of its horizon with the cost.
   *In Lean:* some rule pays exactly when the forecast itself exceeds the cost at some moments; how good it is on average does not decide
   ([`pays_iff_forecast_beats_cost`](../papers/bitcoin-lead-lag/BitcoinLeadLagOutcome.lean)).
+- **Ask how far the price goes, not how often the forecast is right.** Forecasts of the side of the [next
+  order](../papers/next-trade-sign/README.md) that were at least 90% sure were right in 90.8% of the cases, and the price went 2.57 basis points with them
+  against 22.5 for a round trip.
+  *In Lean:* if a miss brings no more than a hit, whoever follows a forecast loses at least the cost less the move after a hit, however often they are
+  right ([`always_right_still_loses`](../papers/next-trade-sign/NextTradeSignOutcome.lean)).
 - **A better score may know nothing.** The published gain from forecasting a minute with the [order flow of other
   assets](../papers/integrated-cross-ofi/README.md), 27 points of R², appears with random numbers too (36 to 38), because two methods were compared; with
   one method for both models other contracts take away 4.05 points.
@@ -157,9 +162,9 @@ in Lean is on a page of its own.
 ## The shelves
 
 <!-- shelves: written by `python -m paperlab report`, do not edit -->
-**36 strategies and laws**: works after costs 1, there before costs, no profit shown after them 7, cannot be told yet 12, loses after costs 13, laws and measurements 3.
+**37 strategies and laws**: works after costs 1, there before costs, no profit shown after them 7, cannot be told yet 12, loses after costs 14, laws and measurements 3.
 
-**Counted together.** 33 of them were traded on paper after costs. If none of these earned or lost anything, luck alone would still put 0.8 on the shelf of those that work. After a correction for 33 tests at once, 1 still earns something (Choosing the moment to trade) and 12 still lose (Slow Bitcoin markets, What a backtest without delay invents, Imbalance, taking or making, Market making with queue imbalance, Cross-impact, Buying an hour's crash, Market making, Mechanical arbitrage, Negative drift of limit orders, How far the book sees, Term structure of realized spreads, Short-term reversal).
+**Counted together.** 34 of them were traded on paper after costs. If none of these earned or lost anything, luck alone would still put 0.9 on the shelf of those that work. After a correction for 34 tests at once, 1 still earns something (Choosing the moment to trade) and 13 still lose (Slow Bitcoin markets, What a backtest without delay invents, Imbalance, taking or making, Market making with queue imbalance, Cross-impact, Buying an hour's crash, Market making, Mechanical arbitrage, Negative drift of limit orders, Side of the next trade, How far the book sees, Term structure of realized spreads, Short-term reversal).
 
 | Kind of strategy | Studies | There later, before costs | Earns after costs | Loses after costs |
 | --- | ---: | ---: | ---: | ---: |
@@ -170,13 +175,13 @@ in Lean is on a page of its own.
 | arbitrage | 2 | 2 | 0 | 1 |
 | lead and lag | 2 | 2 | 0 | 2 |
 | many rules | 2 | 1 | 0 | 1 |
+| price forecast | 2 | 2 | 0 | 2 |
 | trend | 2 | 0 | 0 | 0 |
 | carry | 1 | 0 | 0 | 0 |
 | execution | 1 | 1 | 1 | 0 |
 | low risk | 1 | 1 | 0 | 0 |
 | pairs | 1 | 0 | 0 | 0 |
 | portfolio rule | 1 | 0 | 0 | 0 |
-| price forecast | 1 | 1 | 0 | 1 |
 | price impact | 1 | 0 | 0 | 1 |
 | value | 1 | 0 | 0 | 0 |
 
@@ -234,6 +239,7 @@ The version that can be traded lost money after costs, and that is not bad luck.
 | [Imbalance, taking or making](../papers/imbalance-maker-taker/README.md) | market making | seconds | 1.96 (basis points per round trip) | 1.93 (42.0)\* | −22.6 (−11.5)\* (basis points per round trip) | 101% left | By our estimate of the queues, owners of resting orders behind the first place: after a fill the price is 0.87 basis points against them; the taker who gains it pays more than that to the exchange. | The market fills a waiting order mostly when the price turns against it, which costs more than the rebate, and what the taker gains by the signal is less than half of the lowest public fees. |
 | [Mechanical arbitrage](../papers/mechanical-arbitrage/README.md) | arbitrage | seconds | 0.74 (basis points) | 0.73 (22.0)\* | −22.2 (−146.5)\* (basis points per round trip) | −10.4 % per year | Owners of resting orders in the inverse contract, who lose more when hit on the side of an open gap; and whoever trades the gap with public fees. | The gaps are real and close within seconds, but each is worth less than a basis point, and the lowest public fees for four orders cost about ten times that. |
 | [Negative drift of limit orders](../papers/negative-drift/README.md) | market making | 1 second after the fill | 0.45 (price steps) | 1.42 (14.4)\* | −4.07 (−29.4)\* (basis points per fill) | no: the last in the queue lost 1.6 to 2.4 basis points per fill in every half-year; the growth in price steps (13% a year) probably comes from finer steps | The owners of waiting orders, most of all those at the end of the queue; the trader in a hurry gains the move and hands it to the exchange as a fee. | Between 70% and 92% of the fills come in the moment of a move against the order, and even the others are followed by one, so the half-spread is lost before any fee. |
+| [Side of the next trade](../papers/next-trade-sign/README.md) | price forecast | 10 seconds | 3.00 (percentage points) | 1.85 (12.0)\* | −21.7 (−12.0)\* (basis points per round trip) | −0.36 % of the average | Owners of quotes left standing in front of an order that the model expected: the price runs further against them than after an unexpected one; the exchange keeps more than the taker gains. | Even when the model is more than 90% sure the price goes only 2.6 basis points its way, 2.8 after a hit, and a round trip costs 22.5, so no share of hits is enough. |
 | [How far the book sees](../papers/predictable-horizon/README.md) | price forecast | 10 seconds | 3.89 (average price changes) | 28.5 (7.3)\* | −21.8 (−12.3)\* (basis points per round trip) | the next second: not shown (-4.2% a year, t = -0.7); ten seconds: from above 6.3% in 2023 to 3.4% or less since (a description, not tested) | The owner of a resting order that the forecast points against: 1.12 basis points more per fill at the front of the queue; further back both sides lose, and the gap of about 0.2 may be chance. | The book does see the next seconds, but the strongest forecasts bring about 1 basis point and a round trip costs more than 20; even in Bitcoin, the cheapest contract, two fees are over ten times the move. |
 | [Term structure of realized spreads](../papers/realized-spread-term/README.md) | market making | 1 second | 1.46 (basis points of the dollars traded, all contracts together) | −0.63 (−16.1)\* | −14.4 (−16.1)\* (basis points per fill, average contract) | no clear change: a loss of 0.5 to 0.8 in every half-year | The owners of resting orders: within a second the price moves further against them than they earned at the fill, and what traders in a hurry gain from it goes to the exchange as fees. | In the most traded contracts the spread is one tiny price step, and the price moved half as much again as the passive side earned at the fill; only a rebate above 0.63 basis points would have covered it. |
 | [Market making with queue imbalance](../papers/imbalance-market-making/README.md) | market making | up to 30 minutes | 13.0 (Sharpe ratio a year) | 15.1 (8.6)\* | −4.14 (−23.3)\* (basis points per fill) | not shown: -19% of its average per year (t = -1.9) | Owners of resting orders, above all those who wait while their own queue is the short one; a newcomer who follows the rule is one of them. | The imbalance tells where the price goes, but an order at the back is filled mostly when the price is about to pass it, by almost twice the half-spread that it earned. |
