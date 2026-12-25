@@ -1,7 +1,7 @@
 # Written by `python -m paperlab proofs --write` from the [proof] tables of the studies.
 name = "papers"
 version = "0.1.0"
-defaultTargets = ["Common", "BettingAgainstBeta", "BettingAgainstBetaOutcome", "BitcoinLeadLag", "BitcoinMomentum", "BitcoinMomentumOutcome", "CryptoPairs", "CryptoPairsOutcome", "CurrencyCarry", "CurrencyCarryOutcome", "EquityPremium", "EquityPremiumOutcome", "ExploratoryLatency", "ExploratoryLatencyOutcome", "FormulaicAlphas", "Har", "HarOutcome", "ImbalanceMarketMaking", "IntegratedCrossOfi", "IntradayCrash", "IntradayCrashOutcome", "LongTermReversal", "MarketMaking", "MarketMakingOutcome", "MechanicalArbitrage", "Momentum", "MomentumOutcome", "MovingAverageTiming", "NaiveDiversification", "NaiveDiversificationOutcome", "OrderFlowImbalance", "OrderFlowImbalanceOutcome", "PredictableHorizon", "PublicationDecay", "PublicationDecayOutcome", "RealizedSpreadTerm", "ResidualArbitrage", "ResidualArbitrageOutcome", "ShortTermReversal", "ShortTermReversalOutcome", "TimeSeriesMomentum", "TradingStrategies", "TradingStrategiesOutcome", "TripleMomentum", "ValueAndSize", "ValueAndSizeOutcome"]
+defaultTargets = ["Common", "BettingAgainstBeta", "BettingAgainstBetaOutcome", "BitcoinLeadLag", "BitcoinMomentum", "BitcoinMomentumOutcome", "CryptoPairs", "CryptoPairsOutcome", "CurrencyCarry", "CurrencyCarryOutcome", "EquityPremium", "EquityPremiumOutcome", "ExploratoryLatency", "ExploratoryLatencyOutcome", "FormulaicAlphas", "Har", "HarOutcome", "ImbalanceMakerTaker", "ImbalanceMarketMaking", "IntegratedCrossOfi", "IntradayCrash", "IntradayCrashOutcome", "LongTermReversal", "MarketMaking", "MarketMakingOutcome", "MechanicalArbitrage", "MechanicalArbitrageOutcome", "Momentum", "MomentumOutcome", "MovingAverageTiming", "NaiveDiversification", "NaiveDiversificationOutcome", "NegativeDrift", "OrderFlowImbalance", "OrderFlowImbalanceOutcome", "PredictableHorizon", "PublicationDecay", "PublicationDecayOutcome", "RealizedSpreadTerm", "ResidualArbitrage", "ResidualArbitrageOutcome", "ShortTermReversal", "ShortTermReversalOutcome", "TimeSeriesMomentum", "TradingStrategies", "TradingStrategiesOutcome", "TripleMomentum", "TripleMomentumOutcome", "ValueAndSize", "ValueAndSizeOutcome"]
 
 [[require]]
 name = "mathlib"
@@ -77,6 +77,10 @@ name = "HarOutcome"
 srcDir = "papers/har-volatility"
 
 [[lean_lib]]
+name = "ImbalanceMakerTaker"
+srcDir = "papers/imbalance-maker-taker"
+
+[[lean_lib]]
 name = "ImbalanceMarketMaking"
 srcDir = "papers/imbalance-market-making"
 
@@ -109,6 +113,10 @@ name = "MechanicalArbitrage"
 srcDir = "papers/mechanical-arbitrage"
 
 [[lean_lib]]
+name = "MechanicalArbitrageOutcome"
+srcDir = "papers/mechanical-arbitrage"
+
+[[lean_lib]]
 name = "Momentum"
 srcDir = "papers/momentum"
 
@@ -127,6 +135,10 @@ srcDir = "papers/naive-diversification"
 [[lean_lib]]
 name = "NaiveDiversificationOutcome"
 srcDir = "papers/naive-diversification"
+
+[[lean_lib]]
+name = "NegativeDrift"
+srcDir = "papers/negative-drift"
 
 [[lean_lib]]
 name = "OrderFlowImbalance"
@@ -182,6 +194,10 @@ srcDir = "papers/trading-strategies-151"
 
 [[lean_lib]]
 name = "TripleMomentum"
+srcDir = "papers/triple-momentum"
+
+[[lean_lib]]
+name = "TripleMomentumOutcome"
 srcDir = "papers/triple-momentum"
 
 [[lean_lib]]
