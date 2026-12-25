@@ -1,0 +1,111 @@
+# Written before any quote after 2024-02-19 was read, and without the days between 2023-06-08 and the paper's week.
+# What was known by then is in README.md, "Deviations and limits".
+
+[paper]
+title = "The Market Maker's Dilemma: Navigating the Fill Probability vs. Post-Fill Returns Trade-Off"
+short = "Imbalance, taking or making"
+authors = ["Jakob Albers", "Mihai Cucuringu", "Sam Howison", "Alexander Y. Shestopaloff"]
+year = 2025
+journal = "Working paper, arXiv"
+journal_short = "arXiv"
+reference = "2502.18625, version 2"
+doi = "10.48550/arXiv.2502.18625"
+published = "2025-02"        # version 1; version 2, which was read, is of November 2025
+topic = "Market microstructure"
+
+# The paper's own week and market: Binance's files of best quotes and trades. Those files end on 2024-03-30, so the later days are the shared
+# days of Bybit. Until the opening the study reads the ten shared days up to 2023-06-08 and none between them and the paper's week.
+[windows]
+in_sample = ["2024-02-12", "2024-02-19"]
+
+[data]
+sources = [
+  "Binance public archive: every change of the best quotes and every trade of the Bitcoin future, 12 to 19 February 2024",
+  "Bybit public archive: order books every 0.1 second and every trade of eight USDT perpetuals",
+]
+fidelity = "similar"
+note = "the market data of the paper's week are free, its 232,897 own orders are not; the later days come from another exchange"
+
+# Contracts: the paper trades Bitcoin, and so do all effects with a published number. The version that can be traded runs on the eight shared
+# perpetuals (arena.LINEAR). Which of them have a coarse price step is decided every day from the prices of that day.
+[method]
+threshold = 0.5              # of the absolute imbalance, for takers and makers (section 6)
+delays = [0.0, 0.1, 0.5, 1.0] # seconds
+looks = [2.0, 10.0]          # seconds between two looks of the taker, for a table: at 2 s he trades about as often as the paper's
+block_hours = 8              # one observation of the paper's week; later a day is one observation
+window_hours = 79            # the paper's run of three days and seven hours, whose dates it does not give
+fill = "middle"              # paperlab.arena.rest: the only rule that is an estimate and not a bound; the others are in the tables
+reversal_share = 0.0265      # orders that pass the threshold 0.24: 882 of 232,897 / 7 a day (Table 3, section 2)
+train = ["2024-02-12", "2024-02-13", "2024-02-14", "2024-02-15"] # first half of the week, as in the paper; Bybit: the days up to 2023-06-08
+hold = 10.0                  # seconds, the horizon of the common yardstick nearest to the 15 s between two trades in Table 2
+wide = 4                     # contracts a day with the coarsest price step
+
+# The fees of the paper for its own effects: the best tier of Binance in 2024 (section 2, "Market microstructure and fees").
+# The version that can be traded pays the fee of a regular client of Bybit on that day (catalogue/fees.csv, with sources).
+[costs]
+paper_taker = 1.5            # basis points per side
+paper_rebate = 0.5
+client = "regular"
+order_dollars = 10000
+
+[figure]
+block_years = 0.5
+
+# Published t: mean over standard deviation times the root of the number of round trips, as if these were independent.
+
+[[effect]]
+id = "taker_loss"
+label = "Loss of the imbalance taker after the paper's fees"
+unit = "basis points per round trip"
+published = 1.9621
+published_t = 124.7
+where = "Table 2, first row, sign reversed"
+main = true
+
+# The same trades before the fees, which make up most of the loss: this is the part that the market decides.
+[[effect]]
+id = "taker_gain"
+label = "Gain of the imbalance taker before fees"
+unit = "basis points per round trip"
+published = 1.0379           # two fees of 1.5 less 1.9621; the text says "around +1 bp"
+published_t = 65.9
+where = "Table 2, first row, with the fees of section 2"
+
+# Who pays: the maker who always quotes. A round trip earns two rebates of 0.5.
+[[effect]]
+id = "naive_loss"
+label = "Loss of the maker who always quotes, after the paper's rebate"
+unit = "basis points per round trip"
+published = 0.4307
+published_t = 18.3
+where = "Table 2, second row, sign reversed"
+
+# The only strategy of the paper that earns. The published p of 0.016 is against the basic maker; t is against zero, over 3.5 days.
+[[effect]]
+id = "reversal_gain"
+label = "Gain of the maker who waits for a reversal, after the paper's rebate"
+unit = "basis points per round trip"
+published = 0.71
+published_t = 1.8
+where = "Table 4, logistic regression, threshold 0.24"
+
+# The paper's taker on eight contracts, 0.1 s late. Net: 10,000 dollars through the book and two fees of a regular client.
+[[effect]]
+id = "taker_late"
+label = "Gain of the imbalance taker 0.1 s late, eight contracts, at mid-prices"
+unit = "basis points per round trip"
+tradable = true
+
+[[effect]]
+id = "gain_fades"
+label = "Change per year of that gain"
+unit = "% of the average"
+
+[proof]
+module = "ImbalanceMakerTaker"
+theorems = ["ImbalanceMakerTaker.Order.who_gets_the_moves", "ImbalanceMakerTaker.Order.fills_are_bad_news", "ImbalanceMakerTaker.both_lose_iff"]
+says = [
+  "A waiting order collects every price move against it and none in its favour, so a signal that finds good moves is worth nothing to the maker; the taker gets them and pays the fee.",
+  "If the price can move against an order at all, the average move after a fill is a loss, while the average move after an order that was not filled is none.",
+  "Maker and taker of a trade together lose what the exchange keeps, and both lose exactly when the average move after the trade lies between the half-spread plus rebate and the half-spread plus fee.",
+]
