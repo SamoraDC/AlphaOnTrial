@@ -1,0 +1,92 @@
+[paper]
+title = "Do Industries Explain Momentum?"
+short = "Industry momentum"
+authors = ["Tobias J. Moskowitz", "Mark Grinblatt"]
+year = 1999
+journal = "The Journal of Finance"
+journal_short = "JF"
+reference = "54(4), 1249-1290"
+doi = "10.1111/0022-1082.00146"
+published = "1999-08"
+topic = "Stock selection"
+
+[windows]
+in_sample = ["1963-07", "1995-07"]
+
+[data]
+sources = [
+  "Kenneth French data library: 17 industry portfolios, weighted by size",
+  "Open Source Asset Pricing, release of October 2026: fifths of all US stocks by their own past return and by that of their industry",
+  "Kenneth French data library: market, size, value and momentum factors",
+]
+fidelity = "similar"
+note = "17 industries instead of 20; the split between stocks and industries comes from regressions on ready-made portfolios, because the returns of single stocks are not public; the fifths of single stocks skip a month and are held for one"
+
+# Months of past returns, months held, industries on each side: page 1262 of the paper.
+[rule]
+formation = 6
+holding = 6
+names = 3
+
+# Cost of trading one dollar of stocks: Novy-Marx and Velikov (2016), Table 3, row Industry Momentum, 1963 to 2013: 1.22% per month for a
+# strategy that replaces 90.1% of each of its two sides every month, so 1.22 / (4 x 0.901) = 0.34% per dollar bought or sold.
+# Their portfolios are weighted by size. No fee for borrowing shares and no price impact of large orders is included.
+[costs]
+pct_one_way = 0.34
+
+[[effect]]
+id = "industry_momentum"
+label = "Best three minus worst three industries"
+unit = "% per month"
+published = 0.43
+published_t = 4.24
+where = "Table II, Panel B, raw industry returns, 6 months formation, 6 months holding"
+main = true
+
+[[effect]]
+id = "winners_side"
+label = "Best three minus middle three industries"
+unit = "% per month"
+published = 0.36
+published_t = 4.38
+where = "Table III, Panel A, 6 months formation, 6 months holding, Wi - Mid"
+
+[[effect]]
+id = "losers_side"
+label = "Middle three minus worst three industries"
+unit = "% per month"
+published = 0.07
+published_t = 0.98
+where = "Table III, Panel A, 6 months formation, 6 months holding, Mid - Lo"
+
+[[effect]]
+id = "one_month"
+label = "Best minus worst industries of last month, held for a month"
+unit = "% per month"
+published = 1.05
+published_t = 5.63
+where = "Table III, Panel A, 1 month formation, 1 month holding"
+
+[[effect]]
+id = "explained"
+label = "Part of stock momentum explained by industry momentum"
+unit = "% per month"
+published = 0.30
+where = "Table II, Panel A: 0.43 raw minus 0.13 after subtracting the return of each stock's industry"
+
+[[effect]]
+id = "beyond_stocks"
+label = "Industry momentum not explained by size, value and stock momentum"
+unit = "% per month"
+published = 0.20
+published_t = 2.27
+where = "Table II, Panel B, returns adjusted for size, book-to-market and stock momentum, 1973-01 to 1995-07"
+
+[proof]
+module = "IndustryMomentum"
+theorems = ["IndustryMomentum.split", "IndustryMomentum.industry_neutral_profit", "IndustryMomentum.all_is_industry_iff"]
+says = [
+  "In every month the profit of stock momentum is exactly the profit of industry momentum plus the profit of comparing each stock only with its own industry.",
+  "What happens to a whole industry cancels in the second part, so its expected profit comes only from differences inside industries and from company news absorbed slowly.",
+  "If expected returns do not differ inside industries and the factor has no momentum, all of momentum is momentum of industries exactly when company news is not absorbed slowly on average.",
+]
