@@ -1,0 +1,193 @@
+{
+ "slug": "perpetual-arbitrage",
+ "sealed": true,
+ "design_sha256": "4232f77843f8f71ce56d1bef9a04596eb4c91f2f278fe2a3660d1c8f3f255355",
+ "engine_sha256": "d6cbd2669e2afba658cd70aa96dac30e774b5b619fce9d2ce51ee9dcc65a1a93",
+ "openings": [],
+ "verdict": {
+  "reproduction": "reproduced"
+ },
+ "effects": {
+  "high": {
+   "windows": {
+    "in_sample": {
+     "from": "2020-01-08",
+     "to": "2024-03-11",
+     "estimate": 4.13421,
+     "std_error": 0.559654,
+     "t": 7.38708,
+     "n": 36598,
+     "freedom": 440.0,
+     "interval": [
+      3.03428,
+      5.23414
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "reproduced"
+   },
+   "ours_over_published": 1.09082
+  },
+  "free": {
+   "windows": {
+    "in_sample": {
+     "from": "2020-01-08",
+     "to": "2024-03-11",
+     "estimate": 12.8673,
+     "std_error": 1.48011,
+     "t": 8.69349,
+     "n": 36598,
+     "freedom": 440.0,
+     "interval": [
+      9.95832,
+      15.7762
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "reproduced"
+   },
+   "ours_over_published": 1.10449
+  },
+  "five": {
+   "windows": {
+    "in_sample": {
+     "from": "2020-01-08",
+     "to": "2024-03-11",
+     "estimate": 27.4011,
+     "std_error": 5.37314,
+     "t": 5.09965,
+     "n": 1525,
+     "freedom": 52.0,
+     "interval": [
+      16.6191,
+      38.1831
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "reproduced"
+   },
+   "ours_over_published": 0.836166
+  },
+  "gap": {
+   "windows": {
+    "in_sample": {
+     "from": "2020-01-08",
+     "to": "2024-03-11",
+     "estimate": 82.7596,
+     "std_error": 8.55014,
+     "t": 9.67933,
+     "n": 1525,
+     "freedom": 52.0,
+     "interval": [
+      65.6025,
+      99.9167
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "reproduced"
+   },
+   "ours_over_published": 1.10346
+  },
+  "pushed": {
+   "windows": {
+    "in_sample": {
+     "from": "2020-01-08",
+     "to": "2024-03-11",
+     "estimate": 0.396284,
+     "std_error": 0.0334697,
+     "t": 11.8401,
+     "n": 4566,
+     "freedom": 110.0,
+     "interval": [
+      0.329955,
+      0.462613
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "partly"
+   },
+   "ours_over_published": 4.21578
+  },
+  "taker": {
+   "windows": {
+    "in_sample": {
+     "from": "2020-07-01",
+     "to": "2024-03-11",
+     "estimate": 11.1675,
+     "std_error": 4.00954,
+     "t": 2.78523,
+     "n": 1350,
+     "freedom": 48.0,
+     "interval": [
+      3.10576,
+      19.2292
+     ],
+     "clear": true,
+     "net": {
+      "estimate": 8.64555,
+      "std_error": 3.42919,
+      "t": 2.52117,
+      "n": 1350,
+      "freedom": 48.0,
+      "interval": [
+       1.75071,
+       15.5404
+      ],
+      "clear": true
+     },
+     "details": {}
+    }
+   },
+   "verdict": {}
+  }
+ },
+ "sources": [
+  {
+   "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/",
+   "files": 22525,
+   "sha256": "bc3ddb5d9bf0cf260ec941dd8ef45b770ba8fcda1d386160204d281bd9e18f35",
+   "bytes": 23150247,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/monthly/klines/",
+   "files": 24050,
+   "sha256": "1e6ef56502bd8e1a3387a20b8c7677f7b38ee1a4a33cba34e8d134d255733967",
+   "bytes": 7128760843,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/spot/monthly/klines/",
+   "files": 5401,
+   "sha256": "6c13c62c7e79e72fb93898180665f16973ded2a2e6820d48121cae867fa7bd56",
+   "bytes": 1871764356,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_daily_CSV.zip",
+   "sha256": "22ddbe90cb8a14084074524f6c5c2b7d64f79ae31c7575143cefc0e68e0199fa",
+   "bytes": 178487,
+   "retrieved": "2026-12-24"
+  }
+ ]
+}
