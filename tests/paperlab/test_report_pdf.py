@@ -41,7 +41,7 @@ def test_every_lesson_and_every_chart_is_used_once():
 
 def test_no_result_is_typed_by_hand():
     text = re.sub(r"\{\{(?!chart)[^{}]*\}\}|\]\([^)]*\)|<[^>]*>", " ", WRITTEN)
-    found = set(re.findall(r"\d+\.\d+", text)) - {"0.1", "0.4", "3.12"}  # the delay, a constant of the statistics, the version of Python
+    found = set(re.findall(r"\d+\.\d+", text)) - {"0.1", "0.4", "3.12", "2.0", "4.0"}  # the delay, a constant of the statistics, versions of Python and of the licences
     assert not found
 
 
