@@ -31,7 +31,7 @@ was published; the portfolios are the authors' own ([library](https://mba.tuck.d
 \* the 95% interval excludes “no effect”.
 
 - Left after the sample: **62%** of the effect in the sample (95% interval −75% to 543%). The drop is 0.14 (t = 0.53, p = 0.30).
-- Half-life, if it decayed exponentially from the end of the sample: 22.9 years (95% interval 0 to never).
+- Half-life, if it decayed exponentially from the end of the sample: 22.9 years (95% interval: 0 years or longer, or no fall at all).
 - What these data can show: an unchanged effect would come out above zero with probability 36%; the smallest effect that would be found with a probability of 80% is 0.66. If half of the effect were lost, this would show as a drop with probability 17%, and as *decayed* less often, since the effect must then also stay above zero.
 - Most likely single break: 2007-02, from 0.47 to −0.090, p = 0.48 (searched from 1966-09 to 2023-09).
 
@@ -134,10 +134,10 @@ when all intercepts (what the factors leave over) are zero. The file does not pr
 together), nor that a shared risk must be paid.
 
 **Why it cannot be told.** [`ValueAndSizeOutcome.lean`](ValueAndSizeOutcome.lean): *a fair premium is slow to see.* With the same rule for prices and
-uncorrelated months, no strategy, of however many stocks, is expected to reach a t-value of two in 418 months unless fair prices allow a yearly Sharpe
-ratio (return per unit of risk) above 0.33, a limit that nobody observes. To expect the sample's 2.4 in 342 months, the limit must be above 0.44. The
-other results do not need that rule: a premium with the size and swings of the later years needs more than 1530 months, 127 years, before a t-value of
-two can be expected. Even the whole old premium would be expected to reach only 1.7 in the later months.
+uncorrelated months, no strategy with weights fixed in advance, of however many stocks, is expected to reach a t-value of two in 418 months unless
+fair prices allow a yearly Sharpe ratio (return per unit of risk) above 0.33, a limit that nobody observes. To expect the sample's 2.4 in 342 months,
+the limit must be above 0.44. The other results do not need that rule: a premium with the size and swings of the later years needs more than 1530
+months, 127 years, before a t-value of two can be expected. Even the whole old premium would be expected to reach only 1.7 in the later months.
 
 ## Deviations and limits
 
