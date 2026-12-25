@@ -9,6 +9,73 @@ strategy *works* only if its version after costs is clearly above zero after the
 one why it worked or failed; the reports say which part of that is evidence and which a hypothesis. [What is proved](PROOFS.md) about each of them
 in Lean is on a page of its own.
 
+## What the studies teach so far
+
+> **Em português.** O que dura: as leis do livro de ofertas e da volatilidade, o corte de risco e, com reservas, o momentum. O que não
+> paga: correr atrás de ganhos de segundos com taxa comum, esperar no livro como negócio e comprar o que caiu. O que engana: backtest sem
+> atraso, um ano bom e a melhor de muitas regras. Cada frase abaixo leva ao estudo que a mede, e um programa confere se cada número está
+> no relatório citado. No fim estão as portas que os dados ainda deixam abertas.
+
+**What lasts**
+
+- **Laws last, trades do not.** [Order flow](../papers/order-flow-imbalance/README.md) explains 67.7% of the price moves of ten seconds on
+  another market and years later (65% in the paper), and [past volatility](../papers/har-volatility/README.md) forecasts tomorrow's as well
+  as ever (72.7% after 69.6% in the paper). Probably because a law takes nothing from anybody, so nobody is paid to end it. A trade lives on
+  somebody's loss: the average [published signal](../papers/publication-decay/README.md) earned 59% less after its paper.
+- **The order book does see ahead, but little.** [It beats](../papers/predictable-horizon/README.md) a forecast of no change up to 72 seconds
+  ahead, yet it foresees only 5.1% of the squared move of the next second and 1.2% of a minute.
+- **Risk is easier to cut than a gain is to earn.** Leaving stocks below their [ten-month average](../papers/moving-average-timing/README.md)
+  still saves 19.3% of the volatility, and a dealer who [leans against his stock](../papers/market-making/README.md) still cuts 57% of his
+  risk. Neither shows a profit.
+- **Buying winners is seen more often in later data than buying losers, and it lives where little money fits.**
+  [Three signals on stocks](../papers/triple-momentum/README.md) kept 90% of their gain, but weighted by company size nothing is shown after costs.
+  Among [32 rules on coins](../papers/trading-strategies-151/README.md) momentum is the only family with a clear gain after costs, 45.6% a year,
+  and a few coins and one year made most of it.
+- **Waiting saves money for somebody who has to trade anyway.** It costs 20% to 30% less to [wait in the book first](../papers/realized-spread-term/README.md)
+  and to buy at the market only if nobody came. For somebody who does not have to trade the same orders are a losing business.
+
+**What does not last, or never paid**
+
+- **At the speed of seconds the prize is real, and the fee is many times larger.** A gap between [two Bitcoin futures](../papers/mechanical-arbitrage/README.md)
+  leaves 0.73 basis points (hundredths of a percent); four public fees take 22, or 8 for the best public client. The strongest forecasts of
+  [the book](../papers/predictable-horizon/README.md) bring 1.03, and −21.8 is left after a round trip.
+- **A backtest without delay gets better while the market gets worse.** [On paper](../papers/exploratory-latency/README.md) the gain of
+  following the leading exchange grew from 1.43 to 3.22 basis points an order, while the orders that still found the price they saw fell
+  from 41% to 4%.
+- **Whoever waits in the book as a business loses before any fee**, because the price runs on after most fills: 0.63 basis points within
+  [a second](../papers/realized-spread-term/README.md), 0.62 within [ten](../papers/order-flow-imbalance/README.md), 0.52 on the
+  [spot market](../papers/market-making/README.md).
+- **Knowing where the price goes and standing in front are two things.** Reading the [two best queues](../papers/imbalance-market-making/README.md)
+  adds 15.1 to a dealer's yearly Sharpe ratio if every market order fills him; at the end of a real queue the same rule loses 1.52 basis points
+  a fill before fees.
+- **Buying what fell paid in no form that we tested, after costs:** not after [a month](../papers/short-term-reversal/README.md), not after
+  [an hour's crash](../papers/intraday-crash-reversal/README.md) (−0.38% a trade), not against [common factors](../papers/pca-statistical-arbitrage/README.md),
+  not after [years](../papers/long-term-reversal/README.md), where only January is left (5.06%).
+- **Mixing many rules divides the risk, not the lack of a gain.** The average of [100 famous formulas](../papers/formulaic-alphas/README.md) earned
+  nothing before costs, and all of them together lost 26.2% a year after them.
+- **One good year proves nothing.** Buying [every crash](../papers/intraday-crash-reversal/README.md) made 0.91% a trade in 2020 and lost afterwards;
+  [pairs of coins](../papers/crypto-pairs-frequency/README.md) made 10.2% a month in 2018, 4.4% in 2019 and nothing that can be shown since.
+
+**Who pays**
+
+- **Where a gain lasted, the loser has a reason to go on losing:** investors who [may not borrow](../papers/betting-against-beta/README.md), owners of
+  dear shares that are [hard to sell short](../papers/publication-decay/README.md), people who [sell losers before the new year](../papers/long-term-reversal/README.md).
+  Some of these reasons are evidence and some are hypotheses; the reports say which.
+- **Where it went, nobody is seen to pay any more**, as in [trend following](../papers/time-series-momentum/README.md) since 2010. A gain whose loser
+  cannot be named is the first to doubt.
+
+**What is still open**
+
+- **The first place in the queue without a fee.** It made [0.38 basis points a fill](../papers/imbalance-market-making/README.md) before fees, which may be
+  chance (t = 1.44), and public data do not show places. Only orders of one's own can decide it.
+- **Momentum among coins.** The best single rule of [32](../papers/trading-strategies-151/README.md) does not stand out once all are counted; it needs a test
+  of its own on other data.
+- **A forecast in the hands of somebody who has to trade anyway.** It is far too weak to pay for a trade, but it might tell him when to wait and when
+  to hurry. Not tested here yet.
+- **Losers held only in January.** The [rebound](../papers/long-term-reversal/README.md) is clear, its cost in the smallest companies is not known.
+
+## The shelves
+
 <!-- shelves: written by `python -m paperlab report`, do not edit -->
 **26 strategies and laws**: there before costs, no profit shown after them 4, cannot be told yet 10, loses after costs 9, laws and measurements 3.
 
