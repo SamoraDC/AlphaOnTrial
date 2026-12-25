@@ -129,7 +129,7 @@ to be chance (p = 0.24). Luck in the old sample, traders who learned of the bet,
 ## What Lean proves
 
 [`BettingAgainstBeta.lean`](BettingAgainstBeta.lean) derives Propositions 1 and 2 from investors' choices, for one period. Everyone holds the
-portfolio with the best expected gain, less a penalty for risk, that the own borrowing limit allows; together they hold all shares. Returns then rise
+portfolio with the best expected gain, less a penalty for risk, that their own borrowing limit allows; together they hold all shares. Returns then rise
 with beta, but more slowly than in the CAPM exactly when a limit keeps somebody from a better portfolio. If the low beta is above zero and below the
 high one, the bet never loses on average before costs, and pays exactly when such a limit binds. Alphas (returns beyond market risk) add up to zero
 in dollars; if betas differ, they are negative for those limited more than average, positive for those limited less. Assumed are shared, correct
