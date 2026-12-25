@@ -1,0 +1,77 @@
+[
+ {
+  "design_commit": "7755d5ff4453a280b1b040ab6cc46c66db1464b6",
+  "design_sha256": "de3ac6d0f0a320d64579ef1bc334f0ef8edaf67177ed1b7a6134c4b088d9a663",
+  "engine_commit": "72256b73ceb352afbaa4b56537003af9782f452c",
+  "engine_sha256": "3a1cc9aa8e1fc46a93394661f2170dc2075b1c37d1305a184655d2f87979c1f3",
+  "opened": "2026-12-25",
+  "sealed": {
+   "meeting_day": {
+    "in_sample": {
+     "n": 132,
+     "estimate": 0.360606,
+     "std_error": 0.152173,
+     "net": {
+      "estimate": 0.260606,
+      "std_error": 0.152173,
+      "t": 1.71256,
+      "n": 132,
+      "freedom": 10.0,
+      "interval": [
+       -0.0784568,
+       0.599669
+      ],
+      "clear": false
+     },
+     "details": {}
+    }
+   },
+   "against_other_days": {
+    "in_sample": {
+     "n": 132,
+     "estimate": 0.343638,
+     "std_error": 0.153147,
+     "net": null,
+     "details": {}
+    }
+   },
+   "without_announcement": {
+    "in_sample": {
+     "n": 121,
+     "estimate": 0.423138,
+     "std_error": 0.15852,
+     "net": null,
+     "details": {}
+    }
+   },
+   "europe_before_news": {
+    "in_sample": {
+     "n": 132,
+     "estimate": 0.474773,
+     "std_error": 0.167551,
+     "net": null,
+     "details": {}
+    }
+   },
+   "more_when_afraid": {
+    "in_sample": {
+     "n": 131,
+     "estimate": 0.318937,
+     "std_error": 0.258284,
+     "net": null,
+     "details": {}
+    }
+   },
+   "sharpe_gain": {
+    "in_sample": {
+     "n": 4175,
+     "estimate": 0.504074,
+     "std_error": 0.297824,
+     "net": null,
+     "details": {}
+    }
+   }
+  },
+  "moved": []
+ }
+]
