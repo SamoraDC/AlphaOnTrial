@@ -33,7 +33,7 @@ or on GitHub.
 
 ![Move against a waiting order in the second of its fill over time](results/effect.svg)
 
-Data: 1536 public files, addresses and hashes in `results/results.json`. The design was public in commit `6cc00ca` before the later data were opened on 2026-12-25.
+Data: 1,536 public files, addresses and hashes in `results/results.json`. The design was public in commit `6cc00ca` before the later data were opened on 2026-12-25.
 <!-- /results -->
 
 ## The claim
@@ -160,8 +160,8 @@ the paper's (market, years, simulator or luck). Some changes have a date:
 move fills it with a fixed chance *R*. Such markets can exist (`ofCoin`).
 1. *The paper's equation 3* (`equation_three`), for moves of one step: the average move at a fill goes against the order whenever both directions are
    equally likely and *R* < 1.
-2. *A test with blind fills is too good* (`blind_test_is_too_good`). Without a trend it shows the whole half-spread as profit; *R* and the adverse
-   moves decide how much of this is false.
+2. *A test with blind fills is too good* (`blind_test_is_too_good`). Without a trend it shows the whole half-spread, less the fee, as profit; *R* and
+   the adverse moves decide how much of this is false.
 3. *Gain or loss* (`maker_earns_iff`), again without a trend. The order earns exactly when *R* exceeds a threshold that grows with the losses; with a
    fee as large as the half-spread, no place helps. In the paper's market the threshold is 1.7% per second (`one_step_threshold`) and *R* was 1.8%, so
    the order was almost exactly at the threshold. On our later days the same formula requires more than 10%, and *R* was 3.3%.
@@ -172,11 +172,11 @@ are not independent of the next move, which hurts the maker; so even the "blind"
 **What went wrong.** The paper names a way out: "an informed trader will be able to move or remove their limit orders in time" (p. 26).
 [`NegativeDriftOutcome.lean`](NegativeDriftOutcome.lean) says how good the maker's forecast must be, for any forecast and any distribution of gains.
 It pays exactly when the bad fills that remain, those with a move against the order, lose less than the other fills bring (`forecast_pays_iff`). The
-more of the fills are bad, the more of their loss the maker must avoid (`what_a_forecast_must_avoid`). We measured 70% bad fills for the first in the
-queue and 92% for the last. So the first must avoid more than 56% of their loss, the last more than 92%, one second after the fill and before fees
-(`how_good_the_forecast_must_be`). *For a trader: at the end of the queue only a nearly perfect forecast helps.* The paper's forecasts have a
-correlation of 15% to 25% with the next move (p. 26), and on our days [reading the two best queues](../imbalance-market-making) was not enough to save
-the last in the queue.
+maker must avoid at least a certain part of the loss in bad fills, and this lower bound rises with the share of bad fills
+(`what_a_forecast_must_avoid`). We measured 70% bad fills for the first in the queue and 92% for the last. So the first must avoid more than 56% of
+their loss, the last more than 92%, one second after the fill and before fees (`how_good_the_forecast_must_be`). *For a trader: at the end of the
+queue only a nearly perfect forecast helps.* The paper's forecasts have a correlation of 15% to 25% with the next move (p. 26), and on our days
+[reading the two best queues](../imbalance-market-making) was not enough to save the last in the queue.
 
 Our tables do not show that two hypotheses of the theorem hold: that the other fills together do not lose, and that those the maker keeps bring at
 most one price step each. On some days one or the other fails (we looked at the saved books; no table shows this), and then a weaker forecast may be
