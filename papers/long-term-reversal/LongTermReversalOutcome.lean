@@ -64,9 +64,8 @@ def sellInDecember (tax paid price : ℝ) : ℝ := price + tax * (paid - price)
 noncomputable def sellInJanuary (tax interest rebound paid price : ℝ) : ℝ :=
   price * (1 + rebound) + tax * (paid - price * (1 + rebound)) / (1 + interest)
 
-/-- Selling before the rise is no mistake exactly when a year of interest on the tax saved is worth at least the rise after
-tax. Without
-interest it is never worth it, however large the loss. -/
+/-- Selling before the rise is no mistake exactly when a year of interest on the tax saved is worth at least the rise
+after tax. Without interest it is never worth it, however large the loss. -/
 theorem december_is_no_mistake_iff {tax interest rebound paid price : ℝ} (nonneg : 0 ≤ interest) :
     sellInJanuary tax interest rebound paid price ≤ sellInDecember tax paid price
       ↔ price * rebound * (1 + interest - tax) ≤ tax * interest * (paid - price) := by
