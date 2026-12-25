@@ -16,6 +16,7 @@ once on later data, subtracts trading costs, asks who pays, and proves the argum
 | `lean/Common.lean` | facts that several proofs use |
 | `docs/STANDARD.md` | how a study is made: read it before you touch one |
 | `docs/DATA.md` | which public data exist and under which terms |
+| `docs/report/` | the PDF that sums up all studies, and the program and texts that make it |
 | `tests/` | tests of the shared code and of each study's estimators |
 
 ## Commands
@@ -28,18 +29,19 @@ python -m paperlab numbers <study>    # lists each number of the text with the r
 python -m paperlab prove <study>      # checks the Lean proofs of one study
 python -m pytest -n 4                 # all tests
 python rebuild.py                     # rebuilds everything from public data
+python docs/report/build.py           # makes the PDF again; needs pip install -e ".[report]" and node with Playwright
 ```
 
 ## Rules that hold always
 
 1. **The seal.** No number from after a paper's sample is computed, plotted or printed before the design is public. Then
-   `python -m paperlab finalize <study>` opens the later data once. A later change of the design or the code is recorded for ever.
+   `python -m paperlab finalize <study>` opens the later data once. A later change to the design or the code is recorded for ever.
 2. **Numbers come from files.** Text between `<!-- results -->` or `<!-- table -->` marks is generated; never edit it by hand. Every other number has a
    source in `results/`, in the paper (with its page) or in a linked page.
 3. **Words follow the evidence.** "Inconclusive" is not "dead", "holds" means that more than half is left, a coincidence in time is not a cause. Mark
    evidence and hypothesis.
 4. **Proofs are general.** No `sorry`, no axiom, no `native_decide`. The report says in plain words what is proved and what is not.
-5. **Shared code is frozen where studies depend on it.** A change in `src/paperlab` can make every study compute again; `report.py`, `shelf.py`,
+5. **Shared code is frozen where studies depend on it.** A change in `src/paperlab` can force every study to be computed again; `report.py`, `shelf.py`,
    `figures.py`, `catalogue.py`, `manifest.py` and `proofs.py` may change freely.
 6. **Reserved days** (`arena.RESERVE`) are read only by the tests in `library/reserve/`, once for each result.
 7. **No secrets, no orders.** No key is needed. Never contact a broker or an exchange account. Never commit downloaded data or articles.
