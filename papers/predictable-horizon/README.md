@@ -2,9 +2,13 @@
 
 Lucchese, Pakkanen and Veraart (2024), [The short-term predictability of returns in order book markets](https://doi.org/10.1016/j.ijforecast.2024.02.001), *International Journal of Forecasting* 40(4), 1587–1621. We read the [third draft](https://arxiv.org/abs/2211.13777v3) of October 2023; pages are its pages. The first draft is from November 2022. We found no code.
 
-> **Resumo.** Em dez ações da Nasdaq (2019), o livro de ofertas previa o preço por cerca de 11 segundos em média, pela nossa conta; esses dados são pagos. Em oito futuros de criptomoedas da Bybit, em 86 dias de junho de 2023 a dezembro de 2026, ele enxergou mais longe, 72 segundos em média, mas pouco: prevê 5,1% do movimento (ao quadrado) do próximo segundo,
-> 3,5% de dez segundos, 1,2% de um minuto e quase nada depois de cinco minutos. Com os anos, não se mostra queda no próximo segundo, mas a parte prevista de dez segundos caiu para cerca da metade depois de 2023. Não dá para operar com ordens a mercado: o sinal rende 1,03 ponto-base (centésimo de 1%) e a operação custa mais de vinte.
-> Quem perde é o dono da ordem parada do lado errado da previsão: 1,12 ponto-base a mais por execução se for o primeiro da fila; nas outras três regras de execução a diferença, 0,23 a 0,24, pode ser acaso.
+> **Summary.** In ten Nasdaq stocks (2019) the order book foresaw the price for about 11 seconds on average, by our calculation; those data are
+> sold. In eight crypto futures of Bybit, on 86 days from June 2023 to December 2026, it saw further, 72 seconds on average, but little: it foresees
+> 5.1% of the (squared) move of the next second, 3.5% of ten seconds, 1.2% of a minute and almost nothing after five minutes. Over the years no fall
+> is shown for the next second, but the foreseen part of ten seconds fell to about half after 2023. It cannot be traded with market orders: the
+> signal brings 1.03 basis points (hundredths of 1%) and the trade costs more than twenty. The loser is the owner of an order waiting on the wrong
+> side of the forecast: 1.12 basis points more per fill if they are first in the queue; under the other three rules for fills the difference, 0.23
+> to 0.24, may be chance.
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
