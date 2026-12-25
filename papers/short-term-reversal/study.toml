@@ -93,20 +93,26 @@ where = "Table II, strategy S12, P1-P10, Jan-Dec"
 module = "ShortTermReversal"
 theorems = [
   "ShortTermReversal.recorded_profit",
-  "ShortTermReversal.profit_without_last_day_is_real",
+  "ShortTermReversal.profit_without_last_day_has_two_sources",
   "ShortTermReversal.spread_is_not_a_profit",
 ]
 says = [
-  "The measured profit has exactly three parts: a quarter of the squared bid-ask spread (times 1 − 1/n for n stocks), the reversal of true prices, and, against it, the differences between expected returns.",
-  "In this model, a profit that is still there when the last day of the past month is left out can only come from true prices that reverse.",
-  "If true prices do not reverse, whoever pays the spread does not gain on average, however large the measured profit is.",
+  "The average measured profit has exactly three parts: a quarter of the squared bid-ask spread (times 1 − 1/n for n stocks), the reversal of true prices, and, against it, the differences between expected returns.",
+  "In this model, an average profit that is still there when the last day of the past month is left out comes from true prices, in one of two ways: some stock comes back itself, or some stock follows another one a month later; the profit alone does not say which.",
+  "If true prices neither come back nor follow each other, nobody who pays the spread or a part of it gains on average, however large the average measured profit is.",
 ]
 
 [proof.outcome]
 module = "ShortTermReversalOutcome"
-theorems = ["ShortTermReversalOutcome.no_day_of_closing_pays"]
+theorems = [
+  "ShortTermReversalOutcome.pays_iff",
+  "ShortTermReversalOutcome.the_spread_decided",
+  "ShortTermReversalOutcome.closing_early_needs_a_hidden_peak",
+]
 says = [
-  "On whichever day of the month the bet is closed, its gain since 1988 stays below the cost of getting in and out, also at the lower cost since 2001.",
+  "In the model, a trader who pays the same part of every spread gains on average exactly when this costs less than the average measured profit without its bounce between bid and ask.",
+  "In a market of the model with the profit and the cost that we measured, nobody gains on average who pays 74% of the spreads or more in the sample, 44% or more in 1988–2017, or 65% or more in 2001–2017.",
+  "Closed after the 1st, 5th, 10th or last trading day, the bet since 1988 does not earn a round trip even at the lower cost of 2001–2017; on another day it could only at a peak that we did not measure, more than 0.81% above the measured days before and after it.",
 ]
 
 [summary]
