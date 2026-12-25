@@ -71,7 +71,7 @@ larger than chance usually makes, but only just (p = 0.04), and half of the effe
 Such data would show an unchanged effect with probability 64%, a loss of half with 24%. The worst stretch, −3.68% a year (t = −0.7), came in the 23
 months before the paper was in print; the 114 months after it brought 1.15%. Nothing ties the fall to the paper, and its speed is unknown.
 
-**Is the puzzle still there?** In the sample the trader kept 71% of the interest gap; the textbook rule says 0%. From 2010 to April 2020 he kept 18%,
+**Is the puzzle still there?** In the sample the trader kept 71% of the interest gap; the textbook rule says 0%. From 2010 to April 2020 it was 18%,
 with an interval from −62% to 99%. Neither the rule nor the puzzle can be excluded. Bussière, Chinn, Ferrara and Heipertz
 ([2022](https://doi.org/10.1057/s41308-022-00161-z), abstract of the [working paper](https://ideas.repec.org/p/nbr/nberwo/24342.html)) find a turn in
 eight exchange rates: from the financial crisis on, higher rates go with a falling currency, the direction of the rule.
@@ -95,7 +95,7 @@ five years before. Margin and a broker's charge are not included; without volume
 appreciates in case of an adverse global shock" (p. 40). Other explanations are not ruled out (p. 40).
 
 **In the data** most of the money came from the high-rate side: 7.13% a year against the dollar before costs, and 1.87%, not clearly above zero, from
-the low-rate side. So the main loser, *we infer*, was whoever owed or had sold high-rate currencies: he paid more interest than their fall gave back.
+the low-rate side. So the main loser, *we infer*, was whoever owed or had sold high-rate currencies, and paid more interest than their fall gave back.
 Since 2010 the two sides earn 0.86% and 1.10%; a dollar that rises lowers the first and raises the second. Roles can turn: Turkey gave the most of
 all [currencies](results/by_currency.csv) in the sample, 1.44 of 8.49 points before costs, and took 0.66 since: the lira lost more than its interest,
 and the lender paid. The insurance is only partly visible: in six of the [eight worst months](results/worst_months.csv) low-rate currencies rose
@@ -107,7 +107,7 @@ currencies fall in bad times (Della Corte, Riddiough and Sarno [2016](https://do
 Söderlind [2010](https://doi.org/10.1093/rof/rfq007), abstract), but we have no data on who holds them for that. A large dealer's records for 2001 to
 2011 warn against a simple story: long-term investment managers traded against the interest gap (p. 25), yet copying their daily orders earned about
 15% a year (p. 3; Menkhoff and others [2016](https://doi.org/10.1111/jofi.12378), [copy](https://openaccess.city.ac.uk/id/eprint/13781/)). Whoever
-takes the other side of carry need not lose on all his trades.
+takes the other side of carry need not lose on all trades.
 
 **What changed.** The gap between the groups fell from 12.0 points in the sample to 6.8 after publication (up to April 2020), and exchange rates took
 back 4.7 points instead of 3.5 ([table](results/sources_of_return.csv)). The prize became smaller; *why, we did not test*. Four causes are possible
@@ -127,16 +127,18 @@ for the loss:
 
 ## What Lean proves
 
-[`CurrencyCarry.lean`](CurrencyCarry.lean) proves the argument of section 4 for any number of countries. Each has a *discount factor*, the value
-today of money received next month, hit by a shock of its own and by a world shock. Exchange rates move by the difference of two of them. Then the
-premium of the carry trade is the investor's exposure to the world shock, times how much more exposed the low-rate countries are. Risk of one country
-alone earns nothing, and its share in the trade shrinks as the groups grow. If volatility lowers interest rates, a country at least as exposed as
-another, in its permanent loading and in its present volatility, has no higher interest rate and its currency no higher premium; when the two pull
-apart the theorem is silent. An example shows that the assumptions can hold together, not that they hold in the world.
+[`CurrencyCarry.lean`](CurrencyCarry.lean) proves the argument of section 4. Each country has a *discount factor*, the value today of money received
+next month, hit by its own and a world shock. Exchange rates move by their difference. The premium is the investor's exposure to the world shock,
+times how much more exposed the countries of the borrowed money are. What the countries' own shocks add to the return has a variance of at most a bound that
+shrinks as the groups grow. If volatility lowers interest rates, a country at least as exposed as another, in loading and present volatility, has no
+higher rate. Shocks are assumed normal, against the abrupt losses above, and countries alike except in loading and volatility.
 
-**What went wrong.** [`CurrencyCarryOutcome.lean`](CurrencyCarryOutcome.lean): the trade pays exactly when the part of the interest gap that the trader keeps
-exceeds the cost as a part of the gap. In ordinary returns he kept 75% in the sample and 37% from publication to April 2020, when costs took 22%
-([table](results/sources_of_return.csv)). About six tenths of the fall came from the smaller gap, four tenths from exchange rates that took back more.
+**What went wrong.** [`CurrencyCarryOutcome.lean`](CurrencyCarryOutcome.lean): in the model the part of the gap kept between equally volatile countries
+is the investor's exposure over the middle of theirs; it must exceed the cost over the gap. It was 75% in the sample, 37% from publication to April
+2020 ([ordinary returns](results/sources_of_return.csv)); costs took 22%. If the variances of all shocks fall alike, the gap shrinks but not the part
+kept: had the sample's averages been what a trader could expect, 5.1% before costs would be left, not 2.5%. Luck is enough: two independent estimates of one
+unchanged part, with our standard errors, have a larger squared distance on average than ours, 71% and 30% in logs. Neither file shows that the model
+fits the world, or why less was kept.
 
 ## Deviations and limits
 
