@@ -36,7 +36,7 @@ tables and pages); a [working paper](https://doi.org/10.2139/ssrn.2668277) was p
 
 ![What the imbalance adds to the best quoting rule, when every market order fills the quote over time](results/effect.svg)
 
-Data: 1536 public files, addresses and hashes in `results/results.json`. The design was public in commit `371311b` before the later data were opened on 2026-12-24.
+Data: 1,536 public files, addresses and hashes in `results/results.json`. The design was public in commit `371311b` before the later data were opened on 2026-12-24.
 <!-- /results -->
 
 ## The claim
@@ -173,9 +173,9 @@ of the paper took away, because the idea was public before our first day. These 
 ## What Lean proves
 
 [`ImbalanceMarketMaking.lean`](ImbalanceMarketMaking.lean) has three theorems.
-1. *The best rule* (`no_rule_earns_more`, the paper's Theorem 3 in steps of time). In a book with finitely many states that decide the chances of the
-   next orders and price moves, equation (12) gives the best expected value, and no way of quoting beats it, even one that remembers everything. The
-   rule is only as good as its model of the market.
+1. *The best rule* (`no_rule_earns_more`, the paper's Theorem 3 in steps of time). If only finitely many things can happen in a step and the state of
+   the book decides the chances of the next orders and price moves, equation (12) gives the best expected value, and no way of quoting beats it, even
+   one that remembers everything. The rule is only as good as its model of the market.
 2. *Who is filled decides the profit* (`fills_choose_the_moves`). If a coin decides, the profit per fill is the same as when every market order fills
    the quote. If fills are likelier before larger moves against the order, it is never higher. The paper's Table 7 uses such a coin, but its chance of
    a fill is highest when the imbalance is against the order (Table 6).
