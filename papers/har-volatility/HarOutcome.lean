@@ -5,11 +5,11 @@ public import Har
 /-!
 # Corsi (2009) after the sample: a wild day adds as much as before, a wild month is forgotten sooner
 
-After 2007 the regression gave less weight to the month and more to the day, while the three weights added up to almost the same number.
-In the model this sum alone decides how much of a month of wild days is still expected tomorrow, and how much one wild day adds to all
-later forecasts together. How long the wild month lasts depends also on how old the days are that carry the weight, and they became
-younger. This fits what we measured: tomorrow is forecast as well as before, while the longer averages save less two weeks ahead. It does not
-prove those two numbers. The weights are estimates, here taken as exact and constant, and nothing here says why they moved.
+After 2007 the regression gave less weight to the month and more to the day, while the three weights added up to almost the same number. In the
+model this sum alone decides how much of a month of wild days is still expected tomorrow, and how much one wild day adds to all later forecasts
+together. How long the effect of the wild month lasts also depends on how old the days are that carry the weight, and they became younger. This
+fits what we measured: tomorrow is forecast as well as before, while the longer averages save less two weeks ahead. It does not prove those two
+numbers. The weights are estimates, here taken as exact and constant, and nothing here says why they moved.
 -/
 
 @[expose] public section
@@ -26,7 +26,7 @@ theorem weight_nonneg (nonneg : 0 ≤ M.βD ∧ 0 ≤ M.βW ∧ 0 ≤ M.βM) (i 
   unfold Har.Market.weight
   positivity
 
-/-- More volatility on any of the last 22 days, more still to come. -/
+/-- The more volatility on any of the last 22 days, the more is still to come. -/
 theorem stillToCome_mono (nonneg : 0 ≤ M.βD ∧ 0 ≤ M.βW ∧ 0 ≤ M.βM) (stable : M.total < 1) {x y : ℕ → ℝ}
     (le : ∀ i < 22, x i ≤ y i) : M.stillToCome x ≤ M.stillToCome y := by
   rw [Har.Market.stillToCome_eq, Har.Market.stillToCome_eq]
@@ -97,7 +97,7 @@ theorem left_cast (w : ℕ → ℚ) (h : ℕ) : ∀ i, ((left w h i : ℚ) : ℝ
 
 variable {w : ℕ → ℝ} {s : ℝ}
 
-/-- With weights that are not negative nothing left is negative. -/
+/-- If no weight is negative, no share that is left is negative. -/
 theorem left_nonneg (pos : ∀ i, 0 ≤ w i) (h : ℕ) : ∀ i, 0 ≤ left w h i := by
   induction h with
   | zero => intro i; rw [left_start]; exact zero_le_one
@@ -237,11 +237,11 @@ theorem daily_cast {D W B : ℚ} (day : M.βD = D) (week : M.βW = W) (month : M
   simp only [daily, Har.Market.weight, day, week, month]
   split_ifs <;> push_cast <;> ring
 
-/-- **What the shift did.** Take a market of the model with the weights from before August 2007 and one with those from after it. One more
-point of volatility today adds 14.5 points to all later forecasts together in the first and 14.7 in the second, rounded to one decimal
-(`a_day_and_a_month`). But after 22 days at least `level` above the mean the first still expects at least 70% of `level` twenty
-trading days later and 65 times `level` in all. The second, after 22 days at most `level` above it, expects at most 60% and 41 times.
-The later sum is higher by 0.0007, so the theorem before does not apply as it stands, and the numbers are computed. -/
+/-- **What the shift did.** Take a market of the model with the weights from before August 2007 and one with those from after it. One more point of
+volatility today adds 14.5 points to all later forecasts together in the first and 14.7 in the second, rounded to one decimal
+(`a_day_and_a_month`). But after 22 days at least `level` above the mean the first still expects at least 70% of `level` twenty trading days later
+and 65 times `level` in all. The second, after 22 days at most `level` above it, expects at most 60% and 41 times. The later sum is higher by
+0.0007, so the previous theorem does not apply as it stands, and the numbers are computed. -/
 theorem a_month_is_forgotten_sooner (h : Har.Cascade P M) (h' : Har.Cascade P' M')
     (before : M.βD = dayBefore ∧ M.βW = weekBefore ∧ M.βM = monthBefore)
     (after : M'.βD = dayAfter ∧ M'.βW = weekAfter ∧ M'.βM = monthAfter) (t t' : ℤ) :
