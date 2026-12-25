@@ -118,18 +118,22 @@ rest remains open.*
 
 ## What Lean proves
 
-[`Momentum.lean`](Momentum.lean) proves equation (3) of the paper, in its exact form for any number of stocks. In a
-one-factor market the expected profit of a strategy that weights stocks by past returns has exactly three sources: stocks
-that always earn more than others, a factor that repeats itself, and company news that prices absorb slowly. The paper drops a term
-that vanishes as the number of stocks grows; the theorem keeps it. The second theorem is the step the authors argue from: without the
-first two sources, a positive expected profit requires slow absorption of news.
+[`Momentum.lean`](Momentum.lean) proves equation (3) of the paper. In a one-factor market the expected profit has three sources: stocks that
+always earn more, a factor that repeats itself, and company news absorbed slowly. Without the first two, a profit requires slow news. No
+stock may follow the market or another with a delay; real ones do, a fourth source. The theorem weights every stock by its past return;
+we hold two tenths.
 
-It does not prove that stocks follow the model, nor which source is at work. That is what the tables are for.
+**When it crashes.** [`MomentumOutcome.lean`](MomentumOutcome.lean): after a fall the strategy is short the market, for it sold the stocks that move
+most with it, unless alphas or company news did the sorting. A rebound costs it fall times rebound times the spread of the betas. The table of the
+worst months points that way but does not test it: it counts the fall over 24 months, the theorem over the time in which stocks are ranked.
+Real betas move in a crash, the model's do not.
 
-**Why it cannot be told.** [`MomentumOutcome.lean`](MomentumOutcome.lean) treats the strategy as a bet that earns a little in most months and loses much
-in a few. It earns something on average exactly when the crashes are rare enough. The later months are such a bet: 1.04% in 438 of
-them and a loss of about 37% in the four that we left out above. With thirteen such months instead of four nothing would be left, before
-costs. Nobody can say from 37 years how often they come, and that is why the verdict is *inconclusive*.
+**What a hedge leaves.** If, in the same model, betas are known and explain expected returns, a hedged strategy earns something exactly when news is slow. With betas
+estimated in time, Daniel and Moskowitz find no improvement.
+
+**Why it cannot be told.** At 1.04% in other months and minus 37% in a crash, twelve crashes in 442 months leave something, thirteen
+nothing; we saw four. They still decide the verdict: without them the t-value is 3.07 instead of 1.88, and it falls mostly because they lower the
+average, not because they add noise. But we picked them after seeing them, so a profit is not shown, and the answer stays *inconclusive*.
 
 ## Deviations and limits
 
