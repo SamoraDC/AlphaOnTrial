@@ -139,9 +139,9 @@ size and swings of the later years needs more than 1530 months, 127 years. The w
 ## Deviations and limits
 
 - **Some later results were known.** The old project tested value and size on 2026-12-23, under the protocol of commit
-  [`875fbf2`](https://github.com/SamoraDC/RustAlgorithmTrading/blob/42706b2/legacy/config/research/protocol.toml): 0.23% per month (t = 1.2) and 0.05% (t = 0.4) for 1992 to 2026, 0.45% (t = 2.1) and
+  [`875fbf2`](https://github.com/SamoraDC/AlphaOnTrial/blob/42706b2/legacy/config/research/protocol.toml): 0.23% per month (t = 1.2) and 0.05% (t = 0.4) for 1992 to 2026, 0.45% (t = 2.1) and
   0.20% (t = 1.2) for 1926 to 1963, with an older error formula. It also opened the earnings-yield premium after March 1971 and two index funds
-  after May 2000 ([report](https://github.com/SamoraDC/RustAlgorithmTrading/blob/42706b2/legacy/README.md)). The other effects and all tables were chosen after that, before their later numbers were
+  after May 2000 ([report](https://github.com/SamoraDC/AlphaOnTrial/blob/42706b2/legacy/README.md)). The other effects and all tables were chosen after that, before their later numbers were
   seen. Also known: months before 1963, averages to 2013 (cost article), the last months (library), bad years of value after 2007.
 - **The costs were raised after that opening,** from 0.05% for value and 0.04% for size, which belong to tenths of the market.
 - **Two effects say less than they seem to.** More factors hardly ever lower the R², and these are made of the same companies as the 25
