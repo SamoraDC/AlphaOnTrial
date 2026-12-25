@@ -36,7 +36,7 @@ Trade-Off](https://doi.org/10.48550/arXiv.2502.18625), working paper, February 2
 
 ![Loss of the imbalance taker after the paper's fees over time](results/effect.svg)
 
-Data: 1,552 public files, addresses and hashes in `results/results.json`. The design was public in commit `6cc00ca` before the later data were opened on 2026-12-25.
+Data: 1,552 public files, addresses and hashes in `results/results.json`. What is made from the data of [Binance Vision](https://data.binance.vision/) keeps its licence, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The design was public in commit `6cc00ca` before the later data were opened on 2026-12-25.
 <!-- /results -->
 
 ## The claim
