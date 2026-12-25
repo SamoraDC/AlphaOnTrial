@@ -90,19 +90,19 @@ tradable = true
 module = "TripleMomentum"
 theorems = ["TripleMomentum.the_triple_is_the_sum", "TripleMomentum.returns_rise_with_every_signal", "TripleMomentum.what_shows_a_joint_mistake"]
 says = [
-  "If each signal adds its own part to the expected return, the stocks that are best in all three beat those that are worst in all three by exactly the sum of the three parts.",
-  "Then returns also rise with each signal at every level of the others, so this pattern does not show that investors misjudge the signals together.",
-  "A joint mistake leaves two different traces: the crossed return exceeds the sum of the parts only if it lifts the best corner more than the worst, and price momentum is stronger after good earnings only if it favours signals that agree over signals that contradict each other.",
+  "The stocks that are best in all three signals beat those that are worst in all three by exactly the sum of three parts, one for each signal, measured among the best and the worst of the other two; this holds for any returns, so the size of the gain never shows a joint mistake.",
+  "If each signal adds its own part and each part rises with its signal, returns rise with each signal at every level of the others; so this pattern does not show that investors misjudge the signals together.",
+  "Signals act jointly exactly when what one of them earns depends on the level of another; a gap between the crossed return and the sum of the averaged parts shows it too, but there can be a joint effect without a gap.",
 ]
 
 [proof.outcome]
 module = "TripleMomentumOutcome"
-theorems = ["TripleMomentumOutcome.pays_iff_enough_is_saved", "TripleMomentumOutcome.no_mix_pays", "TripleMomentumOutcome.one_more_signal_lowers_iff", "TripleMomentumOutcome.the_version_by_size"]
+theorems = ["TripleMomentumOutcome.pays_iff_enough_is_saved", "TripleMomentumOutcome.a_mix_pays_iff_a_part_pays", "TripleMomentumOutcome.one_more_signal_lowers_iff", "TripleMomentumOutcome.the_version_by_size"]
 says = [
   "Strategies held side by side pay exactly when the share of the trading costs that they save is larger than the share that their average gain leaves uncovered.",
-  "If no part covers its own cost, no way of dividing the capital among them pays, unless trades are saved.",
+  "Some division of the capital pays exactly when one strategy alone, held the right way round, would pay with the same share of the costs saved: mixing itself makes no profit.",
   "One more signal lowers the average return of an equal mix exactly when it earns less than the signals that are there already.",
-  "With the averages after 2009, stocks weighted by size and the historical costs, no division of the capital would have paid; equal parts would have needed about two thirds of the costs to fall away.",
+  "With the averages after 2009, stocks weighted by size and the historical costs, no division of the capital would have paid unless more than 54.7% of the costs had fallen away; equal parts would have needed about two thirds.",
 ]
 
 [summary]
