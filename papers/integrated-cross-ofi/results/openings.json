@@ -1,0 +1,18 @@
+[
+ {
+  "design_commit": "72256b73ceb352afbaa4b56537003af9782f452c",
+  "design_sha256": "0d44c5fdcebe0401fe096574045620d68f6898950ff95396eaa693c0c3e18076",
+  "engine_commit": "72256b73ceb352afbaa4b56537003af9782f452c",
+  "engine_sha256": "0722ffa84e0310b388af31455d9f6c675474aeceee2ab51e6699c8580dccc311",
+  "opened": "2026-12-25",
+  "sealed": {
+   "others_same_method": {},
+   "as_published": {},
+   "ten_levels": {},
+   "slow_quotes": {},
+   "taker": {},
+   "fade": {}
+  },
+  "moved": []
+ }
+]
