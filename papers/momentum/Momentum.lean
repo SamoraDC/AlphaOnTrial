@@ -7,8 +7,13 @@ public import Mathlib.MeasureTheory.Function.L2Space
 # Jegadeesh and Titman (1993), equation (3): where can momentum profits come from?
 
 Stocks follow a one-factor model. The strategy holds each stock in proportion to its past return
-minus the average past return. Its expected profit has exactly three sources: some stocks always
+minus the average past return. Its expected profit then has exactly three sources: some stocks always
 earn more than others, the factor repeats itself, or the news of a company is absorbed slowly.
+
+"Exactly three" depends on two assumptions that real markets break: no stock reacts to the factor with a
+delay (`newNews_oldFactor`), and the news of one company does not foretell that of another (`news_across`).
+Each of them would add a source of its own.
+So would company news that foretells the factor (`newFactor_oldNews` excludes it).
 -/
 
 @[expose] public section
@@ -124,7 +129,7 @@ theorem expected_product (i j : Stock) :
 open Classical in
 /-- **Equation (3), exact for any number of stocks.** The expected profit is the dispersion of expected
 returns, plus the dispersion of betas times the momentum of the factor, plus the slow reaction to
-company news. The paper leaves out the factor `1 - 1/n`, which tends to one. -/
+company news. No stock may follow the factor or another stock with a delay (see `Model`). The paper leaves out the factor `1 - 1/n`, which tends to one. -/
 theorem expected_profit [Nonempty Stock] :
     ∫ ω, M.profit ω ∂P = dispersion M.mean + dispersion M.beta * M.factorMomentum
       + (1 - 1 / Fintype.card Stock) * average M.slowReaction := by
@@ -161,5 +166,40 @@ theorem profit_needs_slow_reaction [Nonempty Stock] (same_mean : dispersion M.me
     have := (div_le_one (by linarith)).mpr one
     linarith
   exact pos_of_mul_pos_right profit share
+
+/-- The assumptions of the model can hold together, with all three sources at work: two coins, one for the factor and one for the news of the
+first stock, and both keep their side for two periods. The second stock never moves. -/
+example : ∃ (P : Measure (Bool × Bool)) (_ : IsProbabilityMeasure P) (M : Model P (Fin 2)),
+    0 < dispersion M.mean ∧ 0 < dispersion M.beta ∧ 0 < M.factorMomentum ∧ 0 < average M.slowReaction := by
+  let P : Measure (Bool × Bool) := (4 : ENNReal)⁻¹ • Measure.count
+  let coin : Bool → ℝ := fun b => if b then 1 else -1
+  have mean (f : Bool × Bool → ℝ) : ∫ ω, f ω ∂P = (f (true, true) + f (true, false) + f (false, true) + f (false, false)) / 4 := by
+    simp [P, integral_smul_measure, integral_count, Fintype.sum_prod_type]
+    ring
+  have : IsProbabilityMeasure P := ⟨by simp [P, ENNReal.inv_mul_cancel]⟩
+  have mem (f : Bool × Bool → ℝ) : MemLp f 2 P := MemLp.of_discrete
+  let M : Model P (Fin 2) := {
+    mean := ![1, 0]
+    beta := ![1, 0]
+    oldFactor := fun ω => coin ω.1
+    newFactor := fun ω => coin ω.1
+    oldNews := fun i ω => ![coin ω.2, 0] i
+    newNews := fun i ω => ![coin ω.2, 0] i
+    oldFactor_mem := mem _
+    newFactor_mem := mem _
+    oldNews_mem := fun _ => mem _
+    newNews_mem := fun _ => mem _
+    oldFactor_mean := by rw [mean]; simp [coin]
+    newFactor_mean := by rw [mean]; simp [coin]
+    oldNews_mean := fun i => by rw [mean]; fin_cases i <;> simp [coin]
+    newNews_mean := fun i => by rw [mean]; fin_cases i <;> simp [coin]
+    newFactor_oldNews := fun i => by rw [mean]; fin_cases i <;> simp [coin]
+    newNews_oldFactor := fun i => by rw [mean]; fin_cases i <;> simp [coin]
+    news_across := fun i j h => by rw [mean]; fin_cases i <;> fin_cases j <;> simp_all [coin] }
+  refine ⟨P, inferInstance, M, ?_, ?_, ?_, ?_⟩
+  · norm_num [M, dispersion, average]
+  · norm_num [M, dispersion, average]
+  · rw [Model.factorMomentum, mean]; norm_num [M, coin]
+  · simp only [average, Model.slowReaction, mean]; norm_num [M, coin]
 
 end Momentum
