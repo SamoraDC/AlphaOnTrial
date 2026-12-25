@@ -122,14 +122,18 @@ faster. Shkilko and Sokolov ([2020](https://doi.org/10.1111/jofi.12969)) find lo
 
 ## What Lean proves
 
-[`MechanicalArbitrage.lean`](MechanicalArbitrage.lean) has the core of the authors' model (section VI) and the arithmetic of the trade. The model has no fees. The proof takes its profit equations as given: it does not show that firms behave so, that distances return, or that jumps stay the same.
-- **A spread without secrets.** All firms see the news at the same moment and bear no risk. Still the one spread that balances the market is above zero, because the firm with the resting order must win a race to withdraw it (Proposition 1).
-- **Speed does not shrink the prize.** If technology and the number of firms change while jumps and investors stay the same, the spread, the prize and all that is spent on speed stay the same, and investors pay all of it (Propositions 3 and 5).
-- **What decides about a gap.** When the distance returns, a pair earns the gap wherever the market goes. It pays exactly when this exceeds the book costs and fees of four orders.
+[`MechanicalArbitrage.lean`](MechanicalArbitrage.lean) has the core of the authors' model (section VI) and the arithmetic of the trade. The model has no fees; its profit equations, and that distances return, are assumed.
+- **A spread without secrets.** All firms see the news at once and bear no risk. Still the one spread that balances the market is above zero: the firm with the resting order must win a race to withdraw it (Proposition 1).
+- **Speed does not shrink the prize** if jumps and investors stay the same and competition leaves every firm just the cost of its speed; investors pay all of it (Propositions 3 and 5). Here the price travelled more in 2026 than in early 2023, so the jumps probably changed, and the theorem does not exclude smaller gaps.
+- **What decides about a gap.** When the distance returns, a pair earns practically the gap, wherever the market goes. It pays exactly when this exceeds the book costs and fees of four orders.
 
-**What went wrong.** [`MechanicalArbitrageOutcome.lean`](MechanicalArbitrageOutcome.lean) says what the race means for somebody with public fees. The gap is the same for everybody, the fee is not. If waiting never makes a gap better, some speed earns money exactly when the fee per order is below a
-quarter of what the gap leaves without delay. Above that, being faster only means losing less. What is left before fees does fall at each of our steps from no delay to one second. Without delay even the smallest order, which pays only the half-spreads, is left with 1.03 bp, and four orders cost 8.3
-at the average of the best public fees. So every speed loses, and whoever earns with four orders at the market pays less than an eighth of that fee. These are averages over 2023 to 2026, not single days. Not shown: other delays, resting orders, the time before the second book of a gap, or the best gaps alone (one in a hundred promises over 1.98).
+**What went wrong.** [`MechanicalArbitrageOutcome.lean`](MechanicalArbitrageOutcome.lean) puts the fee into the paper's prize. If no kind of gap gets better by waiting, some speed and some choice of gaps earn money exactly when some gaps leave more than four fees without delay. A fee is a wall:
+gaps below it earn nothing, however fast or choosy the trader. A lower fee adds at most the saving on the gaps that pay then.
+
+Four of the best public fees cost 8.3 bp on average, and one gap in a hundred promises over 1.98. So on a day with these averages at most one gap in a hundred pays, plus those that keep over 5 bp more than they promised, twenty times the average overshoot. Whoever earns with every gap at the market pays less
+than a seventh of that fee.
+
+*Assumed:* such a day, and that waiting never helps, seen only on average at five delays. *Not shown:* the largest gaps, how many overshoot by 5 bp, a choice made after the opening, resting orders, a gap's first book.
 
 ## Deviations and limits
 - **Another market:** one exchange instead of two in two cities, and fees far above spreads. No fall of durations below 0.1 second can be seen at Bybit, except in the share of gaps gone in the next book (20% on the later days). The exact times cover two days; Binance's clocks may differ.
