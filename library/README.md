@@ -1,9 +1,5 @@
 # Library of strategies
 
-> **Em português.** A nossa biblioteca de estratégias publicadas: as que funcionam, as que só aparecem antes dos custos, as que perderam
-> dinheiro e as que os dados ainda não decidem. Cada linha leva ao estudo, com a reprodução do artigo, o teste nos anos seguintes, os
-> custos, quem está do outro lado e a prova em Lean. Quem escolhe a prateleira é o programa, a partir dos resultados.
-
 Every finished study of this repository, on the shelf where its results put it. The rules are those of the [front page](../README.md#verdicts): a
 strategy *works* only if its version after costs is clearly above zero after the paper's sample. One line says who pays for the gain and
 one why it worked or failed; the reports say which part of that is evidence and which a hypothesis. [What is proved](PROOFS.md) about each of them
@@ -11,12 +7,14 @@ in Lean is on a page of its own.
 
 ## What the studies teach so far
 
-> **Em português.** O que dura: as leis do livro de ofertas e da volatilidade, o corte de risco e, com reservas, o momentum. O que não
-> paga: correr atrás de ganhos de segundos com taxa comum, esperar no livro como negócio e comprar o que caiu. O que ajuda quem já vai
-> negociar de qualquer forma: esperar no livro e, para quem só usa ordens a mercado, deixar o livro escolher o momento. O que engana: backtest sem
-> atraso, um ano bom e a melhor de muitas regras. Cada frase abaixo leva ao estudo que a mede, e um programa confere se cada número está
-> no relatório citado. A linha *In Lean* diz o que está provado sobre cada lição, com o nome do teorema: a prova mostra o que se segue das
-> hipóteses, e os dados dizem se o mercado é assim. No fim estão as portas que os dados ainda deixam abertas.
+> **In short.** *What lasts:* the laws of the order book and of volatility, the cut in risk and, with reservations, momentum. *What does not pay:* chasing
+> gains of seconds at the usual fee, waiting in the book as a business, and buying what has just fallen. *What helps somebody who will trade anyway:*
+> waiting in the book and, for those who use market orders only, letting the book choose the moment. *What misleads:* a backtest without delay, one good
+> year, and the best of many rules.
+
+Every sentence below leads to the study that measures it, and a program checks that each number stands in the report it links to. The line *In Lean*
+says what is proved about a lesson, with the name of the theorem: the proof shows what follows from its assumptions, and the data say whether the
+market is like that. At the end are the questions that the data still leave open.
 
 **What lasts**
 
