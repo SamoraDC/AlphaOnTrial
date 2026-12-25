@@ -95,7 +95,7 @@ closing what is left every half-hour.*
 
 - **A blind test is too kind.** In the paper it shows a false profit. Here it loses too; on the development days it broke even (0.00 and −0.11
   in the first two rows, [before the
-  opening](https://github.com/SamoraDC/RustAlgorithmTrading/blob/6cc00caf4bd22a650326d5d988e911459d0542ba/papers/negative-drift/results/rules.csv)).
+  opening](https://github.com/SamoraDC/AlphaOnTrial/blob/6cc00caf4bd22a650326d5d988e911459d0542ba/papers/negative-drift/results/rules.csv)).
   Filling with every market order still hides 0.8 to 1.1 bp a fill, against the three rules without a first place. The paper's own rule, moves and a
   coin, misses the estimated place by only 0.15. **For a backtest: use that rule or a place in the queue.**
 - **Does it grow? In steps yes; in money, for the last in the queue, no.** The drift rises by 13% of its average a year (t = 2.4). That is easy to
