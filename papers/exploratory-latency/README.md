@@ -105,13 +105,13 @@ No. The reasons are the size of the gain and the costs, not a lack of data: afte
 ## Who pays
 
 - **In the authors' view.** Whoever left an old price in the book. A public signal jumps and everybody races for the same quote: "Any maker(s) who failed to cancel in time have a corresponding negative instantaneous return"
-  (p. 931). They measure no maker's loss. The second payer is the trader who believes his backtest: "obvious" signals are "more crowded" and fail more often (p. 944).
-- **In the data** there are two payers. *The slow follower* is filled mostly when the price does not move his way: of a buy and a sell at every trigger of the paper's week, 48% of the winners missed their price and 0.20% of the others.
-  Then he pays the book and about 11 in fees. *Evidence.* *The owner of the old quote* gave up the 0.61 that filled orders gained in that week, measured seconds later. *Evidence.* What he loses on the missed orders we do not know:
-  a faster buyer may have taken his quote, or he withdrew it in time and lost nothing. So the 3.22 on paper is nobody's measured loss.
+  (p. 931). They measure no maker's loss. The second payer is the trader who believes the backtest: "obvious" signals are "more crowded" and fail more often (p. 944).
+- **In the data** there are two payers. *The slow follower* is filled mostly when the price does not move the right way: of a buy and a sell at every trigger of the paper's week, 48% of the winners missed their price and 0.20% of the others.
+  Then the follower pays the book and about 11 in fees. *Evidence.* *The owner of the old quote* gave up the 0.61 that filled orders gained in that week, measured seconds later. *Evidence.* What this owner loses on the missed orders we do not know:
+  a faster buyer may have taken the quote, or it was withdrawn in time and nothing was lost. So the 3.22 on paper is nobody's measured loss.
 - **Why they accept it.** A dealer earns the spread from all who trade without such a signal, and loses some races. Foucault, Kozhan and Tham ([2017](https://doi.org/10.1093/rfs/hhw103)) find currencies less liquid on days when such
   gaps are frequent and arbitrageurs relatively fast: others share the cost. In London, Aquilina, Budish and O'Neill ([2022](https://doi.org/10.1093/qje/qjab032)) see six firms with over 80% of all wins and losses in these races.
-  *Evidence from other markets; we read the abstracts.* The follower goes on because his backtest shows a gain that keeps growing. *Hypothesis.*
+  *Evidence from other markets; we read the abstracts.* The follower goes on because the backtest shows a gain that keeps growing. *Hypothesis.*
 - **What changed.** More and faster rivals for the same public signal would explain the falling fills. *That is a hypothesis: we do not see who sends the orders, and none of these changes is shown to be a cause.*
   - *Speed.* On [9 December 2025](https://www.aap.com.au/aapreleases/cision20251209ae42250) Bybit announced 5 milliseconds for a round trip of institutions, down from 30. Most of the fall in filled orders came before.
   - *Distance.* On [12 November 2026](https://t.me/Bybit_API_Announcements/471) Bybit moved all its matching engines to Tokyo, where Binance is (p. 925); before, they were in Singapore. Only our last three days lie after it.
@@ -123,9 +123,9 @@ No. The reasons are the size of the gain and the costs, not a lack of data: afte
 chance to be filled is equation 16, and every further rival lowers it. So if a larger gain never brings fewer rivals, the filled orders earn at most what the backtest says, and less once a larger gain brings more. The strategy
 earns money exactly when its paper gain exceeds the cost of a trade plus what the backtest invents. Assumed: luck decides, not speed (a slow trader breaks this); more rivals for larger gains; always as many withdrawals.
 
-**What went wrong.** [`ExploratoryLatencyOutcome.lean`](ExploratoryLatencyOutcome.lean) asks how many lost races a faster trader must win, good and bad alike. If he loses today, speed can make it pay exactly when
-the paper gain exceeds the cost: the backtest is a ceiling, not a forecast. He needs the share *today's loss / (today's loss + profit on paper)*, and no less if the best races are the hardest. By late 2026
-the paper gain had more than doubled, but the filled part, per order sent, fell below a tenth. A regular client pays 5.5 or more per order, above the paper gain of every half-year: no speed helps him, unless the best
+**What went wrong.** [`ExploratoryLatencyOutcome.lean`](ExploratoryLatencyOutcome.lean) asks how many lost races a faster trader must win, good and bad alike. If the rule loses today, speed can make it pay exactly when
+the paper gain exceeds the cost: the backtest is a ceiling, not a forecast. It takes the share *today's loss / (today's loss + profit on paper)*, and no less if the best races are the hardest. By late 2026
+the paper gain had more than doubled, but the filled part, per order sent, fell below a tenth. A regular client pays 5.5 or more per order, above the paper gain of every half-year: no speed helps, unless the best
 races are the easier ones. The lowest public fee was 1.8 in most of 2026. Paid twice, by whoever closes after these seconds, it is too much as well. Paid once, by whoever waits for the next opposite order (as on
 p. 943), about 4% of the lost races suffice in late 2026, before any spread. That missed orders would have kept their gain is assumed.
 
