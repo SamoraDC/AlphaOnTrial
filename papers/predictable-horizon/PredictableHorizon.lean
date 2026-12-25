@@ -9,15 +9,15 @@ public import Mathlib.Probability.Independence.Integration
 /-!
 # Lucchese, Pakkanen and Veraart (2024): where does the forecast of an order book end?
 
-The paper looks for the longest horizon at which some model beats a forecast of no change. The model here has one assumption about the
-market: beyond some step the book of now says nothing about the steps of the price.
+The paper looks for the longest horizon at which some model beats a forecast of no change. The model here has one assumption about the market: beyond
+some step the present book says nothing about the steps of the price.
 
 * `known_stops`, `foreseen_share`: from then on the part of the move that can be known stays the same while the move goes on
   growing. The share that is foreseen falls like one over the horizon and never reaches zero.
-* `last_horizon`: so the last horizon that a test finds depends on the amount of data. It is the horizon at which noise hides
-  a forecast that is still as good as before.
-* `profit_possible_iff`: beyond that step, orders at the market can earn money exactly when the known part is sometimes larger than
-  their cost. Holding the position longer does not help.
+* `last_horizon`: so the last horizon that a test finds depends on the amount of data. It is the horizon at which noise begins to hide a forecast that
+  is still as good as before.
+* `profit_possible_iff`: beyond that step, market orders can earn money exactly when the known part is sometimes larger than their cost. Holding the
+  position longer does not help.
 -/
 
 @[expose] public section
@@ -28,8 +28,8 @@ namespace PredictableHorizon
 
 variable {Ω : Type*}
 
-/-- A price that moves by `step k` in its step `k`, and what can be read in the order book now (`book`). The steps have the same size `v` and
-no relation with each other. From step `reach` on, the best forecast of a step from the book is zero. -/
+/-- A price that moves by `step k` in its step `k`, and what can be read in the order book now (`book`). The steps have the same size `v` (their
+average square) and are unrelated to each other. From step `reach` on, the best forecast of a step from the book is zero. -/
 structure Price (book : MeasurableSpace Ω) {all : MeasurableSpace Ω} (P : Measure Ω) where
   step : ℕ → Ω → ℝ
   v : ℝ
@@ -56,7 +56,7 @@ noncomputable def foreseen (n : ℕ) : ℝ := 1 - (∫ ω, (M.move n ω - M.know
 /-- By how much the squared error of the best forecast is below that of no change. This is what the paper's test compares. -/
 noncomputable def gain (n : ℕ) (ω : Ω) : ℝ := M.move n ω ^ 2 - (M.move n ω - M.known n ω) ^ 2
 
-/-- Average profit of a position that is taken now with orders at the market, held for `n` steps, and costs `cost` per unit in and out. -/
+/-- Average profit of a position that is taken now with market orders, held for `n` steps, and costs `cost` per unit in and out. -/
 noncomputable def profit (cost : ℝ) (position : Ω → ℝ) (n : ℕ) : ℝ := ∫ ω, (position ω * M.move n ω - cost * |position ω|) ∂P
 
 theorem move_mem (n : ℕ) : MemLp (M.move n) 2 P := memLp_finsetSum _ fun k _ => M.square k
@@ -92,7 +92,7 @@ theorem known_stops {n : ℕ} (far : M.reach ≤ n) : M.known n =ᵐ[P] M.known 
     rw [next, a, Pi.add_apply, c, Pi.zero_apply, add_zero]
     exact b
 
-/-- Whoever decides from the book meets, on average, only the known part of the move. -/
+/-- Whoever decides from the book catches, on average, only the known part of the move. -/
 theorem meets_the_known {f : Ω → ℝ} (measurable : StronglyMeasurable[book] f) (square : MemLp f 2 P) (n : ℕ) :
     ∫ ω, f ω * M.move n ω ∂P = ∫ ω, f ω * M.known n ω ∂P := by
   have pull : P[f * M.move n | book] =ᵐ[P] f * M.known n :=
@@ -124,7 +124,7 @@ theorem foreseen_share {n : ℕ} (far : M.reach ≤ n) (some_steps : 0 < n) (mov
   rw [foreseen, M.move_size, ← fixed, ← M.average_gain, split]
   field_simp
 
-/-- The noise of the comparison when the book tells a direction: the known part is always `a` up or `a` down. -/
+/-- The noise of the comparison when the book gives only a direction: the known part is always `a` up or `a` down. -/
 theorem gain_variance {a : ℝ} {n : ℕ} (far : M.reach ≤ n) (direction : ∀ᵐ ω ∂P, M.known M.reach ω ^ 2 = a ^ 2) :
     Var[M.gain n; P] = 4 * a ^ 2 * (n * M.v - a ^ 2) := by
   have size : ∀ᵐ ω ∂P, M.known n ω ^ 2 = a ^ 2 := by
@@ -160,10 +160,9 @@ theorem gain_variance {a : ℝ} {n : ℕ} (far : M.reach ≤ n) (direction : ∀
   rw [this]
   ring
 
-/-- **Where the paper's test ends.** The gain is averaged over `N` windows that have no relation with each other, and no change is
-rejected when the t-value expected of that average reaches `z`. This happens exactly up to the horizon on the right: it is proportional
-to the squared forecast, and it grows with the number of windows without limit. So the last horizon of a test is
-not the reach of the book, which was passed long before. -/
+/-- **Where the paper's test ends.** The gain is averaged over `N` windows that are unrelated to each other, and "no change" is rejected when the
+expected t-value of that average reaches `z`. This happens exactly up to the horizon on the right: it is proportional to the squared forecast, and it
+grows with the number of windows without limit. So the last horizon of a test is not the reach of the book, which was passed long before. -/
 theorem last_horizon {a z : ℝ} {n : ℕ} {N : ℝ} (far : M.reach ≤ n) (moves : 0 < M.v) (known : 0 < a) (goal : 0 < z) (data : 0 < N)
     (direction : ∀ᵐ ω ∂P, M.known M.reach ω ^ 2 = a ^ 2) (noise : a ^ 2 < n * M.v) :
     z ≤ Common.expectedT (∫ ω, M.gain n ω ∂P) (√Var[M.gain n; P]) N ↔ (n : ℝ) ≤ a ^ 2 / M.v * (1 + N / (4 * z ^ 2)) := by
@@ -200,9 +199,9 @@ theorem profit_of_position (cost : ℝ) {position : Ω → ℝ} (measurable : St
   congr 1
   exact integral_congr_ae ((M.known_stops far).mono fun ω h => by simp only [h])
 
-/-- **When a taker can gain.** Some way of trading on the book earns money after its costs exactly when the known part of the move
-is larger than the cost of a round trip in some states of the book. The horizon `n` does not appear on the right: waiting longer than the book
-sees changes nothing. -/
+/-- **When a taker can gain.** Some way of trading on the book earns money after its costs exactly when the known part of the move is larger than the
+cost of a round trip in some states of the book. The horizon `n` does not appear on the right: holding longer than the reach of the book changes
+nothing. -/
 theorem profit_possible_iff {cost : ℝ} (costly : 0 ≤ cost) {n : ℕ} (far : M.reach ≤ n) :
     (∃ position : Ω → ℝ, StronglyMeasurable[book] position ∧ (∀ ω, |position ω| ≤ 1) ∧ 0 < M.profit cost position n)
       ↔ ¬ ∀ᵐ ω ∂P, |M.known M.reach ω| ≤ cost := by
