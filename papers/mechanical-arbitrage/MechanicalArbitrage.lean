@@ -119,7 +119,8 @@ theorem public_news_costs_a_spread {jumps investors : ℝ} (often : 0 < jumps) (
 /-- **Propositions 3 and 5: the prize is a constant of the market design.** Compare two times with the same jumps and the same investors but
 with another number of firms and another price of being fast, for example because the technology got faster. If in both every firm earns
 exactly what its speed costs, as resting and as sniping firm, then the spread, the prize and all that is spent on speed are the same,
-and investors pay all of it. -/
+and investors pay all of it. Real markets can break each of these: jumps get smaller or rarer when the price moves less or the contracts follow
+each other more closely, investors come and go, and a firm that is faster than its rivals keeps a profit. -/
 theorem speed_does_not_shrink_the_prize {jumps investors : ℝ} (often : 0 ≤ jumps) (some_investors : 0 < investors)
     {half half' n n' speed speed' : ℝ} (firms : 0 < n) (firms' : 0 < n')
     (provider : providerProfit law jumps investors half n = speed) (sniper : sniperProfit law jumps half n = speed)
@@ -148,7 +149,8 @@ noncomputable def pairProfit (a a' b b' : ℝ) : ℝ := (a' / a - 1) - (b' / b -
 
 /-- **What decides about a gap.** The second contract usually costs `1 + usual` times the first one, and at the entry `gap` more than that. When the distance
 is usual again, the pair has earned the gap (as a share of the price of `b`, times the growth of the market), wherever the
-market went. So the trade pays exactly when this exceeds what the book takes for four orders and four fees; being right is not enough. -/
+market went. So the trade pays exactly when this exceeds what the book takes for four orders and four fees; being right is not enough. For a small
+gap that closes within seconds the two corrections hardly matter. That the distance returns is assumed, not shown. -/
 theorem gap_pays_iff {a a' usual gap book fee : ℝ} (ha : 0 < a) (price : 0 < 1 + usual + gap) :
     0 < pairProfit a a' (a * (1 + usual + gap)) (a' * (1 + usual)) - book - 4 * fee
       ↔ book + 4 * fee < a' / a * (gap / (1 + usual + gap)) := by
