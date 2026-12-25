@@ -128,7 +128,8 @@ before costs. *Readers of the paper*, *cheaper trading* or *a risk that left* (t
 
 [`LongTermReversal.lean`](LongTermReversal.lean) turns the paper's two hypotheses (p. 795) into a model: before the sort, prices move by more than the news is worth; after it, a share of the error is corrected. A rule that uses only the past then earns, on average, the
 premium for risk of its stocks plus a fixed share of the past gap between winners and losers. That share is zero if nobody overreacts. So if losers carry no higher premium for risk, a profit means overreaction, which is the inference of the paper. And if people
-overreact, the choice with the wider past gap earns more, at the same premium. Not proved: that people overreact, or that losers are as safe as winners. The model has no seasons, so January is outside it.
+overreact, the choice with the wider past gap earns more on average, at the same premium. Not proved: that people overreact, or that losers are as safe as winners. The model knows only these two sources and gives every stock the same share of
+overreaction: sales under pressure are left out, and a bet that earns 1.10% in the smallest companies and 0.11% in the largest does not fit one share for all. It has no seasons either, so January is outside it.
 
 **What went wrong.** [`LongTermReversalOutcome.lean`](LongTermReversalOutcome.lean) sets one good month against eleven. A bet held all year pays exactly when January earns more than the other months lose and the trades cost. Weighted by size, January brought 2.03% from
 1981 to 2025 and the average other month −0.15%, or 0.033% per month over the year (the first ten months of 2026 lift this to the 0.076% above). A gain is left only if trading costs less than 0.033% per month, and the similar sort cost 0.13%. The second part is about
