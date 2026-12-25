@@ -112,7 +112,7 @@ module = "CurrencyCarry"
 theorems = ["CurrencyCarry.carry_premium", "CurrencyCarry.lower_rate_lower_premium", "CurrencyCarry.carry_is_world_shock"]
 says = [
   "Lending in some currencies and borrowing in others earns a premium for the world shock only: the investor's exposure to it, times how much more exposed the countries are whose currencies are borrowed.",
-  "If volatility lowers interest rates, a country whose loading on world risk and whose present volatility are both at least those of another has no higher rate, and its currency no higher premium.",
+  "If volatility lowers interest rates, a country whose loading on world risk (its lasting sensitivity to it) and whose present volatility are both at least those of another has no higher rate, and its currency no higher premium.",
   "What surprises the carry trader is the world shock, plus a remainder of the countries' own shocks whose variance is at most a bound that shrinks as both groups grow.",
 ]
 
@@ -120,10 +120,10 @@ says = [
 module = "CurrencyCarryOutcome"
 theorems = ["CurrencyCarryOutcome.pays_iff_exposed_enough", "CurrencyCarryOutcome.calm_leaves_the_part_kept", "CurrencyCarryOutcome.less_was_kept", "CurrencyCarryOutcome.luck_is_enough"]
 says = [
-  "In the paper's model, between two equally volatile countries, the part of the interest gap that the trader keeps on average is the trader's own exposure to the world shock over the middle of theirs, and the trade pays on average exactly when this part exceeds the cost as a part of the gap.",
+  "In the paper's model, between two equally volatile countries, the part of the interest gap that the trader keeps on average is the trader's own exposure to the world shock divided by the middle of the exposures of the two countries. The trade pays on average exactly when this part exceeds the cost as a part of the gap.",
   "If the variances of all shocks in the model fall by the same factor, the interest gap and the expected return fall by that factor too, and the part kept stays the same.",
   "From publication to April 2020 the trader kept 37% of the gap instead of 75%, and costs took 22%; if the averages of the sample were what one could expect and the gap had shrunk by such a calm alone, 5.1% a year before costs could still have been expected, not the 2.5% that was earned.",
-  "If nothing had changed, two independent estimates of the part kept with our standard errors would have a squared distance larger on average than that of ours (71% and 30%, in logs), so luck is enough to explain the fall.",
+  "If nothing had changed, two independent estimates of the part kept, with our standard errors, would on average be further apart (in squared distance) than ours are (71% and 30%, in logs), so luck is enough to explain the fall.",
 ]
 
 [summary]
