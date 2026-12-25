@@ -112,7 +112,7 @@ says = [
 
 [summary]
 note = "On eight crypto futures the order book beat a forecast of no change up to 72 seconds ahead on average (11 in the paper's Nasdaq stocks), but it foresees only 5.1% of the squared move of the next second and 1.2% of a minute; since 2024 the news is used up sooner."
-who_pays = "The owner of a resting order that the forecast points against: 1.12 basis points more per fill if he is first in the queue; further back both sides lose, and the gap of about 0.2 may be chance."
+who_pays = "The owner of a resting order that the forecast points against: 1.12 basis points more per fill at the front of the queue; further back both sides lose, and the gap of about 0.2 may be chance."
 kind = "price forecast"
 horizon = "10 seconds"
 why = "The book does see the next seconds, but the strongest forecasts bring about 1 basis point and a round trip costs more than 20; even in Bitcoin, the cheapest contract, two fees are over ten times the move."
