@@ -10,23 +10,26 @@ No code by the authors was found in the article, on arXiv or on GitHub.
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
 | --- | --- | --- |
-| **not testable** | **sealed** | **sealed** |
+| **not testable** | **reversed** | **no** |
 
-| Estimate (t) | Published |
-| --- | ---: |
-|  |  |
-| **Spread against the line on which fast market making earns nothing**, % of the line | 108 |
-| When the line of an hour is 1% higher, the spread of that hour is higher by, hundredths of 1% |  |
-| Correlation of the hourly spread with volatility per trade, less that with volatility per hour, hundredths |  |
-| Paper's market maker who turns over with every trade, less one who holds for 100 trades, basis points of the value taken |  |
-| Resting order at the end of the queue after an hour with a wide spread, 10 s after its fill, basis points per fill |  |
-| Change per year of the spread against its line, % of the average |  |
+| Estimate (t) | Published | Ours, all other days |
+| --- | ---: | ---: |
+|  |  | 2023-06 to 2026-12 |
+| **Spread against the line on which fast market making earns nothing**, % of the line | 108 | 26.4 (−24.3)\* |
+| When the line of an hour is 1% higher, the spread of that hour is higher by, hundredths of 1% |  | 37.1 (4.1)\* |
+| Correlation of the hourly spread with volatility per trade, less that with volatility per hour, hundredths |  | −8.05 (−10.1)\* |
+| Paper's market maker who turns over with every trade, less one who holds for 100 trades, basis points of the value taken |  | 0.75 (17.2)\* |
+| Resting order at the end of the queue after an hour with a wide spread, 10 s after its fill, basis points per fill |  | −1.76 (−16.3)\* |
+| … the same after trading costs |  | −14.7 (−16.4)\* |
+| Change per year of the spread against its line, % of the average |  | −14.2 (−1.1) |
 
 \* the 95% interval excludes “no effect”.
 
+- Size against the published number: −887% (95% interval −973% to −801%). Another market or period is used, so a difference may come from the market and not from time.
+
 ![Spread against the line on which fast market making earns nothing over time](results/effect.svg)
 
-Data: 193 public files, addresses and hashes in `results/results.json`. The later data are still sealed.
+Data: 1569 public files, addresses and hashes in `results/results.json`. The design was public in commit `00b3cfc` before the later data were opened on 2026-12-25.
 <!-- /results -->
 
 ## The claim
@@ -49,16 +52,16 @@ hour.
 has yearly averages of the 68 stocks. Only the later growth of the impact (1.82, not 1.75) and the R² (0.90, not 0.96) differ a little.
 
 <!-- table paper -->
-| Across stocks or contracts | Paper prints | Its Table 2 gives | Development |
-| --- | ---: | ---: | ---: |
-| Slope of spread on impact, by value traded | 2.86 |  | 2.12 |
-| The line 2/(1-C1) | 2.64 | 2.65 | 2.73 |
-| Slope of spread on impact, every trade alike |  | 5.18 | 3.17 |
-| Impact later over impact at once | 1.75 | 1.82 | 1.87 |
-| Variance per trade over squared impact | 10.9 | 11.0 | 5.04 |
-| Spread over volatility per trade | 1.58 | 1.58 | 1.37 |
-| … its R2 | 0.96 | 0.90 | 0.83 |
-| Spread rises, % per 1% of the line |  | 1.01 | 0.77 |
+| Across stocks or contracts | Paper prints | Its Table 2 gives | Development | Later days |
+| --- | ---: | ---: | ---: | ---: |
+| Slope of spread on impact, by value traded | 2.86 |  | 2.12 | 1.35 |
+| The line 2/(1-C1) | 2.64 | 2.65 | 2.73 | 3.57 |
+| Slope of spread on impact, every trade alike |  | 5.18 | 3.17 | 2.31 |
+| Impact later over impact at once | 1.75 | 1.82 | 1.87 | 1.95 |
+| Variance per trade over squared impact | 10.9 | 11.0 | 5.04 | 4.33 |
+| Spread over volatility per trade | 1.58 | 1.58 | 1.37 | 1.09 |
+| … its R2 | 0.96 | 0.90 | 0.83 | 0.96 |
+| Spread rises, % per 1% of the line |  | 1.01 | 0.77 | 1.18 |
 <!-- /table -->
 
 We test eight perpetual futures of Bybit. The two thinnest would decide a slope, so the main number is the spread in percent of its line, by contract and
@@ -67,12 +70,12 @@ day, averaged over contracts and tested over days. A hundred is the line; the pa
 <!-- table law -->
 | Spread, % of the line | Development | Later days | t against 100 | Fine steps | Coarse steps | Bitcoin |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| As in the paper: quoted spread, weighted by value | 51.2 |  |  | 25.2 | 77.2 | 14.3 |
-| Correlation of signs weighted by value as well | 45.7 |  |  | 21.2 | 70.3 | 12.3 |
-| Spread really paid, not the quoted one | 92.6 |  |  | 82.1 | 103 | 78.8 |
-| Only orders that the best price could serve | 94.4 |  |  | 80.1 | 109 | 121 |
-| Every order alike | 262 |  |  | 158 | 366 | 178 |
-| Mid-price of the last book, up to 0.1 s old | 110 |  |  | 69.4 | 151 | 67.0 |
+| As in the paper: quoted spread, weighted by value | 51.2 | 26.4 | −24.3 | 14.5 | 38.3 | 3.84 |
+| Correlation of signs weighted by value as well | 45.7 | 25.5 | −26.0 | 14.2 | 36.9 | 3.71 |
+| Spread really paid, not the quoted one | 92.6 | 77.1 | −9.01 | 73.0 | 81.2 | 70.6 |
+| Only orders that the best price could serve | 94.4 | 468 | 0.94 | 869 | 66.0 | 3,343 |
+| Every order alike | 262 | 80.1 | −1.02 | 64.8 | 95.4 | 64.6 |
+| Mid-price of the last book, up to 0.1 s old | 110 | 61.5 | −5.51 | 45.3 | 77.8 | 23.1 |
 <!-- /table -->
 
 The ten development days give 51%, and Bitcoin only 14%. Why:
@@ -92,10 +95,10 @@ Speed helps as the authors say, but fast market makers lose too (basis points, h
 <!-- table speed -->
 | Holds for, trades | Development | Later days | t | Fine steps | Coarse steps | At prices paid | t of it |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | −0.71 |  |  | −0.74 | −0.68 | −0.031 |  |
-| 10 | −1.32 |  |  | −1.27 | −1.37 | −0.59 |  |
-| 100 | −1.37 |  |  | −1.48 | −1.25 | −0.62 |  |
-| 1000 | −1.23 |  |  | −1.11 | −1.35 | −0.49 |  |
+| 1 | −0.71 | −1.20 | −20.4 | −0.74 | −1.65 | 0.088 | 1.63 |
+| 10 | −1.32 | −1.80 | −17.9 | −1.30 | −2.30 | −0.42 | −4.30 |
+| 100 | −1.37 | −1.94 | −30.9 | −1.59 | −2.30 | −0.52 | −7.52 |
+| 1000 | −1.23 | −2.02 | −6.96 | −1.44 | −2.59 | −0.59 | −2.12 |
 <!-- /table -->
 
 From hour to hour the spread follows the line (1.05% for 1%, unevenly between contracts, and not the line of an hour twelve hours
