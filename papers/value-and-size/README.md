@@ -106,7 +106,7 @@ and Kadlec, [2016](https://doi.org/10.1016/j.jfineco.2016.01.002), Table 4 of th
 2014](https://www.unsw.edu.au/business/sites/default/files/seminars-conferences/R-Edele-Institutional-Investors-and-Anomalies.pdf)). Almost no US
 fund holds mainly cheap stocks (Lettau, Ludvigson and Manoel, [2018](https://ideas.repec.org/p/nbr/nberwo/25381.html)). *Households.* In Sweden,
 1999 to 2007, owners of growth stocks had more debt and riskier incomes (Betermier, Calvet and Sodini,
-[2017](https://doi.org/10.1111/jofi.12473)). That fits a fair price: whoever may lose his job avoids companies that suffer at the same time.
+[2017](https://doi.org/10.1111/jofi.12473)). That fits a fair price: whoever may lose a job avoids companies that suffer at the same time.
 
 **What changed.** *Prices (evidence):* from July 2007 to June 2020 growth stocks became dearer against value than ever since 1963. This cost
 value 7.2 points a year; the rest of its return was 1.1% a year, after 5.9% before (Arnott et al.,
@@ -123,17 +123,17 @@ slowly bid the premium away. Nor do they show whether the old losers left.
 
 ## What Lean proves
 
-[`ValueAndSize.lean`](ValueAndSize.lean) proves the two steps of the argument. *A premium needs a shared risk:* if one value of a dollar in good
-and bad times prices every stock, and company news can be diversified away, the premiums that common factors leave unexplained are small
-together, however many stocks there are. A gap in expected return between two equally weighted groups, once they are large enough for its size,
-then needs a difference in sensitivity to a common factor. An example meets all assumptions. *The intercepts are the test:* if the factors can be
-bought and no mix of them is free of risk, they explain every expected return exactly when all intercepts (the part of an average return that the
-factors leave over) are zero. It does not prove prices rational (a mistake that many investors share also moves shares together), nor that a
-shared risk must be paid: since 1992 we see the movement and no clear pay.
+[`ValueAndSize.lean`](ValueAndSize.lean) proves the argument. *A premium needs a shared risk:* if one value of a dollar prices
+every stock, bought or sold short, and company news can be diversified away, the premiums that common factors leave unexplained are small
+together, however many stocks there are. A gap in expected return between two equally weighted groups of equal number, once they are large
+enough for its size, then needs a difference in sensitivity to a common factor. *The intercepts are the test:* if the factors can be bought and
+no mix of them is free of risk, they explain every expected return exactly when all intercepts (what the factors leave over) are zero. It does
+not prove prices rational (a shared mistake also moves shares together), nor that a shared risk must be paid.
 
-**Why it cannot be told.** [`ValueAndSizeOutcome.lean`](ValueAndSizeOutcome.lean): the error of an average falls with the root of the number of months. A premium with
-the size and the variation of the later years is expected to reach a t-value of two only after more than 1530 months, 127 years. Even the
-whole premium of the sample would have come to 1.7 in the months since. Months that depend on each other would make it longer.
+**Why it cannot be told.** [`ValueAndSizeOutcome.lean`](ValueAndSizeOutcome.lean): *a fair premium is slow to see.* With the same rule for prices and uncorrelated months,
+no strategy, of however many stocks, is expected to reach a t-value of two in 418 months unless fair prices allow a yearly Sharpe ratio (return
+per unit of risk) above 0.33, a limit that nobody observes. The sample's 2.4 in 342 months needs 0.44. Without that rule: a premium with the
+size and swings of the later years needs more than 1530 months, 127 years. The whole old premium would be expected to reach only 1.7.
 
 ## Deviations and limits
 
