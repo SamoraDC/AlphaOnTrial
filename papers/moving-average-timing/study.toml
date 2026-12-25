@@ -79,7 +79,7 @@ theorems = [
 ]
 says = [
   "If the signal knows nothing about the next return, the Sharpe ratio of the rule is that of the market times the root of the time invested, and slightly less.",
-  "So such a rule always looks calmer and always has the lower Sharpe ratio.",
+  "If stocks beat bills on average, by less than one standard deviation, such a rule looks calmer and has the lower Sharpe ratio.",
   "If the signal forecasts only volatility, the rule has the higher Sharpe ratio exactly when the variance outside exceeds that inside by a factor of one plus one over the time invested, and a little more.",
 ]
 
@@ -87,8 +87,8 @@ says = [
 module = "MovingAverageTimingOutcome"
 theorems = ["MovingAverageTimingOutcome.leaving_pays_iff", "MovingAverageTimingOutcome.unpaid_storms_are_worth_leaving", "MovingAverageTimingOutcome.later_storms_were_nearly_paid_enough"]
 says = [
-  "Leaving raises the Sharpe ratio exactly when the months outside raise the square of the average return by a smaller share than the average square of the returns.",
-  "Months outside that pay nothing or less on average are always worth leaving.",
+  "If the rule and the market both earn something on average, leaving raises the Sharpe ratio exactly when the months outside raise the square of the average return by a smaller share than the average square of the returns.",
+  "Months outside that pay nothing or less on average are worth leaving whenever the rule earns something.",
   "Since 2006 the months outside earned 0.99% a month above bills, which left the rule on the paying side; with 1.4% buy and hold would have had the higher ratio.",
 ]
 
