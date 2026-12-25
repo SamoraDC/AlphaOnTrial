@@ -15,4 +15,24 @@ All studies of order books share the same days: every 15th from 19 January 2023 
 
 | Result | Design | Outcome |
 | --- | --- | --- |
-| [Choosing the moment to trade](../../papers/execution-timing/README.md) | [execution_timing.py](execution_timing.py) | not read yet |
+| [Choosing the moment to trade](../../papers/execution-timing/README.md) | [execution_timing.py](execution_timing.py) | **confirmed** on 96 days, read on 25 December 2026 |
+
+## Choosing the moment to trade
+
+**The saving is confirmed; its fall from year to year is not.** On 96 days that no study had read, a client who has to trade 10,000 dollars within a
+minute saves 0.30 basis points by letting the order book choose the moment, 0.1 second late, after the book and the fees. The study had found 0.31.
+
+| Question | Study | Final test (t) | 95% interval | Answer |
+| --- | ---: | ---: | ---: | --- |
+| **Saving after the book and the fees**, basis points | 0.31 | 0.30 (13.7) | 0.25 to 0.35 | **confirmed** |
+| Saving at the best price, basis points | 0.90 | 0.94 (11.8) | 0.76 to 1.13 | confirmed |
+| Saving without delay, coarse price steps, % of the spread | 72.0 | 72.6 (17.6) | 63.1 to 82.1 | confirmed |
+| Waiting first with a limit order, after fees, basis points | 4.11 | 4.07 (10.5) | 3.18 to 4.96 | confirmed |
+| The rule added to that waiting, basis points | −1.49 | −1.40 (−8.0) | −1.80 to −1.00 | confirmed |
+| Change of the saving per year, % of its average | −17.7 | −12.0 (−2.1) | −25.2 to 1.2 | not confirmed |
+
+**New: a large order keeps far less.** With 400,000 dollars instead of 10,000 the rule saves 0.12 basis points in Bitcoin (0.003 to 0.24) instead of
+0.56, and 0.04 in Ether (−0.05 to 0.12), which may be nothing, instead of 0.39. The rule sells into the thin side of the book, so size takes the gain away.
+
+The rows for every contract and day are in [execution-timing.csv](execution-timing.csv), the answers in [execution-timing.json](execution-timing.json); a test
+computes the answers again from the rows.
