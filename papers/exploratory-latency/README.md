@@ -3,11 +3,13 @@
 Albers, Cucuringu, Howison and Shestopaloff (2025), [The good, the bad, and latency: exploratory trading on Bybit and Binance](https://doi.org/10.1080/14697688.2025.2515933), *Quantitative Finance* 25(6), 919–947. We read the
 whole article in the [open copy of the University of Oxford](https://ora.ox.ac.uk/objects/uuid:cdab1de2-7576-42e2-abae-ab12371eba76), without its online supplement. It names no code; a search of the web found none.
 
-> **Resumo.** Os autores enviaram milhões de ordens reais à Bybit em abril de 2023 e viram que a ordem perde o preço da tela quase só quando teria ganhado: um backtest sem atraso ganha demais.
-> Refizemos a regra que compra na Bybit logo depois de a Binance subir (e vende depois de cair): o ganho no papel apareceu, mas menor, 1,43 pontos-base (centésimos de 1%) por ordem contra 2,09 no artigo.
-> Depois ele cresceu, até 3,22 no fim de 2026, enquanto as ordens que ainda acham o preço visto caíram de 41% para 4%; um décimo de segundo mais tarde quase nada sobra.
-> Operada com 10 mil dólares, a regra não mostrou ganho depois daquela semana, nem antes das taxas; com elas perde cerca de 11,5 pontos-base por ida e volta.
-> Paga o seguidor lento, atendido quase sempre que o preço não anda a favor dele; quando um mais rápido ganha, paga quem deixou o preço velho no livro.
+> **Summary.** The authors sent millions of real orders to Bybit in April 2023 and saw that an order misses the price on the screen almost only when
+> it would have won: a backtest without delay earns too much. We repeated the rule that buys on Bybit just after Binance has risen (and sells after
+> a fall). The gain on paper appeared, but smaller: 1.43 basis points (hundredths of 1%) per order against 2.09 in the paper. Then it grew, to 3.22
+> in late 2026, while the orders that still find the price they saw fell from 41% to 4%; a tenth of a second later almost nothing is left. Traded
+> with 10,000 dollars, the rule showed no gain after that week, not even before fees; with them it loses about 11.5 basis points a round trip. The
+> payer is the slow follower, who is filled almost every time that the price does not move the right way; when a faster trader wins, the payer is
+> whoever left the old price in the book.
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
