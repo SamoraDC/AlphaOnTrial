@@ -76,22 +76,22 @@ theorems = ["PreholidayReturns.Year.rule_beats_holding_iff", "PreholidayReturns.
 says = [
   "Holding stocks only on a few days known in advance has a higher Sharpe ratio than holding them always exactly when these days' share of the gain, after costs, is above the square root of their share of the risk.",
   "No calendar fixed in advance has a higher Sharpe ratio than holding always if and only if every day pays the same price for its risk; so one that does shows that days are paid differently for the same risk.",
-  "However the days are weighted to measure a premium before holidays without bias, a given t-value on average needs a number of holidays that grows with the risk of these days and falls with the square of the premium; more other days do not replace them.",
+  "To measure a premium before holidays with a given t-value on average, one needs a number of holidays that grows with the risk of these days and falls with the square of the premium. This holds for every weighting of the days that is right on average; more other days do not replace holidays.",
 ]
 
 [proof.outcome]
 module = "PreholidayReturnsOutcome"
 theorems = ["PreholidayReturnsOutcome.rule_wins_iff", "PreholidayReturnsOutcome.tilt_helps_iff", "PreholidayReturnsOutcome.closing_prices_hide_the_spread", "PreholidayReturnsOutcome.after_the_sample"]
 says = [
-  "Holding stocks only on chosen days has a higher Sharpe ratio than holding them always exactly when a chosen day earns more than its trading cost plus the root of the days' share of the risk times the gain of the whole year per chosen day.",
-  "Somebody who stays in the market all year gains from some extra money on the chosen days exactly when they pass a lower bar, with their share of the risk in place of its root.",
-  "If shares close at least as near to the asking price on the second day as on the first, whoever buys at the asking price and sells at the bid earns less than closing prices show by at least the whole spread.",
-  "With the measured averages and swings taken as true, the days before holidays passed the bar for replacing the market until 1982 and miss it since, even with free trades; the smaller gain alone was enough for that.",
+  "Holding stocks only on chosen days has a higher Sharpe ratio than holding them always exactly when a chosen day earns more than a bar: its trading cost plus the product of the square root of the days' share of the risk and the gain of the whole year per chosen day.",
+  "Somebody who stays in the market all year gains from some extra money on the chosen days exactly when they pass a lower bar, with their share of the risk in place of its square root.",
+  "If stocks close at least as near to the asking price on the second day as on the first, a trader who buys at the asking price and sells at the bid earns less than closing prices show, and at least the whole spread is missing.",
+  "With the measured averages and swings taken as true, the days before holidays passed the bar for replacing the market until 1982 and have missed it since, even if trading were free; the smaller gain alone was enough for that.",
 ]
 
 [summary]
 note = "The day before a holiday beat an average other day of the US market by 0.34% until 1982 and by 0.096% since; the smallest companies kept most of it, and in the largest it can no longer be told from zero."
-who_pays = "Whoever sells one close too early; perhaps people who do not want to hold shares while the exchange is closed, which is a hypothesis."
+who_pays = "People who sell one day too early, perhaps because they do not want to hold stocks while the exchange is closed; this is a hypothesis."
 kind = "market timing"
 horizon = "8 days a year"
 why = "The gain of these days fell by more than half while the rest of the year paid more, so a rule that leaves the market for all other days gives up most of what stocks pay; much of the fall came before the article was printed."
