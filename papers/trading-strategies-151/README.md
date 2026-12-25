@@ -38,7 +38,7 @@ The program code in its appendix is for one intraday strategy on stocks, not for
 
 ![Average Sharpe ratio of the rules over time](results/effect.svg)
 
-Data: 46,575 public files, addresses and hashes in `results/results.json`. The design was public in commit `6f71ab7` before the later data were opened on 2026-12-24.
+Data: 46,575 public files, addresses and hashes in `results/results.json`. What is made from the data of [Binance Vision](https://data.binance.vision/) keeps its licence, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The design was public in commit `6f71ab7` before the later data were opened on 2026-12-24.
 <!-- /results -->
 
 ## The claim
