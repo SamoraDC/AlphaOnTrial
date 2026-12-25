@@ -1,0 +1,5 @@
+Window,Strategy,Above bills % per year,Volatility % per year,Sharpe ratio,Worst month %,Sharpe ratio minus always (t)
+Sample,Always in the market,7.47171,19.6562,0.38012,-31.68,0
+Sample,"Four days, bills otherwise",7.17346,7.00524,1.02401,-8.13,5.14916
+Sample,The same after costs,5.97346,7.00524,0.852714,-8.23,3.80826
+Sample,"Other days, bills otherwise",0.298248,17.8097,0.0167464,-26.85,-5.93381
