@@ -24,7 +24,7 @@ Lean checks that the statements follow, a reader has to judge whether they say s
   (`fast_enough_iff`). If it is worth no more than the cost, no speed helps (`speed_does_not_help`).
 
 <!-- proofs: written by `python -m paperlab report`, do not edit -->
-**215 theorems** about 33 papers.
+**221 theorems** about 33 papers.
 
 ## Betting against beta
 
@@ -67,8 +67,10 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 
 **What decided the outcome**, [`BitcoinMomentumOutcome.lean`](../papers/bitcoin-momentum/BitcoinMomentumOutcome.lean), in the words of [the report](../papers/bitcoin-momentum/README.md#what-lean-proves):
 
-- The gain of the rule grows with the square of the weekly swings, its trades only with the swings: it pays exactly when prices swing by more than a threshold given by cost and slope. (`pays_iff_prices_swing_enough`)
-- The rule can bear a quarter of the old cost; calmer prices took more of it than the smaller slope. (`calmer_prices_did_more`)
+- If the slope is positive, the timing of the rule earns more than its costs exactly when the weekly swing exceeds the fee times the churn, divided by the slope; churn is the average size of the change from one weekly return to the next, in units of the swing. (`pays_iff_prices_swing_enough`)
+- If all returns shrink by the same factor and nothing else changes, the slope stays, the gain of the rule shrinks with the square of the factor and its trades only with the factor, so with the same fee there is a swing below which it no longer pays. (`calmer_prices_pay_less`)
+- By the measured averages the rule can bear a quarter of the old fee; the later swings alone would have left half of it, the later slope alone 61%, the later churn alone 83%. (`calmer_prices_did_more`)
+- By the measured averages the rule pays its fee since 2018 and needs only 39% of the swing that there was; but if its profit and noise stay as they are, a t-value of 2 takes more than 976 weeks, and we have 447. (`pays_on_average_not_surely`)
 
 ## Pairs of coins
 
@@ -398,14 +400,16 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 
 **The argument of the paper**, [`PublicationDecay.lean`](../papers/publication-decay/PublicationDecay.lean), in the words of [the report](../papers/publication-decay/README.md#what-lean-proves):
 
-- If only estimates above a bar are published, later data show less on average even when no effect has changed. (`selection_alone_lowers_later_returns`)
-- The fall before publication is at least the selection bias, and the extra fall after it contains none. (`first_fall_bounds_the_bias`)
+- If luck is independent of the true effect and only estimates above a bar are published, later data show less on average with no trader involved, exactly when luck decides about some of the signals. (`selection_alone_lowers_later_returns`)
+- The fall before publication is at least the average luck of the published signals, exactly when traders and the calendar together did not raise the return in those months. (`first_fall_bounds_the_bias`)
+- The extra fall after publication contains no luck, but it is the work of readers only if the calendar had taken just as much before publication as after it; comparing with signals still inside their samples in the same months removes a calendar that hit both groups alike, but not the luck in the fall since the sample. (`extra_fall_is_learned_iff`)
 
 **What decided the outcome**, [`PublicationDecayOutcome.lean`](../papers/publication-decay/PublicationDecayOutcome.lean), in the words of [the report](../papers/publication-decay/README.md#what-lean-proves):
 
-- When equal traders compete for a return, however many they are, what they leave is at least their cost. (`what_is_left_covers_the_cost`)
+- When equal traders compete for a return that was worth its cost, more of them leave less, down to their cost and never below it. (`what_is_left_covers_the_cost`)
 - If the average return after publication is the rest of such a competition, trading one of these signals costs the competitors at most 0.31% a month. (`their_cost_is_at_most`)
-- Two thirds of what is left lies on the short side, where the stock must also be borrowed. (`most_is_left_where_trading_is_hard`)
+- Of two returns that were worth their cost, the one that keeps a larger part of itself loses a larger part to trading costs or has fewer competitors; with equally many traders the cost alone decides. (`more_is_left_where_dearer_or_less_crowded`)
+- The short side keeps 54% of its in-sample return and the long side 33%: if both are such rests and luck inflated both alike, trading takes a larger part of the original return on the short side, or fewer compete there; the gap between the two shares is within its error, so it may be chance. (`short_side_is_dearer_or_less_crowded`)
 
 ## Term structure of realized spreads
 
@@ -426,28 +430,30 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 
 **The argument of the paper**, [`ShortTermReversal.lean`](../papers/short-term-reversal/ShortTermReversal.lean), in the words of [the report](../papers/short-term-reversal/README.md#what-lean-proves):
 
-- The measured profit has exactly three parts: a quarter of the squared bid-ask spread (times 1 − 1/n for n stocks), the reversal of true prices, and, against it, the differences between expected returns. (`recorded_profit`)
-- In this model, a profit that is still there when the last day of the past month is left out can only come from true prices that reverse. (`profit_without_last_day_is_real`)
-- If true prices do not reverse, whoever pays the spread does not gain on average, however large the measured profit is. (`spread_is_not_a_profit`)
+- The average measured profit has exactly three parts: a quarter of the squared bid-ask spread (times 1 − 1/n for n stocks), the reversal of true prices, and, against it, the differences between expected returns. (`recorded_profit`)
+- In this model, an average profit that is still there when the last day of the past month is left out comes from true prices, in one of two ways: some stock comes back itself, or some stock follows another one a month later; the profit alone does not say which. (`profit_without_last_day_has_two_sources`)
+- If true prices neither come back nor follow each other, nobody who pays the spread or a part of it gains on average, however large the average measured profit is. (`spread_is_not_a_profit`)
 
 **What decided the outcome**, [`ShortTermReversalOutcome.lean`](../papers/short-term-reversal/ShortTermReversalOutcome.lean), in the words of [the report](../papers/short-term-reversal/README.md#what-lean-proves):
 
-- On whichever day of the month the bet is closed, its gain since 1988 stays below the cost of getting in and out, also at the lower cost since 2001. (`no_day_of_closing_pays`)
+- In the model, a trader who pays the same part of every spread gains on average exactly when this costs less than the average measured profit without its bounce between bid and ask. (`pays_iff`)
+- In a market of the model with the profit and the cost that we measured, nobody gains on average who pays 74% of the spreads or more in the sample, 44% or more in 1988–2017, or 65% or more in 2001–2017. (`the_spread_decided`)
+- Closed after the 1st, 5th, 10th or last trading day, the bet since 1988 does not earn a round trip even at the lower cost of 2001–2017; on another day it could only at a peak that we did not measure, more than 0.81% above the measured days before and after it. (`closing_early_needs_a_hidden_peak`)
 
 ## Trend following
 
 **The argument of the paper**, [`TimeSeriesMomentum.lean`](../papers/time-series-momentum/TimeSeriesMomentum.lean), in the words of [the report](../papers/time-series-momentum/README.md#what-lean-proves):
 
-- Trend following earns the average covariance of each market with its own past year, plus a part that needs no trend: twelve times the average squared expected return. (`trend_following_earns`)
+- If the average return of each market stays the same, trend following in proportion to the past return earns the average covariance of each market with its own past year, plus a part that needs no trend: twelve times the average squared expected return. (`trend_following_earns`)
 - Relative momentum earns the same covariance, less all covariances between and within markets divided by the square of their number, plus twelve times the variance of expected returns across markets. (`relative_momentum_earns`)
-- If no market has an expected return, trend following earns something on average exactly when markets continue their own past year. (`gain_needs_continuation`)
+- If no market earns anything on average, trend following earns something on average exactly when markets continue their own past year. (`gain_needs_continuation`)
 
 **What decided the outcome**, [`TimeSeriesMomentumOutcome.lean`](../papers/time-series-momentum/TimeSeriesMomentumOutcome.lean), in the words of [the report](../papers/time-series-momentum/README.md#what-lean-proves):
 
-- Trend following pays after costs exactly when markets continue their own past by more than the costs, less the part that needs no trend. (`pays_after_costs_iff`)
-- If markets pay the same average rewards in two periods, whatever trend following loses from one to the other is lost continuation. (`a_loss_is_lost_continuation`)
-- If so, the measured gains mean that at least 69% of the continuation was gone after 2009, and that the rest still covered the costs of the design on average. (`two_thirds_of_the_continuation_are_gone`)
-- If the gain after costs is what the later years show, it takes more than 96 years to tell it from zero. (`a_century_to_tell`)
+- The rule that was traded, which looks only at the direction of the past year, earns the share of a past move that goes on times the size of the moves, plus a part that needs no trend, and pays exactly when the first exceeds the costs less the second. (`traded_rule_pays_iff`)
+- Before costs its gain in the same markets can fall for three reasons only: a smaller share of a move goes on, markets move less for their volatility, or the part that needs no trend shrinks. (`three_causes_of_a_loss`)
+- If the measured gains are the true averages and the part that needs no trend stayed the same and is not negative, trends pay at most 31% of what they paid before 2010, and alone they cover the costs only if that part is below 0.19% a month. (`what_is_left_of_the_trends`)
+- If the gain after costs is what the later years show, it takes more than 96 years until a t-value of two can be expected. (`a_century_to_tell`)
 
 ## 151 Trading Strategies
 
@@ -468,16 +474,16 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 
 **The argument of the paper**, [`TripleMomentum.lean`](../papers/triple-momentum/TripleMomentum.lean), in the words of [the report](../papers/triple-momentum/README.md#what-lean-proves):
 
-- If each signal adds its own part to the expected return, the stocks that are best in all three beat those that are worst in all three by exactly the sum of the three parts. (`the_triple_is_the_sum`)
-- Then returns also rise with each signal at every level of the others, so this pattern does not show that investors misjudge the signals together. (`returns_rise_with_every_signal`)
-- A joint mistake leaves two different traces: the crossed return exceeds the sum of the parts only if it lifts the best corner more than the worst, and price momentum is stronger after good earnings only if it favours signals that agree over signals that contradict each other. (`what_shows_a_joint_mistake`)
+- The stocks that are best in all three signals beat those that are worst in all three by exactly the sum of three parts, one for each signal, measured among the best and the worst of the other two; this holds for any returns, so the size of the gain never shows a joint mistake. (`the_triple_is_the_sum`)
+- If each signal adds its own part and each part rises with its signal, returns rise with each signal at every level of the others; so this pattern does not show that investors misjudge the signals together. (`returns_rise_with_every_signal`)
+- Signals act jointly exactly when what one of them earns depends on the level of another; a gap between the crossed return and the sum of the averaged parts shows it too, but there can be a joint effect without a gap. (`what_shows_a_joint_mistake`)
 
 **What decided the outcome**, [`TripleMomentumOutcome.lean`](../papers/triple-momentum/TripleMomentumOutcome.lean), in the words of [the report](../papers/triple-momentum/README.md#what-lean-proves):
 
 - Strategies held side by side pay exactly when the share of the trading costs that they save is larger than the share that their average gain leaves uncovered. (`pays_iff_enough_is_saved`)
-- If no part covers its own cost, no way of dividing the capital among them pays, unless trades are saved. (`no_mix_pays`)
+- Some division of the capital pays exactly when one strategy alone, held the right way round, would pay with the same share of the costs saved: mixing itself makes no profit. (`a_mix_pays_iff_a_part_pays`)
 - One more signal lowers the average return of an equal mix exactly when it earns less than the signals that are there already. (`one_more_signal_lowers_iff`)
-- With the averages after 2009, stocks weighted by size and the historical costs, no division of the capital would have paid; equal parts would have needed about two thirds of the costs to fall away. (`the_version_by_size`)
+- With the averages after 2009, stocks weighted by size and the historical costs, no division of the capital would have paid unless more than 54.7% of the costs had fallen away; equal parts would have needed about two thirds. (`the_version_by_size`)
 
 ## Turn of the month
 
