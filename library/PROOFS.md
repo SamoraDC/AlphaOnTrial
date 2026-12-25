@@ -96,7 +96,7 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 
 **The argument of the paper**, [`EquityPremium.lean`](../papers/equity-premium-prediction/EquityPremium.lean), in the words of [the report](../papers/equity-premium-prediction/README.md#what-lean-proves):
 
-- The expected gain of the regression over the past average is the squared signal times the squared slope less the sampling variance of the fitted slope. (`expected_gain`)
+- With a stable relation, the expected gain of the regression over the past average is the squared signal times the squared slope less the sampling variance of the fitted slope. (`expected_gain`)
 - A regression that is expected to win early and to lose later has changed by then: with a stable relation, more years never turn an expected winner into an expected loser. (`late_failure_means_change`)
 - All these assumptions can hold together, for every line, every path of the predictor and every pattern of changes. (`assumptions_are_possible`)
 
@@ -126,7 +126,7 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 **The argument of the paper**, [`FormulaicAlphas.lean`](../papers/formulaic-alphas/FormulaicAlphas.lean), in the words of [the report](../papers/formulaic-alphas/README.md#what-lean-proves):
 
 - Formulas that are alike and have the correlation ρ with each other have together the Sharpe ratio of one of them times the root of n / (1 + (n − 1) ρ). (`sharpe_of_mix`)
-- However many formulas are added, the mix never passes the ratio of one divided by the root of the correlation. (`correlation_sets_the_ceiling`)
+- However many formulas are added, a mix of formulas that do not lose never passes the ratio of one divided by the root of the correlation. (`correlation_sets_the_ceiling`)
 - Because purchases of one formula are set off against sales of another, the mix pays after costs whenever its formulas pay on average, also when it is scaled up to use the whole capital. (`the_mix_pays_first`)
 
 **What decided the outcome**, [`FormulaicAlphasOutcome.lean`](../papers/formulaic-alphas/FormulaicAlphasOutcome.lean), in the words of [the report](../papers/formulaic-alphas/README.md#what-lean-proves):
@@ -172,7 +172,7 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 
 - If the price moves further against an order the more of the queue goes, then whoever stands further back in the queue meets a larger average move when he is filled. (`further_back_meets_larger_moves`)
 - So there is one place in the queue before which waiting orders earn money and behind which they do not, and a wider spread, a lower fee or a rebate can only move it back. (`one_place_decides`)
-- With the averages we measured, the first place paid only without a fee; from the middle of the queue on no place paid, not even with a rebate of 1.25 basis points. (`the_queue_decided`)
+- With the averages we measured, the first place paid with the best public fee, which is none, and not with the regular one; from the middle of the queue on no place paid, not even with a rebate of 1.25 basis points. (`the_queue_decided`)
 
 ## Industry momentum
 
@@ -213,9 +213,9 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 
 **The argument of the paper**, [`LongTermReversal.lean`](../papers/long-term-reversal/LongTermReversal.lean), in the words of [the report](../papers/long-term-reversal/README.md#what-lean-proves):
 
-- Whatever the rule of choice, a bet on past losers earns the risk premium of the stocks it holds plus a fixed share of the past gap between winners and losers, and that share comes from overreaction alone. (`contrarian_profit`)
-- If losers carry no higher risk premium than winners, a profit from buying losers means that prices had overreacted. (`profit_needs_overreaction`)
-- If people overreact, the rule whose losers and winners lie further apart earns more, as long as both carry the same risk premium. (`more_extreme_more_reversal`)
+- In a model where prices are wrong only by overreaction, a bet on past losers earns on average the risk premium of the stocks it holds plus a fixed share of the past gap between winners and losers, whatever the rule of choice. (`contrarian_profit`)
+- In this model, if losers carry no higher risk premium than winners, an expected profit from buying losers means that prices had overreacted. (`profit_needs_overreaction`)
+- In this model, if people overreact, the rule whose losers and winners lie further apart earns more on average, as long as both carry the same risk premium. (`more_extreme_more_reversal`)
 
 **What decided the outcome**, [`LongTermReversalOutcome.lean`](../papers/long-term-reversal/LongTermReversalOutcome.lean), in the words of [the report](../papers/long-term-reversal/README.md#what-lean-proves):
 
@@ -273,13 +273,13 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 **The argument of the paper**, [`MovingAverageTiming.lean`](../papers/moving-average-timing/MovingAverageTiming.lean), in the words of [the report](../papers/moving-average-timing/README.md#what-lean-proves):
 
 - If the signal knows nothing about the next return, the Sharpe ratio of the rule is that of the market times the root of the time invested, and slightly less. (`sharpe_of_an_empty_signal`)
-- So such a rule always looks calmer and always has the lower Sharpe ratio. (`empty_signal_loses`)
+- If stocks beat bills on average, by less than one standard deviation, such a rule looks calmer and has the lower Sharpe ratio. (`empty_signal_loses`)
 - If the signal forecasts only volatility, the rule has the higher Sharpe ratio exactly when the variance outside exceeds that inside by a factor of one plus one over the time invested, and a little more. (`volatility_signal_wins_iff`)
 
 **What decided the outcome**, [`MovingAverageTimingOutcome.lean`](../papers/moving-average-timing/MovingAverageTimingOutcome.lean), in the words of [the report](../papers/moving-average-timing/README.md#what-lean-proves):
 
-- Leaving raises the Sharpe ratio exactly when the months outside raise the square of the average return by a smaller share than the average square of the returns. (`leaving_pays_iff`)
-- Months outside that pay nothing or less on average are always worth leaving. (`unpaid_storms_are_worth_leaving`)
+- If the rule and the market both earn something on average, leaving raises the Sharpe ratio exactly when the months outside raise the square of the average return by a smaller share than the average square of the returns. (`leaving_pays_iff`)
+- Months outside that pay nothing or less on average are worth leaving whenever the rule earns something. (`unpaid_storms_are_worth_leaving`)
 - Since 2006 the months outside earned 0.99% a month above bills, which left the rule on the paying side; with 1.4% buy and hold would have had the higher ratio. (`later_storms_were_nearly_paid_enough`)
 
 ## Equal weights against optimised ones
@@ -351,13 +351,13 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 **The argument of the paper**, [`PredictableHorizon.lean`](../papers/predictable-horizon/PredictableHorizon.lean), in the words of [the report](../papers/predictable-horizon/README.md#what-lean-proves):
 
 - Once the book says nothing about later steps, the share of the squared move that it foresees falls like one over the horizon, but the forecast itself is as good as before. (`foreseen_share`)
-- The last horizon at which a test rejects a forecast of no change grows with the number of windows, so it measures the data as well as the market. (`last_horizon`)
+- For a forecast that is a direction of fixed size, the last horizon at which a test can be expected to reject no change grows with the number of windows, so it measures the data as well as the market. (`last_horizon`)
 - Beyond the reach of the book, orders at the market can earn money exactly when the move that is known sometimes exceeds the cost of a round trip, however much longer the position is held. (`profit_possible_iff`)
 
 **What decided the outcome**, [`PredictableHorizonOutcome.lean`](../papers/predictable-horizon/PredictableHorizonOutcome.lean), in the words of [the report](../papers/predictable-horizon/README.md#what-lean-proves):
 
-- Whoever acts in a share q of all moments with orders at the market can only gain if the share of the move that is foreseen, times the average squared move, exceeds q times the squared cost of a round trip. (`share_needed`)
-- With the measured share and cost, a rule that acts in at least a tenth of all moments could only gain if the typical move of ten seconds were above 38 basis points. (`move_needed`)
+- Whoever trades the same amount in a share q of all moments with orders at the market can only gain if the share of the move that is foreseen, times the average squared move, exceeds q times the squared cost of a round trip. (`share_needed`)
+- With the measured share and cost, a rule that trades the same amount in at least a tenth of all moments could only gain if the typical move of ten seconds were above 38 basis points. (`move_needed`)
 - A better forecast of the same shape pays exactly when it foresees more than the share of now times the square of cost over gain. (`better_forecast_pays_iff`)
 - Even a book that foresaw the whole move of ten seconds, with a forecast of the same shape, would bring less than 6 basis points per round trip against a cost above 22, and for Bitcoin less than 4 against more than 11. (`even_the_whole_move_is_too_small`)
 
@@ -420,7 +420,7 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 
 **The argument of the paper**, [`TradingStrategies.lean`](../papers/trading-strategies-151/TradingStrategies.lean), in the words of [the report](../papers/trading-strategies-151/README.md#what-lean-proves):
 
-- Betting against the past return earns what the average of all contracts carries over to the next period, less what each contract carries over by itself, less the spread of their average returns. (`three_sources`)
+- Betting against the past return earns what the average of all contracts carries over to the next period, less what each contract carries over by itself, less how far contracts with a high average return before also have one after; if the averages do not change, this last part is their spread. (`three_sources`)
 - If no return says anything about a later one and every contract keeps its own average, betting against the past still loses that spread, and following it earns as much. (`without_memory`)
 - Of a rule and its opposite at most one earns after costs, and both lose exactly when the gain or loss before costs is smaller than the cost. (`rule_and_its_opposite`)
 
