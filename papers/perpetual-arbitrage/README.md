@@ -112,7 +112,7 @@ was made in a boom. The move of wide gaps with orders also shrank, from 0.40 to 
 **No profit is shown, and the reason is size, not missing data.** At market prices 30 contracts brought 0.29% a year before trading costs and 0.23%
 after them (t = 1.0); even the upper end of the interval is 0.72%.
 
-- **Those 0.23% are almost all leftovers of the sample.** A round trip costs a regular client about 35 basis points; he opened 217 positions a year
+- **Those 0.23% are almost all leftovers of the sample.** A round trip costs a regular client about 35 basis points; the rule opened 217 positions a year
   then and eight in all since. The gain fell in 2024, and five contracts brought 1.8% to 3.0% of a position without any opening in these days
   ([table](results/each.csv)): their positions were opened before. Six of the eight new ones were in three contracts that lost money.
 - **It was a boom business:** 26.9% in 2021, nothing in 2022 and 2023. The best public client earned 12.2% a year in the sample and 1.15% since
@@ -120,7 +120,7 @@ after them (t = 1.0); even the upper end of the interval is 0.72%.
 - **With resting orders we cannot tell.** The 1.90% assume that every order is filled at the last price of the hour in both markets. Candles show
   neither that nor how much money would fit.
 - **The gap can widen first**, by 3.5% in one position. Margin is the larger danger: Bitcoin once rose by 187% while a position was open, and a client
-  whose two accounts are separate must pay that loss at once, while his gain sits in the coin.
+  whose two accounts are separate must pay that loss at once, while the gain sits in the coin.
 
 ## Who pays
 
