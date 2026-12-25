@@ -36,7 +36,7 @@ Liu and Tsyvinski (2021), [Risks and Returns of Cryptocurrency](https://doi.org/
 
 ![Slope of next week's return on this week's over time](results/effect.svg)
 
-Data: 2 public files, addresses and hashes in `results/results.json`. The design was public in commit `88469ce` before the later data were opened on 2026-12-24. The shared statistics or data readers were corrected after the opening, and all numbers were computed again.
+Data: 2 public files, addresses and hashes in `results/results.json`. What is made from the data of [Coin Metrics](https://github.com/coinmetrics/data) keeps its licence, [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The design was public in commit `88469ce` before the later data were opened on 2026-12-24. The shared statistics or data readers were corrected after the opening, and all numbers were computed again.
 <!-- /results -->
 
 ## The claim
