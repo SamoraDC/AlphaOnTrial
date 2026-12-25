@@ -33,7 +33,7 @@ version](https://arxiv.org/abs/cond-mat/0307332v2) of August 2003; pages are its
 
 ![Growth of the response over 1,000 trades that the fading of old impact hides over time](results/effect.svg)
 
-Data: 1536 public files, addresses and hashes in `results/results.json`. The design was public in commit `0423a13` before the later data were opened on 2026-12-25.
+Data: 1,536 public files, addresses and hashes in `results/results.json`. The design was public in commit `0423a13` before the later data were opened on 2026-12-25.
 <!-- /results -->
 
 ## The claim
@@ -97,7 +97,7 @@ period both differ.
 | 30 | 0.075 | 4.28 | 5.40 | 1.13 |
 | 100 | 0.037 | 4.83 | 8.89 | 0.91 |
 | 300 | 0.022 | 4.92 | 14.4 | 0.72 |
-| 1000 | 0.0097 | 5.11 | 24.6 | 0.54 |
+| 1,000 | 0.0097 | 5.11 | 24.6 | 0.54 |
 <!-- /table -->
 *Averages of seven contracts, as multiples of the first trade.*
 
@@ -142,7 +142,8 @@ or rebate:
 | All contracts | 0.82 | 1.81 | 1.28 | −0.99 | −0.46 | 72.4 |
 | Bitcoin | 0.027 | 0.74 | 0.033 | −0.71 | −0.0064 | 75.5 |
 <!-- /table -->
-*Basis points per order.*
+*Basis points per order. An expected order is on the side that the past made likelier, a surprise on the other side. The second and third columns give
+the move of the price over the next 100 trades, the fourth and fifth what the waiting side keeps: half of the spread less that move.*
 
 - **They lose, and more to the orders that could be foreseen:** 0.99 against 0.46; in Bitcoin 0.71 against almost nothing (*evidence*). In exact
   balance it would be the other way round: the unlikely orders would move the price more. Fading that is only a little too slow is enough to reverse
