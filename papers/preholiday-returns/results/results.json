@@ -1,0 +1,178 @@
+{
+ "slug": "preholiday-returns",
+ "sealed": true,
+ "design_sha256": "a949f96bb5b2b5ca5ecae3c9997d76a5ed2671fe68d51aac193e106a5a9d4494",
+ "engine_sha256": "3a1cc9aa8e1fc46a93394661f2170dc2075b1c37d1305a184655d2f87979c1f3",
+ "openings": [],
+ "verdict": {
+  "reproduction": "reproduced"
+ },
+ "effects": {
+  "holiday_excess": {
+   "windows": {
+    "in_sample": {
+     "from": "1963-02-21",
+     "to": "1982-12-31",
+     "estimate": 0.339981,
+     "std_error": 0.0711185,
+     "t": 4.78049,
+     "n": 160,
+     "freedom": 11.0,
+     "interval": [
+      0.18345,
+      0.496512
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "reproduced"
+   },
+   "ours_over_published": 1.00586
+  },
+  "every_company_alike": {
+   "windows": {
+    "in_sample": {
+     "from": "1963-02-21",
+     "to": "1982-12-31",
+     "estimate": 0.438577,
+     "std_error": 0.0598008,
+     "t": 7.33396,
+     "n": 160,
+     "freedom": 11.0,
+     "interval": [
+      0.306956,
+      0.570197
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "reproduced"
+   },
+   "ours_over_published": 0.935132
+  },
+  "same_weekday": {
+   "windows": {
+    "in_sample": {
+     "from": "1963-01-02",
+     "to": "1982-12-31",
+     "estimate": 0.300693,
+     "std_error": 0.0626316,
+     "t": 4.80098,
+     "n": 5020,
+     "freedom": 12.3417,
+     "interval": [
+      0.164649,
+      0.436738
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "reproduced"
+   },
+   "ours_over_published": 1.00231
+  },
+  "away_from_turn": {
+   "windows": {
+    "in_sample": {
+     "from": "1963-02-21",
+     "to": "1982-12-23",
+     "estimate": 0.297009,
+     "std_error": 0.0649338,
+     "t": 4.57403,
+     "n": 93,
+     "freedom": 8.0,
+     "interval": [
+      0.147272,
+      0.446747
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {}
+  },
+  "with_day_after": {
+   "windows": {
+    "in_sample": {
+     "from": "1963-01-02",
+     "to": "1982-12-27",
+     "estimate": 0.386182,
+     "std_error": 0.0968456,
+     "t": 3.9876,
+     "n": 160,
+     "freedom": 11.0,
+     "interval": [
+      0.173026,
+      0.599338
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {}
+  },
+  "hold_before_holidays": {
+   "windows": {
+    "in_sample": {
+     "from": "1963-02-21",
+     "to": "1982-12-31",
+     "estimate": 0.340062,
+     "std_error": 0.0613313,
+     "t": 5.54468,
+     "n": 160,
+     "freedom": 11.0,
+     "interval": [
+      0.205073,
+      0.475052
+     ],
+     "clear": true,
+     "net": {
+      "estimate": 0.240062,
+      "std_error": 0.0613313,
+      "t": 3.91419,
+      "n": 160,
+      "freedom": 11.0,
+      "interval": [
+       0.105073,
+       0.375052
+      ],
+      "clear": true
+     },
+     "details": {}
+    }
+   },
+   "verdict": {}
+  }
+ },
+ "sources": [
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_daily_CSV.zip",
+   "sha256": "22ddbe90cb8a14084074524f6c5c2b7d64f79ae31c7575143cefc0e68e0199fa",
+   "bytes": 178487,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Portfolios_Formed_on_ME_CSV.zip",
+   "sha256": "5b61b609843097bb500b3ae5e749769f8bdd8c625e285ca998da83f9400acf09",
+   "bytes": 201020,
+   "retrieved": "2026-12-25"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Portfolios_Formed_on_ME_Daily_CSV.zip",
+   "sha256": "cfabd976c95389437765d79d7e799b83138ce30ff20a9456aaac43b90eccfb51",
+   "bytes": 1569708,
+   "retrieved": "2026-12-25"
+  }
+ ]
+}
