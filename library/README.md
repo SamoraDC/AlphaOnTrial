@@ -104,10 +104,18 @@ in Lean is on a page of its own.
   whatever the predictors are ([`knowing_nothing_costs`](../papers/integrated-cross-ofi/IntegratedCrossOfiOutcome.lean)). Ask first what a model scores on
   random numbers.
 - **Whoever leaves the market for most days must keep more of the gain than of the swings.** The four days around the [turn of the
-  month](../papers/turn-of-the-month/README.md) brought 7.17 of the 7.47% a year that US stocks earned above bills until 1986, and 4.56 of 9.14% since. After
-  costs the rule that holds only them has a Sharpe ratio of 0.46 against 0.60 for staying invested, a gap that may be chance.
+  month](../papers/turn-of-the-month/README.md) brought 7.17 of the 7.47% a year that US stocks earned above bills until 1986, and 4.56 of 9.14% since. By
+  the averages measured, which are uncertain, a [day of a Fed announcement](../papers/pre-fomc-drift/README.md) had to earn 0.35% since 2011 and earned
+  0.13%; the [day before a holiday](../papers/preholiday-returns/README.md) had to earn 0.26% since 1983 and earned 0.13%.
   *In Lean:* for any returns and any choice of days, such a rule wins exactly when it keeps a larger share of the premium than of the swings
-  ([`rule_wins_iff`](../papers/turn-of-the-month/TurnOfTheMonthOutcome.lean)).
+  ([`rule_wins_iff`](../papers/turn-of-the-month/TurnOfTheMonthOutcome.lean)); whoever stays invested and only adds money on these days has a much lower
+  bar ([`tilt_helps_iff`](../papers/preholiday-returns/PreholidayReturnsOutcome.lean)).
+- **What is left of a famous pattern often sits in the smallest companies, where closing prices can flatter.** The day before a
+  [holiday](../papers/preholiday-returns/README.md) still beats other days by 0.37% in the smallest tenth of US companies, and in the largest by 0.048%,
+  which cannot be told from zero.
+  *In Lean:* if shares close at least as near to the asking price before the holiday as the day before, whoever buys at the asking price and sells at
+  the bid gets less than the index shows by at least the whole spread
+  ([`closing_prices_hide_the_spread`](../papers/preholiday-returns/PreholidayReturnsOutcome.lean)).
 - **Mixing many rules divides the risk, not the lack of a gain.** The average of [100 famous formulas](../papers/formulaic-alphas/README.md) earned
   nothing before costs, and all of them together lost 26.2% a year after them.
   *In Lean:* a mix earns what the average formula earns plus what its weights know, for any number of formulas and any correlation
@@ -142,19 +150,19 @@ in Lean is on a page of its own.
 ## The shelves
 
 <!-- shelves: written by `python -m paperlab report`, do not edit -->
-**33 strategies and laws**: there before costs, no profit shown after them 6, cannot be told yet 11, loses after costs 13, laws and measurements 3.
+**35 strategies and laws**: there before costs, no profit shown after them 7, cannot be told yet 12, loses after costs 13, laws and measurements 3.
 
-**Counted together.** 30 of them were traded on paper after costs. If none of these earned or lost anything, luck alone would still put 0.8 on the shelf of those that work. After a correction for 30 tests at once, none still earns something and 12 still lose (Slow Bitcoin markets, What a backtest without delay invents, Imbalance, taking or making, Market making with queue imbalance, Cross-impact, Buying an hour's crash, Market making, Mechanical arbitrage, Negative drift of limit orders, How far the book sees, Term structure of realized spreads, Short-term reversal).
+**Counted together.** 32 of them were traded on paper after costs. If none of these earned or lost anything, luck alone would still put 0.8 on the shelf of those that work. After a correction for 32 tests at once, none still earns something and 12 still lose (Slow Bitcoin markets, What a backtest without delay invents, Imbalance, taking or making, Market making with queue imbalance, Cross-impact, Buying an hour's crash, Market making, Mechanical arbitrage, Negative drift of limit orders, How far the book sees, Term structure of realized spreads, Short-term reversal).
 
 | Kind of strategy | Studies | There later, before costs | Earns after costs | Loses after costs |
 | --- | ---: | ---: | ---: | ---: |
 | market making | 5 | 4 | 0 | 5 |
+| market timing | 4 | 2 | 0 | 0 |
 | momentum | 4 | 3 | 0 | 0 |
 | reversal | 4 | 1 | 0 | 2 |
 | arbitrage | 2 | 2 | 0 | 1 |
 | lead and lag | 2 | 2 | 0 | 2 |
 | many rules | 2 | 1 | 0 | 1 |
-| market timing | 2 | 1 | 0 | 0 |
 | trend | 2 | 0 | 0 | 0 |
 | carry | 1 | 0 | 0 | 0 |
 | low risk | 1 | 1 | 0 | 0 |
@@ -173,6 +181,7 @@ The effect is still visible in later data. What is left after costs is too small
 | Strategy | Kind | Holds for | In the paper | Later, before costs | Later, after costs | Fades | Who pays | Why |
 | --- | --- | --- | ---: | ---: | ---: | --- | --- | --- |
 | [Perpetual against spot](../papers/perpetual-arbitrage/README.md) | arbitrage | hours to weeks | 3.79 (per year) | 2.30 (6.0)\* | 0.23 (1.0) (% per year) | 56% left | Buyers of perpetuals who paid dearly for borrowed money in the boom of 2020 and 2021; today they seldom pay more than the trade costs. | Fees stayed while gaps shrank, so the occasions went: most of the income was gone by May 2021, before the paper appeared, and what came back in 2024 did not last. |
+| [Pre-holiday returns](../papers/preholiday-returns/README.md) | market timing | 8 days a year | 0.34 (% per holiday) | 0.096 (2.7)\* | 0.030 (0.9) (% per holiday) | 28% left | Whoever sells one close too early; perhaps people who do not want to hold shares while the exchange is closed, which is a hypothesis. | The gain of these days fell by more than half while the rest of the year paid more, so a rule that leaves the market for all other days gives up most of what stocks pay; much of the fall came before the article was printed. |
 | [151 Trading Strategies](../papers/trading-strategies-151/README.md) | many rules | a day to 12 weeks | – (a year) | 0.22 (2.1)\* | −19.8 (−1.5) (% per year) |  | Probably those who sell short what has just risen, which is not proved; whoever trades the whole capital every day is the one who pays the costs. | What the average rule earned was no more than its trades cost; momentum trades little and kept its gain, but most of that came in 2026. |
 | [Turn of the month](../papers/turn-of-the-month/README.md) | market timing | 4 days a month | 0.41 (% per month) | 0.19 (2.2)\* | 0.14 (1.5) (% per month) | 46% left | Probably funds that must sell before the month ends to have cash for pensions and dividends, and so their clients; this is evidence from another study, and disputed. | The four days are now less far ahead of the others, because they earn less and the rest of the month earns more, above all the three days just before them; so a rule that leaves the market for the other days gives up half of the premium to avoid half of the swings. |
 | [Bitcoin momentum](../papers/bitcoin-momentum/README.md) | momentum | a week | 0.19 (% next week per 1% this week) | 0.12 (2.2)\* | 3.72 (1.8) (% per week) | 61% left | Probably large, early holders who sell into a rise to take their gain and miss the next week's extra gain; this is a hypothesis. | The rise after a good week is smaller than before and hangs on few very good weeks; fees and spread make it uncertain. |
@@ -186,6 +195,7 @@ The later data are too few or too noisy, or there was no clear effect to follow.
 | Strategy | Kind | Holds for | In the paper | Later, before costs | Later, after costs | Fades | Who pays | Why |
 | --- | --- | --- | ---: | ---: | ---: | --- | --- | --- |
 | [Pairs of coins](../papers/crypto-pairs-frequency/README.md) | pairs | a day | 11.6 (% per month) | −1.32 (−1.3) | −2.45 (−1.7) (% per month) | gone by 2020 | Hypothesis: traders of small coins in a hurry, who paid whoever took the other side; candles do not show who they were. | The gain of one round trip fell from about 1.0% to 0.5% while its assumed cost stayed at 0.6%, and most of the fall came before the article was printed. |
+| [Pre-FOMC drift](../papers/pre-fomc-drift/README.md) | market timing | 1 day | 0.36 (% per meeting) | 0.13 (1.2) | 0.031 (0.3) | 36% left | Whoever sold stocks before the announcement and bought them back later, perhaps for fear of the news; neither the authors nor our data can name them. | The meeting days paid less than before and all other days nearly three times as much, so the meetings no longer held enough of the market's gain to make up for sitting out the others; both changes may be partly chance. |
 | [Residuals of common factors](../papers/pca-statistical-arbitrage/README.md) | reversal | about a week | 1.44 (a year) | −0.40 (−1.2) | −0.51 (−1.5) |  | Nobody was seen to pay the rule; whoever follows it pays the exchange, those who quote the prices and, through funding, the traders on the other side. | In the first five days after the signal, prices came back on average by less than a round trip costs; decided six times a day, the same rule gained no more and paid five and a half times the costs. |
 | [Currency carry](../papers/currency-carry/README.md) | carry | a month | 5.08 (% per year) | 0.34 (0.2) | 0.34 (0.2) | 7% left | Most likely those who owe high-rate currencies and pay for foreign money; perhaps also savers who hold low-rate currencies as shelter from crises. | Since 2010 high-rate currencies fell by about as much as their extra interest paid, so almost nothing was left; eleven years cannot say whether that lasts. |
 | [Forecasting the stock market](../papers/equity-premium-prediction/README.md) | market timing | a month | 0.23 (points per year) | 0.31 (1.9) | −0.059 (−0.7) (% per month) | no: the predictors still miss | Investors who leave stocks because a model calls them expensive: they miss the reward for risk, which goes to those who hold on. After counting their lower risk, the loss is not clear. | The predictors were never clearly better than the past average; who left stocks because of them missed part of the reward for risk. |
