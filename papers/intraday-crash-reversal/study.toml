@@ -104,8 +104,8 @@ unit = "%"
 module = "IntradayCrash"
 theorems = ["IntradayCrash.slope_is_the_share_of_pressure", "IntradayCrash.the_rebound_pays_the_risk", "IntradayCrash.pays_iff_the_average_fall_is_large"]
 says = [
-  "If a move is news that stays plus pressure that passes, and the two are not correlated, the slope of the rebound on the fall is the share of pressure in the variance of the moves.",
-  "Buyers who dislike risk, each to a different degree but all with the same cost and the same view of the risk, together take over what others must sell exactly when the price is expected to come back by their cost plus a reward that grows with the amount and the variance and shrinks with every further buyer.",
+  "If a move is the sum of news, whose effect stays, and pressure, whose effect passes, and the two are not correlated, the slope of the rebound on the fall is the share of pressure in the variance of the moves.",
+  "Buyers who dislike risk, each to a different degree but all with the same cost and the same view of the risk, together take over what others must sell exactly when the price is expected to come back by their cost plus a reward; this reward grows with the amount and the variance and shrinks with every further buyer.",
   "If the same part of every fall is expected to come back, the average rebound of any filter that uses only what is known when the fall ends is that part of its average fall, and buying pays exactly when this average fall is larger than the average cost of these events divided by the part.",
 ]
 
@@ -113,16 +113,16 @@ says = [
 module = "IntradayCrashOutcome"
 theorems = ["IntradayCrashOutcome.pays_iff_enough_comes_back", "IntradayCrashOutcome.some_filter_pays_iff", "IntradayCrashOutcome.no_filter_helps", "IntradayCrashOutcome.a_twenty_fifth_was_needed"]
 says = [
-  "Buying crashes pays on average exactly when a larger part of the average fall comes back than the average cost divided by the average fall.",
+  "Buying crashes pays on average exactly when the part of the average fall that comes back is larger than the average cost divided by the average fall.",
   "Some choice among the crashes pays on average exactly when the buyer can sometimes recognise, from what is known at the purchase, a crash whose expected rise exceeds the expected cost; a loss over all crashes does not exclude that.",
-  "If the expected rise is the same part of every fall and that part is not above zero, every choice of falls from what is known at the purchase loses once trading costs anything, and one with larger falls that cost no less keeps no more.",
-  "With our averages from 2021 on, about a twenty-fifth of the fall would have paid for both trades and slightly less than nothing came back; in the most traded contracts less than a fortieth was needed and more than a twentieth came back, which may be chance.",
+  "If the expected rise is the same part of every fall and that part is not above zero, every choice of falls that uses only what is known at the purchase loses as soon as trading costs anything; and waiting for larger falls, if they cost no less to trade, does not leave more.",
+  "With our averages from 2021 on, a rebound of about a twenty-fifth of the fall would have paid for both trades, but slightly less than nothing came back; in the most traded contracts less than a fortieth was needed and more than a twentieth came back, which may be chance.",
 ]
 
 [summary]
-note = "After 8108 crashes of futures on coins from 2021 to 2026 the price did not come back within the hour; a version that had earned 0.91% after costs in 2020, with a t of 4, lost money in the years that followed."
-who_pays = "Whoever buys the crash at once gets no rebound and pays the fees and the spread; a loss to the sellers as well is not shown."
+note = "After 8108 crashes of futures on coins from 2021 to 2026 the price did not come back within the hour; a version that had earned 0.91% per trade after costs in 2020, with a t-value of 4.3, lost money in the years that followed."
+who_pays = "Whoever buys right after the crash gets no rebound and pays the fees and the spread; it is not shown that they also lose to the sellers."
 kind = "reversal"
 horizon = "1 hour"
-why = "On average nothing of the fall came back, so nothing could pay for two trades; in the most traded contracts the price rose, but a profit after costs is not shown there."
+why = "On average no part of the fall came back, so there was nothing to pay for the two trades; in the most traded contracts the price rose, but a profit after costs is not shown there."
 fades = "no rebound since 2022"
