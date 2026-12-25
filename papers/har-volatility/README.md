@@ -30,7 +30,7 @@ page](https://people.unipi.it/fulvio_corsi/pubblicazioni/).
 \* the 95% interval excludes “no effect”.
 
 - Left after the sample: **107%** of the effect in the sample (95% interval 80% to 149%). The drop is −4.63 (t = −0.54, p = 0.70).
-- Half-life, if it decayed exponentially from the end of the sample: none, the estimate did not fall (95% interval 28.1 to never).
+- Half-life, if it decayed exponentially from the end of the sample: none, the estimate did not fall (95% interval: 28.1 years or longer, or no fall at all).
 - What these data can show: an unchanged effect would come out above zero with probability 100%; the smallest effect that would be found with a probability of 80% is 15.9. If half of the effect were lost, this would show as a drop with probability 97%, and as *decayed* less often, since the effect must then also stay above zero.
 
 ![Variation of tomorrow's volatility explained, S&P 500 over time](results/effect.svg)
@@ -125,7 +125,7 @@ changed market or from others learning the forecast. Costs, or a loser who went 
 [`Har.lean`](Har.lean) proves equations (6) to (8). Three groups of traders react to volatility at their own horizon and to what they expect of the
 next longer one. If news and errors cannot be foreseen, the expected volatility of tomorrow is a constant plus three weights on the averages. Suppose
 that none of them is negative and that their sum *s* is below one. If volatility was above its mean on each of 22 days, the forecast for *k* days
-ahead keeps at least the share *s*^*k* of the smallest of these distances from the mean and at most *s*^(*k*/22), exponent rounded up, of the largest.
+ahead keeps at least the share *s*<sup>*k*</sup> of the smallest of these distances from the mean and at most *s*<sup>*k*/22</sup>, exponent rounded up, of the largest.
 Over all later days its distances from the mean have a finite sum: no true long memory, as the paper says (p. 184). Lean does not show that such
 traders exist.
 
