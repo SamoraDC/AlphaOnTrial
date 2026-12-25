@@ -1,0 +1,6 @@
+Waiting orders,Contracts,Filled at the end of the queue %,Filled: front,Filled: middle,Filled: back,Filled: through
+"Both sides, always",8,29.8289,-0.287197,-1.9499,-2.15629,-2.3313
+On the side that the model expects to be hit,8,35.5161,-0.675866,-2.02883,-2.23651,-2.42169
+On the other side,8,24.1416,0.298519,-1.78311,-1.99313,-2.15626
+Expected with 80% or more,7,41.3595,-1.53542,-2.48517,-2.62485,-2.78799
+… and the other side then,7,25.3997,0.230676,-1.82506,-1.98157,-2.14962
