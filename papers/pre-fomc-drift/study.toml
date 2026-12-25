@@ -83,3 +83,19 @@ says = [
   "No timetable fixed in advance beats holding always exactly when the market earns no less than bills and every day pays in proportion to the risk that it adds, so a calendar that wins shows a day that pays without its share of risk.",
   "If a high premium comes only from investors who step aside, the share of the capacity to bear risk that is absent is one minus the ordinary premium per unit of variance divided by that of the day.",
 ]
+
+[proof.outcome]
+module = "PreFomcDriftOutcome"
+theorems = ["PreFomcDriftOutcome.replacing_pays_iff", "PreFomcDriftOutcome.holding_more_pays_iff", "PreFomcDriftOutcome.what_went_wrong"]
+says = [
+  "If returns of different days are uncorrelated and the market earns something, holding only chosen days beats holding always after costs exactly when these days earn more than a bar that rises with what all other days pay.",
+  "Under the same conditions, holding a little more on the chosen days helps exactly when their share of the premium after costs exceeds their share of the variance, which is a much lower bar than its square root.",
+  "With the measured averages, the bar rose from about 0.10% to 0.35% per meeting while the gain fell from 0.36% to 0.13%; either change alone would have left the calendar just ahead before costs, and holding a little more on these days would have helped before costs and not after them.",
+]
+
+[summary]
+note = "The gain on days of Fed announcements fell from 0.36% to 0.13% per meeting, which these data can call neither alive nor dead; holding only these days earned less per unit of risk than holding always, which may be chance."
+who_pays = "Whoever sold stocks before the announcement and bought them back later, perhaps for fear of the news; neither the authors nor our data can name them."
+kind = "market timing"
+horizon = "1 day"
+why = "The meeting days paid less than before and all other days nearly three times as much, so the meetings no longer held enough of the market's gain to make up for sitting out the others; both changes may be partly chance."
