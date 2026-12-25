@@ -102,7 +102,7 @@ null = 0.56
 module = "OrderFlowImbalance"
 theorems = ["OrderFlowImbalance.bid_change", "OrderFlowImbalance.price_change", "OrderFlowImbalance.regression_finds_the_depth"]
 says = [
-  "In the stylised book, if the queue at the best bid is full at the start, the bid moves by the net number of shares added there, divided by the depth and rounded up, whether orders take one level or sweep several.",
+  "In the stylised book, if the queue at the best bid is full at the start, the bid moves by the net number of shares added there, divided by the depth and rounded up, whether orders take one level or sweep through several.",
   "There the mid-price changes by the order flow imbalance, plus the shares that sweeps took behind the first queue, over twice the depth, with an error below one tick.",
   "The fewer shares sweeps take behind the first queue and the more the price moves, the better a regression on data from such a book must at least fit, with a slope near one over twice the depth.",
 ]
@@ -112,10 +112,10 @@ module = "OrderFlowImbalanceOutcome"
 theorems = ["OrderFlowImbalanceOutcome.forecast_is_law_times_repetition", "OrderFlowImbalanceOutcome.an_exact_law_can_forecast_nothing",
             "OrderFlowImbalanceOutcome.following_does_not_pay", "OrderFlowImbalanceOutcome.resting_needs_a_rebate"]
 says = [
-  "The correlation of the flow of now with the next price change is that of the law times that of one flow with the next, exactly when the flow of now foresees nothing of what the law leaves unexplained; otherwise it is off by at most what these two leave open.",
-  "Where the next flow is balanced and independent of the flow of now, no rule that trades on the flow of now gains anything, even if the law is exact.",
-  "Following gains on average exactly when the slope times the flow caught, plus what is foreseen of the rest, exceeds the costs; 24 times the 0.41 basis points that we measured would still not pay two fees of 5.",
-  "If each kind of fill loses what we measured, a resting order loses at any rebate up to 0.43 basis points, and at the highest, 0.5, unless less than a fifth of the filled value came with the flow, where the market had 56%.",
+  "The correlation of the present flow with the next price change equals that of the law times that of one flow with the next, exactly when the present flow predicts nothing of what the law leaves unexplained; otherwise it differs from this product by at most what these two leave open.",
+  "Where the next flow is balanced and independent of the present flow, no rule that trades on the present flow gains anything, even if the law is exact.",
+  "Following gains on average exactly when the slope of the law times the flow that the trader catches, plus what the trader predicts of the rest, exceeds the costs; 24 times the 0.41 basis points that we measured would still not pay two fees of 5.",
+  "If each kind of fill loses what we measured, a resting order loses at any rebate up to 0.43 basis points, and also at the highest rebate, 0.5, unless less than a fifth of the filled value came from trades in the direction of the flow; in the whole market it was 56%.",
 ]
 
 [summary]
@@ -123,5 +123,5 @@ note = "The order flow of ten seconds still explains about two thirds of the pri
 who_pays = "The owners of resting orders: the price moves further against them within ten seconds than they earned at the fill."
 kind = "price impact"
 horizon = "10 seconds"
-why = "The law probably comes from how an order book works, so nobody can trade it away; but it explains the present and not the future, and what little the flow foretells is far below the fees."
+why = "The law probably comes from how an order book works, so nobody can trade it away; but it explains the present and not the future, and the little that the flow predicts is far below the fees."
 fades = "not shown: 57% to 68% in the half-years on Bybit, lowest in 2026"
