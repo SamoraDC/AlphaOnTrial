@@ -124,7 +124,8 @@ All studies of market microstructure use the same days, contracts, delays and co
   counts when at least half of the contracts have a value. A threshold comes from the four sampled days before, never from the day itself.
 - **Costs.** An order is worth 10,000 dollars and walks through the book. Half of the spread is what most papers take off, but after a strong
   signal the best price often holds only a few dollars. `paperlab.fees` has the fee of each day (`catalogue/fees.csv`), with sources. Where the
-  day of a change is unknown, the higher fee counts.
+  day of a change is unknown, the higher fee counts. One simplification helps the strategy: a turn from long to short is charged as two such orders at the
+  same prices, as if the book had filled up again in between. In thin books the second order would pay more, so a small gain there needs a closer look; a loss stands.
 - **Can it be traded?** The effect with `net` has at least 0.1 second of delay and the fee of a regular client (`yardstick.after_fees`); the
   best public fee goes into a table. Our data show no queue, so a resting order gets four answers (`arena.rest`), from the front of the
   queue to a trade beyond its price. If zero lies between them, the answer is that these data cannot decide.
