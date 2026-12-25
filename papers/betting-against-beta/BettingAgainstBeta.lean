@@ -10,14 +10,17 @@ One period of the model in Section 2. Every investor holds the portfolio that he
 his borrowing limit allows, and together they hold all shares. The Lagrange multipliers `ψ` of the paper are
 derived from this, not assumed.
 
-* `security_market_line` (Proposition 1): the expected return is `r_f + ψ + β λ`. With `ψ = 0` this is the CAPM;
-  limits on borrowing raise the line at beta zero and make it flatter.
+* `security_market_line` (Proposition 1): the expected return is `r_f + ψ + β λ`, with a slope `λ` above zero that is
+  smaller than that of the CAPM exactly when the limit keeps some investor from a portfolio that he would prefer.
 * `bab_pays_iff_a_limit_binds` (Proposition 2): the factor earns `ψ (β_H - β_L) / (β_L β_H)`, which is above zero
   exactly when the limit keeps some investor from a portfolio that he would prefer.
 * `who_pays`: over all investors alphas add up to zero. They are negative for those whose limit binds more than
   average and positive for those whose limit binds less.
 * `tight_limit_means_high_beta` (first part of Proposition 5): those who pay hold a portfolio with a beta above one.
 * `assumptions_are_possible`: an economy with two investors and two securities satisfies every assumption.
+
+Assumed, and broken by real markets: all investors have the same, correct beliefs about payoffs (`P` is one measure for all),
+they lend and borrow at one riskless rate, they like nothing but mean and variance, there is one period, and trading is free.
 -/
 
 @[expose] public section
@@ -288,9 +291,8 @@ theorem mean_ret {x : Security → ℝ} (priced : S.cost x ≠ 0) :
   field_simp
   ring
 
-/-- **Proposition 1.** The expected return of every security and portfolio is `r_f + ψ + β λ` with
-`λ = E r_M - r_f - ψ`: tighter limits raise the line at beta zero and make it flatter. -/
-theorem security_market_line {x : Security → ℝ} (priced : S.cost x ≠ 0) :
+/-- The expected return of every security and portfolio is `r_f + ψ + β λ` with `λ = E r_M - r_f - ψ`. -/
+theorem expected_ret {x : Security → ℝ} (priced : S.cost x ≠ 0) :
     ∫ ω, S.ret x ω ∂P = S.riskless + E.tightness
       + E.beta x * (∫ ω, S.ret E.supply ω ∂P - S.riskless - E.tightness) := by
   have value := E.value_pos.ne'
@@ -301,6 +303,24 @@ theorem security_market_line {x : Security → ℝ} (priced : S.cost x ≠ 0) :
   rw [mean_ret priced, mean_ret value, E.market_choice x, E.market_choice E.supply, slope]
   field_simp
   ring
+
+/-- **Proposition 1.** The expected return of every security and portfolio is `r_f + ψ + β λ` with `λ = E r_M - r_f - ψ`. The
+slope `λ` is always above zero. It is smaller than the slope of the CAPM, `E r_M - r_f`, exactly when a limit binds. -/
+theorem security_market_line {x : Security → ℝ} (priced : S.cost x ≠ 0) :
+    ∫ ω, S.ret x ω ∂P = S.riskless + E.tightness
+        + E.beta x * (∫ ω, S.ret E.supply ω ∂P - S.riskless - E.tightness)
+      ∧ 0 < ∫ ω, S.ret E.supply ω ∂P - S.riskless - E.tightness
+      ∧ (∫ ω, S.ret E.supply ω ∂P - S.riskless - E.tightness < ∫ ω, S.ret E.supply ω ∂P - S.riskless
+        ↔ ∃ i, E.LimitBinds i) := by
+  refine ⟨E.expected_ret priced, ?_, by rw [sub_lt_self_iff, tightness_pos_iff]⟩
+  have value := E.value_pos.ne'
+  have slope : ∫ ω, S.ret E.supply ω ∂P - S.riskless - E.tightness
+      = S.covar E.supply E.supply / E.tolerance / S.cost E.supply := by
+    rw [mean_ret value, E.market_choice E.supply]
+    field_simp
+    ring
+  rw [slope]
+  exact div_pos (div_pos E.risk_pos E.tolerance_pos) E.value_pos
 
 /-- **Proposition 1, second part.** Alpha is `ψ (1 - β)` per dollar: it falls with beta. -/
 theorem alpha_eq {x : Security → ℝ} (priced : S.cost x ≠ 0) :
@@ -327,8 +347,8 @@ theorem expected_bab (low_priced : S.cost low ≠ 0) (high_priced : S.cost high 
     rw [integral_div, integral_sub (h x) (integrable_const _)]
     simp
   simp only [bab]
-  rw [integral_sub (side_integrable low) (side_integrable high), side, side, E.security_market_line low_priced,
-    E.security_market_line high_priced]
+  rw [integral_sub (side_integrable low) (side_integrable high), side, side, E.expected_ret low_priced,
+    E.expected_ret high_priced]
   field_simp
   ring
 
