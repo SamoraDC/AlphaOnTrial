@@ -10,8 +10,8 @@ public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 Three questions of the paper, each with the condition that answers it.
 
-* Next minute: a forecast that knows nothing has an out-of-sample R² below zero, by exactly its own size. So an estimator that gives small forecasts
-  beats one that gives large forecasts, although neither has any information.
+* Next minute: a forecast that knows nothing has an R² below zero, by its mean square over that of the return. So an estimator that gives small
+  forecasts beats one that gives large forecasts, although neither has any information.
 * Same minute: other assets seem to move a price as long as the flow of the asset itself is measured with an error. Without the error this effect is
   gone.
 * Money: market orders can pay only if the part of the price move that can be known is large enough for their cost.
@@ -44,7 +44,8 @@ theorem r2_of_forecast {y f : Ω → ℝ} (hy : MemLp y 2 P) (hf : MemLp f 2 P) 
 
 /-- **A gain without information.** `f` and `g` are two forecasts made before the return `y`, for example by LASSO on the flow of
 all assets and by least squares on the own flow. The return is independent of both and zero on average: nothing can be known
-about it. Still the R² of `f` is higher whenever `f` is the smaller forecast, and by exactly the difference in size. -/
+about it. Still the R² of `f` is higher whenever `f` is the smaller forecast, by exactly the difference
+between their mean squares, as a share of the mean square of the return. -/
 theorem gain_without_information [IsProbabilityMeasure P] {y f g : Ω → ℝ} (hy : MemLp y 2 P) (hf : MemLp f 2 P) (hg : MemLp g 2 P)
     (nothing_f : IndepFun y f P) (nothing_g : IndepFun y g P) (centred : ∫ ω, y ω ∂P = 0) (moves : 0 < ∫ ω, y ω ^ 2 ∂P) :
     outOfSampleR2 P y f - outOfSampleR2 P y g = ((∫ ω, g ω ^ 2 ∂P) - ∫ ω, f ω ^ 2 ∂P) / ∫ ω, y ω ^ 2 ∂P := by
