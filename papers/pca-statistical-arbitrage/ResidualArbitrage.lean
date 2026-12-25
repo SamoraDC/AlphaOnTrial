@@ -9,7 +9,8 @@ public import Mathlib.Probability.Independence.Integration
 The article reads the part of a price that common factors do not explain as a process that is pulled back to a middle, and trades when it
 is 1.25 standard deviations away. The first theorem says what such a trade earns if the model is true. The second says what it
 earns if the residual is a random walk. The third says why the data of the window cannot tell the two apart as well as one would think:
-the residuals of a regression begin and end at zero, and a path that ends where it began always looks as if it were pulled back.
+the residuals of a regression begin and end at zero, and a path that ends where it began always looks as if it were pulled back. The
+fourth says that half of the score is the price at the start of the window.
 -/
 
 @[expose] public section
