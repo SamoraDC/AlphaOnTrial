@@ -5,15 +5,15 @@ public import Common
 /-!
 # Avellaneda and Lee (2010) on futures on coins: a return that was not there, and a bill that grew
 
-A bet on a return holds more, the further the price is from its middle. The first theorem says what such a bet earns, for every single path and
-without any probability: it lives from steps that cancel each other and loses when they add up to a journey. The second gives the size below
-which no path helps: the distance of the first bet or a step between two decisions must be larger than the cost of a round trip. The third is
-about haste, the fourth puts the averages of 2021 to 2026 on the losing side.
+A bet on a return holds a larger position, the further the price is from its middle. The first theorem says what such a bet earns, for every single
+path and without any probability: it gains when the steps cancel each other and loses when they add up to a long move in one direction. The second
+gives the size below which no path helps: the distance at the first bet or a step between two decisions must be larger than the cost of a round trip.
+The third is about faster trading, and the fourth shows that the averages of 2021 to 2026 are on the losing side.
 
-Three limits. In the first two theorems the position is in proportion to the distance; the article opens and closes a position of one size at
-thresholds. Our tables do not hold the squared steps of the residuals, so these two theorems explain what must be true and are not a measurement.
-The measured numbers are averages with an error: that the true gain before costs is zero or less is not shown, and that a faster version gains no
-more than a slow one is an assumption of the third theorem, true of these averages and not a law.
+There are three limits. In the first two theorems the position is in proportion to the distance; the article opens and closes a position of one fixed
+size at thresholds. Our tables do not contain the squared steps of the residuals, so these two theorems explain what must be true and are not a
+measurement. The measured numbers are averages with an error: it is not shown that the true gain before costs is zero or less. The third theorem
+assumes that a faster version gains no more than a slow one; this is true of these averages, but it is not a law.
 -/
 
 @[expose] public section
@@ -22,8 +22,8 @@ open Finset
 
 namespace ResidualArbitrageOutcome
 
-/-- What is left after `T + 1` steps of the price `X` to somebody who holds `hold n` units during the step from `X n` to `X (n + 1)`, when
-every unit traded costs `cost`: he opens the first position, changes it before each later step and closes the last one. -/
+/-- What is left after `T + 1` steps of the price `X` to somebody who holds `hold n` units during the step from `X n` to `X (n + 1)`, when every unit
+traded costs `cost`: they open the first position, change it before each later step and close the last one. -/
 noncomputable def afterCosts (X hold : ℕ → ℝ) (cost : ℝ) (T : ℕ) : ℝ :=
   ∑ n ∈ range (T + 1), hold n * (X (n + 1) - X n)
     - cost * (|hold 0| + ∑ n ∈ range T, |hold (n + 1) - hold n| + |hold T|)
@@ -36,11 +36,12 @@ theorem half_the_squares (X : ℕ → ℝ) (m : ℝ) (T : ℕ) :
   | zero => simp
   | succ n ih => rw [sum_range_succ, sum_range_succ, ih]; ring
 
-/-- **What a bet on a return lives from.** `m` is the middle to which the price is thought to come back, any number, right or wrong. Who holds one
-unit against each unit of distance from it earns half of the squared steps plus the squared distance at the start less the squared distance at
-the end. After costs this pays exactly when the squared steps and the start outweigh the end and the bill. With `m = X 0` the start drops out:
-the squares of the steps against the square of the whole move. Before costs a path that swings pays and a path that travels away loses, whatever
-the score said. Nothing is assumed about the path. What a market can break is the hope that the steps cancel. -/
+/-- **Where the gain of a bet on a return comes from.** `m` is the middle to which the price is expected to come back; it can be any number, right or
+wrong. Whoever holds one unit against each unit of distance from it earns half of this sum: the squared steps plus the squared distance at the start,
+less the squared distance at the end. After costs this pays exactly when the squared steps and the start outweigh the end and the costs. With `m = X
+0` the distance at the start is zero, and the comparison is between the squares of the steps and the square of the whole move. Before costs a path
+that swings pays and a path that moves away for good loses, whatever the score said. Nothing is assumed about the path. What a market can break is the
+hope that the steps cancel. -/
 theorem a_bet_on_a_return_pays_iff (X : ℕ → ℝ) (m cost : ℝ) (T : ℕ) :
     ∑ n ∈ range (T + 1), (m - X n) * (X (n + 1) - X n)
         = (∑ n ∈ range (T + 1), (X (n + 1) - X n) ^ 2 + (X 0 - m) ^ 2 - (X (T + 1) - m) ^ 2) / 2
@@ -53,15 +54,15 @@ theorem a_bet_on_a_return_pays_iff (X : ℕ → ℝ) (m cost : ℝ) (T : ℕ) :
   simp only [afterCosts, half_the_squares, turn, abs_sub_comm m]
   constructor <;> intro h <;> linarith
 
-/-- By how much half the square of a move falls short of the cost of a trade in proportion to it. -/
+/-- By how much half the square of a move falls short of the cost of a trade whose size is in proportion to the move. -/
 noncomputable def shortfall (cost x : ℝ) : ℝ := cost * |x| - x ^ 2 / 2
 
 theorem shortfall_nonneg {cost x : ℝ} (small : |x| ≤ 2 * cost) : 0 ≤ shortfall cost x := by
   rw [shortfall, ← sq_abs]
   nlinarith [abs_nonneg x]
 
-/-- One small step of the price raises the shortfall by its own at the most. `so_far` bounds the shortfall of the distance `v` from the middle and
-of the two points a round trip `2 * cost` beside it. -/
+/-- One small step of the price raises the shortfall by at most the shortfall of the step itself. `so_far` bounds the shortfall of the distance `v`
+from the middle and of the two points that lie a round trip, `2 * cost`, above and below it. -/
 theorem one_more_step {cost v s so_far : ℝ} (small : |s| ≤ 2 * cost) (here : shortfall cost v ≤ so_far)
     (above : shortfall cost (v - 2 * cost) ≤ so_far) (below : shortfall cost (v + 2 * cost) ≤ so_far) (nonneg : 0 ≤ so_far) :
     shortfall cost (v + s) ≤ so_far + shortfall cost s := by
@@ -123,10 +124,10 @@ theorem no_way_round {cost m : ℝ} {X : ℕ → ℝ} (costly : 0 ≤ cost) (sta
     convert this using 2
     ring
 
-/-- **How small is too small.** The cost of a round trip is `2 * cost`. If neither the distance of the first bet nor any step between two
-decisions is larger, a bet on a return in proportion to the distance ends without a profit on every path, for every middle and for
-any number of steps. If the size allowed for all of them is larger, however little, there is a path that pays: out and back. So the limit cannot be improved.
-Deciding more often cuts the same path into smaller steps and comes closer to it. -/
+/-- **How small is too small.** The cost of a round trip is `2 * cost`. If neither the distance at the first bet nor any step between two decisions is
+larger, a bet on a return in proportion to the distance ends without a profit on every path, for every middle and for any number of steps. If the size
+allowed for all of them is larger, even by very little, there is a path that pays: out and back. So the limit cannot be improved. Deciding more often
+cuts the same path into smaller steps and so comes closer to this limit. -/
 theorem small_moves_never_pay {cost d : ℝ} (costly : 0 ≤ cost) :
     (∀ (X : ℕ → ℝ) (m : ℝ) (T : ℕ), |X 0 - m| ≤ d → (∀ n ≤ T, |X (n + 1) - X n| ≤ d) → afterCosts X (fun n => m - X n) cost T ≤ 0)
       ↔ d ≤ 2 * cost := by
@@ -155,8 +156,8 @@ theorem small_moves_never_pay {cost d : ℝ} (costly : 0 ≤ cost) :
 traded, `traded` units a year. -/
 def left (gain price traded : ℝ) : ℝ := gain - price * traded
 
-/-- **Trading `k` times as often.** If a faster version trades at least `k` times as much, at no lower price, and does not gain more in a year,
-it ends the year behind the slow one by at least `k - 1` times what the slow one paid in costs. -/
+/-- **Trading `k` times as much.** If a faster version trades at least `k` times as much, at no lower price, and does not gain more in a year, it ends
+the year behind the slow one by at least `k - 1` times what the slow one paid in costs. -/
 theorem faster_without_more_gain_pays_more {gain price traded fastGain fastPrice fastTraded k : ℝ} (paid : 0 ≤ price) (trades : 0 ≤ traded)
     (faster : 1 ≤ k) (often : k * traded ≤ fastTraded) (dear : price ≤ fastPrice) (no_more : fastGain ≤ gain) :
     left fastGain fastPrice fastTraded ≤ left gain price traded - (k - 1) * (price * traded) := by
@@ -187,8 +188,8 @@ noncomputable def dailyPrice : ℝ := (daily - dailyLeft) / (365 * dailyTraded)
 noncomputable def fastPrice : ℝ := (fast - fastLeft) / (365 * fastTraded)
 
 /-- **Neither speed.** The daily rule paid between 0.073% and 0.074% for each dollar traded. On average neither version gained anything before costs,
-so no lower price of trading would have saved them. Every four hours the rule traded five and a half times as much at about the same price and did not
-gain more; that alone puts it at least 18 percent of the capital a year behind the daily one. -/
+so cheaper trading would not have saved them. Applied every four hours, the rule traded five and a half times as much at about the same price and did
+not gain more; that alone puts it at least 18 percent of the capital a year behind the daily rule. -/
 theorem neither_speed_earned_its_costs :
     0.073 < dailyPrice ∧ dailyPrice < 0.074 ∧ daily < 0 ∧ fast < 0
       ∧ left fast fastPrice (365 * fastTraded) ≤ left daily dailyPrice (365 * dailyTraded) - 18 := by
