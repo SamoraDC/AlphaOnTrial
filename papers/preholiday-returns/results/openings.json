@@ -1,0 +1,77 @@
+[
+ {
+  "design_commit": "7755d5ff4453a280b1b040ab6cc46c66db1464b6",
+  "design_sha256": "a949f96bb5b2b5ca5ecae3c9997d76a5ed2671fe68d51aac193e106a5a9d4494",
+  "engine_commit": "72256b73ceb352afbaa4b56537003af9782f452c",
+  "engine_sha256": "3a1cc9aa8e1fc46a93394661f2170dc2075b1c37d1305a184655d2f87979c1f3",
+  "opened": "2026-12-25",
+  "sealed": {
+   "holiday_excess": {
+    "in_sample": {
+     "n": 160,
+     "estimate": 0.339981,
+     "std_error": 0.0711185,
+     "net": null,
+     "details": {}
+    }
+   },
+   "every_company_alike": {
+    "in_sample": {
+     "n": 160,
+     "estimate": 0.438577,
+     "std_error": 0.0598008,
+     "net": null,
+     "details": {}
+    }
+   },
+   "same_weekday": {
+    "in_sample": {
+     "n": 5020,
+     "estimate": 0.300693,
+     "std_error": 0.0626316,
+     "net": null,
+     "details": {}
+    }
+   },
+   "away_from_turn": {
+    "in_sample": {
+     "n": 93,
+     "estimate": 0.297009,
+     "std_error": 0.0649338,
+     "net": null,
+     "details": {}
+    }
+   },
+   "with_day_after": {
+    "in_sample": {
+     "n": 160,
+     "estimate": 0.386182,
+     "std_error": 0.0968456,
+     "net": null,
+     "details": {}
+    }
+   },
+   "hold_before_holidays": {
+    "in_sample": {
+     "n": 160,
+     "estimate": 0.340062,
+     "std_error": 0.0613313,
+     "net": {
+      "estimate": 0.240062,
+      "std_error": 0.0613313,
+      "t": 3.91419,
+      "n": 160,
+      "freedom": 11.0,
+      "interval": [
+       0.105073,
+       0.375052
+      ],
+      "clear": true
+     },
+     "details": {}
+    }
+   }
+  },
+  "moved": []
+ }
+]
