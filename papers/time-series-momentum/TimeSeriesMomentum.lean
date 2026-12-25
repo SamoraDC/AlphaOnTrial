@@ -41,7 +41,7 @@ namespace Markets
 
 variable {P : Measure Ω} (M : Markets P Asset)
 
-/-- `Ω` of the paper: how the past year of market `i` goes together with the next month of market `j`. -/
+/-- `Ω` of the paper: how the past year of market `i` moves together with the next month of market `j`. -/
 noncomputable def covariance (i j : Asset) : ℝ := ∫ ω, (M.past i ω - 12 * M.mean i) * (M.next j ω - M.mean j) ∂P
 
 /-- Gain of the trend follower, who holds `past i / N` of every market. -/
