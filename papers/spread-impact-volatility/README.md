@@ -29,11 +29,11 @@ markets](https://doi.org/10.1080/14697680701344515), *Quantitative Finance* 8(1)
 
 \* the 95% interval excludes “no effect”.
 
-- Size against the published number: −887% (95% interval −973% to −801%). Another market or period is used, so a difference may come from the market and not from time.
+- Distance from "no effect" (100), as a share of the same distance in the paper: −887% (95% interval −973% to −801%). Another market or period is used, so a difference may come from the market and not from time.
 
 ![Spread against the line on which fast market making earns nothing over time](results/effect.svg)
 
-Data: 1569 public files, addresses and hashes in `results/results.json`. The design was public in commit `00b3cfc` before the later data were opened on 2026-12-25.
+Data: 1,569 public files, addresses and hashes in `results/results.json`. The design was public in commit `00b3cfc` before the later data were opened on 2026-12-25.
 <!-- /results -->
 
 ## The claim
@@ -185,8 +185,8 @@ cannot separate these causes. Within our own years:
 
 1. *Nobody earns if and only if the next price is a fair bet* (`nobody_earns_iff`). Take all rules that deal at the prices of trades and know only the
    past. If the best forecast of the next price is always the last one, none of these rules earns on average. If it is not, some rule earns.
-2. *Then the spread stands on the line at every horizon* (`spread_on_the_line`): spread = 2 Rₙ / (1 − Cₙ) holds for the next trade as well as for the
-   hundredth, also when the spread changes from trade to trade.
+2. *Then the spread stands on the line at every horizon* (`spread_on_the_line`): spread = 2 R<sub>n</sub> / (1 − C<sub>n</sub>) holds for the next trade as well as for the
+   hundredth, also when the spread changes from trade to trade. R<sub>n</sub> and C<sub>n</sub> compare a trade with the *n*-th one after it.
 3. *A fee moves the line up by twice the fee* (`earns_after_fee_iff`). With a constant spread, which is nearly true in most of our contracts, the fast
    market maker earns exactly when the spread is wider than two fees plus 2 R₁ / (1 − C₁), whatever moves the prices.
 
