@@ -74,7 +74,7 @@ def by_kind(studies: List[Study], results: Dict[str, Dict[str, Any]]) -> List[st
 
 def page(studies: List[Study], results: Dict[str, Dict[str, Any]]) -> str:
     """All shelves; within a shelf the shortest holding times come first."""
-    from paperlab.report import number, percent, with_t
+    from paperlab.report import number, with_t
 
     rows: Dict[str, List[tuple]] = {name: [] for name in SHELVES}
     for study in studies:
@@ -84,9 +84,6 @@ def page(studies: List[Study], results: Dict[str, Dict[str, Any]]) -> str:
         note, main = study.design.get("summary", {}), study.effects[study.main]
         windows = found["effects"][study.main]["windows"]
         traded = found["effects"][study.traded]["windows"].get("after_sample") or {}
-        kept = found["effects"][study.main].get("decay", {}).get("kept")
-        fade = (found["effects"].get("fade", {}).get("windows", {}).get("after_sample") or {}).get("estimate")
-        fades = note.get("fades") or (f"{percent(kept)} left" if kept is not None else f"{number(fade)}% a year" if fade is not None else "")
         after_costs = with_t(traded.get("net"))
         if after_costs and study.traded != study.main:  # another version, often with another unit
             after_costs += f" ({study.effects[study.traded]['unit']})"
@@ -94,7 +91,7 @@ def page(studies: List[Study], results: Dict[str, Dict[str, Any]]) -> str:
         rows[shelf(found["verdict"])].append((_length(horizon), study.slug, "| " + " | ".join([
             f"[{study.design['paper'].get('short', study.slug)}](../papers/{study.slug}/README.md)", note.get("kind", ""), horizon,
             f"{number(main.get('published'))} ({main['unit']})", with_t(windows.get("after_sample")),
-            after_costs, fades, note.get("who_pays", ""), note.get("why", "")]) + " |"))
+            after_costs, _fades(study, found), note.get("who_pays", ""), note.get("why", "")]) + " |"))
     count = sum(len(own) for own in rows.values())
     parts = [f"**{count} strategies and laws**: " + ", ".join(f"{SHELVES[name][0].lower()} {len(own)}" for name, own in rows.items() if own) + ".", ""]
     joint = together(studies, results)
@@ -123,6 +120,20 @@ def theorems(studies: List[Study]) -> str:
             elif study.sealed:
                 parts += [f"**{title}**: the later data are still sealed.", ""]
     return "\n".join([f"**{count} theorems** about {sum('proof' in s.design for s in studies)} papers.", "", *parts]).rstrip()
+
+
+def _fades(study: Study, found: Dict[str, Any]) -> str:
+    """What is left of an effect: the words of the study, the effect that these words name, or the share that the program measured."""
+    from paperlab.report import number, percent
+
+    said, effects = study.design.get("summary", {}).get("fades", ""), found["effects"]
+    if said and said not in effects:
+        return said
+    kept, named = effects[study.main].get("decay", {}).get("kept"), said or "fade"
+    if kept is not None and not said:
+        return f"{percent(kept)} left"
+    fade = (effects.get(named, {}).get("windows", {}).get("after_sample") or {}).get("estimate")
+    return "" if fade is None else f"{number(fade)} {study.effects[named]['unit']}"
 
 
 def _length(horizon: str) -> float:
