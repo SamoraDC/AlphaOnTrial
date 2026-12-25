@@ -31,12 +31,12 @@ Trade-Off](https://doi.org/10.48550/arXiv.2502.18625), working paper, February 2
 \* the 95% interval excludes “no effect”.
 
 - Left after the sample: **101%** of the effect in the sample (95% interval 95% to 107%). The drop is −0.023 (t = −0.48, p = 0.68).
-- Half-life, if it decayed exponentially from the end of the sample: none, the estimate did not fall (95% interval 20.1 to never).
+- Half-life, if it decayed exponentially from the end of the sample: none, the estimate did not fall (95% interval: 20.1 years or longer, or no fall at all).
 - What these data can show: an unchanged effect would come out above zero with probability 100%; the smallest effect that would be found with a probability of 80% is 0.15. If half of the effect were lost, this would show as a drop with probability 100%, and as *decayed* less often, since the effect must then also stay above zero.
 
 ![Loss of the imbalance taker after the paper's fees over time](results/effect.svg)
 
-Data: 1552 public files, addresses and hashes in `results/results.json`. The design was public in commit `6cc00ca` before the later data were opened on 2026-12-25.
+Data: 1,552 public files, addresses and hashes in `results/results.json`. The design was public in commit `6cc00ca` before the later data were opened on 2026-12-25.
 <!-- /results -->
 
 ## The claim
@@ -173,7 +173,7 @@ but loses less on Bybit than in early 2023, perhaps because prices move less (*a
 **The mechanism.** [`ImbalanceMakerTaker.lean`](ImbalanceMakerTaker.lean) needs two facts about the next price change (section 6): the price passes an
 order only after filling it, and it leaves the order behind when it moves in the order's favour.
 1. `who_gets_the_moves`: an order that was sent brings the half-spread (half of the gap between best bid and best ask) plus the rebate, times the
-   chance of a fill, minus all bad moves. The good moves go to the taker, who pays for them.
+   chance of a fill, minus all bad moves. The good moves go to the taker, who pays half of the spread and the fee.
 2. `fills_are_bad_news`: if the price can move against the order at all, the average move is a loss when the order is filled, and it is no loss when
    the order is not filled.
 3. `both_lose_iff`: maker and taker both lose exactly when the average move after the trade lies between the half-spread plus the rebate and the
@@ -184,13 +184,13 @@ recover after a fill.
 
 **What went wrong.** [`ImbalanceMakerTakerOutcome.lean`](ImbalanceMakerTakerOutcome.lean) does not need these two facts: anything may decide who is
 filled. The maker earns exactly when the rebate exceeds the average loss after a fill (`fills_decide`); what the missed orders were worth never
-reaches the maker. Take our measured averages. A test in which a coin decides about the fills shows a gain, but the orders that the market fills lose,
-and only a rebate above 0.87 would have helped (`the_choice_of_fills_ate_the_rebate`). *For a trader: a backtest (a simulation on past data) that
-fills orders blindly can get the sign wrong, and a signal must improve the fills, not the misses.* The next theorem compares two places in the queue.
-If a price that moved against two orders has filled both, a place further in front is worth exactly the fills that only it gets, and none of these is
-bad (`worth_of_a_place`; this needs the first fact again, so it holds at the next price change and only roughly later). At the measured moves both
-sides lose at all three fee levels above. The first in the queue gains per fill with the paper's rebate and loses without it
-(`who_loses_at_which_fees`).
+reaches the maker. Take our measured averages. With the paper's rebate, a test in which a coin decides about the fills shows a gain, but the orders
+that the market fills lose, and only a rebate above 0.87 basis points would have helped (`the_choice_of_fills_ate_the_rebate`). *For a trader: a
+backtest (a simulation on past data) that fills orders blindly can get the sign wrong, and a signal must improve the fills, not the misses.* The next
+theorem compares two places in the queue. If a price that moved against two orders has filled both, a place further in front is worth exactly the
+fills that only it gets, and none of these is bad (`worth_of_a_place`; this needs the first fact again, so it holds at the next price change and only
+roughly later). At the measured moves both sides lose at all three fee levels above. The first in the queue gains per fill with the paper's rebate and
+loses without it (`who_loses_at_which_fees`).
 
 The data do not show that our middle place is a real one or that a position can be closed at the mid-price.
 
