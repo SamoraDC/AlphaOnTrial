@@ -49,7 +49,8 @@ market is like that. At the end are the questions that the data still leave open
 - **A weak forecast is worth something to somebody who would trade anyway.** For a client who has to send a market order within a minute, the two best
   queues of the [order book](../papers/execution-timing/README.md) choose a moment that saves 0.31 basis points on 10,000 dollars, after the book and the
   fees (t = 11.5). The same signal takes 1.40 away from a client who waits with a limit order first, and costs 21.0 a round trip if nobody has to
-  trade. The saving loses 17.7% of its average size a year.
+  trade. A [final test](reserve/README.md) on 96 days that no study had read confirms the saving (0.30), but an order of 400,000 dollars keeps only
+  0.12 in Bitcoin.
   *In Lean:* for any price, any rule and any alternative, acting on a forecast pays exactly when the foreseen move exceeds what its user gives up, and
   for this client that is only a thinner book ([`the_hurdle_decides`](../papers/execution-timing/ExecutionTimingOutcome.lean)).
 - **A small gain can stay for a century, and costs kill its fast version first.** Buying the [strongest
@@ -153,8 +154,8 @@ market is like that. At the end are the questions that the data still leave open
   may be chance (t = 1.44), and public data do not show places. Only orders of one's own can decide it.
 - **Momentum among coins.** The best single rule of [32](../papers/trading-strategies-151/README.md) does not stand out once all are counted; it
   needs a test of its own on other data.
-- **The moment of an order, on days that nobody has looked at.** The [saving](../papers/execution-timing/README.md) is small, falls from year to year and was
-  measured for one size of order. It is the first candidate for the days that are kept in reserve.
+- **How long the moment of an order keeps its value.** The [saving](../papers/execution-timing/README.md) fell by 17.7% of its average a year on the studied days and by 12.0% on
+  the reserved ones, where the fall may be chance.
 - **Losers held only in January.** The [rebound](../papers/long-term-reversal/README.md) is clear, its cost in the smallest companies is not known.
 
 ## The shelves
