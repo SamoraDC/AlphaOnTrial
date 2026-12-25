@@ -118,7 +118,7 @@ tradable = true
 module = "PerpetualArbitrage"
 theorems = ["PerpetualArbitrage.Terms.pays_when_prices_meet", "PerpetualArbitrage.Terms.random_maturity_arbitrage", "PerpetualArbitrage.Terms.can_ruin_before_it_pays"]
 says = [
-  "A perpetual sold beyond the cost of a round trip and bought back when it is no longer too dear has earned more than its cost on every path of the prices.",
+  "A perpetual sold beyond the cost of a round trip and bought back when it is no longer too expensive has earned more than its cost on every path of the prices.",
   "If the price and the gap stay within bounds, there is a last day, known at the start, by which every path has offered a moment to close with a profit, even if the prices never meet.",
   "For every sum of money there is a path on which the trade first loses more than that sum and pays only afterwards.",
 ]
@@ -127,15 +127,15 @@ says = [
 module = "PerpetualArbitrageOutcome"
 theorems = ["PerpetualArbitrageOutcome.smaller_gaps_are_higher_fees", "PerpetualArbitrageOutcome.something_left_iff", "PerpetualArbitrageOutcome.noise_alone", "PerpetualArbitrageOutcome.the_occasions_went"]
 says = [
-  "If every gain shrinks to the share k and fees stay, the best possible plan earns k times what it would have earned at fees 1/k times as high: at most the share k is left after costs, exactly k without them.",
-  "Somebody can still earn something exactly when at least one round trip, shrunk to the share k, brings more than it costs; and while gaps shrink such occasions only disappear.",
+  "If every gain shrinks to the share k and fees stay the same, the best possible plan earns k times what it would have earned at fees 1/k times as high: at most the share k is left after costs, exactly k without them.",
+  "Somebody can still earn something exactly when at least one round trip, shrunk to the share k, brings more than it costs; and while gaps shrink, such opportunities can only disappear.",
   "Whatever the fees, there is a market in which a backtest without costs earns any sum you name and nobody can earn anything after them.",
   "The rule opened less than a seventeenth as often as in the sample, while an opening held for a week still brought over three quarters as much; in 2026 Bitcoin showed over 40% a year without costs and not one trade after them.",
 ]
 
 [summary]
-note = "The gap between perpetuals and coins fell by more than half and hardly passes the cost of a trade any more: five coins at maker fees earned 27.4% a year in the sample and 1.90% since, and 30 contracts at market prices nothing that can be shown."
+note = "The gap between perpetuals and coins fell by more than half and now seldom exceeds the cost of a trade: five coins at maker fees earned 27.4% a year in the sample and 1.90% since, and for 30 contracts at market prices a profit is not shown."
 who_pays = "Buyers of perpetuals who paid dearly for borrowed money in the boom of 2020 and 2021; today they seldom pay more than the trade costs."
 kind = "arbitrage"
 horizon = "hours to weeks"
-why = "Fees stayed while gaps shrank, so the occasions went: most of the income was gone by May 2021, before the paper appeared, and what came back in 2024 did not last."
+why = "Fees stayed the same while gaps shrank, so the opportunities disappeared: most of the income was gone by May 2021, before the paper appeared, and what came back in 2024 did not last."
