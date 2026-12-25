@@ -1,7 +1,6 @@
 # Secrets
 .env
 .env.*
-!.env.example
 
 # Python
 __pycache__/
@@ -20,6 +19,4 @@ __pycache__/
 # Local state of tools
 .claude/settings.local.json
 .claude/worktrees/
-.claude-flow/
-.swarm/
 .DS_Store
