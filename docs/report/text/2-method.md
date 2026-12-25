@@ -30,9 +30,9 @@ days of the project, were opened again after a correction or had been seen in pa
 One set of 96 days of order books was kept apart for a [final test](../../library/reserve/README.md). It was used once, for the only strategy that had earned something after costs. The
 second reader of this test found that a study with a calendar of its own had read prices of seven of these days. Without them the result is the same.
 
-The Git history documents the order of designs and openings. It was written again once, on 25 December 2026, so that each commit of this project changes one file and names the owner of the repository as
-its author. Order, dates and contents are those of the original commits, except that an old access key was removed and that commits named in files were translated into the new ones. The chapters name
-commits of the new history. Anybody can set a date in Git, so the history is a record and not an independent proof.
+The Git history documents the order of designs and openings. It was written again on 25 December 2026, so that each commit of this project changes one file and names the owner of the repository as
+its author. Order, dates and contents are those of the original commits, except that an old access key and a folder of books and articles were taken out, and that commits named in files were translated
+into the new ones. The chapters name commits of the new history. Anybody can set a date in Git, so the history is a record and not an independent proof.
 
 ## What counts as evidence
 
