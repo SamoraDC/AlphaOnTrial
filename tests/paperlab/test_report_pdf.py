@@ -19,7 +19,7 @@ WRITTEN = "\n".join(file.read_text(encoding="utf-8") for file in TEXTS)
 @pytest.fixture(scope="module")
 def page(tmp_path_factory) -> str:
     build.BUILD = tmp_path_factory.mktemp("report")  # the figures go there
-    return build.document({})
+    return build.document({}, {})
 
 
 def test_every_reference_is_filled_and_every_study_has_a_chapter(page):
@@ -50,9 +50,21 @@ def test_every_theorem_stands_in_its_chapter(page):
         for part in study.proofs:
             for name, said in zip(part["theorems"], part["says"]):
                 assert f'<span class="n">{name.split(".")[-1]}</span>' in page
-                assert build.html.escape(said) in page
+                assert build.words(said) in page
 
 
 def test_a_statement_ends_where_its_proof_begins():
     for text, last in (("theorem a (x : ℝ := 0) : let y := x; y = x := by simp", "y = x "), ("theorem b :\n    let y := 1\n    y = 1 := by rfl", "y = 1 ")):
         assert text[: build.end_of_statement(text)].endswith(last)
+
+
+def test_the_groups_together_are_all_studies():
+    rows = [re.findall(r"<td>(.*?)</td>", row) for row in re.findall(r"<tr>(<td>.*?)</tr>", build.groups())]
+    total = [sum(int(re.match(r"\d+", row[k])[0]) for row in rows if row[k] != "–") for k in range(1, 8)]
+    known = build.counts()
+    assert total[0] == len(build.STUDIES) and total[1] == int(known["repeated:reproduced"]) and total[2] == int(known["later_clear"])
+    assert total[4:] == [int(known[f"costs:{word}"]) for word in ("yes", "no", "not shown")]
+
+
+def test_the_colon_before_a_claim_stays_with_the_word_before_it():
+    assert "ℝ)\u00a0:" in build.code("theorem a (x : ℝ) :\n    x = x")
