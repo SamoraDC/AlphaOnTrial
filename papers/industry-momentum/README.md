@@ -4,12 +4,12 @@ Moskowitz and Grinblatt (1999), [Do Industries Explain Momentum?](https://doi.or
 found no legal open copy, only [a summary by AQR](https://www.aqr.com/Insights/Research/Journal-Article/Do-Industries-Explain-Momentum), and no code
 of the authors. We use portfolios of Chen and Zimmermann, who publish [their own version](https://github.com/OpenSourceAP/CrossSection) of the signal.
 
-> **Resumo.** O artigo compra as três indústrias que mais subiram em seis meses, vende as três que mais caíram e ganha 0,43% ao mês; daí conclui que o
-> momentum das ações é, em grande parte, momentum das suas indústrias. Com dados públicos achamos 0,30% ao mês no período do artigo, um ganho que não
-> se distingue do acaso: não reproduzido. O ganho é quase o mesmo nos três períodos desde 1927 e foi de 0,37% depois da amostra (1995–2026); com
-> custos sobram 0,17%, lucro não demonstrado. A versão rápida, que troca quase tudo a cada mês, caiu de 1,09% para 0,37% e perde 0,73% ao mês depois
-> dos custos. Quem paga talvez seja quem demora a reagir às notícias de um setor, mas é hipótese: os nossos números não mostram nenhum perdedor com
-> clareza.
+> **Summary.** The paper buys the three industries that rose most in six months, sells the three that fell most, and gains 0.43% a month; it
+> concludes that the momentum of stocks is largely momentum of their industries. With public data we find 0.30% a month in the period of the paper,
+> a gain that cannot be told from chance: not reproduced. The gain is almost the same in all three periods since 1927 and was 0.37% after the sample
+> (1995–2026); 0.17% is left after costs, a profit not shown. The fast version, which changes almost everything each month, fell from 1.09% to 0.37%
+> and loses 0.73% a month after costs. The payers may be people who react slowly to the news of an industry, but this is a hypothesis: our numbers
+> show no clear loser.
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
@@ -72,7 +72,7 @@ August 1995 (t = 2.3). Each average may be off by 0.3 to 0.4 points either way, 
 not say that the gain died. It says that the 0.30% of the sample could be luck.
 
 The later months alone are just above zero (interval 0.036% to 0.69%), but that hangs on how the error is computed: with another common formula the
-[old project](../../legacy/data/research/results/papers.json) found t = 1.8 for the same gain. A gain this small drowns in the monthly swings: a true
+[old project](https://github.com/SamoraDC/RustAlgorithmTrading/blob/42706b2/legacy/data/research/results/papers.json) found t = 1.8 for the same gain. A gain this small drowns in the monthly swings: a true
 0.30% would have shown in these 31 years with a probability of only 44%, the loss of half of it with 15%. Publication left no visible mark (0.58%
 before it, 0.33% since, neither clear).
 
@@ -178,7 +178,7 @@ proves the same for a split by regression, which is what we measured. By size th
 - **The split was changed by the second reader** before the opening but after seeing the sample, from the public sort by size to six months of holding
   without a gap, as in the paper.
 - **Later data were known.** The old project tested the main effect with the same cost on 2026-12-23
-  ([protocol](../../legacy/config/research/protocol.toml)). The rest was chosen after that. [Publication decay](../publication-decay/README.md) had
+  ([protocol](https://github.com/SamoraDC/RustAlgorithmTrading/blob/42706b2/legacy/config/research/protocol.toml)). The rest was chosen after that. [Publication decay](../publication-decay/README.md) had
   opened both public sorts, [Momentum](../momentum/README.md) similar portfolios. Novy-Marx and Velikov report the one-month rule until 2013: 0.93%
   before and −0.29% after costs.
 - **Neighbours.** [Short-term reversal](../short-term-reversal/README.md): after one month single stocks turned back, while industries went on.
