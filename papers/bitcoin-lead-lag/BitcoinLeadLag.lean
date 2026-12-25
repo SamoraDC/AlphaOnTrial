@@ -26,8 +26,8 @@ namespace BitcoinLeadLag
 
 section Band
 
-/-- The slow price after a move of the leader: arbitrageurs trade only while the difference is more than `band`, what a trade costs
-(taker fee and half of the spread), and they stop at the edge of the band. -/
+/-- The slow price after a move of the leader: arbitrageurs trade only while the difference is more than `band`, the cost of a trade (taker fee and
+half of the spread), and they stop at the edge of the band. -/
 def follow (band leader slow : ℝ) : ℝ := max (leader - band) (min (leader + band) slow)
 
 /-- The path of the slow price that starts at `start` and follows the path `leader`. -/
@@ -169,8 +169,8 @@ variable {Ω : Type*} {known all : MeasurableSpace Ω} {P : Measure[all] Ω} [Is
 /-- The largest R² that a forecast of `r` can have with what is `known`: the part of the mean square that the best forecast explains. -/
 noncomputable def bestR2 (known : MeasurableSpace Ω) (P : Measure[all] Ω) (r : Ω → ℝ) : ℝ := (∫ ω, (P[r|known]) ω ^ 2 ∂P) / ∫ ω, r ω ^ 2 ∂P
 
-/-- Expected gain of a trader who takes the position `side`, chosen from what is `known`, for the return `r` until he leaves. If he buys
-or sells one unit in a share `q` of all moments, the square of the gain is at most `q` times the R² times the mean square of the return. -/
+/-- Expected gain of a trader who takes the position `side`, chosen from what is `known`, and earns the return `r` until they close it. If they buy or
+sell one unit in a share `q` of all moments, the square of the gain is at most `q` times the R² times the mean square of the return. -/
 theorem gain_is_bounded (less : known ≤ all) {r side : Ω → ℝ} (r_square : MemLp r 2 P) (moves : 0 < ∫ ω, r ω ^ 2 ∂P)
     (informed : StronglyMeasurable[known] side) (unit : ∀ ω, |side ω| ≤ 1) :
     (∫ ω, side ω * r ω ∂P) ^ 2 ≤ (∫ ω, side ω ^ 2 ∂P) * (bestR2 known P r * ∫ ω, r ω ^ 2 ∂P) := by
@@ -208,9 +208,9 @@ theorem gain_is_bounded (less : known ≤ all) {r side : Ω → ℝ} (r_square :
   unfold discrim at this
   linarith
 
-/-- **When trades on a forecast can pay.** A round trip costs `book + 2 * fee`. If trades in a share `q` of all moments earn more than they
-cost, the R² must be larger than `q` times the square of the cost over the usual size of the return. A smaller one cannot pay, whatever
-the rule that turns the forecast into trades. -/
+/-- **When trades on a forecast can pay.** A round trip costs `book + 2 * fee`. If trades in a share `q` of all moments earn more than they cost, the
+R² must be larger than `q` times the square of the ratio of the cost to the usual size of the return. A smaller one cannot pay, whatever the rule that
+turns the forecast into trades. -/
 theorem pays_only_if (less : known ≤ all) {r side : Ω → ℝ} (r_square : MemLp r 2 P) (moves : 0 < ∫ ω, r ω ^ 2 ∂P)
     (informed : StronglyMeasurable[known] side) (unit : ∀ ω, |side ω| ≤ 1) (trades : 0 < ∫ ω, side ω ^ 2 ∂P) {book fee : ℝ}
     (cost : 0 < book + 2 * fee) (pays : (book + 2 * fee) * ∫ ω, side ω ^ 2 ∂P < ∫ ω, side ω * r ω ∂P) :
@@ -227,8 +227,8 @@ theorem pays_only_if (less : known ≤ all) {r side : Ω → ℝ} (r_square : Me
       _ ≤ _ := bound
   exact lt_of_mul_lt_mul_left this trades.le
 
-/-- The same condition for averages that were measured: with `caught` the average move that a round trip caught, it earns money
-exactly when that is more than the book and two fees take. -/
+/-- The same condition for measured averages. `caught` is the average move that a round trip caught. The round trip earns money exactly when this is
+more than the book and two fees take. -/
 theorem round_trip_pays_iff (caught book fee : ℝ) : 0 < caught - book - 2 * fee ↔ fee < (caught - book) / 2 := by
   constructor <;> intro h <;> linarith
 
