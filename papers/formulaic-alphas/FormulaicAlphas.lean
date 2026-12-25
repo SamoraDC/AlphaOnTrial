@@ -5,10 +5,10 @@ public import Common
 /-!
 # Kakushadze (2016): why many weak formulas are worth more together, and what limits them
 
-The article gives no argument for a single formula. Its argument is about their number: none of them is traded alone, all are
-mixed into one portfolio, which spreads the risk and saves trades, because what one formula buys another one sells. The low average
-correlation, 15.9%, is therefore its main number. These theorems say what follows from it: how much the mix gains, that
-the correlation and not the number of formulas sets the ceiling, and what the netting of trades is worth.
+The article gives no argument for a single formula. Its argument is about their number: none of them is traded alone, and all are mixed into one
+portfolio. This spreads the risk and saves trades, because one formula often buys what another one sells. The low average correlation, 15.9%, is
+therefore its main number. These theorems say what follows from it: how much the mix gains, that the correlation and not the number of formulas sets
+the ceiling, and what the netting of trades is worth.
 -/
 
 @[expose] public section
@@ -43,8 +43,8 @@ theorem variance_of_mix (some_formulas : 0 < n) {x : Fin n → Ω → ℝ} {σ �
 /-- What the mix does to a Sharpe ratio (average over standard deviation) when every formula has the ratio `s`. -/
 noncomputable def mixedSharpe (s ρ : ℝ) (n : ℕ) : ℝ := s * √(n / (1 + (n - 1) * ρ))
 
-/-- **The gain of mixing.** Formulas with the average `m`, the standard deviation `σ` and the correlation `ρ` have together the Sharpe
-ratio of one of them times the root of `n / (1 + (n - 1) ρ)`. -/
+/-- **The gain of mixing.** Formulas with the average `m`, the standard deviation `σ` and the correlation `ρ` have, together, the Sharpe ratio of one
+of them times the square root of `n / (1 + (n - 1) ρ)`. -/
 theorem sharpe_of_mix (some_formulas : 0 < n) {x : Fin n → Ω → ℝ} {m σ ρ : ℝ} (risky : 0 < σ) (not_opposed : 0 ≤ ρ)
     (square : ∀ i, MemLp (x i) 2 P) (gain : ∀ i, ∫ ω, x i ω ∂P = m) (same : ∀ i, Var[x i; P] = σ ^ 2)
     (related : ∀ i j, i ≠ j → cov[x i, x j; P] = ρ * σ ^ 2) :
@@ -62,7 +62,8 @@ theorem sharpe_of_mix (some_formulas : 0 < n) {x : Fin n → Ω → ℝ} {m σ �
   have := Real.sqrt_pos.2 count
   field_simp
 
-/-- **The ceiling.** However many formulas are added, the mix never passes the ratio of one divided by the root of the correlation. -/
+/-- **The ceiling.** However many formulas are added, the mix never exceeds the Sharpe ratio of one formula divided by the square root of the
+correlation. -/
 theorem correlation_sets_the_ceiling {s ρ : ℝ} (good : 0 ≤ s) (positive : 0 < ρ) (at_most_one : ρ ≤ 1) (some_formulas : 0 < n) :
     mixedSharpe s ρ n ≤ s / √ρ := by
   have one : (1 : ℝ) ≤ n := by exact_mod_cast some_formulas
@@ -72,7 +73,7 @@ theorem correlation_sets_the_ceiling {s ρ : ℝ} (good : 0 ≤ s) (positive : 0
   calc mixedSharpe s ρ n ≤ s * √(1 / ρ) := mul_le_mul_of_nonneg_left this good
     _ = s / √ρ := by rw [Real.sqrt_div zero_le_one, Real.sqrt_one, mul_one_div]
 
-/-- With the averages that the article prints (a ratio of 2.265 and a correlation of 0.1586) its 101 formulas would come to 5.5 together,
+/-- With the averages that the article prints (a ratio of 2.265 and a correlation of 0.1586) its 101 formulas would together have a ratio above 5.5,
 if all were alike. A million of them would not reach 5.7. -/
 theorem what_the_article_implies : 5.5 < mixedSharpe 2.265 0.1586 101 ∧ mixedSharpe 2.265 0.1586 1000000 < 5.7 := by
   constructor
@@ -107,9 +108,9 @@ theorem the_mix_trades_less (change : Fin n → Contract → ℝ) :
 theorem pays_iff {gain cost trades : ℝ} (trading : 0 < trades) : 0 < gain - cost * trades ↔ cost < gain / trades := by
   rw [lt_div_iff₀ trading, sub_pos]
 
-/-- **Netting pays, also with the whole capital at work.** Netted positions add up to less than the capital, so a trader scales the mix up by
-some factor `k`; then it may well trade more than one formula does. But the scale multiplies what it earns as much as what it trades. So
-the mix pays after costs whenever its formulas pay on average. `gain i` is what formula `i` earns before costs. -/
+/-- **Netting pays, also with the whole capital at work.** Netted positions add up to less than the capital, so a trader scales the mix up by some
+factor `k`; then the mix may trade more than a single formula does. But the scale multiplies what it earns as much as what it trades. So the mix pays
+after costs whenever its formulas pay on average. `gain i` is what formula `i` earns before costs. -/
 theorem the_mix_pays_first {cost k : ℝ} (costly : 0 ≤ cost) (scaled_up : 0 < k) (gain : Fin n → ℝ) (change : Fin n → Contract → ℝ)
     (average_pays : 0 < (∑ i, gain i) / n - cost * ((∑ i, traded (change i)) / n)) :
     0 < k * ((∑ i, gain i) / n) - cost * traded (fun c => k * ((∑ i, change i c) / n)) := by
