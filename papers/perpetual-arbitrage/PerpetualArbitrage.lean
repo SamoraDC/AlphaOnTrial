@@ -37,7 +37,7 @@ namespace Terms
 
 variable (C : Terms) (F S : ℕ → ℝ)
 
-/-- Coins that one perpetual is worth: the constant `λ` of equation (4). -/
+/-- The number of coins that one perpetual is worth: the constant `λ` of equation (4). -/
 noncomputable def fair : ℝ := (1 - C.x)⁻¹
 
 /-- How much too dear the perpetual is, in dollars. -/
@@ -82,8 +82,8 @@ theorem carry_nonneg {t : ℕ} (pos : 0 < F t) (wide : 0 ≤ C.gap F S t) : 0 �
   rw [carry_eq]
   exact add_nonneg (mul_nonneg (by linarith) pos.le) (mul_nonneg C.r_nonneg wide)
 
-/-- **When the prices meet, the trade has earned the whole first gap or more**, on every path, whatever the time it took and however the
-coin moved. So the rule of the paper, which opens beyond the cost of a round trip and closes at the fair price, never loses a trade. -/
+/-- **When the prices meet, the trade has earned the whole first gap or more**, on every path, however long it took and however the coin moved. So
+the rule of the paper, which opens beyond the cost of a round trip and closes at the fair price, never loses a trade. -/
 theorem pays_when_prices_meet {cost : ℝ} {T : ℕ} (pos : ∀ t, 0 < F t) (opened : cost < C.gap F S 0)
     (waited : ∀ t < T, 0 < C.gap F S t) (met : C.gap F S T ≤ 0) : 0 < C.payoff F S T - cost := by
   have : 0 ≤ ∑ t ∈ range T, C.carry F S t := sum_nonneg fun t h => C.carry_nonneg F S (pos t) (waited t (mem_range.mp h)).le
@@ -140,8 +140,8 @@ theorem random_maturity_arbitrage {cost ε low high widest : ℝ} (hε : 0 < ε)
     rw [payoff_eq]
     linarith [narrow N]
 
-/-- **The same trade can ruin before it pays.** For every sum of money that a trader can lose there is a path on which he has lost more
-after one step, although the prices meet at the next step and the trade would have paid. -/
+/-- **The same trade can ruin before it pays.** For every sum of money that a trader can lose there is a path on which they have lost more after
+one step, although the prices meet at the next step and the trade would have paid. -/
 theorem can_ruin_before_it_pays (cost money : ℝ) :
     ∃ F S : ℕ → ℝ, (∀ t, 0 < F t ∧ 0 < S t) ∧ cost < C.gap F S 0 ∧ C.payoff F S 1 < -money ∧
       C.gap F S 2 = 0 ∧ 0 < C.payoff F S 2 - cost := by
