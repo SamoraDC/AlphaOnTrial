@@ -3,10 +3,12 @@
 Chen, Chen, Hsin and Lee (2014), [Does revenue momentum drive or ride earnings or price momentum?](https://doi.org/10.1016/j.jbankfin.2013.09.021), *Journal of Banking & Finance* 38, 166–185.
 We read the journal version ([open copy](https://ir.lib.nycu.edu.tw/handle/11536/23670) of a university of one of the authors). We found no code by the authors.
 
-> **Resumo.** O artigo junta três sinais, vendas acima do esperado, lucro acima do esperado e alta nos últimos seis meses, e diz que nenhum torna o outro dispensável. Reproduzimos a média das três
-> estratégias (0,58% ao mês; 0,59% no artigo), mas não o cruzamento dos três sinais, que exige dados pagos. De 2010 a 2025 a média ainda rendeu 0,52% ao mês antes de custos, embora o sinal de lucro
-> tenha perdido cerca de dois terços; só com ações acima de 5 dólares, como no artigo, restou cerca de metade. Lucro para quem opera não foi demonstrado: com peso pelo tamanho das empresas sobra 0,17% ao
-> mês, e com custos históricos, talvez altos para hoje, o resultado é −0,35%. Quem paga talvez seja o investidor individual que vende na notícia boa e compra na ruim: é uma hipótese, tirada de outros estudos.
+> **Summary.** The paper combines three signals, sales above expectations, earnings above expectations and a rise over the last six months, and says
+> that none of them makes another one unnecessary. We reproduced the average of the three strategies (0.58% a month; 0.59% in the paper), but not
+> the crossing of the three signals, which needs data that are sold. From 2010 to 2025 the average still earned 0.52% a month before costs, although
+> the earnings signal lost about two thirds; with shares above 5 dollars only, as in the paper, about half was left. A profit for a trader is not
+> shown: weighted by company size 0.17% a month is left, and with historical costs, perhaps too high for today, the result is −0.35%. The payer may
+> be the private investor who sells on good news and buys on bad news: a hypothesis taken from other studies.
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
