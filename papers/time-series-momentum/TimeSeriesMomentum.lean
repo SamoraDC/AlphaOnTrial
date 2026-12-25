@@ -26,7 +26,8 @@ noncomputable def dispersion (x : Asset → ℝ) : ℝ := average fun i => (x i 
 
 /-- Returns above bills, before and after the day on which a position is taken. Nothing is assumed about
 how they are related; only their variances and expected values exist. The expected return of a market is the
-same in every month, so that of the past twelve months together is twelve times as large, as in the paper. -/
+same in every month, so that of the past twelve months together is twelve times as large, as in the paper. If expected
+returns move around such an average, the movement counts as covariance; real markets may also change the average. -/
 structure Markets (P : Measure Ω) (Asset : Type*) [Fintype Asset] where
   mean : Asset → ℝ
   past : Asset → Ω → ℝ
@@ -105,8 +106,8 @@ theorem average_market_earns :
   simp only [average, ← mul_sum, ← sum_mul]
   ring
 
-/-- **Equation (6).** Relative momentum earns the same average covariance, less what markets tell about
-each other and themselves together, plus twelve times the variance of expected returns across markets. -/
+/-- **Equation (6).** Relative momentum earns the same average covariance, less the trend in the average
+of all markets (every past with every future, its own included), plus twelve times the variance of expected returns across markets. -/
 theorem relative_momentum_earns [Nonempty Asset] :
     ∫ ω, M.relativeGain ω ∂P = (average fun i => M.covariance i i)
       - (∑ i, ∑ j, M.covariance i j) / (Fintype.card Asset : ℝ) ^ 2 + 12 * dispersion M.mean := by
