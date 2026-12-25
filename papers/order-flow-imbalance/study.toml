@@ -102,23 +102,20 @@ null = 0.56
 module = "OrderFlowImbalance"
 theorems = ["OrderFlowImbalance.bid_change", "OrderFlowImbalance.price_change", "OrderFlowImbalance.regression_finds_the_depth"]
 says = [
-  "In the stylised book the best bid moves by the net number of shares added at the bid, divided by the depth and rounded up.",
-  "There the mid-price changes by the order flow imbalance over twice the depth, with an error below one tick.",
-  "A regression on data from such a book finds a slope close to one over twice the depth, and the more the price moves the better it fits.",
+  "In the stylised book, if the queue at the best bid is full at the start, the bid moves by the net number of shares added there, divided by the depth and rounded up, whether orders take one level or sweep several.",
+  "There the mid-price changes by the order flow imbalance, plus the shares that sweeps took behind the first queue, over twice the depth, with an error below one tick.",
+  "The fewer shares sweeps take behind the first queue and the more the price moves, the better a regression on data from such a book must at least fit, with a slope near one over twice the depth.",
 ]
 
 [proof.outcome]
 module = "OrderFlowImbalanceOutcome"
-theorems = ["OrderFlowImbalanceOutcome.the_law_forecasts_only_what_repeats", "OrderFlowImbalanceOutcome.an_exact_law_can_forecast_nothing",
-            "OrderFlowImbalanceOutcome.following_pays_iff", "OrderFlowImbalanceOutcome.following_does_not_pay",
-            "OrderFlowImbalanceOutcome.resting_pays_iff", "OrderFlowImbalanceOutcome.resting_needs_a_rebate"]
+theorems = ["OrderFlowImbalanceOutcome.forecast_is_law_times_repetition", "OrderFlowImbalanceOutcome.an_exact_law_can_forecast_nothing",
+            "OrderFlowImbalanceOutcome.following_does_not_pay", "OrderFlowImbalanceOutcome.resting_needs_a_rebate"]
 says = [
-  "The flow of now forecasts the next price change only through the flow that follows it: as much as the flow repeats itself.",
+  "The correlation of the flow of now with the next price change is that of the law times that of one flow with the next, exactly when the flow of now foresees nothing of what the law leaves unexplained; otherwise it is off by at most what these two leave open.",
   "Where the next flow is balanced and independent of the flow of now, no rule that trades on the flow of now gains anything, even if the law is exact.",
-  "Following the flow gains on average exactly when the slope of the law times the flow that the follower caught is more than his costs.",
-  "Following a strong imbalance for a minute earned 0.41 basis points, less than a twentieth of two fees of 5.",
-  "Resting orders come out even exactly when the rebate covers what the price moved against them beyond what they earned at the fill.",
-  "With the averages that we measured, that takes a rebate of 0.62 basis points.",
+  "Following gains on average exactly when the slope times the flow caught, plus what is foreseen of the rest, exceeds the costs; 24 times the 0.41 basis points that we measured would still not pay two fees of 5.",
+  "If each kind of fill loses what we measured, a resting order loses at any rebate up to 0.43 basis points, and at the highest, 0.5, unless less than a fifth of the filled value came with the flow, where the market had 56%.",
 ]
 
 [summary]
