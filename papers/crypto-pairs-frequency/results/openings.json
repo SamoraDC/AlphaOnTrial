@@ -1,0 +1,58 @@
+[
+ {
+  "design_commit": "72256b73ceb352afbaa4b56537003af9782f452c",
+  "design_sha256": "4ac543a498cc22718401cdc87b1da9eda3ff03b9d6f183449c782f3eba72bf01",
+  "engine_commit": "6f71ab7c4a580870b9dffaf888a79493ce460aff",
+  "engine_sha256": "23930b2483f5370cf93e9110c567b847fdafe50a19905f7c5ff5c9d1d1747172",
+  "opened": "2026-12-24",
+  "sealed": {
+   "five_minutes": {
+    "in_sample": {
+     "n": 210,
+     "estimate": 7.98625,
+     "std_error": 2.10588,
+     "net": null,
+     "details": {}
+    }
+   },
+   "beyond_random": {
+    "in_sample": {
+     "n": 210,
+     "estimate": 5.18321,
+     "std_error": 1.6399,
+     "net": null,
+     "details": {}
+    }
+   },
+   "next_trade": {
+    "in_sample": {
+     "n": 210,
+     "estimate": 10.6429,
+     "std_error": 2.34359,
+     "net": null,
+     "details": {}
+    }
+   },
+   "hourly": {
+    "in_sample": {
+     "n": 61,
+     "estimate": 3.31147,
+     "std_error": 0.996851,
+     "net": null,
+     "details": {}
+    }
+   },
+   "futures": {},
+   "fade": {
+    "in_sample": {
+     "n": 210,
+     "estimate": -80.7967,
+     "std_error": 50.211,
+     "net": null,
+     "details": {}
+    }
+   }
+  },
+  "moved": []
+ }
+]
