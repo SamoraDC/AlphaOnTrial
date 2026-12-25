@@ -34,7 +34,7 @@ Data: 1536 public files, addresses and hashes in `results/results.json`. The des
 
 ## The claim
 
-A *market maker* waits with a buy order at the best bid and a sell order at the best ask to earn the *spread* between them. His enemy is *adverse
+A *market maker* waits with a buy order at the best bid and a sell order at the best ask to earn the *spread* between them. The enemy is *adverse
 selection*: orders are filled just when the price is about to pass them. The authors watch the *imbalance*, the size waiting at the best bid minus that at
 the best ask, over their sum. When most waits at the bid, the next market order is more often a purchase and moves the price more. They put five levels of
 the imbalance and two of the spread into a model, solve for the best rule (quote bid, ask, both or neither, given the units held) and run it in half-hour
@@ -72,7 +72,7 @@ paper (Table B.10), 0.1 s here.
 
 ## After the sample
 
-**The verdict *present* answers one question only: does the imbalance help a maker whom every market order fills?** Yes, it adds 15.1 to his Sharpe ratio
+**The verdict *present* answers one question only: does the imbalance help a maker whom every market order fills?** Yes, it adds 15.1 to the Sharpe ratio
 (interval 11.0 to 19.3; paper 13.0). These ratios are averages of single days and cannot be compared with those of other studies; counted the paper's way
 the gain is 9.12, without a test, so "116%" above flatters it. And nobody is always filled. The same rule on the same 86 days, with six answers to the
 question who is:
@@ -103,7 +103,7 @@ takes off the closing of what is left after half an hour.*
 ## Can it be traded?
 
 **Not with a new order and the [public fees](../../catalogue/fees.csv) of each day**, 2 bp per filled resting order for a regular client, nothing in the
-best tier. A regular client would lose 1.45 per fill even if every market order filled him.
+best tier. A regular client would lose 1.45 per fill even if every market order brought a fill.
 - **Middle or end of the queue: the size of the loss.** It is there before any fee. After regular fees the end loses 4.14 (interval −4.57 to −3.72), after
   the best ones 2.01. The highest rebate we know of at Bybit is 1.25, for its largest makers in the least traded contracts
   ([sources](../realized-spread-term)).
@@ -117,12 +117,12 @@ best tier. A regular client would lose 1.45 per fill even if every market order 
 
 ## Who pays
 
-**In the authors' view.** Senders of market orders pay the spread to trade at once. Whoever quotes without looking pays them back: he is "driven out of
-business due to the strategy's exposure to severe adverse selection costs" (p. 6). The authors do not say who fills the maker when the imbalance is on his
+**In the authors' view.** Senders of market orders pay the spread to trade at once. Whoever quotes without looking pays them back and is "driven out of
+business due to the strategy's exposure to severe adverse selection costs" (p. 6). The authors do not say who fills the maker when the imbalance is on the maker's
 side, nor why.
 
-**In the data** the loser is the owner of a resting order, above all one who waits while his own queue is the short one. Even as the first in it he loses
-1.92 bp until ten seconds after the fill (t = 14.9), on average in every contract and every half-year. His order is also filled most easily: 16% within a
+**In the data** the loser is the owner of a resting order, above all one who waits while this side's queue is the short one. Even the first in it loses
+1.92 bp until ten seconds after the fill (t = 14.9), on average in every contract and every half-year. Such an order is also filled most easily: 16% within a
 second, against 8.6% in a queue that is much the longer one, where the first gains 0.41. At the back everybody loses about 2, whatever the imbalance
 ([table](results/states.csv)). *Evidence.* The winners are the senders of the market orders, before their own fee, and perhaps the first in a long queue.
 Our other studies agree: the average dollar taken from the book of these contracts leaves its owner [0.6 bp poorer after a
@@ -137,7 +137,7 @@ clients' brokers whose resting orders were filled most against the imbalance in 
 **Why they accept it.**
 - *They have to trade, or do not look.* Lehalle and Mounjid give both reasons for the brokers (p. 6). For somebody who must buy anyway, waiting is
   [cheaper than a market order](../realized-spread-term) although the filled order loses. *That our losers are such traders is a hypothesis.*
-- *A place in front has to be earned.* Whoever is first in a long queue came when it was short and the imbalance was against him (Albers and others, pp.
+- *A place in front has to be earned.* Whoever is first in a long queue came when it was short and the imbalance was against this side (Albers and others, pp.
   24–25). A good place can be worth about as much as the spread in some stocks with a wide price step (Moallemi and Yuan,
   [2017](https://moallemi.com/ciamac/papers/queue-value-2016.pdf), abstract). *That our losses are the price of good places is a hypothesis.*
 
