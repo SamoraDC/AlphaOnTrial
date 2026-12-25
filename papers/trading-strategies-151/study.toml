@@ -80,8 +80,8 @@ tradable = true
 module = "TradingStrategies"
 theorems = ["TradingStrategies.three_sources", "TradingStrategies.without_memory", "TradingStrategies.rule_and_its_opposite"]
 says = [
-  "Betting against the past return earns what the average of all contracts carries over to the next period, less what each contract carries over by itself, less how far contracts with a high average return before still have one after; if the averages do not change, this last part is their spread.",
-  "If no return says anything about a later one and every contract keeps its own average, betting against the past still loses that spread, and following it earns as much.",
+  "Betting against the past return earns what the average of all contracts carries over to the next period, less what each contract carries over by itself, less how far contracts with a high average return before still have one after; if the averages do not change, this last part is the variance of the average returns across contracts.",
+  "If no return says anything about a later one and every contract keeps its own average, betting against the past still loses, before costs, the variance of these averages across contracts, and following the past earns as much.",
   "Of a rule and its opposite at most one earns after costs, and both lose exactly when the gain or loss before costs is smaller than the cost.",
 ]
 
