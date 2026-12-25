@@ -24,7 +24,7 @@ Lean checks that the statements follow, a reader has to judge whether they say s
   (`fast_enough_iff`). If it is worth no more than the cost, no speed helps (`speed_does_not_help`).
 
 <!-- proofs: written by `python -m paperlab report`, do not edit -->
-**183 theorems** about 32 papers.
+**195 theorems** about 32 papers.
 
 ## Betting against beta
 
@@ -158,7 +158,12 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 - If the price can move against an order at all, the average move after a fill is a loss, while the average move after an order that was not filled is none. (`fills_are_bad_news`)
 - Maker and taker of a trade together lose what the exchange keeps, and both lose exactly when the average move after the trade lies between the half-spread plus rebate and the half-spread plus fee. (`both_lose_iff`)
 
-**What decided the outcome**: the later data are still sealed.
+**What decided the outcome**, [`ImbalanceMakerTakerOutcome.lean`](../papers/imbalance-maker-taker/ImbalanceMakerTakerOutcome.lean), in the words of [the report](../papers/imbalance-maker-taker/README.md#what-lean-proves):
+
+- Whatever decides who is filled, a maker earns exactly when his rebate is larger than the average loss after a fill, and what the missed orders were worth never reaches him. (`fills_decide`)
+- If a price that has moved against two orders has filled both, the place further in front is worth exactly the fills that only it gets, and in none of them has the price moved against the order. (`worth_of_a_place`)
+- With the measured averages all orders together are worth about nothing, so a test that fills by a coin shows a gain, while the orders that the market fills lose; only a rebate above 0.87 would have helped. (`the_choice_of_fills_ate_the_rebate`)
+- At the measured move after a fill maker and taker both lose with the paper's fees, with those of regular clients and with the best public ones; the first in the queue gains with the paper's rebate and loses without it. (`who_loses_at_which_fees`)
 
 ## Market making with queue imbalance
 
@@ -180,9 +185,14 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 
 - In every month the profit of stock momentum is exactly the profit of industry momentum plus the profit of comparing each stock only with its own industry. (`split`)
 - What happens to a whole industry cancels in the second part, so its expected profit comes only from differences inside industries and from company news absorbed slowly. (`industry_neutral_profit`)
-- If expected returns do not differ inside industries and the factor has no momentum, all of momentum is momentum of industries exactly when company news is not absorbed slowly on average. (`all_is_industry_iff`)
+- If expected returns do not differ inside industries and the factor has no momentum, all of momentum is momentum of industries exactly when prices neither lag behind company news nor overdo it, on average. (`all_is_industry_iff`)
 
-**What decided the outcome**: the later data are still sealed.
+**What decided the outcome**, [`IndustryMomentumOutcome.lean`](../papers/industry-momentum/IndustryMomentumOutcome.lean), in the words of [the report](../papers/industry-momentum/README.md#what-lean-proves):
+
+- A rule that holds each ranking for h months trades at most 4/h dollars a month per dollar on each side, plus what prices moved, whatever it ranks. (`slow_rules_trade_little`)
+- A rule earns something after costs exactly when its trades cost less than its gain; a gain above the cost of trading 4/h dollars plus what prices moved is sufficient for that. (`pays_after_costs`)
+- After the sample the rules of one month and of six months gained the same, but the trades of the first cost almost three times that gain and those of the second about half of it. (`same_gain_other_costs`)
+- If industry momentum did not fall between two periods, all that stock momentum lost, or more, was lost in comparing stocks inside their industries. (`fall_inside_industries`)
 
 ## Cross-impact
 
@@ -344,7 +354,12 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 - If the price and the gap stay within bounds, there is a last day, known at the start, by which every path has offered a moment to close with a profit, even if the prices never meet. (`random_maturity_arbitrage`)
 - For every sum of money there is a path on which the trade first loses more than that sum and pays only afterwards. (`can_ruin_before_it_pays`)
 
-**What decided the outcome**: the later data are still sealed.
+**What decided the outcome**, [`PerpetualArbitrageOutcome.lean`](../papers/perpetual-arbitrage/PerpetualArbitrageOutcome.lean), in the words of [the report](../papers/perpetual-arbitrage/README.md#what-lean-proves):
+
+- If every gain shrinks to the share k and fees stay, the best possible plan earns k times what it would have earned at fees 1/k times as high: at most the share k is left after costs, exactly k without them. (`smaller_gaps_are_higher_fees`)
+- Somebody can still earn something exactly when at least one round trip, shrunk to the share k, brings more than it costs; and while gaps shrink such occasions only disappear. (`something_left_iff`)
+- Whatever the fees, there is a market in which a backtest without costs earns any sum you name and nobody can earn anything after them. (`noise_alone`)
+- The rule opened less than a seventeenth as often as in the sample, while an opening held for a week still brought over three quarters as much; in 2026 Bitcoin showed over 40% a year without costs and not one trade after them. (`the_occasions_went`)
 
 ## How far the book sees
 
