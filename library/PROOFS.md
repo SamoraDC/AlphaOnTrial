@@ -24,7 +24,7 @@ Lean checks that the statements follow, a reader has to judge whether they say s
   (`fast_enough_iff`). If it is worth no more than the cost, no speed helps (`speed_does_not_help`).
 
 <!-- proofs: written by `python -m paperlab report`, do not edit -->
-**150 theorems** about 30 papers.
+**156 theorems** about 31 papers.
 
 ## Betting against beta
 
@@ -251,7 +251,11 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 - So such a rule always looks calmer and always has the lower Sharpe ratio. (`empty_signal_loses`)
 - If the signal forecasts only volatility, the rule has the higher Sharpe ratio exactly when the variance outside exceeds that inside by a factor of one plus one over the time invested, and a little more. (`volatility_signal_wins_iff`)
 
-**What decided the outcome**: the later data are still sealed.
+**What decided the outcome**, [`MovingAverageTimingOutcome.lean`](../papers/moving-average-timing/MovingAverageTimingOutcome.lean), in the words of [the report](../papers/moving-average-timing/README.md#what-lean-proves):
+
+- Leaving raises the Sharpe ratio exactly when the months outside raise the square of the average return by a smaller share than the average square of the returns. (`leaving_pays_iff`)
+- Months outside that pay nothing or less on average are always worth leaving. (`unpaid_storms_are_worth_leaving`)
+- Since 2006 the months outside earned 0.99% a month above bills, which left the rule on the paying side; with 1.4% buy and hold would have had the higher ratio. (`later_storms_were_nearly_paid_enough`)
 
 ## Equal weights against optimised ones
 
@@ -306,6 +310,16 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 - A version that trades k times as much, at no lower price and without gaining more, ends the year behind the slow one by at least k - 1 times the slow one's costs. (`faster_without_more_gain_pays_more`)
 - From 2021 to 2026 the daily rule paid about 0.073% per dollar traded and, on average, earned less than nothing with it. (`the_daily_rule_did_not_earn_its_costs`)
 - Every four hours the rule traded five and a half times as much and did not gain more, which alone puts it at least 18 points a year behind the daily one. (`every_four_hours_the_bill_grew`)
+
+## Perpetual against spot
+
+**The argument of the paper**, [`PerpetualArbitrage.lean`](../papers/perpetual-arbitrage/PerpetualArbitrage.lean), in the words of [the report](../papers/perpetual-arbitrage/README.md#what-lean-proves):
+
+- A perpetual sold beyond the cost of a round trip and bought back when it is no longer too dear has earned more than its cost on every path of the prices. (`pays_when_prices_meet`)
+- If the price and the gap stay within bounds, there is a last day, known at the start, by which every path has offered a moment to close with a profit, even if the prices never meet. (`random_maturity_arbitrage`)
+- For every sum of money there is a path on which the trade first loses more than that sum and pays only afterwards. (`can_ruin_before_it_pays`)
+
+**What decided the outcome**: the later data are still sealed.
 
 ## How far the book sees
 
