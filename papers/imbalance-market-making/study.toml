@@ -98,7 +98,7 @@ unit = "% of the average"
 module = "ImbalanceMarketMaking"
 theorems = ["ImbalanceMarketMaking.Market.no_rule_earns_more", "ImbalanceMarketMaking.fills_choose_the_moves", "ImbalanceMarketMaking.Session.quoting_gains_iff"]
 says = [
-  "In a book with finitely many states, the paper's equation gives the best value, and no way of quoting, even one that remembers everything, earns more on average.",
+  "If time moves in steps, only finitely many things can happen in each and the state of the book decides their chances, the paper's equation gives the best value, and no way of quoting, even one that remembers everything, earns more on average.",
   "If a coin decides who is filled, the profit per fill stays the same; if fills are likelier when the price then goes further against the order, it is never higher.",
   "A session gains exactly when the half-spread earned per fill is more than what the price took back, the fee and the share of the closing cost.",
 ]
