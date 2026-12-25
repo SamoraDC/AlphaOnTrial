@@ -32,7 +32,7 @@ Conrad and Wahal (2020), [The term structure of liquidity provision](https://doi
 
 ![What the passive side has left one second after a trade over time](results/effect.svg)
 
-Data: 1536 public files, addresses and hashes in `results/results.json`. The design was public in commit `371311b` before the later data were opened on 2026-12-24.
+Data: 1,536 public files, addresses and hashes in `results/results.json`. The design was public in commit `371311b` before the later data were opened on 2026-12-24.
 <!-- /results -->
 
 ## The claim
@@ -172,11 +172,12 @@ years show no clear change, although the market did change:
 ## What Lean proves
 
 [`RealizedSpreadTerm.lean`](RealizedSpreadTerm.lean) describes one trade. The trader in a hurry may know where the price will go. The quotes learn
-this news after a random time (exponential law), and they learn large news as fast as small news. The expected realized spread is then the half-spread
-minus an impact that grows with time. If in the end the news costs the waiting side more than the half-spread, there is a profit before one moment and
-a loss after it; quotes that learn twice as fast halve that time. On average a waiting order earns money after costs exactly when the half-spread
-exceeds these costs and either the news takes no more than the difference or the order is closed in time. If the costs reach the half-spread, no speed
-helps: the average dollar earned 1.17, a regular client's maker fee is 2. Left out: orders are filled more often when the price is about to pass.
+this news after a random time (exponential law), and they learn large news as fast as small news. Nothing else moves the price for or against the
+trade on average. The expected realized spread is then the half-spread minus an impact that grows with time. If in the end the news costs the waiting
+side more than the half-spread, there is a profit before one moment and a loss after it; quotes that learn twice as fast halve that time. On average a
+waiting order earns money after costs exactly when the half-spread exceeds these costs and either the news takes no more than the difference or the
+order is closed in time. If the costs reach the half-spread, no speed helps: the average dollar earned 1.17, a regular client's maker fee is 2. Left
+out: orders are filled more often when the price is about to pass.
 
 **What went wrong.** [`RealizedSpreadTermOutcome.lean`](RealizedSpreadTermOutcome.lean) asks two questions. *Does waiting earn money?* It does exactly
 when what is earned at the fill plus the rebate exceeds the average move against the order. That move was 1.80, and only 1.17 was earned. *Why wait
