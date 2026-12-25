@@ -1,0 +1,96 @@
+# Written before any book or trade after 2023-06-08 was read. What was known by then is in README.md, "Deviations and limits".
+
+[paper]
+title = "The short-term predictability of returns in order book markets: A deep learning perspective"
+short = "How far the book sees"
+authors = ["Lorenzo Lucchese", "Mikko S. Pakkanen", "Almut E. D. Veraart"]
+year = 2024
+journal = "International Journal of Forecasting"
+journal_short = "IJF"
+reference = "40(4), 1587-1621"
+doi = "10.1016/j.ijforecast.2024.02.001"
+published = "2024-10"
+sample = ["2019-01", "2020-01"]
+topic = "Market microstructure"
+
+# The messages of ten Nasdaq stocks are sold by LOBSTER. The code was written on the ten shared development days.
+[windows]
+development = ["2023-01-19", "2023-06-08"]
+
+[data]
+sources = ["Bybit public archive: order books every 0.1 second and every trade of eight USDT perpetuals"]
+fidelity = "transfer"
+note = "the messages of ten Nasdaq stocks in 2019 are not free; crypto futures show the same queues, in steps of 0.1 second instead of single updates"
+
+# Contracts: the eight shared USDT perpetuals (arena.LINEAR), all of them on every day. The inverse Bitcoin contract would count Bitcoin
+# twice; the spot pairs begin in 2025. The table "steps" groups contracts by the price step of each day.
+# Models, predictors and penalties are in forecasts.py. They are fitted on the four sampled days before, never on the day itself.
+[method]
+level = 0.01                 # Table 4, darker shade
+hours = 12                   # fewest hours of a day with forecasts; a full day has 23
+hold = 10.0                  # seconds of the strategy: the paper's last horizons are 11 seconds away on average (tables 1 and 4)
+short = 1.0                  # seconds: horizon of the effects "ten_levels" and "fade", near the shortest of the paper's last horizons (AAPL, 0.6)
+
+# An order of 10,000 dollars comes 0.1 second after the forecast, walks through the book and pays the taker fee of a regular client on
+# that day (catalogue/fees.csv, with a source for every line). The paper takes off no costs.
+[costs]
+order_dollars = 10_000
+delay_seconds = 0.1
+client = "regular"
+
+[figure]
+block_years = 0.5
+
+# The paper counts in book updates. Its Table 1 has updates and price changes per day, so each last horizon of Table 4 becomes a number of
+# average price changes: LILAK 1.5, QRTEA 4.6, XRAY 2.6, CHTR 4.7, PCAR 5.0, EXC 7.3, AAL 2.8, WBA 2.3, ATVI 4.8, AAPL 3.4.
+# Ours is one number per contract and day, seconds times the price changes per second of that day. The hours of the day, 23 of them, take the
+# place of the paper's 11 windows of five weeks.
+[[effect]]
+id = "changes_ahead"
+label = "Longest horizon at which the book beats a forecast of no change"
+unit = "average price changes"
+published = 3.89
+where = "Our count from Table 4 (last horizon of the first unbroken run in the dark shade, p below 0.01) and Table 1; average of 10 stocks"
+main = true
+
+[[effect]]
+id = "seconds_ahead"
+label = "The same in seconds"
+unit = "seconds"
+published = 11.0
+where = "Our count from Tables 4 and 1: last horizon times 23,400 seconds over the updates of a day; average of 10 stocks"
+
+# The paper counts how often a model is among the best (Table 5: order flow at ten levels 89%, at the best price 22%). Our models with all
+# predictors contain the others and push them out of that set, so the plain difference of two nested models says more. The count is in the table "models".
+[[effect]]
+id = "ten_levels"
+label = "What order flow at ten levels foresees of the next second's move beyond flow at the best price"
+unit = "points of R²"
+
+# Who pays: the authors expect market makers to move their quotes with the forecast. Then those who let an order wait against it should be worse
+# off than those who wait with it. The order is sent 0.1 s after the forecast, kept for a second, and filled by the first trade at its price (rule
+# "front" of arena.rest): it stands for every quote that is hit. The other rules are in the table "waiting".
+[[effect]]
+id = "waiting_against"
+label = "What a waiting order loses when the forecast points against it, compared with one that it favours"
+unit = "basis points per fill, ten seconds later"
+
+[[effect]]
+id = "taker"
+label = "Profit of an order at the market 0.1 second after a strong forecast, held for ten seconds"
+unit = "basis points per round trip"
+tradable = true
+
+[[effect]]
+id = "fade"
+label = "Change of the share of the next second's move that the book foresees"
+unit = "% per year"
+
+[proof]
+module = "PredictableHorizon"
+theorems = ["PredictableHorizon.Price.foreseen_share", "PredictableHorizon.Price.last_horizon", "PredictableHorizon.Price.profit_possible_iff"]
+says = [
+  "Once the book says nothing about later steps, the share of the squared move that it foresees falls like one over the horizon, but the forecast itself is as good as before.",
+  "The last horizon at which a test rejects a forecast of no change grows with the number of windows, so it measures the data as well as the market.",
+  "Beyond the reach of the book, orders at the market can earn money exactly when the move that is known sometimes exceeds the cost of a round trip, however much longer the position is held.",
+]
