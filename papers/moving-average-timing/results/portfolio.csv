@@ -1,0 +1,6 @@
+Measure,Paper hold,Ours hold,Paper rule,Ours rule
+"Return, % per year",12.2131,11.9197,12.0864,11.8163
+"Standard deviation of yearly returns, %",9.22466,8.86068,6.49698,6.87196
+Sharpe ratio from these two and 4%,0.890339,0.893806,1.24463,1.13742
+Sharpe ratio from returns above bills,0.677026,0.653154,0.890348,0.790824
+"Correlation, paper and ours",0.947735,0.947735,0.911385,0.911385
