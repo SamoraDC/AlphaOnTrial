@@ -1,0 +1,11 @@
+Number,France Telecom,Its curve by our fit,Development,Development error,Development Bitcoin,Development Bitcoin error
+"Response after 1,000 trades, times that after one",2,2.0134,3.92267,0.724145,11.3898,2.33133
+… if impact stayed,50,50.9653,20.6431,1.71003,37.4613,3.34431
+"Hidden by fading, %",96,96.0495,80.507,3.03775,69.5959,4.25524
+… in exact balance,98,98.0379,93.6647,1.09291,97.3306,0.245148
+… with the mid-price of the last book,,,64.2626,6.42854,46.7163,7.64089
+"γ, persistence of the signs",0.24,0.240007,0.585088,0.0503114,0.514929,0.0195004
+"β, fading of the impact",0.42,0.44308,0.354221,0.0168249,0.365468,0.0119322
+"βc, fading in exact balance",0.38,0.502752,0.3484,0.0176986,0.449436,0.0122561
+βc less β,-0.04,0.0596717,-0.00582082,0.0124695,0.0839682,0.0134817
+… without the shift of 20 trades,,0.0468362,-0.000968312,0.00871289,0.0729305,0.0102225
