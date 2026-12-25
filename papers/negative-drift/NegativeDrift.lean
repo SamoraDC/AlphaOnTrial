@@ -55,7 +55,7 @@ noncomputable def drift : ℝ := ∫ ω, M.move ω ∂P[|M.fill]
 /-- Profit per fill: the half-spread, plus the move at the fill, minus the fee. All in one unit, for example price steps. -/
 noncomputable def profit (half fee : ℝ) : ℝ := half + M.drift - fee
 
-/-- Such a market exists for every law of the moves and every chance of a fill: throw a coin besides the move. -/
+/-- Such a market exists for every law of the moves and every chance of a fill: flip a coin in addition to the move. -/
 noncomputable def ofCoin (law : Measure ℝ) [IsProbabilityMeasure law] (integrable : Integrable (fun r => r) law) (rate : ℝ)
     (low : 0 ≤ rate) (high : rate ≤ 1) : Market (law.prod (volume.restrict (Icc (0 : ℝ) 1))) where
   move := Prod.fst
@@ -149,8 +149,8 @@ theorem chance_of_fill : P.real M.fill = M.adverse + M.rate * (1 - M.adverse) :=
   conv_lhs => rw [M.split_fill]
   rw [measureReal_union M.split_disjoint (M.fill_measurable.inter M.good_measurable), good, rest, measureReal_congr M.bad_filled, adverse]
 
-/-- The average move at a fill for moves of any size: `rate` times the average move of the market, minus the part of the
-losses that a blind coin would have avoided, over the chance of a fill. -/
+/-- The average move at a fill for moves of any size: `rate` times the average move of the market, minus the part of the losses that a blind coin
+would have avoided, divided by the chance of a fill. -/
 theorem drift_eq : M.drift = (M.rate * ∫ ω, M.move ω ∂P - (1 - M.rate) * M.loss) / (M.adverse + M.rate * (1 - M.adverse)) := by
   have int : ∀ s, IntegrableOn M.move s P := fun s => M.move_integrable.integrableOn
   have all : ∫ ω, M.move ω ∂P = -M.loss + ∫ ω in {ω | 0 ≤ M.move ω}, M.move ω ∂P := by
@@ -212,9 +212,9 @@ theorem equation_three {up down : ℝ} (one_step : ∀ᵐ ω ∂P, M.move ω = 1
     · linarith [h.1]
   · exact fun h => Or.inr ⟨by linarith, positive⟩
 
-/-- **A test with blind fills is too good.** Fill the same orders with a coin that does not look at the move, as in the models that
-the paper criticises (its techniques 1 and 2). In a fair market that test shows the whole half-spread as profit. The true profit is smaller by
-`(1 - R)` times the average loss over the chance of a fill, whatever the coin of the test. -/
+/-- **A test with blind fills is too good.** Fill the same orders with a coin that does not look at the move, as in the models that the paper
+criticises (its techniques 1 and 2). In a fair market that test shows the whole half-spread as profit. The true profit is smaller by `(1 - R)` times
+the average loss, divided by the chance of a fill, whatever the coin of the test. -/
 theorem blind_test_is_too_good (fair : ∫ ω, M.move ω ∂P = 0) (some_luck : M.rate < 1) (falls : 0 < M.loss) (chance : 0 < M.adverse)
     {blind : Set Ω} (_some_fills : P blind ≠ 0) (independent : ∫ ω in blind, M.move ω ∂P = P.real blind * ∫ ω, M.move ω ∂P) (half fee : ℝ) :
     half + (∫ ω, M.move ω ∂P[|blind]) - fee = half - fee
