@@ -8,7 +8,7 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Set
 
 An order waits at the best price until the price moves. If the price moves against it, the order was filled; if the price runs away in its favour, it
 was not (section 6, facts 1 and 2). So the order collects every bad move and no good one. A signal that finds good moves, such as the imbalance of the
-queues, does not help it; the taker who catches these moves pays the fee instead.
+queues, does not help it; the taker who catches these moves pays half of the spread and the fee instead.
 -/
 
 @[expose] public section
