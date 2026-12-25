@@ -12,11 +12,17 @@ The paper measures reversal by the covariance, across stocks, of the returns of 
 the second, so one recorded price enters both returns with opposite signs. This alone looks like a reversal
 (footnote 21). The paper therefore measures the first month again without its last day (Section III.C).
 
-* `recorded_profit`: the profit of buying losers and selling winners has exactly three parts.
-* `profit_without_last_day`, `profit_without_last_day_is_real`: without the last day the spread is gone, so a
-  profit that is still there comes from true prices that reverse.
-* `traded_profit`, `spread_is_not_a_profit`: what is left for somebody who pays the spread.
+* `recorded_profit`: the average profit of buying losers and selling winners has exactly three parts.
+* `profit_without_last_day`, `profit_without_last_day_has_two_sources`: without the last day the spread is gone. An average
+  profit that is still there comes from true prices, but in two ways: a stock comes back itself, or others follow it later.
+* `followers_look_like_reversal`: a market in which no stock comes back and the profit is still there.
+* `traded_profit`, `spread_is_not_a_profit`: what is left for somebody who pays the spread or a part of it.
 * `spread_looks_like_reversal`: a market in which nothing can be predicted and the reversal still appears.
+
+Real markets break two assumptions. The side of the last trade is taken as independent of the news (`side_news`), but sellers
+often know something, which is adverse selection. And it is taken as independent of the sides of the other stocks (`side_side`), but
+after a fall of the whole market most last trades are at the bid. A stock that does not trade every day breaks it too: the same last trade
+then sets the price at two moments.
 -/
 
 @[expose] public section
@@ -62,9 +68,11 @@ structure Market (P : Measure Ω) (Stock : Type*) [Fintype Stock] where
   news_mean : ∀ s i, ∫ ω, news s i ω ∂P = 0
   side_measurable : ∀ t i, AEStronglyMeasurable (side t i) P
   side_values : ∀ t i ω, side t i ω = 1 ∨ side t i ω = -1
-  /-- Bid and ask are equally likely, whatever the news and the other trades: the assumptions of Roll (1984). -/
+  /-- Bid and ask are equally likely: with the next two, the assumptions of Roll (1984). -/
   side_mean : ∀ t i, ∫ ω, side t i ω ∂P = 0
+  /-- The side of a trade says nothing about the news. Informed traders break this in real markets. -/
   side_news : ∀ t i s j, ∫ ω, side t i ω * news s j ω ∂P = 0
+  /-- Nor about the side of another trade. When all stocks fall together, real markets break this. -/
   side_side : ∀ t i u j, (t, i) ≠ (u, j) → ∫ ω, side t i ω * side u j ω ∂P = 0
 
 namespace Market
@@ -97,18 +105,35 @@ noncomputable def holding (past : Stock → Ω → ℝ) (i : Stock) (ω : Ω) : 
 noncomputable def recordedProfit (past : Stock → Ω → ℝ) (ω : Ω) : ℝ :=
   average fun i => holding past i ω * M.newReturn i ω
 
-/-- Profit of somebody who buys at the ask and sells at the bid: the change of the true price, less half the spread
-on the way in and half the spread on the way out. -/
-noncomputable def tradedProfit (past : Stock → Ω → ℝ) (ω : Ω) : ℝ :=
-  average fun i => holding past i ω * (M.truePrice .finish i ω - M.truePrice .turn i ω) - M.spread i * |holding past i ω|
+/-- Profit of somebody who pays the part `paid` of every spread: the change of the true price, less this part of half the spread
+on the way in and on the way out. Who buys at the ask and sells at the bid pays `1`, who trades in the middle pays `0`. -/
+noncomputable def tradedProfit (paid : ℝ) (past : Stock → Ω → ℝ) (ω : Ω) : ℝ :=
+  average fun i => holding past i ω * (M.truePrice .finish i ω - M.truePrice .turn i ω) - paid * M.spread i * |holding past i ω|
+
+/-- Average cost of the round trips when every spread is paid in full. -/
+noncomputable def fullCost : ℝ := average fun i => M.spread i * ∫ ω, |holding M.oldReturn i ω| ∂P
+
+/-- What the jumps between bid and ask add to the average profit at recorded prices: a quarter of the squared spread, times
+`1 - 1/n` for `n` stocks. -/
+noncomputable def bounce : ℝ := (1 - 1 / Fintype.card Stock) * average fun i => M.spread i ^ 2 / 4
 
 /-- Reversal of true prices: minus the expected covariance across stocks between the unexpected true returns of the
-two months. It is zero when true prices follow random walks. -/
+two months. It is zero when the news of one month says nothing about the news of the next, neither of the same stock nor of
+another one. A stock that others follow adds to it as well. -/
 noncomputable def trueReversal : ℝ :=
   -∫ ω, across (fun i => M.news .second i ω) (fun i => M.news .early i ω + M.news .lastDay i ω) ∂P
 
 /-- The same with the first month cut one day before its end. -/
 noncomputable def earlyReversal : ℝ := -∫ ω, across (fun i => M.news .second i ω) (fun i => M.news .early i ω) ∂P
+
+/-- The part of it that each stock makes itself: it comes back in the second month from its own move in the first. -/
+noncomputable def comeback : ℝ :=
+  (1 - 1 / Fintype.card Stock) * average fun i => -∫ ω, M.news .second i ω * M.news .early i ω ∂P
+
+open Classical in
+/-- The part that different stocks make together: `i` goes in the second month where `j` went in the first. -/
+noncomputable def following : ℝ :=
+  (∑ i, ∑ j ∈ univ.erase i, ∫ ω, M.news .second i ω * M.news .early j ω ∂P) / (Fintype.card Stock * Fintype.card Stock)
 
 end Market
 
@@ -315,11 +340,11 @@ end Market
 
 variable [IsProbabilityMeasure P] (M : Market P Stock)
 
-/-- **The three parts of the measured profit**, for any number of stocks: a quarter of the squared spread, which is
+/-- **The three parts of the average measured profit**, for any number of stocks: a quarter of the squared spread, which is
 footnote 21 of the paper, the reversal of true prices, and, against the strategy, the differences between expected
 returns, which are Section I.A of the paper. The factor `1 - 1/n` tends to one. -/
 theorem recorded_profit [Nonempty Stock] : ∫ ω, M.recordedProfit M.oldReturn ω ∂P
-    = (1 - 1 / Fintype.card Stock) * (average fun i => M.spread i ^ 2 / 4) + M.trueReversal - across M.mean M.mean := by
+    = M.bounce + M.trueReversal - across M.mean M.mean := by
   have parts := integral_across_parts M.mean M.mean (M.news_mem .second)
     (fun i => (M.news_mem .early i).add (M.news_mem .lastDay i)) (M.jump_mem .turn .finish) (M.jump_mem .start .turn)
     (M.news_mean .second) (fun i => by
@@ -333,7 +358,7 @@ theorem recorded_profit [Nonempty Stock] : ∫ ω, M.recordedProfit M.oldReturn 
       rw [integral_add (product .early) (product .lastDay), M.jump_news, M.jump_news, add_zero])
   simp only [M.recordedProfit_eq, integral_neg, M.newReturn_eq, M.oldReturn_eq]
   simp only [Pi.add_apply] at parts
-  rw [parts, M.shared_price, Market.trueReversal]
+  rw [parts, M.shared_price, Market.trueReversal, Market.bounce]
   ring
 
 /-- **Leaving out the last day removes the spread.** Only the true prices of the shortened month remain. -/
@@ -349,11 +374,38 @@ theorem profit_without_last_day :
     (M.jump_news .turn .finish .early), M.no_shared_price, scaled, Market.earlyReversal]
   ring
 
-/-- **The author's reading.** A profit that survives without the last day cannot come from the spread or from
-differences in expected returns: true prices reverse, so they do not follow random walks. -/
-theorem profit_without_last_day_is_real (profit : 0 < ∫ ω, M.recordedProfit M.shortReturn ω ∂P) : 0 < M.earlyReversal := by
-  rw [profit_without_last_day] at profit
+omit [IsProbabilityMeasure P] in
+/-- The reversal across stocks is what each stock makes itself plus what they make together. -/
+theorem two_sources [Nonempty Stock] : M.earlyReversal = M.comeback + M.following := by
+  classical
+  have n : (Fintype.card Stock : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr Fintype.card_ne_zero
+  have split (i : Stock) := (add_sum_erase univ (fun j => ∫ ω, M.news .second i ω * M.news .early j ω ∂P) (mem_univ i)).symm
+  rw [Market.earlyReversal, integral_across (M.news_mem .second) (M.news_mem .early), sum_congr rfl fun i _ => split i,
+    sum_add_distrib, Market.comeback, Market.following, average, sum_neg_distrib]
+  convert_to _ = (1 - 1 / (Fintype.card Stock : ℝ)) * (-(∑ i, ∫ ω, M.news .second i ω * M.news .early i ω ∂P) / Fintype.card Stock)
+    + (∑ i, ∑ j ∈ univ.erase i, ∫ ω, M.news .second i ω * M.news .early j ω ∂P) / (Fintype.card Stock * Fintype.card Stock)
+  field_simp
+  ring
+
+/-- **The author's reading, and what it leaves open.** Without the last day the spread adds nothing to the average profit, and differences
+in expected returns only lower it. So a profit that is left comes from true prices: some stock comes back itself, or some stock `i`
+follows another one, `j`, a month later (Lo and MacKinlay, 1990). The profit alone does not say which. -/
+theorem profit_without_last_day_has_two_sources [Nonempty Stock] :
+    ∫ ω, M.recordedProfit M.shortReturn ω ∂P = M.comeback + M.following - M.share * across M.mean M.mean
+      ∧ (0 < ∫ ω, M.recordedProfit M.shortReturn ω ∂P →
+        (∃ i, ∫ ω, M.news .second i ω * M.news .early i ω ∂P < 0)
+          ∨ ∃ i j, i ≠ j ∧ 0 < ∫ ω, M.news .second i ω * M.news .early j ω ∂P) := by
+  have parts := profit_without_last_day M
+  rw [two_sources] at parts
+  refine ⟨parts, fun profit => ?_⟩
+  by_contra! neither
   have against := mul_nonneg M.share_nonneg (across_self_nonneg M.mean)
+  have several : (1 : ℝ) ≤ Fintype.card Stock := Nat.one_le_cast.mpr Fintype.card_pos
+  have own : M.comeback ≤ 0 := mul_nonpos_of_nonneg_of_nonpos
+    (sub_nonneg.2 ((div_le_one (by linarith)).2 several))
+    (div_nonpos_of_nonpos_of_nonneg (sum_nonpos fun i _ => neg_nonpos.2 (neither.1 i)) (Nat.cast_nonneg _))
+  have others : M.following ≤ 0 := div_nonpos_of_nonpos_of_nonneg
+    (sum_nonpos fun i _ => sum_nonpos fun j other => neither.2 i j (by classical exact (ne_of_mem_erase other).symm)) (by positivity)
   linarith
 
 /-! ### Somebody has to pay the spread -/
@@ -370,19 +422,18 @@ theorem holding_mem (i : Stock) : MemLp (Market.holding M.oldReturn i) 2 P := by
   exact mean.sub (oldReturn_mem M i)
 
 /-- **What a trader keeps.** The spread that made the profit look larger is now a cost. The trader gains on average only
-if true prices reverse by more than the differences between expected returns and the spread on all he holds. -/
-theorem traded_profit : ∫ ω, M.tradedProfit M.oldReturn ω ∂P
-    = M.trueReversal - across M.mean M.mean
-      - average fun i => M.spread i * ∫ ω, |Market.holding M.oldReturn i ω| ∂P := by
+if true prices reverse by more than the differences between expected returns and the part of the spread that they pay. -/
+theorem traded_profit (paid : ℝ) : ∫ ω, M.tradedProfit paid M.oldReturn ω ∂P
+    = M.trueReversal - across M.mean M.mean - paid * M.fullCost := by
   have second (i : Stock) : MemLp (M.news .second i) 2 P := M.news_mem .second i
   have first (i : Stock) : MemLp (fun ω => M.news .early i ω + M.news .lastDay i ω) 2 P :=
     (M.news_mem .early i).add (M.news_mem .lastDay i)
   have change (i : Stock) : MemLp (fun ω => M.mean i + M.news .second i ω) 2 P := (memLp_const _).add (second i)
   have size (i : Stock) : Integrable (fun ω => |Market.holding M.oldReturn i ω|) P :=
     ((holding_mem M i).integrable one_le_two).abs
-  have rewrite_profit : M.tradedProfit M.oldReturn = fun ω =>
+  have rewrite_profit : M.tradedProfit paid M.oldReturn = fun ω =>
       -across (fun i => M.mean i + M.news .second i ω) (fun i => M.oldReturn i ω)
-        - (∑ i, M.spread i * |Market.holding M.oldReturn i ω|) / Fintype.card Stock := by
+        - (∑ i, paid * M.spread i * |Market.holding M.oldReturn i ω|) / Fintype.card Stock := by
     funext ω
     rw [← average_holding (fun i => M.oldReturn i ω) fun i => M.mean i + M.news .second i ω]
     simp only [Market.tradedProfit, Market.truePrice, Market.holding, average, sum_sub_distrib, sub_div, add_sub_cancel_left]
@@ -395,19 +446,24 @@ theorem traded_profit : ∫ ω, M.tradedProfit M.oldReturn ω ∂P
   simp only [add_zero, none, integral_zero, ← M.oldReturn_eq] at parts
   have earned : Integrable (fun ω => -across (fun i => M.mean i + M.news .second i ω) fun i => M.oldReturn i ω) P :=
     (integrable_across change (oldReturn_mem M)).neg
-  have paid : Integrable (fun ω => (∑ i, M.spread i * |Market.holding M.oldReturn i ω|) / Fintype.card Stock) P :=
+  have costs : Integrable (fun ω => (∑ i, paid * M.spread i * |Market.holding M.oldReturn i ω|) / Fintype.card Stock) P :=
     (integrable_finsetSum _ fun i _ => (size i).const_mul _).div_const _
   simp only [rewrite_profit]
-  rw [integral_sub earned paid, integral_neg, parts, integral_div,
+  rw [integral_sub earned costs, integral_neg, parts, integral_div,
     integral_finsetSum _ fun i _ => (size i).const_mul _]
-  simp only [integral_const_mul, Market.trueReversal, average]
+  simp only [integral_const_mul, Market.trueReversal, Market.fullCost, average, mul_assoc, ← mul_sum]
   ring
 
-/-- **The spread is not a profit.** If true prices follow random walks, somebody who trades at the quotes does not gain on
-average, however large the profit at recorded prices is. -/
-theorem spread_is_not_a_profit (random_walk : M.trueReversal = 0) : ∫ ω, M.tradedProfit M.oldReturn ω ∂P ≤ 0 := by
-  have paid : 0 ≤ average fun i => M.spread i * ∫ ω, |Market.holding M.oldReturn i ω| ∂P :=
-    average_nonneg fun i => mul_nonneg (M.spread_nonneg i) (integral_nonneg fun _ => abs_nonneg _)
+omit [IsProbabilityMeasure P] in
+/-- Paying the spread costs something or nothing, never less. -/
+theorem fullCost_nonneg : 0 ≤ M.fullCost :=
+  average_nonneg fun i => mul_nonneg (M.spread_nonneg i) (integral_nonneg fun _ => abs_nonneg _)
+
+/-- **The spread is not a profit.** If true prices neither come back nor follow each other, nobody who pays a part of the spread,
+or who trades in the middle and pays none, gains on average, however large the average profit at recorded prices is. -/
+theorem spread_is_not_a_profit (random_walk : M.trueReversal = 0) {paid : ℝ} (pays : 0 ≤ paid) :
+    ∫ ω, M.tradedProfit paid M.oldReturn ω ∂P ≤ 0 := by
+  have cost := mul_nonneg pays (fullCost_nonneg M)
   have against := across_self_nonneg M.mean
   rw [traded_profit, random_walk]
   linarith
@@ -470,11 +526,11 @@ noncomputable def coinMarket (growth : ℝ) (move spread : Stock → ℝ) (nonne
     rw [here, others (.inl u, j) fun same => different (by simpa using same.symm), face_not]; ring
 
 /-- **The spread alone looks like a reversal.** All assumptions hold in this market, its true prices cannot be predicted,
-the profit at recorded prices is positive, and somebody who trades at the quotes does not gain. -/
+the profit at recorded prices is positive, and nobody who pays the spread or a part of it gains. -/
 theorem spread_looks_like_reversal [Nontrivial Stock] (growth : ℝ) (move spread : Stock → ℝ) (positive : ∀ i, 0 < spread i) :
     let M := coinMarket growth move spread fun i => (positive i).le
     M.trueReversal = 0 ∧ 0 < ∫ ω, M.recordedProfit M.oldReturn ω ∂fair Stock
-      ∧ ∫ ω, M.tradedProfit M.oldReturn ω ∂fair Stock ≤ 0 := by
+      ∧ ∀ paid ≥ 0, ∫ ω, M.tradedProfit paid M.oldReturn ω ∂fair Stock ≤ 0 := by
   intro M
   have random_walk : M.trueReversal = 0 := by
     have product (i j : Stock) :
@@ -487,7 +543,7 @@ theorem spread_looks_like_reversal [Nontrivial Stock] (growth : ℝ) (move sprea
     rw [Market.trueReversal, integral_across (y := fun i ω => M.news .early i ω + M.news .lastDay i ω)
       (M.news_mem .second) fun i => (M.news_mem .early i).add (M.news_mem .lastDay i)]
     simp [product]
-  refine ⟨random_walk, ?_, spread_is_not_a_profit M random_walk⟩
+  refine ⟨random_walk, ?_, fun _ pays => spread_is_not_a_profit M random_walk pays⟩
   have same_mean : across M.mean M.mean = 0 := by
     have n : (Fintype.card Stock : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr Fintype.card_ne_zero
     simp [M, coinMarket, across, average, n]
@@ -499,5 +555,54 @@ theorem spread_looks_like_reversal [Nontrivial Stock] (growth : ℝ) (move sprea
     div_pos (sum_pos (fun i _ => by have := positive i; change 0 < spread i ^ 2 / 4; positivity) univ_nonempty) (by linarith)
   rw [recorded_profit, random_walk, same_mean, add_zero, sub_zero]
   exact mul_pos share squares
+
+/-! ### A market in which one stock follows another -/
+
+/-- Two stocks. In the second month the stock `true` makes the move that the stock `false` made in the first. All other moves are
+coins of their own. -/
+noncomputable def followerMarket (growth : ℝ) (spread : Bool → ℝ) (nonneg : ∀ i, 0 ≤ spread i) : Market (fair Bool) Bool :=
+  { coinMarket growth (fun _ => 1) spread nonneg with
+    news := fun s i ω => match s, i with
+      | .second, true => face (ω (.inr .early, false))
+      | s, i => face (ω (.inr s, i))
+    news_mem := fun _ _ => MemLp.of_discrete
+    news_mean := fun s i => by
+      have own (s : Stretch) (i : Bool) : ∫ ω, face (ω (.inr s, i)) ∂fair Bool = 0 :=
+        integral_of_turned (.inr s, i) _ fun ω ω' here _ => by rw [here, face_not]
+      cases s <;> cases i <;> exact own _ _
+    side_news := fun t i s j => integral_of_turned (.inl t, i) _ fun ω ω' here others => by
+      change face (ω' _) * _ = -(face (ω _) * _)
+      cases s <;> cases j <;> simp only [here, others (.inr _, _) (by simp), face_not, neg_mul] }
+
+/-- **Followers look like a reversal.** No stock says anything about its own next month, and buying losers against winners still
+earns a quarter, without the last day and so without the spread. Buying a stock only because it fell itself would earn nothing here:
+the gain comes from what the other stock did. -/
+theorem followers_look_like_reversal (growth : ℝ) (spread : Bool → ℝ) (nonneg : ∀ i, 0 ≤ spread i) :
+    let M := followerMarket growth spread nonneg
+    (∀ i, ∫ ω, M.news .second i ω * M.news .early i ω ∂fair Bool = 0)
+      ∧ ∫ ω, M.recordedProfit M.shortReturn ω ∂fair Bool = 1 / 4 := by
+  intro M
+  have own (i : Bool) : ∫ ω, M.news .second i ω * M.news .early i ω ∂fair Bool = 0 :=
+    integral_of_turned (.inr .early, i) _ fun ω ω' here others => by
+      cases i
+      · change face (ω' (.inr .second, false)) * face (ω' (.inr .early, false)) = -(face (ω _) * face (ω _))
+        rw [here, others (.inr .second, false) (by simp), face_not, mul_neg]
+      · change face (ω' (.inr .early, false)) * face (ω' (.inr .early, true)) = -(face (ω _) * face (ω _))
+        rw [here, others (.inr .early, false) (by simp), face_not, mul_neg]
+  have back : ∫ ω, M.news .second false ω * M.news .early true ω ∂fair Bool = 0 :=
+    integral_of_turned (.inr .early, true) _ fun ω ω' here others => by
+      change face (ω' (.inr .second, false)) * face (ω' (.inr .early, true)) = -(face (ω _) * face (ω _))
+      rw [here, others (.inr .second, false) (by simp), face_not, mul_neg]
+  have follows : ∫ ω, M.news .second true ω * M.news .early false ω ∂fair Bool = 1 := by
+    have one : (fun ω => M.news .second true ω * M.news .early false ω) = fun _ => 1 := by
+      funext ω
+      change face (ω (.inr .early, false)) * face (ω (.inr .early, false)) = 1
+      cases ω (.inr .early, false) <;> simp [face]
+    simp [one]
+  have same_mean : across M.mean M.mean = 0 := by simp [M, followerMarket, coinMarket, across, average]
+  refine ⟨own, ?_⟩
+  rw [profit_without_last_day, same_mean, Market.earlyReversal, integral_across (M.news_mem .second) (M.news_mem .early)]
+  simp only [Fintype.sum_bool, own, back, follows, Fintype.card_bool]
+  norm_num
 
 end ShortTermReversal
