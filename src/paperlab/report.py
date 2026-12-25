@@ -242,7 +242,8 @@ def scoreboard(found: List[Study]) -> str:
 
 
 def _citation(paper: Dict[str, Any]) -> str:
-    names = [a.split()[-1] for a in paper["authors"]]
+    authors = paper["authors"] if isinstance(paper["authors"], list) else re.split(r",\s*|\s+and\s+", paper["authors"])
+    names = [a.split()[-1] for a in authors]
     who = names[0] if len(names) == 1 else " and ".join(names) if len(names) == 2 else f"{names[0]} et al."
     return f"{who} ({paper['year']}), {paper.get('journal_short', paper['journal'])}"
 
@@ -265,14 +266,14 @@ def _totals_text(totals: Counter) -> str:
 # ------------------------------------------------------------- writing the pages
 
 
-def insert(file: Path, block: str) -> bool:
-    """Replace the generated part of a Markdown file; True if it changed."""
+def insert(file: Path, block: str, save: bool = True) -> bool:
+    """Replace the generated part of a Markdown file; True if it is not what it was. Without ``save`` the file stays as it is."""
     text = file.read_text(encoding="utf-8")
     if START not in text or END not in text:
         raise ValueError(f"{file.relative_to(ROOT)} has no place for the results")
     head, rest = text.split(START, 1)
     new = f"{head}{START}\n{block}\n{END}{rest.split(END, 1)[1]}"
-    if new != text:
+    if new != text and save:
         file.write_text(new, encoding="utf-8")
     return new != text
 
@@ -291,8 +292,8 @@ def table_block(file: Path, columns: Optional[List[str]] = None) -> str:
     return "\n".join(lines)
 
 
-def insert_tables(file: Path, sealed: bool = False) -> bool:
-    """Refresh every saved table that a page of a study shows; True if one changed."""
+def insert_tables(file: Path, sealed: bool = False, save: bool = True) -> bool:
+    """Refresh every saved table that a page of a study shows; True if one was old. Without ``save`` the file stays as it is."""
 
     def fresh(found: re.Match) -> str:
         head = found[0].split("\n", 1)[0]
@@ -309,30 +310,30 @@ def insert_tables(file: Path, sealed: bool = False) -> bool:
     if len(MARK.findall(text)) != 2 * len(TABLE.findall(text)):
         raise ValueError(f"{file}: a mark of a table is misspelt or has no end, so the table would never be refreshed")
     new = TABLE.sub(fresh, text)
-    if new != text:
+    if new != text and save:
         file.write_text(new, encoding="utf-8")
     return new != text
 
 
-def write_study(study: Study) -> List[str]:
-    """Refresh the pages of one study; the names of the files that changed."""
+def write_study(study: Study, save: bool = True) -> List[str]:
+    """Refresh the pages of one study; the names of the files that changed or, without ``save``, that are old."""
     changed, readme = [], study.path / "README.md"
     if readme.exists() and (study.path / "results" / "results.json").exists():
         results = load(study)
-        if insert(readme, study_block(study, results)):
+        if insert(readme, study_block(study, results), save):
             changed.append(str(readme.relative_to(ROOT)))
-        changed += [str(f.relative_to(ROOT)) for f in sorted(study.path.glob("*.md")) if insert_tables(f, results["sealed"])]
+        changed += [str(f.relative_to(ROOT)) for f in sorted(study.path.glob("*.md")) if insert_tables(f, results["sealed"], save)]
     return list(dict.fromkeys(changed))
 
 
-def write_all() -> List[str]:
-    """Refresh every report, the catalogue and the front page; the names of the files that changed."""
+def write_all(save: bool = True) -> List[str]:
+    """Refresh every report, the catalogue and the front page; the names of the files that changed or, without ``save``, that are old."""
     found = studies()
-    changed = [name for study in found for name in write_study(study)] + catalogue.write(ROOT / "catalogue", found)
-    if insert(ROOT / "README.md", scoreboard(found)):
+    changed = [name for study in found for name in write_study(study, save)] + catalogue.write(ROOT / "catalogue", found, save)
+    if insert(ROOT / "README.md", scoreboard(found), save):
         changed.append("README.md")
     made = {study.slug: load(study) for study in found if (study.path / "results" / "results.json").exists()}
-    return changed + shelf.write(ROOT / "library", found, made)
+    return changed + shelf.write(ROOT / "library", found, made, save)
 
 
 def stale(found: List[Study]) -> List[str]:
