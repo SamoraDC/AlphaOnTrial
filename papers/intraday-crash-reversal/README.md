@@ -5,11 +5,11 @@ stocks](https://doi.org/10.1080/14697680600699894), *Quantitative Finance* 6(4),
 [open working paper](https://arxiv.org/abs/cond-mat/0406696) of June 2004; tables and pages below are those of that version, not of the journal. We found no code by
 the authors.
 
-> **Resumo.** Em ações da Nasdaq, de 2000 a 2002, o preço subia 1,9% na hora seguinte a uma queda de mais de 4%. Aplicamos a mesma regra aos futuros de
-> criptomoedas da Binance. De 2021 a 2026 houve 8.108 dessas quedas e o preço não voltou: em média caiu mais 0,13% na hora seguinte, o que pode ser acaso.
-> Quem comprou nos primeiros cinco minutos perdeu 0,38% por operação depois dos custos. Comprar todas as quedas parecia ótimo em 2020 (ganho de 0,91%
-> depois dos custos) e deu prejuízo de 0,18% nos anos seguintes: um ano bom não prova uma estratégia. Só nos contratos mais negociados o preço subiu; os 0,27%
-> que sobraram ali depois dos custos também podem ser acaso.
+> **Summary.** In Nasdaq stocks, from 2000 to 2002, the price rose 1.9% in the hour after a fall of more than 4%. We applied the same rule to the
+> crypto futures of Binance. From 2021 to 2026 there were 8,108 such falls and the price did not come back: on average it fell another 0.13% in the
+> next hour, which may be chance. Whoever bought in the first five minutes lost 0.38% a trade after costs. Buying every fall looked great in 2020 (a
+> gain of 0.91% after costs) and lost 0.18% in the years after: one good year does not prove a strategy. Only in the most traded contracts did the
+> price rise; the 0.27% left there after costs may also be chance.
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
