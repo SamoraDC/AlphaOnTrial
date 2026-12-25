@@ -21,7 +21,7 @@ assumptions say; it shows what follows if it is.
   (`fast_enough_iff`). If it is worth no more than the cost, no speed helps (`speed_does_not_help`).
 
 <!-- proofs: written by `python -m paperlab report`, do not edit -->
-**261 theorems** about 39 papers.
+**264 theorems** about 39 papers.
 
 ## Betting against beta
 
@@ -127,6 +127,9 @@ assumptions say; it shows what follows if it is.
 - If a round trip costs something and the fills given up were on average worth at least a market order at the end, a rule that helps a client who waits with a limit order, or a trader who need not trade, helps the client with market orders as well (for the first of them: the rule used only while the limit order is open); the reverse is false. (`the_client_gains_first`)
 - What the rule adds to waiting is what it adds without fees, less the taker's fee above the maker's times the share of fills given up; so if it adds nothing before fees, it helps under no fee table in which market orders are at least as dear as filled limit orders. (`waiting_gives_up`)
 - In our numbers the deeper book takes back two thirds of what the client with market orders saves; the waiting client would gain only if a filled limit order paid at least 1.66 basis points more in fees than a market order; and the book alone takes more than seven times what a trader gains who need not trade. (`what_we_measured`)
+- If a last test on new days confirms each worthless candidate with a chance of at most alpha, and the new days are independent of the old ones, the chance that a worthless candidate is chosen and confirmed is at most alpha times the chance that a worthless one is chosen, whatever the search was and however many candidates it had; if being chosen on the old days raises the chance that a worthless candidate is confirmed on the new ones by at most some amount, that amount is added to alpha. (`one_last_test`)
+- If the new days are independent of the old ones, the new average of the chosen candidate is on average its true value, however it was chosen. (`the_new_average_is_honest`)
+- If each of n worthless candidates looks good on the old days with a chance of alpha, independently of the others, at least one looks good with the chance 1 - (1 - alpha)^n: more than 99% for a hundred candidates and 5%. (`the_search_finds_luck`)
 
 ## What a backtest without delay invents
 
