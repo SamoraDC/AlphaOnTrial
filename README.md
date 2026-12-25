@@ -11,7 +11,7 @@ is not to knock papers down. It is to learn what works, where, for how long, and
 ## Scoreboard
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
-**17 studies.** Reproduction: reproduced 9, partly 4, not testable 4. After the sample: holds 4, present 2, still positive 2, decayed 1, inconclusive 3, mostly gone 1, absent 2, nothing to follow 1, too few data 1. Tradable after costs: not shown 10, no 4, not a strategy 3.
+**19 studies.** Reproduction: reproduced 10, partly 4, not testable 5. After the sample: holds 4, present 3, still positive 3, decayed 1, inconclusive 3, mostly gone 1, absent 2, nothing to follow 1, too few data 1. Tradable after costs: not shown 11, no 5, not a strategy 3.
 
 ### Bonds, currencies and commodities
 
@@ -39,12 +39,14 @@ Who pays:
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | [What a backtest without delay invents](papers/exploratory-latency/README.md) | Albers et al. (2025), QF | basis points per order | 2.09 | 1.43 | 2.35 (17.4)\* | 164% | −0.38 → −11.5 (−62.6)\* | holds |
 | [Market making](papers/market-making/README.md) | Avellaneda and Stoikov (2008), QF | % of the risk of symmetric quotes | 48.0 | 51.5 | 56.5 (31.5)\* | 110% | −94.6 → −1,350 (−11.1)\* | holds |
+| [Mechanical arbitrage](papers/mechanical-arbitrage/README.md) | Budish et al. (2015), QJE | basis points | 0.74 | other data | 0.73 (22.0)\* | – | 0.88 → −22.2 (−146.5)\* | present |
 | [Order flow imbalance](papers/order-flow-imbalance/README.md) | Cont et al. (2014), JFEC | R² in % | 65.0 | other data | 67.7 (68.1)\* | – | n/a | present |
 
 Who pays:
 
 - **What a backtest without delay invents**: The slow follower: he is filled mostly when the price does not move his way, and pays the book and two fees. Where a fast trader wins, the owner of the old quote pays.
 - **Market making**: In the model, traders in a hurry; on Binance, the slow dealer himself, whose quotes are filled mostly when the price is running through them.
+- **Mechanical arbitrage**: Owners of resting orders in the inverse contract, who lose more when hit on the side of an open gap; and whoever trades the gap with public fees.
 - **Order flow imbalance**: The owners of resting orders: the price moves further against them within ten seconds than they earned at the fill.
 
 ### Market timing and calendar
@@ -90,6 +92,7 @@ Who pays:
 | [Betting against beta](papers/betting-against-beta/README.md) | Frazzini and Pedersen (2014), JFE | % per month | 0.70 | 0.68 | 0.50 (2.9)\* | 74% | 0.48 → 0.36 (1.3) | still positive |
 | [Momentum](papers/momentum/README.md) | Jegadeesh and Titman (1993), JF | % per month | 1.31 | 1.33 | 0.70 (1.9) | 53% | 0.84 → 0.19 (0.6) | inconclusive |
 | [Short-term reversal](papers/short-term-reversal/README.md) | Jegadeesh (1990), JF | % per month | 1.99 | 2.38 | 0.70 (2.6)\* | 30% | −0.36 → −2.01 (−6.6)\* | decayed |
+| [Triple momentum](papers/triple-momentum/README.md) | Chen et al. (2014), JBF | % per month | 0.59 | 0.58 | 0.52 (3.4)\* | 90% | 0.17 → −0.35 (−1.8) | still positive |
 | [Value and size](papers/value-and-size/README.md) | Fama and French (1993), JFE | % per month | 0.40 | 0.38 | 0.23 (1.0) | 62% | 0.18 (0.8) | inconclusive |
 
 Who pays:
@@ -97,6 +100,7 @@ Who pays:
 - **Betting against beta**: Investors who want more than the market but may not or will not borrow, so they hold high-beta stocks that pay too little for their risk.
 - **Momentum**: Holders of past losers and people who sell winners early, most likely because they do not want to admit a loss; followers of the rule pay in crashes such as 2009.
 - **Short-term reversal**: Hurried sellers of falling stocks, whose loss no longer shows, and those who own or buy stocks that just rose, whose loss still does.
+- **Triple momentum**: Perhaps private investors in smaller companies who sell on good news and buy on bad; a hypothesis from another study of brokerage accounts, our data do not show it.
 - **Value and size**: In the sample, most likely buyers of popular growth stocks, among them fund managers; from 2007 to 2020 those who bet on cheap companies.
 
 ### The effect of publication
