@@ -3,10 +3,11 @@
 Kakushadze (2016), [101 Formulaic Alphas](https://doi.org/10.1002/wilm.10525), *Wilmott* 2016(84), 72–80, July 2016. We read the third version on [arXiv](https://arxiv.org/abs/1601.00991) of March 2016; pages below are those of
 its PDF. The first version was public on 5 January 2016. The formulas are "also computer code" (p. 1), but the returns behind the tables belong to WorldQuant and are not public.
 
-> **Resumo.** O artigo publicou 101 fórmulas de um fundo que, em ações dos Estados Unidos, tinham em média um índice de Sharpe (ganho por unidade de risco) de 2,27 ao ano, antes de custos. Os dados do fundo são secretos, então não
-> dá para refazer a conta; testamos as fórmulas em outro mercado, os 50 futuros mais negociados da Binance. De 2021 a 2026 a fórmula média não rendeu nada nem antes dos custos, e a mistura de todas perdeu 26,2% ao ano depois
-> deles: não dá para operar. Misturar muitas fórmulas divide o risco, mas não cria um ganho que não existe. Não vimos ninguém pagando a quem segue as fórmulas; quem paga é o próprio seguidor, em taxas e na diferença entre o preço
-> de compra e o de venda, porque gira quase o capital inteiro todo dia.
+> **Summary.** The paper printed 101 formulas of a fund that, in US stocks, had an average Sharpe ratio (gain per unit of risk) of 2.27 a year
+> before costs. The fund's data are secret, so the calculation cannot be repeated; we tested the formulas in another market, the 50 most traded
+> futures of Binance. From 2021 to 2026 the average formula earned nothing even before costs, and the mix of all lost 26.2% a year after them: it
+> cannot be traded. Mixing many formulas divides the risk but does not create a gain that is not there. We saw nobody paying those who follow the
+> formulas; the followers pay, in fees and in the gap between buying and selling prices, because they turn over almost the whole capital every day.
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
