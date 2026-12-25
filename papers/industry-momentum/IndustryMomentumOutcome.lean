@@ -196,8 +196,8 @@ theorem same_gain_other_costs : 2.9 * fastGain < costPerDollar * fastTraded ∧ 
     ∧ slowTraded < 4 / 6 ∧ costPerDollar * (4 / 6) < slowGain := by
   norm_num [costPerDollar, fastGain, fastCost, fastTraded, slowGain, slowTraded]
 
-/-- That small rest cannot be told from luck. If later months go on as these did, it takes more than 1230 of them, over a hundred years, until
-it is expected to reach a t-value of two. -/
+/-- The little that is left cannot be told from luck. If later months go on as these did, it takes more than 1230 of them, over a hundred years,
+before it is expected to reach a t-value of two. -/
 theorem a_century_to_know {mean σ m : ℝ} (effect : 0 < mean) (noise : 0 < σ) (more : 0 ≤ m)
     (seen : Common.expectedT mean σ months = slowNetT) (enough : 2 ≤ Common.expectedT mean σ m) : 1230 < m := by
   have := (Common.observations_needed (n := months) effect noise (by norm_num [months]) more (by norm_num : (0 : ℝ) < 2)).1 enough
