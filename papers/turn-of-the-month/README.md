@@ -5,11 +5,12 @@ Studies* 1(4), 403–425. **We could read only the abstract**: no legal open cop
 [Pham (2005)](https://summit.sfu.ca/_flysystem/fedora/sfu_migrate/10272/etd2038.pdf) and
 [Ramsundhar (2008)](https://summit.sfu.ca/_flysystem/fedora/sfu_migrate/655/GAWM%202008%2C%20Ramsundhar%2C%20S..pdf). No code was found.
 
-> **Summary.** From 1897 to 1986 almost all of the gain of the Dow Jones index came in four days a month: the last trading day and the first three
-> of the next month. We confirm it: these days earned 0.41% a month more than four ordinary days. After the sample 0.19% was left, less than half by
-> the best estimate, and since publication 0.14%, which may already be luck. The rest of the month, which hardly earned anything before, now earns
-> 0.47%: whoever holds stocks only on these four days gives up half of what stocks pay, and a profit after costs is not shown. The payers are
-> probably funds that have to sell before the month ends to have cash; this comes from another study, not from our data.
+> **Summary.** From 1897 to 1986 almost all of the gain of the Dow Jones index came in four days a month: the last trading day and the first three of
+> the next month. We confirm it: these days earned 0.41% a month more than four average days. After the sample the lead was 0.19%, by the best
+> estimate less than half of what it had been, and since publication it has been 0.14%, which may already be luck. The rest of the month, which hardly
+> earned anything before, now earns 0.47%. So people who hold stocks only on these four days give up half of what stocks pay, and we cannot show a
+> profit after costs. The payers are probably funds that have to sell before the month ends because they need cash; this comes from another study, not
+> from our data.
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
@@ -31,7 +32,7 @@ Studies* 1(4), 403–425. **We could read only the abstract**: no legal open cop
 
 - Left after the sample: **46%** of the effect in the sample (95% interval 3% to 96%). The drop is 0.22 (t = 2.18, p = 0.017).
 - Half-life, if it decayed exponentially from the end of the sample: 15.6 years (95% interval 0.88 to 367).
-- What these data can show: an unchanged effect would come out above zero with probability 100%; the smallest effect found with 80% is 0.25. The loss of half of it would show as a drop with probability 64%, and as *decayed* less often, since it must also stay above zero.
+- What these data can show: an unchanged effect would come out above zero with probability 100%; the smallest effect that would be found with a probability of 80% is 0.25. If half of the effect were lost, this would show as a drop with probability 64%, and as *decayed* less often, since the effect must then also stay above zero.
 - Most likely single break: 1991-06, from 0.44 to 0.090, p = 0.012 (searched from 1903-07 to 2020-06).
 
 ![The four days minus four average days, Dow over time](results/effect.svg)
@@ -45,9 +46,10 @@ Almost all of the gain of stocks came around the turn of the month. From 1897 to
 trading day of a month and the first three of the next (pp. 418–419). An average period of four days brought 0.061%, and the whole month 0.349%. So
 the other days lost money.
 
-The title asks a second question, for whoever tries enough calendars finds one that worked. The authors answered with ninety years of prices, where
-[Ariel (1987)](https://doi.org/10.1016/0304-405X(87)90066-3) had used nineteen, and found "persistently anomalous returns"
-([abstract](https://academicnewsletter.sufe.edu.cn/info/355994), p. 403). Ariel's years are among the ninety, so only part of them is new.
+The title asks a second question: is the pattern real? Anybody who tries enough calendar rules finds one that worked in the past. The authors answered
+with ninety years of prices, where [Ariel (1987)](https://doi.org/10.1016/0304-405X(87)90066-3) had used nineteen, and found "persistently anomalous
+returns" ([abstract](https://academicnewsletter.sufe.edu.cn/info/355994), p. 403). Ariel's years are among the ninety, so only part of the evidence is
+new.
 
 ## Reproduction
 
@@ -55,30 +57,32 @@ The four days are reproduced; the loss on the other days is not. In the sample t
 month, as in the paper, and 0.50% in all.
 
 **Whether the rest of the month lost money depends on how one counts.** In plain percentages the other days gained 0.022% a month; in logarithms,
-which count swings as losses, they lost 0.088% ([sums](results/sums.csv)). The paper may have used logarithms; the theses do not say. A holder earns
-plain percentages. The paper has 1,052 months, we have 1,070.
+whose sum becomes smaller when prices swing, they lost 0.088% ([sums](results/sums.csv)). The paper may have used logarithms; the theses do not say.
+What a holder earns is the plain percentage. The paper has 1,052 months, we have 1,070.
 
-The ninth to the fifth day before the end of a month lost 0.14% together, against 0.16% in the paper (t = 2.0). Without the turn of the year 0.39% is
-left. For all US stocks with dividends, from August 1926, the four days were 0.49% ahead.
+The ninth to the fifth day before the end of a month lost 0.14% together, against 0.16% in the paper (t = 2.0; the t-value is an average divided by
+its uncertainty, and above about two luck alone is an unlikely explanation). Without the turn of the year the four days are still 0.39% ahead of four
+average days. For all US stocks with dividends, from August 1926, the four days were 0.49% ahead.
 
-Among 16 windows of four days in a row, the paper's was the best in the sample ([windows](results/windows.csv)). Such a choice flatters, but not up to
-t = 7.9.
+Among 16 windows of four days in a row, the paper's was the best in the sample ([windows](results/windows.csv)). Choosing the best of many windows
+makes a result look better than it is, but not by so much that it could explain t = 7.9.
 
 ## After the sample
 
-**The best estimate is that a little less than half is left, and the four days no longer carry the month.** They earned 0.19% more than four average
-days (t = 2.2), less than before (p = 0.017). *Decayed* says no more than this: above zero, and smaller than in the sample. What is left may be
-anything from 3% to 96%.
+**The best estimate is that a little less than half is left, and the four days no longer bring almost all of the gain of the month.** They earned
+0.19% more than four average days (t = 2.2), less than before (p = 0.017, the probability of such a fall by luck alone). The verdict *decayed* says no
+more than this: above zero, and smaller than in the sample. What is left may be anything from 3% to 96%.
 
-**The split at publication says little.** The 1.06% before it comes from only 28 months. The 457 months since show 0.14%, which may be chance (t =
-1.6); the whole market with dividends shows 0.18% (t = 2.1). In the figure the effect was already weak in the last ten years of the sample, strong
-again in the next ten, and near zero from about 2006 on. The most likely break is in 1991 for the Dow, in 2002 for the whole market.
+**The split at publication says little.** The 1.06% between the end of the sample and publication comes from only 28 months. The 457 months since show
+0.14%, which may be chance (t = 1.6); the whole market with dividends shows 0.18% (t = 2.1). In the figure the effect was already weak in the last ten
+years of the sample, strong again in the next ten, and near zero from about 2006 on. The most likely break is in 1991 for the Dow, in 2002 for the
+whole market.
 
 **The rest of the month now pays.** The other days earned 0.47% a month (t = 2.8), after 0.022% in the sample; the difference is less certain (t =
 1.9). The answer to our title is now no: the four days bring 0.34 of the 0.81% that the Dow gains in a month. So the main measure fell for two
 reasons: the four days earn less, and the average day earns more. Neither change is certain by itself.
 
-**Inside the month the gain now begins earlier.** We saw this after the opening: a description, not a test.
+**Inside the month the gain now begins earlier.** We saw this only after the later data had been opened, so it is a description, not a test.
 
 <!-- table days: Trading day, Paper %, Ours %, After the sample % -->
 | Trading day | Paper % | Ours % | After the sample % |
@@ -99,13 +103,13 @@ reasons: the four days earn less, and the average day earns more. Neither change
 June 1986.*
 
 The last day, once one of the best, now loses 0.04%, which cannot be told from zero. (With all US stocks and dividends it still gained a little, in a
-check that is not among the saved results.) The three days before it gain 0.30% together, more than half of what all other days bring. The seven days
-from −4 to 3 rose 0.57% a month in the sample and 0.64% since. Every size of company kept something: 0.33% for the smallest tenth, 0.19% for the
+check that is not among the saved results.) The three days before it now gain 0.30% together, more than half of what all other days bring. The seven
+days from −4 to 3 rose 0.57% a month in the sample and 0.64% since. Every size of company kept something: 0.33% for the smallest tenth, 0.19% for the
 largest ([sizes](results/sizes.csv), t from 2.1 to 3.1).
 
 ## Can it be traded?
 
-**A profit is not shown, and whoever left the market for the rest of the month gave up half of what it paid.**
+**A profit is not shown, and anybody who left the market for the rest of the month gave up half of what it paid.**
 
 <!-- table strategies: Window, Strategy, Above bills % per year, Volatility % per year, Sharpe ratio, Worst month % -->
 | Window | Strategy | Above bills % per year | Volatility % per year | Sharpe ratio | Worst month % |
@@ -122,47 +126,51 @@ largest ([sizes](results/sizes.csv), t from 2.1 to 3.1).
 
 *The whole US market with dividends. Sample: August 1926 to June 1986; after it: to October 2026. Months added up, not compounded.*
 
-In the sample the four days earned almost as much as the whole month with about a third of the swings. Since then they earned 4.56 of 9.14% a year
-above bills with about half of the swings. Per unit of risk (Sharpe ratio) that is a tie before costs, and 0.46 against 0.60 after them, which may be
-chance (t = −0.6).
+In the sample the four days earned almost as much as the whole month with about a third of the swings. Since then they have earned 4.56 of 9.14% a
+year above bills (short loans to the US government) with about half of the swings. The gain per unit of risk is the Sharpe ratio, the gain above bills
+divided by the volatility. Before costs it is about the same for the four days and the whole month. After costs it is 0.46 for the four days against
+0.60 for the whole month, a difference that may be chance (t = −0.6).
 
-**The verdict depends on the cost.** We charge 0.10% for the one round trip a month. Against four average days 0.14% a month is then left (t = 1.5).
-Before costs the interval starts at 0.05%, so only a round trip below that would turn the answer into *yes*. The CME Group, which sells the futures,
-counted [0.029% for them and 0.065% or more for funds](https://thehedgefundjournal.com/the-big-picture-d1/) in 2015, not for all forty years. And
-since the publication the interval starts just above zero before any cost. It is also a gain over four average days, not over staying invested. For
-most of the sample 0.10% is far too low. Nothing is borrowed or sold short: what is missing is the size of the effect.
+**The verdict depends on the cost.** We charge 0.10% for the one round trip a month (buying once and selling once). After this cost the four days are
+0.14% a month ahead of four average days (t = 1.5). Before costs the interval starts at 0.05%, so the answer would become *yes* only if a round trip
+cost less than that. The CME Group, which sells index futures, put the cost at [0.029% for them and 0.065% or more for
+funds](https://thehedgefundjournal.com/the-big-picture-d1/) in 2015, but trading was not that cheap in all forty years. And in the data since
+publication the interval starts just above zero even before costs. Besides, this is a gain over four average days, not over staying invested. For most
+of the sample 0.10% is far too low. The rule needs no borrowing and no short selling; the problem is that the effect is too small.
 
 ## Who pays
 
-**In the authors' view.** Not read. A [third thesis](https://summit.sfu.ca/_flysystem/fedora/sfu_migrate/8197/etd3080.pdf) (Choi and Kong, 2007)
-reports that they suspected buying by pension funds at the end of the month: weak evidence.
+**In the authors' view.** We could not read it. A [third thesis](https://summit.sfu.ca/_flysystem/fedora/sfu_migrate/8197/etd3080.pdf) (Choi and Kong,
+2007) reports that the authors suspected buying by pension funds at the end of the month. This is weak evidence.
 
-**In the data.** Prices show when somebody pays, not who. They would fit people who need cash at the end of the month: weak days until the fifth from
-the end, then mostly a rise. The weak days alone are not clear (0.12% a month, t = 1.1).
+**In the data.** Prices show when somebody pays, not who. Our prices would fit people who need cash at the end of the month: the days up to the fifth
+from the end are weak, and after them prices mostly rise. The loss on the weak days is not clear by itself (0.12% a month, t = 1.1).
 
 **Why they accept it.** Etula, Rinne, Suominen and Vaittinen ([2020](https://doi.org/10.1093/rfs/hhz054), [open
 copy](https://acris.aalto.fi/ws/portalfiles/portal/40965155/hhz054.pdf)) looked at the trades of hundreds of institutions from 1999 to 2013. Pensions
-and dividends are due at the turn of the month, so funds sell before and buy after it. The authors put the cost at 30.6 billion dollars a year, scaled
-up from a tenth of the trades, "eventually borne by the clients of the institutions" (p. 81). A manager who sold a week earlier would do better on
-average, but look bad whenever the market then rose. *This is evidence from another study,* and disputed: McConnell and Xu
+and dividends are due at the turn of the month, so funds sell before it and buy after it. The authors put the cost at 30.6 billion dollars a year,
+scaled up from a tenth of the trades, "eventually borne by the clients of the institutions" (p. 81). A manager who sold a week earlier would do better
+on average, but would look bad whenever the market then rose. *This is evidence from another study,* and disputed: McConnell and Xu
 ([2008](https://doi.org/10.2469/faj.v64.n2.11), [abstract](https://ideas.repec.org/a/taf/ufajxx/v64y2008i2p49-64.html)) found that buying at the end
 of the month, measured by trading volume or by the money flowing into stock funds, does not cause the pattern.
 
-**What changed.** Our costs are not the reason, for the fall is there before them. Luck in the sample may be a part, but hardly all of it (t = 7.9
-there, p = 0.017 for the fall). Less risk is not visible: the four days swing as much as before (7.33 after 7.01% a year). Traders who learned of the
-pattern and payers who changed their days are both possible; our numbers cannot tell them apart. Two hypotheses for the gain on earlier days:
+**What changed.** Costs are not the reason, because the lead of the four days is smaller even before costs. Luck in the sample may be part of the
+reason, but hardly all of it (t = 7.9 there, p = 0.017 for the fall). We do not see that the risk became smaller: the four days swing as much as
+before (7.33 after 7.01% a year). Traders who learned of the pattern and payers who changed their days are both possible; our numbers cannot tell them
+apart. Two hypotheses for the gain on earlier days:
 
-- **Others come first.** Who gets money on the last day can buy three days earlier, and some futures funds hold more stock from then on (the 2020
-  study, pp. 83 and 93). They take part of the rise first.
+- **Others buy earlier.** Investors who will receive money on the last day can buy three days earlier, and some futures funds hold more stocks from
+  then on (the 2020 study, pp. 83 and 93). They take part of the rise before the other buyers arrive.
 - **Settlement became faster.** A sale used to bring cash after five business days, then after [three from June
   1995](https://www.govinfo.gov/content/pkg/FR-1995-05-17/html/95-12007.htm), [two from September
   2017](https://www.govinfo.gov/content/pkg/FR-2017-03-29/html/2017-06037.htm) and [one from May
-  2024](https://www.govinfo.gov/content/pkg/FR-2023-03-06/html/2023-03566.htm). With three days, whoever needs cash on the morning of the last day
-  must sell by the fifth last. The three days after that are those that gain now. In Europe the recovery changed when settlement did, in 2014 (pp.
-  89–90). But each step should push the gain *towards* the end of the month. Our table mixes all these rules and tests nothing.
+  2024](https://www.govinfo.gov/content/pkg/FR-2023-03-06/html/2023-03566.htm). When it takes three days, anybody who needs cash on the morning of the
+  last day must sell by the fifth day from the end. The three days after that are the ones that gain now. In Europe the recovery of prices changed
+  when settlement changed, in 2014 (pp. 89–90). But each step should push the gain *towards* the end of the month. Our table mixes years under all
+  these rules, so it tests nothing.
 
-Neither explains all of what the rest of the month gained. That is 0.45%, and the four days lost 0.15%. The difference is a month that rose more,
-whoever trades when.
+Neither hypothesis explains all of what the rest of the month gained. Compared with the sample, the rest of the month earns 0.45% more and the four
+days 0.15% less. The difference comes from a market that rose more over the whole month, and this does not depend on who trades when.
 
 ## What Lean proves
 
@@ -173,32 +181,34 @@ weaker result later does not prove that others trade the rule away.
 
 **Who pays.** People who must sell before a date and buy back after it push the price up on some days and down on others. The others lose exactly when
 this pressure is larger than the rise of value on them (`rest_loses_iff`). Such people never gain from their timing, and lose as soon as they move the
-price (`payers_lose`). Doubtful is that they hold the same again after each month: savings grow.
+price (`payers_lose`). The proof assumes that they hold the same amount again after each month. This is doubtful, because savings grow.
 
-**What went wrong.** [`TurnOfTheMonthOutcome.lean`](TurnOfTheMonthOutcome.lean) has these laws, the first two for any distribution of returns, all for
-any choice of days:
+**What went wrong.** [`TurnOfTheMonthOutcome.lean`](TurnOfTheMonthOutcome.lean) has these results. The first two hold for any distribution of returns,
+and all of them for any choice of days:
 
 - A rule that holds only some days beats holding always exactly when it keeps **a larger share of the premium than of the swings** (`rule_wins_iff`).
-  If all days are alike and unrelated, 4 of 21 days carry 44% of the swings (`days_alike`). Since the sample the rule keeps 48% of the swings and,
-  after costs, 37% of the premium.
-- Before costs, some money on the other days helps exactly when they earn more than their covariance with the four days (how far the two move
-  together) is worth (`other_days_worth_holding_iff`). In the sample they did not; now they do. So leaving the market completely is no longer best.
-- The other days get back exactly the pressure that leaves the four days, whether it moved or became smaller (`what_moved`). If value rises evenly
-  over the month, our main measure is this pressure (`excess_is_pressure`). It fell by 0.22%, about half of the 0.45% that the other days gained. The
-  rest is a market that rose more. That value rises evenly is an assumption.
+  The premium is what stocks earn above bills. If all days are alike and unrelated, 4 of 21 days carry 44% of the swings (`days_alike`). Since the end
+  of the sample the rule keeps 48% of the swings and, after costs, 37% of the premium.
+- Before costs, some money on the other days improves the Sharpe ratio exactly when these days earn more than a hurdle
+  (`other_days_worth_holding_iff`). The hurdle is higher when the other days and the four days move more closely together (their covariance). In the
+  sample these days did not earn that much; now they do. So leaving the market completely is no longer best.
+- The other days get back exactly the price pressure that leaves the four days, whether it moved to them or only became smaller (`what_moved`). If
+  value rises evenly over the month, our main measure is this pressure (`excess_is_pressure`). It fell by 0.22%, about half of the 0.45% that the
+  other days gained. The rest is a market that rose more. That value rises evenly is an assumption.
 
-The last theorem puts our numbers on the two sides as if they were the true averages. The data do not show that: the gap of the Sharpe ratios may be
-chance, and how much more the other days earn is uncertain. Nor does Lean show that payers move the market.
+The last theorem puts our numbers into these conditions as if they were the true averages. The data do not show that they are: the gap between the
+Sharpe ratios may be chance, and how much more the other days earn is uncertain. Nor does Lean show that payers move the market.
 
 ## Deviations and limits
 
 - **The article was not read.** Its numbers are second-hand and have no t-statistics. "Four days minus four average days" and the loss of the other
-  days are our subtractions.
-- **Later results were known before this design.** The [old project](https://github.com/SamoraDC/AlphaOnTrial/blob/42706b2/legacy/config/research/protocol.toml) (commit `875fbf2`) tested the four
-  days against the others for the US market from 1987 on, and the rule with the fund SPY from 1993 on, which it did not approve.
-- **So was the literature.** McConnell and Xu, a thesis and an [earlier version](https://orbilu.uni.lu/bitstream/10993/21145/1/Dash4Cash.pdf) of the
-  2020 study report the pattern in later years. A study of the Dow finds that [all calendar effects disappeared since the
-  1980s](https://ideas.repec.org/p/pre/wpaper/201902.html).
-- **What could overturn the result:** a cheaper round trip; the seven days on unseen data; daily trades of funds.
+  days are differences that we computed from them.
+- **Later results were known before this design.** The [old
+  project](https://github.com/SamoraDC/AlphaOnTrial/blob/42706b2/legacy/config/research/protocol.toml) (commit `875fbf2`) tested the four days against
+  the others for the US market from 1987 on, and the rule with the fund SPY from 1993 on, and it did not approve this rule.
+- **So were later results in the literature.** McConnell and Xu, a thesis and an [earlier
+  version](https://orbilu.uni.lu/bitstream/10993/21145/1/Dash4Cash.pdf) of the 2020 study report the pattern in later years. A study of the Dow finds
+  that [all calendar effects have disappeared since the 1980s](https://ideas.repec.org/p/pre/wpaper/201902.html).
+- **What could overturn the result:** a cheaper round trip, a test of the seven days on unseen data, or data on the daily trades of funds.
 - **The index.** [MeasuringWorth](https://www.measuringworth.com/datasets/DJA/) links two averages in December 1914. The closures of 1914 and 1933
   count as one day each.
