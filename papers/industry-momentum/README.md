@@ -123,7 +123,7 @@ leading to smaller companies, or a reward for real risk, and then nobody is fool
 
 **In the data** no loser is clearly seen. If somebody pays, it is mostly who lacks the strong industries: they beat the middle ones by 0.23% a month
 in the sample and 0.27% since (t = 2.0, just short of clear). Owners of weak ones gave up 0.067% and 0.099%, which may be luck. With the one-month
-rule the follower himself pays: 1.09% a month in assumed costs.
+rule it is the follower who pays: 1.09% a month in assumed costs.
 
 **Why they accept it.** *Hypothesis:* they are slow, and 0.37% a month is too little to notice. Evidence: Hou
 ([2007](https://doi.org/10.1093/revfin/hhm003), abstract) finds that small companies follow the large ones of their industry, mostly because bad news
