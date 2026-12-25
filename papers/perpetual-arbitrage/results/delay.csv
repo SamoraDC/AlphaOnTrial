@@ -1,0 +1,6 @@
+Days,Minutes waited,Without costs %,Maker fees %,Sharpe of Bitcoin,At market prices before costs %,At market prices after costs %
+in sample,0,111.514,25.941,4.52119,13.8451,11.3232
+in sample,5,47.6992,16.0371,4.25601,11.1675,8.64555
+in sample,15,42.2406,16.2443,5.00219,10.9636,8.44169
+in sample,60,31.7697,11.2907,4.27565,9.65207,7.13016
+in sample,240,22.3816,6.97489,4.39086,9.13575,6.61383
