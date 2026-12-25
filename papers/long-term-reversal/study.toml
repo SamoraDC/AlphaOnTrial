@@ -93,9 +93,9 @@ theorems = [
   "LongTermReversal.more_extreme_more_reversal",
 ]
 says = [
-  "Whatever the rule of choice, a bet on past losers earns the risk premium of the stocks it holds plus a fixed share of the past gap between winners and losers, and that share comes from overreaction alone.",
-  "If losers carry no higher risk premium than winners, a profit from buying losers means that prices had overreacted.",
-  "If people overreact, the rule whose losers and winners lie further apart earns more, as long as both carry the same risk premium.",
+  "In a model where prices are wrong only by overreaction, a bet on past losers earns on average the risk premium of the stocks it holds plus a fixed share of the past gap between winners and losers, whatever the rule of choice.",
+  "In this model, if losers carry no higher risk premium than winners, an expected profit from buying losers means that prices had overreacted.",
+  "In this model, if people overreact, the rule whose losers and winners lie further apart earns more on average, as long as both carry the same risk premium.",
 ]
 
 [proof.outcome]
