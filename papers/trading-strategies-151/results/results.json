@@ -1,11 +1,22 @@
 {
  "slug": "trading-strategies-151",
- "sealed": true,
+ "sealed": false,
  "design_sha256": "fe16c40c66709f57da0a2c63595b76dcf552fec8822a9965cb4d7bdc517b08db",
  "engine_sha256": "f4c2675e8f485bbaa943e6d3cf55b8d021dcbcfa7d507f06b12493cb462b4d82",
- "openings": [],
+ "openings": [
+  {
+   "design_commit": "6f71ab7c4a580870b9dffaf888a79493ce460aff",
+   "design_sha256": "fe16c40c66709f57da0a2c63595b76dcf552fec8822a9965cb4d7bdc517b08db",
+   "engine_commit": "6f71ab7c4a580870b9dffaf888a79493ce460aff",
+   "engine_sha256": "f4c2675e8f485bbaa943e6d3cf55b8d021dcbcfa7d507f06b12493cb462b4d82",
+   "opened": "2026-12-24",
+   "moved": []
+  }
+ ],
  "verdict": {
-  "reproduction": "not testable"
+  "reproduction": "not testable",
+  "after_sample": "present",
+  "tradable": "not shown"
  },
  "effects": {
   "sharpe": {
@@ -36,10 +47,38 @@
       "clear": false
      },
      "details": {}
+    },
+    "after_sample": {
+     "from": "2021-01-01",
+     "to": "2026-12-01",
+     "estimate": 0.221021,
+     "std_error": 0.103606,
+     "t": 2.13329,
+     "n": 2161,
+     "freedom": 66.0,
+     "interval": [
+      0.0141656,
+      0.427876
+     ],
+     "clear": true,
+     "net": {
+      "estimate": -0.0328803,
+      "std_error": 0.107253,
+      "t": -0.306566,
+      "n": 2161,
+      "freedom": 66.0,
+      "interval": [
+       -0.247019,
+       0.181258
+      ],
+      "clear": false
+     },
+     "details": {}
     }
    },
    "verdict": {
-    "reproduction": "not testable"
+    "reproduction": "not testable",
+    "after_sample": "present"
    }
   },
   "momentum": {
@@ -70,9 +109,38 @@
       "clear": false
      },
      "details": {}
+    },
+    "after_sample": {
+     "from": "2021-01-01",
+     "to": "2026-12-01",
+     "estimate": 49.0191,
+     "std_error": 21.2275,
+     "t": 2.30922,
+     "n": 2161,
+     "freedom": 66.0,
+     "interval": [
+      6.63692,
+      91.4012
+     ],
+     "clear": true,
+     "net": {
+      "estimate": 45.5956,
+      "std_error": 21.1741,
+      "t": 2.15337,
+      "n": 2161,
+      "freedom": 66.0,
+      "interval": [
+       3.32024,
+       87.871
+      ],
+      "clear": true
+     },
+     "details": {}
     }
    },
-   "verdict": {}
+   "verdict": {
+    "after_sample": "present"
+   }
   },
   "trend": {
    "windows": {
@@ -102,9 +170,38 @@
       "clear": false
      },
      "details": {}
+    },
+    "after_sample": {
+     "from": "2021-01-01",
+     "to": "2026-12-01",
+     "estimate": 37.8909,
+     "std_error": 27.0948,
+     "t": 1.39845,
+     "n": 2161,
+     "freedom": 66.0,
+     "interval": [
+      -16.2057,
+      91.9874
+     ],
+     "clear": false,
+     "net": {
+      "estimate": 27.9674,
+      "std_error": 27.2476,
+      "t": 1.02642,
+      "n": 2161,
+      "freedom": 66.0,
+      "interval": [
+       -26.4342,
+       82.369
+      ],
+      "clear": false
+     },
+     "details": {}
     }
    },
-   "verdict": {}
+   "verdict": {
+    "after_sample": "inconclusive"
+   }
   },
   "reversal": {
    "windows": {
@@ -134,9 +231,38 @@
       "clear": false
      },
      "details": {}
+    },
+    "after_sample": {
+     "from": "2021-01-01",
+     "to": "2026-12-01",
+     "estimate": 3.70133,
+     "std_error": 18.9475,
+     "t": 0.195346,
+     "n": 2161,
+     "freedom": 66.0,
+     "interval": [
+      -34.1286,
+      41.5313
+     ],
+     "clear": false,
+     "net": {
+      "estimate": -32.3534,
+      "std_error": 18.9699,
+      "t": -1.70551,
+      "n": 2161,
+      "freedom": 66.0,
+      "interval": [
+       -70.2281,
+       5.52125
+      ],
+      "clear": false
+     },
+     "details": {}
     }
    },
-   "verdict": {}
+   "verdict": {
+    "after_sample": "inconclusive"
+   }
   },
   "carry": {
    "windows": {
@@ -166,9 +292,38 @@
       "clear": false
      },
      "details": {}
+    },
+    "after_sample": {
+     "from": "2021-01-01",
+     "to": "2026-12-01",
+     "estimate": 14.0442,
+     "std_error": 18.932,
+     "t": 0.741822,
+     "n": 2161,
+     "freedom": 66.0,
+     "interval": [
+      -23.7548,
+      51.8432
+     ],
+     "clear": false,
+     "net": {
+      "estimate": 8.9109,
+      "std_error": 18.9489,
+      "t": 0.470259,
+      "n": 2161,
+      "freedom": 66.0,
+      "interval": [
+       -28.9218,
+       46.7436
+      ],
+      "clear": false
+     },
+     "details": {}
     }
    },
-   "verdict": {}
+   "verdict": {
+    "after_sample": "inconclusive"
+   }
   },
   "combined": {
    "windows": {
@@ -198,9 +353,38 @@
       "clear": false
      },
      "details": {}
+    },
+    "after_sample": {
+     "from": "2021-01-01",
+     "to": "2026-12-01",
+     "estimate": 2.42452,
+     "std_error": 13.437,
+     "t": 0.180435,
+     "n": 2161,
+     "freedom": 66.0,
+     "interval": [
+      -24.4034,
+      29.2524
+     ],
+     "clear": false,
+     "net": {
+      "estimate": -19.7673,
+      "std_error": 13.6064,
+      "t": -1.45279,
+      "n": 2161,
+      "freedom": 66.0,
+      "interval": [
+       -46.9335,
+       7.39882
+      ],
+      "clear": false
+     },
+     "details": {}
     }
    },
-   "verdict": {}
+   "verdict": {
+    "after_sample": "inconclusive"
+   }
   }
  },
  "sources": [
