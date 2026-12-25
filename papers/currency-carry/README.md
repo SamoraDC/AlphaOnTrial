@@ -5,11 +5,11 @@ Lustig, Roussanov and Verdelhan (2011), [Common Risk Factors in Currency Markets
 [archive of the University of Pennsylvania](https://repository.upenn.edu/handle/20.500.14332/34438).
 The authors publish [their data](https://web.mit.edu/adrienv/www/Data.html); we found no code.
 
-> **Resumo.** O artigo comprou moedas de juro alto e vendeu moedas de juro baixo: o câmbio devolveu menos de um terço da diferença de
-> juros, e sobravam 5,08% ao ano depois de custos. Reproduzimos 5,00% com os dados dos autores. De 2010 a maio de 2021, onde o arquivo
-> deles termina, sobraram 0,34% ao ano, com margem de erro de mais de 4 pontos para cada lado: não dá para dizer que morreu nem que vive.
-> Outra versão, com juros de bancos centrais e só moedas desenvolvidas, vai até novembro de 2026: 1,28% depois de custos, lucro não demonstrado.
-> Quem pagava, ao que tudo indica, era quem devia em moeda de juro alto e quem guardava moeda de juro baixo como abrigo para crises.
+> **Summary.** The paper bought currencies with high interest rates and sold those with low ones: exchange rates gave back less than a third of the
+> interest gap, and 5.08% a year was left after costs. We reproduce 5.00% with the authors' data. From 2010 to May 2021, where their file ends,
+> 0.34% a year was left, with a margin of error of more than 4 points on each side: we can say neither that it is dead nor that it lives. Another
+> version, with central bank rates and developed currencies only, runs to November 2026: 1.28% after costs, a profit not shown. The payers were, as
+> far as we can tell, those who owed high-rate currencies and those who held low-rate currencies as shelter from crises.
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
