@@ -1,12 +1,10 @@
-# Published results, later data
+# Alpha on Trial
 
-Famous results of quantitative finance, reproduced from public data and then tested on the years after the paper. The aim
-is not to knock papers down. It is to learn what works, where, for how long, and who pays for it.
+**What is left of published trading strategies?** Each study repeats a famous result of quantitative finance from public data, tests it once on later
+data, takes off the costs of trading, asks who pays for the gain, and proves the argument in the proof assistant Lean 4.
 
-> **Em português.** Cada pasta em `papers/` refaz um artigo publicado: reproduz o número do autor na amostra dele, mede
-> o mesmo efeito nos anos seguintes, calcula quanto sobrou (*alpha decay*), desconta custos, explica quem perde
-> dinheiro do outro lado e prova em Lean a matemática do argumento. Os relatórios são em inglês, com um resumo em
-> português no começo.
+The aim is not to knock papers down. It is to learn what works, where, for how long, and why. Like a clinical trial, every test has a design that is
+public before the data are opened, and every outcome is published.
 
 ## Scoreboard
 
@@ -218,9 +216,9 @@ the half-life and what the data could have shown; for a mean return with 180 obs
 
 ## Running it
 
-> **Para refazer tudo no seu computador:** `python rebuild.py` baixa os dados públicos, refaz as tabelas de livros de ofertas, roda todos os
-> estudos e compara cada tabela e cada número com os publicados aqui. Pode ser interrompido e continuado. Precisa de Python 3.12, de
-> [Rust](https://rustup.rs) e de espaço em disco; `python rebuild.py --help` explica as opções, entre elas guardar os arquivos originais.
+> **To rebuild everything on your own computer:** `python rebuild.py` downloads the public data, makes the order book tables again, runs all
+> studies and compares every table and every number with those published here. It can be stopped and continued. It needs Python 3.12,
+> [Rust](https://rustup.rs) and disk space; `python rebuild.py --help` explains the options, among them keeping the original files.
 
 ```bash
 python rebuild.py                            # everything: data, results, comparison with what is published
@@ -248,4 +246,5 @@ Data and articles are not in the repository: they belong to their publishers. Th
   repository. Lean checks the proofs, and other agents re-checked the statistics and found errors, which are corrected and told in the reports. No
   person but the reader has checked the interpretation.
 
-The trading project that used to live here is in [`legacy/`](legacy/README.md).
+The trading project that used to live here is in the history of the repository, up to commit
+[`42706b2`](https://github.com/SamoraDC/RustAlgorithmTrading/tree/42706b2/legacy).
