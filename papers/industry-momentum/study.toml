@@ -88,5 +88,22 @@ theorems = ["IndustryMomentum.split", "IndustryMomentum.industry_neutral_profit"
 says = [
   "In every month the profit of stock momentum is exactly the profit of industry momentum plus the profit of comparing each stock only with its own industry.",
   "What happens to a whole industry cancels in the second part, so its expected profit comes only from differences inside industries and from company news absorbed slowly.",
-  "If expected returns do not differ inside industries and the factor has no momentum, all of momentum is momentum of industries exactly when company news is not absorbed slowly on average.",
+  "If expected returns do not differ inside industries and the factor has no momentum, all of momentum is momentum of industries exactly when prices neither lag behind company news nor overdo it, on average.",
 ]
+
+[proof.outcome]
+module = "IndustryMomentumOutcome"
+theorems = ["IndustryMomentumOutcome.slow_rules_trade_little", "IndustryMomentumOutcome.pays_after_costs", "IndustryMomentumOutcome.same_gain_other_costs", "IndustryMomentumOutcome.fall_inside_industries"]
+says = [
+  "A rule that holds each ranking for h months trades at most 4/h dollars a month per dollar on each side, plus what prices moved, whatever it ranks.",
+  "A rule earns something after costs exactly when its trades cost less than its gain; a gain above the cost of trading 4/h dollars plus what prices moved is sufficient for that.",
+  "After the sample the rules of one month and of six months gained the same, but the trades of the first cost almost three times that gain and those of the second about half of it.",
+  "If industry momentum did not fall between two periods, all that stock momentum lost, or more, was lost in comparing stocks inside their industries.",
+]
+
+[summary]
+note = "Buying strong industries earned about the same small gain in all three periods since 1927, 0.30% to 0.37% a month, but no profit is shown after costs; the fast version of one month now loses clearly after them."
+who_pays = "Hypothesis: investors who are slow to take in news about an industry, and others who arrive late when it is already popular; our numbers show no loser clearly."
+kind = "momentum"
+horizon = "6 months"
+why = "The average gain of the six-month rule was small in every period, and after costs thirty years cannot tell it from luck; the one-month rule gains no more and trades almost six times as much."
