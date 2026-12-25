@@ -1,0 +1,50 @@
+[
+ {
+  "design_commit": "6cc00caf4bd22a650326d5d988e911459d0542ba",
+  "design_sha256": "ba10ba992f23c121ccae0f818cf6a38e0c03427f91ec60325541ffe51d35efd3",
+  "engine_commit": "72256b73ceb352afbaa4b56537003af9782f452c",
+  "engine_sha256": "0722ffa84e0310b388af31455d9f6c675474aeceee2ab51e6699c8580dccc311",
+  "opened": "2026-12-25",
+  "sealed": {
+   "taker_loss": {
+    "in_sample": {
+     "n": 24,
+     "estimate": 1.90934,
+     "std_error": 0.0145507,
+     "net": null,
+     "details": {}
+    }
+   },
+   "taker_gain": {
+    "in_sample": {
+     "n": 24,
+     "estimate": 1.09066,
+     "std_error": 0.0145507,
+     "net": null,
+     "details": {}
+    }
+   },
+   "naive_loss": {
+    "in_sample": {
+     "n": 24,
+     "estimate": 0.479063,
+     "std_error": 0.0269398,
+     "net": null,
+     "details": {}
+    }
+   },
+   "reversal_gain": {
+    "in_sample": {
+     "n": 12,
+     "estimate": -0.782684,
+     "std_error": 0.293174,
+     "net": null,
+     "details": {}
+    }
+   },
+   "taker_late": {},
+   "gain_fades": {}
+  },
+  "moved": []
+ }
+]
