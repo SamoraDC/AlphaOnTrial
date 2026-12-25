@@ -61,7 +61,7 @@ needs 1,000 days before its first forecast. We find 68.1% explained against 69.6
 | Days 1 to 10 |  | 77.4 | 65.6 |  | 42.3 | 21.1 |  | 93.9 | 102 |
 <!-- /table -->
 
-*Explained: share of the variation that HAR forecasts (R2). Saved: how much smaller its average error is than the AR(1)'s. ARFIMA: its error in
+*Explained: share of the variation that HAR forecasts (R²). Saved: how much smaller its average error is than the AR(1)'s. ARFIMA: its error in
 percent of HAR's, so below 100 is better than HAR. Two weeks ahead means days 10 to 20, by equation (12). [All errors](results/accuracy.csv).*
 
 - **Most of the first number is plain persistence.** The AR(1) alone explains 63.7% of tomorrow's volatility (64.0% in the paper).
@@ -138,7 +138,7 @@ estimated weights as exact.
 
 ## Deviations and limits
 
-- **What could overturn it.** The main number is an R2: a crisis raises it, and it does not fall if every forecast is wrong by the same amount. Option
+- **What could overturn it.** The main number is an R²: a crisis raises it, and it does not fall if every forecast is wrong by the same amount. Option
   prices may forecast better.
 - **Other data.** A fund instead of the futures, five-minute returns instead of every trade. The paper's data for bonds and the franc end in 2003,
   while ours begin in 2011 and 2008. **A violent week is missing:** the fund's file does not contain 5 to 9 February 2018. The E-mini futures have it,
