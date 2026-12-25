@@ -125,14 +125,13 @@ and a second after the fill 3.5 half-spreads on [its spot market](../market-maki
 
 ## What Lean proves
 
-[`RealizedSpreadTerm.lean`](RealizedSpreadTerm.lean) describes one trade. The trader in a hurry may know where the price will go, and the quotes learn it after a random time (exponential law). The expected realized spread is then the half-spread minus an impact that grows with time.
-If the news takes more in the end than the half-spread, there is a profit before one moment and a loss after it, and quotes that learn twice as fast halve that time. After costs a waiting order earns exactly when the half-spread exceeds all costs and either
-the news is worth no more than the difference or the order is closed in time; otherwise no speed helps. In the model every order is filled at once, a real one more often when the price is about to pass it.
+[`RealizedSpreadTerm.lean`](RealizedSpreadTerm.lean) describes one trade. The trader in a hurry may know where the price will go, and the quotes learn it after a random time (exponential law), large news as fast as small. The expected realized spread is then the half-spread minus an
+impact that grows with time. If the news takes more in the end than the half-spread, there is a profit before one moment and a loss after it; quotes that learn twice as fast halve that time. On average a waiting order earns after costs exactly when the half-spread exceeds them and either the news takes
+no more than the difference or the order is closed in time. If the costs reach the half-spread, no speed helps: the average dollar earned 1.17, a regular client's maker fee is 2. Left out: orders are filled more often when the price is about to pass.
 
-**What went wrong.** [`RealizedSpreadTermOutcome.lean`](RealizedSpreadTermOutcome.lean) asks two questions. *Is waiting a business?* Exactly when the half-spread earned at the fill plus the rebate exceeds the average move against the order, for any distribution of the two. We measured 1.17
-earned and a move of 1.80, half as much again. Only a rebate above 0.63 helps. *Why wait then?* A buyer waits, and buys at the market if nobody sold. If the price has no drift for him, what he misses costs exactly what filled
-orders lose. Waiting is then cheaper exactly when loss plus maker's fee is less than half-spread plus taker's fee, and the chance of a fill decides only how much he saves. With our numbers he pays 70% to 80% of a market order. Not shown: that he has no view, that
-a later market order costs the same, and that he loses like our orders, whose loss we took a minute after the fill and not at the end of the wait.
+**What went wrong.** [`RealizedSpreadTermOutcome.lean`](RealizedSpreadTermOutcome.lean) asks two questions. *Is waiting a business?* Exactly when what is earned at the fill plus the rebate exceeds the average move against the order. That was 1.80 against 1.17.
+*Why wait then?* A buyer waits, and buys at the market if nobody sold. Without a view, the missed moves cost him just what the price takes from filled orders, before their half-spread; waiting is cheaper exactly when loss plus maker's fee is less than half-spread plus taker's fee.
+With our numbers he then pays 70% to 80% of a market order. An average buyer should hurry only if he expects a rise above 2.1 (coarse steps: 3.3), over three times the average 0.63 of our signal. Not shown: that a later market order costs the same, and that he is filled and loses like our orders (loss a minute after the fill).
 
 ## Deviations and limits
 
