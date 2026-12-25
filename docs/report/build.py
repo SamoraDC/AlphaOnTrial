@@ -61,12 +61,15 @@ def render(text: str, folder: Path = ROOT, deeper: int = 0) -> str:
     out = MARKDOWN.render(text)
     out = re.sub(r"<table>.*?</table>", classified, out, flags=re.S)
     out = re.sub(r"<td.*?</td>", unbroken, out, flags=re.S)
+    out = re.sub(r"<th.*?</th>", lambda m: re.sub(r"(\d) (?=(?:s|bp|%)\b|%)", "\\1\u00a0", m[0]), out)
+    out = re.sub(r"(<[^>]*>)|\b\d{4}-\d\d-\d\d\b", lambda m: m[1] or f'<span class="nb">{m[0]}</span>', out)  # a date stays on one line
     out = re.sub(r'(<a href=")([^"]*)"', lambda m: m[1] + html.escape(address(folder, html.unescape(m[2])), quote=True) + '"', out)
     out = re.sub(r"<p>(?=(.*?)</p>)", lambda m: '<p class="whole">' if len(re.sub(r"<.*?>", "", m[1])) < 360 else m[0], out, flags=re.S)  # not cut at a page end
     if folder.parent.name == "papers":  # a file of results that is named without a link gets one
         here = SITE + folder.relative_to(ROOT).as_posix()
         out = re.sub(r"(?<!\">)<code>(results/[\w.]+)</code>", lambda m: f'<a href="{here}/{m[1]}"><code>{m[1]}</code></a>', out)
-    return out
+    out = re.sub(r"<code>(?=[^<]{1,40}</code>)", '<code class="nb">', out)
+    return re.sub(r'(<table class="short">(?:(?!</table>).)*</table>\s*)(<p[^>]*><em>.*?</p>)', r'<div class="whole">\1\2</div>', out, flags=re.S)  # a table and its note
 
 
 def classified(table: "re.Match[str]") -> str:
@@ -254,23 +257,23 @@ def answers() -> str:
 
 def groups() -> str:
     """What came out in each group of studies."""
-    head = ["Group", "Studies", "Came out as published", "Clearly there in later data", "Reversed, absent or mostly gone", "Gain after costs", "Loss after costs", "Cannot be told after costs"]
+    head = ["Group", "Studies", "Came out as published", "Later data: clearly there", "Not there or reversed", "Cannot be told", "After costs: a gain", "A loss", "Cannot be told"]
     rows = []
     for area, (title, _) in enumerate(AREAS):
         found = [s.verdict for s in STUDIES if s.area == area]
         repeated, traded = [v for v in found if v["reproduction"] != "not testable"], [v["tradable"] for v in found if v["tradable"] != "not a strategy"]
         clear, gone = (sum(v["after_sample"] in kind for v in found) for kind in (("holds", "present", "still positive", "decayed"), ("reversed", "absent", "mostly gone")))
-        rows.append([title, len(found), f'{sum(v["reproduction"] == "reproduced" for v in repeated)} of {len(repeated)}' if repeated else "–", clear, gone,
-                     *(f"{traded.count(word)} of {len(traded)}" for word in ("yes", "no", "not shown"))])
+        rows.append([title, len(found), f'{sum(v["reproduction"] == "reproduced" for v in repeated)}\u00a0of\u00a0{len(repeated)}' if repeated else "–", clear, gone, len(found) - clear - gone,
+                     *(f"{traded.count(word)}\u00a0of\u00a0{len(traded)}" for word in ("yes", "no", "not shown"))])
     body = "".join("<tr>" + "".join(f"<td>{cell}</td>" for cell in row) + "</tr>" for row in rows)
     return f'<table class="board"><thead><tr>{"".join(f"<th>{h}</th>" for h in head)}</tr></thead><tbody>{body}</tbody></table>'
 
 
 def datasets() -> str:
     """What each study read."""
-    words = {"same": "the same", "similar": "similar", "transfer": "another market"}
-    rows = "".join(f'<tr><td><a href="#{s.slug}">{html.escape(s.name)}</a></td><td>{html.escape("; ".join(s.design["data"]["sources"]))}</td>'
-                   f'<td>{words[s.design["data"]["fidelity"]]}</td></tr>' for s in STUDIES)
+    fidelity = {"same": "the same", "similar": "similar", "transfer": "another market"}
+    rows = "".join(f'<tr><td><a href="#{s.slug}">{html.escape(s.name)}</a></td><td>{words("; ".join(s.design["data"]["sources"]))}</td>'
+                   f'<td>{fidelity[s.design["data"]["fidelity"]]}</td></tr>' for s in STUDIES)
     rows = re.sub(r"<td.*?</td>", unbroken, rows.replace("realised", "realized"), flags=re.S)  # spelled as in the papers that defined it
     return f'<table class="board"><thead><tr><th style="width:42mm">Study</th><th>Data</th><th style="width:24mm">Next to the paper’s</th></tr></thead><tbody>{rows}</tbody></table>'
 
