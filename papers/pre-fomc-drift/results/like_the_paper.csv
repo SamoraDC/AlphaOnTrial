@@ -1,0 +1,10 @@
+Measure,Paper,"t, paper",Ours,"t, ours"
+"Mean on meeting days, %",0.36,3.7,0.353589,3.60025
+"Meeting days minus others, %",0.35,3.5,0.344468,3.45142
+"The same since 1980, %",0.27,3.9,0.26443,3.97813
+"Yearly gain on meeting days, %",2.9,,2.81719,
+"Yearly gain on other days, %",2.34,,2.22586,
+"Share of the premium on meeting days, %",55.3,,55.8629,
+Sharpe ratio of the meeting days,0.92,,0.88632,
+"Slope on the VIX, %",0.31,3.9,0.318937,2.02061
+"Slope on the VIX with 29 October 2008, %",,,0.226287,1.27738
