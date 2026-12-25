@@ -20,6 +20,8 @@ complete example. [`papers/publication-decay`](../papers/publication-decay) show
 3. Compare with the published number. Fix real mistakes. Do not tune: a choice needs a reason that would stand without
    seeing its effect on the result. What cannot be matched is reported.
 4. Commit and push the design. Then, and only then, `python -m paperlab finalize <study>` opens the later data.
+   Publish the opened numbers at once, before anybody interprets them: while the README holds a line "TODO after opening", the pages say that the
+   report is being written.
 5. Write the report from the results. Prove the theorem. Run `report`, `numbers`, `prove` and the tests. A second reader, who did not
    write the study, checks it against the article and the raw data.
 
