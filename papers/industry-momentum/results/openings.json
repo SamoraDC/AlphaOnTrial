@@ -6,5 +6,97 @@
    "industry_momentum"
   ],
   "note": "in the old project, under the protocol of commit `875fbf2`"
+ },
+ {
+  "design_commit": "0c856f44a990a0cfd4b6db740c88b08bd7d03ffb",
+  "design_sha256": "2decfbd4cb1aa7e859f0eeae48bcb6a57128674916af23b81c2ad4fd147928a7",
+  "engine_commit": "72256b73ceb352afbaa4b56537003af9782f452c",
+  "engine_sha256": "3a1cc9aa8e1fc46a93394661f2170dc2075b1c37d1305a184655d2f87979c1f3",
+  "opened": "2026-12-25",
+  "sealed": {
+   "industry_momentum": {
+    "in_sample": {
+     "n": 385,
+     "estimate": 0.300704,
+     "std_error": 0.175518,
+     "net": {
+      "estimate": 0.114773,
+      "std_error": 0.178549,
+      "t": 0.64281,
+      "n": 385,
+      "freedom": 21.0,
+      "interval": [
+       -0.25654,
+       0.486086
+      ],
+      "clear": false
+     },
+     "details": {
+      "turnover": 0.546856,
+      "cost": 0.185931
+     }
+    }
+   },
+   "winners_side": {
+    "in_sample": {
+     "n": 385,
+     "estimate": 0.233694,
+     "std_error": 0.119562,
+     "net": null,
+     "details": {}
+    }
+   },
+   "losers_side": {
+    "in_sample": {
+     "n": 385,
+     "estimate": 0.0670101,
+     "std_error": 0.107793,
+     "net": null,
+     "details": {}
+    }
+   },
+   "one_month": {
+    "in_sample": {
+     "n": 385,
+     "estimate": 1.093,
+     "std_error": 0.19121,
+     "net": {
+      "estimate": 0.050813,
+      "std_error": 0.20204,
+      "t": 0.2515,
+      "n": 385,
+      "freedom": 21.0,
+      "interval": [
+       -0.369352,
+       0.470978
+      ],
+      "clear": false
+     },
+     "details": {
+      "turnover": 3.06524,
+      "cost": 1.04218
+     }
+    }
+   },
+   "explained": {
+    "in_sample": {
+     "n": 385,
+     "estimate": 0.290506,
+     "std_error": 0.174308,
+     "net": null,
+     "details": {}
+    }
+   },
+   "beyond_stocks": {
+    "in_sample": {
+     "n": 385,
+     "estimate": -0.389105,
+     "std_error": 0.120402,
+     "net": null,
+     "details": {}
+    }
+   }
+  },
+  "moved": []
  }
 ]
