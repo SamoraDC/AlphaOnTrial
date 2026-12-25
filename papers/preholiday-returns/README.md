@@ -32,7 +32,7 @@ found no legal open copy. The numbers come from two papers that quote the articl
 \* the 95% interval excludes “no effect”.
 
 - Left after the sample: **28%** of the effect in the sample (95% interval 6% to 63%). The drop is 0.24 (t = 3.06, p = 0.004).
-- Half-life, if it decayed exponentially from the end of the sample: 8.86 years (95% interval 1.94 to 30.0).
+- Half-life, if it decayed exponentially from the end of the sample: 8.86 years (95% interval 1.94 to 30.0 years).
 - What these data can show: an unchanged effect would come out above zero with probability 100%; the smallest effect that would be found with a probability of 80% is 0.11. If half of the effect were lost, this would show as a drop with probability 66%, and as *decayed* less often, since the effect must then also stay above zero.
 - Most likely single break: 1976-12, from 0.41 to 0.11, p = 0.002 (searched from 1969-07 to 2020-05).
 
@@ -175,8 +175,9 @@ added later. They cannot tell cheaper trading from sellers who changed their hab
 
 ## What Lean proves
 
-[`PreholidayReturns.lean`](PreholidayReturns.lean) takes any number of days known in advance, each with its own expected gain above bills, its own risk
-(variance) and any distribution. One assumption is strong: the gains of different days are not correlated.
+[`PreholidayReturns.lean`](PreholidayReturns.lean) takes any number of days known in advance, each with its own expected gain above bills, its own
+risk (variance) and any distribution. One assumption is strong: the gains of different days are not correlated. Except in the last result, stocks must
+also earn more than bills over the year.
 
 - **When a few days beat the whole year** (`rule_beats_holding_iff`). Holding stocks on these days only has the higher Sharpe ratio exactly when their
   share of the gain, after costs, is above the *square root* of their share of the risk.
@@ -186,13 +187,14 @@ added later. They cannot tell cheaper trading from sellers who changed their hab
   do not replace them. If no day before a holiday swings by less than 0.61%, it takes more than 200 holidays, or 26 years, until a quarter of the
   paper's premium has a t-value of 2 on average.
 
-**What went wrong.** [`PreholidayReturnsOutcome.lean`](PreholidayReturnsOutcome.lean), for the same year of days:
+**What went wrong.** [`PreholidayReturnsOutcome.lean`](PreholidayReturnsOutcome.lean), for the same year of days, again with stocks that earn more
+than bills:
 
 - **The bar for leaving the market** (`rule_wins_iff`). A chosen day must earn more than a bar. The bar is the trading cost of the day plus a product:
   the square root of the chosen days' share of the risk, times the gain of the whole year divided by the number of chosen days. With our averages
   taken as the true ones, the bar was 0.16% in the sample and the days earned 0.34%. Now it is 0.26%, because the rest of the year pays more, and the
-  days earn 0.13%. Even if trading were free, the bar would be 0.16%. The smaller gain alone was enough to miss it: 0.34% would still clear the new
-  bar, and 0.13% misses the old one too (`after_the_sample`).
+  days earn 0.13%. Even if trading were free, the bar would be 0.16%. With our costs the smaller gain alone was enough to miss the bar: 0.34% would
+  still clear the new bar, and 0.13% misses the old one too (`after_the_sample`).
 - **The bar for holding more on these days** (`tilt_helps_iff`). Somebody who stays invested and only puts *more* money into stocks on these days
   faces a lower bar, with the share of the risk instead of its root: 0.12% now. The days pass it by less than 0.01%, which may be chance. *For a
   trader:* a weak calendar effect is at best a reason to hold a little more on some days, not to leave the market on the others.
