@@ -37,7 +37,7 @@ An order book lists the orders that wait to buy or to sell: at which price, and 
 
 {{lesson:A better score may know nothing}}
 
-{{chart:speed|Some signals keep half of their gain for a second, one loses most of it in a tenth of a second|Gain of a round trip that starts without delay, 0.1 second late, and 1 second late, before any cost. The signal of [cross-impact](../../papers/integrated-cross-ofi/README.md) is left out: it gains nothing at any speed.}}
+{{chart:speed|Some signals keep half of their gain for a second, one loses most of it in a tenth of a second|Gain of a round trip that starts without delay, 0.1 second late, and 1 second late, before any cost. The signal of [cross-impact](../../../papers/integrated-cross-ofi/README.md) is left out: it gains nothing at any speed.}}
 
 {{chart:latency|The backtest gets better while the market gets worse|Following the leading exchange. Left: gain per order if every order got the price that it saw. Right: share of the orders that did. The first point is the week of the paper.}}
 
