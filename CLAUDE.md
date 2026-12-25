@@ -57,7 +57,8 @@ Text: lines of about 150 characters, every section begins with its answer, no pr
 The owner, Davi Samora, is the only author. No co-author, no mark of a tool and no link to a session in any commit. One commit for each file, with a
 message that says what was done and found. Work on a branch; run the tests, `report --check` and `proofs` before a commit.
 
-The history was written again once, on 25 December 2026, for these two rules. Order, dates and contents stayed the same, except that an old access key was
-removed and that commits named in files were translated into the new ones. The commits from before this project were not split. Do not do it again without
-being asked: the commits document that each design was public before its data were opened. The old trading project is in the history, up to commit
+The history was written again on 25 December 2026, for these two rules and to take out a folder of books and articles, which belong to their publishers.
+Order, dates and contents stayed the same, except for that folder, for an old access key that was removed, and for commits named in files, which were
+translated into the new ones. The commits from before this project were not split. Do not do it again without being asked: the commits document that each
+design was public before its data were opened. The old trading project is in the history, up to commit
 `42706b2`.
