@@ -1,7 +1,7 @@
 # Which public data can test a paper
 
-Free sources that were opened and checked in December 2026, what each is good for and where it misleads. Dates are the first and last
-ones found in the files. The readers are in [`paperlab.library`](../src/paperlab/library.py) and
+Free sources that were opened and checked in December 2026, with what each is good for and where it can mislead. Dates are the first and last ones
+found in the files. The functions that read them are in [`paperlab.library`](../src/paperlab/library.py) and
 [`paperlab.crypto`](../src/paperlab/crypto.py); every study records the address and the hash of what it read.
 
 **Rule for all of them:** we publish code, file hashes and results, never raw data. "Terms" says what the provider allows.
@@ -13,7 +13,7 @@ ones found in the files. The readers are in [`paperlab.library`](../src/paperlab
 | [Kenneth French](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html) | US market, size, value, momentum, industries, many sorts; 1926-07 to 2026-10, daily and monthly; other regions from 1990 | copyright, no licence: cite | History is revised with each release. Built from CRSP, so failed companies are included. |
 | [Open Source Asset Pricing](https://www.openassetpricing.com/) (Chen, Zimmermann) | 212 published signals with the original samples and t-statistics; 1926 to 2025-12 | CC BY 4.0 | Sample dates are years, not months. Trading costs exist only in the 2020 release, to 2017-12. |
 | [Global factor data](https://jkpfactors.com/data) (Jensen, Kelly, Pedersen) | 153 factors for the United States from 1926 and many other countries, to 2025-12 | CC BY-NC 4.0 | Small countries start with very few stocks. |
-| [AQR](https://www.aqr.com/Insights/Datasets) | betting against beta, quality, value and momentum everywhere, trend; the original files of the papers and monthly updates | no permission to pass on | The whole history is rebuilt at each update. The provider sells such strategies. |
+| [AQR](https://www.aqr.com/Insights/Datasets) | betting against beta, quality, value and momentum everywhere, trend; the original files of the papers and monthly updates | may not be passed on | The whole history is rebuilt at each update. The provider sells such strategies. |
 | [global-q.org](https://global-q.org/factors.html) | q-factors and test portfolios, 1967 to 2025-12 | none stated | The site sometimes answers with a waiting page instead of the file; the reader refuses it. |
 | [Pástor and Stambaugh](https://faculty.chicagobooth.edu/lubos-pastor/data), [Stambaugh and Yuan](https://finance.wharton.upenn.edu/~stambaug/), [He, Kelly and Manela](https://asafmanela.github.io/data/) | liquidity, mispricing and intermediary factors of the authors | cite | The last two stopped in 2016 and 2018. |
 | [SEC EDGAR](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) | accounts of US companies from 2009, with filing dates | public domain | The only free accounts that show what was known when. Too short for most papers. |
@@ -48,21 +48,20 @@ FRED copies many of these. It refuses programs that look like a browser, and its
 
 | Source | Content | Terms | Watch out |
 | --- | --- | --- | --- |
-| [Binance archive](https://data.binance.vision/) | every trade of spot (from 2017-08) and futures (from 2019-09), funding, open interest; best quotes of futures only from 2023-05-16 to 2024-03-30 | CC BY-NC-SA 4.0, research allowed | Spot times are in milliseconds until 2024 and in microseconds from 2025. Delisted futures go on with frozen prices and no volume. Hours lost to outages, as in February 2018, are missing and not marked; for 20 hours after that one the spot candles have odd times (09:58:16.6), so that a grid of five minutes loses them unless they are moved to it. The name LUNAUSDT covers two different coins. |
+| [Binance archive](https://data.binance.vision/) | every trade of spot (from 2017-08) and futures (from 2019-09), funding (the payments between buyers and sellers of a future), open interest; best quotes of futures only from 2023-05-16 to 2024-03-30 | CC BY-NC-SA 4.0, research allowed | Spot times are in milliseconds until 2024 and in microseconds from 2025. The files of delisted futures go on with frozen prices and no volume. Hours lost to outages, as in February 2018, are missing and not marked; for 20 hours after that outage the spot candles (prices and volume per interval) have odd times (09:58:16.6), so a grid of five minutes loses them unless they are moved onto it. The name LUNAUSDT covers two different coins. |
 | [Bybit trades](https://public.bybit.com/) | every trade, from 2019-10 | none stated | The oldest files run backwards in time. |
 | [Bybit order book](https://quote-saver.bycsi.com/orderbook/linear/) | full book in steps of 0.1 second, from 2023-01-18 | none stated | 500 price levels until 2025-08-20, then 200. |
 | [Kraken](https://support.kraken.com/articles/360047543791-downloadable-historical-market-data-time-and-sales-) | trades from 2013 | unclear | One archive of 28 GB. |
 
-The fees of both exchanges since 2020, by date and with a source each, are in [`catalogue/fees.csv`](../catalogue/fees.csv). They come from
-the exchanges' own pages, most of them as kept by web archives. Fees of other countries, of market makers and of short promotions are left out.
+The fees of both exchanges since 2020, by date and with a source each, are in [`catalogue/fees.csv`](../catalogue/fees.csv). They come from the
+exchanges' own pages, most of them read in web archives. Fees of other countries, of market makers and of short promotions are left out.
 
 **Why the live interfaces of Binance and Bybit do not answer here.** They are free, but both exchanges refuse visitors from some
 countries, and the cloud computers that ran these studies are in the United States. The archives above are open to everyone and
 hold the same trades. We do not disguise where we are.
 
-OKX, Coinbase and Deribit have good data, but their terms do not allow results to be published. BitMEX closed in
-September 2026 and its archive with it. The clocks of two exchanges are not aligned: no claim about which market moves
-first within 0.1 second can be made.
+OKX, Coinbase and Deribit have good data, but their terms do not allow results to be published. BitMEX closed in September 2026, and its archive
+closed with it. The clocks of two exchanges are not aligned, so nobody can say from these files which market moves first within 0.1 second.
 
 ## Order books of stocks
 
