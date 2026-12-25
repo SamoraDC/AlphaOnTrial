@@ -24,7 +24,7 @@ Lean checks that the statements follow, a reader has to judge whether they say s
   (`fast_enough_iff`). If it is worth no more than the cost, no speed helps (`speed_does_not_help`).
 
 <!-- proofs: written by `python -m paperlab report`, do not edit -->
-**136 theorems** about 28 papers.
+**150 theorems** about 30 papers.
 
 ## Betting against beta
 
@@ -144,6 +144,16 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 - The three weights moved by up to 0.17 after the sample, but their sum, the memory of the model, by less than 0.001. (`the_sum_stayed`)
 - In the model with the later weights, volatility that was above its mean for 22 days is expected to keep more than half of the smallest of these distances ten trading days later. (`half_is_left_after_two_weeks`)
 
+## Imbalance, taking or making
+
+**The argument of the paper**, [`ImbalanceMakerTaker.lean`](../papers/imbalance-maker-taker/ImbalanceMakerTaker.lean), in the words of [the report](../papers/imbalance-maker-taker/README.md#what-lean-proves):
+
+- A waiting order collects every price move against it and none in its favour, so a signal that finds good moves is worth nothing to the maker; the taker gets them and pays the fee. (`who_gets_the_moves`)
+- If the price can move against an order at all, the average move after a fill is a loss, while the average move after an order that was not filled is none. (`fills_are_bad_news`)
+- Maker and taker of a trade together lose what the exchange keeps, and both lose exactly when the average move after the trade lies between the half-spread plus rebate and the half-spread plus fee. (`both_lose_iff`)
+
+**What decided the outcome**: the later data are still sealed.
+
 ## Market making with queue imbalance
 
 **The argument of the paper**, [`ImbalanceMarketMaking.lean`](../papers/imbalance-market-making/ImbalanceMarketMaking.lean), in the words of [the report](../papers/imbalance-market-making/README.md#what-lean-proves):
@@ -213,7 +223,12 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 - Faster technology or more firms change neither the spread nor the prize for being first; all that is spent on speed is paid by investors. (`speed_does_not_shrink_the_prize`)
 - A pair trade that catches the closing of a gap pays exactly when the gap exceeds what the book takes for four orders and four fees. (`gap_pays_iff`)
 
-**What decided the outcome**: the later data are still sealed.
+**What decided the outcome**, [`MechanicalArbitrageOutcome.lean`](../papers/mechanical-arbitrage/MechanicalArbitrageOutcome.lean), in the words of [the report](../papers/mechanical-arbitrage/README.md#what-lean-proves):
+
+- If waiting never makes a gap better, some speed earns money exactly when the fee per order is below a quarter of what the gap leaves without delay. (`speed_helps_only_below_a_fee`)
+- At the five delays that we measured, from none to one second, each longer wait left less. (`waiting_cost_something_each_time`)
+- At the measured averages no trade of four orders at the market, however small or fast, earns the average of the best public fees. (`no_speed_pays_a_public_fee`)
+- Whoever earns with four orders at the market, at any speed, pays less than an eighth of the best public fee, averaged over the days. (`who_earns_pays_less_than_an_eighth`)
 
 ## Momentum
 
@@ -249,6 +264,16 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 **What decided the outcome**, [`NaiveDiversificationOutcome.lean`](../papers/naive-diversification/NaiveDiversificationOutcome.lean), in the words of [the report](../papers/naive-diversification/README.md#what-lean-proves):
 
 - With the lead and the variation of the paper's 31 years, it takes more than 141 years until the lead of equal weights is expected to stand out from luck. (`more_than_a_century`)
+
+## Negative drift of limit orders
+
+**The argument of the paper**, [`NegativeDrift.lean`](../papers/negative-drift/NegativeDrift.lean), in the words of [the report](../papers/negative-drift/README.md#what-lean-proves):
+
+- If a move against a waiting order always fills it and any other move only sometimes, the average move at the fill is the paper's equation 3, and it goes against the order whenever both directions are equally likely. (`equation_three`)
+- Without a trend, a test that fills orders without looking at the move shows the whole half-spread as profit; the true profit is lower by an amount that the chances and the size of the moves fix. (`blind_test_is_too_good`)
+- Without a trend, a waiting order earns exactly when it is filled often enough while the price does not turn against it; if the fee is as large as the half-spread, no place in the queue helps. (`maker_earns_iff`)
+
+**What decided the outcome**: the later data are still sealed.
 
 ## Order flow imbalance
 
@@ -360,7 +385,12 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 - Then returns also rise with each signal at every level of the others, so this pattern does not show that investors misjudge the signals together. (`returns_rise_with_every_signal`)
 - A joint mistake leaves two different traces: the crossed return exceeds the sum of the parts only if it lifts the best corner more than the worst, and price momentum is stronger after good earnings only if it favours signals that agree over signals that contradict each other. (`what_shows_a_joint_mistake`)
 
-**What decided the outcome**: the later data are still sealed.
+**What decided the outcome**, [`TripleMomentumOutcome.lean`](../papers/triple-momentum/TripleMomentumOutcome.lean), in the words of [the report](../papers/triple-momentum/README.md#what-lean-proves):
+
+- Strategies held side by side pay exactly when the share of the trading costs that they save is larger than the share that their average gain leaves uncovered. (`pays_iff_enough_is_saved`)
+- If no part covers its own cost, no way of dividing the capital among them pays, unless trades are saved. (`no_mix_pays`)
+- One more signal lowers the average return of an equal mix exactly when it earns less than the signals that are there already. (`one_more_signal_lowers_iff`)
+- With the averages after 2009, stocks weighted by size and the historical costs, no division of the capital would have paid; equal parts would have needed about two thirds of the costs to fall away. (`the_version_by_size`)
 
 ## Value and size
 
