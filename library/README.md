@@ -10,9 +10,9 @@ one why it worked or failed; the reports say which part of that is evidence and 
 in Lean is on a page of its own.
 
 <!-- shelves: written by `python -m paperlab report`, do not edit -->
-**13 strategies and laws**: there before costs, no profit shown after them 2, cannot be told yet 5, loses after costs 3, laws and measurements 3.
+**15 strategies and laws**: there before costs, no profit shown after them 3, cannot be told yet 6, loses after costs 3, laws and measurements 3.
 
-**Counted together.** 10 of them were traded on paper after costs. If none of these earned or lost anything, luck alone would still put 0.2 on the shelf of those that work. After a correction for 10 tests at once, none still earns something and 3 still lose (Buying an hour's crash, Market making, Short-term reversal).
+**Counted together.** 12 of them were traded on paper after costs. If none of these earned or lost anything, luck alone would still put 0.3 on the shelf of those that work. After a correction for 12 tests at once, none still earns something and 3 still lose (Buying an hour's crash, Market making, Short-term reversal).
 
 | Kind of strategy | Studies | There later, before costs | Earns after costs | Loses after costs |
 | --- | ---: | ---: | ---: | ---: |
@@ -20,8 +20,10 @@ in Lean is on a page of its own.
 | reversal | 2 | 1 | 0 | 2 |
 | carry | 1 | 0 | 0 | 0 |
 | low risk | 1 | 1 | 0 | 0 |
+| many rules | 1 | 1 | 0 | 0 |
 | market making | 1 | 1 | 0 | 1 |
 | market timing | 1 | 0 | 0 | 0 |
+| pairs | 1 | 0 | 0 | 0 |
 | portfolio rule | 1 | 0 | 0 | 0 |
 | value | 1 | 0 | 0 | 0 |
 
@@ -33,6 +35,7 @@ The effect is still visible in later data. What is left after costs is too small
 
 | Strategy | Kind | Holds for | In the paper | Later, before costs | Later, after costs | Fades | Who pays | Why |
 | --- | --- | --- | ---: | ---: | ---: | --- | --- | --- |
+| [151 Trading Strategies](../papers/trading-strategies-151/README.md) | many rules | a day to 12 weeks | – (a year) | 0.22 (2.1)\* | −19.8 (−1.5) (% per year) |  | Probably those who sell short what has just risen, which is not proved; whoever trades his whole capital every day pays the costs himself. | What the average rule earned was no more than its trades cost; momentum trades little and kept its gain, but most of that came in 2026. |
 | [Bitcoin momentum](../papers/bitcoin-momentum/README.md) | momentum | a week | 0.19 (% next week per 1% this week) | 0.12 (2.2)\* | 3.72 (1.8) (% per week) | 61% left | Probably large, early holders who sell into a rise to take their gain and miss the next week's extra gain; this is a hypothesis. | The rise after a good week is smaller than before and hangs on few very good weeks; fees and spread make it uncertain. |
 | [Betting against beta](../papers/betting-against-beta/README.md) | low risk | a month | 0.70 (% per month) | 0.50 (2.9)\* | 0.36 (1.3) (% per month) | 74% left | Investors who want more than the market but may not or will not borrow, so they hold high-beta stocks that pay too little for their risk. | The gain is still there before costs, but it needs borrowed money and much trading in small companies, and in the paper's version that costs as much as it earns. |
 
@@ -42,6 +45,7 @@ The later data are too few or too noisy, or there was no clear effect to follow.
 
 | Strategy | Kind | Holds for | In the paper | Later, before costs | Later, after costs | Fades | Who pays | Why |
 | --- | --- | --- | ---: | ---: | ---: | --- | --- | --- |
+| [Pairs of coins](../papers/crypto-pairs-frequency/README.md) | pairs | a day | 11.6 (% per month) | −1.32 (−1.3) | −2.45 (−1.7) (% per month) | gone by 2020 | Hypothesis: traders of small coins in a hurry, who paid whoever took the other side; candles do not show who they were. | The gain of one round trip fell from about 1.0% to 0.5% while its assumed cost stayed at 0.6%, and most of the fall came before the article was printed. |
 | [Currency carry](../papers/currency-carry/README.md) | carry | a month | 5.08 (% per year) | 0.34 (0.2) | 0.34 (0.2) | 7% left | Most likely those who owe high-rate currencies and pay for foreign money; perhaps also savers who hold low-rate currencies as shelter from crises. | Since 2010 high-rate currencies fell by about as much as their extra interest paid, so almost nothing was left; eleven years cannot say whether that lasts. |
 | [Forecasting the stock market](../papers/equity-premium-prediction/README.md) | market timing | a month | 0.23 (points per year) | 0.31 (1.9) | −0.059 (−0.7) (% per month) | no: the predictors still miss | Investors who leave stocks because a model calls them expensive: they miss the reward for risk, which goes to those who hold on. After counting their lower risk, the loss is not clear. | The predictors were never clearly better than the past average; who left stocks because of them missed part of the reward for risk. |
 | [Momentum](../papers/momentum/README.md) | momentum | 6 months | 1.31 (% per month) | 0.70 (1.9) | 0.19 (0.6) (% per month) | 53% left | Holders of past losers and people who sell winners early, most likely because they do not want to admit a loss; followers of the rule pay in crashes such as 2009. | Winners were ahead by about half as much as before, which is not clearly more than nothing; weighted by company size, trading takes most of what is left. |
