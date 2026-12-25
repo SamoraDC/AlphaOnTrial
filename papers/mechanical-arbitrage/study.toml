@@ -93,18 +93,18 @@ module = "MechanicalArbitrage"
 theorems = ["MechanicalArbitrage.public_news_costs_a_spread", "MechanicalArbitrage.speed_does_not_shrink_the_prize", "MechanicalArbitrage.gap_pays_iff"]
 says = [
   "Even when everybody sees the news at the same moment, exactly one spread balances the market, and it is above zero: investors pay for the races.",
-  "Faster technology or more firms change neither the spread nor the prize for being first; all that is spent on speed is paid by investors.",
-  "A pair trade that catches the closing of a gap pays exactly when the gap exceeds what the book takes for four orders and four fees.",
+  "As long as jumps and investors stay the same and competition leaves every firm just the cost of its speed, faster technology or more firms change neither the spread nor the prize for being first, and investors pay all that is spent on speed.",
+  "A pair trade that is held until the distance is usual again pays exactly when the gap, as a share of the price of the contract sold and grown with the market, exceeds what the book takes for four orders and four fees.",
 ]
 
 [proof.outcome]
 module = "MechanicalArbitrageOutcome"
-theorems = ["MechanicalArbitrageOutcome.speed_helps_only_below_a_fee", "MechanicalArbitrageOutcome.waiting_cost_something_each_time", "MechanicalArbitrageOutcome.no_speed_pays_a_public_fee", "MechanicalArbitrageOutcome.who_earns_pays_less_than_an_eighth"]
+theorems = ["MechanicalArbitrageOutcome.speed_helps_only_below_a_fee", "MechanicalArbitrageOutcome.best_choice_and_a_lower_fee", "MechanicalArbitrageOutcome.a_public_fee_needs_a_rare_gap", "MechanicalArbitrageOutcome.who_earns_pays_less_than_a_seventh"]
 says = [
-  "If waiting never makes a gap better, some speed earns money exactly when the fee per order is below a quarter of what the gap leaves without delay.",
-  "At the five delays that we measured, from none to one second, each longer wait left less.",
-  "At the measured averages no trade of four orders at the market, however small or fast, earns the average of the best public fees.",
-  "Whoever earns with four orders at the market, at any speed, pays less than an eighth of the best public fee, averaged over the days.",
+  "If no kind of gap gets better by waiting, some speed and some choice of gaps earn money exactly when some gaps leave more than four fees without delay.",
+  "The best choice takes exactly the gaps that leave more than they cost, and a lower cost adds to its profit at most the saving on the gaps that pay then.",
+  "On a day with our average numbers, at most one gap in a hundred leaves more than four of the best public fees, apart from gaps that keep over 5 basis points more than they promised.",
+  "On a day with our average numbers, and if waiting does not make the average gap better, whoever takes every gap with four orders at the market and earns something, at any speed, pays less than a seventh of the best public fee.",
 ]
 
 [summary]
