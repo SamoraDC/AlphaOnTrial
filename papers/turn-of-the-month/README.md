@@ -194,7 +194,7 @@ chance, and how much more the other days earn is uncertain. Nor does Lean show t
 
 - **The article was not read.** Its numbers are second-hand and have no t-statistics. "Four days minus four average days" and the loss of the other
   days are our subtractions.
-- **Later results were known before this design.** The [old project](https://github.com/SamoraDC/RustAlgorithmTrading/blob/42706b2/legacy/config/research/protocol.toml) (commit `875fbf2`) tested the four
+- **Later results were known before this design.** The [old project](https://github.com/SamoraDC/AlphaOnTrial/blob/42706b2/legacy/config/research/protocol.toml) (commit `875fbf2`) tested the four
   days against the others for the US market from 1987 on, and the rule with the fund SPY from 1993 on, which it did not approve.
 - **So was the literature.** McConnell and Xu, a thesis and an [earlier version](https://orbilu.uni.lu/bitstream/10993/21145/1/Dash4Cash.pdf) of the
   2020 study report the pattern in later years. A study of the Dow finds that [all calendar effects disappeared since the
