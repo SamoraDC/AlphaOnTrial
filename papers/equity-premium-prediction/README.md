@@ -129,7 +129,7 @@ and Ludvigson, [2025](https://doi.org/10.1086/734089)). *Old ratios may have rea
 ## What Lean proves
 
 [`EquityPremium.lean`](EquityPremium.lean) computes, for any number of years, how much better than the past average a fitted line
-is expected to forecast: the squared distance of the predictor from its average, times the squared true slope less the sampling
+is expected to forecast if the relation is stable: the squared distance of the predictor from its average, times the squared true slope less the sampling
 variance of the fitted slope. So a real relation can still lose. The paper's diagnosis (p. 1464) follows: with a stable relation
 more years never turn an expected winner into an expected loser, so a model that is expected to win early and to lose late has
 changed. It does not show that this happened in the market. It assumes surprises of constant size, unrelated from year to year,
