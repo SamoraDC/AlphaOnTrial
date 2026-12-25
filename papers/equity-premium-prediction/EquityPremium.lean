@@ -244,9 +244,9 @@ theorem integral_square (k : ℝ) (z : ℕ → ℝ) (n : ℕ) :
 
 /-! ## The results -/
 
-/-- **What a predictor is worth.** If the relation was stable before year `T`, the expected gain of the line is the
-squared signal times the squared slope less the sampling variance of the fitted slope, `variance / spread`.
-The last term is the effect of a change in year `T` itself. The formula is exact, with no large sample. -/
+/-- **What a predictor is worth.** If the relation was stable before year `T`, the expected gain of the line is the squared signal times a difference:
+the squared slope less the sampling variance of the fitted slope, `variance / spread`. The last term is the effect of a change in year `T` itself. The
+formula is exact, with no large sample. -/
 theorem expected_gain {T : ℕ} (moved : 0 < spread T M.predictor) (stable : ∀ t < T, M.change t = 0) :
     M.expectedGain T = M.signal T ^ 2 * (M.slope ^ 2 - M.variance / spread T M.predictor)
       + 2 * M.slope * M.signal T * M.change T := by
