@@ -11,7 +11,7 @@ is not to knock papers down. It is to learn what works, where, for how long, and
 ## Scoreboard
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
-**37 studies.** Reproduction: reproduced 16, partly 6, not reproduced 1, not testable 14. After the sample: holds 5, present 9, still positive 3, decayed 4, inconclusive 6, mostly gone 1, absent 3, reversed 2, nothing to follow 3, too few data 1. Tradable after costs: yes 1, not shown 19, no 14, not a strategy 3.
+**39 studies.** Reproduction: reproduced 16, partly 6, not reproduced 1, not testable 16. After the sample: holds 5, present 10, still positive 3, decayed 4, inconclusive 6, mostly gone 1, absent 3, reversed 3, nothing to follow 3, too few data 1. Tradable after costs: yes 1, not shown 19, no 16, not a strategy 3.
 
 ### Bonds, currencies and commodities
 
@@ -49,7 +49,9 @@ Who pays:
 | [Side of the next trade](papers/next-trade-sign/README.md) | Toke and Yoshida (2020), QF | percentage points | 3.00 | other data | 1.85 (12.0)\* | – | 0.72 → −21.7 (−12.0)\* | present |
 | [Order flow imbalance](papers/order-flow-imbalance/README.md) | Cont et al. (2014), JFEC | R² in % | 65.0 | other data | 67.7 (68.1)\* | – | n/a | present |
 | [How far the book sees](papers/predictable-horizon/README.md) | Lucchese et al. (2024), IJF | average price changes | 3.89 | other data | 28.5 (7.3)\* | – | 1.03 → −21.8 (−12.3)\* | present |
+| [Fading impact of trades](papers/propagator-response/README.md) | Bouchaud et al. (2004), QF | % of the response with permanent impact | 96.0 | other data | 78.9 (41.0)\* | – | 0.48 → −16.3 (−18.4)\* | present |
 | [Term structure of realized spreads](papers/realized-spread-term/README.md) | Conrad and Wahal (2020), JFE | basis points of the dollars traded, all contracts together | 1.46 | other data | −0.63 (−16.1)\* | – | −1.56 → −14.4 (−16.1)\* | reversed |
+| [Spread, impact and volatility](papers/spread-impact-volatility/README.md) | Wyart et al. (2008), QF | % of the line | 108 | other data | 26.4 (−24.3)\* | – | −1.76 → −14.7 (−16.4)\* | reversed |
 
 Who pays:
 
