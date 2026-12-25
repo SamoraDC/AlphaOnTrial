@@ -2,7 +2,7 @@
 
 McLean and Pontiff (2016), [Does Academic Research Destroy Stock Return Predictability?](https://doi.org/10.1111/jofi.12365),
 *Journal of Finance* 71(1), 5–32. Portfolios built by Chen and Zimmermann, who publish
-[code and data](https://github.com/OpenSourceAP/CrossSection) (CC BY 4.0).
+their [code](https://github.com/OpenSourceAP/CrossSection) (GPL-2.0) and [data](https://www.openassetpricing.com/) (CC BY 4.0).
 
 > **Summary.** A stock market signal is a rule that ranks stocks, buys one end of the ranking and sells the other. The paper shows that such a signal
 > earns on average 58% less after it has been published. We repeated the calculation with 212 signals from 141 papers: the fall is 49% in the authors'
