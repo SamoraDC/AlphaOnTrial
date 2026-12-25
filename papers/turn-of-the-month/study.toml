@@ -77,7 +77,7 @@ unit = "% per month"
 module = "TurnOfTheMonth"
 theorems = ["TurnOfTheMonth.Search.chosen_rule_disappoints", "TurnOfTheMonth.PaymentCycle.rest_loses_iff", "TurnOfTheMonth.PaymentCycle.payers_lose"]
 says = [
-  "The rule that was best in the data that were searched earns, on average, no more in new data than it showed there, and less if no rule was sure to win.",
+  "If the true average of every rule stays the same and the new data do not depend on the old, the rule that was best in the data that were searched earns, on average, no more in new data than it showed there, and less if no rule was sure to win.",
   "The rest of the month loses exactly when payments push the price up around its turn by more than value rises on all other days.",
   "People who must sell before a date and buy back after it never gain from their timing, and lose whenever their trades move the price.",
 ]
@@ -86,8 +86,8 @@ says = [
 module = "TurnOfTheMonthOutcome"
 theorems = ["TurnOfTheMonthOutcome.rule_wins_iff", "TurnOfTheMonthOutcome.other_days_worth_holding_iff", "TurnOfTheMonthOutcome.rest_gains_what_the_window_loses", "TurnOfTheMonthOutcome.what_moved", "TurnOfTheMonthOutcome.excess_is_pressure", "TurnOfTheMonthOutcome.the_other_days_pay_again"]
 says = [
-  "For any returns and any choice of days, a rule that holds the market only on some days has a higher Sharpe ratio after costs than holding always exactly when it keeps a larger share of the premium than of the swings.",
-  "Some money in the market on the other days raises the Sharpe ratio of such a rule exactly when these days earn more than a hurdle set by their covariance with the chosen days, that is, by how closely the two move together. If the two are unrelated, it is enough that the other days earn anything.",
+  "If the market earns more than bills on average, then for any distribution of returns and any choice of days, a rule that holds the market only on some days has a higher Sharpe ratio after costs than holding always exactly when it keeps a larger share of the premium than of the swings.",
+  "If a rule that holds the market only on some days earns more than bills on average, some money in the market on the other days raises its Sharpe ratio exactly when these days earn more than a hurdle set by their covariance with the chosen days, that is, by how closely the two move together. If the two are unrelated, it is enough that the other days earn anything.",
   "If trades for payment dates move to other days of the month, the other days gain exactly what the chosen days lose; whatever they gain beyond that is matched by a higher rise of the market's value over the month.",
   "The other days get back in full the pressure that leaves the chosen days, whether it moved or only became smaller. This pressure is what the chosen days lost plus the extra rise of the market's value on them, so in a market that rises faster than before the loss alone shows too little of the move.",
   "If value rises by the same amount on every day of the month, the gain of the chosen days minus that of the same number of average days is exactly the pressure of the payment trades on them.",
