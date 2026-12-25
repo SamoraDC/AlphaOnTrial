@@ -97,9 +97,9 @@ theorems = [
   "ShortTermReversal.spread_is_not_a_profit",
 ]
 says = [
-  "The average measured profit has exactly three parts: a quarter of the squared bid-ask spread (times 1 − 1/n for n stocks), the reversal of true prices, and, against it, the differences between expected returns.",
+  "If it is pure chance whether a price is recorded at the bid or at the ask, the average measured profit has exactly three parts: a quarter of the squared bid-ask spread (times 1 − 1/n for n stocks), the reversal of true prices, and, against it, the differences between expected returns.",
   "In this model, an average profit that is still there when the last day of the past month is left out comes from true prices, in one of two ways: some stock comes back itself, or some stock follows another one a month later; the profit alone does not say which.",
-  "If true prices neither come back nor follow each other, nobody who pays the spread or a part of it gains on average, however large the average measured profit is.",
+  "In this model, if true prices neither come back nor follow each other, nobody who pays the spread or a part of it gains on average, however large the average measured profit is.",
 ]
 
 [proof.outcome]
