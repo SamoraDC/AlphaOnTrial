@@ -1,0 +1,12 @@
+[
+ {
+  "inherited": true,
+  "opened": "2026-12-23",
+  "effects": [
+   "turn_excess",
+   "rest_loses",
+   "whole_market"
+  ],
+  "note": "in the old project, under the protocol of commit `875fbf2`, for the whole market from 1987 on: the four days against all other days, and the averages of the four days and of the month; also the rule with the fund SPY from 1993 on"
+ }
+]
