@@ -122,8 +122,8 @@ theorem average_grows {P : Measure Ω} [IsProbabilityMeasure P] {Y : ℕ → Ω 
   refine passed.le.trans (div_le_div_of_nonneg_right (Finset.sum_le_sum fun s _ => min_le_left _ _) n.cast_nonneg)
 
 /-- **More months do not help.** The average position over the months grows without bound, with probability one. Weights of neighbouring
-months may depend on each other, since their windows overlap; assumed is that months a whole window apart are independent and
-alike. Real markets, where risk and averages change slowly, meet this only roughly. -/
+months may depend on each other, since their windows overlap; it is assumed that months a whole window apart are independent and alike. Real
+markets, where risk and averages change slowly, meet this only roughly. -/
 theorem more_months_do_not_help {P : Measure Ω} [IsProbabilityMeasure P] {raw : ℕ → Ω → Asset → ℝ}
     (meas : ∀ t, Measurable (raw t)) {window : ℕ} (some_past : 0 < window)
     (apart : Pairwise fun s t => raw (window * s) ⟂ᵢ[P] raw (window * t))
