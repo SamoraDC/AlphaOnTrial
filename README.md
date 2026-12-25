@@ -11,7 +11,7 @@ is not to knock papers down. It is to learn what works, where, for how long, and
 ## Scoreboard
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
-**15 studies.** Reproduction: reproduced 9, partly 3, not testable 3. After the sample: holds 3, present 2, still positive 2, decayed 1, inconclusive 3, mostly gone 1, absent 1, nothing to follow 1, too few data 1. Tradable after costs: not shown 9, no 3, not a strategy 3.
+**17 studies.** Reproduction: reproduced 9, partly 4, not testable 4. After the sample: holds 4, present 2, still positive 2, decayed 1, inconclusive 3, mostly gone 1, absent 2, nothing to follow 1, too few data 1. Tradable after costs: not shown 10, no 4, not a strategy 3.
 
 ### Bonds, currencies and commodities
 
@@ -37,11 +37,13 @@ Who pays:
 
 | Study | Paper | Unit | Published | Ours, in sample | After the sample (t) | Left | After costs (t) | Verdict |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| [What a backtest without delay invents](papers/exploratory-latency/README.md) | Albers et al. (2025), QF | basis points per order | 2.09 | 1.43 | 2.35 (17.4)\* | 164% | −0.38 → −11.5 (−62.6)\* | holds |
 | [Market making](papers/market-making/README.md) | Avellaneda and Stoikov (2008), QF | % of the risk of symmetric quotes | 48.0 | 51.5 | 56.5 (31.5)\* | 110% | −94.6 → −1,350 (−11.1)\* | holds |
 | [Order flow imbalance](papers/order-flow-imbalance/README.md) | Cont et al. (2014), JFEC | R² in % | 65.0 | other data | 67.7 (68.1)\* | – | n/a | present |
 
 Who pays:
 
+- **What a backtest without delay invents**: The slow follower: he is filled mostly when the price does not move his way, and pays the book and two fees. Where a fast trader wins, the owner of the old quote pays.
 - **Market making**: In the model, traders in a hurry; on Binance, the slow dealer himself, whose quotes are filled mostly when the price is running through them.
 - **Order flow imbalance**: The owners of resting orders: the price moves further against them within ten seconds than they earned at the fill.
 
@@ -71,12 +73,14 @@ Who pays:
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | [Pairs of coins](papers/crypto-pairs-frequency/README.md) | Fil and Kristoufek (2020), IEEE Access | % per month | 11.6 | 7.99 | −1.32 (−1.3) | −17% | 2.09 → −2.45 (−1.7) | mostly gone |
 | [Buying an hour's crash](papers/intraday-crash-reversal/README.md) | Zawadowski et al. (2006), QF | % | 1.93 | other data | −0.13 (−1.7) | – | −0.070 → −0.38 (−5.1)\* | absent |
+| [Residuals of common factors](papers/pca-statistical-arbitrage/README.md) | Avellaneda and Lee (2010), QF | a year | 1.44 | other data | −0.40 (−1.2) | – | −0.51 (−1.5) | absent |
 | [151 Trading Strategies](papers/trading-strategies-151/README.md) | Kakushadze and Serur (2018), Palgrave | a year | – | other data | 0.22 (2.1)\* | – | 2.42 → −19.8 (−1.5) | present |
 
 Who pays:
 
 - **Pairs of coins**: Hypothesis: traders of small coins in a hurry, who paid whoever took the other side; candles do not show who they were.
 - **Buying an hour's crash**: Whoever buys the crash at once: he gets no rebound and pays the fees and the spread; that he also lost to the sellers is not shown.
+- **Residuals of common factors**: Nobody was seen to pay the rule; whoever follows it pays the exchange, those who quote the prices and, through funding, the traders on the other side.
 - **151 Trading Strategies**: Probably those who sell short what has just risen, which is not proved; whoever trades his whole capital every day pays the costs himself.
 
 ### Stock selection
