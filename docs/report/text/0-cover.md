@@ -2,6 +2,7 @@
 <div>
 <h1>AlphaOnTrial</h1>
 <p class="sub">What is left of {{n:studies}} published results of quantitative finance: repeated from public data, tested on later data, charged with the costs of trading, and argued in proofs that a computer has checked.</p>
+<p class="by">Davi Samora</p>
 </div>
 <div>
 <div class="facts">
@@ -11,6 +12,7 @@
 <div><b>{{n:theorems}}</b><span>theorems and lemmas accepted by the proof assistant Lean 4, without gaps</span></div>
 </div>
 <p class="small" style="margin-top:9mm">{{n:made}} · github.com/SamoraDC/AlphaOnTrial<br>
-Studies, reviews, proofs and this report were made by AI agents under the direction of the owner of the repository. This is research, not investment advice.</p>
+Studies, reviews, proofs and this report were made by AI agents under the direction of the owner of the repository. This is research, not investment advice.<br>
+© 2026 Davi Samora. Text and charts may be used under CC BY 4.0. What is made from data of others keeps the terms of the provider; what comes from Binance Vision is under CC BY-NC-SA 4.0.</p>
 </div>
 </section>
