@@ -1,8 +1,8 @@
 Model,Nearest model of the paper %,Ours %
 No change,0,0
-Waiting size at one level,11,32.0789
-Order flow at one level,22,8.24373
-Waiting size at five levels,84,40.3226
-Order flow at ten levels,89,11.6487
-All predictors,,71.6846
-Network on all,,96.595
+Waiting size at one level,11,38.9936
+Order flow at one level,22,7.3925
+Waiting size at five levels,84,46.9533
+Order flow at ten levels,89,8.69167
+All predictors,,73.1747
+Network on all,,96.3403
