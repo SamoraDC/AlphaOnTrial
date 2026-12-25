@@ -143,8 +143,8 @@ theorem no_strategy_beats_the_leader {band : ℝ} (cost : 0 ≤ band) (leader : 
   rw [mul_add]
   linarith
 
-/-- **So the lag pays nobody.** If nothing that the trader knows tells the next move of the leading market (`unknown`), then no strategy on the
-slow market has a positive expected profit after costs, however well the slow price can be forecast. -/
+/-- **So the lag pays nobody.** If nothing that the trader knows tells the next move of the leading market (`unknown`), then no strategy on the slow
+market that holds nothing at the end (`closed`) has a positive expected profit after costs, however well the slow price can be forecast. -/
 theorem lag_pays_nobody {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {band : ℝ} (cost : 0 ≤ band) (leader hold : ℕ → Ω → ℝ)
     (start : Ω → ℝ) (near : ∀ ω, |leader 0 ω - start ω| ≤ band) (n : ℕ) (closed : ∀ ω, hold n ω = 0)
     (finite : ∀ k, Integrable (fun ω => hold k ω * (leader (k + 1) ω - leader k ω)) P)
@@ -209,8 +209,8 @@ theorem gain_is_bounded (less : known ≤ all) {r side : Ω → ℝ} (r_square :
   linarith
 
 /-- **When trades on a forecast can pay.** A round trip costs `book + 2 * fee`. If trades in a share `q` of all moments earn more than they cost, the
-R² must be larger than `q` times the square of the ratio of the cost to the usual size of the return. A smaller one cannot pay, whatever the rule that
-turns the forecast into trades. -/
+best R² that can be reached with what is `known` must be larger than `q` times the square of the ratio of the cost to the usual size of the return. If
+it is smaller, no rule that turns a forecast into trades can pay. -/
 theorem pays_only_if (less : known ≤ all) {r side : Ω → ℝ} (r_square : MemLp r 2 P) (moves : 0 < ∫ ω, r ω ^ 2 ∂P)
     (informed : StronglyMeasurable[known] side) (unit : ∀ ω, |side ω| ≤ 1) (trades : 0 < ∫ ω, side ω ^ 2 ∂P) {book fee : ℝ}
     (cost : 0 < book + 2 * fee) (pays : (book + 2 * fee) * ∫ ω, side ω ^ 2 ∂P < ∫ ω, side ω * r ω ∂P) :
