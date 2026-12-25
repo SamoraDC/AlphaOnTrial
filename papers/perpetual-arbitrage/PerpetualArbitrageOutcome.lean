@@ -8,8 +8,8 @@ public import Mathlib.Data.Finset.Prod
 /-!
 # He, Manela, Ross and von Wachter after the sample: when gaps shrink and fees do not
 
-After the sample the gaps were less than half as wide. The gain without costs fell by as much, the gain after costs by far more. The
-theorems say why this must be so for whoever picks the best moments, on every path of the prices and for any number of contracts.
+After the sample the gaps were less than half as wide. The gain without costs fell by as much, the gain after costs by far more. The theorems say why
+this must be so even for somebody who picks the best moments, on every path of the prices and for any number of contracts.
 
 `step i t` is what the open trade in contract `i` (coin bought, perpetual sold) brings in hour `t`: price moves, funding and interest. It may
 have any sign and any pattern. A round trip in contract `i` costs `cost i`. The market of later years is taken to be the old one with every
@@ -31,7 +31,7 @@ def worth (step : Contract → ℕ → ℝ) (trip : Contract × ℕ × ℕ) : �
 def net (step : Contract → ℕ → ℝ) (cost : Contract → ℝ) (plan : Finset (Contract × ℕ × ℕ)) : ℝ :=
   ∑ trip ∈ plan, (worth step trip - cost trip.1)
 
-/-- Every hour of every gain is multiplied by `k`. -/
+/-- The gain or loss of every hour is multiplied by `k`. -/
 def shrunk (k : ℝ) (step : Contract → ℕ → ℝ) : Contract → ℕ → ℝ := fun i t => k * step i t
 
 theorem worth_shrunk (k : ℝ) (step : Contract → ℕ → ℝ) (trip : Contract × ℕ × ℕ) :
@@ -90,9 +90,9 @@ open Classical in
 noncomputable def occasions (step : Contract → ℕ → ℝ) (cost : Contract → ℝ) (N : ℕ) (k : ℝ) : Finset (Contract × ℕ × ℕ) :=
   (trips Contract N).filter fun trip => cost trip.1 < k * worth step trip
 
-/-- **The condition between gain and loss.** Something is left for somebody exactly when a single round trip of the old market, shrunk to the
-share `k`, still brings more than it costs. If none does, no rule, no patience and no foresight helps. And while gaps shrink, occasions
-only disappear: no trade that was too small before becomes worth its cost. -/
+/-- **The condition between gain and loss.** Something is left for somebody exactly when a single round trip of the old market, shrunk to the share
+`k`, still brings more than it costs. If none does, no rule, no patience and no foresight helps. And while gaps shrink, opportunities can only
+disappear: no trade that was too small before becomes worth its cost. -/
 theorem something_left_iff (step : Contract → ℕ → ℝ) (cost : Contract → ℝ) (N : ℕ) (k : ℝ) :
     (0 < best (shrunk k step) cost N ↔ (occasions step cost N k).Nonempty) ∧
       ((∀ i, 0 ≤ cost i) → ∀ less, 0 ≤ less → less ≤ k → occasions step cost N less ⊆ occasions step cost N k) := by
@@ -203,15 +203,16 @@ noncomputable def makerBitcoin : ℝ := 0
 /-- The share of the gap that was left. -/
 noncomputable def kept : ℝ := gapLater / gapBefore
 
-/-- **The fall has the shape that the theorems demand.** 44% of the gap was left. Without costs the rule kept nearly the same share. With
-maker fees it kept less than a sixth of that share, and at market prices, where a round trip costs more, less than a sixteenth. -/
+/-- **The fall has the shape that the theorems predict.** 44% of the gap was left. Without costs the rule kept nearly the same share. With maker
+fees it kept less than a sixth of that share, and at market prices, where a round trip costs more, less than a sixteenth. -/
 theorem the_fall_has_this_shape : 0.44 < kept ∧ kept < 0.45 ∧ |freeLater / freeBefore - kept| < 0.03 ∧
     makerLater < kept * makerBefore / 6 ∧ takerLater < kept * takerBefore / 16 := by
   refine ⟨?_, ?_, abs_lt.2 ⟨?_, ?_⟩, ?_, ?_⟩ <;>
     norm_num [kept, gapBefore, gapLater, freeBefore, freeLater, makerBefore, makerLater, takerBefore, takerLater]
 
-/-- **The occasions went.** The rule opened less than a seventeenth as often, while an opening held for a week still brought more than three
-quarters of what it had. In 2026 Bitcoin was a market like that of `noise_alone`: over 40% without costs, and not one trade after them. -/
+/-- **The opportunities went.** The rule opened less than a seventeenth as often, while an opening held for a week still brought more than three
+quarters of what it had brought before. In 2026 Bitcoin looked like the market of `noise_alone`: over 40% without costs, and not one trade after
+them. -/
 theorem the_occasions_went : openingsLater < openingsBefore / 17 ∧ 3 / 4 * weekBefore < weekLater ∧
     40 < freeBitcoin ∧ makerBitcoin = 0 := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> norm_num [openingsBefore, openingsLater, weekBefore, weekLater, freeBitcoin, makerBitcoin]
