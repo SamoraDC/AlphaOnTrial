@@ -85,3 +85,20 @@ says = [
   "The sum of the residuals begins and ends at zero, and the slope over all steps of every such path shows a pull back to the middle, whether there is one or not.",
   "Because the regression has a constant, the score measures how far the middle between the first and the last price of the window is from its average: half of the signal is the price of sixty days ago.",
 ]
+
+[proof.outcome]
+module = "ResidualArbitrageOutcome"
+theorems = ["ResidualArbitrageOutcome.pays_iff_a_traded_dollar_earns_its_cost", "ResidualArbitrageOutcome.faster_without_more_gain_pays_more", "ResidualArbitrageOutcome.the_daily_rule_did_not_earn_its_costs", "ResidualArbitrageOutcome.every_four_hours_the_bill_grew"]
+says = [
+  "A rule that trades pays exactly when it earns more per dollar traded than a dollar traded costs.",
+  "A version that trades k times as much, at no lower price and without gaining more, ends the year behind the slow one by at least k - 1 times the slow one's costs.",
+  "From 2021 to 2026 the daily rule paid about 0.073% per dollar traded and, on average, earned less than nothing with it.",
+  "Every four hours the rule traded five and a half times as much and did not gain more, which alone puts it at least 18 points a year behind the daily one.",
+]
+
+[summary]
+note = "On the 50 most traded futures of Binance the part of a price that the market does not explain did not come back enough from 2021 to 2026: a Sharpe ratio of -0.40 after the paper's costs, not clearly below zero, against 1.44 published; traded every four hours the rule clearly loses."
+who_pays = "Nobody was seen to pay the rule; whoever follows it pays the exchange, those who quote the prices and, through funding, the traders on the other side."
+kind = "reversal"
+horizon = "about a week"
+why = "In the first five days after the signal, prices came back on average by less than a round trip costs; decided six times a day, the same rule gained no more and paid five and a half times the costs."
