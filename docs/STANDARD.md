@@ -28,17 +28,18 @@ complete example. [`papers/publication-decay`](../papers/publication-decay) show
 Nobody computes, plots or prints a number from after the sample before step 4, not even to check the code. Test code on
 the paper's own sample or on made-up data.
 
-**The seal.** Until step 4 the study is sealed: `study.visible` and the readers of `paperlab.library` cut every table at the end of the
-sample, and a run stops when an effect or a table reaches further. Any change of `study.toml` or of a file of code closes the study
-again, until the new version is pushed and `finalize` runs once more. Only `[summary]`, `[proof]`, Markdown and Lean files may change
-freely. A change after opening is allowed when it fixes an error; the program records it and the report explains it under "Deviations
-and limits". Commit `results/openings.json` right after an opening. A change of `src/paperlab` does not close a study, but the results of
-all studies that use the changed file must be computed again with `run`.
+**The seal.** Until step 4 the study is sealed: `study.visible` and the readers of `paperlab.library` cut every table at the end of the sample, and a
+run stops when an effect or a table reaches further. Any change to `study.toml` or to a code file seals the study again, until the new version is
+pushed and `finalize` runs once more. Only `[summary]`, `[proof]`, Markdown and Lean files may change freely. A change after opening is allowed when
+it fixes an error; the program records it and the report explains it under "Deviations and limits". Commit `results/openings.json` right after an
+opening. A change to `src/paperlab` does not seal a study again, but the results of all studies that use the changed file must be computed again with
+`run`.
 
-If the numbers of the sample move when the later data are opened, the report says so in bold: something looked ahead. The reverse is not
-true. The seal is a safety net and no proof: a mean, a quantile or a coefficient taken from a file that you parse yourself, before
-`visible`, is the same sealed and open. So `visible` is the first thing that happens to every table, a return belongs to the day on which it
-is known, and a program in another language gets a file that is already cut.
+If the numbers of the sample move when the later data are opened, the report says so in bold: something looked ahead. The reverse is not true: numbers
+that stay the same do not prove that nothing looked ahead. The seal is a safety net, not a proof. If you parse a file yourself and take a mean, a
+quantile or a coefficient from it before `visible`, the value is the same whether the study is sealed or open, and nobody notices. So `visible` is the
+first thing that happens to every table, a return belongs to the day on which it is known, and a program in another language gets a file that is
+already cut.
 
 If somebody saw later results before the design existed, `results/openings.json` says so:
 `{"inherited": true, "opened": "2026-12-23", "effects": ["main_effect"], "note": "in the old project"}`.
@@ -53,17 +54,18 @@ If somebody saw later results before the design existed, `results/openings.json`
 
 ## The design
 
-- **One main effect**, the number the paper is known for (a book that lists strategies and gives no result says so under `no_result`), and at most six others: parts of the claim, the two sides of a
-  spread, a version that can be traded, a test of the explanation. Decide all of them before opening the later data.
-- Write every effect so that **a larger number agrees with the paper**. `where` names the table and the panel. When "no effect" is not zero,
-  say so: `null = 100.0` for an error as a percentage of the benchmark's, for example.
+- **One main effect**, the number the paper is known for, and at most six others: parts of the claim, the two sides of a spread, a version that can be
+  traded, a test of the explanation. (If the source is a book that lists strategies and gives no result, the design says so under `no_result`.) Decide
+  all of them before opening the later data.
+- Write every effect so that **a larger number agrees with the paper**. `where` names the table and the panel. When "no effect" is not zero, say so,
+  for example `null = 100.0` for an error measured as a percentage of the benchmark's error.
 - `fidelity`: `same` (the authors' data or the same source), `similar` (same idea, other construction or provider),
   `transfer` (the paper's data are not public; another market or period is used). A transfer has
   `development = [first, last]`, a short stretch for writing the code, instead of `in_sample`.
 - `published` is the month of the journal issue. If the idea was public long before, say so in the report.
-- **Costs** need a source and must be on the safe side. `net` is the same positions minus their costs, never another version of the
-  strategy.   When the version that can be traded is not the main effect, it is an effect of its own with `tradable = true`,
-  and its `net` decides the answer; a run stops if the effect that decides has none. If the paper proposes no strategy, give no `net`.
+- **Costs** need a source and must be on the safe side. `net` is the return of the same positions minus their costs, never another version of the
+  strategy. When the version that can be traded is not the main effect, it is an effect of its own with `tradable = true`, and its `net` decides the
+  answer; a run stops if the effect that decides has none. If the paper proposes no strategy, give no `net`.
 - `[figure] block_years` sets the blocks of the figure: 5 by default, less for short samples.
 
 ```toml
@@ -88,12 +90,11 @@ Topics: `Stock selection`, `Market timing and calendar`, `Market microstructure`
 - No look-ahead: a position may use only what was known when it was taken. Lag the signal, not the return. Beware of
   series that are revised or estimated on the full sample, of prices that are monthly averages, and of assets that
   appear in the data because they survived.
-- `mean_effect(id, returns, net=...)` covers a mean return. For anything else build an `Effect` whose `estimate`
-  takes a mask over `dates` and returns a `stats.Test`, or `None` when the window says nothing. Use the
-  tests of `paperlab.stats`: `mean_test`, `regression`, `ratio_test` for one sum over another (errors of two forecasts, a
-  share of something), `sharpe_test`, `sharpe_difference`, `influence_test` for anything else whose error is a sum over dates.
-  Slopes and ratios are often carried by a few weeks, such as a crisis; the first two know that, a formula of your own does not.
-  If the paper needs another test, write it, give `make_test` its degrees of freedom and check it against a reference.
+- `mean_effect(id, returns, net=...)` covers a mean return. For anything else build an `Effect` whose `estimate` takes a mask over `dates` and returns
+  a `stats.Test`, or `None` when the window says nothing. Use the tests of `paperlab.stats`: `mean_test`, `regression`, `ratio_test` for one sum over
+  another (errors of two forecasts, a share of something), `sharpe_test`, `sharpe_difference`, `influence_test` for anything else whose error is a sum
+  over dates. Slopes and ratios often depend on a few weeks, such as those of a crisis. `regression` and `ratio_test` allow for that; a formula of
+  your own does not. If the paper needs another test, write it, give `make_test` its degrees of freedom and check it against a reference.
 - **Overlapping returns and slow predictors** (a dividend yield, an interest rate) make every standard error too small. Show with
   made-up data like the paper's that a false claim appears about 5% of the time, or use non-overlapping returns.
 - Missing values stay missing. Never fill a gap with zero, and never let a day without data count as a day without a return.
@@ -105,8 +106,8 @@ Topics: `Stock selection`, `Market timing and calendar`, `Market microstructure`
   `study.module("reduce")`: the table is made again whenever that file changes. `make` sees whole files, also while the study is
   sealed, so it may only reduce them row by row or day by day. Cut the result with `study.visible`.
 - Random numbers need a fixed seed. Two runs must give the same `results.json`.
-- What spans time, such as a holding period of three days, is dated by its last day. Dated by its first, the last one of the sample would
-  hold returns from after it.
+- A return that spans several days, such as that of a three-day holding period, is dated by its last day. If it were dated by its first, the last one
+  in the sample would contain days from after the sample.
 - Do not edit `src/paperlab` for one study.
 
 ## Studies on order books
@@ -115,21 +116,23 @@ All studies of market microstructure use the same days, contracts, delays and co
 
 - **Data.** `paperlab.books` has the order books and trades of Bybit in steps of 0.1 second, `paperlab.tapes` the trades of Binance with
   their times. The shared calendar is every 15th day from 2023-01-19 to 2026-12-14 (`arena.CALENDAR`), for eight USDT perpetuals, the
-  inverse Bitcoin contract and, from 2025-05-08, three spot pairs. Contracts were chosen by rules from outside before any result.
+  inverse Bitcoin contract and, from 2025-05-08, three spot pairs. The contracts were chosen by criteria from outside this project, before any result was known.
 - **Windows.** If the paper's own days are free, they are `in_sample`. Otherwise `development = ["2023-01-19", "2023-06-08"]`, ten shared
   days for writing the code; the 86 days after them are the test. A second calendar, seven days later (`arena.RESERVE`), is refused by
   the readers. It is kept for one last test of whatever survives.
-- **The tools** are in `paperlab.arena`: how far a signal sees, how fast it is used up, what an order at the market or a resting order earns.
-  Read its first page: a delay of zero, a signal made from trades, and two contracts with different phases all have traps.
+- **The tools** are in `paperlab.arena`: how far a signal sees, how fast it is used up, what an order at the market or a resting order earns. Read the
+  text at the top of that file first: a delay of zero, a signal made from trades, and two contracts whose steps begin at different moments all have
+  traps.
 - **The yardstick.** `yardstick.measure(study, signal, seconds)` asks every signal the same questions on every contract and day. Every study
   shows the answers in `tables(study)`: `horizon_table` (how far it sees), `delay_table` (what a taker keeps), `calendar_table` (half-years: does it
   fade?) and `contract_table`. The paper's own numbers come first; these tables follow.
-- **Observations are days**, not trades or seconds: average within a contract and day, then over the contracts, then test the days. A day
-  counts when at least half of the contracts have a value. A threshold comes from the four sampled days before, never from the day itself.
-- **Costs.** An order is worth 10,000 dollars and walks through the book. Half of the spread is what most papers take off, but after a strong
-  signal the best price often holds only a few dollars. `paperlab.fees` has the fee of each day (`catalogue/fees.csv`), with sources. Where the
-  day of a change is unknown, the higher fee counts. One simplification helps the strategy: a turn from long to short is charged as two such orders at the
-  same prices, as if the book had filled up again in between. In thin books the second order would pay more, so a small gain there needs a closer look; a loss stands.
+- **Observations are days**, not trades or seconds: average within a contract and day, then over the contracts, then test the days. A day counts when
+  at least half of the contracts have a value. A threshold comes from the four sampled days before that day, never from the day itself.
+- **Costs.** An order is worth 10,000 dollars and walks through the book. Most papers subtract half of the spread, but after a strong signal
+  the best price often holds only a few dollars. `paperlab.fees` has the fee of each day (`catalogue/fees.csv`), with sources. Where the day of a
+  change is unknown, the higher fee counts. One simplification helps the strategy: a turn from long to short is charged as two such orders at the same
+  prices, as if the book had filled up again in between. In thin books the second order would pay more, so a small gain there needs a closer look,
+  while a loss remains a loss.
 - **Can it be traded?** The effect with `net` has at least 0.1 second of delay and the fee of a regular client (`yardstick.after_fees`); the
   best public fee goes into a table. Our data show no queue, so a resting order gets four answers (`arena.rest`), from the front of the
   queue to a trade beyond its price. If zero lies between them, the answer is that these data cannot decide.
@@ -137,16 +140,17 @@ All studies of market microstructure use the same days, contracts, delays and co
 
 ## The report
 
-Sections, in this order. Aim at 1,500 to 2,200 words without the tables, in lines of about 150 characters. Every section begins with its
-answer. Write for a reader who trades but has not read the paper.
+Sections, in this order. Aim at 2,000 to 3,000 words without the tables, in lines of about 150 characters. Every section begins with its
+answer. Write for a reader who trades but has not read the paper: a sentence that is clear is worth more than one that is short. When a report has
+changed, `python docs/report/build.py` makes the [PDF of all studies](report/AlphaOnTrial.pdf) again.
 
 1. **Title** as a question or a claim. Citation with DOI, link to a legal open copy, link to the authors' code or a note that none was found.
 2. **Summary**: four or five sentences without jargon: what the paper found, what we found, what is left, whether it can be traded, who pays.
 3. The generated results: leave the two `results` marks in place, the program fills them.
 4. **The claim**: what the authors found and why it mattered.
 5. **Reproduction**: what was matched, what was not, and why.
-6. **After the sample**: what the later data say. Read the verdict together with its interval and its power: *inconclusive* is not *dead*,
-      and a wide interval is a result too. *Holds* says that more than half is left, not that nothing was lost.
+6. **After the sample**: what the later data say. Read the verdict together with its interval and its power (the chance to find an effect that is
+   there): *inconclusive* is not *dead*, and a wide interval is a result too. *Holds* means that more than half is left, not that nothing was lost.
 7. **Can it be traded?** Costs, capacity, borrowing, the size of the companies. Leave it out if no strategy is proposed.
 8. **Who pays**, with these parts:
    - *In the authors' view*: who is on the other side and why, with a quote of at most 25 words and its page. If they do not say, write that.
@@ -161,11 +165,12 @@ Rules for the text:
 
 - Every number comes from the results, from the paper with its place, or from a linked source. Extra tables go into `tables(study)`
   and appear between `<!-- table name -->` and `<!-- /table -->`, or `<!-- table name: Column, Column -->` for some columns.
-- `python -m paperlab numbers <study>` lists the numbers of the text with the results they may come from, except dates, years and plain whole
-  numbers up to 12; it does not compare signs. Read each line: it finds numbers without a source, and sentences that quote the right
-  number for the wrong thing.
+- `python -m paperlab numbers <study>` lists the numbers of the text with the results they may come from, except dates, years and plain whole numbers
+  up to 12; it does not compare signs. Read each line: this is how you find numbers without a source, and sentences that quote the right number for
+  the wrong thing.
 - Link every source by DOI or stable address, and open it before citing it. Never cite from memory.
-- Everything is in English, level B2 to C1. Short sentences, plain words, no praise. Explain a technical term the first time. A trader, maker or author is *they*, never *he* or *she*.
+- Everything is in English, level B2 to C1: short sentences, plain words, no praise. Explain a technical term the first time. A trader, maker or
+  author is *they*, never *he* or *she*.
 - The purpose is to learn, not to win against the authors. An effect that lasted is as interesting as one that did not.
 
 ## The proof
@@ -184,17 +189,17 @@ cannot know a measurement, so the file says where each one comes from, and `prov
 def gain : ℚ := 1.19
 ```
 
-The place is `effect.window.estimate`, `effect.window.net.estimate`, or `table[Column = value][Column]` for a file in `results/` (with `;` between
-two conditions if one does not name the row). The mechanism is entered under `[proof]` in `study.toml`, the outcome under `[proof.outcome]`, each with
-`module`, `theorems` and one plain sentence per theorem in `says`. [`library/PROOFS.md`](../library/PROOFS.md) shows them all; `lean/Common.lean` has facts for
-both, such as how many years of data an effect needs and how fast a trader must be.
+The place is `effect.window.estimate`, `effect.window.net.estimate`, or `table[Column = value][Column]` for a file in `results/` (with `;` between two
+conditions if one is not enough to find the row). The mechanism is entered under `[proof]` in `study.toml`, the outcome under `[proof.outcome]`, each
+with `module`, `theorems` and one plain sentence per theorem in `says`. [`library/PROOFS.md`](../library/PROOFS.md) shows them all; `lean/Common.lean`
+has facts for both, such as how many years of data an effect needs and how fast a trader must be.
 
 Arithmetic with measured numbers is not a theorem about a market: the general statement comes first, and the report says which of its
 assumptions the data support and which stay a hypothesis. If the outcome is open, the theorem says what would have to be true, not what is.
 
 - Name the objects as the paper does and explain each hypothesis in a comment. The hypotheses must be possible together:
   a theorem about nothing is not a proof. When in doubt, add an example that satisfies them.
-- The conclusion must be what the paper argues from. `x + 0 = x` with economic names is not a study's theorem.
+- The conclusion must be what the paper's argument rests on. `x + 0 = x` with economic names is not a study's theorem.
 - No `sorry`, no new `axiom`, no `native_decide`. `prove` accepts only theorems stated in the study's own file that rest on the three
   standard axioms. It cannot see that a statement is empty or that its hypotheses contradict each other: that is for the second reader.
 - Import the mathlib files that are needed, not `Mathlib`. Start from `papers/momentum/Momentum.lean`. The shared facts in
@@ -205,5 +210,5 @@ assumptions the data support and which stay a hypothesis. If the outcome is open
 ## Rights and safety
 
 - Do not commit articles, raw data or long quotations. Do not get around a paywall, a login or a robot check.
-- No keys, no personal data, no orders to a broker, no account of an exchange.
+- No keys, no personal data, no orders to a broker, no account at an exchange.
 - Yahoo's terms forbid automated collection without permission. Prefer another source; if there is none, say so and keep it to closing prices.
