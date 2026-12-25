@@ -5,11 +5,11 @@ public import Common
 /-!
 # Where a rule that sells winners gets its money
 
-Most strategies of the catalogue rank contracts by a past return and then either follow it or bet against it. Sections 3.9 and
-10.3 of the book give the simplest case: hold each contract in proportion to minus the distance of its past return from the average.
-Lo and MacKinlay (1990) split its expected profit into three parts. The proof is repeated here for any number of contracts and any
-returns with a finite variance; nothing is assumed about their distribution or about one contract and another being independent.
-The size of the whole position is left as it is, as Lo and MacKinlay do; the book scales it to one unit of money each time.
+Most strategies of the catalogue rank contracts by a past return and then either follow it or bet against it. Sections 3.9 and 10.3 of the book give
+the simplest case: hold each contract in proportion to minus the distance of its past return from the average. Lo and MacKinlay (1990) split its
+expected profit into three parts. The proof is repeated here for any number of contracts and any returns with a finite variance; nothing else is
+assumed about their distribution, and the contracts need not be independent of each other. The size of the whole position is not rescaled, as in Lo
+and MacKinlay; the book scales it to one unit of money each time.
 -/
 
 @[expose] public section
@@ -39,7 +39,8 @@ theorem average_mul_centred [Nonempty ι] (a b : ι → ℝ) :
   field_simp
   ring
 
-/-- The profit of a day without expectations: own past times later, against the product of the averages. -/
+/-- The profit of one period, before any expectation is taken: the product of the averages, less the average over the contracts of past return times
+later return. -/
 theorem reversal_eq [Nonempty ι] {Ω : Type*} (past later : ι → Ω → ℝ) (ω : Ω) :
     reversal past later ω = (average fun i => past i ω) * (average fun i => later i ω) - average fun i => past i ω * later i ω := by
   have card : (Fintype.card ι : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr Fintype.card_ne_zero
