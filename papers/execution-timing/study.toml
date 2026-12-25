@@ -1,0 +1,107 @@
+# Written before any book or trade after 2023-06-08 was read. What was known by then is in README.md, "Deviations and limits".
+
+[paper]
+title = "Reducing transaction costs with low-latency trading algorithms"
+short = "Choosing the moment to trade"
+authors = ["Sasha Stoikov", "Rolf Waeber"]
+year = 2016
+journal = "Quantitative Finance"
+journal_short = "QF"
+reference = "16(9), 1445-1451"
+doi = "10.1080/14697688.2016.1151926"
+published = "2016-09"
+sample = ["2010-07", "2010-07"]
+topic = "Market microstructure"
+
+# The quotes of US Treasury bonds in July 2010 are sold. The code was written on the ten shared development days.
+[windows]
+development = ["2023-01-19", "2023-06-08"]
+
+[data]
+sources = ["Bybit public archive: order books every 0.1 second and every trade of eight USDT perpetuals"]
+fidelity = "transfer"
+note = "the quotes of the five-year US Treasury bond in July 2010 are not free; crypto futures have the same two queues, one price step apart"
+
+# The rule is the authors' (slides of the Fields Institute, October 2013): a window of 60 seconds, 120 decisions, 20 buckets of the imbalance,
+# a dynamic program that minimises the imbalance at the sale; the other lot is sold at the end of the same minute. See timing.py.
+# They learn the transitions on the day before. Our sampled days are 15 days apart, so we learn on the first six hours of a day and trade
+# on the rest, ten minutes later. The rule learned on the sampled day before is a column of the table "latency".
+# They only sell. We buy and sell in every minute, so that a trend of the day cancels.
+# Contracts: the eight shared USDT perpetuals (arena.LINEAR). A saving as a share of the spread is compared with the paper only where the
+# price step of that day is at least half a basis point: that of the bond was 1/128 of a point, 0.78 basis points at a price of 100. In
+# Bitcoin and Ether the step is so fine that every move is many spreads. Results in basis points use all eight.
+[method]
+hours = 6.0
+gap = 600.0                  # seconds between learning and trading
+coarse = 0.5                 # basis points: smallest price step for the comparison in spreads
+fewest = 2                   # contracts with such a step that a day needs
+hold = 60.0                  # seconds for the shared yardstick: the length of the window
+
+# An order of 10,000 dollars comes 0.1 second after the decision and walks through the book. The trader has to trade in either case, so the
+# taker fee of a regular client on that day (catalogue/fees.csv) falls on both orders and changes the saving only by its share of it.
+[costs]
+order_dollars = 10_000
+delay_seconds = 0.1
+client = "regular"
+
+# In dollars: cost of latency, read off the figure of slide 28 (curve "not adjusted", to about half a dollar); saving without latency, its
+# standard deviation, the spread and the number of minutes from slide 24. That slide itself calls 31 of 78 dollars, without latency, "1/3 of the
+# spread", although it is 40%; the abstract gives about 1/3 at 1 ms. Without the article we cannot tell whether the two are the same estimate.
+[paper_latency]
+seconds = [0.1, 0.2, 0.5, 1.0, 2.0]
+dollars = [14.4, 15.8, 17.0, 18.6, 20.7]
+spread = 78
+saving = 31.26
+deviation = 49.14
+minutes = 5649
+
+[figure]
+block_years = 0.5
+
+# The abstract gives "approximately 1/3 of the spread per share" at a latency of 1 ms. Our books come every 0.1 s: the order that needs 1 ms
+# after a book arrives long before the next one, so the price of the same book is the nearest thing. Nobody can count on getting it.
+[[effect]]
+id = "saving"
+label = "Saving against an order at the end of the minute, no delay, best price"
+unit = "% of the spread"
+published = 33.3
+where = "Abstract: approximately 1/3 of the spread per share, five-year US Treasury bonds, latency of 1 ms"
+main = true
+
+[[effect]]
+id = "latency"
+label = "Part of this saving that is lost when the order comes two seconds late"
+unit = "% of the saving"
+published = 66               # a cost of 20.7 dollars, read off the curve, of a saving of 31.26; 79 against the dashed line of the figure at 26.2
+where = "Talk of October 2013, slides 24 and 28 (figure)"
+
+[[effect]]
+id = "must_trade"
+label = "Saving of a client who has to trade 10,000 dollars, 0.1 second late"
+unit = "basis points of the value traded"
+tradable = true
+
+[[effect]]
+id = "owner"
+label = "Loss of the owner of the resting order that the rule hits, ten seconds later, net of the half-spread earned"
+unit = "% of the spread"
+
+# A limit order at the start of the minute, at the end of the queue (rule "back"), then the market: at the end, or as soon as the rule says so.
+[[effect]]
+id = "beyond_waiting"
+label = "What the rule adds for a client who first waits with a limit order, after fees"
+unit = "basis points of the value traded"
+
+[[effect]]
+id = "fade"
+label = "Change of the saving of the client who has to trade, after the book and the fees"
+unit = "% per year"
+
+[proof]
+module = "ExecutionTiming"
+theorems = ["ExecutionTiming.saving_is_the_forecast", "ExecutionTiming.the_rule_is_best", "ExecutionTiming.who_can_use_the_forecast"]
+says = [
+  "For any price and any rule, the average saving of a seller is the fall of the price that was foreseen after the order arrived; a delay costs what was foreseen until then, and without a forecast no rule saves anything.",
+  "If the imbalance alone tells its own future and the price plus a multiple of the imbalance is a fair game, the authors' rule saves at least as much on average as any other rule with the same delay, even one that remembers the whole past, and a longer delay never saves more.",
+  "A client who has to sell gains exactly when the foreseen fall exceeds what the book takes in addition at that moment, compared with the end, whatever the fee; a trader who need not trade needs a fall above both costs of the book and both fees; the owner of the order that is hit loses when the fall exceeds what the book paid them.",
+]
