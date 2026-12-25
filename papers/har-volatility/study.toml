@@ -80,19 +80,20 @@ where = "Table 2, S&P500"
 
 [proof]
 module = "Har"
-theorems = ["Har.cascade_is_a_regression", "Har.memory_between_two_bounds", "Har.memory_ends"]
+theorems = ["Har.cascade_is_a_regression", "Har.memory_between_two_bounds", "Har.memory_is_finite"]
 says = [
-  "If traders with a daily, a weekly and a monthly horizon each react to what they expect of the next longer horizon, the best forecast of tomorrow's volatility is a constant plus three weights on its averages over the last day, week and month.",
-  "If volatility was above its mean on each of 22 days, the forecast for k days ahead keeps at least the share s^k of the smallest of these distances and at most s^(k/22), exponent rounded up, of the largest, where s, below one, is the sum of the weights.",
-  "The forecast always returns to the mean at a geometric rate: the model only looks like long memory.",
+  "If traders with a daily, a weekly and a monthly horizon each react to what they expect of the next longer horizon, and news and errors cannot be foreseen, the best forecast of tomorrow's volatility is a constant plus three weights on its averages over the last day, week and month.",
+  "Let no weight be negative and their sum s be below one: if volatility was above its mean on each of 22 days, the forecast for k days ahead keeps at least the share s^k of the smallest of these distances and at most s^(k/22), exponent rounded up, of the largest.",
+  "Under the same condition on the weights the forecast returns to the mean, and its distances from the mean on all later days add up to a finite number that the last 22 days and the weights give: the model only looks like long memory.",
 ]
 
 [proof.outcome]
 module = "HarOutcome"
-theorems = ["HarOutcome.the_sum_stayed", "HarOutcome.half_is_left_after_two_weeks"]
+theorems = ["HarOutcome.a_day_and_a_month", "HarOutcome.younger_weights_forget_faster", "HarOutcome.a_month_is_forgotten_sooner"]
 says = [
-  "The three weights moved by up to 0.17 after the sample, but their sum, the memory of the model, by less than 0.001.",
-  "In the model with the later weights, volatility that was above its mean for 22 days is expected to keep more than half of the smallest of these distances ten trading days later.",
+  "If no weight is negative and their sum is below one, this sum alone decides how much one wild day adds to all later forecasts together; after 22 equally wild days it also matters how old the days are that carry the weight.",
+  "If no weight is negative and their sum is below one, and the day gets no less weight, the month no more and all three together no more, then after 22 equally wild days the forecast is no further above its mean on any later day.",
+  "With the weights measured before and after August 2007 one wild day adds 14.5 times its size to all later forecasts together before and 14.7 times after, but of a wild month the model expects at least 70% before and at most 60% after to be left twenty trading days later, and at least 65 and at most 41 days' worth in all.",
 ]
 
 [summary]
