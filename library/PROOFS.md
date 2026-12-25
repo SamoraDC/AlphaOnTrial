@@ -24,7 +24,7 @@ Lean checks that the statements follow, a reader has to judge whether they say s
   (`fast_enough_iff`). If it is worth no more than the cost, no speed helps (`speed_does_not_help`).
 
 <!-- proofs: written by `python -m paperlab report`, do not edit -->
-**107 theorems** about 24 papers.
+**118 theorems** about 25 papers.
 
 ## Betting against beta
 
@@ -61,7 +61,12 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 - The gain of a pair that comes together is sure whatever the market does exactly when both coins have the same standard deviation and the gap exceeds the difference of their old trends. (`sure_iff_equally_restless`)
 - For two equally restless coins the trade pays exactly when the gap at the opening exceeds the cost and the difference of the old trends, divided by the standard deviation. (`pays_iff_the_gap_is_wide`)
 
-**What decided the outcome**: the later data are still sealed.
+**What decided the outcome**, [`CryptoPairsOutcome.lean`](../papers/crypto-pairs-frequency/CryptoPairsOutcome.lean), in the words of [the report](../papers/crypto-pairs-frequency/README.md#what-lean-proves):
+
+- The rule pays exactly when the average round trip gains more than its four trades cost, however many round trips there are. (`pays_iff_one_trip_pays`)
+- Looking more often raises the profit exactly when the added round trips gain more than they cost. (`more_trips_help_iff_they_pay`)
+- The average gain of one round trip can be read from the profit before and after costs. (`gain_of_one_trip`)
+- With the measured averages a round trip of the paper's coins gained 0.99% in the sample and 0.53% later, at a cost of 0.6%; on the futures it earned less than half of its cost. (`one_trip_stopped_paying`)
 
 ## Currency carry
 
@@ -157,6 +162,16 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 - If the expected rise is a fixed part of the fall and that part is not above zero, every rule that waits for larger crashes loses too, and larger crashes lose at least as much as small ones. (`no_filter_helps`)
 - From 2021 on about a twenty-fifth of the average fall would have paid for both trades; the measured average was slightly less than nothing. (`a_twenty_fifth_was_needed`)
 - With these measured averages the late buyer stood on the losing side of the condition. (`the_late_buyer_lost`)
+
+## Long-term reversal
+
+**The argument of the paper**, [`LongTermReversal.lean`](../papers/long-term-reversal/LongTermReversal.lean), in the words of [the report](../papers/long-term-reversal/README.md#what-lean-proves):
+
+- Whatever the rule of choice, a bet on past losers earns the risk premium of the stocks it holds plus a fixed share of the past gap between winners and losers, and that share comes from overreaction alone. (`contrarian_profit`)
+- If losers carry no higher risk premium than winners, a profit from buying losers means that prices had overreacted. (`profit_needs_overreaction`)
+- If people overreact, the rule whose losers and winners lie further apart earns more, as long as both carry the same risk premium. (`more_extreme_more_reversal`)
+
+**What decided the outcome**: the later data are still sealed.
 
 ## Market making
 
@@ -289,7 +304,12 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 - If no return says anything about a later one and every contract keeps its own average, betting against the past still loses that spread, and following it earns as much. (`without_memory`)
 - Of a rule and its opposite at most one earns after costs, and both lose exactly when the gain or loss before costs is smaller than the cost. (`rule_and_its_opposite`)
 
-**What decided the outcome**: the later data are still sealed.
+**What decided the outcome**, [`TradingStrategiesOutcome.lean`](../papers/trading-strategies-151/TradingStrategiesOutcome.lean), in the words of [the report](../papers/trading-strategies-151/README.md#what-lean-proves):
+
+- If n rules are worth nothing, the chance that at least one of them shows a p-value of a or less is at most n times a, however they move together. (`luck_of_the_best`)
+- The best of the 32 rules after costs misses the bar for 32 tries, 0.05 / 32; the two worst pass the same kind of bar as losers. (`no_winner_but_two_losers`)
+- A rule pays exactly when it earns more per dollar traded than a dollar traded costs. (`pays_iff`)
+- Reversal and momentum paid the same for a traded dollar, 0.07 to 0.08 cents; reversal earned less than 0.01 cents with it and momentum more than one cent. (`same_cost_two_sides`)
 
 ## Triple momentum
 
