@@ -148,9 +148,17 @@ says = [
 
 [proof.outcome]
 module = "NaiveDiversificationOutcome"
-theorems = ["NaiveDiversificationOutcome.more_than_a_century"]
+theorems = [
+  "NaiveDiversificationOutcome.net_scaling_has_no_average",
+  "NaiveDiversificationOutcome.more_months_do_not_help",
+  "NaiveDiversificationOutcome.gross_scaling_is_bounded",
+  "NaiveDiversificationOutcome.more_than_a_century",
+]
 says = [
-  "With the lead and the variation of the paper's 31 years, it takes more than 141 years until the lead of equal weights is expected to stand out from luck.",
+  "If long and short weights cancel to a net sum in any range just above zero with a chance at least proportional to the length of the range, while the raw position and its gain or loss do not vanish too, weights divided by that sum, as in the paper, have no finite average position and no finite average return.",
+  "Then more months do not help: the average position over the months grows without bound, if months a whole estimation window apart are independent and alike.",
+  "Weights divided by the sum of their absolute values never move more than the asset that moves most, and without short sales both ways of dividing are the same.",
+  "Even with a finite and constant variation, a lead expected to show the t-value of the paper's 31 years is expected to stand out from luck only after more than 141 years.",
 ]
 
 [summary]
@@ -158,4 +166,4 @@ note = "The published lead of equal weights over optimised ones is matched exact
 who_pays = "Probably investors who trust their own estimates and trade too much; their costs go to brokers and dealers. The paper names nobody on the other side."
 kind = "portfolio rule"
 horizon = "a month"
-why = "The paper blames errors in the estimated averages for the poor optimised portfolios, but the lead of equal weights was never larger than luck, then or later."
+why = "The paper blames errors in the estimated averages for the poor optimised portfolios. It also divides their weights by a net sum that can be almost zero, so a few single months weigh heavily in the result; the lead of equal weights was never clear of luck."
