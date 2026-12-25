@@ -1,4 +1,4 @@
-# How long can a market maker hold what he bought?
+# How long can a market maker hold what was bought?
 
 Conrad and Wahal (2020), [The term structure of liquidity provision](https://doi.org/10.1016/j.jfineco.2019.09.008), *Journal of Financial Economics* 136(1), 239–259. We read and cite the [open working paper](https://conference.nber.org/conf_papers/f90128/f90128.pdf) of September 2016 and, of the journal version, only the [abstract](https://ideas.repec.org/a/eee/jfinec/v136y2020i1p239-259.html). We found no code.
 
@@ -33,7 +33,7 @@ Data: 1536 public files, addresses and hashes in `results/results.json`. The des
 
 ## The claim
 
-Whoever leaves an offer in the market and is taken at it earns half of the spread, the gap between the best buying and the best selling price, unless the price then moves against him. The *realized spread* is what is left some time later, measured at the
+Whoever leaves an offer in the market and is taken at it earns half of the spread, the gap between the best buying and the best selling price, unless the price then moves the wrong way. The *realized spread* is what is left some time later, measured at the
 mid-price. The authors take 0.1 second to ten minutes after every trade in US stocks and find a quick fall. After one second 17 basis points (bp, hundredths of a percent) of the dollars traded were left in 2000, 0.16 in 2012 and 1.46 in 2015 (pp. 10–11; Figure
 3 shows only about 0.9 for 2015, we keep the number of the text). By their regression nothing is left after 96 seconds for large stocks in 2000 and after 3 in 2015, 128 and 18 for small ones (p. 4). The journal version has 1.9 bp in 2010 and 1.0 in 2017, after 0.1 second.
 
@@ -106,7 +106,7 @@ late keeps 0.29, pays 11.0 to walk through the book, and loses 21.8 after regula
 **In the authors' view.** Traders in a hurry pay the spread, and part of it goes on to those who know more: "Liquidity providers do not earn effective spreads because of losses to information" (p. 10). They name fast traders (p. 2). They explain the lower
 profits by competition in price and speed; in 2012 even US stocks left less than nothing after more than a second (p. 11). Where the price step stops competition, more is left: a spread of one cent adds 3.31 bp in large stocks below 10 dollars (Table 9).
 
-**In the data** the owner of the resting order pays. He earns 1.17 at the fill, and within a second the price moves 1.80 against him, the sum of 1.17 and 0.63. *Evidence*; the split is rough, the 0.63 is not. Elsewhere we find the same: 0.62 after ten seconds on [Binance's futures](../order-flow-imbalance),
+**In the data** the owner of the resting order pays. The fill earns 1.17, and within a second the price moves 1.80 against it, the sum of 1.17 and 0.63. *Evidence*; the split is rough, the 0.63 is not. Elsewhere we find the same: 0.62 after ten seconds on [Binance's futures](../order-flow-imbalance),
 and a second after the fill 3.5 half-spreads on [its spot market](../market-making). The trader in a hurry wins these 0.63 but pays a fee of 5.5, so two regular clients both lose and the exchange earns. Winners include [fast orders that hit an old price](../exploratory-latency). A [crash](../intraday-crash-reversal) fills waiting buyers, and the price did not come back.
 
 **Why they accept it.**
@@ -130,8 +130,8 @@ impact that grows with time. If the news takes more in the end than the half-spr
 no more than the difference or the order is closed in time. If the costs reach the half-spread, no speed helps: the average dollar earned 1.17, a regular client's maker fee is 2. Left out: orders are filled more often when the price is about to pass.
 
 **What went wrong.** [`RealizedSpreadTermOutcome.lean`](RealizedSpreadTermOutcome.lean) asks two questions. *Is waiting a business?* Exactly when what is earned at the fill plus the rebate exceeds the average move against the order. That was 1.80 against 1.17.
-*Why wait then?* A buyer waits, and buys at the market if nobody sold. Without a view, the missed moves cost him just what the price takes from filled orders, before their half-spread; waiting is cheaper exactly when loss plus maker's fee is less than half-spread plus taker's fee.
-With our numbers he then pays 70% to 80% of a market order. An average buyer should hurry only if he expects a rise above 2.1 (coarse steps: 3.3), over three times the average 0.63 of our signal. Not shown: that a later market order costs the same, and that he is filled and loses like our orders (loss a minute after the fill).
+*Why wait then?* A buyer waits, and buys at the market if nobody sold. Without a view, the missed moves cost just what the price takes from filled orders, before their half-spread; waiting is cheaper exactly when loss plus maker's fee is less than half-spread plus taker's fee.
+With our numbers this buyer then pays 70% to 80% of a market order. An average buyer should hurry only when expecting a rise above 2.1 (coarse steps: 3.3), over three times the average 0.63 of our signal. Not shown: that a later market order costs the same, and that this buyer is filled and loses like our orders (loss a minute after the fill).
 
 ## Deviations and limits
 
