@@ -7,14 +7,14 @@ public import Mathlib.Probability.ConditionalExpectation
 /-!
 # Zawadowski, Andor and Kertész (2006): why a price that crashed may come back, and when that pays
 
-The authors name two readings of the rebound. In both a fall is partly news, which stays, and partly pressure, which passes: sellers
-who overreact or who must sell. From this they conclude that the rebound grows in proportion to the fall (section 2.2), and they measure the
-proportion with averages over events picked by different filters. The first theorem says what this number is. The second says why somebody is
-paid for buying: whoever takes over what others must sell carries a risk, and the rebound is the reward that makes the buyers take all of it. The
-third says that the averages of all filters lie on one line, as the authors argue, and where on it a profit begins.
+The authors offer two explanations of the rebound. In both, a fall is partly news, whose effect stays, and partly pressure, whose effect passes: it
+comes from sellers who overreact or who must sell. From this they conclude that the rebound grows in proportion to the fall (section 2.2), and they
+measure the proportion with averages over events picked by different filters. The first theorem says what this number is. The second says why somebody
+is paid for buying: whoever takes over what others must sell carries a risk, and the rebound is the reward that makes the buyers take over all of it.
+The third says that the averages of all filters lie on one line, as the authors argue, and where on this line a profit begins.
 
-What real markets may break: news and pressure can be correlated, buyers can run out of money in a crash and then take no best amount at all, and the
-part of a fall that comes back can differ from one kind of contract to another.
+Real markets may break these assumptions: news and pressure can be correlated, buyers can run out of money in a crash and then cannot buy the amount
+that is best for them, and the part of a fall that comes back can differ from one kind of contract to another.
 -/
 
 @[expose] public section
@@ -52,10 +52,10 @@ end Slope
 
 section Reward
 
-/-- What `amount` is worth to a buyer: the expected rebound less his cost, less a penalty for the risk that he carries. -/
+/-- What `amount` is worth to a buyer: the expected rebound less their cost, less a penalty for the risk that they carry. -/
 noncomputable def worth (rebound cost aversion variance amount : ℝ) : ℝ := amount * (rebound - cost) - aversion * variance * amount ^ 2 / 2
 
-/-- The amount that is best for him. -/
+/-- The amount that is best for this buyer. -/
 noncomputable def best (rebound cost aversion variance : ℝ) : ℝ := (rebound - cost) / (aversion * variance)
 
 theorem best_is_best {rebound cost aversion variance : ℝ} (careful : 0 < aversion) (risky : 0 < variance) (amount : ℝ) :
@@ -68,10 +68,10 @@ theorem best_is_best {rebound cost aversion variance : ℝ} (careful : 0 < avers
     unfold worth; linear_combination (best rebound cost aversion variance - amount) * key
   nlinarith [mul_nonneg positive.le (sq_nonneg (amount - best rebound cost aversion variance))]
 
-/-- **Who is paid, and by whom.** Each buyer `i` has his own `aversion` to risk; the cost and the variance are the same for all. Together they take
-exactly the amount `sold` by those who must sell when the price is expected to come back by their cost plus a reward for risk. The reward grows
-with what must be sold and with the variance, both highest in a crash, and shrinks with every buyer who joins and with every one who minds the
-risk less. For `n` equal buyers it is `aversion * variance * sold / n`. -/
+/-- **Who is paid, and by whom.** Each buyer `i` has their own `aversion` to risk; the cost and the variance are the same for all. Together they take
+exactly the amount `sold` by those who must sell when the price is expected to come back by their cost plus a reward for risk. The reward grows with
+what must be sold and with the variance, both highest in a crash, and shrinks with every buyer who joins and with every buyer who minds the risk less.
+For `n` equal buyers it is `aversion * variance * sold / n`. -/
 theorem the_rebound_pays_the_risk {Buyer : Type*} [Fintype Buyer] [Nonempty Buyer] {rebound cost variance sold : ℝ} {aversion : Buyer → ℝ}
     (careful : ∀ i, 0 < aversion i) (risky : 0 < variance) :
     ∑ i, best rebound cost (aversion i) variance = sold ↔ rebound = cost + variance * sold / ∑ i, (aversion i)⁻¹ := by
@@ -89,10 +89,10 @@ section Filter
 
 variable {Ω : Type*} {everything : MeasurableSpace Ω} {P : Measure Ω} [IsProbabilityMeasure P]
 
-/-- **Every filter lies on one line, and the line decides between gain and loss.** `known` is what everybody knows at minute 0, the fall
-included. If the later rise expected then is the part `share` of the fall, the same part for every fall, then whatever rule picks the events from
-what is known at minute 0, their average rise is that part of their average fall (the line of Figure 2). Buying them pays after costs on average
-exactly when their average fall is larger than their average cost divided by the part. The cost may differ from event to event: if the spread
+/-- **Every filter lies on one line, and the line decides between gain and loss.** `known` is what everybody knows at minute 0, the fall included.
+Suppose that the later rise expected at that moment is the part `share` of the fall, the same part for every fall. Then, whatever rule picks the
+events from what is known at minute 0, their average rise is that part of their average fall (the line of Figure 2). Buying them pays after costs on
+average exactly when their average fall is larger than their average cost divided by the part. The cost may differ from event to event: if the spread
 widens with the fall, as the authors saw on the NYSE, waiting for larger falls also raises what the fall must exceed. -/
 theorem pays_iff_the_average_fall_is_large {known : MeasurableSpace Ω} (earlier : known ≤ everything) {fall later cost : Ω → ℝ} {share : ℝ}
     (hl : Integrable later P) (hc : Integrable cost P) (linear : P[later | known] =ᵐ[P] fun ω => share * fall ω) (some_pressure : 0 < share)
@@ -108,8 +108,8 @@ theorem pays_iff_the_average_fall_is_large {known : MeasurableSpace Ω} (earlier
     rw [setAverage_eq, setAverage_eq, setAverage_eq, integral_sub hl.integrableOn hc.integrableOn, smul_sub]
   exact ⟨line, by rw [left, line, div_lt_iff₀' some_pressure, sub_pos]⟩
 
-/-- The assumptions can hold, for falls and later moves that are spread out in any way: the rise is a part of the fall plus a `rest` that is zero
-on average and independent of the fall. Then nothing but the part of the fall can be expected at minute 0. -/
+/-- The assumptions can hold, whatever the distribution of falls and later moves: the rise is a part of the fall plus a `rest` that is zero on average
+and independent of the fall. Then nothing but the part of the fall can be expected at minute 0. -/
 example {falls rest : Measure ℝ} [IsProbabilityMeasure falls] [IsProbabilityMeasure rest] (hf : Integrable (fun x => x) falls)
     (hr : Integrable (fun x => x) rest) (blind : ∫ x, x ∂rest = 0) (share : ℝ) :
     Integrable (fun ω : ℝ × ℝ => share * ω.1 + ω.2) (falls.prod rest) ∧
