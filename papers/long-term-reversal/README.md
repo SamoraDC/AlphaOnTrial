@@ -143,7 +143,7 @@ averages are the true ones, that the seller would else sell in January (waiting 
 ## Deviations and limits
 
 - **The strategy is similar, not identical**: five years of returns without the last, tenths of all exchanges, sorted anew each month. The paper ranks three years and holds 35 NYSE stocks a side for three. Its average stock covers all stocks, ours only the sort.
-- **Later data were opened before**, on 2026-12-23 in the old project, under the protocol of commit [`875fbf2`](https://github.com/SamoraDC/RustAlgorithmTrading/blob/42706b2/legacy/config/research/protocol.toml): the main effect and the version by size with its cost. We knew them, and a three-year sort in [another study
+- **Later data were opened before**, on 2026-12-23 in the old project, under the protocol of commit [`875fbf2`](https://github.com/SamoraDC/AlphaOnTrial/blob/42706b2/legacy/config/research/protocol.toml): the main effect and the version by size with its cost. We knew them, and a three-year sort in [another study
   here](../publication-decay/SIGNALS.md), when we wrote this design. The other effects and the seasons describe who earns and when; they are not blind tests. The authors themselves saw 1981 and 1982 in their other sorts (Table I, Figure 3).
 - **The cost is an assumption**, as we found none published for this sort: that of momentum, 0.65% ([Novy-Marx and Velikov 2016](https://doi.org/10.1093/rfs/hhv063), [authors' version](https://mysimon.rochester.edu/novy-marx/research/ToAatTC.pdf), Table 3), scaled down
   for a slower sort. The measured one is from [Chen and Velikov (2023)](https://doi.org/10.1017/S0022109022000874).
