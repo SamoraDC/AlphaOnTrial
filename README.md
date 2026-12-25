@@ -11,7 +11,7 @@ is not to knock papers down. It is to learn what works, where, for how long, and
 ## Scoreboard
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
-**20 studies.** Reproduction: reproduced 10, partly 5, not testable 5. After the sample: holds 4, present 3, still positive 3, decayed 1, inconclusive 3, mostly gone 1, absent 2, nothing to follow 2, too few data 1. Tradable after costs: not shown 12, no 5, not a strategy 3.
+**23 studies.** Reproduction: reproduced 11, partly 5, not testable 7. After the sample: holds 4, present 3, still positive 3, decayed 1, inconclusive 4, mostly gone 1, absent 3, reversed 1, nothing to follow 2, too few data 1. Tradable after costs: not shown 13, no 7, not a strategy 3.
 
 ### Bonds, currencies and commodities
 
@@ -41,6 +41,7 @@ Who pays:
 | [Market making](papers/market-making/README.md) | Avellaneda and Stoikov (2008), QF | % of the risk of symmetric quotes | 48.0 | 51.5 | 56.5 (31.5)\* | 110% | −94.6 → −1,350 (−11.1)\* | holds |
 | [Mechanical arbitrage](papers/mechanical-arbitrage/README.md) | Budish et al. (2015), QJE | basis points | 0.74 | other data | 0.73 (22.0)\* | – | 0.88 → −22.2 (−146.5)\* | present |
 | [Order flow imbalance](papers/order-flow-imbalance/README.md) | Cont et al. (2014), JFEC | R² in % | 65.0 | other data | 67.7 (68.1)\* | – | n/a | present |
+| [Term structure of realized spreads](papers/realized-spread-term/README.md) | Conrad and Wahal (2020), JFE | basis points of the dollars traded, all contracts together | 1.46 | other data | −0.63 (−16.1)\* | – | −1.56 → −14.4 (−16.1)\* | reversed |
 
 Who pays:
 
@@ -48,6 +49,7 @@ Who pays:
 - **Market making**: In the model, traders in a hurry; on Binance, the slow dealer himself, whose quotes are filled mostly when the price is running through them.
 - **Mechanical arbitrage**: Owners of resting orders in the inverse contract, who lose more when hit on the side of an open gap; and whoever trades the gap with public fees.
 - **Order flow imbalance**: The owners of resting orders: the price moves further against them within ten seconds than they earned at the fill.
+- **Term structure of realized spreads**: The owners of resting orders: within a second the price moves further against them than they earned at the fill, and what traders in a hurry gain from it goes to the exchange as fees.
 
 ### Market timing and calendar
 
@@ -55,11 +57,13 @@ Who pays:
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | [Forecasting the stock market](papers/equity-premium-prediction/README.md) | Welch and Goyal (2008), RFS | points per year | 0.23 | 0.22 | 0.31 (1.9) | 142% | −0.054 → −0.059 (−0.7) | too few data |
 | [Moving-average timing](papers/moving-average-timing/README.md) | Faber (2007), JWM | per year | 0.14 | 0.18 | 0.057 (0.2) | 32% | 0.050 (0.2) | nothing to follow |
+| [Trend following](papers/time-series-momentum/README.md) | Moskowitz et al. (2012), JFE | % per month | 1.58 | 1.24 | 0.29 (1.1) | 23% | 0.44 → 0.19 (0.8) | inconclusive |
 
 Who pays:
 
 - **Forecasting the stock market**: Investors who leave stocks because a model calls them expensive: they miss the reward for risk, which goes to those who hold on. After counting their lower risk, the loss is not clear.
 - **Moving-average timing**: No loser is seen, because no gain is shown. The follower goes without what the wild months earn; whoever keeps the shares receives it.
+- **Trend following**: In the paper, firms that use futures to be rid of a risk; in the 12 contracts we could test this was never clear, and since 2010 nobody is seen to pay.
 
 ### Portfolio choice
 
@@ -76,6 +80,7 @@ Who pays:
 | Study | Paper | Unit | Published | Ours, in sample | After the sample (t) | Left | After costs (t) | Verdict |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | [Pairs of coins](papers/crypto-pairs-frequency/README.md) | Fil and Kristoufek (2020), IEEE Access | % per month | 11.6 | 7.99 | −1.32 (−1.3) | −17% | 2.09 → −2.45 (−1.7) | mostly gone |
+| [The 101 formulas](papers/formulaic-alphas/README.md) | Kakushadze (2016), Wilmott | a year | 2.27 | other data | −0.0026 (−0.0) | – | −1.52 → −26.2 (−2.4)\* | absent |
 | [Buying an hour's crash](papers/intraday-crash-reversal/README.md) | Zawadowski et al. (2006), QF | % | 1.93 | other data | −0.13 (−1.7) | – | −0.070 → −0.38 (−5.1)\* | absent |
 | [Residuals of common factors](papers/pca-statistical-arbitrage/README.md) | Avellaneda and Lee (2010), QF | a year | 1.44 | other data | −0.40 (−1.2) | – | −0.51 (−1.5) | absent |
 | [151 Trading Strategies](papers/trading-strategies-151/README.md) | Kakushadze and Serur (2018), Palgrave | a year | – | other data | 0.22 (2.1)\* | – | 2.42 → −19.8 (−1.5) | present |
@@ -83,6 +88,7 @@ Who pays:
 Who pays:
 
 - **Pairs of coins**: Hypothesis: traders of small coins in a hurry, who paid whoever took the other side; candles do not show who they were.
+- **The 101 formulas**: Nobody was seen to pay the formulas; whoever follows them pays the exchange and those who quote the prices.
 - **Buying an hour's crash**: Whoever buys the crash at once: he gets no rebound and pays the fees and the spread; that he also lost to the sellers is not shown.
 - **Residuals of common factors**: Nobody was seen to pay the rule; whoever follows it pays the exchange, those who quote the prices and, through funding, the traders on the other side.
 - **151 Trading Strategies**: Probably those who sell short what has just risen, which is not proved; whoever trades his whole capital every day pays the costs himself.
