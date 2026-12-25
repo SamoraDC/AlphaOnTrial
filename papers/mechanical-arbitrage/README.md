@@ -3,9 +3,13 @@
 Budish, Cramton and Shim (2015), [The High-Frequency Trading Arms Race](https://doi.org/10.1093/qje/qjv027), *Quarterly Journal of Economics* 130(4), 1547–1621. We read the journal version ([open copy](https://hdl.handle.net/1814/38326)) and its
 [appendix](https://ericbudish.org/files/online_appendix_high_frequency_trading_arms_race.pdf). We found no code by the authors, although a [draft](https://conference.nber.org/conf_papers/f69665.pdf) promised some (p. 10).
 
-> **Resumo.** Dois contratos sobre o mesmo ativo às vezes se afastam por um instante; o artigo mostra que a corrida por velocidade fechou essas brechas mais depressa, mas não as diminuiu. Os dados originais não são públicos, então medimos dois contratos de Bitcoin da Bybit, de 2023 a 2026: a brecha
-> média rendeu 0,73 ponto-base (no artigo prometia 0,74), e o número de brechas acompanha o movimento do preço. A diferença é que aqui o ganho encolhe, cerca de 10% ao ano. Não dá para operar com taxas públicas: um décimo de segundo depois não sobra nada após atravessar o livro, e as quatro taxas levam
-> 22 pontos-base, ou 8 na melhor tabela; ser mais rápido não resolve. Quem paga é o dono da ordem parada no contrato inverso, que perde 0,82 ponto-base a mais quando é atingido com a brecha aberta; que ele cobre isso dos investidores, com uma diferença maior entre compra e venda, é a tese dos autores, não algo que medimos.
+> **Summary.** Two contracts on the same asset sometimes move apart for an instant. The paper shows that the race for speed closed these gaps faster
+> but did not make them smaller. The original data are not public, so we measured two Bitcoin contracts of Bybit, from 2023 to 2026: the average gap
+> brought 0.73 basis points (in the paper it promised 0.74), and the number of gaps follows the movement of the price. The difference is that here
+> the gain shrinks, by about 10% a year. It cannot be traded at public fees: a tenth of a second later nothing is left after walking through the
+> book, and the four fees take 22 basis points, or 8 at the best public rate; being faster does not help. The payer is the owner of the waiting
+> order in the inverse contract, who loses 0.82 basis points more when hit while the gap is open; that they charge it to investors through a wider
+> spread is the authors' thesis, not something we measured.
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
