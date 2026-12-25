@@ -111,13 +111,13 @@ theorems = [
 ]
 says = [
   "In the model, a trader who pays the same part of every spread gains on average exactly when this costs less than the average measured profit without its bounce between bid and ask.",
-  "In a market of the model with the profit and the cost that we measured, nobody gains on average who pays 74% of the spreads or more in the sample, 44% or more in 1988–2017, or 65% or more in 2001–2017.",
-  "Closed after the 1st, 5th, 10th or last trading day, the bet since 1988 does not earn a round trip even at the lower cost of 2001–2017; on another day it could only at a peak that we did not measure, more than 0.81% above the measured days before and after it.",
+  "In a market of the model with the profit and the cost that we measured, whoever pays 74% of the spreads or more in the sample, 44% or more in 1988–2017, or 65% or more in 2001–2017 does not gain on average.",
+  "Closed after the 1st, 5th, 10th or last trading day, the bet since 1988 does not earn what buying and selling again costs, even at the lower cost of 2001–2017; on another day it could do so only at a peak that we did not measure, more than 0.81% above the measured days before and after it.",
 ]
 
 [summary]
 note = "Less than a third of the monthly rebound is left since 1988, only in the smallest companies and mostly on the first day; weighted by size, the bet shows no profit even before costs."
-who_pays = "Hurried sellers of falling stocks, whose loss no longer shows, and those who own or buy stocks that just rose, whose loss still does."
+who_pays = "Hurried sellers of falling stocks, whose loss no longer shows, and those who own or buy stocks that have just risen, whose loss still shows."
 kind = "reversal"
 horizon = "a month"
 why = "The rebound is left only in the smallest companies and mostly on the first day, where part of it may be the jump between bid and ask; costs are larger than the gain."
