@@ -29,7 +29,7 @@ WINDOWS = [
 ]
 STALE = "**The design, its code or the shared code changed after these results were made. Run the study again.**"
 STAR = "\\* the 95% interval excludes “no effect”."
-ARROW = "a → b: the version of the strategy that can be traded is another one than in the row; its result before and after costs."
+ARROW = "a → b: the version of the strategy that can be traded is not the one in the rest of the row; a is its result before costs, b its result after them."
 
 
 def number(value: Any) -> str:
@@ -143,8 +143,9 @@ def _decay_text(effect: Dict[str, Any]) -> str:
                      f"{'none, the estimate did not fall' if life == 'never' else life + ' years'}{between}.")
     if d["power"] is not None:
         lines.append(f"- What these data can show: an unchanged effect would come out above zero with probability {percent(d['power'])}; "
-                     f"the smallest effect found with 80% is {number(d['detectable'])}. The loss of half of it would show as a drop with "
-                     f"probability {percent(d['power_of_halving'])}, and as *decayed* less often, since it must also stay above zero.")
+                     f"the smallest effect that would be found with a probability of 80% is {number(d['detectable'])}. If half of the effect were lost, this "
+                     f"would show as a drop with probability {percent(d['power_of_halving'])}, and as *decayed* less often, since the effect must "
+                     "then also stay above zero.")
     if effect.get("break"):
         b = effect["break"]
         lines.append(f"- Most likely single break: {b['date'][:7]}, from {number(b['before'])} to {number(b['after'])}, "
@@ -188,7 +189,7 @@ def _provenance(study: Study, results: Dict[str, Any]) -> str:
         named = "; ".join(study.effects[e]["label"] if e in study.effects else e for e in old["effects"])
         text += f"Later data seen before this design existed, on {old['opened']}, {old['note']}: *{named}*. "
     if results["sealed"] and own:
-        return text + (f"An earlier form of the design was opened on {own[-1]['opened']}. This form waits until it is public.")
+        return text + (f"An earlier form of the design was opened on {own[-1]['opened']}. The present form cannot use the later data until it is public.")
     if not own:
         return text + "The later data are still sealed."
     first, last = own[0], own[-1]
