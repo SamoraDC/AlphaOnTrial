@@ -83,7 +83,7 @@ theorems = ["ResidualArbitrage.buying_pays_iff", "ResidualArbitrage.a_pinned_pat
 says = [
   "If the residual is pulled back to a middle that is known, buying pays on average exactly when the score is further below zero than the cost divided by the product of the standard deviation and the part of the distance that comes back.",
   "The running sum of the residuals begins and ends at zero. For every such path that moves in between, the slope over all steps shows a pull back to the middle, whether there is one or not.",
-  "Because the regression has a constant, the score measures how far the midpoint between the first and the last price of the window is from the average of the window, up to 1/120 of the move over a window of sixty steps: the price of sixty days ago counts as much as that of today.",
+  "Take the price of a contract after the common moves are removed. Because the regression has a constant, the score measures how far the midpoint between the first and the last such price of the window is from their average, up to 1/120 of the move over a window of sixty steps: the price of sixty days ago counts as much as that of today.",
 ]
 
 [proof.outcome]
@@ -97,7 +97,7 @@ says = [
 ]
 
 [summary]
-note = "On the 50 most traded futures of Binance the part of a price that the market does not explain did not come back enough from 2021 to 2026: the Sharpe ratio (gain per unit of risk) was -0.40 a year after the paper's costs, not clearly below zero, against 1.44 published; traded every four hours the rule clearly loses."
+note = "On the 50 most traded futures of Binance the part of a price that the market does not explain did not come back enough from 2021 to 2026: the Sharpe ratio (gain per unit of risk) was −0.40 a year after the paper's costs, not clearly below zero, against 1.44 published; traded every four hours the rule clearly loses."
 who_pays = "We saw nobody who pays the followers of the rule; they themselves pay the exchange, those who quote the prices and, through funding, the traders on the other side."
 kind = "reversal"
 horizon = "about a week"
