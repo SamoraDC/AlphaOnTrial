@@ -90,7 +90,7 @@ module = "SpreadImpact"
 theorems = ["SpreadImpact.nobody_earns_iff", "SpreadImpact.spread_on_the_line", "SpreadImpact.earns_after_fee_iff"]
 says = [
   "Take all rules that deal at the prices of trades and know only the past: none of them earns on average if the price of the next trade cannot be forecast, and some rule earns if this price can be forecast.",
-  "In such a market the average spread equals 2 R/(1-C) for the next trade and for every later one, whatever the sizes of the trades and also when the spread changes. So the impact grows only as fast as the correlation C with later trades falls.",
+  "Where none of these rules earns, the average spread equals 2 R/(1-C) for the next trade and for every later one, whatever the sizes of the trades and also when the spread changes. R is the average move of the mid-price in the direction of a trade up to the later trade, and C is the correlation between the sides of the two. So R always stays in proportion to 1 - C.",
   "With a constant spread the paper's fast market maker earns exactly when this spread is wider than two fees plus 2 R/(1-C) of one trade, whatever moves the prices.",
 ]
 
@@ -99,9 +99,9 @@ module = "SpreadImpactOutcome"
 theorems = ["SpreadImpactOutcome.who_must_trade_waits_iff", "SpreadImpactOutcome.two_lines", "SpreadImpactOutcome.at_a_quarter_of_the_line", "SpreadImpactOutcome.fees_keep_them_waiting"]
 says = [
   "Somebody who has to trade and does not know where the price goes waits exactly when the loss of a filled order plus the maker's fee is less than the cost of a market order with its fee, whatever the chance of a fill.",
-  "In the market of the paper there are two lines: market making earns only above the paper's line plus two maker's fees, but whoever must trade goes on waiting until the spread falls to half of that line less the difference between the two fees.",
-  "When the spread is at 26% of its line, as we measured, the paper's fast market maker earns nothing, with or without a fee, but at the fees of a regular client whoever must trade still waits if the line is not above 14.8 basis points.",
-  "With the average losses per fill that we measured, waiting is cheaper than a market order in all eight contracts at the fees of a regular client; if both fees were equal, a small order would be better off as a market order in seven of them.",
+  "Suppose that the spread is constant and that the price moves against a filled order by the average move of the paper. Then there are two lines: market making earns only above the paper's line plus two maker's fees, but whoever must trade, without a view of the next move, goes on waiting until the spread falls to half of that line less the difference between the two fees.",
+  "When the spread is at 26% of its line, as we measured, the paper's fast market maker earns nothing, with or without a fee, but at the fees of a regular client whoever must trade without a view of the next move still waits if the line is not above 14.8 basis points.",
+  "With the average losses per fill that we measured, waiting is cheaper than a market order for somebody who must trade without a view of the next move, in all eight contracts at the fees of a regular client; if both fees were equal, a small order would be better off as a market order in seven of them.",
 ]
 
 [summary]
