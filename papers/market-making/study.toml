@@ -121,28 +121,27 @@ where = "Table 2 (risk aversion 0.01), p. 222"
 
 [proof]
 module = "MarketMaking"
-theorems = ["MarketMaking.Dealer.reservation_price", "MarketMaking.Dealer.optimal_quotes", "MarketMaking.Dealer.inventory_pulls_back",
-            "MarketMaking.random_fill_keeps_the_distance", "MarketMaking.fill_by_the_price_keeps_nothing"]
+theorems = ["MarketMaking.Dealer.optimal_quotes", "MarketMaking.leaning_cuts_the_holding_risk", "MarketMaking.what_stays_decides"]
 says = [
-  "The two prices at which one more or one less share changes nothing exist, and their middle falls with the shares held.",
-  "The best bid and ask lie half a spread around that middle price, every other price is worse, and the spread does not depend on the shares held.",
-  "With these quotes a dealer who holds shares sells more often than he buys, and one who is short buys more often.",
-  "If orders know nothing about the later price and the price has no drift, a filled bid earns on average the whole distance at which it was quoted.",
-  "If only a falling price fills the bid and the price has no drift, the shares bought earn nothing or lose on average.",
+  "For a dealer who values the shares held as if they were kept to the end, the best bid and ask lie half a spread around a price that falls with these shares, every other price is worse, and the spread does not depend on these shares.",
+  "If the chance of an order depends only on the shares held, with these quotes the average squared holdings are no larger than with symmetric quotes of the same spread, and with a price without drift neither is the variance of what the holdings gain and lose; the risk of the whole profit is not covered.",
+  "If orders run beyond the price as in the paper and a part of their way stays in the price, a bid at distance d earns money exactly when that part is less than kd / (1 + kd), and at the distance that is best for the paper's dealer without shares at the end of a session half is already too much.",
 ]
 
 [proof.outcome]
 module = "MarketMakingOutcome"
-theorems = ["MarketMakingOutcome.keeps_at_most_the_distance", "MarketMakingOutcome.no_year_pays_the_regular_fee", "MarketMakingOutcome.lost_before_any_fee"]
+theorems = ["MarketMakingOutcome.a_fair_price_decides_at_the_fill", "MarketMakingOutcome.lost_at_once_and_afterwards",
+            "MarketMakingOutcome.the_narrow_spread_multiplied_the_loss", "MarketMakingOutcome.no_year_pays_the_regular_fee"]
 says = [
-  "If the price has no drift and fills are not more likely before a good move than before a bad one, a filled quote earns at most its distance from the market price, less the fee.",
-  "Even in the year with the widest quotes that distance was half of what a regular customer pays per trade.",
-  "Before any fee, a dealer who keeps what symmetric quotes kept needs a rebate of more than three and a half half-spreads per trade.",
+  "Any dealer's profit is what the trades are worth when the step of the fill ends plus what the price does afterwards, and if the price has no drift the second part is zero, however long the shares are held.",
+  "With the measured averages both parts were losses, two half-spreads within the second of the fill and one and a half after it, so the price did have a drift against the fills, and the dealer needs a rebate of more than 3.5 half-spreads per trade, or more than 2 if every trade could be closed at the end of its second for nothing.",
+  "The average fills of 2019 would have lost more than six half-spreads each with the half-spread of 2026, an eighth of theirs, and those of 2026 less than a fifth of one with the half-spread of 2019.",
+  "If the price has no drift over all moments and a fill is not more likely before a good move than before a bad one, a filled quote keeps at most its distance less the fee, so with 5.14 bp in the widest year and a fee of 10 bp no year could pay.",
 ]
 
 [summary]
 note = "Leaning against the inventory cuts risk by more than half on real bitcoin prices too, but the profit of the simulation turns into a loss even before fees."
-who_pays = "In the model, traders in a hurry; on Binance, the slow dealer himself, whose quotes are filled mostly when the price is running through them."
+who_pays = "In the model, traders in a hurry; on Binance, the slow dealer, whose quotes are filled mostly when the price is running through them."
 kind = "market making"
 horizon = "3 minutes"
 fades = "the cut in risk held, the profit became a loss"
