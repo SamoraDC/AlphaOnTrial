@@ -10,7 +10,11 @@ Every country has a discount factor: the value today of one unit of money next m
 shock of its own and with a world shock. Markets are complete, so an exchange rate moves by the difference
 of two discount factors. Then lending in some currencies and borrowing in others pays a premium for world
 risk only. The premium is positive only if the countries whose currencies are borrowed are the more exposed
-ones, and in this model those are the countries with low interest rates.
+ones. If volatility lowers interest rates, a country that is not behind another in its loading on world risk
+nor in its present volatility has no higher rate. The way back, from a low rate to a high exposure, is not proved.
+
+Two assumptions of the paper do not hold in markets: the shocks are normal, while carry returns have rare large
+losses, and all countries share the same parameters except the loading.
 -/
 
 @[expose] public section
@@ -241,8 +245,9 @@ theorem carry_needs_world_risk (some_high : high.Nonempty) (some_low : low.Nonem
   exact sub_pos.mp (pos_of_mul_pos_right positive (Real.sqrt_nonneg _))
 
 /-- **Why interest rates find these countries.** Let country `i` be at least as exposed as `j`, because of a
-larger loading (a lasting difference) or a more volatile state (a passing one). If volatility lowers interest
-rates, `χ ≤ (γ + κ) / 2` (Condition 4.2), then `i` has the lower rate and its currency the lower premium. -/
+larger loading (a lasting difference) or a more volatile state (a passing one); neither may be smaller. If
+volatility lowers interest rates, `χ ≤ (γ + κ) / 2` (Condition 4.2), then neither the rate of `i` nor the premium
+of its currency is higher. -/
 theorem lower_rate_lower_premium {i j : Country} (foreign_i : i ≠ home) (foreign_j : j ≠ home)
     (precaution : E.chi ≤ (E.gamma + E.kappa) / 2) (loading : E.delta j ≤ E.delta i) (state : E.z j ≤ E.z i) :
     E.rate S i ≤ E.rate S j ∧ E.premium S home i ≤ E.premium S home j := by
@@ -289,8 +294,8 @@ theorem carry_surprise (some_high : high.Nonempty) (some_low : low.Nonempty) (ω
   · exact (integrable_finsetSum _ fun i _ => integrable i).div_const _
   · exact (integrable_finsetSum _ fun i _ => integrable i).div_const _
 
-/-- The own shocks average out: the variance of what is left falls with the size of both baskets. The paper
-uses the limit, in which it is zero. -/
+/-- The own shocks average out: the variance of what is left is at most a bound that falls with the size of both
+baskets. The paper uses the limit, in which it is zero. -/
 theorem own_noise_vanishes (some_high : high.Nonempty) (some_low : low.Nonempty) {largest : ℝ}
     (bounded : ∀ i, E.gamma * E.z i ≤ largest) :
     Var[E.ownNoise S high low; P] ≤ largest * (1 / #low + 1 / #high) := by
@@ -323,7 +328,7 @@ theorem own_noise_vanishes (some_high : high.Nonempty) (some_low : low.Nonempty)
       exact add_le_add (small some_low) (small some_high)
 
 /-- **Proposition 4.1, for baskets of any size.** The surprise of the carry trade is the world shock, times the
-difference in exposure, plus a remainder whose variance falls with the size of both baskets. -/
+difference in exposure, plus a remainder whose variance is at most a bound that falls with the size of both baskets. -/
 theorem carry_is_world_shock (some_high : high.Nonempty) (some_low : low.Nonempty) {largest : ℝ}
     (bounded : ∀ i, E.gamma * E.z i ≤ largest) :
     (∀ ω, E.carry S home high low ω - ∫ x, E.carry S home high low x ∂P
