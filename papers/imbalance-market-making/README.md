@@ -3,9 +3,13 @@
 Cartea, Donnelly and Jaimungal (2018), [Enhancing trading strategies with order book signals](https://doi.org/10.1080/1350486X.2018.1434009), *Applied Mathematical Finance* 25(1), 1–35. We read the [accepted manuscript](https://ora.ox.ac.uk/objects/uuid:006addde-3a03-4d75-89c1-04b59026e1c0) (its tables and pages); a [working
 paper](https://doi.org/10.2139/ssrn.2668277) was public in 2015. No code by the authors was found, also not in the [notebooks of their book](https://sebastian.statistics.utoronto.ca/books/algo-and-hf-trading/code/).
 
-> **Resumo.** O artigo (11 ações da Nasdaq, 2014) mostra que o formador de mercado, que deixa ordens de compra e de venda no livro, ganha mais se olhar qual das duas filas é a maior: isso soma 13,0 ao índice de Sharpe anual (lucro médio sobre o risco), desde que toda ordem a mercado execute a dele. Aqueles dados são pagos; em futuros de
-> criptomoedas da Bybit, de junho de 2023 a dezembro de 2026, a mesma suposição dá 15,1 (ou 9,1, se todas as sessões entram numa conta só, como no artigo). Mas quem entra no fim da fila perde 1,52 ponto-base (centésimo de 1%) por execução antes das taxas e 4,14 depois. Não dá para operar com as taxas comuns, nem sendo o primeiro da fila; sem taxa, o primeiro talvez empate, e estes dados não decidem.
-> Quem paga é o dono da ordem parada: ela costuma ser executada quando o preço está para passar por ela, sobretudo se a fila dela ficou curta (perda de 1,92 até para o primeiro).
+> **Summary.** The paper (11 Nasdaq stocks, 2014) shows that a market maker, who leaves buy and sell orders in the book, earns more by looking at
+> which of the two queues is longer: this adds 13.0 to the yearly Sharpe ratio (average profit over risk), provided that every market order fills
+> theirs. Those data are sold; in crypto futures of Bybit, from June 2023 to December 2026, the same assumption gives 15.1 (or 9.1 if all sessions
+> go into one calculation, as in the paper). But whoever joins the end of the queue loses 1.52 basis points (hundredths of 1%) a fill before fees
+> and 4.14 after. It cannot be traded at the usual fees, not even from the front of the queue; without a fee the first in the queue may break even,
+> and these data cannot decide. The payer is the owner of the waiting order: it tends to be filled when the price is about to pass through it, above
+> all if its queue has become short (a loss of 1.92 even for the first).
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
