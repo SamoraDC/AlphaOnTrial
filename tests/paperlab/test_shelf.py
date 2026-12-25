@@ -1,3 +1,4 @@
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -13,7 +14,7 @@ def test_the_shelf_follows_from_the_verdict(after, tradable, expected):
 
 
 def made(slug, horizon, kept, sealed=False, **summary):
-    study = SimpleNamespace(slug=slug, sealed=sealed, main="m", traded="m", effects={"m": {"unit": "bp", "published": 2.0}},
+    study = SimpleNamespace(slug=slug, sealed=sealed, path=Path("nowhere"), main="m", traded="m", effects={"m": {"unit": "bp", "published": 2.0}},
                             design={"paper": {"short": slug.upper()}, "proof": {"module": "A", "theorems": ["A.first"], "says": ["Why."], "outcome":
                                     {"module": "B", "theorems": ["B.second"], "says": ["What came."]}}, "summary": {"kind": "x", "horizon": horizon, "who_pays": "p", "why": "w", "note": "n", **summary}})
     window = {"estimate": 1.0, "t": 3.0, "clear": True, "net": {"estimate": -1.0, "std_error": 1.0 / 3.0, "n": 50, "freedom": 20.0, "t": -3.0, "clear": True}}
@@ -85,3 +86,13 @@ def test_a_finished_study_needs_its_line_and_its_second_proof():
 def test_lengths():
     order = ["milliseconds", "10 seconds", "3 minutes", "hours to days", "a day", "a week", "6 months", "years"]
     assert [shelf._length(x) for x in order] == sorted(shelf._length(x) for x in order)
+
+
+def test_open_numbers_may_be_public_while_the_report_is_written(tmp_path):
+    study, result = made("a", "", 0.5)
+    study.path = tmp_path
+    study.design["summary"], study.design["proof"] = {}, {}
+    (tmp_path / "README.md").write_text("## After the sample\n\nTODO after opening\n")
+    assert shelf.missing([study]) == [] and "The report is being written" in shelf.page([study], {"a": result})
+    (tmp_path / "README.md").write_text("## After the sample\n\nIt is gone.\n")
+    assert len(shelf.missing([study])) == 2 and "The report is being written" not in shelf.page([study], {"a": result})
