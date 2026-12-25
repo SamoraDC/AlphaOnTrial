@@ -121,7 +121,7 @@ theorems = [
   "TimeSeriesMomentum.gain_needs_continuation",
 ]
 says = [
-  "If the average return of each market stays the same, trend following in proportion to the past return earns the average covariance of each market with its own past year, plus a part that needs no trend: twelve times the average squared expected return.",
+  "If the average return of each market stays the same, trend following in proportion to the past return earns the average covariance of each market with its own past year (how strongly the two move together), plus a part that needs no trend: twelve times the average squared expected return.",
   "Relative momentum earns the same covariance, less all covariances between and within markets divided by the square of their number, plus twelve times the variance of expected returns across markets.",
   "If no market earns anything on average, trend following earns something on average exactly when markets continue their own past year.",
 ]
@@ -135,15 +135,15 @@ theorems = [
   "TimeSeriesMomentumOutcome.a_century_to_tell",
 ]
 says = [
-  "The rule that was traded, which looks only at the direction of the past year, earns the share of a past move that goes on times the size of the moves, plus a part that needs no trend, and pays exactly when the first exceeds the costs less the second.",
-  "Before costs its gain in the same markets can fall for three reasons only: a smaller share of a move goes on, markets move less for their volatility, or the part that needs no trend shrinks.",
+  "The rule that was traded, which looks only at the direction of the past year, earns the share of a past move that continues, times the size of the moves, plus a part that needs no trend; it pays exactly when the first part exceeds the costs minus the second.",
+  "Before costs its gain in the same markets can fall for three reasons only: a smaller share of a move continues, markets move less relative to their volatility, or the part that needs no trend shrinks.",
   "If the measured gains are the true averages and the part that needs no trend stayed the same and is not negative, trends pay at most 31% of what they paid before 2010, and alone they cover the costs only if that part is below 0.19% a month.",
   "If the gain after costs is what the later years show, it takes more than 96 years until a t-value of two can be expected.",
 ]
 
 [summary]
-note = "Following the trend of each market earned 1.24% a month beyond known factors until 2009 and 0.29% since, which can no longer be told from zero; after costs a profit is not shown."
-who_pays = "In the paper, firms that use futures to be rid of a risk; in the 12 contracts we could test this was never clear, and since 2010 nobody is seen to pay."
+note = "Following the trend of each market earned 1.24% a month beyond known factors until 2009 and 0.29% since, which can no longer be distinguished from zero; after costs a profit is not shown."
+who_pays = "In the paper, firms that use futures to get rid of a risk; in the 12 contracts that we could test this was never clear, and since 2010 we do not see anybody pay."
 kind = "trend"
 horizon = "a month"
 why = "The gain fell before costs and before the article was printed, most likely around 2009; others find that prices moved less and turned more often, but the cause is not proved."
