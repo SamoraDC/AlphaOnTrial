@@ -32,7 +32,7 @@ theirs, but we use [the factor that they publish](https://www.aqr.com/Insights/D
 \* the 95% interval excludes “no effect”.
 
 - Left after the sample: **74%** of the effect in the sample (95% interval 21% to 193%). The drop is 0.18 (t = 0.71, p = 0.24).
-- Half-life, if it decayed exponentially from the end of the sample: 15.6 years (95% interval 2.10 to never).
+- Half-life, if it decayed exponentially from the end of the sample: 15.6 years (95% interval: 2.10 years or longer, or no fall at all).
 - What these data can show: an unchanged effect would come out above zero with probability 95%; the smallest effect that would be found with a probability of 80% is 0.52. If half of the effect were lost, this would show as a drop with probability 37%, and as *decayed* less often, since the effect must then also stay above zero.
 - Most likely single break: 1957-07, from 0.32 to 0.78, p = 0.68 (searched from 1935-10 to 2022-01).
 
@@ -72,7 +72,7 @@ B9.
 **Before costs the bet is alive.** Since April 2012 the factor has earned 0.50% per month (95% interval, the range of values that fit the data: 0.13%
 to 0.87%), with the same Sharpe ratio as before, 0.70. Whether it shrank is open: 74% is left, but anything from 21% to 193% fits the data, and our
 test would notice a loss of half with a probability of only 37%. Hence the verdict *still positive*: the gain is above zero, but the data show neither
-that it shrank nor that more than half of it is left. If it fades steadily, half of it is gone after 15.6 years (interval 2.1 years to never).
+that it shrank nor that more than half of it is left. If it fades steadily, half of it is gone after 15.6 years (interval: 2.1 years or longer, or no fall at all).
 
 **The split at publication looks like decay but does not prove it.** The factor made 1.23% per month in the 22 months between the end of the sample
 and publication, and 0.39% since (t = 2.3); the last block of years in the figure is close to zero, with a wide interval. But 22 months are few, and
@@ -150,9 +150,9 @@ markets violate both. A taste for lottery tickets could produce the same pattern
 **Why a profit is not shown.** [`BettingAgainstBetaOutcome.lean`](BettingAgainstBetaOutcome.lean) adds costs for a small trader. Dollar for dollar,
 calm stocks should earn less than wild ones, so the bet must buy more than it sells. Its gain grows with the *difference* between dollars bought and
 sold, its cost with their *sum*. With the paper's 1.40 and 0.70 dollars, the bet pays only if the borrowing limits add more to returns than the
-interest gap plus three times the cost per dollar held. The gain since 2012 just covers a cost of 0.22% a month per dollar held. The measured cost was
-0.12% in 2008 to 2017 (0.26% divided by 2.10 dollars) and 0.29% in 1968 to 2017. Even at the lower cost, the gain that is left should stand out from
-luck only after 40 years.
+interest gap plus three times the cost per dollar held. After this interest, the gain since 2012 just covers a cost of 0.22% a month per dollar held.
+The measured cost was 0.12% in 2008 to 2017 (0.26% divided by 2.10 dollars) and 0.29% in 1968 to 2017. Even at the lower cost, the gain that is left
+should stand out from luck only after 40 years.
 
 ## Deviations and limits
 
