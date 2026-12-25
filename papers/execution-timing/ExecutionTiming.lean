@@ -53,7 +53,7 @@ def Rule.late {F : Filtration ℕ m} {N : ℕ} (σ : Rule F N) (L : ℕ) : Rule 
       · convert MeasurableSet.empty using 1
         ext ω; simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]; omega
 
-/-- The order of a rule that decides within `M` steps, when it needs exactly `L` steps to arrive and all is over by step `N`. -/
+/-- The order of a rule that decides within `M` steps, when the order needs exactly `L` steps to arrive and everything is over by step `N`. -/
 def Rule.arrives {F : Filtration ℕ m} {M N : ℕ} (σ : Rule F M) (L : ℕ) (whole : M + L ≤ N) : Rule F N where
   step ω := σ.step ω + L
   in_time ω := (Nat.add_le_add_right (σ.in_time ω) L).trans whole
@@ -108,8 +108,8 @@ theorem at_integrable (fine : ∀ k, Integrable (S k) P) (σ : Rule F N) : Integ
   rw [shape]
   exact (fine N).sub (integrable_finsetSum _ fun k _ => ((fine (k + 1)).sub (fine k)).indicator (F.le k _ (σ.known k)))
 
-/-- **The saving is the forecast.** For every price process and every rule, a seller gets on average more than at the last step by the falls
-that were foreseen after the order, no more and no less. -/
+/-- **The saving is the forecast.** For every price process and every rule, what a seller gets on average beyond the price of the last step is exactly the
+sum of the falls that were foreseen after the order. -/
 theorem saving_eq (fine : ∀ k, Integrable (S k) P) (σ : Rule F N) :
     ∫ ω, (at_ S σ ω - S N ω) ∂P = -∫ ω, ∑ k ∈ range N, {ω | σ.step ω ≤ k}.indicator (foreseen P F S k) ω ∂P := by
   have shape : (fun ω => at_ S σ ω - S N ω) = fun ω => -∑ k ∈ range N, {ω | σ.step ω ≤ k}.indicator (S (k + 1) - S k) ω := by
@@ -132,8 +132,8 @@ theorem change_until (fine : ∀ k, Integrable (S k) P) (σ : Rule F N) :
     integral_finsetSum _ fun k _ => (foreseen_integrable k).indicator (there k)]
   exact sum_congr rfl fun k _ => average_on_known fine k (σ.known k).compl
 
-/-- **What an order is worth that comes `L` steps late.** (a) Its average saving is the fall foreseen after its *arrival*. (b) The delay costs
-the fall foreseen between decision and arrival. (c) No rule saves more than all foreseen falls together. (d) If nothing is foreseen, no rule saves
+/-- **What an order that comes `L` steps late is worth.** (a) Its average saving is the fall foreseen after its *arrival*. (b) The delay costs the
+fall foreseen between decision and arrival. (c) No rule saves more than all foreseen falls together. (d) If nothing is foreseen, no rule saves
 anything, at any speed. -/
 theorem saving_is_the_forecast (fine : ∀ k, Integrable (S k) P) (σ : Rule F N) (L : ℕ) :
     (∫ ω, (at_ S (σ.late L) ω - S N ω) ∂P = -∫ ω, ∑ k ∈ range N, {ω | σ.step ω + L ≤ k}.indicator (foreseen P F S k) ω ∂P) ∧
@@ -227,8 +227,9 @@ theorem region_grows (possible : ∀ x y, 0 ≤ chance x y) {few many : ℕ} (le
 
 variable [MeasurableSpace Bucket] [DiscreteMeasurableSpace Bucket]
 
-/-- Prices and imbalances as the authors' argument needs them: the bucket is seen; the next bucket depends on the past only through the bucket
-of now; and the price plus `β` times the imbalance is a fair game, so that all that is foreseen of the price is that the imbalance goes back. -/
+/-- Prices and imbalances as the authors' argument needs them: the bucket is seen; the next bucket depends on the past only through the present
+bucket; and the price plus `β` times the imbalance is a fair game, so that the only change of the price that can be foreseen is the one that comes
+with the return of the imbalance. -/
 structure Book (P : Measure Ω) (F : Filtration ℕ m) (N : ℕ) (chance : Bucket → Bucket → ℝ) (share : Bucket → ℝ) (β : ℝ) (S : ℕ → Ω → ℝ) where
   bucket : ℕ → Ω → Bucket
   seen : ∀ k, Measurable[F k] (bucket k)
@@ -257,7 +258,8 @@ noncomputable def Book.rule (M L : ℕ) : Rule F M where
     rw [shape]
     exact MeasurableSet.biUnion (Set.to_countable _) fun j hj => F.mono hj _ (B.seen j (.of_discrete))
 
-/-- Imbalance and saving are two sides of one coin: every rule saves `β` times the imbalance at the end less the imbalance at its sale. -/
+/-- A low imbalance at the sale and a high saving are the same thing: every rule saves `β` times the difference between the imbalance at the end and
+the imbalance at its sale. -/
 theorem Book.saving (σ : Rule F N) : ∫ ω, (at_ S σ ω - S N ω) ∂P
     = β * (∫ ω, share (B.bucket N ω) ∂P - ∫ ω, share (B.bucket (σ.step ω) ω) ∂P) := by
   have some (k : ℕ) : Integrable (fun ω => share (B.bucket k ω)) P := B.bounded (fun _ => share) k
@@ -273,7 +275,7 @@ theorem Book.saving (σ : Rule F N) : ∫ ω, (at_ S σ ω - S N ω) ∂P
   rw [integral_sub price (B.fine N)]
   linarith
 
-/-- What is foreseen of a number that belongs to the bucket. -/
+/-- The foreseen change of a number that belongs to the bucket. -/
 theorem Book.next (h : ℕ → Bucket → ℝ) {k : ℕ} (early : k < N) : foreseen P F (fun k ω => h k (B.bucket k ω)) k
     =ᵐ[P] fun ω => ∑ y, chance (B.bucket k ω) y * h (k + 1) y - h k (B.bucket k ω) := by
   have some := B.bounded h
