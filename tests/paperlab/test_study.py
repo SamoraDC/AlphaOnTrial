@@ -423,6 +423,13 @@ def test_no_effect_can_be_another_value_than_zero(box):
 # --------------------------------------------------------------------- the pages
 
 
+@pytest.mark.parametrize("authors, said", [
+    (["Rama Cont", "Arseniy Kukanov", "Sasha Stoikov"], "Cont et al. (2014), QF"), (["Mark M. Carhart"], "Carhart (2014), QF"),
+    ("Albers, Cucuringu, Howison and Shestopaloff", "Albers et al. (2014), QF"), ("Budish and Cramton", "Budish and Cramton (2014), QF")])
+def test_a_citation_from_a_list_or_from_one_text(authors, said):
+    assert report._citation({"authors": authors, "year": 2014, "journal": "Quantitative Finance", "journal_short": "QF"}) == said
+
+
 def test_reports_are_generated_and_stable(box):
     page = f"# Title\n\n{report.START}\nold\n{report.END}\n\nProse stays.\n"
     box.write("README.md", page + "\n<!-- table extra -->\nstale\n<!-- /table -->\nend\n"
@@ -430,7 +437,9 @@ def test_reports_are_generated_and_stable(box):
     (box.root / "README.md").write_text(page)
     box.publish()
     box.study.finalize()
-    assert set(report.write_all()) == {"papers/made-up/README.md", "README.md"} and report.write_all() == []
+    old = {"papers/made-up/README.md", "README.md"}
+    assert set(report.write_all(save=False)) == old and (box.root / "README.md").read_text() == page  # a check changes nothing
+    assert set(report.write_all()) == old and report.write_all() == [] == report.write_all(save=False)
     text = (box.folder / "README.md").read_text()
     assert "Prose stays." in text and "old" not in text.split("Prose")[0] and "stale" not in text
     assert "| a | 1.23 | 1 |\n| b |  | 20 |\n<!-- /table -->\nend" in text and "| 1 | a |\n| 20 | b |\n<!-- /table -->" in text
