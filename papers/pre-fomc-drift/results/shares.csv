@@ -1,3 +1,5 @@
 Days,Meetings,Premium on meeting days %,Variance on them %,Share needed %,"Sharpe, only these days","Sharpe, always",Gain on another day %,Capacity absent %
 1980 to 1993,114,20.5977,3.12204,17.6693,0.615555,0.537869,0.0252043,87.577
 The paper's sample,132,40.9639,2.6211,16.1898,0.857577,0.353503,0.0169676,96.1209
+After the sample,124,8.1271,3.71074,19.2633,0.305926,0.726472,0.0482266,56.4354
+After publication,93,5.77265,3.06183,17.4981,0.220089,0.665708,0.0465635,48.443
