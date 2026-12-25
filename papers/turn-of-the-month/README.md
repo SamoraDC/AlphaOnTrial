@@ -31,7 +31,7 @@ Studies* 1(4), 403–425. **We could read only the abstract**: no legal open cop
 \* the 95% interval excludes “no effect”.
 
 - Left after the sample: **46%** of the effect in the sample (95% interval 3% to 96%). The drop is 0.22 (t = 2.18, p = 0.017).
-- Half-life, if it decayed exponentially from the end of the sample: 15.6 years (95% interval 0.88 to 367).
+- Half-life, if it decayed exponentially from the end of the sample: 15.6 years (95% interval 0.88 to 367 years).
 - What these data can show: an unchanged effect would come out above zero with probability 100%; the smallest effect that would be found with a probability of 80% is 0.25. If half of the effect were lost, this would show as a drop with probability 64%, and as *decayed* less often, since the effect must then also stay above zero.
 - Most likely single break: 1991-06, from 0.44 to 0.090, p = 0.012 (searched from 1903-07 to 2020-06).
 
@@ -186,10 +186,10 @@ price (`payers_lose`). The proof assumes that they hold the same amount again af
 **What went wrong.** [`TurnOfTheMonthOutcome.lean`](TurnOfTheMonthOutcome.lean) has these results. The first two hold for any distribution of returns,
 and all of them for any choice of days:
 
-- A rule that holds only some days beats holding always exactly when it keeps **a larger share of the premium than of the swings** (`rule_wins_iff`).
-  The premium is what stocks earn above bills. If all days are alike and unrelated, 4 of 21 days carry 44% of the swings (`days_alike`). Since the end
-  of the sample the rule keeps 48% of the swings and, after costs, 37% of the premium.
-- Before costs, some money on the other days improves the Sharpe ratio exactly when these days earn more than a hurdle
+- If the market earns more than bills on average, a rule that holds only some days beats holding always exactly when it keeps **a larger share of the
+  premium than of the swings** (`rule_wins_iff`). The premium is what stocks earn above bills. If all days are alike and unrelated, 4 of 21 days carry
+  44% of the swings (`days_alike`). Since the end of the sample the rule keeps 48% of the swings and, after costs, 37% of the premium.
+- If such a rule earns something before costs, some money on the other days improves its Sharpe ratio exactly when these days earn more than a hurdle
   (`other_days_worth_holding_iff`). The hurdle is higher when the other days and the four days move more closely together (their covariance). In the
   sample these days did not earn that much; now they do. So leaving the market completely is no longer best.
 - The other days get back exactly the price pressure that leaves the four days, whether it moved to them or only became smaller (`what_moved`). If
