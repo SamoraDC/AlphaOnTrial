@@ -105,3 +105,21 @@ says = [
   "When the impact of a trade and the correlation of the signs fade as power laws, the variance of the price grows in proportion to time exactly when 2β + γ = 1; below 1 it grows faster (prices trend), above 1 more slowly (prices turn back).",
   "Some rule that knows the past earns money after costs exactly when the best forecast of the price move is sometimes larger than the cost of a round trip; how well the side of the next order is forecast does not enter.",
 ]
+
+[proof.outcome]
+module = "PropagatorResponseOutcome"
+theorems = ["PropagatorResponseOutcome.growth_is_the_prize", "PropagatorResponseOutcome.fading_must_follow_persistence", "PropagatorResponseOutcome.who_would_notice", "PropagatorResponseOutcome.our_market"]
+says = [
+  "Whoever trades in the direction of every order, starting just before the next trade, earns exactly the later growth of the response, less the cost; so if nobody who knows the past can earn at some cost, the response grows by no more than that cost, over any number of trades and however persistent the orders are.",
+  "If nobody who knows the past can earn, what old trades give back must equal what the later trades on the same side bring, up to the cost of a round trip: when the orders change, the fading has to change with them.",
+  "If impact stayed, a follower would earn exactly when the later trades on the same side move the price by more than a round trip costs, while the waiting side loses as soon as the whole move exceeds half of the spread.",
+  "In any market with our averages, following every order for 100 trades loses even without fees; if impact stayed it would earn more than 4 basis points without fees, a regular client would still lose more than 10, and the waiting side would lose more than 5.7 an order instead of about 0.8. In Bitcoin the growth exceeds the spread, but not the fees.",
+]
+
+[summary]
+note = "On average over seven crypto futures the fading of old impact hides 78.9% of the growth of the price response over 1,000 trades: the next orders can be foreseen, the price hardly."
+who_pays = "Owners of waiting orders: 100 trades later the price has gone further against them than half of the spread, most of all after orders that could be foreseen."
+kind = "price impact"
+horizon = "10 seconds"
+why = "Impact fades almost as fast as is needed to cancel the persistence of the orders, so following the expected side gains 0.48 basis points while the spread alone costs 1.30."
+fades = "follow_fades"
