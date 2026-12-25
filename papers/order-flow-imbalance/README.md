@@ -141,7 +141,7 @@ Injective. A larger order moves the price itself, and no line of the table inclu
 "limit order traders may avoid being 'picked off' only by lowering the number of submitted orders" (p. 15). The book then becomes thinner, and the
 next order moves the price more. The abstract of the journal version adds that the OFI can measure this risk of resting orders.
 
-**In the data** it is indeed the owner of the resting order. His loss of 0.62 basis points (t = 8.4) is the gain of those who trade against him,
+**In the data** it is indeed the owner of the resting order. This loss of 0.62 basis points (t = 8.4) is the gain of those who trade against the order,
 before fees. It is larger when the trade goes with the flow of the last seconds (0.77) than when it goes against it (0.44). The gain does not stay
 with the other side either: a market order pays 5 to the exchange. *Evidence.*
 
@@ -156,33 +156,34 @@ times when the price runs away and the order is never filled. Dealers pay less a
 - *Fees.* The market order of a regular client cost 4 on 31 May 2023 and 5 on 1 May 2024 ([our list](../../catalogue/fees.csv)). The day of the
   change is unknown, so we use 5. At 4 the follower would still pay 8 for a gain of 0.41.
 - *Price steps.* The prices of Solana and Injective rose several times in these months while their price step stayed the same, so it became small
-  beside the price, and their order flow explained less. Contracts with coarse steps are explained best ([table](results/contracts.csv)). *That one
-  causes the other is a hypothesis.*
+  beside the price, and their order flow explained less. *That one causes the other is a hypothesis.*
 - *The law itself.* The paper derives it from how a book works, not from a mistake of anybody that could be learned from. *That may be why it lasts
   (hypothesis).*
 
 ## What Lean proves
 
-[`OrderFlowImbalance.lean`](OrderFlowImbalance.lean) takes the stylised book of section 2.2: every price level behind the best one holds the same
-number of shares *D*, and orders arrive only at the best prices.
+[`OrderFlowImbalance.lean`](OrderFlowImbalance.lean) takes the stylised book of section 2.2: every price level behind the best one holds *D*
+shares, and orders arrive only at the best prices. The paper counts every share. The OFI counts only the first queue of an
+order that sweeps several levels at once.
 
-1. If the best bid holds *D* shares at the start, it moves by the net number of shares added there, divided by *D* and rounded up (p. 6).
-2. The mid-price changes by OFI/(2*D*) ticks (price steps) with an error below one tick, for any orders in any sequence (equation 1).
-3. A regression on such data finds a slope that differs from 1/(2*D*) by at most one over the standard deviation of the OFI, with an R² of at least
-   one minus one over the variance of the price changes in ticks.
+1. If the best bid holds *D* shares at the start, it moves by the net shares added there, divided by *D* and rounded up (p. 6), also when an order
+   sweeps.
+2. The mid-price changes by (OFI + *U*)/(2*D*) ticks (price steps), with an error below one tick. *U* are the shares that sweeps took behind the
+   first queue, buyers less sellers. Without sweeps this is equation 1.
+3. If *U* is at most *s* levels in every interval, the R² is at least 1 − (1 + *s*/2)² over the variance of the price changes in ticks, and the
+   slope is near 1/(2*D*).
 
-So such a book must show a slope that falls with depth and, once prices move by several ticks, a good fit. Real books are not like that. Nor does
-the theorem say that orders *cause* prices: here the two are tied by arithmetic.
+**Where real books break this.** Without sweeps, prices that move by many ticks must fit well. We see the reverse: the four finest steps (Bitcoin,
+Ethereum, Solana, Injective) fit worst on the later days. Trades, which count all swept shares, add 13 to 18 points there, 3 to 7 elsewhere
+([table](results/contracts.csv)). Sweeps would do that, but also uneven or empty levels: *hypothesis.*
 
-**Why the law pays nobody.** [`OrderFlowImbalanceOutcome.lean`](OrderFlowImbalanceOutcome.lean) has two conditions that hold for any numbers.
-*Following* gains exactly when the slope of the law times the flow still to come that the follower catches is more than his costs. If the next flow
-is independent of the flow of now and balanced, he catches nothing, even with an exact law. *Waiting* comes out even exactly when the rebate covers
-what the price moves against the order beyond what it earned at the fill. Our averages put the market on the losing side of both: 0.41 is less than
-a twentieth of two fees of 5, and the resting order would have needed a rebate of 0.62.
-
-The first condition assumes that the flow of now does not foresee the unexplained rest of the price change. Our data do not test that. The paper
-finds the flow of one interval only weakly related to the next (p. 7); we have no table of it for crypto. The condition for waiting assumes nothing
-about the market.
+**Why the law pays nobody** ([`OrderFlowImbalanceOutcome.lean`](OrderFlowImbalanceOutcome.lean)). *Forecasting:* the R² of a forecast is that of the
+law times the squared correlation of one flow with the next, if the flow of now foresees nothing of what the law leaves unexplained. With our 67.7%, a
+correlation of 0.1 leaves less than 0.7%. The paper calls that correlation small (p. 7); we tested neither. Without that condition, a flow that never
+repeats could still forecast up to the third that the law leaves open. With an exact law and an independent, balanced next flow no rule gains.
+*Following* gains exactly when the slope times the flow caught, plus what is foreseen of the rest, exceeds the costs: 24 times our 0.41 would not pay
+two fees of 5. *Waiting:* if each kind of fill loses what we measured, the best rebate of 0.5 pays only if less than a fifth of the filled value goes
+with the flow; the market had 56%.
 
 ## Deviations and limits
 
