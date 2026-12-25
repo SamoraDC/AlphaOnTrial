@@ -9,13 +9,13 @@ public import Mathlib.Probability.Independence.Integration
 /-!
 # Lakonishok and Smidt (1988): are seasonal anomalies real, and who pays for this one?
 
-The title asks a question about evidence. Whoever looks at enough days of the month finds a good one, and the paper answers with
-ninety years of prices, of which nineteen had been searched before. The first part proves why this works: the rule that was best in the old data looks better there
-than it is, and new data show what it is, for any number of rules and any relation between them.
+The title asks a question about evidence. Whoever looks at enough days of the month finds a good one, and the paper answers with ninety years of
+prices, of which nineteen had been searched before. The first part proves why this works: the rule that was best in the old data looks better there
+than it is, and new data show what it is worth, for any number of rules and any relation between them.
 
-The second part treats the finding itself, four days that gain while the rest of the month loses. People who receive or
-pay money on fixed dates sell before the end of the month and buy after it, and their trades press on the price. What
-the price gains while they buy it loses on the other days, and they pay for both.
+The second part treats the finding itself, four days that gain while the rest of the month loses. People who receive or pay money on fixed dates sell
+before the end of the month and buy after it, and their trades press on the price. What the price gains while they buy, it loses on the other days,
+and they pay both times.
 -/
 
 @[expose] public section
@@ -29,9 +29,9 @@ section Search
 variable {Ω Rule : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   [Fintype Rule] [MeasurableSpace Rule] [MeasurableSingletonClass Rule]
 
-/-- Rules that say on which days to hold the market. `old i` is what rule `i` earned on average in the data that were searched and
-`new i` what it earned in data that nobody had looked at. Both measure the same thing, so they have the same mean. New data know
-nothing of the old. Rules may be related to each other in any way, as windows of days that overlap are. -/
+/-- Rules that say on which days to hold the market. `old i` is what rule `i` earned on average in the data that were searched and `new i` what it
+earned in data that nobody had looked at. Both measure the same thing, so they have the same mean. The new data do not depend on the old. Rules may be
+related to each other in any way, as windows of days that overlap are. -/
 structure Search (P : Measure Ω) (Rule : Type*) [Fintype Rule] [MeasurableSpace Rule] where
   old : Rule → Ω → ℝ
   new : Rule → Ω → ℝ
@@ -184,9 +184,9 @@ end Search
 
 section Payments
 
-/-- A month of `days` trading days. `holding t` are the shares of the people with fixed payment dates after day `t`; the dates are
-known, so nothing here is a surprise. `value t` is what the price would be without them; it may move in any way. The more they
-hold, the higher the price, because somebody has to be paid to hold less. After a month they are back where they were. -/
+/-- A month of `days` trading days. `holding t` is the number of shares that the people with fixed payment dates hold after day `t`; the dates are
+known, so nothing here is a surprise. `value t` is what the price would be without them; it may move in any way. The more they hold, the higher the
+price, because somebody has to be paid to hold less. After a month they are back where they were. -/
 structure PaymentCycle where
   days : ℕ
   holding : ℕ → ℝ
@@ -248,9 +248,8 @@ theorem area_lt_trade {f : ℝ → ℝ} (rises : StrictMono f) {a b : ℝ} (trad
     · exact mul_pos_of_neg_of_neg (by linarith) (sub_neg.mpr (rises (by linarith)))
   nlinarith [whole, first, second, gap]
 
-/-- **Who pays.** The people with fixed dates never gain from their timing, whatever happens to value and however they spread
-their trades, and they lose as soon as they trade at all and every trade moves the price. The traders on the other side
-receive exactly this loss. -/
+/-- **Who pays.** The people with fixed dates never gain from their timing, whatever happens to value and however they spread their trades, and they
+lose if they trade at all and every trade moves the price. The traders on the other side receive exactly this loss. -/
 theorem payers_lose : 0 ≤ C.loss ∧ (StrictMono C.pressure → (∃ t < C.days, C.holding t ≠ C.holding (t + 1)) → 0 < C.loss) := by
   have areas : ∑ t ∈ range C.days, ∫ x in C.holding t..C.holding (t + 1), C.pressure x = 0 := by
     rw [intervalIntegral.sum_integral_adjacent_intervals fun t _ => C.rises.intervalIntegrable (μ := volume), C.closes,
