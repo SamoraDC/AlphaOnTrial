@@ -34,9 +34,8 @@ noncomputable def avoided (P : Measure Ω) (gain : Ω → ℝ) (bad stays : Set 
 
 /-- **What a forecast must avoid.** Without a forecast the maker loses `loss` per fill. Two things are assumed about the fills without an adverse
 move: all together they do not lose, and those that the forecast leaves bring in all at most `most` times the number of such fills. Then a maker who
-earns with the forecast avoids more than the share `1 - (share of the other fills) * most / loss` of the losses in bad fills. The more of the fills
-are bad, and the more the maker loses without a forecast, the better the forecast must be. A fee may be part of `gain`; it raises the loss and lowers
-`most`. -/
+earns with the forecast avoids more than the share `1 - (share of the other fills) * most / loss` of the losses in bad fills. This lower bound grows
+with the share of bad fills and with the loss without a forecast. A fee may be part of `gain`; it raises the loss and lowers `most`. -/
 theorem what_a_forecast_must_avoid [IsProbabilityMeasure P] (gain_int : Integrable gain P) (bad_set : MeasurableSet bad)
     {loss most : ℝ} (loses : 0 < loss) (some : 0 ≤ most) (without : ∫ ω, gain ω ∂P = -loss) (others : 0 ≤ ∫ ω in badᶜ, gain ω ∂P)
     (cap : ∫ ω in stays \ bad, gain ω ∂P ≤ (1 - P.real bad) * most) (earns : 0 < ∫ ω in stays, gain ω ∂P) :
