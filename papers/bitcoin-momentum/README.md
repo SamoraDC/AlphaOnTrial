@@ -78,7 +78,7 @@ The paper names no costs. Makarov and Schoar ([2020](https://doi.org/10.1016/j.j
 traders in 2017 and early 2018. We charge half of the upper end, 0.375%, per trade. In December 2026 the list price is 0.10% at
 [Binance](https://www.binance.com/en/fee/trading) and 0.80% for the smallest customers of [Kraken](https://www.kraken.com/pro/fees).
 
-- **Following every week: the gain is too small.** Costs take the slope from 0.12 to 0.07, which could be luck (t = 1.4). In the sample
+- **Following every week: the gain is too small to be sure.** Costs take the slope from 0.12 to 0.07, which could be luck (t = 1.4). In the sample
   the rule could bear 3.9% per trade before nothing was left, since then 0.97%, and since publication 0.73%.
 - **Trading only big weeks: too few data.** This rule buys after good weeks, sells short after bad ones and else waits in cash, with
   cut-offs from 2011 and 2012 that a trader could have known. The gap between the two sides was 2.9% per week after costs in the sample
@@ -123,13 +123,12 @@ by 6% to 10%.
 timing alone, the slope times the variance of the return. Because every coin has an owner, such timing profits, in shares of all coins,
 add up to zero. The rest assumes that, given all that is known, the expected return is a straight line in this week's return. Then the gap
 between the weeks after two groups is the slope times the gap between the groups; and with a positive slope, whoever tends to hold less
-after better weeks loses by it, compared with always holding his average share. It does not prove that the slope is positive or the
-forecast a line.
+after better weeks loses against always holding the same average share. Neither slope nor line is proved, and the best weeks speak against a line.
 
-**What went wrong.** [`BitcoinMomentumOutcome.lean`](BitcoinMomentumOutcome.lean): with the same slope, the gain of the rule grows with the square of the weekly
-swings, but the money that it moves only with the swings. So it pays only while prices swing enough. The cost that it can bear fell from
-3.85% to 0.97% per dollar moved. Calmer prices did more than the smaller slope: with the old slope and the later swings 42% of the old
-value would be left, with the later slope and the old swings 61%.
+**What decided.** [`BitcoinMomentumOutcome.lean`](BitcoinMomentumOutcome.lean): if all returns shrink alike, the gain of the rule falls with the square of
+the swing, its trades only with the swing; below some swing it does not pay. The fee that it can bear fell from 3.85% to 0.97%: the later
+swings alone would have left half, the later slope alone 61%, the larger trades per swing alone 83%. We charge 0.375%, so on average it
+still pays. What is missing is certainty: if nothing changes, a t-value of 2 takes over 976 weeks; we have 447.
 
 ## Deviations and limits
 
