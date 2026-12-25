@@ -9,9 +9,9 @@ public import Mathlib.Data.Finset.Lattice.Fold
 /-!
 # Cartea, Donnelly and Jaimungal (2018): when should a market maker wait at the best price?
 
-A maker offers one unit at the best bid, at the best ask, at both or at neither. The book is in one of finitely many
-states: how the waiting size is split between the two sides, and how wide the spread is. The state decides how likely the
-next buy and sell orders are and where the price goes after them.
+A maker offers one unit at the best bid, at the best ask, at both or at neither. The book is always in some state:
+how the waiting size is split between the two sides, and how wide the spread is. The state decides how likely the next buy
+and sell orders are and where the price goes after them. In one step only finitely many things can happen.
 
 1. `no_rule_earns_more` is the verification theorem of the paper (Theorem 3), here in steps of time instead of continuous time. The best value is cash
    plus units at the mid-price plus a number that depends only on units, state and time left; a recursion finds this number, and no way of quoting,
