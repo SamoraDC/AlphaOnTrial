@@ -1,0 +1,95 @@
+# Written before any book or trade after 2023-06-08 was read. What was known by then is in README.md, "Deviations and limits".
+
+[paper]
+title = "The Negative Drift of a Limit Order Fill"
+short = "Negative drift of limit orders"
+authors = ["Timothy DeLise"]
+year = 2024
+journal = "arXiv working paper"
+journal_short = "arXiv"
+reference = "2407.16527v1"
+doi = "10.48550/arXiv.2407.16527"
+published = "2024-07"
+sample = ["2023-11-21", "2023-11-30"]
+topic = "Market microstructure"
+
+# Two days of 10-year Treasury futures with orders in the simulator of a trading platform; neither the quotes nor the orders are public.
+# The code was written on the ten shared development days.
+[windows]
+development = ["2023-01-19", "2023-06-08"]
+
+[data]
+sources = ["Bybit public archive: order books every 0.1 second and every trade of eight USDT perpetuals"]
+fidelity = "transfer"
+note = "the simulated orders and the quotes of the Treasury futures are not public; crypto futures show the same queues"
+
+# Contracts: the eight shared USDT perpetuals (arena.LINEAR). The inverse Bitcoin contract would count Bitcoin twice; the spot pairs begin in 2025.
+# In the model of the paper the spread is one price step and a move is one step. The spread is one step in all eight nearly always, but in Bitcoin a
+# move is many steps. So every day the four of the eight with the widest step against the price are the "wide" half, and every effect is an average over
+# them. Step and price are those of the sampled day before (on the very first day its own), so that a trader could have chosen the same four. The other
+# four are in the tables, there also in half-spreads.
+# Waiting orders, queues, the half-hours and the seconds after a fill are in maker.py.
+[method]
+wide = 4                     # contracts a day
+rule = "middle"              # estimates the place in the queue, as the simulator of the paper does (p. 14)
+newcomer = "back"            # the last in the queue, and nobody ahead cancels: what a newcomer can count on
+after = 1.0                  # seconds, the time step of Tables 1 and 2
+
+# Every fill pays the maker fee of a regular client on that day. A unit left after half an hour is closed with a market order of 10,000 dollars through
+# the book and the taker fee. Fees: paperlab.fees (catalogue/fees.csv, with sources).
+[costs]
+client = "regular"
+
+[figure]
+block_years = 0.5
+
+# A drift is stated as a loss: price steps that the mid-price moves against the order in the second that begins with the last book before the fill.
+# The paper prints no standard errors.
+
+[[effect]]
+id = "drift"
+label = "Move against a waiting order in the second of its fill"
+unit = "price steps"
+published = 0.45
+where = "Table 2, empirical drift, sign reversed; 521 fills a side, 21 November 2023"
+main = true
+
+[[effect]]
+id = "formula"
+label = "The same move from the paper's formula and the measured chances"
+unit = "price steps"
+published = 0.48
+where = "Table 2, theoretical drift (equation 3), sign reversed"
+
+# That a price which passes an order fills it is assumed by every rule, also by the paper. The first in the queue is also filled by every market order
+# that leaves the price where it is: the best case for the maker and the hardest for the claim.
+[[effect]]
+id = "first_in_queue"
+label = "The same move for the first order in the queue"
+unit = "price steps"
+
+# Who pays: if all makers paid alike, the place in the queue would not matter.
+[[effect]]
+id = "place"
+label = "What the first in the queue keeps per fill beyond the last, after a second"
+unit = "price steps"
+
+[[effect]]
+id = "newcomer"
+label = "Profit of the paper's maker at the end of the queue"
+unit = "basis points per fill"
+tradable = true
+
+[[effect]]
+id = "drift_fades"
+label = "Change per year of the move against the order"
+unit = "% of the average"
+
+[proof]
+module = "NegativeDrift"
+theorems = ["NegativeDrift.Market.equation_three", "NegativeDrift.Market.blind_test_is_too_good", "NegativeDrift.Market.maker_earns_iff"]
+says = [
+  "If a move against a waiting order always fills it and any other move only sometimes, the average move at the fill is the paper's equation 3, and it goes against the order whenever both directions are equally likely.",
+  "Without a trend, a test that fills orders without looking at the move shows the whole half-spread as profit; the true profit is lower by an amount that the chances and the size of the moves fix.",
+  "Without a trend, a waiting order earns exactly when it is filled often enough while the price does not turn against it; if the fee is as large as the half-spread, no place in the queue helps.",
+]
