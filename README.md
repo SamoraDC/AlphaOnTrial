@@ -11,7 +11,7 @@ is not to knock papers down. It is to learn what works, where, for how long, and
 ## Scoreboard
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
-**33 studies.** Reproduction: reproduced 14, partly 6, not reproduced 1, not testable 12. After the sample: holds 5, present 7, still positive 3, decayed 3, inconclusive 5, mostly gone 1, absent 3, reversed 2, nothing to follow 3, too few data 1. Tradable after costs: not shown 17, no 13, not a strategy 3.
+**35 studies.** Reproduction: reproduced 16, partly 6, not reproduced 1, not testable 12. After the sample: holds 5, present 7, still positive 3, decayed 4, inconclusive 6, mostly gone 1, absent 3, reversed 2, nothing to follow 3, too few data 1. Tradable after costs: not shown 19, no 13, not a strategy 3.
 
 ### Bonds, currencies and commodities
 
@@ -69,6 +69,8 @@ Who pays:
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | [Forecasting the stock market](papers/equity-premium-prediction/README.md) | Welch and Goyal (2008), RFS | points per year | 0.23 | 0.22 | 0.31 (1.9) | 142% | −0.054 → −0.059 (−0.7) | too few data |
 | [Moving-average timing](papers/moving-average-timing/README.md) | Faber (2007), JWM | per year | 0.14 | 0.18 | 0.057 (0.2) | 32% | 0.050 (0.2) | nothing to follow |
+| [Pre-FOMC drift](papers/pre-fomc-drift/README.md) | Lucca and Moench (2015), JF | % per meeting | 0.36 | 0.36 | 0.13 (1.2) | 36% | 0.031 (0.3) | inconclusive |
+| [Pre-holiday returns](papers/preholiday-returns/README.md) | Ariel (1990), JF | % per holiday | 0.34 | 0.34 | 0.096 (2.7)\* | 28% | 0.13 → 0.030 (0.9) | decayed |
 | [Trend following](papers/time-series-momentum/README.md) | Moskowitz et al. (2012), JFE | % per month | 1.58 | 1.24 | 0.29 (1.1) | 23% | 0.44 → 0.19 (0.8) | inconclusive |
 | [Turn of the month](papers/turn-of-the-month/README.md) | Lakonishok and Smidt (1988), RFS | % per month | 0.41 | 0.41 | 0.19 (2.2)\* | 46% | 0.24 → 0.14 (1.5) | decayed |
 
@@ -76,6 +78,8 @@ Who pays:
 
 - **Forecasting the stock market**: Investors who leave stocks because a model calls them expensive: they miss the reward for risk, which goes to those who hold on. After counting their lower risk, the loss is not clear.
 - **Moving-average timing**: No loser is seen, because no gain is shown. The follower goes without what the wild months earn; whoever keeps the shares receives it.
+- **Pre-FOMC drift**: Whoever sold stocks before the announcement and bought them back later, perhaps for fear of the news; neither the authors nor our data can name them.
+- **Pre-holiday returns**: Whoever sells one close too early; perhaps people who do not want to hold shares while the exchange is closed, which is a hypothesis.
 - **Trend following**: In the paper, firms that use futures to be rid of a risk; in the 12 contracts we could test this was never clear, and since 2010 nobody is seen to pay.
 - **Turn of the month**: Probably funds that must sell before the month ends to have cash for pensions and dividends, and so their clients; this is evidence from another study, and disputed.
 
