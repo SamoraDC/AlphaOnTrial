@@ -1,8 +1,8 @@
 # Does leaving stocks below their ten-month average make them safer?
 
 Faber (2007), [A Quantitative Approach to Tactical Asset Allocation](https://doi.org/10.3905/jwm.2007.674809), *The Journal of Wealth Management* 9(4), 69–79; read in
-the working paper of July 2006. The author offers [his edition of 2013](https://mebfaber.com/wp-content/uploads/2016/05/SSRN-id962461.pdf) on his own site. We found no code
-of his.
+the working paper of July 2006. The author offers [the edition of 2013](https://mebfaber.com/wp-content/uploads/2016/05/SSRN-id962461.pdf) online. We found no
+code.
 
 > **Resumo.** A regra é simples: fique no índice enquanto ele estiver acima da média dos últimos dez fins de mês; abaixo dela, fique em títulos de curto prazo. Para as ações dos
 > EUA de 1900 a 2005, nossos números ficaram muito perto dos do artigo. De 2006 a 2025, o retorno por unidade de risco (índice de Sharpe) foi só 0,057 maior que o de quem comprou e
@@ -116,11 +116,11 @@ rule that sells pays them earlier than somebody who holds. As a way to a smaller
 people sell winners too early and hold losers too long (p. 63), and join a market at its top and leave at the bottom (p. 68).
 
 **In the data** no loser is seen, because the rule is not shown to earn more. We see only who sat through the storms. From 1926 to 2005 whoever held stocks while the rule was out got 0.29% a month above bills, against
-0.81% in the other months, for almost twice the volatility: poor pay for the risk. Since 2006 he got 0.99%, and the follower went without it. *The averages are evidence; their errors are so large that the
+0.81% in the other months, for almost twice the volatility: poor pay for the risk. Since 2006 it was 0.99%, and the follower went without it. *The averages are evidence; their errors are so large that the
 change from one to the other is not.*
 
 **Why they accept it.** Somebody must hold the shares that others sell in a fall. In 2008 and 2009 the extra sellers were above all the richest and the retired, as US tax returns show (Hoopes and others
-[2022](https://doi.org/10.1093/ej/ueab059)). A holder who needs the money only in decades can sit through it. That he is paid enough for it is not a rule: Moreira and Muir
+[2022](https://doi.org/10.1093/ej/ueab059)). A holder who needs the money only in decades can sit through it. That the pay is enough is not a rule: Moreira and Muir
 ([2017](https://doi.org/10.1111/jofi.12513)) find that higher volatility does not bring a proportionally higher return, and that the usual stories of a reward for risk do not explain this. *That the holders outside are such
 patient people is a hypothesis.*
 
