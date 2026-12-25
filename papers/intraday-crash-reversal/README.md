@@ -134,19 +134,21 @@ do not show who the buyers are. *Hypothesis.*
 
 ## What Lean proves
 
-[`IntradayCrash.lean`](IntradayCrash.lean) says what the slope of the rebound measures. If a move is news, which stays, plus pressure, which passes, and the two are not correlated, the
-slope is the share of pressure in the variance of the moves: 0.25 would mean that a quarter of it is pressure. The second theorem: buyers who dislike risk take over what others must
-sell exactly when the price is expected to come back by their cost plus a reward, and this reward grows with the amount sold and with the variance, both highest in a crash, and shrinks
-with the number of buyers. The third: if a fixed part of every fall is expected to come back, then the average rebound of any filter is that part of its average fall, which would
-explain why the paper finds its nine filters close to a line (Figure 2), and a filter pays when its average fall is larger than the cost divided by the part. Nothing here shows that a
-real crash is news plus pressure, or that the part is the same for all falls. The first theorem speaks of all moves; among moves picked for their size news and pressure are related,
-and only the assumption of the third carries the slope over.
+[`IntradayCrash.lean`](IntradayCrash.lean) says what the slope of the rebound measures. If a move is news, which stays, plus pressure, which passes, and the two are not correlated,
+the slope is the share of pressure in the variance of the moves: 0.25 would mean that a quarter of it is pressure. Second: buyers who dislike risk, with equal costs and the same
+view of the risk, together take over what others must sell exactly when the price is expected to come back by their cost plus a reward, which grows with the amount and the
+variance, both highest in a crash, and shrinks with every further buyer. Third: if the same part of every fall is expected to come back, the average rebound of any filter that uses
+only what is known at minute 0 is that part of its average fall. This would explain why the paper's nine filters lie close to a line (Figure 2). A filter pays if its average fall
+exceeds its average cost divided by the part. Nothing here shows that a real crash is news plus pressure. Among moves picked for their size the two are related, so only the
+assumption of the third theorem carries the slope over.
 
-**What went wrong.** [`IntradayCrashOutcome.lean`](IntradayCrashOutcome.lean) proves the condition that decides: buying pays exactly when a larger part of the fall comes back than the
-cost divided by the average fall. With a fall of 8.0% and costs of 0.31% about a twenty-fifth would have been enough (roughly: costs are averages over days, falls over crashes), and
-the paper had found a quarter on Nasdaq. We measured slightly less than nothing. If the expected rise is a fixed part of the fall and that part is not above zero, waiting for larger
-crashes loses as much or more. Two things are not shown by the data: that the true part is zero or less, since our average has an error, and that it is the same for all sizes. The
-strictest filter had the worst average, which may be chance.
+**What went wrong.** [`IntradayCrashOutcome.lean`](IntradayCrashOutcome.lean): buying pays exactly when a larger part of the fall comes back than the cost divided by the fall, all
+on average. With a fall of 8.0% and costs of 0.31% about a twenty-fifth would have been enough (roughly: costs are averaged over days, falls over crashes); the paper had found a
+quarter on Nasdaq, we measured slightly less than nothing. If the same part of every fall is expected and it is not above zero, no choice of falls helps. That is not shown: our
+average has an error, and the part may differ between contracts.
+
+**Could a better choice pay?** Exactly when the buyer can recognise, at the purchase, crashes whose expected rise exceeds the expected cost. Our only candidate is the most traded
+contracts: 5.9% of the fall came back, 2.4% was needed, but t = 1.2.
 
 ## Deviations and limits
 
