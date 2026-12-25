@@ -7,10 +7,10 @@ about each of them in Lean is on a page of its own.
 
 ## What the studies teach so far
 
-> **In short.** *What lasts:* the laws of the order book and of volatility, rules that cut risk and, with reservations, momentum. *What does not pay:*
-> chasing gains within seconds at the usual fee, waiting in the order book as a business, and buying what has just fallen. *What helps somebody who
-> will trade anyway:* waiting in the book and, for those who use only market orders, letting the book choose the moment. *What misleads:* a backtest
-> (a test on past data) without delay, one good year, and the best of many rules.
+> **In short.** *What lasts:* the laws of the order book and of volatility, and rules that cut risk. *What may last:* momentum, before costs; after
+> costs no version is safe from luck. *What does not pay:* chasing gains within seconds at the usual fee, waiting in the order book as a business, and
+> buying what has just fallen. *What helps somebody who will trade anyway:* waiting in the book and, for those who use only market orders, letting the
+> book choose the moment. *What misleads:* a backtest (a test on past data) without delay, one good year, and the best of many rules.
 
 Every lesson below links to the studies that measure it, and a program checks that each number stands in one of the linked reports. Some terms come
 back often. A *basis point* is a hundredth of a percent. The *order book* is the list of all waiting orders. To *wait in the book* is to leave an
@@ -39,11 +39,11 @@ what follows from its assumptions, and the data say whether the market is like t
   the stock held returns towards zero](../papers/market-making/README.md) still cuts 57% of the risk. Neither shows a profit.
   *In Lean:* where stocks beat bills, a rule whose signal knows nothing looks calmer too, and has the lower Sharpe ratio (gain per unit of risk)
   ([`empty_signal_loses`](../papers/moving-average-timing/MovingAverageTiming.lean)), so calm alone is no proof of skill.
-- **Buying winners is seen more often to pay in later data than buying losers, and the gain is found where little money can be invested.** [Three
-  signals on stocks](../papers/triple-momentum/README.md) (a rising price, and sales and earnings above expectations) kept 90% of their gain, but when
-  stocks are weighted by company size no gain is shown after costs. Among [32 rules on coins](../papers/trading-strategies-151/README.md) momentum is
-  the only family with a clear gain after costs, 45.6% a year, but most of it came in a single year, 2026, and most of the gain of that year came from
-  a few coins.
+- **Buying what rose has held up better than buying what fell, but no version shows a gain after costs that is safe from luck.** [Three signals on
+  stocks](../papers/triple-momentum/README.md) (a rising price, and sales and earnings above expectations) kept 90% of their gain, but when stocks are
+  weighted by company size no gain is shown after costs. Among [32 rules on coins](../papers/trading-strategies-151/README.md) momentum is the best
+  of six families, with 45.6% a year after costs (t = 2.2). But the best of six needs a t of about 2.5, most of the gain came in a single year, 2026,
+  and most of the gain of that year came from a few coins.
   *In Lean:* in a market with one common factor the profit of buying winners has three sources, and only one of them is slow news
   ([`expected_profit`](../papers/momentum/Momentum.lean)); it pays only while crashes are rare enough
   ([`pays_iff_crashes_are_rare`](../papers/momentum/MomentumOutcome.lean)).
@@ -54,7 +54,7 @@ what follows from its assumptions, and the data say whether the market is like t
   less than the half-spread and the taker's fee ([`waiting_is_cheaper_iff`](../papers/realized-spread-term/RealizedSpreadTermOutcome.lean)).
 - **A weak forecast is worth something to somebody who would trade anyway.** For a client who has to send a market order within a minute, a rule that
   compares how much is waiting at the two best prices of the [order book](../papers/execution-timing/README.md) picks a moment that saves 0.31 basis
-  points on 10,000 dollars, after the cost of the book and the fees (t = 11.5). The same signal takes 1.40 away from a client who first waits with a
+  points on 10,000 dollars, after the cost of the book and the fees (t = 11.5). The same signal takes 1.49 away from a client who first waits with a
   limit order, and a trader who does not have to trade loses 21.0 per round trip (buying and selling again) by following it. A [final
   test](reserve/README.md) on 96 days that were set aside for it confirms the saving (0.30), but an order of 400,000 dollars saves only 0.12 in
   Bitcoin, barely above zero.
@@ -71,15 +71,15 @@ what follows from its assumptions, and the data say whether the market is like t
 
 - **At the speed of seconds the prize is real, and the fee is many times larger.** A gap between the prices of [two Bitcoin
   futures](../papers/mechanical-arbitrage/README.md) leaves 0.73 basis points. Using it takes four orders, whose fees add up to 22, or to 8 at the
-  best public rate. The strongest forecasts of [the book](../papers/predictable-horizon/README.md) bring 1.03, and after the costs of a round trip
-  −21.8 is left.
+  best public rate. The strongest forecasts from ten levels of [the
+  book](../papers/predictable-horizon/README.md) bring 1.03 within ten seconds, and after the costs of a round trip −21.8 is left.
   *In Lean:* if no kind of gap gets better by waiting, some speed and some choice of gaps earn money exactly when some gaps leave more than four fees
   without delay; below that no speed and no choice helps
   ([`speed_helps_only_below_a_fee`](../papers/mechanical-arbitrage/MechanicalArbitrageOutcome.lean)).
 - **A backtest without delay gets better while the market gets worse.** In a [backtest without delay](../papers/exploratory-latency/README.md) the
   gain from following the leading exchange grew from 1.43 to 3.22 basis points an order, while the share of orders that still got the price they had
   seen fell from 41% to 4%.
-  *In Lean:* if larger gains bring more rivals, the orders that are filled earn less than the backtest says
+  *In Lean:* if luck alone decides who comes first and larger gains bring more rivals, the orders that are filled earn less than the backtest says
   ([`backtest_too_good`](../papers/exploratory-latency/ExploratoryLatency.lean)).
 - **Whoever waits in the book as a business loses before any fee**, because the price runs on after most fills: 0.63 basis points within
   [a second](../papers/realized-spread-term/README.md), 0.62 within [ten](../papers/order-flow-imbalance/README.md), 0.52 on the
@@ -90,8 +90,8 @@ what follows from its assumptions, and the data say whether the market is like t
   spread is only 26% of the paper's *line*, the spread at which a fast market maker just survives the price moves that trades cause. The spread may
   stay so small because somebody who has to trade anyway compares waiting with a market order, whose fee is 3.5 basis points higher, and not with
   doing nothing. That many of the waiting orders belong to such traders is a hypothesis.
-  *In Lean:* a fast market maker stops earning when the spread falls below the paper's line plus two maker's fees; somebody who has to trade stops
-  waiting only when it falls below half of that line less the gap between the fees
+  *In Lean:* a fast market maker stops earning when the spread falls below the paper's line plus two maker's fees; somebody who has to trade, and has
+  no view of the next move, stops waiting only when it falls below half of that line less the gap between the fees
   ([`two_lines`](../papers/spread-impact-volatility/SpreadImpactOutcome.lean)).
 - **It is not the price that is against the maker but the choice of the orders that get filled.** In Bitcoin, all [orders
   sent](../papers/imbalance-maker-taker/README.md) taken together had gained or lost almost nothing five seconds later (−0.03 basis points); those
@@ -136,17 +136,18 @@ what follows from its assumptions, and the data say whether the market is like t
   assets](../papers/integrated-cross-ofi/README.md), 27 points of R² (the share of the variation that a model explains), appears with random numbers
   too (36 to 38), because the two models were estimated by different methods. With one method for both, adding the flow of other contracts lowers R²
   by 4.05 points.
-  *In Lean:* if nothing can be forecast, least squares with q slopes on n minutes has an average out-of-sample R² of at most −q / (n + 1 − q),
-  whatever the predictors are ([`knowing_nothing_costs`](../papers/integrated-cross-ofi/IntegratedCrossOfiOutcome.lean)). So ask first what a model
-  scores on random numbers.
+  *In Lean:* if nothing can be forecast and each of n + 1 minutes is forecast from the other n by least squares with q slopes, the average
+  out-of-sample R² is at most −q / (n + 1 − q), whatever the predictors are
+  ([`knowing_nothing_costs`](../papers/integrated-cross-ofi/IntegratedCrossOfiOutcome.lean)). So ask first what a model scores on random numbers.
 - **Whoever leaves the market for most days must keep more of the gain than of the swings.** The four days around the [turn of the
   month](../papers/turn-of-the-month/README.md) brought 7.17 of the 7.47% a year that US stocks earned above bills until 1986, and 4.56 of 9.14%
   since. By the measured averages, which are uncertain, the [day of a Fed announcement](../papers/pre-fomc-drift/README.md) had to earn 0.35% since
   2011 to make up for leaving the market on the other days, and it earned 0.13%; the [day before a holiday](../papers/preholiday-returns/README.md)
   had to earn 0.26% since 1983, and it earned 0.13%.
-  *In Lean:* for any returns and any choice of days, such a rule wins exactly when it keeps a larger share of the premium than of the swings
-  ([`rule_wins_iff`](../papers/turn-of-the-month/TurnOfTheMonthOutcome.lean)); whoever stays invested and only adds money on these days faces a much
-  lower bar ([`tilt_helps_iff`](../papers/preholiday-returns/PreholidayReturnsOutcome.lean)).
+  *In Lean:* if the market earns more than bills on average, then for any distribution of returns and any choice of days, such a rule has the
+  higher Sharpe ratio after costs exactly when it keeps a larger share of the premium than of the swings ([`rule_wins_iff`](../papers/turn-of-the-month/TurnOfTheMonthOutcome.lean)); if
+  different days are not correlated, whoever stays invested and only adds money on these days faces a much lower bar
+  ([`tilt_helps_iff`](../papers/preholiday-returns/PreholidayReturnsOutcome.lean)).
 - **What is left of a famous pattern often sits in the smallest companies, where closing prices can make it look better than it is.** The day before a
   [holiday](../papers/preholiday-returns/README.md) still beats other days by 0.37% in the smallest tenth of US companies; in the largest tenth the
   lead is 0.048%, which cannot be told from zero.
@@ -167,8 +168,8 @@ what follows from its assumptions, and the data say whether the market is like t
 - **Where a gain lasted, the loser has a reason to go on losing:** investors who [may not borrow](../papers/betting-against-beta/README.md), owners of
   overpriced shares that are [hard to sell short](../papers/publication-decay/README.md), people who [sell losers before the new
   year](../papers/long-term-reversal/README.md). Some of these reasons are evidence and some are hypotheses; the reports say which.
-  *In Lean:* what one investor earns above the market is what the others earn below it ([`gain_is_paid_by_the_others`](../lean/Common.lean)); the bet
-  on calm shares pays exactly when a borrowing limit holds somebody back
+  *In Lean:* what one investor earns above the market is what the others earn below it ([`gain_is_paid_by_the_others`](../lean/Common.lean)); in the
+  paper's model the bet on calm shares pays before costs exactly when a borrowing limit holds somebody back
   ([`bab_pays_iff_a_limit_binds`](../papers/betting-against-beta/BettingAgainstBeta.lean)).
 - **Where it went, nobody is seen to pay any more.** Since 2010, for example, we find nobody who still pays those who follow
   [trends](../papers/time-series-momentum/README.md). If nobody can name the loser, doubt that gain first.
@@ -260,12 +261,12 @@ The version that can be traded lost money after costs: the whole 95% interval of
 | Strategy | Kind | Holds for | In the paper | Later, before costs | Later, after costs | Fades | Who pays | Why |
 | --- | --- | --- | ---: | ---: | ---: | --- | --- | --- |
 | [Slow Bitcoin markets](../papers/bitcoin-lead-lag/README.md) | lead and lag | 0.5 seconds | 28.9 (R² in %) | 4.25 (6.1)\* | −11.0 (−42.7)\* (basis points per round trip) | −10.8 % of its average | Owners of resting orders lose a little on average, whether or not a forecast warned of the order that hit them; whoever trades on the forecast pays for the book and two fees, and the exchange earns. | The forecast is real, but the move that it forecasts is about a twentieth of the cost of a round trip. |
-| [What a backtest without delay invents](../papers/exploratory-latency/README.md) | lead and lag | 2 seconds | 2.09 (basis points per order) | 2.35 (17.4)\* | −11.5 (−62.6)\* (basis points per round trip) | on paper it grew; the round trip before fees went from 1.25 to -0.38, which cannot be told from zero | The slow follower, who is filled mostly when the price does not move the right way, and pays for the way through the book and two fees. Where a fast trader wins, the owner of the old quote pays. | The price moves before an order arrives, above all when the signal is right; more and faster rivals would explain this, but the data do not show who they are. |
+| [What a backtest without delay invents](../papers/exploratory-latency/README.md) | lead and lag | 2 seconds | 2.09 (basis points per order) | 2.35 (17.4)\* | −11.5 (−62.6)\* (basis points per round trip) | on paper it grew; the round trip before fees went from 1.25 to −0.38, which cannot be told from zero | The slow follower, who is filled mostly when the price does not move the right way, and pays for the way through the book and two fees. Where a fast trader wins, the owner of the old quote pays. | The price moves before an order arrives, above all when the signal is right; more and faster rivals would explain this, but the data do not show who they are. |
 | [Imbalance, taking or making](../papers/imbalance-maker-taker/README.md) | market making | seconds | 1.96 (basis points per round trip) | 1.93 (42.0)\* | −22.6 (−11.5)\* (basis points per round trip) | 101% left | By our estimate of the queues, owners of resting orders behind the first place: after a fill the price is 0.87 basis points against them; the taker who gains it pays more than that to the exchange. | The market fills a waiting order mostly when the price turns against it, which costs more than the rebate, and what the taker gains from the signal is less than half of the lowest public fees. |
 | [Mechanical arbitrage](../papers/mechanical-arbitrage/README.md) | arbitrage | seconds | 0.74 (basis points) | 0.73 (22.0)\* | −22.2 (−146.5)\* (basis points per round trip) | −10.4 % per year | The owners of waiting orders in one of the two contracts, who lose more when their order is taken on the side of an open gap; and whoever trades the gap at public fees. | The gaps are real and close within seconds, but each is worth less than a basis point, and the lowest public fees for four orders cost about ten times that. |
 | [Negative drift of limit orders](../papers/negative-drift/README.md) | market making | 1 second after the fill | 0.45 (price steps) | 1.42 (14.4)\* | −4.07 (−29.4)\* (basis points per fill) | no: the last in the queue lost 1.6 to 2.4 basis points per fill in every half-year; the growth in price steps (13% a year) probably comes from finer steps | The owners of waiting orders, most of all those at the end of the queue; the trader in a hurry gains from the move and hands the gain to the exchange as a fee. | Between 70% and 92% of the fills come at the moment of a move against the order, and even the others are followed by such a move, so the half-spread is lost before any fee. |
 | [Side of the next trade](../papers/next-trade-sign/README.md) | price forecast | 10 seconds | 3.00 (percentage points) | 1.85 (12.0)\* | −21.7 (−12.0)\* (basis points per round trip) | −0.36 % of the average | Owners of quotes left standing in front of an order that the model expected: the price moves further against them than after an unexpected order. The taker does not keep this money, because the exchange charges more than the taker gains. | Even when the model is more than 90% sure, the price goes only 2.6 basis points in the forecast direction, 2.8 after a hit, and a round trip costs 22.5, so no share of hits is enough. |
-| [How far the book sees](../papers/predictable-horizon/README.md) | price forecast | 10 seconds | 3.89 (average price changes) | 28.5 (7.3)\* | −21.8 (−12.3)\* (basis points per round trip) | the next second: not shown (-4.2% a year, t = -0.7); ten seconds: from above 6.3% in 2023 to 3.4% or less since (a description, not tested) | The owner of a resting order that the forecast points against: at the front of the queue they lose 1.12 basis points more per fill than if it favoured them. Further back the orders on both sides lose, and the gap of about 0.2 may be chance. | The book does help to forecast the next seconds, but the strongest forecasts bring about 1 basis point and a round trip costs more than 20; even in Bitcoin, the cheapest contract, two fees are more than ten times the move. |
+| [How far the book sees](../papers/predictable-horizon/README.md) | price forecast | 10 seconds | 3.89 (average price changes) | 28.5 (7.3)\* | −21.8 (−12.3)\* (basis points per round trip) | the next second: not shown (−4.2% a year, t = −0.7); ten seconds: from above 6.3% in 2023 to 3.4% or less since (a description, not tested) | The owner of a resting order that the forecast points against: at the front of the queue they lose 1.12 basis points more per fill than if it favoured them. Further back the orders on both sides lose, and the gap of about 0.2 may be chance. | The book does help to forecast the next seconds, but the strongest forecasts bring about 1 basis point and a round trip costs more than 20; even in Bitcoin, the cheapest contract, two fees are more than ten times the move. |
 | [Fading impact of trades](../papers/propagator-response/README.md) | price impact | 10 seconds | 96.0 (% of the response with permanent impact) | 78.9 (41.0)\* | −16.3 (−18.4)\* (basis points per round trip) | 17.9 % of the average | Owners of waiting orders: 100 trades later the price has gone further against them than half of the spread, most of all after orders that could be foreseen. | Impact fades almost as fast as is needed to cancel the persistence of the orders, so following the expected side gains 0.48 basis points while the spread alone costs 1.30. |
 | [Term structure of realized spreads](../papers/realized-spread-term/README.md) | market making | 1 second | 1.46 (basis points of the dollars traded, all contracts together) | −0.63 (−16.1)\* | −14.4 (−16.1)\* (basis points per fill, average contract) | no clear change: a loss of 0.5 to 0.8 in every half-year | The owners of resting orders: within a second the price moves further against them than they earned at the fill, and what traders in a hurry gain from it goes to the exchange as fees. | In the most traded contracts the spread is one tiny price step, and the price moved half as much again as the passive side earned at the fill; only a rebate above 0.63 basis points would have covered it. |
 | [Spread, impact and volatility](../papers/spread-impact-volatility/README.md) | market making | one trade to 10 seconds | 108 (% of the line) | 26.4 (−24.3)\* | −14.7 (−16.4)\* (basis points per fill) | −14.2 % of the average | The owners of orders at the best price, who lose 1.76 basis points a fill before fees; they may be people who have to trade anyway, and for them a market order costs more. | Large orders use up the best price and go on to worse ones, so in seven of eight contracts a fill at the best price loses more than half a spread. Waiting may still be cheaper for whoever must trade, because the fee of a market order is 3.5 basis points higher. |
@@ -273,7 +274,7 @@ The version that can be traded lost money after costs: the whole 95% interval of
 | [Cross-impact](../papers/integrated-cross-ofi/README.md) | price impact | 1 minute | 27.0 (points of R²) | −4.05 (−4.5)\* | −22.0 (−11.9)\* (basis points per round trip) | −3.93 % per year | Whoever trades on the forecast pays the owners of the quotes and the exchange; we see nobody who loses because they notice the flow of other assets late. | The paper estimated its two forecasts by different methods; with one method for both, the flow of other contracts adds nothing, so there is no move that could pay the costs. |
 | [Market making](../papers/market-making/README.md) | market making | 3 minutes | 48.0 (% of the risk of symmetric quotes) | 56.5 (31.5)\* | −1,350 (−11.1)\* (half-spreads per session) | the cut in risk held, the profit became a loss | In the model, traders in a hurry; on Binance, the slow dealer, whose quotes are mostly filled when the price is running through them. | Leaning against the inventory cuts the risk as promised, but real prices keep moving against a filled quote by more than the half-spread it earned. |
 | [Buying an hour's crash](../papers/intraday-crash-reversal/README.md) | reversal | 1 hour | 1.93 (%) | −0.13 (−1.7) | −0.38 (−5.1)\* (%) | no rebound since 2022 | Whoever buys right after the crash gets no rebound and pays the fees and the spread; it is not shown that they also lose to the sellers. | On average no part of the fall came back, so there was nothing to pay for the two trades; in the most traded contracts the price rose, but a profit after costs is not shown there. |
-| [The 101 formulas](../papers/formulaic-alphas/README.md) | many rules | a day | 2.27 (a year) | −0.0026 (−0.0) | −26.2 (−2.4)\* (% per year) | nothing was there to fade | We saw nobody who pays the followers of the formulas; they themselves pay the exchange and those who quote the prices. | The average formula earned nothing before costs, and mixing spreads the risk but cannot add a gain that is not there; trading nearly the whole capital every day turned this into a large loss. |
+| [The 101 formulas](../papers/formulaic-alphas/README.md) | many rules | a day | 2.27 (a year) | −0.0026 (0.0) | −26.2 (−2.4)\* (% per year) | nothing was there to fade | We saw nobody who pays the followers of the formulas; they themselves pay the exchange and those who quote the prices. | The average formula earned nothing before costs, and mixing spreads the risk but cannot add a gain that is not there; trading nearly the whole capital every day turned this into a large loss. |
 | [Short-term reversal](../papers/short-term-reversal/README.md) | reversal | a month | 1.99 (% per month) | 0.70 (2.6)\* | −2.01 (−6.6)\* (% per month) | 30% left | Hurried sellers of falling stocks, whose loss no longer shows, and those who own or buy stocks that have just risen, whose loss still shows. | The rebound is left only in the smallest companies and mostly on the first day, where part of it may be the jump between bid and ask; costs are larger than the gain. |
 
 ## Laws and measurements
