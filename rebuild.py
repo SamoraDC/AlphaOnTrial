@@ -1,5 +1,5 @@
 """
-Rebuild everything on your own computer and check it against what is published here.
+Rebuild everything on your own computer and compare it with what is published here.
 
     python rebuild.py                     data, results and checks; safe to stop and start again
     python rebuild.py --data              only the shared data: order books, trades, candles, funding
@@ -8,7 +8,7 @@ Rebuild everything on your own computer and check it against what is published h
 
 Needs Python 3.12 or later, Rust (https://rustup.rs), 40 GB of disk (170 GB more with --keep-raw) and patience: about
 150 GB are downloaded from the public archives of Bybit and Binance, reduced day by day and deleted again. Lean
-(https://lean-lang.org) is only needed for the proofs. Works on Windows, Linux and macOS. No account and no key.
+(https://lean-lang.org) is needed only for the proofs. Works on Windows, Linux and macOS. No account and no key.
 
 What is compared: the hash of every shared table with catalogue/order_books.csv and catalogue/shared_tables.csv, and every
 number of every study with papers/*/results/results.json. The last lines say what agrees and what does not.
@@ -163,7 +163,7 @@ def checks() -> list:
     print(tests.stdout.strip().splitlines()[-1] if tests.stdout else tests.stderr[-300:])
     problems = ["the tests failed"] if tests.returncode else []
     if shutil.which("lake") is None:
-        print("  proofs: Lean is not installed, not checked")
+        print("  proofs: not checked, because Lean is not installed")
         return problems
     proofs = subprocess.run([sys.executable, "-m", "paperlab", "proofs"], cwd=ROOT, capture_output=True, text=True)
     print("  proofs", (proofs.stdout + proofs.stderr).strip().splitlines()[-1])
