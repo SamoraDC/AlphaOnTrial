@@ -132,9 +132,9 @@ theorem slope_of_forecast {a b : ℝ} (forecast : W.LinearForecast a b) : W.slop
   have both := (timingProfit_eq_cov W straight).symm.trans (profit_of_forecast W forecast straight)
   rw [Weeks.slope, both, covariance_self W.current_mem.aemeasurable, mul_div_cancel_right₀ _ W.price_moves]
 
-/-- **The groups show the same number.** Under the forecasting model the gap between the weeks that
-follow two groups of weeks, such as the best and the worst fifth, is the slope times the gap between
-the groups themselves. -/
+/-- **The groups show the same number.** Take two groups of weeks that can be recognised when the week ends,
+such as the best and the worst fifth. Under the forecasting model the average returns of the weeks that
+follow them differ by the slope times the difference between the average returns of the two groups. -/
 theorem groups_show_the_slope {a b : ℝ} (forecast : W.LinearForecast a b) {best worst : Set Ω}
     (best_recognised : MeasurableSet[W.known] best) (worst_recognised : MeasurableSet[W.known] worst)
     (best_happens : P best ≠ 0) (worst_happens : P worst ≠ 0) :
