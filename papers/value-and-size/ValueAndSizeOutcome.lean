@@ -7,8 +7,8 @@ public import ValueAndSize
 # Fama and French (1993) after the sample: 35 years are too few
 
 The premium of cheap companies swings so much that its average is known only roughly. The first theorem says what the paper's own assumption adds:
-where one value of a dollar prices all stocks, the pay for risk sets a speed limit, and no strategy is expected to stand out from luck faster. The
-others put our numbers into it and into the arithmetic of averages.
+where one value of a dollar prices all stocks, the pay for risk sets a speed limit, and no strategy with weights fixed beforehand is expected to stand
+out from luck faster. The others put our numbers into it and into the arithmetic of averages.
 -/
 
 @[expose] public section
@@ -47,9 +47,9 @@ noncomputable def standsOut (plan : FairMonths P Stock Factor best n) : ℝ :=
 
 end FairMonths
 
-/-- **A fair premium is slow to see.** If one value of a dollar prices all stocks, no strategy, of however many stocks and with whatever weights,
-is expected to reach the t-value `z` before `z ^ 2 / best` months. If a strategy is expected to stand out sooner, one of the assumptions is
-wrong: no single value of a dollar prices what it trades, costs are missing, the value of a dollar swings more than `best` allows, or the months
+/-- **A fair premium is slow to see.** If one value of a dollar prices all stocks, no strategy, of however many stocks and with whatever weights fixed
+beforehand, is expected to reach the t-value `z` before `z ^ 2 / best` months. If a strategy is expected to stand out sooner, one of the assumptions
+is wrong: no single value of a dollar prices what it trades, costs are missing, the value of a dollar swings more than `best` allows, or the months
 are related. The theorem speaks of what is expected: luck, or a search among many strategies, can show a large t-value at any time. -/
 theorem fair_premium_is_slow_to_see [IsProbabilityMeasure P] (plan : FairMonths P Stock Factor best n) {z : ℝ} (positive : 0 < z)
     (clear : z ≤ plan.standsOut) : z ^ 2 ≤ n * best := by
