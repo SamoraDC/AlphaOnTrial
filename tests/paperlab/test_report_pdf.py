@@ -60,10 +60,11 @@ def test_a_statement_ends_where_its_proof_begins():
 
 def test_the_groups_together_are_all_studies():
     rows = [re.findall(r"<td>(.*?)</td>", row) for row in re.findall(r"<tr>(<td>.*?)</tr>", build.groups())]
-    total = [sum(int(re.match(r"\d+", row[k])[0]) for row in rows if row[k] != "–") for k in range(1, 8)]
+    total = [sum(int(re.match(r"\d+", row[k])[0]) for row in rows if row[k] != "–") for k in range(1, 9)]
     known = build.counts()
     assert total[0] == len(build.STUDIES) and total[1] == int(known["repeated:reproduced"]) and total[2] == int(known["later_clear"])
-    assert total[4:] == [int(known[f"costs:{word}"]) for word in ("yes", "no", "not shown")]
+    assert total[2] + total[3] + total[4] == total[0]
+    assert total[5:] == [int(known[f"costs:{word}"]) for word in ("yes", "no", "not shown")]
 
 
 def test_the_colon_before_a_claim_stays_with_the_word_before_it():
