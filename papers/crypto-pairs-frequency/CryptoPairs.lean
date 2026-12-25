@@ -31,8 +31,8 @@ opening, in units of these standard deviations. -/
 def Meet (a b m k s ahead behind : ℝ) : Prop := (ahead - m) / a - (behind - k) / b = -s
 
 /-- **A pair that has come together.** The profit before costs is the gap, turned into returns with the standard deviation of the coin that ran ahead,
-less the lead that the old trends gave to that coin, plus a bet on the direction of the market. This bet disappears in every market only if both coins
-are equally volatile. -/
+less the lead that the old trends gave to that coin, plus a bet on the direction of the coin that fell behind. This bet disappears, whatever that
+coin does, only if both coins are equally volatile. -/
 theorem profit_when_they_meet {a b m k s ahead behind : ℝ} (ha : 0 < a) (hb : 0 < b) (meet : Meet a b m k s ahead behind) :
     profit behind ahead = a * s - (m - k) + (1 - a / b) * (behind - k) := by
   have : ahead = m + a * ((behind - k) / b - s) := by
@@ -43,7 +43,7 @@ theorem profit_when_they_meet {a b m k s ahead behind : ℝ} (ha : 0 < a) (hb : 
   field_simp
   ring
 
-/-- **When is it neutral?** The gain before costs is sure, whatever the market does, exactly when the two coins are equally volatile and the gap,
+/-- **When is it neutral?** The gain before costs is sure, whatever the prices do, exactly when the two coins are equally volatile and the gap,
 turned into returns, is wider than the difference of the old trends. Otherwise a pair can come together and earn nothing or lose, even before costs.
 Two real coins hardly ever have the same standard deviation, so the sure gain is an exception and the bet is the normal case. -/
 theorem sure_iff_equally_restless {a b m k s : ℝ} (ha : 0 < a) (hb : 0 < b) :
