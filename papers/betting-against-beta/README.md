@@ -100,7 +100,7 @@ June 1998 to February 2000 the factor lost 55% while the market gained 37%.
 want more than the return of the market but cannot borrow, so they buy high-beta stocks and bid up their prices. Mutual funds average a beta of 1.08
 and individuals 1.25; buyout funds (0.83) and Berkshire Hathaway (0.91), who can borrow, buy calm stocks (Table 11).
 
-**In the data** the payer need not lose money: he takes more risk for almost no more pay. Dollar for dollar, wild stocks earned only 0.10% per month
+**In the data** the payer need not lose money, but takes more risk for almost no more pay. Dollar for dollar, wild stocks earned only 0.10% per month
 more than calm ones in the sample, although they swing far more. At equal risk with the market, calm stocks beat it by 0.25% per month (t = 2.6) and
 wild stocks fell short of it by 0.09% (t = 1.1). After the sample these numbers are 0.23% (t = 1.2) and 0.25% (t = 2.1): the same direction, but
 neither is clearly above zero, and our rough hedge may let in some of the rising market. The [TED spread](https://fred.stlouisfed.org/series/TEDRATE),
@@ -128,18 +128,18 @@ to be chance (p = 0.24). Luck in the old sample, traders who learned of the bet,
 
 ## What Lean proves
 
-[`BettingAgainstBeta.lean`](BettingAgainstBeta.lean) derives Propositions 1 and 2 from what investors choose, for one period and any number of
-investors and securities. Everyone holds the portfolio with the best expected gain, less a penalty for risk, that his limit on borrowing allows;
-together they hold all shares. If the low beta is above zero and below the high one, the bet never loses on average, and it pays exactly when the
-limit keeps somebody from a portfolio that he would prefer. The third theorem says who pays. In dollars, the alphas (returns that market risk does not
-explain) of all investors add up to zero; if betas differ, they are negative for those whose limit binds more than average and positive for those
-whose limit binds less. An example satisfies all assumptions. It does not prove that real investors behave like this: a taste for lottery tickets
-could do the same.
+[`BettingAgainstBeta.lean`](BettingAgainstBeta.lean) derives Propositions 1 and 2 from investors' choices, for one period. Everyone holds the
+portfolio with the best expected gain, less a penalty for risk, that the own borrowing limit allows; together they hold all shares. Returns then rise
+with beta, but more slowly than in the CAPM exactly when a limit keeps somebody from a better portfolio. If the low beta is above zero and below the
+high one, the bet never loses on average before costs, and pays exactly when such a limit binds. Alphas (returns beyond market risk) add up to zero
+in dollars; if betas differ, they are negative for those limited more than average, positive for those limited less. Assumed are shared, correct
+beliefs and one interest rate, which real markets break; a taste for lottery tickets could do the same.
 
-**Why a profit is not shown.** [`BettingAgainstBetaOutcome.lean`](BettingAgainstBetaOutcome.lean): borrowing multiplies gain and cost alike, so the bet pays
-exactly when the cost per dollar traded is below the gain per dollar. The gain of 0.50% per month lies between the average cost of 1968 to
-2017 (0.63%) and that of 2008 to 2017 (0.29%). Even at the lower cost, a rest of this size and variation is expected to stand out from
-luck only after more than 490 months, 40 years.
+**Why a profit is not shown.** [`BettingAgainstBetaOutcome.lean`](BettingAgainstBetaOutcome.lean) adds costs for a small trader. Dollar for dollar,
+calm stocks should earn less than wild ones, so the bet must buy more than it sells. Its gain grows with the *difference* between dollars bought and
+sold, its cost with their *sum*. With the paper's 1.40 and 0.70 dollars, limits must be worth more than the interest gap plus three times the cost per
+dollar. The later gain breaks even at 0.22% a month per dollar; 2008 to 2017 cost 0.12% (0.26%/2.10), 1968 to 2017 0.29%. At the lower cost the rest
+should stand out only after 40 years.
 
 ## Deviations and limits
 
