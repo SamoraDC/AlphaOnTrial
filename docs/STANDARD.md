@@ -141,7 +141,7 @@ Sections, in this order. Aim at 1,500 to 2,200 words without the tables, in line
 answer. Write for a reader who trades but has not read the paper.
 
 1. **Title** as a question or a claim. Citation with DOI, link to a legal open copy, link to the authors' code or a note that none was found.
-2. **Resumo**: four or five sentences in Portuguese, decimal commas, no jargon.
+2. **Summary**: four or five sentences without jargon: what the paper found, what we found, what is left, whether it can be traded, who pays.
 3. The generated results: leave the two `results` marks in place, the program fills them.
 4. **The claim**: what the authors found and why it mattered.
 5. **Reproduction**: what was matched, what was not, and why.
@@ -165,7 +165,7 @@ Rules for the text:
   numbers up to 12; it does not compare signs. Read each line: it finds numbers without a source, and sentences that quote the right
   number for the wrong thing.
 - Link every source by DOI or stable address, and open it before citing it. Never cite from memory.
-- Short sentences, plain words, no praise. Explain a technical term the first time. A trader, maker or author is *they*, never *he* or *she*.
+- Everything is in English, level B2 to C1. Short sentences, plain words, no praise. Explain a technical term the first time. A trader, maker or author is *they*, never *he* or *she*.
 - The purpose is to learn, not to win against the authors. An effect that lasted is as interesting as one that did not.
 
 ## The proof
