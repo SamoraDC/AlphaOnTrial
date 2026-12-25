@@ -3,16 +3,16 @@ module
 public import PredictableHorizon
 
 /-!
-# Lucchese, Pakkanen and Veraart (2024) after the opening: it is seen, but it is too small
+# Lucchese, Pakkanen and Veraart (2024) after the opening: the book sees the next move, but too little of it
 
 The book still foresees a part of the next move. An order at the market pays the book and two fees for it. How large would that part have to be?
 
 * `share_needed` holds for every rule and every shape of the forecast: whoever trades the same amount in a share `q` of all moments can only gain if the part that is
   foreseen, times the average squared move, is larger than `q` times the squared cost.
 * `better_forecast_pays_iff` asks the same for one rule whose gain is known: a forecast of the same shape pays exactly when its share is larger than
-  the share of now times the square of cost over gain.
+  the present share times the square of the ratio of cost to gain.
 
-With the measured numbers the first asks for moves that are hardly ever seen in ten seconds, and the second for more than all of the move.
+With the measured numbers the first theorem asks for moves that are hardly ever seen in ten seconds, and the second for more than the whole move.
 -/
 
 @[expose] public section
@@ -59,7 +59,7 @@ theorem share_needed (M : Price book P) {cost q : ℝ} (costly : 0 < cost) {posi
 noncomputable def tripGain (strength vol share : ℝ) : ℝ := strength * vol * √share
 
 /-- **How much better must it be?** If the share `now` brings the gain `gain`, another share pays for the round trip exactly when it is larger than
-`now` times the square of cost over gain. Twenty times the gain needs four hundred times the share. -/
+`now` times the square of the ratio of cost to gain. Twenty times the gain needs four hundred times the share. -/
 theorem better_forecast_pays_iff {strength vol now gain cost share : ℝ} (seen : 0 < now) (earns : 0 < gain) (costly : 0 < cost)
     (measured : tripGain strength vol now = gain) : cost < tripGain strength vol share ↔ now * (cost / gain) ^ 2 < share := by
   have root : 0 < √now := Real.sqrt_pos.2 seen
