@@ -36,7 +36,7 @@ He, Manela, Ross and von Wachter (2022), [Fundamentals of Perpetual Futures](htt
 
 ![Sharpe ratio of the rule for Bitcoin, maker fees of a small client over time](results/effect.svg)
 
-Data: 52,366 public files, addresses and hashes in `results/results.json`. The design was public in commit `80a9469` before the later data were opened on 2026-12-25.
+Data: 52,366 public files, addresses and hashes in `results/results.json`. What is made from the data of [Binance Vision](https://data.binance.vision/) keeps its licence, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The design was public in commit `80a9469` before the later data were opened on 2026-12-25.
 <!-- /results -->
 
 ## The claim
