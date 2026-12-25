@@ -1,5 +1,9 @@
 Index,Window,Days before,Before a holiday %,Other days %,Ratio,Swing before %,Swing other %,Rises before %,Share of the return %
 Weighted by size,Paper,160,0.364,0.026,14,0.61,0.78,75,34.7
+Weighted by size,Before the sample,293,0.384061,0.0274915,13.9702,0.872784,1.16928,76.7918,34.9906
 Weighted by size,Sample,160,0.365687,0.0256358,14.2647,0.60212,0.776059,75.625,34.5782
+Weighted by size,After the sample,349,0.143983,0.0478048,3.01189,0.833965,1.1183,60.1719,9.94057
 Every company alike,Paper,160,0.528,0.059,8.9,0.66,0.79,85.6,
+Every company alike,Before the sample,293,0.533273,0.0812825,6.56073,1.06501,1.28702,80.8874,17.4365
 Every company alike,Sample,160,0.496374,0.0573764,8.65118,0.597644,0.732201,86.25,22.9036
+Every company alike,After the sample,349,0.393182,0.0682808,5.75831,0.857025,1.08636,74.4986,16.9107
