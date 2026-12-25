@@ -88,7 +88,7 @@ module = "FormulaicAlphas"
 theorems = ["FormulaicAlphas.sharpe_of_mix", "FormulaicAlphas.correlation_sets_the_ceiling", "FormulaicAlphas.the_mix_pays_first"]
 says = [
   "Formulas that are alike and have the correlation ρ with each other have together the Sharpe ratio of one of them times the root of n / (1 + (n − 1) ρ).",
-  "However many formulas are added, the mix never passes the ratio of one divided by the root of the correlation.",
+  "However many formulas are added, a mix of formulas that do not lose never passes the ratio of one divided by the root of the correlation.",
   "Because purchases of one formula are set off against sales of another, the mix pays after costs whenever its formulas pay on average, also when it is scaled up to use the whole capital.",
 ]
 
