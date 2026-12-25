@@ -11,8 +11,8 @@ public import Mathlib.Probability.Independence.Integration
 The paper compares two forecasts of the equity premium of a year. One is the average of all earlier
 years. The other is equation (1), a line in one predictor, fitted by least squares to the same earlier
 years. This file computes the expected gain of the line exactly, for any number of years, and proves
-the diagnosis of the paper (page 1464): if the relation is stable, more years can only help the line, so a
-line that forecast well early and badly late has changed.
+the diagnosis of the paper (page 1464): if the relation is stable, more years never turn an expected
+winner into an expected loser, so a line that is expected to win early and to lose late has changed.
 
 Year `t` has the premium `y t` and the predictor `x t`, which was known before the year began.
 -/
@@ -297,8 +297,8 @@ theorem line_wins_iff {T : ℕ} (moved : 0 < spread T M.predictor) (stable : ∀
     mul_pos_iff_of_pos_left (sq_pos_of_ne_zero signal), sub_pos]
 
 /-- **The paper's diagnosis** (page 1464). Suppose the line is expected to beat the average in year `S` and to lose to
-it in a later year `T`. Then the relation has changed by then: with a stable relation more years only make the line
-better, so a lack of data shows up as bad forecasts early, never as bad forecasts late. -/
+it in a later year `T`. Then the relation has changed by then: with a stable relation more years never turn an
+expected gain into an expected loss, so a lack of data shows up as bad forecasts early, never as bad forecasts late. -/
 theorem late_failure_means_change {S T : ℕ} (later : S ≤ T) (moved : 0 < spread S M.predictor)
     (good_early : 0 < M.expectedGain S) (bad_late : M.expectedGain T < 0) : ∃ t ≤ T, M.change t ≠ 0 := by
   by_contra never
