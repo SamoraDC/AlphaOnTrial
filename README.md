@@ -11,7 +11,7 @@ is not to knock papers down. It is to learn what works, where, for how long, and
 ## Scoreboard
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
-**36 studies.** Reproduction: reproduced 16, partly 6, not reproduced 1, not testable 13. After the sample: holds 5, present 8, still positive 3, decayed 4, inconclusive 6, mostly gone 1, absent 3, reversed 2, nothing to follow 3, too few data 1. Tradable after costs: yes 1, not shown 19, no 13, not a strategy 3.
+**37 studies.** Reproduction: reproduced 16, partly 6, not reproduced 1, not testable 14. After the sample: holds 5, present 9, still positive 3, decayed 4, inconclusive 6, mostly gone 1, absent 3, reversed 2, nothing to follow 3, too few data 1. Tradable after costs: yes 1, not shown 19, no 14, not a strategy 3.
 
 ### Bonds, currencies and commodities
 
@@ -46,6 +46,7 @@ Who pays:
 | [Market making](papers/market-making/README.md) | Avellaneda and Stoikov (2008), QF | % of the risk of symmetric quotes | 48.0 | 51.5 | 56.5 (31.5)\* | 110% | −94.6 → −1,350 (−11.1)\* | holds |
 | [Mechanical arbitrage](papers/mechanical-arbitrage/README.md) | Budish et al. (2015), QJE | basis points | 0.74 | other data | 0.73 (22.0)\* | – | 0.88 → −22.2 (−146.5)\* | present |
 | [Negative drift of limit orders](papers/negative-drift/README.md) | DeLise (2024), arXiv | price steps | 0.45 | other data | 1.42 (14.4)\* | – | −1.95 → −4.07 (−29.4)\* | present |
+| [Side of the next trade](papers/next-trade-sign/README.md) | Toke and Yoshida (2020), QF | percentage points | 3.00 | other data | 1.85 (12.0)\* | – | 0.72 → −21.7 (−12.0)\* | present |
 | [Order flow imbalance](papers/order-flow-imbalance/README.md) | Cont et al. (2014), JFEC | R² in % | 65.0 | other data | 67.7 (68.1)\* | – | n/a | present |
 | [How far the book sees](papers/predictable-horizon/README.md) | Lucchese et al. (2024), IJF | average price changes | 3.89 | other data | 28.5 (7.3)\* | – | 1.03 → −21.8 (−12.3)\* | present |
 | [Term structure of realized spreads](papers/realized-spread-term/README.md) | Conrad and Wahal (2020), JFE | basis points of the dollars traded, all contracts together | 1.46 | other data | −0.63 (−16.1)\* | – | −1.56 → −14.4 (−16.1)\* | reversed |
@@ -61,6 +62,7 @@ Who pays:
 - **Market making**: In the model, traders in a hurry; on Binance, the slow dealer, whose quotes are filled mostly when the price is running through them.
 - **Mechanical arbitrage**: Owners of resting orders in the inverse contract, who lose more when hit on the side of an open gap; and whoever trades the gap with public fees.
 - **Negative drift of limit orders**: The owners of waiting orders, most of all those at the end of the queue; the trader in a hurry gains the move and hands it to the exchange as a fee.
+- **Side of the next trade**: Owners of quotes left standing in front of an order that the model expected: the price runs further against them than after an unexpected one; the exchange keeps more than the taker gains.
 - **Order flow imbalance**: The owners of resting orders: the price moves further against them within ten seconds than they earned at the fill.
 - **How far the book sees**: The owner of a resting order that the forecast points against: 1.12 basis points more per fill at the front of the queue; further back both sides lose, and the gap of about 0.2 may be chance.
 - **Term structure of realized spreads**: The owners of resting orders: within a second the price moves further against them than they earned at the fill, and what traders in a hurry gain from it goes to the exchange as fees.
