@@ -95,7 +95,7 @@ note = "A good week for Bitcoin was still followed by a slightly better one afte
 who_pays = "Probably large, early holders who sell into a rise to take their gain and miss the next week's extra gain; this is a hypothesis."
 kind = "momentum"
 horizon = "a week"
-why = "The rise after a good week is smaller than before and hangs on few very good weeks; fees and spread make it uncertain."
+why = "The rise after a good week is smaller than before and depends on a few very good weeks; after fees and spread it is uncertain."
 
 [proof]
 module = "BitcoinMomentum"
@@ -119,8 +119,8 @@ theorems = [
   "BitcoinMomentumOutcome.pays_on_average_not_surely",
 ]
 says = [
-  "If the slope is positive, the timing of the rule earns more than its costs exactly when the weekly swing exceeds the fee times the churn, divided by the slope; churn is the average size of the change from one weekly return to the next, in units of the swing.",
+  "If the slope is positive, the timing of the rule earns more than its costs exactly when the weekly swing (the standard deviation of a week's return) exceeds the fee times the churn, divided by the slope. Churn is the average size of the change from one weekly return to the next, in units of the swing.",
   "If all returns shrink by the same factor and nothing else changes, the slope stays, the gain of the rule shrinks with the square of the factor and its trades only with the factor, so with the same fee there is a swing below which it no longer pays.",
-  "By the measured averages the rule can bear a quarter of the old fee; the later swings alone would have left half of it, the later slope alone 61%, the later churn alone 83%.",
-  "By the measured averages the rule pays its fee since 2018 and needs only 39% of the swing that there was; but if its profit and noise stay as they are, a t-value of 2 takes more than 976 weeks, and we have 447.",
+  "By the measured averages the rule can now bear only a quarter of the fee that it could bear before; the later swings alone would have left half of it, the later slope alone 61%, the later churn alone 83%.",
+  "By the measured averages the rule pays its fee since 2018 and would need only 39% of the actual swing; but if its profit and noise stay as they are, a t-value of 2 takes more than 976 weeks, and we have 447.",
 ]
