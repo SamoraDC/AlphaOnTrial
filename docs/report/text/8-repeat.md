@@ -18,14 +18,17 @@ files. Address, date and hash are on record, for each file or, for the monthly f
 | Order books every 0.1 second and every trade | public archive of Bybit, from January 2023 | order books |
 | Costs of trading | spreads measured by other researchers; the dated fee pages of the exchanges | everything after costs |
 
+The words of this report may be used under CC BY 4.0, the code and the proofs under the Apache License 2.0. Numbers, tables and charts made from data of others keep the terms of the provider: those from Binance Vision are
+under CC BY-NC-SA 4.0, and those from Coin Metrics under CC BY-NC 4.0. The page on [data sources](../../../docs/DATA.md) lists the terms of all providers.
+
 ## Limits that all studies share
 
 - **What was known.** The papers are famous. Fixing the design in public limits tuning, but it does not erase what everybody knows.
 - **Short later samples.** With 37 later years and an effect like momentum, the rules find the exact verdict in about half of the cases if nothing changed or if nothing is left, and in fewer than one in ten if half is left. Many answers are
   *cannot be told*.
 - **Shared days.** Nearly all order book studies use the same days, contracts and fees. What is special about them is in all of these studies.
-- **Articles that could not be read.** Four have no free copy: [industries](../../papers/industry-momentum/README.md), [turn of the month](../../papers/turn-of-the-month/README.md), [holidays](../../papers/preholiday-returns/README.md) and
-  [choosing the moment](../../papers/execution-timing/README.md). Their numbers come from abstracts, slides, summaries or papers that quote them. For several others we read the working paper and not the journal version; each chapter says which.
+- **Articles that could not be read.** Four have no free copy: [industries](../../../papers/industry-momentum/README.md), [turn of the month](../../../papers/turn-of-the-month/README.md), [holidays](../../../papers/preholiday-returns/README.md) and
+  [choosing the moment](../../../papers/execution-timing/README.md). Their numbers come from abstracts, slides, summaries or papers that quote them. For several others we read the working paper and not the journal version; each chapter says which.
 - **Borrowing shares.** What it costs to borrow shares is not in public data, so it is not subtracted.
 - **Another market.** Where the data of a paper are not public, the idea was tested on crypto markets. A failure there does not disprove the paper on its own market.
 - **No queue.** Public order books do not show who stands where. What a resting order earns lies between the first and the last place.
