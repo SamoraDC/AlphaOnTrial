@@ -1,10 +1,26 @@
 # AlphaOnTrial
 
 **What is left of published trading strategies?** Each study repeats a famous result of quantitative finance from public data, tests it once on later
-data, takes off the costs of trading, asks who pays for the gain, and proves the argument in the proof assistant Lean 4.
+data, subtracts the costs of trading, asks who pays for the gain, and proves the argument in the proof assistant Lean 4.
 
-The aim is not to knock papers down. It is to learn what works, where, for how long, and why. Like a clinical trial, every test has a design that is
+The aim is not to attack the papers. It is to learn what works, where, for how long, and why. Like a clinical trial, every test has a design that is
 public before the data are opened, and every outcome is published.
+
+![The verdicts of all studies in three bars: does the result repeat, is it there in later data, what is left after costs](docs/report/three_questions.svg)
+
+**Most of the results can be repeated, most of the gains have shrunk since, and almost none of them survives the costs of trading.** The one that does is
+not a source of income: it helps a client who has to trade anyway to choose the moment. A last test on days kept apart for it confirmed this result.
+The next chart shows why the fast strategies fail: the gain of each signal is real (blue), but trading on it costs many times more (orange).
+
+![Gain of each order book signal per round trip next to the cost of the same round trip](docs/report/signal_and_cost.svg)
+
+| You want | Read |
+| --- | --- |
+| everything in one document | **[the report (PDF)](docs/report/AlphaOnTrial.pdf)**: two pages of summary, the method, the lessons, what is proved, and one chapter for each study |
+| what works, what does not, and why | [the library of strategies](library/README.md) |
+| one paper | its line in the scoreboard below |
+| the mathematics | [what is proved in Lean](library/PROOFS.md) |
+| to check it yourself | [one command](#running-it) that downloads the public data and repeats every number |
 
 ## Scoreboard
 
@@ -53,19 +69,21 @@ Who pays:
 
 Who pays:
 
-- **Slow Bitcoin markets**: Owners of resting orders lose a little on average, whether or not a forecast warned of the order; the trader on the forecast pays the book and two fees, and the exchange earns.
-- **Choosing the moment to trade**: The owners of the last resting orders on a thin queue: most or all of the half-spread, which they keep when a client trades by the clock, is gone ten seconds later.
-- **What a backtest without delay invents**: The slow follower, who is filled mostly when the price does not move the right way, and pays the book and two fees. Where a fast trader wins, the owner of the old quote pays.
+- **Slow Bitcoin markets**: Owners of resting orders lose a little on average, whether or not a forecast warned of the order that hit them; whoever trades on the forecast pays for the book and two fees, and the exchange earns.
+- **Choosing the moment to trade**: The owners of the last resting orders in a thin queue. When a client trades by the clock, they keep the half-spread; when the rule chooses the moment, most or all of it is gone ten seconds later.
+- **What a backtest without delay invents**: The slow follower, who is filled mostly when the price does not move the right way, and pays for the way through the book and two fees. Where a fast trader wins, the owner of the old quote pays.
 - **Imbalance, taking or making**: By our estimate of the queues, owners of resting orders behind the first place: after a fill the price is 0.87 basis points against them; the taker who gains it pays more than that to the exchange.
 - **Market making with queue imbalance**: Owners of resting orders, above all those who wait while their own queue is the short one; a newcomer who follows the rule is one of them.
-- **Cross-impact**: Whoever trades on the forecast pays the owners of the quotes and the exchange; nobody is seen to lose by noticing the flow of other assets late.
-- **Market making**: In the model, traders in a hurry; on Binance, the slow dealer, whose quotes are filled mostly when the price is running through them.
-- **Mechanical arbitrage**: Owners of resting orders in the inverse contract, who lose more when hit on the side of an open gap; and whoever trades the gap with public fees.
-- **Negative drift of limit orders**: The owners of waiting orders, most of all those at the end of the queue; the trader in a hurry gains the move and hands it to the exchange as a fee.
-- **Side of the next trade**: Owners of quotes left standing in front of an order that the model expected: the price runs further against them than after an unexpected one; the exchange keeps more than the taker gains.
+- **Cross-impact**: Whoever trades on the forecast pays the owners of the quotes and the exchange; we see nobody who loses because they notice the flow of other assets late.
+- **Market making**: In the model, traders in a hurry; on Binance, the slow dealer, whose quotes are mostly filled when the price is running through them.
+- **Mechanical arbitrage**: The owners of waiting orders in one of the two contracts, who lose more when their order is taken on the side of an open gap; and whoever trades the gap at public fees.
+- **Negative drift of limit orders**: The owners of waiting orders, most of all those at the end of the queue; the trader in a hurry gains from the move and hands the gain to the exchange as a fee.
+- **Side of the next trade**: Owners of quotes left standing in front of an order that the model expected: the price moves further against them than after an unexpected order. The taker does not keep this money, because the exchange charges more than the taker gains.
 - **Order flow imbalance**: The owners of resting orders: the price moves further against them within ten seconds than they earned at the fill.
-- **How far the book sees**: The owner of a resting order that the forecast points against: 1.12 basis points more per fill at the front of the queue; further back both sides lose, and the gap of about 0.2 may be chance.
+- **How far the book sees**: The owner of a resting order that the forecast points against: at the front of the queue they lose 1.12 basis points more per fill than if it favoured them. Further back the orders on both sides lose, and the gap of about 0.2 may be chance.
+- **Fading impact of trades**: Owners of waiting orders: 100 trades later the price has gone further against them than half of the spread, most of all after orders that could be foreseen.
 - **Term structure of realized spreads**: The owners of resting orders: within a second the price moves further against them than they earned at the fill, and what traders in a hurry gain from it goes to the exchange as fees.
+- **Spread, impact and volatility**: The owners of orders at the best price, who lose 1.76 basis points a fill before fees; they may be people who have to trade anyway, and for them a market order costs more.
 
 ### Market timing and calendar
 
@@ -80,12 +98,12 @@ Who pays:
 
 Who pays:
 
-- **Forecasting the stock market**: Investors who leave stocks because a model calls them expensive: they miss the reward for risk, which goes to those who hold on. After counting their lower risk, the loss is not clear.
-- **Moving-average timing**: No loser is seen, because no gain is shown. The follower goes without what the wild months earn; whoever keeps the shares receives it.
+- **Forecasting the stock market**: Investors who leave stocks because a model calls them expensive: they miss the reward for risk, which goes to those who keep their stocks. After counting their lower risk, the loss is not clear.
+- **Moving-average timing**: No loser is seen, because no gain is shown. Those who follow the rule miss what the wild months earn; those who keep their stocks receive it.
 - **Pre-FOMC drift**: Whoever sold stocks before the announcement and bought them back later, perhaps for fear of the news; neither the authors nor our data can name them.
-- **Pre-holiday returns**: Whoever sells one close too early; perhaps people who do not want to hold shares while the exchange is closed, which is a hypothesis.
-- **Trend following**: In the paper, firms that use futures to be rid of a risk; in the 12 contracts we could test this was never clear, and since 2010 nobody is seen to pay.
-- **Turn of the month**: Probably funds that must sell before the month ends to have cash for pensions and dividends, and so their clients; this is evidence from another study, and disputed.
+- **Pre-holiday returns**: People who sell one day too early, perhaps because they do not want to hold stocks while the exchange is closed; this is a hypothesis.
+- **Trend following**: In the paper, firms that use futures to get rid of a risk; in the 12 contracts that we could test this was never clear, and since 2010 we do not see anybody pay.
+- **Turn of the month**: Probably funds that must sell before the month ends to have cash for pensions and dividends, and through them their clients. This is evidence from another study, and disputed.
 
 ### Portfolio choice
 
@@ -110,12 +128,12 @@ Who pays:
 
 Who pays:
 
-- **Pairs of coins**: Hypothesis: traders of small coins in a hurry, who paid whoever took the other side; candles do not show who they were.
-- **The 101 formulas**: Nobody was seen to pay the formulas; whoever follows them pays the exchange and those who quote the prices.
-- **Buying an hour's crash**: Whoever buys the crash at once gets no rebound and pays the fees and the spread; a loss to the sellers as well is not shown.
-- **Residuals of common factors**: Nobody was seen to pay the rule; whoever follows it pays the exchange, those who quote the prices and, through funding, the traders on the other side.
+- **Pairs of coins**: Hypothesis: people who traded small coins in a hurry paid whoever took the other side; the data do not show who they were.
+- **The 101 formulas**: We saw nobody who pays the followers of the formulas; they themselves pay the exchange and those who quote the prices.
+- **Buying an hour's crash**: Whoever buys right after the crash gets no rebound and pays the fees and the spread; it is not shown that they also lose to the sellers.
+- **Residuals of common factors**: We saw nobody who pays the followers of the rule; they themselves pay the exchange, those who quote the prices and, through funding, the traders on the other side.
 - **Perpetual against spot**: Buyers of perpetuals who paid dearly for borrowed money in the boom of 2020 and 2021; today they seldom pay more than the trade costs.
-- **151 Trading Strategies**: Probably those who sell short what has just risen, which is not proved; whoever trades the whole capital every day is the one who pays the costs.
+- **151 Trading Strategies**: Those who sell short what has just risen probably pay the followers of momentum, which is not proved; whoever trades the whole capital every day pays the costs.
 
 ### Stock selection
 
@@ -135,8 +153,8 @@ Who pays:
 - **Industry momentum**: Hypothesis: investors who are slow to take in news about an industry, and others who arrive late when it is already popular; our numbers show no loser clearly.
 - **Long-term reversal**: Most likely people who sell losers just before the new year, many of them to save tax, and miss the January that follows.
 - **Momentum**: Holders of past losers and people who sell winners early, most likely because they do not want to admit a loss; followers of the rule pay in crashes such as 2009.
-- **Short-term reversal**: Hurried sellers of falling stocks, whose loss no longer shows, and those who own or buy stocks that just rose, whose loss still does.
-- **Triple momentum**: Perhaps private investors in smaller companies who sell on good news and buy on bad; a hypothesis from another study of brokerage accounts, our data do not show it.
+- **Short-term reversal**: Hurried sellers of falling stocks, whose loss no longer shows, and those who own or buy stocks that have just risen, whose loss still shows.
+- **Triple momentum**: Perhaps private investors in smaller companies who sell on good news and buy on bad news. This is a hypothesis taken from a study of brokerage accounts; our data do not show it.
 - **Value and size**: In the sample, most likely buyers of popular growth stocks, among them fund managers; from 2007 to 2020 those who bet on cheap companies.
 
 ### The effect of publication
@@ -161,25 +179,25 @@ Who pays:
 
 \* the 95% interval excludes “no effect”.
 
-a → b: the version of the strategy that can be traded is another one than in the row; its result before and after costs.
+a → b: the version of the strategy that can be traded is not the one in the rest of the row; a is its result before costs, b its result after them.
 <!-- /results -->
 
 **[The library of strategies](library/README.md)** says [what the studies teach so far](library/README.md#what-the-studies-teach-so-far) and puts
-every finished study on a shelf: what works after costs, what is only there before them, what lost money, what cannot be told yet, and why. The [catalogue](catalogue/README.md) lists the papers that public data can test, and [`docs/DATA.md`](docs/DATA.md) says which free
+every finished study on a shelf: what works after costs, what is there only before costs, what lost money and what cannot be decided yet, each with
+the reason. The [catalogue](catalogue/README.md) lists the papers that public data can test, and [`docs/DATA.md`](docs/DATA.md) says which free
 sources can be trusted for what.
 
 ## How a study works
 
-1. **Design first.** `study.toml` fixes the claim, the published number and its place in the paper, the sample, the data,
-   the costs and every effect to be measured. The code can only see the paper's own sample.
-2. **Reproduction.** Our number in the paper's sample against the published one.
-3. **The design becomes public.** Only when it is in a commit on the remote branch does `paperlab finalize` open the later
-   years. The commit and the hash of the design are recorded in `results/openings.json`. Any later change of the design or
-   of the study's own code closes it again until the new version is public too, and adds another record. A correction of the shared
-   statistics does not close a study, but every result must be computed again. Only the first opening is blind, and every report
-   says how many there were.
-4. **Later data.** The same estimate after the sample, split at the publication date, with trading costs where the paper
-   proposes a strategy.
+1. **Design first.** `study.toml` fixes the claim, the published number and its place in the paper, the sample, the data, the costs and every effect
+   to be measured. At this stage the code can see only the paper's own sample.
+2. **Reproduction.** We compare our number in the paper's sample with the published one.
+3. **The design becomes public.** Only when it is in a commit on the remote branch does `paperlab finalize` open the later years. The commit and the
+   hash of the design are recorded in `results/openings.json`. Any later change to the design or to the study's own code seals the later years again
+   until the new version is public too, and adds another record. A correction of the shared statistics does not seal a study again, but then every
+   result must be computed again. Only the first opening is blind, and every report says how many openings there were.
+4. **Later data.** We make the same estimate for the time after the sample, split it at the publication date, and subtract trading costs where the
+   paper proposes a strategy.
 5. **Verdict by rule.** The same code judges every study. Nobody writes a verdict by hand.
 6. **Who pays.** The authors' explanation of who is on the other side and why, what the data say about it, and what
    changed in the market since. Evidence and hypothesis are marked as such.
@@ -193,7 +211,7 @@ are one-sided tests at 5%. What cannot be shown is called open, not dead.
 
 | Question | Answers |
 | --- | --- |
-| Reproduction | **reproduced**: 75% to 133% of the published size, and above zero unless the paper's own number was not. **partly**: above zero, but only one of the two. **not reproduced**. **not testable**: the paper's data are not public. |
+| Reproduction | **reproduced**: 75% to 133% of the published size, and above zero unless the paper's own number was not. **partly**: our number is positive, but only one of these two conditions holds. **not reproduced**. **not testable**: the paper's data are not public. |
 | After the sample | **holds**: above zero, and more than half of the effect in the sample. **decayed**: above zero, but smaller than in the sample. **still positive**: above zero, but neither of these can be shown. **mostly gone**: not above zero, and less than half. **inconclusive**: not above zero, but half or more may still be there. **reversed**: below zero. **nothing to follow**: our own number in the sample was not above zero. |
 | In another market | For papers whose data are not public. **present**: above zero. **absent**: not above zero, and less than half of the published size; a smaller effect may still be there. **inconclusive**: neither can be shown. **reversed**: below zero. A smaller size alone is not called decay, because it may come from the market and not from time. |
 | Tradable after costs | **yes**: the version that can be traded earned something after costs, after the sample. **no**: it lost. **not shown**: neither is clear. **not a strategy**: the paper proposes none. **not tested**: the costs are not known for most of the later years. |
@@ -202,23 +220,24 @@ Fewer than 24 later observations give **too few data**.
 
 How to read them:
 
-- **Many answers are open because the data are short.** Take an effect with the size and the volatility of momentum and 37 later years.
-  The rules find the exact word in about half of the cases when nothing changed or when nothing is left, and in less than one case in
-  ten when half is left. Otherwise they say *inconclusive* or *still positive*.
+- **Many answers are open because the data are short.** Take an effect with the size and the volatility of momentum and 37 later years. When nothing
+  changed or when nothing is left, the rules arrive at the exact word in about half of the cases; when half is left, in less than one case in ten.
+  Otherwise they say *inconclusive* or *still positive*.
 - **Some decay is luck, not time.** Papers get published because their sample was good. If the true effect stands two standard errors
   above zero and never changes, the median share left is still only about three quarters.
-- **Standard errors** allow for observations that depend on each other and stay honest in short windows (equal-weighted cosine
-  estimator with Student's t; [Lazarus, Lewis, Stock and Watson 2018](https://doi.org/10.1080/07350015.2018.1506926)). Slopes and ratios
-  that a few weeks decide, such as a crisis, get a larger error and fewer degrees of freedom.
+- **Standard errors** allow for observations that depend on each other and stay reliable in short windows (equal-weighted cosine estimator with
+  Student's t; [Lazarus, Lewis, Stock and Watson 2018](https://doi.org/10.1080/07350015.2018.1506926)). Slopes and ratios that depend mostly on a few
+  weeks, such as those of a crisis, get a larger standard error and fewer degrees of freedom.
 
-*Left* is the later effect as a share of the effect in our own reproduction. Reports with the paper's own sample give its interval,
-the half-life and what the data could have shown; for a mean return with 180 observations or more also the most likely break.
+*Left* is the later effect as a share of the effect in our own reproduction. Reports that use the paper's own sample also give the interval of this
+share, the half-life of the effect and what the data could have shown. For a mean return with 180 observations or more they also give the most likely
+break, that is, the date of a sudden change.
 
 ## Running it
 
-> **To rebuild everything on your own computer:** `python rebuild.py` downloads the public data, makes the order book tables again, runs all
-> studies and compares every table and every number with those published here. It can be stopped and continued. It needs Python 3.12,
-> [Rust](https://rustup.rs) and disk space; `python rebuild.py --help` explains the options, among them keeping the original files.
+> **To rebuild everything on your own computer:** `python rebuild.py` downloads the public data, builds the order book tables again, runs all studies
+> and compares every table and every number with those published here. You can stop it and continue later. It needs Python 3.12,
+> [Rust](https://rustup.rs) and disk space; `python rebuild.py --help` explains the options, for example how to keep the original files.
 
 ```bash
 python rebuild.py                            # everything: data, results, comparison with what is published
@@ -242,9 +261,9 @@ Data and articles are not in the repository: they belong to their publishers. Th
 - Not investment advice, and not a trading system.
 - Not blind: these papers are famous, and what happened to many of them later was already known when the designs were
   written. Fixing the design in public first limits tuning; it does not erase that knowledge.
-- Not peer review: studies, reviews and proofs were written by AI agents under the direction of the owner of the
-  repository. Lean checks the proofs, and other agents re-checked the statistics and found errors, which are corrected and told in the reports. No
-  person but the reader has checked the interpretation.
+- Not peer review: studies, reviews and proofs were written by AI agents under the direction of the owner of the repository. Lean checks the proofs,
+  and other agents checked the statistics again and found errors, which were corrected and are described in the reports. No human has checked the
+  interpretation; that is left to the reader.
 
-The trading project that used to live here is in the history of the repository, up to commit
+The trading project that used to be here is in the history of the repository, up to commit
 [`42706b2`](https://github.com/SamoraDC/AlphaOnTrial/tree/42706b2/legacy).
