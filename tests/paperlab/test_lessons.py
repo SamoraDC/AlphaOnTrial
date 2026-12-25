@@ -1,10 +1,11 @@
-"""The lessons on the page of the library are written by hand: every number in them must stand in one of the reports they link to."""
+"""The lessons on the page of the library are written by hand: every number in them must stand in one of the reports they link to, and
+every theorem they name must be one that Lean has checked."""
 
 import re
 
 import pytest
 
-from paperlab.report import PAPERS
+from paperlab.report import PAPERS, studies
 
 PAGE = PAPERS.parent / "library" / "README.md"
 
@@ -29,6 +30,16 @@ def test_there_are_lessons():
 def test_every_number_of_a_lesson_stands_in_a_linked_report(lesson):
     links = re.findall(r"\.\./papers/([a-z0-9-]+)/README\.md", lesson)
     assert not missing(lesson, " ".join((PAPERS / slug / "README.md").read_text(encoding="utf-8") for slug in links))
+
+
+def test_every_theorem_of_a_lesson_is_a_checked_one():
+    named = re.findall(r"\[`(\w+)`\]\(\.\./([^)]+\.lean)\)", " ".join(lessons()))
+    assert len(named) >= 10
+    proofs = [(study.slug, own) for study in studies() for own in (study.design.get("proof", {}), study.design.get("proof", {}).get("outcome", {})) if own]
+    checked = {(name.rsplit(".", 1)[-1], f"papers/{slug}/{own['module']}.lean") for slug, own in proofs for name in own["theorems"]}
+    shared = (PAPERS.parent / "lean" / "Common.lean").read_text(encoding="utf-8")
+    for name, file in named:
+        assert (name, file) in checked or file == "lean/Common.lean" and re.search(rf"^theorem {name}\b", shared, re.M), name
 
 
 def test_a_wrong_number_is_found():
