@@ -99,8 +99,8 @@ theorems = ["RealizedSpreadTermOutcome.resting_pays_iff", "RealizedSpreadTermOut
 says = [
   "Resting orders earn money on average exactly when what they earn at the fill plus the rebate exceeds the average move of the price against them, however the two are distributed.",
   "With the averages that we measured the price moved half as much again as the passive side had earned, so only a rebate above 0.63 basis points would turn the loss, more than the exchange pays anyone in its most traded contracts.",
-  "Somebody who must buy pays less by waiting first exactly when the rise that he expects is smaller than the chance of a fill times what a filled order saves him; if he expects none, exactly when the loss per fill and the maker's fee are less than the half-spread and the taker's fee.",
-  "An average buyer who is filled as often as our simulated orders, and loses as much on a fill, should hurry only if he expects a rise of more than 2.1 basis points (3.3 with coarse price steps), over three times the 0.63 that our signal announces on average; without a view he pays 70% to 80% of what a market order costs.",
+  "Somebody who must buy pays less by waiting first exactly when the expected rise is smaller than the chance of a fill times what a filled order saves; if none is expected, exactly when the loss per fill and the maker's fee are less than the half-spread and the taker's fee.",
+  "An average buyer who is filled as often as our simulated orders, and loses as much on a fill, should hurry only when expecting a rise of more than 2.1 basis points (3.3 with coarse price steps), over three times the 0.63 that our signal announces on average; without a view this buyer pays 70% to 80% of what a market order costs.",
 ]
 
 [summary]
