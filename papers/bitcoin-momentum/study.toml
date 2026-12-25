@@ -106,7 +106,7 @@ theorems = [
 ]
 says = [
   "The regression slope is the profit of holding more Bitcoin after better weeks, in units of the variance, whatever is held to begin with.",
-  "If the expected return is a straight line in this week's return, the gap between the weeks after two groups is the slope times the gap between the groups.",
+  "Suppose that the expected return is a straight line in this week's return. Take two groups of weeks that can be recognised when the week ends, for example the best and the worst. The average returns of the weeks that follow them differ by the slope times the difference between the average returns of the two groups.",
   "Timing profits, in shares of all coins, add up to zero; if the expected return rises in a straight line with this week's return, whoever tends to hold less after better weeks loses and whoever tends to hold more gains.",
 ]
 
