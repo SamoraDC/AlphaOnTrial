@@ -29,7 +29,7 @@ Jegadeesh and Titman (1993), [Returns to Buying Winners and Selling Losers](http
 \* the 95% interval excludes “no effect”.
 
 - Left after the sample: **53%** of the effect in the sample (95% interval −5% to 129%). The drop is 0.63 (t = 1.40, p = 0.085).
-- Half-life, if it decayed exponentially from the end of the sample: 17.5 years (95% interval 0 to never).
+- Half-life, if it decayed exponentially from the end of the sample: 17.5 years (95% interval: 0 years or longer, or no fall at all).
 - What these data can show: an unchanged effect would come out above zero with probability 93%; the smallest effect that would be found with a probability of 80% is 1.09. If half of the effect were lost, this would show as a drop with probability 42%, and as *decayed* less often, since the effect must then also stay above zero.
 - Most likely single break: 2002-10, from 1.36 to 0.33, p = 0.44 (searched from 1968-03 to 2023-09).
 
