@@ -24,7 +24,7 @@ Lean checks that the statements follow, a reader has to judge whether they say s
   (`fast_enough_iff`). If it is worth no more than the cost, no speed helps (`speed_does_not_help`).
 
 <!-- proofs: written by `python -m paperlab report`, do not edit -->
-**228 theorems** about 35 papers.
+**234 theorems** about 35 papers.
 
 ## Betting against beta
 
@@ -514,7 +514,14 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 - The rest of the month loses exactly when payments push the price up around its turn by more than value rises on all other days. (`rest_loses_iff`)
 - People who must sell before a date and buy back after it never gain from their timing, and lose whenever their trades move the price. (`payers_lose`)
 
-**What decided the outcome**: the later data are still sealed.
+**What decided the outcome**, [`TurnOfTheMonthOutcome.lean`](../papers/turn-of-the-month/TurnOfTheMonthOutcome.lean), in the words of [the report](../papers/turn-of-the-month/README.md#what-lean-proves):
+
+- For any returns and any choice of days, a rule that holds the market only on some days has a higher Sharpe ratio after costs than holding always exactly when it keeps a larger share of the premium than of the swings. (`rule_wins_iff`)
+- Some money in the market on the other days raises the Sharpe ratio of such a rule exactly when these days earn more than their covariance with the chosen days is worth; if the two are unrelated, as soon as they earn anything. (`other_days_worth_holding_iff`)
+- If trades for payment dates move to other days of the month, the other days gain exactly what the chosen days lose; whatever they gain beyond that is matched by a higher rise of the market's value over the month. (`rest_gains_what_the_window_loses`)
+- The other days get back in full the pressure that leaves the chosen days, whether it moved or only became smaller; it is what the chosen days lost plus what value rose more on them, so in a market that rises faster the loss alone shows too little of the move. (`what_moved`)
+- If value rises by the same amount on every day of the month, the gain of the chosen days minus that of as many average days is exactly the pressure of the payment trades on them. (`excess_is_pressure`)
+- With the measured averages and volatilities taken as true, the rule kept more of the premium than of the swings in the sample and, after costs, no longer does; the other days were not worth holding then and are now; what the four days lost is a little more than a third of what the others gained, and the pressure that left them, if value rises evenly over the month, a little less than half. (`the_other_days_pay_again`)
 
 ## Value and size
 
