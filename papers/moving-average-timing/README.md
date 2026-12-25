@@ -138,7 +138,8 @@ of the market that these numbers can be tied to.
 - **A signal that forecasts only storms** raises the Sharpe ratio exactly when the variance outside is large enough: with 70% of the time invested, more than 2.4 times
   the variance inside, plus a little for the average return.
 - US stocks from 1926 to 2005 passed that bar, with 3.14 times where 2.43 were needed, but only through the 1930s: without 1929 to 1939 it is 1.45 in the whole sample. From late
-  1975 to 2005 neither they (1.51 of 2.34) nor any other class passed: a gain there had to come from lower returns. Since 2006 US stocks passed again (4.20 of 2.33). No theorem shows that storms follow falls.
+  1975 to 2005 neither they (1.51 of 2.34) nor any other class passed: a gain there had to come from lower returns.
+  The bar assumes that stocks earn the same inside and outside; from 1926 to 2005 they did not (0.81% and 0.29% a month), so it is only a guide there, and the second file drops the assumption. Since 2006 US stocks passed again (4.20 of 2.33). No theorem shows that storms follow falls.
 
 **Why no gain is shown.** [`MovingAverageTimingOutcome.lean`](MovingAverageTimingOutcome.lean) drops the assumption that stocks earn the same inside and outside. Leaving raises the Sharpe ratio exactly when the months outside raise the
 square of the average return by a smaller share than the average square of the returns. If they pay nothing or less, leaving always wins, however mild they are. That was so for the averaged prices before 1926; since then they paid something in both
