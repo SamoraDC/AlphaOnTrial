@@ -9,5 +9,5 @@ The studies stand in five groups. Within a group they stand by topic, and within
 
 {{groups}}
 
-The groups differ in what they could test. Most stock studies use the paper’s own data, so they can say how much is left. The studies of order books use another market than their papers, so they can say whether the effect is there, but not whether
-it has faded. A group with few studies says little about its whole field.
+The groups differ in what they could test. All stock studies cover the market and the years of their papers, some with the paper’s own data, so most of them can say how much is left. Most studies of order books use another market than their papers:
+they can say whether the effect is there, but not whether it has faded. A group with few studies says little about its whole field.
