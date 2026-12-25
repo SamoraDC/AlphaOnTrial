@@ -7,9 +7,9 @@ public import TimeSeriesMomentum
 /-!
 # Moskowitz, Ooi and Pedersen (2012) after the sample: what must have been lost
 
-Equation (7) is about a rule that holds more of a market the more it moved. The rule that was traded, and measured here, uses only the
-sign of the past year and divides by volatility. Its gain is split here into what the trends paid and a part that needs no trend. The split
-says when the rule covers its costs, which causes a fall of the gain can have, and what the measured fall means for the trends.
+Equation (7) is about a rule that holds more of a market the more it moved. The rule that was traded, and measured here, uses only the sign of the
+past year and divides by volatility. Its gain is split here into what the trends paid and a part that needs no trend. The split says when the rule
+covers its costs, which causes a fall in the gain can have, and what the measured fall means for the trends.
 -/
 
 @[expose] public section
@@ -21,11 +21,11 @@ namespace TimeSeriesMomentumOutcome
 variable {Ω Ω' Asset : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω'] [Fintype Asset] {P : Measure Ω} {P' : Measure Ω'}
 
 /-- The markets as the rule trades them: `past` is the return of twelve months in units of the market's volatility, `next` the return of the next
-month on a position of the size that the rule takes, 40% divided by the volatility. In market `i` the next month brings `drift i` whatever
-happened before, and `follow i` times the move of the past year: the share of the move that goes on, with the 40% counted in. What remains may depend on the past in any way, if it does not go with
-its direction. `a_share_exists` shows that this excludes no market, whatever is taken for the drift; the natural choice is
-the average month after a year without a move. Expected returns may change over time, but what then goes with the direction of the past year
-counts as trend. -/
+month on a position of the size that the rule takes, 40% divided by the volatility. In market `i` the next month brings `drift i` whatever happened
+before, and `follow i` times the move of the past year: the share of the move that continues, with the 40% counted in. What remains may depend on
+the past in any way, as long as on average it does not move together with the direction of that past. `a_share_exists` shows that this excludes no
+market, whatever is taken for the drift; the natural choice is the average month after a year without a move. Expected returns may change over time,
+but whatever then moves together with the direction of the past year counts as trend. -/
 structure Trends (P : Measure Ω) (Asset : Type*) where
   past : Asset → Ω → ℝ
   next : Asset → Ω → ℝ
@@ -47,7 +47,7 @@ noncomputable def tilt (M : Trends P Asset) (i : Asset) : ℝ := P.real {ω | 0 
 /-- Expected gain of the rule: long after a year that rose, short after one that fell, the same risk in every market. -/
 noncomputable def gain (M : Trends P Asset) : ℝ := ∫ ω, average (fun i => Real.sign (M.past i ω) * M.next i ω) ∂P
 
-/-- What the trends pay: the share of a move that goes on, times the size of the moves. -/
+/-- What the trends pay: the share of a move that continues, times the size of the moves. -/
 noncomputable def trend (M : Trends P Asset) : ℝ := average fun i => M.follow i * M.size i
 
 /-- What needs no trend: the drift in the direction that the rule takes more often. It is below zero if the rule mostly bets against the drift. -/
@@ -103,7 +103,7 @@ theorem unexplained [IsProbabilityMeasure P] {past next : Ω → ℝ} (measurabl
   rw [shape, integral_sub (bet_integrable measurable next_int) both,
     integral_add moves (direction.const_mul _), integral_const_mul, integral_const_mul, mean_sign measurable]
 
-/-- The assumption `rest` excludes nothing: whatever drift one takes, every market that moves at all has a share that fulfils it. -/
+/-- The assumption `rest` excludes nothing: whatever drift one takes, every market that moves at all has a share that satisfies it. -/
 theorem a_share_exists [IsProbabilityMeasure P] {past next : Ω → ℝ} (measurable : Measurable past) (past_int : Integrable past P)
     (next_int : Integrable next P) (moves : 0 < ∫ ω, |past ω| ∂P) (drift : ℝ) :
     ∃ follow, ∫ ω, Real.sign (past ω) * (next ω - (drift + follow * past ω)) ∂P = 0 := by
@@ -128,9 +128,9 @@ theorem traded_rule_pays_iff [IsProbabilityMeasure P] (M : Trends P Asset) (cost
     simp only [one, Finset.sum_add_distrib, add_div]
   exact ⟨split, by rw [split, sub_lt_iff_lt_add]⟩
 
-/-- **What a fall of the gain can come from.** The same markets in two periods. The rule loses because a smaller share of a move goes on, because
-markets move less for their volatility, or because the part that needs no trend is smaller. There is no fourth cause before costs. The loss of
-share is weighed with the old moves and the loss of size with the new share; the other way round is as good. -/
+/-- **What a fall in the gain can come from.** The same markets in two periods. The rule loses because a smaller share of a move continues, because
+markets move less relative to their volatility, or because the part that needs no trend is smaller. There is no fourth cause before costs. The loss
+of share is weighted with the old moves and the loss of size with the new share; the other way round would do as well. -/
 theorem three_causes_of_a_loss [IsProbabilityMeasure P] [IsProbabilityMeasure P'] (sample : Trends P Asset) (later : Trends P' Asset) :
     sample.gain - later.gain = (average fun i => (sample.follow i - later.follow i) * sample.size i)
       + (average fun i => later.follow i * (sample.size i - later.size i)) + (sample.steady - later.steady) := by
@@ -145,7 +145,7 @@ noncomputable def sampleGain : ℝ := 1.42295
 /-- Its gain after the sample. -/
 noncomputable def laterGain : ℝ := 0.437593
 -- measured: gain.after_sample.details.cost
-/-- Its cost after the sample, as the design estimates it. -/
+/-- The cost of the rule after the sample, as the design estimates it. -/
 noncomputable def laterCost : ℝ := 0.246781
 -- measured: gain.after_sample.n
 /-- Months after the sample. -/
@@ -199,8 +199,8 @@ theorem example_market (g : ℝ) : ∃ (P : Measure ℝ) (_ : IsProbabilityMeasu
   rw [(traded_rule_pays_iff M 0).1, none]
   simp [Trends.trend, Trends.size, average, M, moves]
 
-/-- If the gain after costs is what the later months show, and swings as they do, it takes more than 1160 months, over 96 years, until it is
-expected to reach a t-value of two. -/
+/-- If the gain after costs is what the later months show, and varies as they do, it takes more than 1160 months, over 96 years, until a t-value of
+two can be expected. -/
 theorem a_century_to_tell {mean σ m : ℝ} (positive : 0 < mean) (noise : 0 < σ) (time : 0 ≤ m)
     (seen : expectedT mean σ months = netT) (clear : 2 ≤ expectedT mean σ m) : 1160 < m := by
   have := (observations_needed (n := months) positive noise (by norm_num [months]) time (by norm_num : (0 : ℝ) < 2)).1 clear
