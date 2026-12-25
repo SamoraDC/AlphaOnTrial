@@ -213,8 +213,8 @@ theorem equation_three {up down : ℝ} (one_step : ∀ᵐ ω ∂P, M.move ω = 1
   · exact fun h => Or.inr ⟨by linarith, positive⟩
 
 /-- **A test with blind fills is too good.** Fill the same orders with a coin that does not look at the move, as in the models that the paper
-criticises (its techniques 1 and 2). In a fair market that test shows the whole half-spread as profit. The true profit is smaller by `(1 - R)` times
-the average loss, divided by the chance of a fill, whatever the coin of the test. -/
+criticises (its techniques 1 and 2). In a fair market that test shows the whole half-spread, less the fee, as profit. The true profit is smaller by
+`(1 - R)` times the average loss, divided by the chance of a fill, whatever the coin of the test. -/
 theorem blind_test_is_too_good (fair : ∫ ω, M.move ω ∂P = 0) (some_luck : M.rate < 1) (falls : 0 < M.loss) (chance : 0 < M.adverse)
     {blind : Set Ω} (_some_fills : P blind ≠ 0) (independent : ∫ ω in blind, M.move ω ∂P = P.real blind * ∫ ω, M.move ω ∂P) (half fee : ℝ) :
     half + (∫ ω, M.move ω ∂P[|blind]) - fee = half - fee
