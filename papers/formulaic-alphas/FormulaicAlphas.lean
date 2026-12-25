@@ -43,8 +43,8 @@ theorem variance_of_mix (some_formulas : 0 < n) {x : Fin n → Ω → ℝ} {σ �
 /-- What the mix does to a Sharpe ratio (average over standard deviation) when every formula has the ratio `s`. -/
 noncomputable def mixedSharpe (s ρ : ℝ) (n : ℕ) : ℝ := s * √(n / (1 + (n - 1) * ρ))
 
-/-- **The gain of mixing.** Formulas with the average `m`, the standard deviation `σ` and the correlation `ρ` have, together, the Sharpe ratio of one
-of them times the square root of `n / (1 + (n - 1) ρ)`. -/
+/-- **The gain of mixing.** Formulas with the average `m`, the standard deviation `σ` and a correlation `ρ` that is not below zero have, mixed in equal
+parts, the Sharpe ratio of one of them times the square root of `n / (1 + (n - 1) ρ)`. -/
 theorem sharpe_of_mix (some_formulas : 0 < n) {x : Fin n → Ω → ℝ} {m σ ρ : ℝ} (risky : 0 < σ) (not_opposed : 0 ≤ ρ)
     (square : ∀ i, MemLp (x i) 2 P) (gain : ∀ i, ∫ ω, x i ω ∂P = m) (same : ∀ i, Var[x i; P] = σ ^ 2)
     (related : ∀ i j, i ≠ j → cov[x i, x j; P] = ρ * σ ^ 2) :
@@ -62,8 +62,8 @@ theorem sharpe_of_mix (some_formulas : 0 < n) {x : Fin n → Ω → ℝ} {m σ �
   have := Real.sqrt_pos.2 count
   field_simp
 
-/-- **The ceiling.** However many formulas are added, the mix never exceeds the Sharpe ratio of one formula divided by the square root of the
-correlation. -/
+/-- **The ceiling.** However many such formulas are added, if they do not lose and `ρ` is above zero, the mix never exceeds the Sharpe ratio of one
+formula divided by the square root of the correlation. -/
 theorem correlation_sets_the_ceiling {s ρ : ℝ} (good : 0 ≤ s) (positive : 0 < ρ) (at_most_one : ρ ≤ 1) (some_formulas : 0 < n) :
     mixedSharpe s ρ n ≤ s / √ρ := by
   have one : (1 : ℝ) ≤ n := by exact_mod_cast some_formulas
