@@ -1,0 +1,2735 @@
+kind,name,values
+trades,futures/um BTCUSDT 2023-01-19,19d79c44f9c23826
+trades,futures/um ETHUSDT 2023-01-19,fce54e4fbb2813a4
+trades,futures/um XRPUSDT 2023-01-19,21b68866666ba12c
+trades,futures/um DOGEUSDT 2023-01-19,20d4ca5b374e29ce
+trades,futures/um LTCUSDT 2023-01-19,ff0959f95373b57c
+trades,futures/um ETCUSDT 2023-01-19,8a5163bc4e0b4e08
+trades,futures/um ROSEUSDT 2023-01-19,12db4d87360ae69b
+trades,futures/um ENJUSDT 2023-01-19,ab674c5fc3b8ed11
+trades,spot BTCUSDT 2023-01-19,7dce16b9ba6623ff
+trades,futures/um BTCUSDT 2023-02-03,2d707266b354881b
+trades,futures/um ETHUSDT 2023-02-03,e17af62a0e30f12d
+trades,futures/um XRPUSDT 2023-02-03,a4447995f5bc8541
+trades,futures/um DOGEUSDT 2023-02-03,7b251e942629d5f0
+trades,futures/um LTCUSDT 2023-02-03,db97380703297dba
+trades,futures/um ETCUSDT 2023-02-03,12215f03bcc450ca
+trades,futures/um ROSEUSDT 2023-02-03,625da79b1b9a51f6
+trades,futures/um ENJUSDT 2023-02-03,b9d609cd7d456f55
+trades,spot BTCUSDT 2023-02-03,221ed2edb9d6f33c
+trades,futures/um BTCUSDT 2023-02-18,7a400bb3c74353ba
+trades,futures/um ETHUSDT 2023-02-18,1a645c3c0c356fc3
+trades,futures/um XRPUSDT 2023-02-18,cac04f7d6ccf1452
+trades,futures/um DOGEUSDT 2023-02-18,9c8f8beb9a4d9a7a
+trades,futures/um LTCUSDT 2023-02-18,eb536f5a60b0ae8b
+trades,futures/um ETCUSDT 2023-02-18,8a8b767c192a00df
+trades,futures/um ROSEUSDT 2023-02-18,78512a411843a229
+trades,futures/um ENJUSDT 2023-02-18,b01914c480d9afe0
+trades,spot BTCUSDT 2023-02-18,ae928a095e8fc67a
+trades,futures/um BTCUSDT 2023-03-05,8d5331d6c8dd6cec
+trades,futures/um ETHUSDT 2023-03-05,9fb46003184ec542
+trades,futures/um XRPUSDT 2023-03-05,3d4fafaaaa980f64
+trades,futures/um DOGEUSDT 2023-03-05,3e946d7a36e553e1
+trades,futures/um LTCUSDT 2023-03-05,a4900e02eb5ae3cb
+trades,futures/um ETCUSDT 2023-03-05,e1dd8f0ef15631f5
+trades,futures/um ROSEUSDT 2023-03-05,dccd3a7344c9a201
+trades,futures/um ENJUSDT 2023-03-05,1e09c4fe604dfd4d
+trades,spot BTCUSDT 2023-03-05,b9d61d9ff6063ee6
+trades,futures/um BTCUSDT 2023-03-20,3d96c6729c52332c
+trades,futures/um ETHUSDT 2023-03-20,44f8310b07cd84f3
+trades,futures/um XRPUSDT 2023-03-20,c15a5b2dd494f2a8
+trades,futures/um DOGEUSDT 2023-03-20,6933c7e65bc38944
+trades,futures/um LTCUSDT 2023-03-20,edc872c0bc3f6504
+trades,futures/um ETCUSDT 2023-03-20,92d220ee7cc17e2f
+trades,futures/um ROSEUSDT 2023-03-20,9c4202e0a1748bef
+trades,futures/um ENJUSDT 2023-03-20,02322cd6ca2f432c
+trades,spot BTCUSDT 2023-03-20,b5b6924b20ee995a
+trades,futures/um BTCUSDT 2023-04-04,7ef9d92e51b0e799
+trades,futures/um ETHUSDT 2023-04-04,d0375a1fdeec5e39
+trades,futures/um XRPUSDT 2023-04-04,96b829be35ff7039
+trades,futures/um DOGEUSDT 2023-04-04,d75fc7e77b048196
+trades,futures/um LTCUSDT 2023-04-04,a01b952e414c0d53
+trades,futures/um ETCUSDT 2023-04-04,bb9bf7cd95d30cc5
+trades,futures/um ROSEUSDT 2023-04-04,ddbcd49112f65805
+trades,futures/um ENJUSDT 2023-04-04,8833e41b3d1fb148
+trades,spot BTCUSDT 2023-04-04,17ff8e5470a14bec
+trades,futures/um BTCUSDT 2023-04-19,3b28920c028abd0c
+trades,futures/um ETHUSDT 2023-04-19,56a73eefa1fedfef
+trades,futures/um XRPUSDT 2023-04-19,fa3bc13c941a520b
+trades,futures/um DOGEUSDT 2023-04-19,4cc630c860213c9b
+trades,futures/um LTCUSDT 2023-04-19,1fbeeb70f913fdaa
+trades,futures/um ETCUSDT 2023-04-19,bd215d5b26026db3
+trades,futures/um ROSEUSDT 2023-04-19,fb99fc4ea2f6cfd6
+trades,futures/um ENJUSDT 2023-04-19,f6accce153114eb9
+trades,spot BTCUSDT 2023-04-19,070cab4fde1a7ea9
+trades,futures/um BTCUSDT 2023-05-04,97c650df1b6f1356
+trades,futures/um ETHUSDT 2023-05-04,9d758ad4ce8b99e0
+trades,futures/um XRPUSDT 2023-05-04,ea2eb7ed81f7c732
+trades,futures/um DOGEUSDT 2023-05-04,0141a194884bd352
+trades,futures/um LTCUSDT 2023-05-04,89f79d6366ca9521
+trades,futures/um ETCUSDT 2023-05-04,a29a929c9f721a23
+trades,futures/um ROSEUSDT 2023-05-04,e7296c52cc86a7ee
+trades,futures/um ENJUSDT 2023-05-04,7b52dd84bf44c974
+trades,spot BTCUSDT 2023-05-04,365bdaddc851c2bf
+trades,futures/um BTCUSDT 2023-05-19,97428f3e5d85200f
+trades,futures/um ETHUSDT 2023-05-19,af591fd77c3cacd2
+trades,futures/um XRPUSDT 2023-05-19,f19fa6faeebda7ae
+trades,futures/um DOGEUSDT 2023-05-19,631836a9c982cac8
+trades,futures/um LTCUSDT 2023-05-19,e63d196b90981e0e
+trades,futures/um ETCUSDT 2023-05-19,0e20758a9f6a08ff
+trades,futures/um ROSEUSDT 2023-05-19,3a13e4bb13e94207
+trades,futures/um ENJUSDT 2023-05-19,0c7abbfc3c6b933f
+trades,spot BTCUSDT 2023-05-19,95161db04fad60da
+trades,futures/um BTCUSDT 2023-06-03,cb7f2f290b64bed1
+trades,futures/um ETHUSDT 2023-06-03,b0424d001a2c10a5
+trades,futures/um XRPUSDT 2023-06-03,1d1bebfed1bf1f18
+trades,futures/um DOGEUSDT 2023-06-03,73062cc09083ca91
+trades,futures/um LTCUSDT 2023-06-03,99e852be12c8e1e6
+trades,futures/um ETCUSDT 2023-06-03,6b1dff697a05826a
+trades,futures/um ROSEUSDT 2023-06-03,5be7c06123ac18b7
+trades,futures/um ENJUSDT 2023-06-03,50cfc8574b347965
+trades,spot BTCUSDT 2023-06-03,86c942b248efc033
+trades,futures/um BTCUSDT 2023-06-18,cd20f31ef3a58b11
+trades,futures/um ETHUSDT 2023-06-18,f1b348c349bea751
+trades,futures/um XRPUSDT 2023-06-18,84afdde64ae5207d
+trades,futures/um DOGEUSDT 2023-06-18,6da079268a0dc19c
+trades,futures/um LTCUSDT 2023-06-18,d94cedc376f57160
+trades,futures/um ETCUSDT 2023-06-18,1d1de661cb614003
+trades,futures/um ROSEUSDT 2023-06-18,01e621e7904679ca
+trades,futures/um ENJUSDT 2023-06-18,71a711f54d928eba
+trades,spot BTCUSDT 2023-06-18,53758dfdc55227a4
+trades,futures/um BTCUSDT 2023-07-03,813660fd26f22b09
+trades,futures/um ETHUSDT 2023-07-03,44b2bd2950ffe605
+trades,futures/um XRPUSDT 2023-07-03,685875db3a61b258
+trades,futures/um DOGEUSDT 2023-07-03,a79ebf8bca49b291
+trades,futures/um LTCUSDT 2023-07-03,200949ecb8d7f196
+trades,futures/um ETCUSDT 2023-07-03,c6d41bf67e1e80f9
+trades,futures/um ROSEUSDT 2023-07-03,8440e8dc682a1eb0
+trades,futures/um ENJUSDT 2023-07-03,b8b7eaed3a2478bb
+trades,spot BTCUSDT 2023-07-03,85440b609a4c6ae1
+trades,futures/um BTCUSDT 2023-07-18,45662d1061731119
+trades,futures/um ETHUSDT 2023-07-18,82691fa8be3c65e7
+trades,futures/um XRPUSDT 2023-07-18,b3a5e63f261ac762
+trades,futures/um DOGEUSDT 2023-07-18,4ce280f613472262
+trades,futures/um LTCUSDT 2023-07-18,2e2aa23db9d7456b
+trades,futures/um ETCUSDT 2023-07-18,eaa3e5007a4bd552
+trades,futures/um ROSEUSDT 2023-07-18,2ae612b41cc5e730
+trades,futures/um ENJUSDT 2023-07-18,e8b1fc75971d7b79
+trades,spot BTCUSDT 2023-07-18,c2451d8c7921f88a
+trades,futures/um BTCUSDT 2023-08-02,3ae4678f8eba61ea
+trades,futures/um ETHUSDT 2023-08-02,16b17e683810f323
+trades,futures/um XRPUSDT 2023-08-02,e5ad202c25db75d3
+trades,futures/um DOGEUSDT 2023-08-02,97c7c0f91e4e2387
+trades,futures/um LTCUSDT 2023-08-02,10d8fcf264fa13cb
+trades,futures/um ETCUSDT 2023-08-02,33f6143d2ab564c0
+trades,futures/um ROSEUSDT 2023-08-02,ed255600cf056e4e
+trades,futures/um ENJUSDT 2023-08-02,216b21a379e062e4
+trades,spot BTCUSDT 2023-08-02,4deba861eb00ba43
+trades,futures/um BTCUSDT 2023-08-17,1b12fed6d13b7772
+trades,futures/um ETHUSDT 2023-08-17,4c049cac98822746
+trades,futures/um XRPUSDT 2023-08-17,8c358845326696f1
+trades,futures/um DOGEUSDT 2023-08-17,d6dc590a597f042c
+trades,futures/um LTCUSDT 2023-08-17,b4e4dbbba26283de
+trades,futures/um ETCUSDT 2023-08-17,1bfad38d53a08f4a
+trades,futures/um ROSEUSDT 2023-08-17,40e2d4a202c3b070
+trades,futures/um ENJUSDT 2023-08-17,bc182e004e1c392f
+trades,spot BTCUSDT 2023-08-17,2cedde76c2428479
+trades,futures/um BTCUSDT 2023-09-01,8af00f4115309b92
+trades,futures/um ETHUSDT 2023-09-01,55e2d75bb2f2e846
+trades,futures/um XRPUSDT 2023-09-01,dba202d926f1ff77
+trades,futures/um DOGEUSDT 2023-09-01,86035b611dd7f8e1
+trades,futures/um LTCUSDT 2023-09-01,6564e700ad2c8429
+trades,futures/um ETCUSDT 2023-09-01,839264c96021d35b
+trades,futures/um ROSEUSDT 2023-09-01,86912297a9052cd5
+trades,futures/um ENJUSDT 2023-09-01,ff1df92af1c59f3e
+trades,spot BTCUSDT 2023-09-01,b02eb6e01e553aa6
+trades,futures/um BTCUSDT 2023-09-16,67dc6dd397151565
+trades,futures/um ETHUSDT 2023-09-16,edf60ec69fc3858c
+trades,futures/um XRPUSDT 2023-09-16,062070f9152cf9c9
+trades,futures/um DOGEUSDT 2023-09-16,cc32c5e5e45deeaf
+trades,futures/um LTCUSDT 2023-09-16,68fbbab19bd51f12
+trades,futures/um ETCUSDT 2023-09-16,13c9b829d03cc069
+trades,futures/um ROSEUSDT 2023-09-16,7c69d8406ababdbf
+trades,futures/um ENJUSDT 2023-09-16,ac6a63c3bbbcf89e
+trades,spot BTCUSDT 2023-09-16,cdf4cae2cfb58b63
+trades,futures/um BTCUSDT 2023-10-01,843536d26c1a4c90
+trades,futures/um ETHUSDT 2023-10-01,419d9daa0309967d
+trades,futures/um XRPUSDT 2023-10-01,643b1f1504f5c0e1
+trades,futures/um DOGEUSDT 2023-10-01,11b8746aacab329c
+trades,futures/um LTCUSDT 2023-10-01,0ac0415e3b5f8d7f
+trades,futures/um ETCUSDT 2023-10-01,6ce5d054c73ddb59
+trades,futures/um ROSEUSDT 2023-10-01,4a8e4bf694a9b4c1
+trades,futures/um ENJUSDT 2023-10-01,8c9c5dfe227d23e4
+trades,spot BTCUSDT 2023-10-01,444c9b0e19778ed0
+trades,futures/um BTCUSDT 2023-10-16,045d86bf098b8542
+trades,futures/um ETHUSDT 2023-10-16,dd62c3621dcf23e3
+trades,futures/um XRPUSDT 2023-10-16,2b2c7e26daec04d4
+trades,futures/um DOGEUSDT 2023-10-16,5feb19f7f5a062ce
+trades,futures/um LTCUSDT 2023-10-16,e0c440c991118485
+trades,futures/um ETCUSDT 2023-10-16,cb9ceb295f48c042
+trades,futures/um ROSEUSDT 2023-10-16,576b3107f82c624d
+trades,futures/um ENJUSDT 2023-10-16,49bf70b476698d6a
+trades,spot BTCUSDT 2023-10-16,b9cd4741cb8388bd
+trades,futures/um BTCUSDT 2023-10-31,516af300cd15ec21
+trades,futures/um ETHUSDT 2023-10-31,c51104427a7e541d
+trades,futures/um XRPUSDT 2023-10-31,a667018e40b53acb
+trades,futures/um DOGEUSDT 2023-10-31,f2f28e826d39f292
+trades,futures/um LTCUSDT 2023-10-31,9a82b392d911cef0
+trades,futures/um ETCUSDT 2023-10-31,baf8ba13f8c4d0ca
+trades,futures/um ROSEUSDT 2023-10-31,d8b2e7659ef8cc89
+trades,futures/um ENJUSDT 2023-10-31,e1c52a4cfff72d7f
+trades,spot BTCUSDT 2023-10-31,d0aab6d8d45bff64
+trades,futures/um BTCUSDT 2023-11-15,b00199ca182b33d6
+trades,futures/um ETHUSDT 2023-11-15,e2ba5bfeec0b5544
+trades,futures/um XRPUSDT 2023-11-15,3948643374728e50
+trades,futures/um DOGEUSDT 2023-11-15,edbc8b71104fd510
+trades,futures/um LTCUSDT 2023-11-15,b1ff846a498c7db1
+trades,futures/um ETCUSDT 2023-11-15,19dfcbf5b5008400
+trades,futures/um ROSEUSDT 2023-11-15,aee29a0a48ff16f6
+trades,futures/um ENJUSDT 2023-11-15,5d294677ab94e2cd
+trades,spot BTCUSDT 2023-11-15,cde6200b57a25e89
+trades,futures/um BTCUSDT 2023-11-30,efc21143e05eb71b
+trades,futures/um ETHUSDT 2023-11-30,bb61f9fbf084945f
+trades,futures/um XRPUSDT 2023-11-30,1c1c7bff2debf782
+trades,futures/um DOGEUSDT 2023-11-30,c6373b23525d8c8c
+trades,futures/um LTCUSDT 2023-11-30,9e469728eb5c728a
+trades,futures/um ETCUSDT 2023-11-30,81631e86d5896507
+trades,futures/um ROSEUSDT 2023-11-30,84e998b17eb28444
+trades,futures/um ENJUSDT 2023-11-30,2e42b864fd6fc8f5
+trades,spot BTCUSDT 2023-11-30,4b6e6b91ad56d7eb
+trades,futures/um BTCUSDT 2023-12-15,2786b12f5940dea1
+trades,futures/um ETHUSDT 2023-12-15,b4deece4a510cd00
+trades,futures/um XRPUSDT 2023-12-15,9186bd44a1879b4b
+trades,futures/um DOGEUSDT 2023-12-15,255c271ecbd96b59
+trades,futures/um LTCUSDT 2023-12-15,6c2d0908f33e8f70
+trades,futures/um ETCUSDT 2023-12-15,448f6e8166bed86f
+trades,futures/um ROSEUSDT 2023-12-15,2041153d21b0d8d0
+trades,futures/um ENJUSDT 2023-12-15,0f286ff0e3deaeb0
+trades,spot BTCUSDT 2023-12-15,5f8a3222ab842c48
+trades,futures/um BTCUSDT 2023-12-30,38613607eb8dc401
+trades,futures/um ETHUSDT 2023-12-30,7071991f52ba7cda
+trades,futures/um XRPUSDT 2023-12-30,4bef4e511877ea96
+trades,futures/um DOGEUSDT 2023-12-30,9d0d0c14d1690bce
+trades,futures/um LTCUSDT 2023-12-30,49aafc8739e23e3f
+trades,futures/um ETCUSDT 2023-12-30,5d36522b6350a6dc
+trades,futures/um ROSEUSDT 2023-12-30,efabc1c10c229e44
+trades,futures/um ENJUSDT 2023-12-30,fd37a48a80759bf7
+trades,spot BTCUSDT 2023-12-30,ad70e618c23e127b
+trades,futures/um BTCUSDT 2024-01-14,56547f8e87330d05
+trades,futures/um ETHUSDT 2024-01-14,956711d778fb5303
+trades,futures/um XRPUSDT 2024-01-14,03f7ab8d8e4ad4c3
+trades,futures/um DOGEUSDT 2024-01-14,9f85664f2dcf2fa4
+trades,futures/um LTCUSDT 2024-01-14,236fae92b38d7ae5
+trades,futures/um ETCUSDT 2024-01-14,49fff781498b7194
+trades,futures/um ROSEUSDT 2024-01-14,da46e6791c151f6f
+trades,futures/um ENJUSDT 2024-01-14,d1d94632e7dee014
+trades,spot BTCUSDT 2024-01-14,a24dd296a678b49d
+trades,futures/um BTCUSDT 2024-01-29,e63b625617fe0722
+trades,futures/um ETHUSDT 2024-01-29,9fde321bed93d533
+trades,futures/um XRPUSDT 2024-01-29,6150bb6b9f7bfb86
+trades,futures/um DOGEUSDT 2024-01-29,d1d9b6abfc694a04
+trades,futures/um LTCUSDT 2024-01-29,11e33a0434d2df3f
+trades,futures/um ETCUSDT 2024-01-29,02e568d9fc8715e0
+trades,futures/um ROSEUSDT 2024-01-29,80fae1fc3a1076e2
+trades,futures/um ENJUSDT 2024-01-29,226dcce02fd5ec35
+trades,spot BTCUSDT 2024-01-29,b9102164862ac7ec
+trades,futures/um BTCUSDT 2024-02-13,e506d1a54d7ab368
+trades,futures/um ETHUSDT 2024-02-13,4d430926c1f0aa5a
+trades,futures/um XRPUSDT 2024-02-13,2c0d4e0ed27c49e3
+trades,futures/um DOGEUSDT 2024-02-13,17260352dceceb36
+trades,futures/um LTCUSDT 2024-02-13,6b2d4528873f5e23
+trades,futures/um ETCUSDT 2024-02-13,5767bad2d4687c55
+trades,futures/um ROSEUSDT 2024-02-13,6540f049602eff57
+trades,futures/um ENJUSDT 2024-02-13,b0f9e8c03e9812b0
+trades,spot BTCUSDT 2024-02-13,f14cc9c735804dad
+trades,futures/um BTCUSDT 2024-02-28,e9626f182bc9f1c5
+trades,futures/um ETHUSDT 2024-02-28,6985d7f8162e7b77
+trades,futures/um XRPUSDT 2024-02-28,f33a5136b20df74e
+trades,futures/um DOGEUSDT 2024-02-28,9180e5772dab341e
+trades,futures/um LTCUSDT 2024-02-28,b27fa2e93e591a0f
+trades,futures/um ETCUSDT 2024-02-28,9f150b1d0e0b10ae
+trades,futures/um ROSEUSDT 2024-02-28,c0764915f0b92c6a
+trades,futures/um ENJUSDT 2024-02-28,cd485c85a49d90c6
+trades,spot BTCUSDT 2024-02-28,6b9ee4316470c3a7
+trades,futures/um BTCUSDT 2024-03-14,bea5490f974789ce
+trades,futures/um ETHUSDT 2024-03-14,0b7632e935a8b601
+trades,futures/um XRPUSDT 2024-03-14,94917d9a574e9c3b
+trades,futures/um DOGEUSDT 2024-03-14,2d33354e1ca5c9fa
+trades,futures/um LTCUSDT 2024-03-14,e9e02c644e08af75
+trades,futures/um ETCUSDT 2024-03-14,b645402b24e5195c
+trades,futures/um ROSEUSDT 2024-03-14,c9caa544425ed5d6
+trades,futures/um ENJUSDT 2024-03-14,1014858446d5fd30
+trades,spot BTCUSDT 2024-03-14,c3a610810a4397a9
+trades,futures/um BTCUSDT 2024-03-29,6dd98acf3af81dca
+trades,futures/um ETHUSDT 2024-03-29,1f7b30aab514b338
+trades,futures/um XRPUSDT 2024-03-29,f926f58808bc2cc2
+trades,futures/um DOGEUSDT 2024-03-29,114230c5422f325c
+trades,futures/um LTCUSDT 2024-03-29,e1cbfea2f30bfb5d
+trades,futures/um ETCUSDT 2024-03-29,6375a59fa810f0f4
+trades,futures/um ROSEUSDT 2024-03-29,e1245785e363dab8
+trades,futures/um ENJUSDT 2024-03-29,4cefe027d4bfe0b0
+trades,spot BTCUSDT 2024-03-29,cd9686661d46098c
+trades,futures/um BTCUSDT 2024-04-13,5ded60b7b6b6b6ea
+trades,futures/um ETHUSDT 2024-04-13,ad9d169718104e8b
+trades,futures/um XRPUSDT 2024-04-13,8a082085b8059626
+trades,futures/um DOGEUSDT 2024-04-13,6d0a07c562715ee8
+trades,futures/um LTCUSDT 2024-04-13,a82b9058416e8fca
+trades,futures/um ETCUSDT 2024-04-13,df0f8abe6ed95240
+trades,futures/um ROSEUSDT 2024-04-13,0c4c8e565e994c27
+trades,futures/um ENJUSDT 2024-04-13,388cd3c428c817a5
+trades,spot BTCUSDT 2024-04-13,ac2cb2b733371930
+trades,futures/um BTCUSDT 2024-04-28,d1d1ee542d1928e8
+trades,futures/um ETHUSDT 2024-04-28,a68b4cd6db5e0088
+trades,futures/um XRPUSDT 2024-04-28,2fb2d1e1e8b152d3
+trades,futures/um DOGEUSDT 2024-04-28,cf3b97b86885a54e
+trades,futures/um LTCUSDT 2024-04-28,4008fe2cde36369f
+trades,futures/um ETCUSDT 2024-04-28,a49e6db17f86a5bb
+trades,futures/um ROSEUSDT 2024-04-28,32042cf41b7512de
+trades,futures/um ENJUSDT 2024-04-28,0646d92640699caf
+trades,spot BTCUSDT 2024-04-28,1dfe12c5ef9844f2
+trades,futures/um BTCUSDT 2024-05-13,2e3104d10bd6646e
+trades,futures/um ETHUSDT 2024-05-13,a6eba573ba888eef
+trades,futures/um XRPUSDT 2024-05-13,d25abeb934b7d88c
+trades,futures/um DOGEUSDT 2024-05-13,48bfb4e7e2e2878d
+trades,futures/um LTCUSDT 2024-05-13,ee03cd9703c2e650
+trades,futures/um ETCUSDT 2024-05-13,c33fc8e7ae550e50
+trades,futures/um ROSEUSDT 2024-05-13,6ebae838528758cd
+trades,futures/um ENJUSDT 2024-05-13,c2c09f20dc5708da
+trades,spot BTCUSDT 2024-05-13,71574546fe63ec4d
+trades,futures/um BTCUSDT 2024-05-28,5e02e280b8cbc8de
+trades,futures/um ETHUSDT 2024-05-28,22deacae5d2412cf
+trades,futures/um XRPUSDT 2024-05-28,4dec0dfcbd463aa0
+trades,futures/um DOGEUSDT 2024-05-28,7d9cb6270ae2eba3
+trades,futures/um LTCUSDT 2024-05-28,0c1fcedef953f503
+trades,futures/um ETCUSDT 2024-05-28,e7cb747b2612d0f9
+trades,futures/um ROSEUSDT 2024-05-28,7aa0971190008522
+trades,futures/um ENJUSDT 2024-05-28,d74fd09f789628d3
+trades,spot BTCUSDT 2024-05-28,e03904fa48257d66
+trades,futures/um BTCUSDT 2024-06-12,271aa3060841d2d9
+trades,futures/um ETHUSDT 2024-06-12,1455641ecb8821b2
+trades,futures/um XRPUSDT 2024-06-12,5b5b1eb645518a5b
+trades,futures/um DOGEUSDT 2024-06-12,fef71aad3cabda75
+trades,futures/um LTCUSDT 2024-06-12,65a2ec675a53e2d7
+trades,futures/um ETCUSDT 2024-06-12,7209da95ca1e7cab
+trades,futures/um ROSEUSDT 2024-06-12,8c8dfd4e835eea2c
+trades,futures/um ENJUSDT 2024-06-12,8a2771a8a27858fb
+trades,spot BTCUSDT 2024-06-12,e139e88aa2e007ac
+trades,futures/um BTCUSDT 2024-06-27,7af4d91a39a6f038
+trades,futures/um ETHUSDT 2024-06-27,bab6463d0c7a443c
+trades,futures/um XRPUSDT 2024-06-27,025647f0d39a1eb2
+trades,futures/um DOGEUSDT 2024-06-27,8c943032c0a17db3
+trades,futures/um LTCUSDT 2024-06-27,c019242389bcfd0d
+trades,futures/um ETCUSDT 2024-06-27,71f50d79f17e06a8
+trades,futures/um ROSEUSDT 2024-06-27,dd28642513fbd0a0
+trades,futures/um ENJUSDT 2024-06-27,9e05940c0c737ca3
+trades,spot BTCUSDT 2024-06-27,2796431fa2ea5685
+trades,futures/um BTCUSDT 2024-07-12,0b573582af0024d2
+trades,futures/um ETHUSDT 2024-07-12,8762cc0698dddb78
+trades,futures/um XRPUSDT 2024-07-12,d0cc5d3fd78efd76
+trades,futures/um DOGEUSDT 2024-07-12,47d48552c77a85aa
+trades,futures/um LTCUSDT 2024-07-12,6b96cecebac4b791
+trades,futures/um ETCUSDT 2024-07-12,99e75171a8743783
+trades,futures/um ROSEUSDT 2024-07-12,6cbe0010ca8f1222
+trades,futures/um ENJUSDT 2024-07-12,30b80568f6d98278
+trades,spot BTCUSDT 2024-07-12,cd02a86f297ae8ff
+trades,futures/um BTCUSDT 2024-07-27,4fe2d920bea671ef
+trades,futures/um ETHUSDT 2024-07-27,16eaaa9bc7f600fe
+trades,futures/um XRPUSDT 2024-07-27,8b7c6310aa0e8f14
+trades,futures/um DOGEUSDT 2024-07-27,f8c5a080f3a4c949
+trades,futures/um LTCUSDT 2024-07-27,26317d109cde28b4
+trades,futures/um ETCUSDT 2024-07-27,42ecefbc1dbc84c4
+trades,futures/um ROSEUSDT 2024-07-27,a89cfd80df17c4d2
+trades,futures/um ENJUSDT 2024-07-27,11215975c5aad5cc
+trades,spot BTCUSDT 2024-07-27,dfb19bfa80e8ac1b
+trades,futures/um BTCUSDT 2024-08-11,fa8229723bd32ce4
+trades,futures/um ETHUSDT 2024-08-11,ed93f85507c4d616
+trades,futures/um XRPUSDT 2024-08-11,28beeee777c8a8c0
+trades,futures/um DOGEUSDT 2024-08-11,e9ef75e83d544ac1
+trades,futures/um LTCUSDT 2024-08-11,1771e44f9f767d6b
+trades,futures/um ETCUSDT 2024-08-11,93c6258781e7cbdd
+trades,futures/um ROSEUSDT 2024-08-11,e36083ad7fbf03b9
+trades,futures/um ENJUSDT 2024-08-11,3b14fd6e4250f872
+trades,spot BTCUSDT 2024-08-11,d3a85b5acd3beb54
+trades,futures/um BTCUSDT 2024-08-26,c98c1dcbf6e7d3a0
+trades,futures/um ETHUSDT 2024-08-26,244477a0d0168f37
+trades,futures/um XRPUSDT 2024-08-26,c043f2a7200d22fa
+trades,futures/um DOGEUSDT 2024-08-26,6439d2c48da9a120
+trades,futures/um LTCUSDT 2024-08-26,09fe33835223c1f1
+trades,futures/um ETCUSDT 2024-08-26,c7b4d7a96fe28702
+trades,futures/um ROSEUSDT 2024-08-26,72237435df200a43
+trades,futures/um ENJUSDT 2024-08-26,fe03a4e9a4302f07
+trades,spot BTCUSDT 2024-08-26,17475faa25dc1a81
+trades,futures/um BTCUSDT 2024-09-10,9734a03f0094cd3e
+trades,futures/um ETHUSDT 2024-09-10,865e3117b89a4007
+trades,futures/um XRPUSDT 2024-09-10,947727ef84f24128
+trades,futures/um DOGEUSDT 2024-09-10,a76850259abc8e72
+trades,futures/um LTCUSDT 2024-09-10,c1c52863faab49fc
+trades,futures/um ETCUSDT 2024-09-10,97a60226762d2478
+trades,futures/um ROSEUSDT 2024-09-10,8fce4fd498c2df7a
+trades,futures/um ENJUSDT 2024-09-10,8944de6ef73463d4
+trades,spot BTCUSDT 2024-09-10,09693f6be7446360
+trades,futures/um BTCUSDT 2024-09-25,d019daa35b11f0e1
+trades,futures/um ETHUSDT 2024-09-25,f96ccba4fedccbc0
+trades,futures/um XRPUSDT 2024-09-25,da72a99fedfb30e4
+trades,futures/um DOGEUSDT 2024-09-25,ea320ee69c14ef02
+trades,futures/um LTCUSDT 2024-09-25,00c694cf098499f9
+trades,futures/um ETCUSDT 2024-09-25,057bc8e812ed8e84
+trades,futures/um ROSEUSDT 2024-09-25,a2a4ea488f1edd4c
+trades,futures/um ENJUSDT 2024-09-25,ec9533daac77e7cd
+trades,spot BTCUSDT 2024-09-25,7790f1daca8b7fc1
+trades,futures/um BTCUSDT 2024-10-10,ba1575a189d4be67
+trades,futures/um ETHUSDT 2024-10-10,df5b9a2b8838bd7a
+trades,futures/um XRPUSDT 2024-10-10,8dc1f20d0af2f68d
+trades,futures/um DOGEUSDT 2024-10-10,257e26161e95fb5b
+trades,futures/um LTCUSDT 2024-10-10,546218ae5e640212
+trades,futures/um ETCUSDT 2024-10-10,70e8c017551fa51a
+trades,futures/um ROSEUSDT 2024-10-10,66c1250d01880c61
+trades,futures/um ENJUSDT 2024-10-10,ecba1a3fc144db19
+trades,spot BTCUSDT 2024-10-10,594f426159144cfb
+trades,futures/um BTCUSDT 2024-10-25,adce2e7c0a51f880
+trades,futures/um ETHUSDT 2024-10-25,cd76467f63b11a7a
+trades,futures/um XRPUSDT 2024-10-25,7b6f8d502c6d82a0
+trades,futures/um DOGEUSDT 2024-10-25,9c2e23cd04d67811
+trades,futures/um LTCUSDT 2024-10-25,ed77f708a4af3bfe
+trades,futures/um ETCUSDT 2024-10-25,20b223bd0b8eb053
+trades,futures/um ROSEUSDT 2024-10-25,5e4399d87c744776
+trades,futures/um ENJUSDT 2024-10-25,9b18e27b605ce66d
+trades,spot BTCUSDT 2024-10-25,8ec82ea95a846be2
+trades,futures/um BTCUSDT 2024-11-09,47b2de57a74b4cf5
+trades,futures/um ETHUSDT 2024-11-09,e6f708cfcd730754
+trades,futures/um XRPUSDT 2024-11-09,579a8938a68d74c9
+trades,futures/um DOGEUSDT 2024-11-09,4d670956bd5c1677
+trades,futures/um LTCUSDT 2024-11-09,bfc20243558db63f
+trades,futures/um ETCUSDT 2024-11-09,fa71b925d1961730
+trades,futures/um ROSEUSDT 2024-11-09,ab8be00e4a420ae1
+trades,futures/um ENJUSDT 2024-11-09,5d431f7216affd41
+trades,spot BTCUSDT 2024-11-09,ca6f7f973e66f8ef
+trades,futures/um BTCUSDT 2024-11-24,ed6e33c75d6db388
+trades,futures/um ETHUSDT 2024-11-24,09eec1e79357a7e7
+trades,futures/um XRPUSDT 2024-11-24,c7a09ac31f94a757
+trades,futures/um DOGEUSDT 2024-11-24,547472575acd4e77
+trades,futures/um LTCUSDT 2024-11-24,753f8b831429c280
+trades,futures/um ETCUSDT 2024-11-24,2c451eb4227d68a4
+trades,futures/um ROSEUSDT 2024-11-24,da9d50bfdeff888f
+trades,futures/um ENJUSDT 2024-11-24,569a2d0fe005e0b6
+trades,spot BTCUSDT 2024-11-24,f169bb04a3f8d72b
+trades,futures/um BTCUSDT 2024-12-09,c80f60866eaf9897
+trades,futures/um ETHUSDT 2024-12-09,620265a90d988125
+trades,futures/um XRPUSDT 2024-12-09,533fac5d727098db
+trades,futures/um DOGEUSDT 2024-12-09,152127f8075a7a60
+trades,futures/um LTCUSDT 2024-12-09,85e0c87e4c6efee0
+trades,futures/um ETCUSDT 2024-12-09,4facc676644db746
+trades,futures/um ROSEUSDT 2024-12-09,65b1622f985f7aec
+trades,futures/um ENJUSDT 2024-12-09,119059849a1ce67a
+trades,spot BTCUSDT 2024-12-09,10bcb83f47eea5c8
+trades,futures/um BTCUSDT 2024-12-24,b423dc34cbbd5fc3
+trades,futures/um ETHUSDT 2024-12-24,80f95c652f39b304
+trades,futures/um XRPUSDT 2024-12-24,8b869141f4e1194a
+trades,futures/um DOGEUSDT 2024-12-24,5c6c1ba88c689ace
+trades,futures/um LTCUSDT 2024-12-24,0efb3fdd89d11dcf
+trades,futures/um ETCUSDT 2024-12-24,6502bda1b71876b2
+trades,futures/um ROSEUSDT 2024-12-24,6bdf211b4b523569
+trades,futures/um ENJUSDT 2024-12-24,6d28c54d7d38972b
+trades,spot BTCUSDT 2024-12-24,791428fb65d8ee49
+trades,futures/um BTCUSDT 2025-01-08,9381267e9a5a77c6
+trades,futures/um ETHUSDT 2025-01-08,aff39913e0706501
+trades,futures/um XRPUSDT 2025-01-08,37a81a47d95be2ec
+trades,futures/um DOGEUSDT 2025-01-08,255c627920345b38
+trades,futures/um LTCUSDT 2025-01-08,3a284cfb11b40afe
+trades,futures/um ETCUSDT 2025-01-08,0bb10203db377b21
+trades,futures/um ROSEUSDT 2025-01-08,af032c60bdccefdd
+trades,futures/um ENJUSDT 2025-01-08,e6f0fd39d316d921
+trades,spot BTCUSDT 2025-01-08,add0ab3817282728
+trades,futures/um BTCUSDT 2025-01-23,53b707558393457b
+trades,futures/um ETHUSDT 2025-01-23,172c65b287208c3d
+trades,futures/um XRPUSDT 2025-01-23,feccc0cbb502b46a
+trades,futures/um DOGEUSDT 2025-01-23,cb35c43f5759d061
+trades,futures/um LTCUSDT 2025-01-23,eac0a478277a5b38
+trades,futures/um ETCUSDT 2025-01-23,236571a978fe90e2
+trades,futures/um ROSEUSDT 2025-01-23,532083df8097d03e
+trades,futures/um ENJUSDT 2025-01-23,4f10089594460793
+trades,spot BTCUSDT 2025-01-23,2b8fdf14b52cd902
+trades,futures/um BTCUSDT 2025-02-07,760d4bfe427ebe0b
+trades,futures/um ETHUSDT 2025-02-07,52bef565ec81d777
+trades,futures/um XRPUSDT 2025-02-07,2ada30d4e7edfe09
+trades,futures/um DOGEUSDT 2025-02-07,be7349ca1f09caae
+trades,futures/um LTCUSDT 2025-02-07,107df24153cb2705
+trades,futures/um ETCUSDT 2025-02-07,70aff1199d9bcee8
+trades,futures/um ROSEUSDT 2025-02-07,6e1ba188c85b54b1
+trades,futures/um ENJUSDT 2025-02-07,ed8d8aecfac69f1e
+trades,spot BTCUSDT 2025-02-07,7ca9606f6287aad9
+trades,futures/um BTCUSDT 2025-02-22,34aa7394b032659b
+trades,futures/um ETHUSDT 2025-02-22,48550f5fb2fcd4c8
+trades,futures/um XRPUSDT 2025-02-22,3e364f970d1d93ef
+trades,futures/um DOGEUSDT 2025-02-22,4d3be14fa3b87c42
+trades,futures/um LTCUSDT 2025-02-22,7b244e974c7b719e
+trades,futures/um ETCUSDT 2025-02-22,560bd88f2023def8
+trades,futures/um ROSEUSDT 2025-02-22,5385b4632eaf4783
+trades,futures/um ENJUSDT 2025-02-22,1e391283171fe2cf
+trades,spot BTCUSDT 2025-02-22,ef30a2c6ee067d81
+trades,futures/um BTCUSDT 2025-03-09,db223b7a589ea8ac
+trades,futures/um ETHUSDT 2025-03-09,ab3b944e2404542d
+trades,futures/um XRPUSDT 2025-03-09,4f219625f12ed60e
+trades,futures/um DOGEUSDT 2025-03-09,92f384666952dda1
+trades,futures/um LTCUSDT 2025-03-09,7e295313661678c8
+trades,futures/um ETCUSDT 2025-03-09,eea7a409053b36ba
+trades,futures/um ROSEUSDT 2025-03-09,35323f1372a5ca6b
+trades,futures/um ENJUSDT 2025-03-09,394abeb984ed9f1c
+trades,spot BTCUSDT 2025-03-09,b10e7baf6f4c37a2
+trades,futures/um BTCUSDT 2025-03-24,fcc4f245dab716bc
+trades,futures/um ETHUSDT 2025-03-24,99bc09fd1a3d1ea2
+trades,futures/um XRPUSDT 2025-03-24,af8d062f5a116b3b
+trades,futures/um DOGEUSDT 2025-03-24,cbb295a243f126d5
+trades,futures/um LTCUSDT 2025-03-24,4197f8d2f0291763
+trades,futures/um ETCUSDT 2025-03-24,66bd1b8fe2a1c906
+trades,futures/um ROSEUSDT 2025-03-24,744502a3d7604f2d
+trades,futures/um ENJUSDT 2025-03-24,13ad5e25f0ad7bbe
+trades,spot BTCUSDT 2025-03-24,adaf51a185fc9835
+trades,futures/um BTCUSDT 2025-04-08,90c4647b78c53b3f
+trades,futures/um ETHUSDT 2025-04-08,61732d8e590209a4
+trades,futures/um XRPUSDT 2025-04-08,4d51713cc466907c
+trades,futures/um DOGEUSDT 2025-04-08,8201282ec18873a8
+trades,futures/um LTCUSDT 2025-04-08,46a1a0608731b975
+trades,futures/um ETCUSDT 2025-04-08,924c19e20d930d6a
+trades,futures/um ROSEUSDT 2025-04-08,175a79829655aed9
+trades,futures/um ENJUSDT 2025-04-08,8afdd3aa3f4aa6d3
+trades,spot BTCUSDT 2025-04-08,e99e269c653ec94d
+trades,futures/um BTCUSDT 2025-04-23,614c3a034c12585d
+trades,futures/um ETHUSDT 2025-04-23,9f6b51931c186429
+trades,futures/um XRPUSDT 2025-04-23,80494c7b3a533f8c
+trades,futures/um DOGEUSDT 2025-04-23,6acb501ca0c007a0
+trades,futures/um LTCUSDT 2025-04-23,28096a36a97c94a7
+trades,futures/um ETCUSDT 2025-04-23,c81a337c79799479
+trades,futures/um ROSEUSDT 2025-04-23,8bba966e617b0f5c
+trades,futures/um ENJUSDT 2025-04-23,eff9638e99f63f40
+trades,spot BTCUSDT 2025-04-23,e82d33b6a98aa640
+trades,futures/um BTCUSDT 2025-05-08,43f93579d026b8f1
+trades,futures/um ETHUSDT 2025-05-08,00ee105ad9105cfb
+trades,futures/um XRPUSDT 2025-05-08,17d96ed132258295
+trades,futures/um DOGEUSDT 2025-05-08,c5997650e1d7af89
+trades,futures/um LTCUSDT 2025-05-08,b9ae5a8b4b17fbab
+trades,futures/um ETCUSDT 2025-05-08,0df3c848fc74881e
+trades,futures/um ROSEUSDT 2025-05-08,b98436e1e6960494
+trades,futures/um ENJUSDT 2025-05-08,3accea48513b47bd
+trades,spot BTCUSDT 2025-05-08,b534f9660335bc66
+trades,futures/um BTCUSDT 2025-05-23,f067171ca84169f1
+trades,futures/um ETHUSDT 2025-05-23,1465fd5407cb79fc
+trades,futures/um XRPUSDT 2025-05-23,c4e0b45e3c3a0ea0
+trades,futures/um DOGEUSDT 2025-05-23,4af532bdc39a1a9f
+trades,futures/um LTCUSDT 2025-05-23,7fb187c279a5b533
+trades,futures/um ETCUSDT 2025-05-23,d22e882ece48b7c7
+trades,futures/um ROSEUSDT 2025-05-23,cafc491e863f013c
+trades,futures/um ENJUSDT 2025-05-23,3ba43f5cb97ce813
+trades,spot BTCUSDT 2025-05-23,de23e37c98630a71
+trades,futures/um BTCUSDT 2025-06-07,10b21556c9d49a6b
+trades,futures/um ETHUSDT 2025-06-07,f139b3681904d4e8
+trades,futures/um XRPUSDT 2025-06-07,df5431f84ceb541c
+trades,futures/um DOGEUSDT 2025-06-07,625b179362b74ef6
+trades,futures/um LTCUSDT 2025-06-07,0339c863d2477253
+trades,futures/um ETCUSDT 2025-06-07,af9c05d6383ccc1e
+trades,futures/um ROSEUSDT 2025-06-07,71a4014b649a1c1b
+trades,futures/um ENJUSDT 2025-06-07,6a583f52941ee4c1
+trades,spot BTCUSDT 2025-06-07,7f60cc7c457d3467
+trades,futures/um BTCUSDT 2025-06-22,6d290bec564c0f97
+trades,futures/um ETHUSDT 2025-06-22,90a7d1dea7ab77a4
+trades,futures/um XRPUSDT 2025-06-22,8b513ca49abdac54
+trades,futures/um DOGEUSDT 2025-06-22,e24c1b2e544a01e7
+trades,futures/um LTCUSDT 2025-06-22,49612451e9878027
+trades,futures/um ETCUSDT 2025-06-22,c70830a6f7d34a76
+trades,futures/um ROSEUSDT 2025-06-22,f490374601ff2f5a
+trades,futures/um ENJUSDT 2025-06-22,364f350306ee5ba8
+trades,spot BTCUSDT 2025-06-22,dd8fd7e38b970fad
+trades,futures/um BTCUSDT 2025-07-07,b18863b7c5a6b5c9
+trades,futures/um ETHUSDT 2025-07-07,85305238779e9f09
+trades,futures/um XRPUSDT 2025-07-07,165a7c5a23910a8b
+trades,futures/um DOGEUSDT 2025-07-07,977c216ee505f27f
+trades,futures/um LTCUSDT 2025-07-07,01d998b477d368c4
+trades,futures/um ETCUSDT 2025-07-07,1872827dee68a966
+trades,futures/um ROSEUSDT 2025-07-07,5dced409145fb944
+trades,futures/um ENJUSDT 2025-07-07,09ec6786370877d0
+trades,spot BTCUSDT 2025-07-07,44b401d6d1aa975f
+trades,futures/um BTCUSDT 2025-07-22,d10c6c7c89afce90
+trades,futures/um ETHUSDT 2025-07-22,2972f589a79ef706
+trades,futures/um XRPUSDT 2025-07-22,c8a4a973ef8baccc
+trades,futures/um DOGEUSDT 2025-07-22,8faeb17537f7a291
+trades,futures/um LTCUSDT 2025-07-22,512c6bcf5dcbd81d
+trades,futures/um ETCUSDT 2025-07-22,fb28f1e515e56b64
+trades,futures/um ROSEUSDT 2025-07-22,a25944b338015c46
+trades,futures/um ENJUSDT 2025-07-22,b37702a6b87ed988
+trades,spot BTCUSDT 2025-07-22,cb86735faa3e1a08
+trades,futures/um BTCUSDT 2025-08-06,1f9a5bcebd9c67c7
+trades,futures/um ETHUSDT 2025-08-06,672d71b0572d88ea
+trades,futures/um XRPUSDT 2025-08-06,3eb6d047519c20e6
+trades,futures/um DOGEUSDT 2025-08-06,cca4ea994653d14f
+trades,futures/um LTCUSDT 2025-08-06,a5858c507456f767
+trades,futures/um ETCUSDT 2025-08-06,8c0e42b6478b4125
+trades,futures/um ROSEUSDT 2025-08-06,94b4c140b0bc2b80
+trades,futures/um ENJUSDT 2025-08-06,c8c2c443e66a6195
+trades,spot BTCUSDT 2025-08-06,9a5337e0401a55db
+trades,futures/um BTCUSDT 2025-08-21,75550a335b8f594a
+trades,futures/um ETHUSDT 2025-08-21,e6c985a07f6b39f6
+trades,futures/um XRPUSDT 2025-08-21,c6e7db22c585c312
+trades,futures/um DOGEUSDT 2025-08-21,985131cc15d71b17
+trades,futures/um LTCUSDT 2025-08-21,88a3889e945d2974
+trades,futures/um ETCUSDT 2025-08-21,06bc0e096a27aba1
+trades,futures/um ROSEUSDT 2025-08-21,4079eb42f4f8cb69
+trades,futures/um ENJUSDT 2025-08-21,0fad149b856dc2f8
+trades,spot BTCUSDT 2025-08-21,9415a81b5c281484
+trades,futures/um BTCUSDT 2025-09-05,dbbe4c695b15b8f7
+trades,futures/um ETHUSDT 2025-09-05,f2cffe9286a27e3e
+trades,futures/um XRPUSDT 2025-09-05,c4dfb8debbfec844
+trades,futures/um DOGEUSDT 2025-09-05,2f229a457a4d7a32
+trades,futures/um LTCUSDT 2025-09-05,8546c0dc6d61fe5c
+trades,futures/um ETCUSDT 2025-09-05,be754d78aa13d86c
+trades,futures/um ROSEUSDT 2025-09-05,a536ea14971225f5
+trades,futures/um ENJUSDT 2025-09-05,cb8e38079bc27520
+trades,spot BTCUSDT 2025-09-05,bb8a16c248794e49
+trades,futures/um BTCUSDT 2025-09-20,da464cc8464d4d63
+trades,futures/um ETHUSDT 2025-09-20,688d1c7ee86940b4
+trades,futures/um XRPUSDT 2025-09-20,fb98daad422449c9
+trades,futures/um DOGEUSDT 2025-09-20,9d334d45885be102
+trades,futures/um LTCUSDT 2025-09-20,83088fc0cc270850
+trades,futures/um ETCUSDT 2025-09-20,dc4fb6807028d890
+trades,futures/um ROSEUSDT 2025-09-20,1cde5bebf90decf0
+trades,futures/um ENJUSDT 2025-09-20,c98d2ca65cc54ab3
+trades,spot BTCUSDT 2025-09-20,77262842d1aa5035
+trades,futures/um BTCUSDT 2025-10-05,a18d24f9279f4126
+trades,futures/um ETHUSDT 2025-10-05,0dc2f07694c5e863
+trades,futures/um XRPUSDT 2025-10-05,30fdba69c5d4e83f
+trades,futures/um DOGEUSDT 2025-10-05,92d8e64646268149
+trades,futures/um LTCUSDT 2025-10-05,9cfbedf58be563a7
+trades,futures/um ETCUSDT 2025-10-05,54c13028c72505ea
+trades,futures/um ROSEUSDT 2025-10-05,4cab4e48206ec3ff
+trades,futures/um ENJUSDT 2025-10-05,45c72d562938949c
+trades,spot BTCUSDT 2025-10-05,33dffb6a82a2d5f7
+trades,futures/um BTCUSDT 2025-10-20,dc29e3a7e8b5f890
+trades,futures/um ETHUSDT 2025-10-20,27e0fc4d8f9e836a
+trades,futures/um XRPUSDT 2025-10-20,60ddbc58e7863234
+trades,futures/um DOGEUSDT 2025-10-20,e1ad333e0ec990cb
+trades,futures/um LTCUSDT 2025-10-20,843ebf2245b748cf
+trades,futures/um ETCUSDT 2025-10-20,b43b93de96f1ccaa
+trades,futures/um ROSEUSDT 2025-10-20,0b4e4fa330e51129
+trades,futures/um ENJUSDT 2025-10-20,66c86ea57efbb0ef
+trades,spot BTCUSDT 2025-10-20,ba7ccfc98c650ce1
+trades,futures/um BTCUSDT 2025-11-04,92d6d0a432a4ffcc
+trades,futures/um ETHUSDT 2025-11-04,14c15bbcc4bc9bef
+trades,futures/um XRPUSDT 2025-11-04,b20fb5dc7165ddf0
+trades,futures/um DOGEUSDT 2025-11-04,0e3f1ad7e165df1e
+trades,futures/um LTCUSDT 2025-11-04,b98ce203297a5a6d
+trades,futures/um ETCUSDT 2025-11-04,46260c3b1ffc0fcc
+trades,futures/um ROSEUSDT 2025-11-04,8c49f6a5f2866bac
+trades,futures/um ENJUSDT 2025-11-04,a23df6beae99c508
+trades,spot BTCUSDT 2025-11-04,ccdfb5ed6019025d
+trades,futures/um BTCUSDT 2025-11-19,95cd3286cce01635
+trades,futures/um ETHUSDT 2025-11-19,0d0dd1df6a91f7c8
+trades,futures/um XRPUSDT 2025-11-19,6f05cac14c5d4b0a
+trades,futures/um DOGEUSDT 2025-11-19,ecc3cedfb8d6fa1e
+trades,futures/um LTCUSDT 2025-11-19,d1b1de34850bc4da
+trades,futures/um ETCUSDT 2025-11-19,7e931551efbb89e7
+trades,futures/um ROSEUSDT 2025-11-19,72e79ae8ed694b2c
+trades,futures/um ENJUSDT 2025-11-19,1b50ddd2caf5ff46
+trades,spot BTCUSDT 2025-11-19,8dd7c7669d2ebe06
+trades,futures/um BTCUSDT 2025-12-04,a73218030a829fef
+trades,futures/um ETHUSDT 2025-12-04,c2652b2e0dbf7bbc
+trades,futures/um XRPUSDT 2025-12-04,a911fd617c838e00
+trades,futures/um DOGEUSDT 2025-12-04,7e7addd182cf108b
+trades,futures/um LTCUSDT 2025-12-04,2e26e842e822aa88
+trades,futures/um ETCUSDT 2025-12-04,0d033ca4f2dec0f2
+trades,futures/um ROSEUSDT 2025-12-04,8169712f557d0fc2
+trades,futures/um ENJUSDT 2025-12-04,27dd8b5215b4ecca
+trades,spot BTCUSDT 2025-12-04,ebf729757fe4b5e1
+trades,futures/um BTCUSDT 2025-12-19,ce07f8b60a068ca1
+trades,futures/um ETHUSDT 2025-12-19,40fedb42dc0fbc11
+trades,futures/um XRPUSDT 2025-12-19,0de06c13e4702c0a
+trades,futures/um DOGEUSDT 2025-12-19,1e637dac05dfe1f8
+trades,futures/um LTCUSDT 2025-12-19,6d2c4cbbc06cddfd
+trades,futures/um ETCUSDT 2025-12-19,3b12f02166f0d1d6
+trades,futures/um ROSEUSDT 2025-12-19,7703bccbedbc2be9
+trades,futures/um ENJUSDT 2025-12-19,9a2794225ebc4b01
+trades,spot BTCUSDT 2025-12-19,11594401ace4df32
+trades,futures/um BTCUSDT 2026-01-03,8d1d83061e8a9ed4
+trades,futures/um ETHUSDT 2026-01-03,5dbabc51c36b7cac
+trades,futures/um XRPUSDT 2026-01-03,0e6c8d6e09949b89
+trades,futures/um DOGEUSDT 2026-01-03,babb17b028299e9d
+trades,futures/um LTCUSDT 2026-01-03,fa6e4c03463ec3a4
+trades,futures/um ETCUSDT 2026-01-03,0b49e892eb7cbb34
+trades,futures/um ROSEUSDT 2026-01-03,6260785f16e8179f
+trades,futures/um ENJUSDT 2026-01-03,84e1a83933ff9510
+trades,spot BTCUSDT 2026-01-03,bafa0a42fe8ed6db
+trades,futures/um BTCUSDT 2026-01-18,6bf9fa4523db405e
+trades,futures/um ETHUSDT 2026-01-18,aed4e1c870059454
+trades,futures/um XRPUSDT 2026-01-18,3bfebb4df5bd067b
+trades,futures/um DOGEUSDT 2026-01-18,586c69857b373c87
+trades,futures/um LTCUSDT 2026-01-18,de765d149887c751
+trades,futures/um ETCUSDT 2026-01-18,f72c16ff1e8af9d3
+trades,futures/um ROSEUSDT 2026-01-18,0a9cc27ea7792a53
+trades,futures/um ENJUSDT 2026-01-18,da922746c9f151e8
+trades,spot BTCUSDT 2026-01-18,84bf5a8b67ff4f77
+trades,futures/um BTCUSDT 2026-02-02,d98e89dc0a7914f9
+trades,futures/um ETHUSDT 2026-02-02,e8f0383e2668dc3f
+trades,futures/um XRPUSDT 2026-02-02,813508bd3bf7dc51
+trades,futures/um DOGEUSDT 2026-02-02,c773a0d9b8004286
+trades,futures/um LTCUSDT 2026-02-02,218688cf17223cec
+trades,futures/um ETCUSDT 2026-02-02,9f7b96dbefd952e4
+trades,futures/um ROSEUSDT 2026-02-02,a660c087919c3d08
+trades,futures/um ENJUSDT 2026-02-02,281579f32183e735
+trades,spot BTCUSDT 2026-02-02,103209e78fa60431
+trades,futures/um BTCUSDT 2026-02-17,e57e183778ea5102
+trades,futures/um ETHUSDT 2026-02-17,7e8fcbde0432edff
+trades,futures/um XRPUSDT 2026-02-17,f784361802840062
+trades,futures/um DOGEUSDT 2026-02-17,11ccce4beb48f2c2
+trades,futures/um LTCUSDT 2026-02-17,6ee700d652f8be09
+trades,futures/um ETCUSDT 2026-02-17,5365c00e2aacc95a
+trades,futures/um ROSEUSDT 2026-02-17,d9b2c1fe2cfdbc1b
+trades,futures/um ENJUSDT 2026-02-17,b6f7d6b1bc20e3ef
+trades,spot BTCUSDT 2026-02-17,c3835ba70ea9f671
+trades,futures/um BTCUSDT 2026-03-04,54587d48afd8b948
+trades,futures/um ETHUSDT 2026-03-04,7c64b464b612bc9e
+trades,futures/um XRPUSDT 2026-03-04,030303b09a85e4a4
+trades,futures/um DOGEUSDT 2026-03-04,c2742833725dc348
+trades,futures/um LTCUSDT 2026-03-04,a2e380d5a786bf1d
+trades,futures/um ETCUSDT 2026-03-04,c2d9edac80c0f508
+trades,futures/um ROSEUSDT 2026-03-04,453b0ced9c2c8435
+trades,futures/um ENJUSDT 2026-03-04,99655fc7b40f5496
+trades,spot BTCUSDT 2026-03-04,8e85ac94b7e746ea
+trades,futures/um BTCUSDT 2026-03-19,5f8612f62fff0e8a
+trades,futures/um ETHUSDT 2026-03-19,8d22b8e2b88821a9
+trades,futures/um XRPUSDT 2026-03-19,925abf2462ffe509
+trades,futures/um DOGEUSDT 2026-03-19,e3924fd5e653070d
+trades,futures/um LTCUSDT 2026-03-19,bb3bc0557599dc14
+trades,futures/um ETCUSDT 2026-03-19,194a64a40122c4bb
+trades,futures/um ROSEUSDT 2026-03-19,5d8c2d5925461771
+trades,futures/um ENJUSDT 2026-03-19,08a822fe41d28158
+trades,spot BTCUSDT 2026-03-19,1bd86e357f53a2a8
+trades,futures/um BTCUSDT 2026-04-03,83ccf43dd462de21
+trades,futures/um ETHUSDT 2026-04-03,01147f9ffcb72529
+trades,futures/um XRPUSDT 2026-04-03,9e00551e230d39db
+trades,futures/um DOGEUSDT 2026-04-03,2db37bb66f82a4ae
+trades,futures/um LTCUSDT 2026-04-03,a87c9fdb2fefe50c
+trades,futures/um ETCUSDT 2026-04-03,07e76851c0fe0ad7
+trades,futures/um ROSEUSDT 2026-04-03,b01f00b15cf967c3
+trades,futures/um ENJUSDT 2026-04-03,a4788105c7de8eeb
+trades,spot BTCUSDT 2026-04-03,f7be616ac57d2d0c
+trades,futures/um BTCUSDT 2026-04-18,3dc8cf2de0d23622
+trades,futures/um ETHUSDT 2026-04-18,fcfad3e63bfd945e
+trades,futures/um XRPUSDT 2026-04-18,0dfe652bd6180a04
+trades,futures/um DOGEUSDT 2026-04-18,94944eaa2860038e
+trades,futures/um LTCUSDT 2026-04-18,6461d4e7797d8d93
+trades,futures/um ETCUSDT 2026-04-18,c80a110929fd5ddc
+trades,futures/um ROSEUSDT 2026-04-18,edf18924e3bf079a
+trades,futures/um ENJUSDT 2026-04-18,c4e303af44f8fa2c
+trades,spot BTCUSDT 2026-04-18,236aa4365c502a58
+trades,futures/um BTCUSDT 2026-05-03,409cb5126df7f208
+trades,futures/um ETHUSDT 2026-05-03,ad083b5723b29ddd
+trades,futures/um XRPUSDT 2026-05-03,ab3ee8edc3adf403
+trades,futures/um DOGEUSDT 2026-05-03,ab18de75284d0130
+trades,futures/um LTCUSDT 2026-05-03,0f86d42ac87106f6
+trades,futures/um ETCUSDT 2026-05-03,7030624e694c51f6
+trades,futures/um ROSEUSDT 2026-05-03,6a62a10a77841fe9
+trades,futures/um ENJUSDT 2026-05-03,c0ba039d09d0eb1e
+trades,spot BTCUSDT 2026-05-03,554da93fd618518a
+trades,futures/um BTCUSDT 2026-05-18,c37fc40e9dae3958
+trades,futures/um ETHUSDT 2026-05-18,0a6c40242e9083c3
+trades,futures/um XRPUSDT 2026-05-18,f20474c114504e99
+trades,futures/um DOGEUSDT 2026-05-18,8b78527e24757919
+trades,futures/um LTCUSDT 2026-05-18,36bdb3aa9231c32a
+trades,futures/um ETCUSDT 2026-05-18,7c8481f4d7d2863f
+trades,futures/um ROSEUSDT 2026-05-18,7397580e78e8e6d2
+trades,futures/um ENJUSDT 2026-05-18,f4321cb488d7f1bc
+trades,spot BTCUSDT 2026-05-18,4fb867cc7af9d78b
+trades,futures/um BTCUSDT 2026-06-02,aef3b0e30d3a6822
+trades,futures/um ETHUSDT 2026-06-02,9264968d93d03b25
+trades,futures/um XRPUSDT 2026-06-02,659173eb55285818
+trades,futures/um DOGEUSDT 2026-06-02,0b5a980b0605de8b
+trades,futures/um LTCUSDT 2026-06-02,7da87897b8781782
+trades,futures/um ETCUSDT 2026-06-02,acf6f9231e91a35e
+trades,futures/um ROSEUSDT 2026-06-02,2ebba4a36ef9e9b6
+trades,futures/um ENJUSDT 2026-06-02,ae745b1d4480e4a6
+trades,spot BTCUSDT 2026-06-02,826260d25fdd0b6e
+trades,futures/um BTCUSDT 2026-06-17,b6b0c1137e3b52e5
+trades,futures/um ETHUSDT 2026-06-17,5b71e84d4049880a
+trades,futures/um XRPUSDT 2026-06-17,dba591483e94c70f
+trades,futures/um DOGEUSDT 2026-06-17,57eff10966162096
+trades,futures/um LTCUSDT 2026-06-17,018c1a3eeddac762
+trades,futures/um ETCUSDT 2026-06-17,4a9785107bf66b97
+trades,futures/um ROSEUSDT 2026-06-17,02229f92615dd7e0
+trades,futures/um ENJUSDT 2026-06-17,d16df1b0d3cad286
+trades,spot BTCUSDT 2026-06-17,990ae75ea768ce37
+trades,futures/um BTCUSDT 2026-07-02,9b917bce134d18c5
+trades,futures/um ETHUSDT 2026-07-02,dec324bac8dcc5db
+trades,futures/um XRPUSDT 2026-07-02,d8ed3c61d6b2c4ee
+trades,futures/um DOGEUSDT 2026-07-02,85cf4f52b39ed803
+trades,futures/um LTCUSDT 2026-07-02,ac71dd50736d6c37
+trades,futures/um ETCUSDT 2026-07-02,3f088e6a54272501
+trades,futures/um ROSEUSDT 2026-07-02,94abcca5959af9e3
+trades,futures/um ENJUSDT 2026-07-02,3bd5063ae242aaa5
+trades,spot BTCUSDT 2026-07-02,83992a1cbfcd571b
+trades,futures/um BTCUSDT 2026-07-17,a9b9c3cc76ece3a9
+trades,futures/um ETHUSDT 2026-07-17,0aaef1f791c6e6e1
+trades,futures/um XRPUSDT 2026-07-17,9dbbb2723bc4762e
+trades,futures/um DOGEUSDT 2026-07-17,9dfc547494bdcefd
+trades,futures/um LTCUSDT 2026-07-17,9eac09bff96b7f43
+trades,futures/um ETCUSDT 2026-07-17,c432c59c6735854f
+trades,futures/um ROSEUSDT 2026-07-17,41cd6640e9e40d18
+trades,futures/um ENJUSDT 2026-07-17,a81daf880f3d4d69
+trades,spot BTCUSDT 2026-07-17,c09015c99516618d
+trades,futures/um BTCUSDT 2026-08-01,ecc224622ab0eb34
+trades,futures/um ETHUSDT 2026-08-01,1b523dff360c0460
+trades,futures/um XRPUSDT 2026-08-01,21740380f4dfeac1
+trades,futures/um DOGEUSDT 2026-08-01,e7b66d67ab5e8aa3
+trades,futures/um LTCUSDT 2026-08-01,c653c668dd3c5413
+trades,futures/um ETCUSDT 2026-08-01,7d97d5c730350a0a
+trades,futures/um ROSEUSDT 2026-08-01,5ec337ebfb2ba8e0
+trades,futures/um ENJUSDT 2026-08-01,41dc2c39e7e69493
+trades,spot BTCUSDT 2026-08-01,639ba3f7c44dd610
+trades,futures/um BTCUSDT 2026-08-16,5eab7e29379f8d22
+trades,futures/um ETHUSDT 2026-08-16,90c22cd5d035f6e1
+trades,futures/um XRPUSDT 2026-08-16,a4b1b1fa27b7d618
+trades,futures/um DOGEUSDT 2026-08-16,dd3e9b1cec518c7a
+trades,futures/um LTCUSDT 2026-08-16,ea0e103c567f2bb4
+trades,futures/um ETCUSDT 2026-08-16,d0b766893a3eb75b
+trades,futures/um ROSEUSDT 2026-08-16,58cddb6ff520b239
+trades,futures/um ENJUSDT 2026-08-16,cb8dd015e45b9ab2
+trades,spot BTCUSDT 2026-08-16,22d3f726a21b178e
+trades,futures/um BTCUSDT 2026-08-31,ed03e09420b7bd8d
+trades,futures/um ETHUSDT 2026-08-31,70147a6785a00b18
+trades,futures/um XRPUSDT 2026-08-31,9ec49809d762dbbb
+trades,futures/um DOGEUSDT 2026-08-31,b596f4ec37ea0d82
+trades,futures/um LTCUSDT 2026-08-31,adb2efc165843c0c
+trades,futures/um ETCUSDT 2026-08-31,84dd84f97aaa51a3
+trades,futures/um ROSEUSDT 2026-08-31,77d11ee7f3eaad57
+trades,futures/um ENJUSDT 2026-08-31,f45e0c36e59330b4
+trades,spot BTCUSDT 2026-08-31,b922c320bbbdd2e3
+trades,futures/um BTCUSDT 2026-09-15,2701b556290e6d4e
+trades,futures/um ETHUSDT 2026-09-15,ddf81dbd7dd1e76f
+trades,futures/um XRPUSDT 2026-09-15,d95fc8979006f679
+trades,futures/um DOGEUSDT 2026-09-15,eb632032abf8edbd
+trades,futures/um LTCUSDT 2026-09-15,d9db073bf02818a7
+trades,futures/um ETCUSDT 2026-09-15,3e3a234f09f4187c
+trades,futures/um ROSEUSDT 2026-09-15,d73cebae1edd1ef6
+trades,futures/um ENJUSDT 2026-09-15,189e434c082c9ba0
+trades,spot BTCUSDT 2026-09-15,5932c3b4ea047dd6
+trades,futures/um BTCUSDT 2026-09-30,6f47ae871b7729f5
+trades,futures/um ETHUSDT 2026-09-30,a23b526780fe0510
+trades,futures/um XRPUSDT 2026-09-30,00d5268cd2a3b606
+trades,futures/um DOGEUSDT 2026-09-30,e415c0056cc67743
+trades,futures/um LTCUSDT 2026-09-30,bf5fac2c9bcdda19
+trades,futures/um ETCUSDT 2026-09-30,aaaada769b54982f
+trades,futures/um ROSEUSDT 2026-09-30,365f88ffa4ecf14d
+trades,futures/um ENJUSDT 2026-09-30,4e0c04cdddefdc05
+trades,spot BTCUSDT 2026-09-30,536651e070c83166
+trades,futures/um BTCUSDT 2026-10-15,adc383072addcedd
+trades,futures/um ETHUSDT 2026-10-15,df6d164828ba5924
+trades,futures/um XRPUSDT 2026-10-15,ce14bf172b245b03
+trades,futures/um DOGEUSDT 2026-10-15,cb530f666806b8ba
+trades,futures/um LTCUSDT 2026-10-15,927ef867333e8ce5
+trades,futures/um ETCUSDT 2026-10-15,a4612f572a90bb3f
+trades,futures/um ROSEUSDT 2026-10-15,0f2ec2f3dcd67496
+trades,futures/um ENJUSDT 2026-10-15,b7c1ec2cf2d6f9a3
+trades,spot BTCUSDT 2026-10-15,b578efdc3d915adc
+trades,futures/um BTCUSDT 2026-10-30,9535b467b70e49f7
+trades,futures/um ETHUSDT 2026-10-30,0ce9cf8f5137f090
+trades,futures/um XRPUSDT 2026-10-30,1ee6f0e16ee95724
+trades,futures/um DOGEUSDT 2026-10-30,7f7ccba3f3ab0053
+trades,futures/um LTCUSDT 2026-10-30,7919d6b019ad2133
+trades,futures/um ETCUSDT 2026-10-30,7f59c80d34fb23ac
+trades,futures/um ROSEUSDT 2026-10-30,4f0c3f2d206b8946
+trades,futures/um ENJUSDT 2026-10-30,54161c315698d9f9
+trades,spot BTCUSDT 2026-10-30,bf7abcba697e2a06
+trades,futures/um BTCUSDT 2026-11-14,82d0e860606cba83
+trades,futures/um ETHUSDT 2026-11-14,73db64e597c69f47
+trades,futures/um XRPUSDT 2026-11-14,aff5efe7ec621236
+trades,futures/um DOGEUSDT 2026-11-14,27ad948b5796782c
+trades,futures/um LTCUSDT 2026-11-14,f34045c57d3db143
+trades,futures/um ETCUSDT 2026-11-14,409657bd7f9555d1
+trades,futures/um ROSEUSDT 2026-11-14,2ad25a0557cf5928
+trades,futures/um ENJUSDT 2026-11-14,976564a9a1cab66d
+trades,spot BTCUSDT 2026-11-14,e3477b027a11b53e
+trades,futures/um BTCUSDT 2026-11-29,49e56718e5df7a84
+trades,futures/um ETHUSDT 2026-11-29,5d4aa16e65c0b596
+trades,futures/um XRPUSDT 2026-11-29,8340478b3dbe8883
+trades,futures/um DOGEUSDT 2026-11-29,5572e89871468958
+trades,futures/um LTCUSDT 2026-11-29,7d5443d8b3259433
+trades,futures/um ETCUSDT 2026-11-29,76aadf4647b7e40d
+trades,futures/um ROSEUSDT 2026-11-29,60a1425f1b0fa936
+trades,futures/um ENJUSDT 2026-11-29,1207a2e26ef66de3
+trades,spot BTCUSDT 2026-11-29,ca18ab71fe26d570
+trades,futures/um BTCUSDT 2026-12-14,499cadd75290ca56
+trades,futures/um ETHUSDT 2026-12-14,57979d8004b10bce
+trades,futures/um XRPUSDT 2026-12-14,be71fc084e2f122f
+trades,futures/um DOGEUSDT 2026-12-14,7bdfcd75578ceac3
+trades,futures/um LTCUSDT 2026-12-14,2cb8e5fe2d773a7d
+trades,futures/um ETCUSDT 2026-12-14,aa0d428ef91766a2
+trades,futures/um ROSEUSDT 2026-12-14,ced67c6189e67f9d
+trades,futures/um ENJUSDT 2026-12-14,28be9463fe606d3d
+trades,spot BTCUSDT 2026-12-14,2145420e787d4155
+candles,0GUSDT,2d27756f2b4f6fb6
+candles,1000000BOBUSDT,6a83fdf2a29c330d
+candles,1000000MOGUSDT,893023aa512a34c8
+candles,1000BONKUSDT,68f38e11e7144787
+candles,1000BTTCUSDT,a620d14767795a58
+candles,1000CATUSDT,a95413440e5b0929
+candles,1000CHEEMSUSDT,e0bfa767a3211ef1
+candles,1000FLOKIUSDT,98aeffe0eb9c20ac
+candles,1000LUNCUSDT,581f79e3381fb64f
+candles,1000PEPEUSDT,947ca663dbbc1638
+candles,1000RATSUSDT,69dcd5698fa5dabb
+candles,1000SATSUSDT,b53a40c177c17bac
+candles,1000SHIBUSDT,d69424531a5157e9
+candles,1000WHYUSDT,a5d8745b4dba0293
+candles,1000XECUSDT,2d37219ffda7b51e
+candles,1000XUSDT,01a98cdd98f5b7f2
+candles,1INCHUSDT,8a363d1a6a43363e
+candles,1MBABYDOGEUSDT,590bb01d0cc0dcf3
+candles,2ZUSDT,0597c85b05b5d61f
+candles,42USDT,e2d04941b00c6485
+candles,4USDT,97a567e1d05ea971
+candles,A2ZUSDT,638a914a1524582f
+candles,AAOIUSDT,cc8ca51a14eee3a2
+candles,AAPLUSDT,74e90ae53d524288
+candles,AAVEUSDT,99cfbcd6fec64236
+candles,ABBVUSDT,b7f7d34eace98da2
+candles,ACEUSDT,f008b513cdfd1a58
+candles,ACHUSDT,41a6cdba0bbea3b3
+candles,ACNUSDT,0e0471663cb8a096
+candles,ACTUSDT,e7083df7cd349fca
+candles,ACUUSDT,a98fb255862cc139
+candles,ACXUSDT,bb0f81bb703a383f
+candles,ADAUSDT,91012e39743a2e52
+candles,ADBEUSDT,a8915cc3770400f7
+candles,AERGOUSDT,92da4d0857e2eeda
+candles,AEROUSDT,99ab39585a1e1db3
+candles,AEVOUSDT,f29013a48edcbe97
+candles,AGIXUSDT,4398ac45cefad938
+candles,AGLDUSDT,9666759b5bfa9ed9
+candles,AGPUUSDT,43492f22f4716c7d
+candles,AGTUSDT,c305c9df8586e601
+candles,AI16ZUSDT,5c6ea56fb5e05e97
+candles,AIAUSDT,ca688ba9028f0a2a
+candles,AIGENSYNUSDT,eac70054637e62cf
+candles,AINUSDT,d1e522f66947e91a
+candles,AIOTUSDT,580f282d2dcb86e3
+candles,AIOUSDT,cc7ffdcdae1035c2
+candles,AIUSDT,3e09183bc5044d44
+candles,AIXBTUSDT,931d9b9374d0b53e
+candles,AKAMUSDT,05c59d2c12f89dff
+candles,AKEUSDT,6a152ee4e2ebacec
+candles,AKROUSDT,930bf2ddf967dc8d
+candles,AKTUSDT,467b4f3915beb802
+candles,ALABUSDT,b9dab7263492f9e4
+candles,ALCHUSDT,db6a06b501234d51
+candles,ALGOUSDT,6c2e2eee9628b21e
+candles,ALICEUSDT,2daef4f7261a9795
+candles,ALLOUSDT,0589f311e260b4cb
+candles,ALLUSDT,4383121b505c5025
+candles,ALPACAUSDT,28d4dd68c3a13eed
+candles,ALPHAUSDT,012a8852d4f78074
+candles,ALPINEUSDT,f3484bce4796f375
+candles,ALTUSDT,2f14d09dbc1a8787
+candles,AMATUSDT,9374708052fc563b
+candles,AMBUSDT,24aa34c9c6f0cd3d
+candles,AMCUSDT,6eb019a5e8181886
+candles,AMDLUSDT,cf9ee39fd3e83438
+candles,AMDUSDT,094dc2621b28956c
+candles,AMGNUSDT,d00c16e90a0254e5
+candles,AMZNUSDT,a28f292f75eb5115
+candles,ANCUSDT,b8d728ce5116c79f
+candles,ANETUSDT,31780ba5867dc1b6
+candles,ANIMEUSDT,6502d4c58d168ffe
+candles,ANKRUSDT,d7435fa3a0cb77f9
+candles,ANTHROPICUSDT,5d90fe8112a21701
+candles,ANTUSDT,7b567603db154cea
+candles,APEUSDT,1ae4e7ad11825c63
+candles,API3USDT,52ae90637e4a2615
+candles,APLDUSDT,09657e63937ddc99
+candles,APPUSDT,8ba9810d2326345b
+candles,APRUSDT,b11b7a65c8e9e118
+candles,APTUSDT,6e7e85291198d912
+candles,ARBUSDT,ad20a8eb4cb77a6d
+candles,ARCUSDT,59cb666427b0b9b8
+candles,ARIAUSDT,7b411b1285e80f2c
+candles,ARKMUSDT,260d3d1fc83564f0
+candles,ARKUSDT,acd2a172e65bdb14
+candles,ARMUSDT,a19b89ef163459dc
+candles,ARPAUSDT,d53bccf828bb2379
+candles,ARTYUSDT,9737091da181f872
+candles,ARUSDT,d7584b17518e4849
+candles,ARXUSDT,b216b7e2d8755ae2
+candles,ASMLUSDT,9a85cf422e7949e0
+candles,ASRUSDT,2e7be91d50f80f13
+candles,ASTERUSDT,5ac959c3b38219d4
+candles,ASTRUSDT,07f2ee3c2fea7474
+candles,ASTSUSDT,0b810ad81474d4b5
+candles,ATAUSDT,608f817e4690d840
+candles,ATHUSDT,aad2e1242356a2cf
+candles,ATOMUSDT,941a815965c21115
+candles,ATUSDT,67beef8ee1addb73
+candles,AUCTIONUSDT,e7d0195e8d7d84d6
+candles,AUDIOUSDT,5ae3a1e3fc6fa804
+candles,AUSDT,d5cb1cf9c68cfd6e
+candles,AVAAIUSDT,825acbb3d36e0c8d
+candles,AVAUSDT,33a3f0577704a522
+candles,AVAXUSDT,89059e806cc5edaa
+candles,AVGOUSDT,28720463a93b2896
+candles,AVNTUSDT,1fa0a3dd82ca894b
+candles,AWEUSDT,5d8bf9af27ad3065
+candles,AXLUSDT,54e97248923d3a06
+candles,AXSUSDT,c1238e1b525c1abe
+candles,AXTIUSDT,b345e95a056e58d1
+candles,AZTECUSDT,0a3b6edef3f4861c
+candles,B2USDT,35e7b865464db8d6
+candles,B3USDT,753d5cb0c03d7972
+candles,BABAUSDT,2baef825996f555c
+candles,BABYUSDT,e6e1c37ea36d0942
+candles,BACUSDT,d0d6b405756bfbec
+candles,BADGERUSDT,927c0ac09a6adf3c
+candles,BAKEUSDT,43c36706868ad832
+candles,BALUSDT,eaacb86bc625d5e7
+candles,BANANAS31USDT,df91a7e850f514f5
+candles,BANANAUSDT,a5aac7e179ca3f7e
+candles,BANDUSDT,0a71db7838fc6bee
+candles,BANKUSDT,7c01e0fe18136b6b
+candles,BANUSDT,da130ffdfc70c607
+candles,BARDUSDT,69ec751ae5df4ee3
+candles,BASEDUSDT,35a90b9387814ebe
+candles,BASUSDT,34eeb2616df1635c
+candles,BATUSDT,50c3379632f8d0fe
+candles,BBUSDT,503d7195f7b9f157
+candles,BBXUSDT,5bc3a6bac2179e27
+candles,BCHUSDT,d6c3ee7c18626af9
+candles,BDXNUSDT,94844957c7a3dc32
+candles,BEAMXUSDT,d838a6d8beae5733
+candles,BEATUSDT,b4278e859d8a2d50
+candles,BELUSDT,f783d9cf2b328379
+candles,BERAUSDT,4ed04fea0370dfa3
+candles,BEUSDT,8d7aadcf6121a79d
+candles,BICOUSDT,a4fa69247ebba6e0
+candles,BIDUSDT,ef426feaae59692a
+candles,BIGTIMEUSDT,ad4433693b21a63e
+candles,BILLUSDT,d1519687d5cdf7a0
+candles,BIOUSDT,c552119e9a447cca
+candles,BIRBUSDT,626a651add2d5aed
+candles,BITOUSDT,6bde54a75112e68e
+candles,BLESSUSDT,d99a393a40cd6c34
+candles,BLUAIUSDT,f65931f3bc457cf8
+candles,BLUEBIRDUSDT,a83c1d4c6fe92e3d
+candles,BLURUSDT,71833dc9f4feaf7b
+candles,BLZUSDT,45fe5c1f26f9da3f
+candles,BMNRUSDT,103079a9cec9e9a8
+candles,BMTUSDT,c74a0bc23e84b03b
+candles,BNBUSDT,938afcd292a6bf81
+candles,BNCUSDT,8229ebd1ce5c2cea
+candles,BNTUSDT,9e317d52d2b71173
+candles,BNXUSDT,08bca94910aa001a
+candles,BOBUSDT,f59b1c7a4225d51d
+candles,BOMEUSDT,0dae3a0d250658b5
+candles,BONDUSDT,78417bf8fcc96c3c
+candles,BOTUSDT,a33d4700e20922c6
+candles,BRETTUSDT,04b9c41aa9aaba99
+candles,BREVUSDT,0e59308bf7fe8f75
+candles,BRKBUSDT,738b9979744c5023
+candles,BROCCOLI714USDT,66f97233c2b8abbc
+candles,BROCCOLIF3BUSDT,2992e2dc38a61828
+candles,BRUSDT,bbdf0e046e82eb12
+candles,BSBUSDT,e3c6491703d5cd42
+candles,BSPUSDT,15c34ba15da97e2a
+candles,BSVUSDT,8f121f9e10c4d7cb
+candles,BSWUSDT,8c034121e84bf572
+candles,BTCDOMUSDT,b3513e2ccf4beef8
+candles,BTCSTUSDT,7d8d31f44531311c
+candles,BTCUSDT,2afcdca5d93335bd
+candles,BTRUSDT,ef98898f9a809b69
+candles,BTSUSDT,58b1049a3abdbb1c
+candles,BTTUSDT,92cb01b5596034ed
+candles,BTWUSDT,e2771292e81d4650
+candles,BULLAUSDT,13912c363f5e9a84
+candles,BUSDT,f6b2827ffa2f058a
+candles,BWETUSDT,7e4fa36012895106
+candles,BXUSDT,68a5c533dafce97a
+candles,BYDUSDT,39cb19bf89b488ac
+candles,BZRXUSDT,ee11950fa5c316fb
+candles,BZUSDT,de9187e8c142399b
+candles,C98USDT,26abe3417dbbcfc4
+candles,CAKEUSDT,778fcaf0db37e8e7
+candles,CAPUSDT,f2f0c2b5cfd93339
+candles,CARVUSDT,36ad16a3d08c3cc9
+candles,CATIUSDT,ac1714ff7d1ec033
+candles,CATUSDT,63117d564200922a
+candles,CBRSUSDT,044ae4b73a160e34
+candles,CCJUSDT,cf0343f1937ab7fa
+candles,CCUSDT,f2f69038fed9d52b
+candles,CEGUSDT,0554a1fe922c68bf
+candles,CELOUSDT,824850dabfcf6e6c
+candles,CELRUSDT,809519ad7079285f
+candles,CETUSUSDT,bcec76ef824396ae
+candles,CFGUSDT,8648ceae62a67c8b
+candles,CFXUSDT,d31ea3b41769b575
+candles,CGPTUSDT,35aa204f6121a859
+candles,CHESSUSDT,22e94460c2a66df4
+candles,CHILLGUYUSDT,2c04a432cca5c003
+candles,CHIPUSDT,652c957a2b339ce9
+candles,CHRUSDT,0978b1838a2f3eac
+candles,CHZUSDT,202250690ede4a5b
+candles,CIENUSDT,4d1173f4200eb81f
+candles,CKBUSDT,bc3178645fc50ff5
+candles,CLANKERUSDT,1cd4ff89d6285f14
+candles,CLOUSDT,a93a7a2ebecaa191
+candles,CLUSDT,4099fc9c77b8f837
+candles,COAIUSDT,3dc8685793fecf2b
+candles,COCOSUSDT,0d2e9cbcabe8acce
+candles,COHRUSDT,6a35185afa593a7b
+candles,COINUSDT,af6a0593b9671073
+candles,COLLECTUSDT,d04d8e39430e2b78
+candles,COMBOUSDT,9faa2f2d0267a2a3
+candles,COMMONUSDT,4b09f6be5fc41282
+candles,COMPUSDT,ada968d31d8e62f7
+candles,COOKIEUSDT,cd5cfa752ab53509
+candles,COPPERUSDT,64f2405d0af1379f
+candles,COSTUSDT,72870665dd3c3db5
+candles,COSUSDT,c8fd92e57b7ca958
+candles,COTIUSDT,e9d54a29c4de7d67
+candles,COWUSDT,c3dabac0a4289a47
+candles,CRCLUSDT,f7963bf6331daf0d
+candles,CRDOUSDT,7f4779685034a2df
+candles,CRMLUSDT,5a2e341630775de8
+candles,CRMUSDT,299e7a44af18679b
+candles,CROSSUSDT,15850a71416a67ac
+candles,CRVUSDT,d349ed7ea44223b2
+candles,CRWDUSDT,cf5b6f010dfe05c1
+candles,CRWVUSDT,c5d13b8d4752ce1a
+candles,CSCOUSDT,67e651b2015570ea
+candles,CSOPSAMSUNG2LUSDT,a259951ff2e8f566
+candles,CSOPSKHYNIX2LUSDT,629b783456f6245e
+candles,CTKUSDT,6857f0bde24aa1e4
+candles,CTRUSDT,3ae394a741fb5228
+candles,CTSIUSDT,b145089428a5cdcd
+candles,CTUSDT,4d397416b178a0b2
+candles,CUDISUSDT,ff1afbee58dd4b94
+candles,CUSDT,40db203cb83fd074
+candles,CVCUSDT,a4c068561b47e385
+candles,CVNAUSDT,4653be9cf2212709
+candles,CVXUSDT,b405e87621486782
+candles,CXMTUSDT,c2214437d8724b44
+candles,CYBERUSDT,9e312a83bf511994
+candles,CYPHUSDT,cdede1afba0e8834
+candles,CYSUSDT,009fa48c29b60b85
+candles,DAMUSDT,42dfcf70ab413daa
+candles,DARUSDT,276add8b840fce97
+candles,DASHUSDT,806c178969664cf3
+candles,DATAIPUSDT,6d2242c9eb19ef48
+candles,DDOGUSDT,5fd266b8d1387d1b
+candles,DEEPUSDT,0ff6f1636df05994
+candles,DEFIUSDT,c121abc58605bcaa
+candles,DEGENUSDT,f309b6b6d223ab88
+candles,DEGOUSDT,61381cdafbec1798
+candles,DELLUSDT,066fbe2099137f47
+candles,DENTUSDT,c45155da923ef133
+candles,DEXEUSDT,a7c233acd72e9f25
+candles,DFUSDT,68da5cca0493627e
+candles,DGBUSDT,eb7f655672611fbb
+candles,DIAUSDT,d03a87faea96061f
+candles,DISUSDT,b7fa8ffbd95df74e
+candles,DJTUSDT,5dd1a874b0b0a006
+candles,DKNGUSDT,c285a0517fbe00f4
+candles,DMCUSDT,92655944f53cf0a5
+candles,DODOUSDT,15be9c4aeb48575c
+candles,DODOXUSDT,ff88e689efb47860
+candles,DOGEUSDT,926bdf457f5ec661
+candles,DOGSUSDT,79d1318d9fc4e06f
+candles,DOLOUSDT,f7ee900b47ddf1ea
+candles,DOODUSDT,d9907ebc42606b0d
+candles,DOSUSDT,28e9cd32ebe0ed21
+candles,DOTECOUSDT,ed11144850786723
+candles,DOTUSDT,fc71a46d0696f14c
+candles,DRAMUSDT,6f2ee8220ba01604
+candles,DRIFTUSDT,20d981ca254ff8a0
+candles,DUSDT,7db8b6ce2f088ab3
+candles,DUSKUSDT,8659f8c3cac7600c
+candles,DYDXUSDT,00664934952bcc51
+candles,DYMUSDT,03c8695760cadc50
+candles,EBAYUSDT,0948ef9f1d3ab9d8
+candles,EDENUSDT,254e18ed01a05023
+candles,EDGEUSDT,087dec9667d186d6
+candles,EDUUSDT,02d3bf651501ce3b
+candles,EGLDUSDT,8921b674c13918b3
+candles,EIDOUSDT,20eee96cf0870a55
+candles,EIGENUSDT,e9bfabef92f10916
+candles,ELSAUSDT,8b24492a2029c802
+candles,ENAUSDT,9b1e4d738f7eaf3d
+candles,ENJUSDT,d9b6abf038b6ccde
+candles,ENSOUSDT,df0b9f05a9ab36cb
+candles,ENSUSDT,382a964111188dcb
+candles,EOSUSDT,e38ca0e6851aaed0
+candles,EPICUSDT,aea52d0cd65ff96c
+candles,EPTUSDT,24e45a0464b39dd1
+candles,EQTUSDT,94f619953919c493
+candles,ERAUSDT,341df4c8bd581e21
+candles,ESPORTSUSDT,020269839c1dee4d
+candles,ESPUSDT,7c2070c7e7775ce6
+candles,ETCUSDT,0fd4a64b024d445d
+candles,ETHFIUSDT,e0b6bd2622a7ebb5
+candles,ETHUSDT,3d74cf8f77f0448d
+candles,ETHWUSDT,ca2d490dd4372b6a
+candles,ETNUSDT,b566885eaa1b05cc
+candles,EULUSDT,4dcba0fb97af6753
+candles,EVAAUSDT,eeb8638fec80726d
+candles,EWJUSDT,d121b0f3d32e7542
+candles,EWTUSDT,5cad420c6b42458a
+candles,EWYUSDT,1c71c4b03e1c56fa
+candles,EWZSUSDT,4404ca51c360b4dc
+candles,EWZUSDT,01fc9777636a62fb
+candles,FARTCOINUSDT,b648ee2db6d0539d
+candles,FETUSDT,9c1010f1f1756894
+candles,FFUSDT,fda4166f289435d3
+candles,FHEUSDT,82b7ba89b22a2e50
+candles,FIDAUSDT,64f41d003ea68bf2
+candles,FIGHTUSDT,2d2984f3663fad3e
+candles,FILUSDT,673b5ddd38028306
+candles,FIOUSDT,d38c7f34c795bea0
+candles,FISUSDT,233e775142415680
+candles,FLEXUSDT,92c8c3f831f1e29d
+candles,FLMUSDT,a6097b22105a7f31
+candles,FLNCUSDT,3241312e16dd0b9c
+candles,FLOCKUSDT,23eca6f7905424ff
+candles,FLOWUSDT,a3762566c1fb9de9
+candles,FLUIDUSDT,bfe459fc7dbe2c42
+candles,FLUXUSDT,69495fae02f59da2
+candles,FOGOUSDT,bca242f67b0e7d82
+candles,FOLKSUSDT,bfd1eb2c59d06f0a
+candles,FOOTBALLUSDT,12d2968023bc82c6
+candles,FORMUSDT,eaedc4f80aaa3dfa
+candles,FORTHUSDT,cbe985f3649bd01a
+candles,FRAXUSDT,7d7ae0e0040c5205
+candles,FRHCUSDT,db104b00d9a69a09
+candles,FRONTUSDT,e16c7871b215fc46
+candles,FTMUSDT,2a10ffa003c2bdf1
+candles,FTTUSDT,7e8652a736e023f3
+candles,FUNUSDT,d8f6eed418a6cf76
+candles,FUSDT,ae7450d5c9cf6d02
+candles,FWDIUSDT,f216a6ae7e96b864
+candles,FXSUSDT,603c62548db943db
+candles,GALAUSDT,389f98cef35e804a
+candles,GALUSDT,c7bdbebd53f956c8
+candles,GASUSDT,23b2e623eabf1c64
+candles,GDXUSDT,42563c20ff7ef422
+candles,GENIUSUSDT,f63f6e358f9cf9ac
+candles,GEVUSDT,bdd851cfce3b5869
+candles,GHSTUSDT,21e32228c281646b
+candles,GIGADEVUSDT,94a9b561dddac9ba
+candles,GIGGLEUSDT,0f49763521bbd34c
+candles,GLMRUSDT,0ccdde9d19a03221
+candles,GLMUSDT,146a472bea97ee60
+candles,GLWUSDT,19ff609c73b56e5d
+candles,GMEUSDT,06e188cb88be61d1
+candles,GMTUSDT,109811cf9ff84ec4
+candles,GMXUSDT,29634fd4a5d5bad1
+candles,GOATUSDT,8534395d2f6af600
+candles,GOOGLUSDT,781f2ab498a7100f
+candles,GPROUSDT,ef068b1ab8dbb8df
+candles,GPSUSDT,ebcaca495112b545
+candles,GRAMUSDT,ed9046161b3fa443
+candles,GRASSUSDT,0c5425603ed79cfc
+candles,GRIFFAINUSDT,e5193d1ad0ee97a4
+candles,GRTUSDT,f079b207097f7179
+candles,GRVTUSDT,ba8d5a01fe0ac949
+candles,GSUSDT,7e2ad64c315e65df
+candles,GTCUSDT,ca0f8934b313d459
+candles,GTLBUSDT,4df1c94c94c590f2
+candles,GUAUSDT,cdef39f812f49660
+candles,GUNUSDT,9083faa7467047c8
+candles,GUSDT,53a72f56227c107e
+candles,GWEIUSDT,5aee304dd8869f9f
+candles,HAEDALUSDT,6b8a09749af7cbfa
+candles,HANAUSDT,2ce430912cd40a44
+candles,HANMIUSDT,b591d4dc8479dd79
+candles,HBARUSDT,91051610dde9bd82
+candles,HDUSDT,8ed7ace2d1c94c33
+candles,HEIUSDT,284e5c6c2ad976b6
+candles,HEMIUSDT,4308409dde21d39d
+candles,HFTUSDT,ef9fd7b19765cf64
+candles,HIFIUSDT,67f43ca197d34997
+candles,HIGHUSDT,87aae39ec9b9b269
+candles,HIMSUSDT,3ecd5937f81b2313
+candles,HIPPOUSDT,1fe9632550404f4b
+candles,HIVEUSDT,f67b700ef6c6b297
+candles,HK0625USDT,3bde8f15a1fd8a47
+candles,HK0700USDT,bf2ee47c9790f816
+candles,HK0992USDT,e7163ce87f5763aa
+candles,HK1810USDT,0ff0841b4f44c042
+candles,HK1888USDT,cd7b82de2414efd5
+candles,HMSTRUSDT,e1eece2b95d82182
+candles,HNTUSDT,afba6446eca602df
+candles,HOLOUSDT,e56eedd234d81ed7
+candles,HOMEUSDT,63a9e130dd22ba6f
+candles,HOODUSDT,67b4fafb0258e713
+candles,HOOKUSDT,c66854df7d762303
+candles,HOTUSDT,6c83d2a2f4848c48
+candles,HPEUSDT,2fe449428f43f6a6
+candles,HUMAUSDT,ed382e8387260707
+candles,HUSDT,42fc82bae8f16574
+candles,HUTUSDT,597a2c0c3bec9725
+candles,HYPERUSDT,2513c4d2f57f885d
+candles,HYPEUSDT,103cf1195cf9d923
+candles,HYUNDAIUSDT,fb4f6ff9c19448df
+candles,IBITUSDT,ab247afaf7905342
+candles,IBKRUSDT,53d06e4013f0fc72
+candles,IBMUSDT,b8eb18d0d0ad5567
+candles,ICNTUSDT,a7b320e123736c9e
+candles,ICPUSDT,fb46f1b3a11978d1
+candles,ICXUSDT,cee57585291e8386
+candles,IDEXUSDT,1949e7e21f42ec24
+candles,IDOLUSDT,662412521f567c6e
+candles,IDUSDT,66a3292af7d9cfcd
+candles,IGVUSDT,8df69c9bff606814
+candles,ILVUSDT,bdb00a2cfd8c7a4b
+candles,IMXUSDT,0ce09f0932e97a84
+candles,INITUSDT,afb484d84132b28f
+candles,INJUSDT,21941c2a768f6abe
+candles,INTCUSDT,a1092d873e35519b
+candles,INTWUSDT,6c06f50812112ef7
+candles,INUSDT,4eebdac2637eebd3
+candles,INXUSDT,64b8b0ea6bdd8dab
+candles,IONQUSDT,e6623fcecd92ab9a
+candles,IOSTUSDT,c4317cd089a02d53
+candles,IOTAUSDT,fc4e7b443bac62a8
+candles,IOTXUSDT,f21444dcfbc2870d
+candles,IOUSDT,fb84df940e3b5d4a
+candles,IPUSDT,8980acc35695e0b8
+candles,IRENUSDT,2699fa74cb2d1fa7
+candles,IRUSDT,8d834dd1f640ef2a
+candles,IRYSUSDT,f1e921a2d20ec8bc
+candles,IWMUSDT,ca513ede91af1780
+candles,JASMYUSDT,c52f22166a21d901
+candles,JCTUSDT,e071bd5f632129c8
+candles,JELLYJELLYUSDT,364f1f20b9bb8e7e
+candles,JNJUSDT,5dd4ad7c609322a3
+candles,JOEUSDT,e50d507781ee426d
+candles,JPMUSDT,fe4ef3b2a85237dd
+candles,JSTUSDT,a25a535c47e703be
+candles,JTOUSDT,6fe318314a864181
+candles,JUPUSDT,f60eeb769529ecdb
+candles,KAIAUSDT,fc3742a6f3bc171e
+candles,KAITOUSDT,8deca21d9328ee0d
+candles,KASUSDT,aa6993fa5bb4651a
+candles,KATUSDT,b5b060cc6b4ebb18
+candles,KAVAUSDT,e164cff0bb4e232e
+candles,KDAUSDT,f99eceaf6302719a
+candles,KEEPUSDT,3a7f83081bff5e1b
+candles,KERNELUSDT,a734d7d4910eb728
+candles,KEYUSDT,b943ad5087b0eacf
+candles,KGENUSDT,dab89c39e2b36d7c
+candles,KITEUSDT,457d085d284b9fad
+candles,KLACUSDT,6720d569be085443
+candles,KLAYUSDT,7c9e5cc2356e38ad
+candles,KMNOUSDT,8d6d1722d59c8ddf
+candles,KNCUSDT,5d3d8afbd7a83e16
+candles,KODEX200USDT,194be35111f70552
+candles,KOMAUSDT,9f5155fed80a392b
+candles,KORUUSDT,bfcaaedf08ba6a0c
+candles,KOUSDT,760b63b7933aa263
+candles,KSMUSDT,f79839d81448036e
+candles,KSTRUSDT,9d1386df24d8e0bc
+candles,KUAISHOUUSDT,b9cb376ac16bbc0e
+candles,LABUSDT,b72733f8d34ddb0e
+candles,LAUSDT,8aaf59cd6696fb9d
+candles,LAYERUSDT,ffbd7d265398545b
+candles,LDOUSDT,f4f9450259d40022
+candles,LENDUSDT,e4cfb24801ac211e
+candles,LEVERUSDT,3ae6298ba2c3fed2
+candles,LGELECTRONICSUSDT,1c79d24f56764ce7
+candles,LIGHTUSDT,92300a8af93dca39
+candles,LINAUSDT,91ce9da41c5028a3
+candles,LINEAUSDT,2c37b894fdc66e5c
+candles,LINKUSDT,50faec96fe23f0ff
+candles,LISTAUSDT,50ba8381ad2a3091
+candles,LITEUSDT,c0319eb652d2eb3d
+candles,LITUSDT,e8d135871586fda1
+candles,LLYUSDT,dcbf37cbe4640869
+candles,LOKAUSDT,1ae3d8862c6d0ffb
+candles,LOOMUSDT,58ab6ca048e1e51d
+candles,LPTUSDT,79bf33611748101f
+candles,LQTYUSDT,851616458208afbb
+candles,LRCUSDT,52a89335b224fcd5
+candles,LRCXUSDT,9b31565a4de34e4a
+candles,LSKUSDT,78707fc2c42fca6e
+candles,LTCUSDT,99a433a62fc71ef9
+candles,LUMIAUSDT,cb7fa4b6d95e52a5
+candles,LUNA2USDT,acc981b0ed2fa911
+candles,LUNAUSDT,bbed9429bd8b5efd
+candles,LYNUSDT,e45535c052c6ebdf
+candles,LYTEUSDT,936823f2e74d58e9
+candles,MAGICUSDT,f326e5525edf125b
+candles,MAGMAUSDT,ffb9c682ddc260c1
+candles,MANAUSDT,640d248d2a857fec
+candles,MANTAUSDT,a4806b3d12c92975
+candles,MANTRAUSDT,4e41f7a954ddd676
+candles,MARAUSDT,fde182c776bc20cd
+candles,MARSCOINUSDT,8ed3e3fbf7865ab3
+candles,MASKUSDT,b3f5c3924c565b5b
+candles,MATICUSDT,013fb2acefbd1106
+candles,MAVIAUSDT,3a869d041c238142
+candles,MAVUSDT,cb71e14e015a3964
+candles,MBLUSDT,4e8715832837ca64
+candles,MBOXUSDT,b8f29bfe0ba5e8dd
+candles,MCDUSDT,0bdb0f29bc6ff8f9
+candles,MDBUSDT,1bb236bae9cd9e95
+candles,MDTUSDT,db9e5afbc0ae24a3
+candles,MEGAUSDT,441008ea42ebe7b1
+candles,MEITUANUSDT,9228f0a0f9dfd307
+candles,MELANIAUSDT,9e88c031f77800d5
+candles,MELIUSDT,0ffc963b94019abc
+candles,MEMEFIUSDT,998e5cefc14f3bf6
+candles,MEMEUSDT,0e782b44751ea00f
+candles,MERLUSDT,1f75b20637ceb1b8
+candles,METAUSDT,f1ffaf06eec3f783
+candles,METISUSDT,257a58009b54c04b
+candles,METUSDT,299d9a2f422f50b3
+candles,MEUSDT,3de0d7bf108bd7a6
+candles,MEWUSDT,99d8024f96ba670a
+candles,MILKUSDT,e5e83f3926d67a7d
+candles,MINAUSDT,454b7c2bfaaf80d1
+candles,MINIMAXUSDT,20677d01f17251c2
+candles,MIRAUSDT,ed5fd57e92d410ac
+candles,MITOUSDT,8a7653a212af7c57
+candles,MKRUSDT,87b82def1bc25edc
+candles,MLNUSDT,42388a18c99a9d76
+candles,MMTUSDT,b9dc23197a89c724
+candles,MOCAUSDT,73adb0bc35865e98
+candles,MONUSDT,3d02c8e08d564ec5
+candles,MOODENGUSDT,bd7868ad8262e08c
+candles,MOONSHOTUSDT,7ac8ab6644d45a68
+candles,MORPHOUSDT,b3870af7a21a7b83
+candles,MOVEUSDT,90dce42034b2084d
+candles,MOVRUSDT,a2e64b0d98ad80c5
+candles,MPUSDT,f7e34664c12680dc
+candles,MRKUSDT,af50fad5632fb8e5
+candles,MRNAUSDT,2ece75297e3d5007
+candles,MRVLUSDT,f2d5fc092fe583ce
+candles,MSFTUSDT,4179f311dbea8a0e
+candles,MSTRUSDT,d9965c7bb43688e4
+candles,MSTUUSDT,caa70ddfffbad52f
+candles,MTLUSDT,3d7664cee8d8f43b
+candles,MUBARAKUSDT,6b3a77a7bc00d617
+candles,MUSDT,d74e08c872cc081f
+candles,MUUSDT,c92986ae533ab966
+candles,MUUUSDT,24cc0e69fc62e456
+candles,MVLLUSDT,806bccb7863e0277
+candles,MYROUSDT,95f16026593020b0
+candles,MYXUSDT,d4c7b9901892317a
+candles,NAORISUSDT,a22909bcde960352
+candles,NATGASUSDT,31a84c58b853890c
+candles,NAVERUSDT,8d08d1dff3ca54de
+candles,NBISUSDT,087de181f661ee2c
+candles,NEARUSDT,bcb69ece458e87c7
+candles,NEIROETHUSDT,bae0bf7bdc332de7
+candles,NEIROUSDT,4cf908f4d1621cf9
+candles,NEOUSDT,26256038ba5db3cb
+candles,NETUSDT,969fdb5744eb0af7
+candles,NEWTUSDT,13291cdd62032b0a
+candles,NFLXUSDT,6eec3eb7e82038b4
+candles,NFPUSDT,c437bb5f89639252
+candles,NIGHTUSDT,c5b63bf3e244ad25
+candles,NILUSDT,dde77733e37c2d1d
+candles,NIOUSDT,0c441a1fff676b19
+candles,NKEUSDT,b0bd5883bbbfb777
+candles,NKNUSDT,b975c63b3778ca63
+candles,NMRUSDT,2abb5681d2ece662
+candles,NOKUSDT,3cf50dae6c6f87bd
+candles,NOMUSDT,1782a4a368b84877
+candles,NOTUSDT,6a998001506c1499
+candles,NOWUSDT,054fa085ca227455
+candles,NTRNUSDT,8ea5789705b11c20
+candles,NULSUSDT,cd0c934b76de1c6a
+candles,NUUSDT,70346844fb8bac38
+candles,NVDAUSDT,f21e7ec9d1b663e9
+candles,NVDLUSDT,604d084fd1ef9203
+candles,NVOUSDT,2198ee0b28230e94
+candles,NXPCUSDT,3914dd3485bf188b
+candles,OBOLUSDT,a63560710ada1f76
+candles,OCEANUSDT,a14fe993019ec1e8
+candles,OGNUSDT,37b82a497c88d510
+candles,OGUSDT,59d4c050ebccda2a
+candles,OKLOUSDT,530430fbc4c87584
+candles,OLUSDT,fd7c240a5932e200
+candles,OMGUSDT,31c234bec48ebbe6
+candles,OMNIUSDT,b0debb7b13685725
+candles,OMUSDT,9ffa6580f131c614
+candles,ONDOUSDT,e960dcb65c782348
+candles,ONDSUSDT,1ff387cbba3932ed
+candles,ONEUSDT,d1ea4da51dad4fdb
+candles,ONGUSDT,a72639d74e916a23
+candles,ONTUSDT,90a2734b3fb8a82c
+candles,ONUSDT,365b08e1780ff5d0
+candles,OPENAIUSDT,29bbe48aa0f8a9e3
+candles,OPENUSDT,688ebba74538c158
+candles,OPGUSDT,59798286e62b2938
+candles,OPNUSDT,13fa66f7eb4e2661
+candles,OPUSDT,2ae8b2c0c71bdf12
+candles,ORBSUSDT,7d6d57d7a4ac3bd5
+candles,ORCAUSDT,2393d7419612a6a8
+candles,ORCLUSDT,d2fc03674786a944
+candles,ORDERUSDT,142ac4196e78aa2e
+candles,ORDIUSDT,86afba5fdc2e6937
+candles,OURAUSDT,51b6c4f8f1dae8d4
+candles,OUSDT,29d8ec7f26d5f5ed
+candles,OXTUSDT,164d1ab5b5965d25
+candles,OXYUSDT,9bef2ae6a14cf1f7
+candles,PANWUSDT,06973ed8dbf99024
+candles,PARTIUSDT,29d60ccd77bd0b10
+candles,PATHUSDT,7d2f7dc2f073cbe9
+candles,PAXGUSDT,fb45b30e392670f8
+candles,PAYPUSDT,99e7128e665527b5
+candles,PDDUSDT,bd1bf0bb9e6b2a68
+candles,PENDLEUSDT,7b3d2ccea6d8c1f0
+candles,PENGUSDT,05ced2614d890bb4
+candles,PENGUUSDT,2f54cf6235656127
+candles,PEOPLEUSDT,bbee3c91aa697ce4
+candles,PERPUSDT,82a559db77181396
+candles,PFEUSDT,886a7aeeee9e6614
+candles,PHAROSUSDT,4ae20728d9d99242
+candles,PHAUSDT,2a27063602951160
+candles,PHBUSDT,7572c4754d40ad95
+candles,PIEVERSEUSDT,399a561df98ddc57
+candles,PIPPINUSDT,4348379c01770fd9
+candles,PIXELUSDT,a2a66a9fc99e563d
+candles,PLAYUSDT,5d90909f407cfbf0
+candles,PLTRUSDT,c311d3e67348c6b4
+candles,PLUMEUSDT,204b3d0b2ddc3581
+candles,PNUTUSDT,a0c78eb013e56966
+candles,POLUSDT,948a9e7955a7c81d
+candles,POLYXUSDT,6b88ced6ab90694c
+candles,PONKEUSDT,7ac573ffd5c84dcc
+candles,PONSUSDT,4892a9ef5583f421
+candles,POPCATUSDT,b61242d3e4d1eb40
+candles,POPMARTUSDT,69d0a4fc64567bd0
+candles,PORT3USDT,7dfc22e20a3e98bc
+candles,PORTALUSDT,75601028eb6c93ae
+candles,POWERUSDT,b6abe4c68f1d1afb
+candles,POWRUSDT,b8ac2db7a406a8ee
+candles,PREDICTUSDT,4084cd1b06bfbef7
+candles,PRLUSDT,0244580eb7b1521d
+candles,PROMPTUSDT,68694ae75334aa7e
+candles,PROMUSDT,2189b68064386cd9
+candles,PROVEUSDT,cc07720e38bb27e9
+candles,PTBUSDT,5a52f036a46bc9a5
+candles,PUFFERUSDT,12f876df12256861
+candles,PUMPBTCUSDT,bb7933763df13882
+candles,PUMPUSDT,b760bbcc475ee30a
+candles,PUNDIXUSDT,3ba3b97acf232d32
+candles,PYPLUSDT,a82705cdb0e58aab
+candles,PYTHUSDT,c4de72e89b4e6843
+candles,QCOMUSDT,482ee52ccf8e4887
+candles,QNTUSDT,56ac6e9d08ba42c9
+candles,QNTXUSDT,1f33cd3bea26631d
+candles,QQQUSDT,7ca1c836661a9cf1
+candles,QTUMUSDT,89e0211e4a15e841
+candles,QUICKUSDT,8111d655fc2ebdcd
+candles,QUSDT,edf07cbcacc3ab7c
+candles,RADUSDT,22141f107cf73c55
+candles,RAMUSDT,e9f698e30fd16eed
+candles,RAREUSDT,774cb2c7f0fb5687
+candles,RAVEUSDT,8ebebf3e7d76ae34
+candles,RAYSOLUSDT,d00f3c8a7ea35f53
+candles,RAYUSDT,f0b2f45b936eaa09
+candles,RDDTUSDT,6978695323f5da02
+candles,RDNTUSDT,e97c3a78d615fd21
+candles,RDWUSDT,1174e8ede5cf7ef6
+candles,RECALLUSDT,aab78c7971c77311
+candles,REDUSDT,d6657588214d1f9c
+candles,REEFUSDT,a926391d13b7e3e1
+candles,REIUSDT,a7a4ebfc579aab31
+candles,RENDERUSDT,7fc0e150f7ee0bcd
+candles,RENUSDT,29c7f1ed1837a8a5
+candles,RESOLVUSDT,e04dbdb77d617d2f
+candles,REUSDT,0642410fa317d0a3
+candles,REZUSDT,7bca86eb0361d50f
+candles,RIFUSDT,2ed5a377ef96daf5
+candles,RIVERUSDT,5a9e4ce2913ca9f1
+candles,RIVNUSDT,6b900ec9e57d4a07
+candles,RKLBUSDT,b0fc0f241a5e8ac2
+candles,RLCUSDT,6fce3f4f6c50b1e2
+candles,RLSUSDT,2cc43a8db2fb154a
+candles,RNDRUSDT,b4134eccda052f7e
+candles,ROBOUSDT,f1c36724fa32245b
+candles,RONINUSDT,e386fdad67ae09d9
+candles,ROSEUSDT,bda7f20ad7439023
+candles,RPLUSDT,e948a9fde258ab74
+candles,RSRUSDT,ccbe26c304d3a4cb
+candles,RUMUSDT,abd2fec99ea4e685
+candles,RUNEUSDT,5a4c26dced91b74f
+candles,RVNUSDT,ff76f9abc238cf7c
+candles,RVVUSDT,73ff238ea220c6a5
+candles,SAFEUSDT,c9fe2700ee201541
+candles,SAGAUSDT,976a84744437699f
+candles,SAHARAUSDT,c3f6360d66ad2d12
+candles,SAMSUNGEMUSDT,30c3ee493b14fd02
+candles,SAMSUNGUSDT,2d6a6ec1f320a497
+candles,SANDUSDT,f6cf3f0fe2857dbb
+candles,SANTOSUSDT,b766b99a6266a309
+candles,SAPIENUSDT,4ce574d8fbe3a95c
+candles,SCRTUSDT,79f29bd783831f83
+candles,SCRUSDT,5645fad21814356b
+candles,SCUSDT,3f4b04c37c02fb2a
+candles,SECZUSDT,07e457803d04f14f
+candles,SEIUSDT,695aaec54690b618
+candles,SENTUSDT,7d9016a1bc8b430f
+candles,SFPUSDT,67b34fcae4a9f2b2
+candles,SHAZUSDT,83f9e176a8e44608
+candles,SHELLUSDT,dd8a7f5fd0b69724
+candles,SHOPUSDT,2ed7922aa44a9002
+candles,SIGNUSDT,17bcf597f15ff4da
+candles,SIRENUSDT,496df3180c0960b4
+candles,SKATEUSDT,3c5d1addcc71a9b6
+candles,SKDDUSDT,55ac1e28f1c62165
+candles,SKHYNIXUSDT,7374ef827c1a71ac
+candles,SKHYUSDT,8716290d8b525631
+candles,SKLUSDT,b65f8b1492993308
+candles,SKRUSDT,2b6b734988ad459d
+candles,SKUUUSDT,e9b380df35aab387
+candles,SKYAIUSDT,0bbe045779d2c511
+candles,SKYUSDT,d141fc77f4feae02
+candles,SLERFUSDT,e2b518ec94088a0f
+candles,SLPUSDT,93839a5e08bc13e7
+candles,SLXUSDT,205f9ec29cc321f2
+candles,SMCIUSDT,6c0363b6bbde8cc4
+candles,SMHUSDT,b4e85305624e966e
+candles,SMRUSDT,cfc09216cdeddb5c
+candles,SNDKUSDT,3bbd1fb7edb07c7a
+candles,SNOWUSDT,0971b5a6e7a954e9
+candles,SNPSUSDT,d8f41e3c85281229
+candles,SNTUSDT,740d192af58fae73
+candles,SNXUSDT,1185cabe91030765
+candles,SNXXUSDT,ef1d2d59c33ca74d
+candles,SOFIUSDT,e3d5ad3166d91285
+candles,SOLUSDT,a27c77e306e39399
+candles,SOLVUSDT,063e8aba6be36211
+candles,SOMIUSDT,5f7fd0fe583ee415
+candles,SONICUSDT,a5093628464bf0f3
+candles,SONYUSDT,b468bc692af1116f
+candles,SOONUSDT,2a8b82c4b723544e
+candles,SOPHUSDT,2dd73344a07841ca
+candles,SOXLUSDT,bc5faa4c1a8f4382
+candles,SOXSUSDT,ab2d5e7e16962b65
+candles,SOXXUSDT,e8123c72b3c7095a
+candles,SPACEUSDT,5be6800f6a6c8caa
+candles,SPCXUSDT,9b9246f26c777203
+candles,SPELLUSDT,f0b6c56e43b6159a
+candles,SPKUSDT,476dbcd1238719db
+candles,SPORTFUNUSDT,6bb3449ec22ab495
+candles,SPXUSDT,4738febaad0747f4
+candles,SPYUSDT,55ccb93e1649a21f
+candles,SQDUSDT,9de7de2cfebdbd9d
+candles,SQQQUSDT,b4276a79bfbe2319
+candles,SRMUSDT,9f1dc50771a88d4f
+candles,SSVUSDT,bf7da600330b6f13
+candles,STABLEUSDT,d63403e3b449bca8
+candles,STARUSDT,6e115d57d4780ec1
+candles,STBLUSDT,a6ba2241b938740d
+candles,STEEMUSDT,2d47e6a2602e3f87
+candles,STGUSDT,4990ff82ed8ca612
+candles,STMUSDT,79852835cced7a6f
+candles,STMXUSDT,7018a78424ac1c6b
+candles,STORJUSDT,e69f1435d7bc514c
+candles,STOUSDT,02db16dd645b51b0
+candles,STPTUSDT,b4f095b8c6571c94
+candles,STRAXUSDT,7f9f051412164cc4
+candles,STRCUSDT,be703d7206d08e25
+candles,STRKUSDT,47a08422df0640be
+candles,STXUSDT,407956a686122959
+candles,STXXUSDT,ee819e53a607addc
+candles,SUIUSDT,b6074438a1388696
+candles,SUNUSDT,d8a649f3e71abdb3
+candles,SUPERUSDT,95a563dc8be192df
+candles,SUSDT,69de19ebd706d94f
+candles,SUSHIUSDT,29345af52aaa17ef
+candles,SWARMSUSDT,ec78da05c3371996
+candles,SWELLUSDT,36c30a2e9593915a
+candles,SXPUSDT,e465a0dc72d1c8f8
+candles,SXTUSDT,117bbd4c1ace9a31
+candles,SYNUSDT,a827668104d4bcc4
+candles,SYRUPUSDT,84f8754e7b75a129
+candles,SYSUSDT,64d2a192b0bb51b6
+candles,TACUSDT,13a6b33e2cde12f6
+candles,TAGUSDT,be0c785f7125cc17
+candles,TAIKOUSDT,9eb9365a0cfddf76
+candles,TAKEUSDT,cf56f6cce75fa757
+candles,TANSSIUSDT,0e49b1d2c25e3a9e
+candles,TAOUSDT,43b1c013e149c721
+candles,TAUSDT,ed494764b03c3140
+candles,TBTUSDT,130f97d23c979ee4
+candles,TEAMUSDT,06e33726a1859dad
+candles,TEMUSDT,fb922dd74b81637f
+candles,TENCENTUSDT,8a140baf7d28be02
+candles,TERUSDT,1b20ddca759c2c35
+candles,THETAUSDT,74c9ea4f1d7dfb2f
+candles,THEUSDT,6cfc6c36a53244fe
+candles,TIAUSDT,609917b4484fdbc4
+candles,TLMUSDT,bf044bcd66937523
+candles,TMFUSDT,54272f62753570d2
+candles,TNSRUSDT,3ff94576e95460d9
+candles,TOKENUSDT,6179792cd0668660
+candles,TOMOUSDT,4e1451e010011d9b
+candles,TONUSDT,8dee5eef9a2d4dbd
+candles,TOSHIUSDT,b4be880d15315cd4
+candles,TOWNSUSDT,a9428ef5d60b1d34
+candles,TQQQUSDT,6286cb1b6a823827
+candles,TRADOORUSDT,0f784e6d100cc74f
+candles,TRBUSDT,671ba129e73b2e87
+candles,TREEUSDT,6deb852ab2b3f6be
+candles,TRIAUSDT,d2b8943b096e0264
+candles,TROYUSDT,29cd628d30359210
+candles,TRUMPUSDT,6d05daec2e02d54a
+candles,TRUSTUSDT,6c86aa1ff826204a
+candles,TRUTHUSDT,bbeca9cf6fa1b16d
+candles,TRUUSDT,47e55ba83ba99099
+candles,TRXUSDT,d13e879058bfdb75
+candles,TSLAUSDT,4fdfc8a8a813f873
+candles,TSLLUSDT,6b50de7c89263ef7
+candles,TSMUSDT,31e8230f571c17bf
+candles,TSTUSDT,c9c0f9fa16717c90
+candles,TTWOUSDT,494c7bcfdf8d44ec
+candles,TURBOUSDT,748538f01d7519df
+candles,TURTLEUSDT,6ae37565158f7ae7
+candles,TUSDT,27a7ef1c5dd2a63c
+candles,TUTUSDT,424c3b6a15aa6bc3
+candles,TWSTUSDT,51df28d30f0a4b1c
+candles,TWTUSDT,46588711c49dfe7d
+candles,TXNUSDT,dd9981e2885c8605
+candles,TZAUSDT,e7d2fbba08f1484e
+candles,UAIUSDT,0fab6304b8d49bc3
+candles,UBERUSDT,00595e153ca90ce1
+candles,UBUSDT,5bc33002d4fe9601
+candles,UMAUSDT,37a1cc01c06c089c
+candles,UNFIUSDT,e7759815bacde78c
+candles,UNHUSDT,a9294c161418e250
+candles,UNITREEUSDT,7ffde57957510498
+candles,UNIUSDT,74a34b38bbdbde6e
+candles,URNMUSDT,f1bd7dd915db9bab
+candles,USARUSDT,8a270c9a492a305e
+candles,USDBRLUSDT,0a1fda886e32db88
+candles,USDCUSDT,3ce2d856ac127cf6
+candles,USDEXUSDT,3cfb73599bed9d7e
+candles,USELESSUSDT,fa9e042aa0ed04ca
+candles,USTCUSDT,8c4ccbec06da1537
+candles,USUALUSDT,f9c35cfcb64ccfb0
+candles,USUSDT,d6cb113c2c333920
+candles,UVXYUSDT,b8164502302ced27
+candles,UXLINKUSDT,c3e4ae1f02d84bd5
+candles,VANAUSDT,058f142fe6dd390e
+candles,VANRYUSDT,162f79558af10ff6
+candles,VELODROMEUSDT,6b1caecae6e2be0c
+candles,VELVETUSDT,d927ca6933480fc5
+candles,VETUSDT,7111353a4e9d5d9b
+candles,VFYUSDT,88d4aaf59f10ae4c
+candles,VICUSDT,8acdddaeb6d51f3c
+candles,VIDTUSDT,6e2ada1945e20528
+candles,VINEUSDT,d8da57d7b79d17c0
+candles,VIRTUALUSDT,683d547d5812f056
+candles,VKTXUSDT,e96c509aaa5382f8
+candles,VOXELUSDT,69c22c1c8a1592ee
+candles,VRTUSDT,23d6109ab66243ff
+candles,VSTUSDT,33041ae7aacabab9
+candles,VTHOUSDT,277a3836deef4e5a
+candles,VUSDT,640643a50ee7f517
+candles,VVVUSDT,5879f747a872ea8a
+candles,WALUSDT,ecee7ede5e3fae8e
+candles,WAVESUSDT,d0d9d725023ce247
+candles,WAXPUSDT,9040259796e1296f
+candles,WCTUSDT,98be49e00388e9e0
+candles,WDCUSDT,51d38f3dc636fc08
+candles,WENUSDT,776b7e163009cc08
+candles,WETUSDT,775c345c109aaf7d
+candles,WIFUSDT,bfa3e3f8f3610228
+candles,WLDUSDT,878b1b7a09d5c93d
+candles,WLFIUSDT,c60b7278e0ce3942
+candles,WMTUSDT,bdc6c35d84ec8c91
+candles,WOOUSDT,ed5dbaf6f96c9829
+candles,WUSDT,c036b2a4658fac21
+candles,XAGUSDT,8d040fbc788dbb39
+candles,XAIUSDT,a1049df6bcb0f02e
+candles,XANUSDT,b506cbeff2542cde
+candles,XAUTUSDT,e5109b915c44f39d
+candles,XAUUSDT,a7ee89e4537b2361
+candles,XBIUSDT,5536f92a0c000faa
+candles,XCNUSDT,f5a01fdf7f48c776
+candles,XEMUSDT,cf2fb84a0068b00a
+candles,XIAOMIUSDT,89a36ecd7617a61f
+candles,XLEUSDT,d9a875ffcc52e4fa
+candles,XLMUSDT,c1fe348439bdb8f4
+candles,XMRUSDT,e713e3d57239f4df
+candles,XNYUSDT,9cd0abe90ea6550d
+candles,XOMUSDT,ed7e19ad6571f681
+candles,XPDUSDT,d7f9e660cd5a3aae
+candles,XPINUSDT,ac840548b9670191
+candles,XPLUSDT,ebcc15da3c2e215f
+candles,XPTUSDT,8710ae2fdf4b75e8
+candles,XRPUSDT,fd1b2dbefbd40331
+candles,XTZUSDT,48d07f2f1535c3a7
+candles,XVGUSDT,a67e4379eb09f03c
+candles,XVSUSDT,5f3a27406ccc0a90
+candles,YALAUSDT,f9faf0c9f1b23615
+candles,YBUSDT,24cf47ab36598a81
+candles,YFIIUSDT,bcf757de838e2bc7
+candles,YFIUSDT,98c61a9158807921
+candles,YGGUSDT,4c8e8a35fd3ee9e3
+candles,ZAMAUSDT,a351f9dc62f97b99
+candles,ZBTUSDT,84b20089c5009188
+candles,ZCSHUSDT,7cd62cbc94139b2a
+candles,ZECUSDT,3167f6d704dffbfb
+candles,ZENUSDT,16c411691b9f5045
+candles,ZEREBROUSDT,a70e8073b43c32e8
+candles,ZESTUSDT,4135178141c9675a
+candles,ZETAUSDT,761cdbb3163bb5ca
+candles,ZHIPUUSDT,64d4d29912ed1776
+candles,ZHONGJIUSDT,a12b603b5038cfbf
+candles,ZILUSDT,1daf773d09aa956d
+candles,ZKCUSDT,f543b69b0781cfa4
+candles,ZKJUSDT,aec621669c885476
+candles,ZKPUSDT,f843613f368e7f5a
+candles,ZKUSDT,65c3cc667d0da94f
+candles,ZMUSDT,f79065ac8ce85cf7
+candles,ZORAUSDT,d715f0b1ee263172
+candles,ZRCUSDT,2ee6aa65be8a5871
+candles,ZROUSDT,375a8e7c7a6e5669
+candles,ZRXUSDT,a257fb2637a74d96
+candles,ZSUSDT,89b51b4af43b355d
+candles,哈基米USDT,241266a1cfea5e9e
+candles,币安人生USDT,bcacb5248f4d690e
+candles,我踏马来了USDT,4dbb9ea67c1d1394
+candles,牛来USDT,3e0c544468a91c81
+candles,龙虾USDT,2149b87978f1ea18
+funding,0GUSDT,e94becc6f4e44a33
+funding,1000000BOBUSDT,48091fdf5177ad14
+funding,1000000MOGUSDT,dafdea45d8aadfc4
+funding,1000BONKUSDT,ff8018ed2311e929
+funding,1000BTTCUSDT,9893e98fc764fdbc
+funding,1000CATUSDT,0473aa1287ad278d
+funding,1000CHEEMSUSDT,a7e62fbb1d751f3f
+funding,1000FLOKIUSDT,ba5c1a9d5b8a7f43
+funding,1000LUNCUSDT,e6d50cb9940f3a19
+funding,1000PEPEUSDT,dd32b5012576c221
+funding,1000RATSUSDT,2e05b6ce85238082
+funding,1000SATSUSDT,697862721701780c
+funding,1000SHIBUSDT,c975d5d7b9ec4131
+funding,1000WHYUSDT,0c542f15b2b0109a
+funding,1000XECUSDT,3018017d425f033d
+funding,1000XUSDT,46e1b131522bdb9d
+funding,1INCHUSDT,0b0ce2e9e2ab488b
+funding,1MBABYDOGEUSDT,3e62d2b22bf82614
+funding,2ZUSDT,30fec3b3496c70ed
+funding,42USDT,e117d0b61ee3a08e
+funding,4USDT,6ebdc012341b2ec7
+funding,A2ZUSDT,d20343ec2dda43f0
+funding,AAOIUSDT,6a31e6f281d11b5e
+funding,AAPLUSDT,6d6694ee2b09a3ec
+funding,AAVEUSDT,9d6a573d2a158d08
+funding,ABBVUSDT,7146cfb918d78546
+funding,ACEUSDT,50d71480a13cb423
+funding,ACHUSDT,fef30056a48405da
+funding,ACNUSDT,0fe27289dc8d8771
+funding,ACTUSDT,488623dd59573208
+funding,ACUUSDT,950843e525272ba1
+funding,ACXUSDT,78a692bf0c22718d
+funding,ADAUSDT,14b98e477a2d5784
+funding,ADBEUSDT,33bdab387fe4f626
+funding,AERGOUSDT,b737c9f7956e898c
+funding,AEROUSDT,edbb8b883ad5cb24
+funding,AEVOUSDT,525c994f5b241ec2
+funding,AGIXUSDT,592bb00cf2136ada
+funding,AGLDUSDT,811df908e54cba67
+funding,AGPUUSDT,807a15b192441de0
+funding,AGTUSDT,688024b21bce8594
+funding,AI16ZUSDT,225d01eae83ed4bc
+funding,AIAUSDT,47f6c0c80dab4e5e
+funding,AIGENSYNUSDT,00b8d3b27723d90f
+funding,AINUSDT,4a234975dd1499a1
+funding,AIOTUSDT,75d5957857544b4b
+funding,AIOUSDT,c0d1f651bc99f93c
+funding,AIUSDT,e4d3f13e90bf9eb5
+funding,AIXBTUSDT,32692a873c8eb3b3
+funding,AKAMUSDT,7d066bdf4134056b
+funding,AKEUSDT,66f43a19ddcdd23e
+funding,AKROUSDT,5797af91e1c9022f
+funding,AKTUSDT,367ea3f1b9376be8
+funding,ALABUSDT,8e5745b8370f9aed
+funding,ALCHUSDT,a770d9b9522f14ed
+funding,ALGOUSDT,041cb579ad33029c
+funding,ALICEUSDT,dfcf41f5671c7137
+funding,ALLOUSDT,9b8f5cd6265b5b38
+funding,ALLUSDT,8e2a01b5762edf96
+funding,ALPACAUSDT,b8a92271bcbb4283
+funding,ALPHAUSDT,750c3bfb8b7d7661
+funding,ALPINEUSDT,3fcd4634fe9f294a
+funding,ALTUSDT,f82f3f6df111bbbb
+funding,AMATUSDT,3122fa6c4e2e7d1b
+funding,AMBUSDT,89332b63f1110caf
+funding,AMCUSDT,7a88e0f26dbc4b12
+funding,AMDLUSDT,17a33a5c40e73a41
+funding,AMDUSDT,2ecdbd4ebd0e6636
+funding,AMGNUSDT,b2e20e905bae54e9
+funding,AMZNUSDT,3f49f11b1cd51938
+funding,ANCUSDT,333aea4cbe08bf08
+funding,ANETUSDT,0f80bd60022ebad9
+funding,ANIMEUSDT,9de45bce148fd671
+funding,ANKRUSDT,16d20aaeed555e9d
+funding,ANTHROPICUSDT,017922171ffa8286
+funding,ANTUSDT,89d4a6c951301cb3
+funding,APEUSDT,63a7681428bf014b
+funding,API3USDT,40bc8430a5867d78
+funding,APLDUSDT,f0698913e73dad0c
+funding,APPUSDT,a24005f7fd951021
+funding,APRUSDT,07510cc870015aa7
+funding,APTUSDT,01fd27e76a347089
+funding,ARBUSDT,5d078cc4b283970a
+funding,ARCUSDT,a5c1bb1e47385781
+funding,ARIAUSDT,60c984bcdf93196e
+funding,ARKMUSDT,3955bc26e6ac673a
+funding,ARKUSDT,9b02cf7eb3bdd10a
+funding,ARMUSDT,6089231d9625b2a9
+funding,ARPAUSDT,f260512e6e1cf3fd
+funding,ARTYUSDT,52074494953a9797
+funding,ARUSDT,c8af2375eb37a5d4
+funding,ARXUSDT,459771e7ce467350
+funding,ASMLUSDT,9e6c4825b56ca572
+funding,ASRUSDT,7686d370cbbacfca
+funding,ASTERUSDT,9751082cdafdca7f
+funding,ASTRUSDT,0ffc241adbc306b7
+funding,ASTSUSDT,eacc847ad17da283
+funding,ATAUSDT,b657730a3493d8dc
+funding,ATHUSDT,8182c31a3121c698
+funding,ATOMUSDT,5b786b65b762e22c
+funding,ATUSDT,337b6c404ee73644
+funding,AUCTIONUSDT,d1b79bf9e6dcc771
+funding,AUDIOUSDT,511383a7e2070bc7
+funding,AUSDT,0ea0c4f45d5b00b5
+funding,AVAAIUSDT,eb4778e2c88b5e77
+funding,AVAUSDT,e1360b2059847540
+funding,AVAXUSDT,7997914f8f90ec2c
+funding,AVGOUSDT,0b64eaa405a45b8a
+funding,AVNTUSDT,66f39e294647cb9d
+funding,AWEUSDT,0338dcf84ba50cc7
+funding,AXLUSDT,3018337bdc61b214
+funding,AXSUSDT,353dc81038ab7f1a
+funding,AXTIUSDT,84cfcb90ef7aa37f
+funding,AZTECUSDT,072e57c9c2e5459c
+funding,B2USDT,8ca6b6ebb8478c02
+funding,B3USDT,ae73137bd633a289
+funding,BABAUSDT,86687b595577b6c6
+funding,BABYUSDT,c2a8f24ca74f19eb
+funding,BACUSDT,6dd071e4fae3bf1a
+funding,BADGERUSDT,1348c325e8d44808
+funding,BAKEUSDT,eaa88565a89e0d3d
+funding,BALUSDT,1bba3fa26359ae26
+funding,BANANAS31USDT,61da8281743fe7d7
+funding,BANANAUSDT,cd1ff776a0b0bab3
+funding,BANDUSDT,1d2d8bb46c00b328
+funding,BANKUSDT,884ea246cf6db180
+funding,BANUSDT,beba5b04096b617d
+funding,BARDUSDT,e5eae42859304b99
+funding,BASEDUSDT,b1c68d4581615b43
+funding,BASUSDT,403c95c5862aa096
+funding,BATUSDT,2e7edb6a55aee5fb
+funding,BBUSDT,9982ee0d9884a7be
+funding,BBXUSDT,e866ecf1bf2b3974
+funding,BCHUSDT,bb52f92e190e3dfd
+funding,BDXNUSDT,d0e5c38dd24e8b18
+funding,BEAMXUSDT,01e177a4b5b3f676
+funding,BEATUSDT,898822771f978bf4
+funding,BELUSDT,179f0f29b2feff0a
+funding,BERAUSDT,5d4557a7e4ec9109
+funding,BEUSDT,532c34bdce3f4460
+funding,BICOUSDT,f316acb6c67e89f7
+funding,BIDUSDT,e29bd4ae74a27b38
+funding,BIGTIMEUSDT,db11dec2bb7a831e
+funding,BILLUSDT,c9f9624010ed0577
+funding,BIOUSDT,1c64b12a730d70e5
+funding,BIRBUSDT,154b9ddc7994f5af
+funding,BITOUSDT,e704ad1f99ae65a3
+funding,BLESSUSDT,e693eb89d113083b
+funding,BLUAIUSDT,19a3f06219d99e4a
+funding,BLUEBIRDUSDT,b88dd89a643d34de
+funding,BLURUSDT,3ff1745060ad7641
+funding,BLZUSDT,4b456c0d47b51728
+funding,BMNRUSDT,0f12345b8bc9fbea
+funding,BMTUSDT,ff322ecf189163eb
+funding,BNBUSDT,4f6dc6defe41abb5
+funding,BNCUSDT,d88ce234a64702af
+funding,BNTUSDT,523f9a15ca88e751
+funding,BNXUSDT,9741444d41b713c9
+funding,BOBUSDT,144b56d5fbac69b8
+funding,BOMEUSDT,b9511b945a978495
+funding,BONDUSDT,b751f51a21d583eb
+funding,BOTUSDT,04e13b30a1eb918b
+funding,BRETTUSDT,46915a5b778d4af0
+funding,BREVUSDT,0a932f23e4ce16ff
+funding,BRKBUSDT,dd08c9999d4bf352
+funding,BROCCOLI714USDT,e18a43eb434894dc
+funding,BROCCOLIF3BUSDT,9b6a8cc61560790b
+funding,BRUSDT,418e0bae96db202f
+funding,BSBUSDT,14ad56f12465584e
+funding,BSPUSDT,78e476c17127bb9d
+funding,BSVUSDT,5177578f1f14e5f8
+funding,BSWUSDT,e5a03e3e8b8fea88
+funding,BTCDOMUSDT,b06f7b859e0625f1
+funding,BTCSTUSDT,39942594832fd8f0
+funding,BTCUSDT,d0a162338cafea4e
+funding,BTRUSDT,2cf4e717c755ce40
+funding,BTSUSDT,41188d36c970e4fd
+funding,BTTUSDT,2e829c10c2c9c8bf
+funding,BTWUSDT,678f2a58c90ab6e1
+funding,BULLAUSDT,fbf2d9aa7af6ff7f
+funding,BUSDT,e966a90c924b2e6b
+funding,BWETUSDT,ec9ded644049b49b
+funding,BXUSDT,a50bf09fcddabc40
+funding,BYDUSDT,19a6fe4fc6bf898b
+funding,BZRXUSDT,58b47a2b572d3de8
+funding,BZUSDT,9c63e7fe68f16ab0
+funding,C98USDT,7893c13406068a26
+funding,CAKEUSDT,f84ac3870e7e855b
+funding,CAPUSDT,33b1958d8088e17f
+funding,CARVUSDT,0013d9fe5ba1e608
+funding,CATIUSDT,d62035fdc5a08c91
+funding,CATUSDT,755bfa65e46d1b31
+funding,CBRSUSDT,17457fb61f6cb6f9
+funding,CCJUSDT,3f103ce174b07f1f
+funding,CCUSDT,ffe3e013fcd6e30e
+funding,CEGUSDT,cc156463d4be0688
+funding,CELOUSDT,08e70ebce5689bcb
+funding,CELRUSDT,67b97e8708fee3b5
+funding,CETUSUSDT,3d4b0f9e266c9fdf
+funding,CFGUSDT,acd18fcf027f3072
+funding,CFXUSDT,7febb462174d7247
+funding,CGPTUSDT,16a1e8a47bae6112
+funding,CHESSUSDT,fb6abfe055b8b8fa
+funding,CHILLGUYUSDT,e8495fd4065f3bde
+funding,CHIPUSDT,7d8d28ea3831bd0e
+funding,CHRUSDT,b70e4c461114bc23
+funding,CHZUSDT,4663a35cda89923a
+funding,CIENUSDT,bcb3e80ee5c2a549
+funding,CKBUSDT,66e130bb7d41a4b1
+funding,CLANKERUSDT,794029a00b6eb0c9
+funding,CLOUSDT,f20a80c386be828b
+funding,CLUSDT,a0ec130ebc8b096c
+funding,COAIUSDT,6828296a2dfb5c76
+funding,COCOSUSDT,e6b72c16af14e162
+funding,COHRUSDT,e15fcf96d306b6e4
+funding,COINUSDT,526758eb9a1e7cdc
+funding,COLLECTUSDT,17caac3ecfe030b0
+funding,COMBOUSDT,98edbd4b16c13357
+funding,COMMONUSDT,d081e2257627bb68
+funding,COMPUSDT,78abf31f842e4c22
+funding,COOKIEUSDT,f5974e811dd240a2
+funding,COPPERUSDT,e3b726ce69b7d6c7
+funding,COSTUSDT,3dd2bcc215dcf393
+funding,COSUSDT,c44f120c1c34900e
+funding,COTIUSDT,04bd6519ca6e6fe7
+funding,COWUSDT,95435d27b2bfdea0
+funding,CRCLUSDT,3d1c57f8f372c022
+funding,CRDOUSDT,e95df40e63183984
+funding,CRMLUSDT,76504bb88c988530
+funding,CRMUSDT,ef85c29eebd079fc
+funding,CROSSUSDT,f50a3515133b3095
+funding,CRVUSDT,820357da15baf08a
+funding,CRWDUSDT,9945e74354d17114
+funding,CRWVUSDT,3547def996ff348a
+funding,CSCOUSDT,0a50e00755511aee
+funding,CSOPSAMSUNG2LUSDT,a75d2e8aa97cc89b
+funding,CSOPSKHYNIX2LUSDT,ee11e47c0e40f1bc
+funding,CTKUSDT,4cc9150edb66e4e3
+funding,CTRUSDT,9ac37fa598bb2d29
+funding,CTSIUSDT,9639c9d115bb57d8
+funding,CTUSDT,1c928577b7bd2418
+funding,CUDISUSDT,e3e756885b4fc731
+funding,CUSDT,5c6366679176560d
+funding,CVCUSDT,67229fd65c39797f
+funding,CVNAUSDT,dafd31bbc33f5469
+funding,CVXUSDT,74f1794abbf26f64
+funding,CXMTUSDT,7cec95220552a5c4
+funding,CYBERUSDT,241e9bfc88243356
+funding,CYPHUSDT,94a1a5161f456f02
+funding,CYSUSDT,39c4ce90a37be6aa
+funding,DAMUSDT,76e457a47e8c6844
+funding,DARUSDT,2ccbbe1684637b3d
+funding,DASHUSDT,0dd7e393e6a3cb4d
+funding,DATAIPUSDT,cc854e724c855866
+funding,DDOGUSDT,5b34d19d0d617e9e
+funding,DEEPUSDT,f5a6da80f7a01228
+funding,DEFIUSDT,c2af2558bb069968
+funding,DEGENUSDT,9875cad08d698f6e
+funding,DEGOUSDT,5d2a810276def981
+funding,DELLUSDT,28b81a267d0ed1dd
+funding,DENTUSDT,e09fbeb109f5fdff
+funding,DEXEUSDT,e6dc3d9afb143b59
+funding,DFUSDT,b341397d2340fb90
+funding,DGBUSDT,4eecd1d5f6e47024
+funding,DIAUSDT,a84435c0c52f430f
+funding,DISUSDT,0d63f0b0ffdcde28
+funding,DJTUSDT,e7848914f269e758
+funding,DKNGUSDT,a959750fb3d01b36
+funding,DMCUSDT,a5221510d58a6cbe
+funding,DODOUSDT,41ce8155a5633a04
+funding,DODOXUSDT,405229c29659940e
+funding,DOGEUSDT,363d59fdfeebaf33
+funding,DOGSUSDT,0daaf22af1e7d24d
+funding,DOLOUSDT,368bd1a5b68b54e6
+funding,DOODUSDT,9af134044d69c826
+funding,DOSUSDT,46ab1b3818982f79
+funding,DOTECOUSDT,355acad3e8a16cf7
+funding,DOTUSDT,74df4f8afe8d7814
+funding,DRAMUSDT,475f3d90dad069ac
+funding,DRIFTUSDT,195823377aa18d58
+funding,DUSDT,e0937706d8485399
+funding,DUSKUSDT,191a46bfc3b0662d
+funding,DYDXUSDT,29dc448d9488b7c5
+funding,DYMUSDT,8b11d5a8c04215c4
+funding,EBAYUSDT,17b14bad70cf81f3
+funding,EDENUSDT,a1f8a89541050054
+funding,EDGEUSDT,e9e48d251762c3d2
+funding,EDUUSDT,9f05a356ab080957
+funding,EGLDUSDT,86b1ad164f63318a
+funding,EIDOUSDT,c748a63facc2173d
+funding,EIGENUSDT,4b4e4206c70de791
+funding,ELSAUSDT,16f698f5acd037e1
+funding,ENAUSDT,fd82bc8ccf880add
+funding,ENJUSDT,cff2920922b9abf8
+funding,ENSOUSDT,b903a0ea3f699e42
+funding,ENSUSDT,1b88adfb8f498037
+funding,EOSUSDT,9dfcdf7d8fd04100
+funding,EPICUSDT,e993334564dcfcb4
+funding,EPTUSDT,7858d277e96f15e2
+funding,EQTUSDT,e11930078aa0cc1e
+funding,ERAUSDT,2ff40a444993f80d
+funding,ESPORTSUSDT,0c96089cb95f2b1a
+funding,ESPUSDT,3b9a0187bce0e6fe
+funding,ETCUSDT,c0390d695cf1522c
+funding,ETHFIUSDT,d3ef71d07cd88f7d
+funding,ETHUSDT,200ee9cba4173dfd
+funding,ETHWUSDT,c5845fa10136c9f4
+funding,ETNUSDT,2be4e52dba368308
+funding,EULUSDT,cc0fe277242b829d
+funding,EVAAUSDT,6ad20df0986dd183
+funding,EWJUSDT,246c6a2820777559
+funding,EWTUSDT,23d61cca950a8e9a
+funding,EWYUSDT,d90cb8493e5fcb9a
+funding,EWZSUSDT,ef5e69963ab85db2
+funding,EWZUSDT,aaa523625fd3a3ba
+funding,FARTCOINUSDT,0be80fe10091f19b
+funding,FETUSDT,a86a6775cbfadfcd
+funding,FFUSDT,5592b9c3a216afeb
+funding,FHEUSDT,7571e08497877b64
+funding,FIDAUSDT,07e82a77ec14b042
+funding,FIGHTUSDT,14b94320faf523c0
+funding,FILUSDT,adffabff1b9b9795
+funding,FIOUSDT,3ff3f1b9cc6e9b45
+funding,FISUSDT,dd28250d3cc16d26
+funding,FLEXUSDT,2ac955309f0a1208
+funding,FLMUSDT,221bc3cecbff9a7a
+funding,FLNCUSDT,5c882e03742c7f28
+funding,FLOCKUSDT,e5f8f6ce2a8d6ad3
+funding,FLOWUSDT,c8f453bd5b549ce3
+funding,FLUIDUSDT,d40f0760301bc198
+funding,FLUXUSDT,f79f1b71ddfbe3e2
+funding,FOGOUSDT,5492cb66323aba4a
+funding,FOLKSUSDT,9f9053f8f286edcd
+funding,FOOTBALLUSDT,e0980a562de8c744
+funding,FORMUSDT,c3c4be5061289eb3
+funding,FORTHUSDT,23ce94212055c2a9
+funding,FRAXUSDT,9f4a61ea79df7e46
+funding,FRHCUSDT,8ee799de6de86b94
+funding,FRONTUSDT,cc47869b0c7d8ceb
+funding,FTMUSDT,a4431976a832dec4
+funding,FTTUSDT,65858b349b0fab2f
+funding,FUNUSDT,4df37f9c7d64ce1a
+funding,FUSDT,00c8d4ea6004e469
+funding,FWDIUSDT,23ed09489c909a5f
+funding,FXSUSDT,a8fea88cf73c0215
+funding,GALAUSDT,b5ad82c33eb10a8b
+funding,GALUSDT,0619ce06bdc71dae
+funding,GASUSDT,190c77cc29d72089
+funding,GDXUSDT,82b68e7c1e698abc
+funding,GENIUSUSDT,5d6bfe91d252bc4e
+funding,GEVUSDT,9def564a76ce0a25
+funding,GHSTUSDT,bd59234b2a30f456
+funding,GIGADEVUSDT,de0ff4209e9b57df
+funding,GIGGLEUSDT,acaad7659119037b
+funding,GLMRUSDT,ddf589dd300788a6
+funding,GLMUSDT,80f4e59b6acf2ba4
+funding,GLWUSDT,1dc20f90c5375d24
+funding,GMEUSDT,6216cd1375ee1514
+funding,GMTUSDT,d386dcb559ca2bb4
+funding,GMXUSDT,11d9067143506dfa
+funding,GOATUSDT,3f980f45a85808a9
+funding,GOOGLUSDT,1c5b1b424bfbab0a
+funding,GPROUSDT,ce8058e52fec39ff
+funding,GPSUSDT,3287e7a0326163c6
+funding,GRAMUSDT,d60fdf1109f7cb7d
+funding,GRASSUSDT,d1bf3e1785b74e91
+funding,GRIFFAINUSDT,1c660b6d9633dace
+funding,GRTUSDT,a885096439a54c1c
+funding,GRVTUSDT,753b53eeba0a576b
+funding,GSUSDT,d4591d0f1c97ce46
+funding,GTCUSDT,55953ed4cbcb1fef
+funding,GTLBUSDT,175a719cc0402c03
+funding,GUAUSDT,d58556a0571685d4
+funding,GUNUSDT,7ed92d7ba145ce3f
+funding,GUSDT,d99bbb6477b630e7
+funding,GWEIUSDT,a8c20326c5903829
+funding,HAEDALUSDT,547c7ebfacae0eea
+funding,HANAUSDT,0244048b9b4a6066
+funding,HANMIUSDT,c7e515ea8a577d8c
+funding,HBARUSDT,6120baf67f64d0f1
+funding,HDUSDT,b80d6ae0a51a7c2d
+funding,HEIUSDT,95e9f9638e4266c9
+funding,HEMIUSDT,e7e72c74b2cd985b
+funding,HFTUSDT,545c876b30d16eea
+funding,HIFIUSDT,8b713d7924b351e2
+funding,HIGHUSDT,d7bb55ac75f3c2b1
+funding,HIMSUSDT,95f8c8d6b7b85768
+funding,HIPPOUSDT,a184b1e2155c5f63
+funding,HIVEUSDT,44cd49300c9efd1b
+funding,HK0625USDT,d1bc6764a59c0775
+funding,HK0700USDT,038a678b68a40884
+funding,HK0992USDT,4156b43164b4500d
+funding,HK1810USDT,6fbeb12d97f4eaec
+funding,HK1888USDT,8960a1a24751537c
+funding,HMSTRUSDT,4cf85aef46e8111d
+funding,HNTUSDT,0d6c1351bdc3b3be
+funding,HOLOUSDT,c6cc600ce7849332
+funding,HOMEUSDT,0dee6929153f81e7
+funding,HOODUSDT,c26d6fedc363bcc5
+funding,HOOKUSDT,7b5ac0a4e3e4581d
+funding,HOTUSDT,13f5fa781aba4c71
+funding,HPEUSDT,a32be756e696576e
+funding,HUMAUSDT,0dab63637deb513c
+funding,HUSDT,41b075a3379e9d6a
+funding,HUTUSDT,b3bb4f768d2e81af
+funding,HYPERUSDT,d3f6963560aabd54
+funding,HYPEUSDT,b1b77482ecfed214
+funding,HYUNDAIUSDT,b248ae803a19c4ed
+funding,IBITUSDT,afe2310e1c5daca8
+funding,IBKRUSDT,c7819b945c06833f
+funding,IBMUSDT,b1884959b78835d1
+funding,ICNTUSDT,a4e617e21eec865c
+funding,ICPUSDT,6ee787a673b1dcb9
+funding,ICXUSDT,ac3584abebe0f5d4
+funding,IDEXUSDT,81686682045ad875
+funding,IDOLUSDT,57cfe1faac7648b6
+funding,IDUSDT,3a4407fd2f845cce
+funding,IGVUSDT,49a599fdbdd4279f
+funding,ILVUSDT,dece3782b4b5ff42
+funding,IMXUSDT,f87db9b42802f5e5
+funding,INITUSDT,015fe66b31b30517
+funding,INJUSDT,288f3b6cc9cccbfd
+funding,INTCUSDT,b9224ddca3bc920a
+funding,INTWUSDT,c334e98de646d602
+funding,INUSDT,221a58a0d4d3e298
+funding,INXUSDT,2f2e76d6c8e7db3e
+funding,IONQUSDT,c35cbaea72eab8a7
+funding,IOSTUSDT,2b1917c9baf714a3
+funding,IOTAUSDT,4debbb34cdd5667c
+funding,IOTXUSDT,a34c273a0e950ab4
+funding,IOUSDT,7f6f6f4df10bbbef
+funding,IPUSDT,54b8f16fa29fb54b
+funding,IRENUSDT,fbca9167eb7d1078
+funding,IRUSDT,2fdaae3a44c8879c
+funding,IRYSUSDT,49022d5cc4e6040f
+funding,IWMUSDT,f43bf15bdb9248c0
+funding,JASMYUSDT,5af343dba059e209
+funding,JCTUSDT,9137d1b2ceb8a947
+funding,JELLYJELLYUSDT,f1a648a3757044cf
+funding,JNJUSDT,c1917b855531b654
+funding,JOEUSDT,d5fc3cfbd592836e
+funding,JPMUSDT,8763f22adeb48dc9
+funding,JSTUSDT,98f285d1d8fda381
+funding,JTOUSDT,a4c8ea0abc52c91d
+funding,JUPUSDT,b1d3ae1c596a2da7
+funding,KAIAUSDT,6b6cb84354d30db0
+funding,KAITOUSDT,00f4acf505111ed6
+funding,KASUSDT,7ff3234118f50d75
+funding,KATUSDT,bfe0f070bd189041
+funding,KAVAUSDT,75f21f4f84da305e
+funding,KDAUSDT,ad94506a6e1905e9
+funding,KEEPUSDT,0eeee5d25830dcf0
+funding,KERNELUSDT,c5e259cd3982c7f6
+funding,KEYUSDT,b5f9b30b5425f186
+funding,KGENUSDT,123a28bb84e7f4a4
+funding,KITEUSDT,b57ab946566a5a73
+funding,KLACUSDT,676aee5b0d711333
+funding,KLAYUSDT,1f4032e25d9e2e79
+funding,KMNOUSDT,3c0867053854a53c
+funding,KNCUSDT,bdcb83e5dbb3a2d8
+funding,KODEX200USDT,11a89e8062ecf062
+funding,KOMAUSDT,97f90ebb127ad651
+funding,KORUUSDT,7f9232a7f661474a
+funding,KOUSDT,cf53ae5354e1be0d
+funding,KSMUSDT,4ad599d106fdd199
+funding,KSTRUSDT,ca32a1840cdfca66
+funding,KUAISHOUUSDT,504b9c7f604788b6
+funding,LABUSDT,3831d61507c053fe
+funding,LAUSDT,be060981bb0567ee
+funding,LAYERUSDT,8d188a7dc5f3b654
+funding,LDOUSDT,25e55013fa503fdd
+funding,LENDUSDT,d7480ee7fea9cd8d
+funding,LEVERUSDT,1d9bf554b77bdec4
+funding,LGELECTRONICSUSDT,c1d0581eff7e0dc9
+funding,LIGHTUSDT,41f254ca44d86a5e
+funding,LINAUSDT,3550d92c9ad9473b
+funding,LINEAUSDT,f09ecfadda96180c
+funding,LINKUSDT,d4bcd194cf6d6989
+funding,LISTAUSDT,58a36544d8ce720e
+funding,LITEUSDT,887776c141913058
+funding,LITUSDT,5dc33343a7aa165b
+funding,LLYUSDT,3e29672b0b91144c
+funding,LOKAUSDT,9321f9de2b8c98d7
+funding,LOOMUSDT,b9c10e7c09a21a4f
+funding,LPTUSDT,cf19d57203633724
+funding,LQTYUSDT,45a328ba9470ac5a
+funding,LRCUSDT,0f16434a12ed0703
+funding,LRCXUSDT,5dada5b085aef090
+funding,LSKUSDT,732ca424aa285432
+funding,LTCUSDT,6147bd00dbadcc2d
+funding,LUMIAUSDT,4afddf26d16da324
+funding,LUNA2USDT,2f322d2f09b1b2ab
+funding,LUNAUSDT,778a0627b0b494c7
+funding,LYNUSDT,8173ae27a82ef14c
+funding,LYTEUSDT,e78b28d33fc65336
+funding,MAGICUSDT,ecdfbef59b52eb92
+funding,MAGMAUSDT,4202040a17109c31
+funding,MANAUSDT,c1f540436190313c
+funding,MANTAUSDT,5d203ca9fb3f716b
+funding,MANTRAUSDT,0c31934a731e5850
+funding,MARAUSDT,645fee0a54606294
+funding,MARSCOINUSDT,0d8194b496327017
+funding,MASKUSDT,c14b8a69f175ee3c
+funding,MATICUSDT,5a0a8a15563dca02
+funding,MAVIAUSDT,df55987eb4b08ebe
+funding,MAVUSDT,db2e604b8f18e1b2
+funding,MBLUSDT,c8878a4d4d85ddff
+funding,MBOXUSDT,120a1df0428ccbbf
+funding,MCDUSDT,fe6c018fb0ac078c
+funding,MDBUSDT,0aca0409ee2c74fa
+funding,MDTUSDT,2dcb239daed9043d
+funding,MEGAUSDT,987e392e3f475e60
+funding,MEITUANUSDT,4ecd68d70ad5f0d5
+funding,MELANIAUSDT,8913c856461eeae7
+funding,MELIUSDT,48162512a3de8f36
+funding,MEMEFIUSDT,4fcb42c3ecc38649
+funding,MEMEUSDT,d32dd60c0220081a
+funding,MERLUSDT,be0d0f2718a90727
+funding,METAUSDT,90c45066322a3724
+funding,METISUSDT,6552dd3d7b4b9bd1
+funding,METUSDT,46b52e5da9e2e4d1
+funding,MEUSDT,d8b6afd6b557d571
+funding,MEWUSDT,3770d5317f317aee
+funding,MILKUSDT,a49fdefa096570ff
+funding,MINAUSDT,377343f411b11dde
+funding,MINIMAXUSDT,4b77afa949acbd36
+funding,MIRAUSDT,a269d640b0c3c53b
+funding,MITOUSDT,9ab1d4ff07131cc3
+funding,MKRUSDT,77977a06bbed2811
+funding,MLNUSDT,323eeb83abf5574d
+funding,MMTUSDT,950eeb026df66455
+funding,MOCAUSDT,753264d221806a0f
+funding,MONUSDT,b1834054699e3e70
+funding,MOODENGUSDT,88be875dca339218
+funding,MOONSHOTUSDT,d6d7d3fc79f28a71
+funding,MORPHOUSDT,30708f7f315f4756
+funding,MOVEUSDT,c8c077344a75d769
+funding,MOVRUSDT,e01ab9d408ca11ac
+funding,MPUSDT,960889720a3160ca
+funding,MRKUSDT,c0cbf2877c2a2bb4
+funding,MRNAUSDT,1fd61b662fcbce2c
+funding,MRVLUSDT,4a722c60dfef1c46
+funding,MSFTUSDT,29adfa1f1344c6c1
+funding,MSTRUSDT,6da6876426e1fadf
+funding,MSTUUSDT,3a7c8f3d345cd914
+funding,MTLUSDT,a1591384f17ea024
+funding,MUBARAKUSDT,ff89252dc2f830b8
+funding,MUSDT,0a0f9ebb51034200
+funding,MUUSDT,7136fd8a170e1b15
+funding,MUUUSDT,3fb9cd8eb7b79a1c
+funding,MVLLUSDT,503b4d68b8e5dcec
+funding,MYROUSDT,8865fd83b60ff9e9
+funding,MYXUSDT,98a90e2d2d10bff2
+funding,NAORISUSDT,f60ce92bce5240d4
+funding,NATGASUSDT,e515fd890bdc1993
+funding,NAVERUSDT,5690aee10c7bd257
+funding,NBISUSDT,18d91923e96e427c
+funding,NEARUSDT,c341d73364cf729e
+funding,NEIROETHUSDT,6b57e8216b533df6
+funding,NEIROUSDT,ca5e5746f12466b0
+funding,NEOUSDT,6e37f40fcbd17e1b
+funding,NETUSDT,ca0e8b99aced3cdd
+funding,NEWTUSDT,37cad17bfc92fb1a
+funding,NFLXUSDT,7e840192878a6d15
+funding,NFPUSDT,5b152acba7a909b7
+funding,NIGHTUSDT,b986bc1bf5676921
+funding,NILUSDT,872455babd8dd992
+funding,NIOUSDT,a668bf9821d66e1e
+funding,NKEUSDT,cff497560ea38d78
+funding,NKNUSDT,f84191eb22f5da02
+funding,NMRUSDT,9b7b6fd83d90e1d5
+funding,NOKUSDT,9ab605f26d89dece
+funding,NOMUSDT,d4a3246ff3d03cfe
+funding,NOTUSDT,9db4979a7ab94b21
+funding,NOWUSDT,cb122d014c1f2d49
+funding,NTRNUSDT,728354cdb8ee5016
+funding,NULSUSDT,41335c2011c09cfc
+funding,NUUSDT,292c2717393218d0
+funding,NVDAUSDT,c6fda5ad05685e48
+funding,NVDLUSDT,22cd2730bfb65cd7
+funding,NVOUSDT,d0ebe1c30c7b0720
+funding,NXPCUSDT,609aca06cdb994bd
+funding,OBOLUSDT,f0ea562719c3f3a2
+funding,OCEANUSDT,1b54ffd0a054ab65
+funding,OGNUSDT,7701d86a9a8f7885
+funding,OGUSDT,d528a98a64b820b1
+funding,OKLOUSDT,67df80e1f505d35e
+funding,OLUSDT,6fbf4769fbca9f2c
+funding,OMGUSDT,5ead0ca1897d54ab
+funding,OMNIUSDT,344d3212ba7209fb
+funding,OMUSDT,66141e9536d861f9
+funding,ONDOUSDT,dbcb0055d86cf92b
+funding,ONDSUSDT,867c8e97f66ba486
+funding,ONEUSDT,17170cc7d413e425
+funding,ONGUSDT,7b136706fc48d1b7
+funding,ONTUSDT,5bfa02900d0c745a
+funding,ONUSDT,985d73db89590bda
+funding,OPENAIUSDT,bd0abf93265d2ca0
+funding,OPENUSDT,f57993b28434e7b3
+funding,OPGUSDT,f21747d924c17cf8
+funding,OPNUSDT,8201ce7c8f662aff
+funding,OPUSDT,09c1d3bb1162848e
+funding,ORBSUSDT,1b2168a98430b1c2
+funding,ORCAUSDT,4de4909d9604a671
+funding,ORCLUSDT,f1ca743c76bedecb
+funding,ORDERUSDT,168d4f2e88fa4c52
+funding,ORDIUSDT,955638421cee6911
+funding,OURAUSDT,bcddfe48424c3e64
+funding,OUSDT,5c0282a111082edc
+funding,OXTUSDT,9cc85967df2b9f42
+funding,OXYUSDT,81d7b203f3727883
+funding,PANWUSDT,8b06858a0012690a
+funding,PARTIUSDT,f8836003d5c35da2
+funding,PATHUSDT,b4b88417e83e603b
+funding,PAXGUSDT,20b48a2bf2cf6363
+funding,PAYPUSDT,fad78d179d005594
+funding,PDDUSDT,3af9ba5ed47060c9
+funding,PENDLEUSDT,2463dbcff0090843
+funding,PENGUSDT,39141f1a05a3b064
+funding,PENGUUSDT,8be73d3f1e700dae
+funding,PEOPLEUSDT,2f082d66c1b1ec29
+funding,PERPUSDT,dc9dc09c1015e9f1
+funding,PFEUSDT,13505dcc27070a10
+funding,PHAROSUSDT,70c7aef2e90044e0
+funding,PHAUSDT,a00f3d29775caad1
+funding,PHBUSDT,9b0e3933bf8df100
+funding,PIEVERSEUSDT,b9e790f9f24fe480
+funding,PIPPINUSDT,dd213b946e8662a8
+funding,PIXELUSDT,2ef47ab913a782e0
+funding,PLAYUSDT,94e144303a253ee6
+funding,PLTRUSDT,58b68bce756d474f
+funding,PLUMEUSDT,3a8dcb04007d540f
+funding,PNUTUSDT,4d75af3b1edf7b33
+funding,POLUSDT,96d15dc4709a1004
+funding,POLYXUSDT,aad1165abf0228e0
+funding,PONKEUSDT,a66dfc67357aaa2f
+funding,PONSUSDT,f129ba0dd1a2a22b
+funding,POPCATUSDT,16b50cf20e0cda09
+funding,POPMARTUSDT,969fdcff6ec42db6
+funding,PORT3USDT,b43ab847c1375bc4
+funding,PORTALUSDT,5231983ab9e8f620
+funding,POWERUSDT,c7e086614f3c577d
+funding,POWRUSDT,ca6a59a5834b380d
+funding,PREDICTUSDT,ae7a09bf88a86b78
+funding,PRLUSDT,4fd2f3b914030303
+funding,PROMPTUSDT,5ad0693cee36a561
+funding,PROMUSDT,2ba075cbeb496283
+funding,PROVEUSDT,a256b7ed38af8ff6
+funding,PTBUSDT,10d530e069e84e74
+funding,PUFFERUSDT,bb97bb32d0ae87c2
+funding,PUMPBTCUSDT,2a7746619d255286
+funding,PUMPUSDT,0ef711acf362fc00
+funding,PUNDIXUSDT,c150e229f5c66ea9
+funding,PYPLUSDT,eca58995d6c74183
+funding,PYTHUSDT,ca87300fad4200e4
+funding,QCOMUSDT,db2d0ceb34ebf85a
+funding,QNTUSDT,af271e76c0f63c1f
+funding,QNTXUSDT,9adb00b05a91214c
+funding,QQQUSDT,7ab7ce39fef562e8
+funding,QTUMUSDT,9f9de40eb4300fef
+funding,QUICKUSDT,21cfae3a6b59ffb0
+funding,QUSDT,4c6bdf31075a0b92
+funding,RADUSDT,6cef6cc039d6ffd9
+funding,RAMUSDT,bac591e00a1e94ef
+funding,RAREUSDT,155bea07987daa62
+funding,RAVEUSDT,a71f57d51ab06753
+funding,RAYSOLUSDT,31b82173b3c0d145
+funding,RAYUSDT,0409e65ea5bbebef
+funding,RDDTUSDT,a859a271455d3fd4
+funding,RDNTUSDT,05a4a30dee7a18ec
+funding,RDWUSDT,6019495f0d33bb3d
+funding,RECALLUSDT,06e4b76a3cd93d9e
+funding,REDUSDT,dea4e97d8c2354a0
+funding,REEFUSDT,4de85bcf96984bc8
+funding,REIUSDT,d0de90bebfe885d9
+funding,RENDERUSDT,57601e62cd9c8607
+funding,RENUSDT,89c0214a8b748bf3
+funding,RESOLVUSDT,9303e4b9c8bbc2d7
+funding,REUSDT,d2c185730cddaf4e
+funding,REZUSDT,006f747a180a46ec
+funding,RIFUSDT,66eb67eeea8da998
+funding,RIVERUSDT,62ee9c322b9047b3
+funding,RIVNUSDT,955f1c4b6f00b5a4
+funding,RKLBUSDT,8718d73faa24d5dd
+funding,RLCUSDT,57c6c3206d2c68fc
+funding,RLSUSDT,e9d705c64a4ccb87
+funding,RNDRUSDT,c5f9871aef296fb8
+funding,ROBOUSDT,6b0a83238c1b52e0
+funding,RONINUSDT,498ab16c6271a669
+funding,ROSEUSDT,434f40b87d4cca5c
+funding,RPLUSDT,fba7b9dcfeedc171
+funding,RSRUSDT,48f4c0f1be8001c6
+funding,RUMUSDT,06dc59c20adf5bba
+funding,RUNEUSDT,1be52606a9a8aca6
+funding,RVNUSDT,9f33db55f3d3366d
+funding,RVVUSDT,15bf9cfa260e5ca8
+funding,SAFEUSDT,7de9afbd4b32dc32
+funding,SAGAUSDT,a61f73e935548abc
+funding,SAHARAUSDT,19f268d5751dec58
+funding,SAMSUNGEMUSDT,1c6a332aedeb3728
+funding,SAMSUNGUSDT,8582e0915d225030
+funding,SANDUSDT,4d2e15695ba23124
+funding,SANTOSUSDT,39328a96ad14e553
+funding,SAPIENUSDT,55d83375aa4887e1
+funding,SCRTUSDT,1152474acb44195e
+funding,SCRUSDT,12a95a5b766095d6
+funding,SCUSDT,a31fa1a99fa659a5
+funding,SECZUSDT,e23afdb2d1173b48
+funding,SEIUSDT,004eb0c88f5b1a95
+funding,SENTUSDT,2712da7b2e680bbb
+funding,SFPUSDT,dc2ca35fb567ab29
+funding,SHAZUSDT,7fa534e258a1ef06
+funding,SHELLUSDT,7537531d23edcb9e
+funding,SHOPUSDT,f59667268b0166f3
+funding,SIGNUSDT,f1f79833eafd8dcc
+funding,SIRENUSDT,74352a811bc283d8
+funding,SKATEUSDT,09dbe72205d9bed6
+funding,SKDDUSDT,183e512e00bc6b8e
+funding,SKHYNIXUSDT,b990f007aa384470
+funding,SKHYUSDT,2ca5fed0be623908
+funding,SKLUSDT,fb5e40e84a2f3518
+funding,SKRUSDT,321ef52215272af5
+funding,SKUUUSDT,d51ecb8f78725f63
+funding,SKYAIUSDT,1dbb9f6e82927809
+funding,SKYUSDT,fed3d7e201c2840a
+funding,SLERFUSDT,c1b6a3aaafa8045c
+funding,SLPUSDT,2030117774c535fe
+funding,SLXUSDT,87d2876f0e4e5030
+funding,SMCIUSDT,b0234af904df4a3e
+funding,SMHUSDT,22bf6fdd697c0629
+funding,SMRUSDT,84cf7c0fbd949024
+funding,SNDKUSDT,6a0a1df2b360f98f
+funding,SNOWUSDT,f54fed203a77666f
+funding,SNPSUSDT,2d29a08f61704863
+funding,SNTUSDT,d99d62a3c7e2defc
+funding,SNXUSDT,81165d0a251faeb4
+funding,SNXXUSDT,b1943e1e73d7ebbf
+funding,SOFIUSDT,7629829fdfe9bc26
+funding,SOLUSDT,6b4066e5d4c283ac
+funding,SOLVUSDT,bc415975bec267b4
+funding,SOMIUSDT,123239d5d93f69cb
+funding,SONICUSDT,ece79a85bbe57b72
+funding,SONYUSDT,79335778c6c19fd2
+funding,SOONUSDT,1231449a29e933d7
+funding,SOPHUSDT,df081c21ea151f29
+funding,SOXLUSDT,b5e22035249dac23
+funding,SOXSUSDT,b004cf24b4876449
+funding,SOXXUSDT,d7137054d549d382
+funding,SPACEUSDT,cd01975f5d3fe467
+funding,SPCXUSDT,4a39e94debeea46c
+funding,SPELLUSDT,505c0a31f76f23b4
+funding,SPKUSDT,34ae2f52732003e7
+funding,SPORTFUNUSDT,55ed8fd83a09e491
+funding,SPXUSDT,3fad63932d6465a2
+funding,SPYUSDT,d9c5c8e89e66f975
+funding,SQDUSDT,783df1e424437e14
+funding,SQQQUSDT,ebcd36ed3191d2b8
+funding,SRMUSDT,d3aea452efdb440f
+funding,SSVUSDT,020d8e8c8a51aa08
+funding,STABLEUSDT,15a2c91e760b42d5
+funding,STARUSDT,8cc05e98ef029c2f
+funding,STBLUSDT,434c94a8474574cc
+funding,STEEMUSDT,fbe85142d543f93e
+funding,STGUSDT,0e016edc44b36afd
+funding,STMUSDT,79fe8cfe30e9b3ef
+funding,STMXUSDT,a2d52b8d117da046
+funding,STORJUSDT,073abcc0d92d9df2
+funding,STOUSDT,05462873ac088f1c
+funding,STPTUSDT,d03e1e2a7448df18
+funding,STRAXUSDT,e87353cb298dc3c6
+funding,STRCUSDT,90bca031655ff2f7
+funding,STRKUSDT,7f70325af815280a
+funding,STXUSDT,791e340b8280b3e4
+funding,STXXUSDT,0a0bb18d7c1c8e12
+funding,SUIUSDT,b1659e374f646a38
+funding,SUNUSDT,8681c113d7bd2ba6
+funding,SUPERUSDT,c06b7782422358ed
+funding,SUSDT,ea43fd309399a30b
+funding,SUSHIUSDT,7bb9d64735bc33fb
+funding,SWARMSUSDT,189f6dc1bd8c07cd
+funding,SWELLUSDT,67f7c69b257e8b95
+funding,SXPUSDT,d6059a4511dd8958
+funding,SXTUSDT,c016ca908f17499e
+funding,SYNUSDT,f3be0f15c2931a10
+funding,SYRUPUSDT,9fbd2df64a4351cf
+funding,SYSUSDT,e72531a0febb0a4b
+funding,TACUSDT,ac159adc28acc715
+funding,TAGUSDT,51195eb3c7175da5
+funding,TAIKOUSDT,26708a224560f0b9
+funding,TAKEUSDT,adef57474212a8bb
+funding,TANSSIUSDT,e4993f9c56ba8899
+funding,TAOUSDT,bc1f5aeec05c70ef
+funding,TAUSDT,d84f2c7ff1b69540
+funding,TBTUSDT,d6fdaa26a29b8e0d
+funding,TEAMUSDT,ea367b40a8417cba
+funding,TEMUSDT,1d72d4f722f9d558
+funding,TENCENTUSDT,ceec50aeb4c6ad96
+funding,TERUSDT,a8855d8add533da2
+funding,THETAUSDT,1946c51ed3f75e53
+funding,THEUSDT,8a1a587969ed499b
+funding,TIAUSDT,7725df33f66a5324
+funding,TLMUSDT,8667625af7dcaad8
+funding,TMFUSDT,8b88f1ca4ee2ea7f
+funding,TNSRUSDT,6c6ca6001d5a3bc8
+funding,TOKENUSDT,bcaac4abe47176a2
+funding,TOMOUSDT,f9db9e5233df884b
+funding,TONUSDT,c7e6f3a2d8278069
+funding,TOSHIUSDT,f4bd7f3ebafb2765
+funding,TOWNSUSDT,2531a1d6fb2b9422
+funding,TQQQUSDT,207fd4dab6c6d01d
+funding,TRADOORUSDT,357ef351730c1f5b
+funding,TRBUSDT,73073cd6da8ac38f
+funding,TREEUSDT,abc81ee4b9201d21
+funding,TRIAUSDT,9d1b806b43591093
+funding,TROYUSDT,baa83e7a80dffa3e
+funding,TRUMPUSDT,172e3c0bf4440e74
+funding,TRUSTUSDT,662311b9bdd235bb
+funding,TRUTHUSDT,1d3ead6b33b3ca01
+funding,TRUUSDT,c844f9850cdae612
+funding,TRXUSDT,485389401e67433a
+funding,TSLAUSDT,190dc091d49a906e
+funding,TSLLUSDT,1e1c847ae4cec146
+funding,TSMUSDT,bcd5cc5213048c49
+funding,TSTUSDT,79e3dd3885aab64c
+funding,TTWOUSDT,34ade517a802560e
+funding,TURBOUSDT,32a04fb682d48fb9
+funding,TURTLEUSDT,99409aee29ddbc35
+funding,TUSDT,a928772630397791
+funding,TUTUSDT,4de6c98a5d7d1433
+funding,TWSTUSDT,2998acf8c84ccb42
+funding,TWTUSDT,cb009f7c8df68f20
+funding,TXNUSDT,50df449216cf4df7
+funding,TZAUSDT,b527ca53e9363412
+funding,UAIUSDT,df95acc2b13ac5ec
+funding,UBERUSDT,956c8d268b739519
+funding,UBUSDT,3792833a4e3e4856
+funding,UMAUSDT,a52676dd76ae9098
+funding,UNFIUSDT,7ad76686615f5e69
+funding,UNHUSDT,a6c8df37d329c724
+funding,UNITREEUSDT,beae170123405d02
+funding,UNIUSDT,b61fa1d308d40e5b
+funding,URNMUSDT,bacd59196748b404
+funding,USARUSDT,61aaaa5298d92d4e
+funding,USDBRLUSDT,ed5ccd4bbb9d350d
+funding,USDCUSDT,18fc33335df5843b
+funding,USDEXUSDT,3941eea502830bfe
+funding,USELESSUSDT,4e9885fc2f6ef48b
+funding,USTCUSDT,9e056c7b0e74e474
+funding,USUALUSDT,18795249ab85820e
+funding,USUSDT,64c3a6fa59182906
+funding,UVXYUSDT,53d66e904516c6eb
+funding,UXLINKUSDT,336e89a3c8ee514d
+funding,VANAUSDT,9d3a10f8b016a9d3
+funding,VANRYUSDT,b48591728fb42e66
+funding,VELODROMEUSDT,6ecb38f40234e92c
+funding,VELVETUSDT,5e000f66233cca9a
+funding,VETUSDT,5e27ee684ef82fb0
+funding,VFYUSDT,e48627fb95bd7ab7
+funding,VICUSDT,c20b822dd5f96fb9
+funding,VIDTUSDT,c4524dba5dc4bcbc
+funding,VINEUSDT,6ccb75dc4f5b20d2
+funding,VIRTUALUSDT,5b2d58f3dde8914c
+funding,VKTXUSDT,fedd30e1fbf2ed14
+funding,VOXELUSDT,f0698c3adbfc9cd5
+funding,VRTUSDT,f7998715d13ba86e
+funding,VSTUSDT,d35be02aef068cc5
+funding,VTHOUSDT,de7def2dc057da22
+funding,VUSDT,6972ba76f759530f
+funding,VVVUSDT,5b82aaa717e16390
+funding,WALUSDT,72d43ac2214b0e3d
+funding,WAVESUSDT,0560e880876a5441
+funding,WAXPUSDT,21be74f75b5fee69
+funding,WCTUSDT,307220819f52ab61
+funding,WDCUSDT,24c7b5999f119e3f
+funding,WENUSDT,433ee0eb08762b27
+funding,WETUSDT,e2c9b6b9313e7707
+funding,WIFUSDT,c46c780d3da8082f
+funding,WLDUSDT,714a0527d2baec23
+funding,WLFIUSDT,64050d5f30c6f973
+funding,WMTUSDT,8f6437a7109841fd
+funding,WOOUSDT,e379c20af908bd4b
+funding,WUSDT,6490a049abd5c8a8
+funding,XAGUSDT,ac841b17aac9d168
+funding,XAIUSDT,780f1518cbec4bc3
+funding,XANUSDT,a9b16c31ba391d43
+funding,XAUTUSDT,72d8ee636f303250
+funding,XAUUSDT,c06eda5bc621e5b4
+funding,XBIUSDT,5e171b9844beb0ff
+funding,XCNUSDT,0e9ee2d7b2aa514e
+funding,XEMUSDT,75f81692c4891f48
+funding,XIAOMIUSDT,889ca9723400c065
+funding,XLEUSDT,9a8c3978204cdd55
+funding,XLMUSDT,9f41f53de00eaead
+funding,XMRUSDT,024058b2d63e12e4
+funding,XNYUSDT,0130120a3dd03cda
+funding,XOMUSDT,344db97f8126ae05
+funding,XPDUSDT,a5ed0dcfd4e42cb5
+funding,XPINUSDT,25c2f16dbad6fe88
+funding,XPLUSDT,9739af6c14485610
+funding,XPTUSDT,22d04615beb5b8e6
+funding,XRPUSDT,5fb686d38c7f1f08
+funding,XTZUSDT,41d6db96998eb91f
+funding,XVGUSDT,5c2edcd31b275794
+funding,XVSUSDT,afef2c91ee3fd09f
+funding,YALAUSDT,279136a5475aefb9
+funding,YBUSDT,085fbe8ccd0a9e79
+funding,YFIIUSDT,93f84f19908b0fca
+funding,YFIUSDT,88577afe9b77138b
+funding,YGGUSDT,2492dbea0ac01c12
+funding,ZAMAUSDT,739d90b5f7e2f1ef
+funding,ZBTUSDT,6c8e7344bab4da84
+funding,ZCSHUSDT,4e2b758e0215335c
+funding,ZECUSDT,1e6e0a412fc12b56
+funding,ZENUSDT,3099642847440636
+funding,ZEREBROUSDT,a4850d91897c24cd
+funding,ZESTUSDT,37859d0beeb08a0a
+funding,ZETAUSDT,73867246a5f49990
+funding,ZHIPUUSDT,84bd2822d7ec2663
+funding,ZHONGJIUSDT,f050a8384fabdfc7
+funding,ZILUSDT,7e8502fb696eceeb
+funding,ZKCUSDT,37fb99b7a4654158
+funding,ZKJUSDT,8c68949506a2fe54
+funding,ZKPUSDT,3b20fe3746a3f4e0
+funding,ZKUSDT,13ca8ebb70302a02
+funding,ZMUSDT,1e2cd9f93266d2bb
+funding,ZORAUSDT,d0629e910ff546c2
+funding,ZRCUSDT,f7e15ec8eb5967b2
+funding,ZROUSDT,6b6f5b688dd3067d
+funding,ZRXUSDT,863fb3d04c236e65
+funding,ZSUSDT,ab3e419694db0cbd
+funding,哈基米USDT,8c7bc9367fcab79a
+funding,币安人生USDT,7663922ade4bbaf6
+funding,我踏马来了USDT,b2ac2bf362fd97c5
+funding,牛来USDT,8e24562c6ed98b9e
+funding,龙虾USDT,3e9d3f84f7468493
