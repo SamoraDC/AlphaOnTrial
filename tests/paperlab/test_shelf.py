@@ -33,6 +33,13 @@ def test_the_page_orders_by_holding_time_and_skips_sealed_studies(tmp_path):
     assert len(shelf.write(tmp_path, studies, results)) == 2 and not shelf.write(tmp_path, studies, results)
 
 
+def test_the_kinds_count_what_was_there_and_what_was_earned():
+    pairs = [made("a", "a day", 1.0, kind="momentum"), made("b", "a day", 1.0, kind="momentum"), made("c", "a day", 1.0, kind="carry"), made("d", "a day", 1.0, sealed=True)]
+    pairs[1][1]["effects"]["m"]["windows"]["after_sample"] = {"estimate": 1.0, "t": 0.5, "clear": False, "net": {"estimate": 2.0, "clear": True}}
+    lines = shelf.by_kind([s for s, _ in pairs], {s.slug: r for s, r in pairs})
+    assert lines[2:] == ["| momentum | 2 | 1 | 1 | 1 |", "| carry | 1 | 1 | 0 | 1 |"] and shelf.by_kind([], {}) == []
+
+
 def test_a_result_that_is_clear_alone_need_not_be_clear_among_many():
     def one(slug, t, verdict):
         study, result = made(slug, "a day", 1.0)
