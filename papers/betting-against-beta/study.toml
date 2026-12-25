@@ -97,7 +97,7 @@ theorems = [
   "BettingAgainstBeta.Equilibrium.who_pays",
 ]
 says = [
-  "Expected returns rise with beta, but more slowly than the CAPM says exactly when a borrowing limit keeps some investor from a portfolio they would prefer.",
+  "In the paper's model expected returns rise with beta, and they rise more slowly than the CAPM says exactly when a borrowing limit keeps some investor from a portfolio they would prefer.",
   "If the low beta is above zero and below the high one, the bet against beta never loses on average before costs, and it pays exactly when such a limit binds.",
   "Over all investors alphas add up to zero: if betas differ, those whose limit binds more than average pay those whose limit binds less.",
 ]
@@ -111,9 +111,9 @@ theorems = [
   "BettingAgainstBetaOutcome.forty_years",
 ]
 says = [
-  "Dollar for dollar, calm stocks are expected to earn less than wild ones even before costs: with equal sums on both sides the bet loses.",
+  "In the paper's model calm stocks are expected to earn less, dollar for dollar, than wild ones even before costs: with equal sums on both sides the bet loses.",
   "With betas above zero, the bet pays after costs exactly when the borrowing limits are worth more than the interest gap plus a multiple of the cost per dollar held: the sum of the two betas divided by their difference. If trading costs anything and the limits are worth no more than the gap plus the cost of one dollar held, the bet loses however far apart the betas are.",
-  "With the paper's positions and the later gain, the bet breaks even at a cost of 0.22% a month per dollar held, bought or sold: above the cost of 2008 to 2017 and below that of 1968 to 2017.",
+  "With the paper's positions, its interest gap of 0.587% a year on the borrowed money and the later gain, the bet breaks even at a cost of 0.22% a month per dollar held, bought or sold: above the cost of 2008 to 2017 and below that of 1968 to 2017.",
   "What is left at the lower cost is expected to stand out from luck only after more than 40 years.",
 ]
 
