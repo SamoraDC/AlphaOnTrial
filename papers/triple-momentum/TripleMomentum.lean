@@ -9,9 +9,12 @@ public import Mathlib.Data.Fintype.BigOperators
 
 Stocks are sorted into fifths by revenue surprise, earnings surprise and past return. The paper finds that returns rise with every
 signal and that the stocks which are best in all three beat those which are worst in all three by most, and reads this as a sign that
-investors underestimate the *joint* meaning of the news. Here every signal first adds its own part to the expected return and nothing
-depends on two signals at once: both patterns are there all the same. Then a joint part is added, to see which numbers would show it. The
-paper has such a number too: price momentum is stronger after good earnings than after bad ones (Table 7).
+investors underestimate the *joint* meaning of the news. Three theorems ask which numbers can show that the signals act jointly. The size
+of the crossed return never can. Returns that rise with every signal are there without it. What does show it is that the gain of one signal
+depends on the level of another, and the paper has such a number too: price momentum is stronger after good company news than after bad (Table 7).
+
+The first and the third theorem are about averages of the 125 portfolios and hold for any returns of any stocks. A joint effect in them need not be
+a mistake: it may be a reward for risk, or the stocks with the best earnings and the best price may also be smaller or have more extreme news.
 -/
 
 @[expose] public section
@@ -58,8 +61,30 @@ theorem average_of_equal {S : Finset Stock} (some : S.Nonempty) {x : Stock → �
 theorem average_add (S : Finset Stock) (x y : Stock → ℝ) : average S (fun i => x i + y i) = average S x + average S y := by
   simp only [average, sum_add_distrib, add_div]
 
-/-- **The crossed strategy earns the sum of the three parts.** No joint mistake is needed for its large return. -/
-theorem the_triple_is_the_sum (M : Separate Stock) {best worst : Finset Stock} (someBest : best.Nonempty) (someWorst : worst.Nonempty)
+/-- One portfolio for each combination of fifths of revenue, earnings and price, in this order. -/
+abbrev Cells (Stock : Type*) := Fin 5 → Fin 5 → Fin 5 → Finset Stock
+
+/-- What the revenue strategy earns among stocks with earnings in fifth `e` and price in fifth `p`. -/
+noncomputable def byRevenue (cell : Cells Stock) (x : Stock → ℝ) (e p : Fin 5) : ℝ := spread (cell 4 e p) (cell 0 e p) x
+
+/-- What the earnings strategy earns at the levels `r` of revenue and `p` of price. -/
+noncomputable def byEarnings (cell : Cells Stock) (x : Stock → ℝ) (r p : Fin 5) : ℝ := spread (cell r 4 p) (cell r 0 p) x
+
+/-- What the price strategy earns at the levels `r` of revenue and `e` of earnings. -/
+noncomputable def byPrice (cell : Cells Stock) (x : Stock → ℝ) (r e : Fin 5) : ℝ := spread (cell r e 4) (cell r e 0) x
+
+/-- The gain of one strategy, averaged over the best and the worst fifths of the other two signals. It counts double where these two agree. -/
+noncomputable def atCorners (gain : Fin 5 → Fin 5 → ℝ) : ℝ := (2 * gain 0 0 + gain 0 4 + gain 4 0 + 2 * gain 4 4) / 6
+
+/-- **The crossed return is always a sum of three parts**, one for each signal, each measured among the best and the worst of the other two.
+Nothing is assumed: `x` is any return of any stocks, and the signals may act jointly or not. So the size of the crossed return, however large,
+is no evidence of a joint mistake. -/
+theorem the_triple_is_the_sum (cell : Cells Stock) (x : Stock → ℝ) :
+    spread (cell 4 4 4) (cell 0 0 0) x = atCorners (byRevenue cell x) + atCorners (byEarnings cell x) + atCorners (byPrice cell x) := by
+  simp only [atCorners, byRevenue, byEarnings, byPrice, spread]; ring
+
+/-- If each signal adds its own part whatever the others say, the parts are the same everywhere and the crossed strategy earns their sum. -/
+theorem crossed_of_separate (M : Separate Stock) {best worst : Finset Stock} (someBest : best.Nonempty) (someWorst : worst.Nonempty)
     (inBest : ∀ i ∈ best, M.revenue i = 4 ∧ M.earnings i = 4 ∧ M.price i = 4)
     (inWorst : ∀ i ∈ worst, M.revenue i = 0 ∧ M.earnings i = 0 ∧ M.price i = 0) :
     spread best worst M.expected = ownPart M.fromRevenue + ownPart M.fromEarnings + ownPart M.fromPrice := by
@@ -69,8 +94,9 @@ theorem the_triple_is_the_sum (M : Separate Stock) {best worst : Finset Stock} (
     average_of_equal someWorst fun i hi => by obtain ⟨r, e, p⟩ := inWorst i hi; simp only [expected, r, e, p]
   rw [spread, high, low]; simp only [ownPart]; ring
 
-/-- **Returns rise with every signal anyway.** If each part rises with its signal, a stock that is better in one signal and not worse in
-the others has the higher expected return. The pattern says nothing about how investors judge the signals together. -/
+/-- **Returns rise with every signal without any joint effect.** Here each signal adds its own part to the expected return, and each part rises with
+its signal (`r`, `e`, `p`). Then a stock that is better in one signal and not worse in the others has the higher expected return. So the pattern
+does not show that the signals act jointly. It does not show the opposite either. -/
 theorem returns_rise_with_every_signal (M : Separate Stock) (r : StrictMono M.fromRevenue) (e : StrictMono M.fromEarnings)
     (p : StrictMono M.fromPrice) {i j : Stock} (hr : M.revenue i ≤ M.revenue j) (he : M.earnings i ≤ M.earnings j)
     (hp : M.price i ≤ M.price j) (better : M.revenue i < M.revenue j ∨ M.earnings i < M.earnings j ∨ M.price i < M.price j) :
@@ -99,8 +125,8 @@ theorem a_single_sort (base : ℝ) (own : Fin 5 → ℝ) (s : Stock → Fin 5) (
     split short (base + own 0) someShort fun i hi => by rw [inShort i hi]]
   simp only [spread, ownPart]; ring
 
-/-- **Single sorts count the others too.** When good news in one signal tends to come with good news in the others, the three single
-strategies together earn at least as much as the crossed one: 1.77% against 1.44% in the paper. -/
+/-- **Single sorts count the others too.** Here each signal adds its own part, which does not fall with its signal. When good news in one signal
+tends to come with good news in the others, the three single strategies together earn at least as much as the crossed one: 1.77% against 1.44% in the paper. -/
 theorem single_sorts_count_the_others (M : Separate Stock) {best worst highR lowR highE lowE highP lowP : Finset Stock}
     (someBest : best.Nonempty) (someWorst : worst.Nonempty)
     (inBest : ∀ i ∈ best, M.revenue i = 4 ∧ M.earnings i = 4 ∧ M.price i = 4)
@@ -124,7 +150,7 @@ theorem single_sorts_count_the_others (M : Separate Stock) {best worst highR low
     funext i; simp only [expected]; ring
   have as_p : M.expected = fun i => M.base + M.fromPrice (M.price i) + M.fromRevenue (M.revenue i) + M.fromEarnings (M.earnings i) := by
     funext i; simp only [expected]; ring
-  rw [the_triple_is_the_sum M someBest someWorst inBest inWorst]
+  rw [crossed_of_separate M someBest someWorst inBest inWorst]
   have from_r : ownPart M.fromRevenue ≤ spread highR lowR M.expected := by
     rw [as_r, single_r]; have := earningsWithR _ e; have := priceWithR _ p; simp only [spread]; linarith
   have from_e : ownPart M.fromEarnings ≤ spread highE lowE M.expected := by
@@ -133,39 +159,61 @@ theorem single_sorts_count_the_others (M : Separate Stock) {best worst highR low
     rw [as_p, single_p]; have := revenueWithP _ r; have := earningsWithP _ e; simp only [spread]; linarith
   linarith
 
-/-- Expected return when earnings and price together add something that neither adds alone. -/
-def Separate.withJoint (M : Separate Stock) (joint : Fin 5 → Fin 5 → ℝ) (i : Stock) : ℝ := M.expected i + joint (M.earnings i) (M.price i)
+/-- The signals act one by one: the average return of each portfolio is a sum of what its three fifths add. -/
+def OneByOne (cell : Cells Stock) (x : Stock → ℝ) : Prop :=
+  ∃ a b c : Fin 5 → ℝ, ∀ r e p, average (cell r e p) x = a r + b e + c p
 
-/-- **What shows a joint mistake.** It leaves two different traces, and either can be there without the other.
-* The crossed return differs from the sum of the parts by what the best corner gets more than the worst one.
-* The price strategy among stocks with the best earnings (`goodUp` minus `goodDown`) and among those with the worst (`badUp` minus `badDown`)
-  differ by what agreeing signals get more than contradicting ones. Revenue is in the same fifth `k` in all four, to look at one pair.
+/-- An average over the 25 levels of the other two signals, with any weights that add up to one. -/
+def averaged (weight gain : Fin 5 → Fin 5 → ℝ) : ℝ := ∑ i, ∑ j, weight i j * gain i j
 
-The paper has 1.44% against a sum of 1.37%, and 0.92% against 0.45%. -/
-theorem what_shows_a_joint_mistake (M : Separate Stock) (joint : Fin 5 → Fin 5 → ℝ) (k : Fin 5)
-    {best worst goodUp goodDown badUp badDown : Finset Stock} (someBest : best.Nonempty) (someWorst : worst.Nonempty)
-    (gu : goodUp.Nonempty) (gd : goodDown.Nonempty) (bu : badUp.Nonempty) (bd : badDown.Nonempty)
-    (inBest : ∀ i ∈ best, M.revenue i = 4 ∧ M.earnings i = 4 ∧ M.price i = 4)
-    (inWorst : ∀ i ∈ worst, M.revenue i = 0 ∧ M.earnings i = 0 ∧ M.price i = 0)
-    (inGoodUp : ∀ i ∈ goodUp, M.revenue i = k ∧ M.earnings i = 4 ∧ M.price i = 4)
-    (inGoodDown : ∀ i ∈ goodDown, M.revenue i = k ∧ M.earnings i = 4 ∧ M.price i = 0)
-    (inBadUp : ∀ i ∈ badUp, M.revenue i = k ∧ M.earnings i = 0 ∧ M.price i = 4)
-    (inBadDown : ∀ i ∈ badDown, M.revenue i = k ∧ M.earnings i = 0 ∧ M.price i = 0) :
-    spread best worst (M.withJoint joint) =
-        ownPart M.fromRevenue + ownPart M.fromEarnings + ownPart M.fromPrice + (joint 4 4 - joint 0 0) ∧
-      spread goodUp goodDown (M.withJoint joint) - spread badUp badDown (M.withJoint joint) =
-        (joint 4 4 + joint 0 0) - (joint 4 0 + joint 0 4) := by
-  have cell {S : Finset Stock} (some : S.Nonempty) {a b c : Fin 5} (h : ∀ i ∈ S, M.revenue i = a ∧ M.earnings i = b ∧ M.price i = c) :
-      average S (M.withJoint joint) = M.base + M.fromRevenue a + M.fromEarnings b + M.fromPrice c + joint b c :=
-    average_of_equal some fun i hi => by obtain ⟨r, e, p⟩ := h i hi; simp only [withJoint, expected, r, e, p]
-  simp only [spread, cell someBest inBest, cell someWorst inWorst, cell gu inGoodUp, cell gd inGoodDown, cell bu inBadUp, cell bd inBadDown, ownPart]
-  constructor <;> ring
+theorem averaged_of_equal {weight gain : Fin 5 → Fin 5 → ℝ} {c : ℝ} (one : ∑ i, ∑ j, weight i j = 1) (h : ∀ i j, gain i j = c) :
+    averaged weight gain = c := by
+  simp only [averaged, h, ← sum_mul, one, one_mul]
 
-/-- Either trace without the other: signals that amplify each other alike on both sides change nothing in the crossed return, and an extra gain
-for the best corner with an equal extra loss for the worst leaves the price strategy the same after good and after bad earnings. -/
-example : (∃ joint : Fin 5 → Fin 5 → ℝ, joint 4 4 - joint 0 0 = 0 ∧ 0 < (joint 4 4 + joint 0 0) - (joint 4 0 + joint 0 4)) ∧
-    ∃ joint : Fin 5 → Fin 5 → ℝ, 0 < joint 4 4 - joint 0 0 ∧ (joint 4 4 + joint 0 0) - (joint 4 0 + joint 0 4) = 0 :=
-  ⟨⟨fun e p => if e = p then 1 else 0, by simp⟩, ⟨fun e p => if e = 4 ∧ p = 4 then 1 else if e = 0 ∧ p = 0 then -1 else 0, by simp⟩⟩
+/-- **What shows that signals act jointly.** Again `x` is any return of any stocks.
+* The signals act one by one exactly when no gain depends on the level of another signal: moving from one price fifth to another earns the same
+  at every level of earnings (with revenue in the same fifth), and moving from one revenue fifth to another earns the same at every level of the
+  other two. One difference between such gains is enough to show a joint effect, and if there is none, there is no joint effect.
+* If they act one by one, the crossed strategy earns the sum of the three gains however these are averaged over the levels of the others. So a gap
+  between the two shows a joint effect as well; but the example below has a joint effect and no gap.
+
+The paper has 1.08% against 0.34% for price by revenue and 0.92% against 0.45% for price by earnings (Table 7, where the third signal is not held the
+same), and 1.44% against a sum of 1.37% (a regression, Table 6). These are averages of the past: whether a difference is more than chance is a question for a test, not for this theorem. -/
+theorem what_shows_a_joint_mistake (cell : Cells Stock) (x : Stock → ℝ) :
+    (OneByOne cell x ↔
+      (∀ r e e' p p', spread (cell r e p) (cell r e p') x = spread (cell r e' p) (cell r e' p') x) ∧
+        ∀ r r' e e' p p', spread (cell r e p) (cell r' e p) x = spread (cell r e' p') (cell r' e' p') x) ∧
+      (OneByOne cell x → ∀ u v w : Fin 5 → Fin 5 → ℝ, ∑ i, ∑ j, u i j = 1 → ∑ i, ∑ j, v i j = 1 → ∑ i, ∑ j, w i j = 1 →
+        spread (cell 4 4 4) (cell 0 0 0) x =
+          averaged u (byRevenue cell x) + averaged v (byEarnings cell x) + averaged w (byPrice cell x)) := by
+  refine ⟨⟨?_, ?_⟩, ?_⟩
+  · rintro ⟨a, b, c, h⟩
+    constructor <;> intros <;> simp only [spread, h] <;> ring
+  · rintro ⟨price, revenue⟩
+    refine ⟨fun r => average (cell r 0 0) x, fun e => average (cell 0 e 0) x - average (cell 0 0 0) x,
+      fun p => average (cell 0 0 p) x - average (cell 0 0 0) x, fun r e p => ?_⟩
+    have h₁ := revenue r 0 e 0 p 0
+    have h₂ := price 0 e 0 p 0
+    simp only [spread] at h₁ h₂
+    linarith
+  · rintro ⟨a, b, c, h⟩ u v w hu hv hw
+    rw [averaged_of_equal (c := a 4 - a 0) hu fun e p => by simp only [byRevenue, spread, h]; ring,
+      averaged_of_equal (c := b 4 - b 0) hv fun r p => by simp only [byEarnings, spread, h]; ring,
+      averaged_of_equal (c := c 4 - c 0) hw fun r e => by simp only [byPrice, spread, h]; ring]
+    simp only [spread, h]; ring
+
+/-- A joint effect without a gap: one stock in each portfolio, which earns 1 if its earnings and its price are in the same fifth. The price strategy
+gains after the best earnings and loses after the worst, and yet the crossed return is the sum of the three plain averages. -/
+example : ∃ (cell : Cells (Fin 5 × Fin 5 × Fin 5)) (x : Fin 5 × Fin 5 × Fin 5 → ℝ),
+    byPrice cell x 0 0 < byPrice cell x 0 4 ∧
+      spread (cell 4 4 4) (cell 0 0 0) x = averaged (fun _ _ => 1 / 25) (byRevenue cell x) +
+        averaged (fun _ _ => 1 / 25) (byEarnings cell x) + averaged (fun _ _ => 1 / 25) (byPrice cell x) := by
+  have one (r e p : Fin 5) : average {(r, e, p)} (fun i : Fin 5 × Fin 5 × Fin 5 => if i.2.1 = i.2.2 then 1 else 0) = if e = p then 1 else 0 :=
+    average_of_equal (singleton_nonempty _) fun i hi => by rw [mem_singleton.1 hi]
+  refine ⟨fun r e p => {(r, e, p)}, fun i => if i.2.1 = i.2.2 then 1 else 0, ?_, ?_⟩
+  · simp only [byPrice, spread, one]; norm_num
+  · simp only [averaged, byRevenue, byEarnings, byPrice, spread, one, ← mul_sum, sum_sub_distrib]
+    simp
 
 /-- The hypotheses can hold together: two stocks, one best and one worst in everything. -/
 example : ∃ M : Separate (Fin 2), StrictMono M.fromRevenue ∧ GoesWith M.earnings {1} {0} ∧ spread {1} {0} M.expected = 12 := by
