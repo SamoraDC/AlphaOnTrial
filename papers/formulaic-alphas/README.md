@@ -36,7 +36,7 @@ Data: 46576 public files, addresses and hashes in `results/results.json`. The de
 
 ## The claim
 
-WorldQuant, a quantitative fund, allowed the author to print 101 formulas that turn daily prices and volumes into a ranking of stocks, 80 of them in use when he wrote (p. 7). Some sell what has just risen and buy what has just
+WorldQuant, a quantitative fund, allowed the author to print 101 formulas that turn daily prices and volumes into a ranking of stocks, 80 of them in use at the time (p. 7). Some sell what has just risen and buy what has just
 fallen, some do the opposite, many mix the two (p. 4) or need a relation between price and volume. From 2010 to 2013 the average formula had a Sharpe ratio of 2.27 before costs (yearly return over its variability, Table 1) and
 held a stock for about two days. The point of the paper is their number: any two of them have a correlation of only 15.9%, so that a mix of many weak ones is steadier than each. Only the mix is traded (p. 2).
 
@@ -88,25 +88,25 @@ measure.
 
 ## Who pays
 
-**In the author's view.** He does not say. He calls most such formulas "faint and ephemeral" (p. 2) and sorts them into bets on a return to the mean and bets on a trend (p. 4), without a word about who is on the other side.
+**In the author's view.** The paper does not say. It calls most such formulas "faint and ephemeral" (p. 2) and sorts them into bets on a return to the mean and bets on a trend (p. 4), without a word about who is on the other side.
 
 **In the data** (*evidence*) nobody was seen to pay the formulas, and the follower pays. For the 58 that sell what rose, the bought side earned 7.3% a year, the sold side lost 5.9%, and funding took another 3.2%
 ([table](results/kinds.csv)). The 24.7% of costs go to the exchange and to those who quote the prices; with the lowest fee they would be 9.8 points less. The fee is public, the rest is an estimate on the safe side. The three
 formulas that clearly buy what rose had a ratio of 0.20 before costs, the 58 that sell it −0.07. That gap may be chance, but it points the same way as our study of [151 strategies](../trading-strategies-151) on the same contracts,
 where only momentum stands out.
 
-**Why a loser would accept it.** In stocks he was probably someone in a hurry, for whom waiting costs more than a bad price. *Evidence of others:* a daily bet on a return to the mean earned 3.57% a day in the smallest tenth of US
+**Why a loser would accept it.** In stocks this was probably someone in a hurry, for whom waiting costs more than a bad price. *Evidence of others:* a daily bet on a return to the mean earned 3.57% a day in the smallest tenth of US
 stocks in 1995 and 0.04% in the largest, before costs; by 2007 the smallest tenth gave 0.57% ([Khandani and Lo](http://web.mit.edu/Alo/www/Papers/august07.pdf), pp. 12 and 13). Nagel ([2012](https://doi.org/10.1093/rfs/hhs066),
-abstract) reads such returns as pay for supplying liquidity, that is, for standing ready when others must trade. *That he also paid the paper's formulas is our hypothesis;* the paper shows no returns by side or by size.
+abstract) reads such returns as pay for supplying liquidity, that is, for standing ready when others must trade. *That such a loser also paid the paper's formulas is our hypothesis;* the paper shows no returns by side or by size.
 
-He may be missing here because we trade where buyers are plenty. Among more than 3600 coins yesterday's losers beat yesterday's winners, but among the few largest it was the reverse ([Zaremba and others
+The loser may be missing here because we trade where buyers are plenty. Among more than 3600 coins yesterday's losers beat yesterday's winners, but among the few largest it was the reverse ([Zaremba and others
 2021](https://doi.org/10.1016/j.irfa.2021.101908), abstract); [Bianchi and others (2022)](https://doi.org/10.1016/j.jbankfin.2022.106547) find this pay mostly in pairs with little trading ([working
 paper](https://www.riksbank.se/globalassets/media/rapporter/working-papers/2022/no.-413-trading-volume-and-liquidity-provision-in-cryptocurreny-markets.pdf), abstract). Our two halves point that way, 21.4% for the less traded
 against −19.1% for the more traded, as they did in 2020. *Still a hypothesis:* neither half is clearly different from zero, and we did not test the difference.
 
 **What changed.** Four things can lie between the paper and us, and our numbers can rule on only one of them.
 - *Costs and rules (evidence)* are not why the gain is missing, since it is missing before costs. They set the size of the loss. The fee rose from 0.04% to 0.05% between May 2023 and May 2024 ([sources](../../catalogue/fees.csv)).
-- *Luck and choice (hypothesis):* all 101 formulas did well in 2010–2013, the worst with 1.24 (Table 1). The author says that he picked them mainly for being simple (p. 2, note 5), but a list without a failure looks chosen by
+- *Luck and choice (hypothesis):* all 101 formulas did well in 2010–2013, the worst with 1.24 (Table 1). The author says that they were picked mainly for being simple (p. 2, note 5), but a list without a failure looks chosen by
   success too, which alone makes such numbers too high.
 - *Readers (hypothesis):* everybody could copy the formulas from [5 January 2016](https://arxiv.org/abs/1601.00991). We have no day before that and cannot see what readers took away, only that no further fall shows since 2021.
 - *Another market, other losers (hypothesis):* no opening and close, no industries, other clients. Market and years changed together, and we cannot tell them apart.
