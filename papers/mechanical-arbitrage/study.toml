@@ -93,23 +93,23 @@ module = "MechanicalArbitrage"
 theorems = ["MechanicalArbitrage.public_news_costs_a_spread", "MechanicalArbitrage.speed_does_not_shrink_the_prize", "MechanicalArbitrage.gap_pays_iff"]
 says = [
   "Even when everybody sees the news at the same moment, exactly one spread balances the market, and it is above zero: investors pay for the races.",
-  "As long as jumps and investors stay the same and competition leaves every firm just the cost of its speed, faster technology or more firms change neither the spread nor the prize for being first, and investors pay all that is spent on speed.",
-  "A pair trade that is held until the distance is usual again pays exactly when the gap, as a share of the price of the contract sold and grown with the market, exceeds what the book takes for four orders and four fees.",
+  "As long as the jumps of the price and the investors stay the same and competition leaves every firm only what its speed costs, faster technology or more firms change neither the spread nor the prize for being first, and investors pay all that is spent on speed.",
+  "A pair trade that is held until the distance is back at its usual value pays exactly when the gap exceeds what four orders cost in the order book and in fees; the gap is counted as a share of the price of the contract sold, times the growth of the market.",
 ]
 
 [proof.outcome]
 module = "MechanicalArbitrageOutcome"
 theorems = ["MechanicalArbitrageOutcome.speed_helps_only_below_a_fee", "MechanicalArbitrageOutcome.best_choice_and_a_lower_fee", "MechanicalArbitrageOutcome.a_public_fee_needs_a_rare_gap", "MechanicalArbitrageOutcome.who_earns_pays_less_than_a_seventh"]
 says = [
-  "If no kind of gap gets better by waiting, some speed and some choice of gaps earn money exactly when some gaps leave more than four fees without delay.",
-  "The best choice takes exactly the gaps that leave more than they cost, and a lower cost adds to its profit at most the saving on the gaps that pay then.",
+  "If waiting makes no kind of gap better, a trader can earn money with some speed and some choice of gaps exactly when some gaps leave more than four fees without any delay.",
+  "The best choice takes exactly the gaps that leave more than they cost, and a lower cost adds to its profit at most the saving on the gaps that pay at the lower cost.",
   "On a day with our average numbers, at most one gap in a hundred leaves more than four of the best public fees, apart from gaps that keep over 5 basis points more than they promised.",
-  "On a day with our average numbers, and if waiting does not make the average gap better, whoever takes every gap with four orders at the market and earns something, at any speed, pays less than a seventh of the best public fee.",
+  "On a day with our average numbers, and if waiting does not make the average gap better, a trader who takes every gap with four orders at the market can earn something, at any speed, only if they pay less than a seventh of the best public fee.",
 ]
 
 [summary]
-note = "On two Bitcoin contracts a gap kept 0.73 basis points, about what it promised in the paper, but this shrinks by about a tenth a year, and after the book and four public fees every speed loses."
-who_pays = "Owners of resting orders in the inverse contract, who lose more when hit on the side of an open gap; and whoever trades the gap with public fees."
+note = "On two Bitcoin contracts the average gap brought 0.73 basis points (hundredths of a percent), about what it promised in the paper, but this shrinks by about a tenth a year, and after the prices in the order book and four public fees a trader loses at every speed."
+who_pays = "The owners of waiting orders in one of the two contracts, who lose more when their order is taken on the side of an open gap; and whoever trades the gap at public fees."
 kind = "arbitrage"
 horizon = "seconds"
 why = "The gaps are real and close within seconds, but each is worth less than a basis point, and the lowest public fees for four orders cost about ten times that."
