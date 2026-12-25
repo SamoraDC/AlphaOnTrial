@@ -8,10 +8,11 @@ public import NextTradeSign
 
 The forecast is good and the price does go with it, but only a little. Three traders may want to use it, and each has a condition of their own.
 
-1. Who trades because of the forecast pays a round trip for it. If the price does not reach the cost, they lose at least the difference, however
+1. Whoever trades because of the forecast pays a round trip for it. If the price moves less than the cost, they lose at least the difference, however
    often they are right (`always_right_still_loses`).
-2. Who has to trade anyway pays the cost with or without the forecast. It drops out, and a much lower share of hits is enough (`cost_drops_out`).
-3. Who waits in the book can withdraw the quotes that the forecast calls dangerous. This earns money exactly when one of the classes that the
+2. Whoever has to trade anyway pays the cost with or without the forecast. So the cost drops out, and a much lower share of hits is enough
+   (`cost_drops_out`).
+3. Whoever waits in the book can withdraw the quotes that the forecast calls dangerous. This earns money exactly when one of the classes that the
    forecast can tell apart earns money (`some_class_must_earn`).
 
 The last theorem puts the measured numbers into the three conditions. Amounts are in basis points.
@@ -29,10 +30,10 @@ section Taker
 
 variable [IsProbabilityMeasure μ] {side forecast : Ω → ℝ} {A : Set Ω}
 
-/-- **However often the forecast is right.** Somebody trades with the forecast at the moments `A`, closes after the horizon `h` and pays `cost` for the round
-trip. `reach` is a bound for how far the price goes their way on average: with them after a hit, or, should it go their way even then, after a miss. Then
-they lose at least `cost - reach` per trade, whatever the share of hits, at every horizon. The distribution of the moves is free, and no fair price
-is assumed. -/
+/-- **However often the forecast is right.** Somebody trades with the forecast at the moments `A`, closes after the horizon `h` and pays `cost` for
+the round trip. `reach` is an upper bound for how far the price goes their way on average, both after a hit and after a miss (a miss can also bring a
+move in their favour). Then they lose at least `cost - reach` per trade, whatever the share of hits, at every horizon. The distribution of the moves
+is free, and no fair price is assumed. -/
 theorem always_right_still_loses {Horizon : Type*} {move : Horizon → Ω → ℝ} (side_meas : Measurable side) (forecast_meas : Measurable forecast)
     (two : ∀ ω, side ω = 1 ∨ side ω = -1) (names : ∀ ω, forecast ω = 1 ∨ forecast ω = -1) (int : ∀ h, Integrable (move h) μ)
     (moments : MeasurableSet A) {cost reach : ℝ} (after_hit : ∀ h, follows μ side (move h) (A ∩ hit side forecast) ≤ reach)
@@ -48,15 +49,15 @@ theorem always_right_still_loses {Horizon : Type*} {move : Horizon → Ω → �
   have b := mul_le_mul_of_nonneg_left (after_miss h) (measureReal_nonneg (μ := μ) (s := A \ hit side forecast))
   linarith
 
-/-- What somebody pays who has to trade one unit in the direction `need` (1: buy, -1: sell), against the price of now: the cost, and the move of the price
-if they wait. -/
+/-- What somebody who has to trade one unit in the direction `need` (1: buy, -1: sell) pays, compared with the price of now: the cost, and the move of
+the price if they wait. -/
 noncomputable def bill (need move cost : Ω → ℝ) (waits : Set Ω) (ω : Ω) : ℝ := cost ω + waits.indicator (fun ω => need ω * move ω) ω
 
-/-- **Who has to trade anyway does not pay for the forecast.** They must buy or sell, now or a little later. The rule: trade now if the forecast points
-where they have to go, otherwise wait. What the rule saves against always trading now and what it saves against always waiting are together
-what a follower of the forecast earns before costs. Any cost drops out if it is the same now and later, even one that is random and differs
-between moments. So the rule beats the average of the two habits exactly when the share of hits, times the two moves together, exceeds the move
-after a miss alone. -/
+/-- **Whoever has to trade anyway does not pay for the forecast.** They must buy or sell, now or a little later. The rule: trade now if the forecast
+points where they have to go, otherwise wait. What the rule saves compared with always trading now and what it saves compared with always waiting add
+up to what a follower of the forecast earns before costs. Any cost drops out if it is the same now and later, even one that is random and differs
+between moments. So the rule beats the average of the two habits exactly when the share of hits, times the two moves together, exceeds the move after
+a miss alone. -/
 theorem cost_drops_out {move need cost : Ω → ℝ} (side_meas : Measurable side) (forecast_meas : Measurable forecast) (need_meas : Measurable need)
     (two : ∀ ω, side ω = 1 ∨ side ω = -1) (names : ∀ ω, forecast ω = 1 ∨ forecast ω = -1) (must : ∀ ω, need ω = 1 ∨ need ω = -1)
     (int : Integrable move μ) (cost_int : Integrable cost μ) (moments : MeasurableSet A) (some : 0 < μ.real A) :
@@ -79,8 +80,8 @@ theorem cost_drops_out {move need cost : Ω → ℝ} (side_meas : Measurable sid
     rcases names ω with a | a <;> rcases must ω with b | b <;> norm_num [bill, indicator, a, b]
   · simpa using taker_gains_iff side_meas forecast_meas two names int moments some 0
 
-/-- The conditions can hold together, and the two traders can part ways: a forecast that is always right, a price that goes 1 with it, and a round trip
-that costs 3. The follower loses 2 a trade, and somebody who has to trade anyway saves. -/
+/-- The conditions can hold together, and one of the two traders can lose while the other saves: a forecast that is always right, a price that goes 1
+with it, and a round trip that costs 3. The follower loses 2 per trade, and somebody who has to trade anyway saves. -/
 example : ∃ (μ : Measure Unit) (_ : IsProbabilityMeasure μ) (side forecast move : Unit → ℝ), hitRate μ side forecast univ = 1 ∧
     follows μ side move (univ ∩ hit side forecast) = 1 ∧ ∫ ω in univ, (forecast ω * move ω - 3) ∂μ = -2 ∧ 0 < ∫ ω in univ, forecast ω * move ω ∂μ := by
   refine ⟨.dirac (), inferInstance, 1, 1, 1, ?_, ?_, ?_, ?_⟩ <;> norm_num [hitRate, follows, hit, measureReal_def]
@@ -103,9 +104,9 @@ theorem kept_is_a_mix {gain : Ω → ℝ} {class_of : Ω → Class} (int : Integ
   rw [split, integral_finsetSum _ fun c _ => (int.indicator (each c)).const_mul _]
   exact Finset.sum_congr rfl fun c _ => by rw [integral_const_mul, integral_indicator (each c)]
 
-/-- **A forecast saves the maker only if one of its classes earns.** `μ` counts the fills of a maker who quotes always, `gain` is what each brings, however it
-is distributed. The forecast sorts the quotes into any number of classes, such as "expected to be hit with 80%". A rule keeps the share `keep c` of
-the quotes in class `c` and withdraws the others.
+/-- **A forecast saves the maker only if one of its classes earns.** `μ` counts the fills of a maker who always quotes, `gain` is what each brings,
+however it is distributed. The forecast sorts the quotes into any number of classes, such as "expected to be hit with 80%". A rule keeps the share
+`keep c` of the quotes in class `c` and withdraws the others.
 
 1. Some rule earns exactly when some class earns on average.
 2. If no class brings more than `best` per fill, no rule does.
@@ -135,7 +136,7 @@ end Maker
 -- measured: worth[Probability of the model = 90% or more][Price with the forecast after a hit, bp]
 noncomputable def sureHit : ℝ := 2.79347
 -- measured: worth[Probability of the model = 90% or more][Price against it after a miss, bp]
-/-- Below zero: even after a miss the price went a little with the forecast. -/
+/-- Below zero: even after a miss the price moved a little in the direction of the forecast. -/
 noncomputable def sureMiss : ℝ := -0.335942
 -- measured: worth[Probability of the model = 90% or more][Cost of a round trip, bp]
 /-- The book for 10,000 dollars and two fees of a regular client. -/
@@ -159,8 +160,8 @@ noncomputable def lastOther : ℝ := -1.59137
 
 /-- **The three traders with our numbers.** Take any market with these averages.
 
-1. Following the forecasts that are at least 90% sure loses more than 19.7 basis points a round trip, at any share of hits.
-2. Between 70% and 80% the follower would need more than 700% hits, somebody who has to trade anyway fewer than 23%; about 75% are hits.
+1. Following the forecasts that are at least 90% sure loses more than 19.7 basis points per round trip, at any share of hits.
+2. Between 70% and 80% the follower would need more than 700% hits; somebody who has to trade anyway needs fewer than 23%, and about 75% are hits.
 3. A maker whose rule looks only at which side the model expects to be hit loses at least 0.69 per fill as the first in the queue and 1.59 as the
    last, before fees. -/
 theorem three_traders [IsProbabilityMeasure μ] :
