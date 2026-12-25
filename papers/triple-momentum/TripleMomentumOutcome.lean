@@ -9,8 +9,8 @@ public import Mathlib.Tactic.FinCases
 /-!
 # Chen, Chen, Hsin and Lee (2014) after the sample: a mix cannot earn what none of its parts earns
 
-Three strategies are held side by side. The gain of the mix is the average of the gains of its parts, and so is its cost, less what is
-saved where one part buys what another sells. So a mix can only pay if the saving alone would make one of its parts pay. The numbers are averages of
+Three strategies are held side by side. The gain of the mix is the average of the gains of its parts, and so is its cost, less what is saved where one
+part buys what another sells. So a mix can pay only if one of its parts would pay with the same share of its costs saved. The numbers are averages of
 the past. They are known only roughly, and the theorem about them says nothing about that error.
 -/
 
@@ -86,8 +86,8 @@ noncomputable def historicalCost : Fin 3 → ℝ := ![0.46, 0.46, 0.65]
 /-- A third of the capital in each. -/
 noncomputable def equalParts : Fin 3 → ℝ := fun _ => 1 / 3
 
-/-- **The version by size.** At these averages and the historical costs it lost what the results say. No division of the capital would have paid, not
-even with parts held the wrong way round, unless more than 54.7% of the bill had fallen away; at 54.8% the price strategy alone just pays.
+/-- **The version by size.** At these averages and the historical costs it lost as much as the results say. No division of the capital would have
+paid, not even with parts held the wrong way round, unless more than 54.7% of the bill had fallen away; at 54.8% the price strategy alone just pays.
 Equal parts would have needed about two thirds. -/
 theorem the_version_by_size :
     |net equalParts later historicalCost 0 - afterCosts| < 0.00001 ∧
