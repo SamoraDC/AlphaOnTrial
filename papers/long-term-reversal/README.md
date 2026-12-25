@@ -4,9 +4,12 @@ De Bondt and Thaler (1985), [Does the Stock Market Overreact?](https://doi.org/1
 University](https://breesefine7110.tulane.edu/wp-content/uploads/sites/16/2015/10/Debondt-and-Thaler.pdf). We found no code of the authors. Portfolios: [Kenneth French](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html) and the replication of
 [Chen and Zimmermann](https://www.openassetpricing.com/) ([code](https://github.com/OpenSourceAP/CrossSection)).
 
-> **Resumo.** O artigo comprava as ações que mais caíram em três anos e vendia as que mais subiram; nos três anos seguintes, as perdedoras ficaram 24,6 pontos à frente, ou 0,68% ao mês. A nossa versão, com cinco anos de retornos passados, rendeu 1,36% ao mês na
-> amostra (0,56% e 0,69% nas versões mais parecidas com a do artigo) e 0,36% de 1981 a 2026, valor que os dados não separam de zero. O que continua claro é janeiro: as perdedoras batem a ação média em 5,1%, depois de ficarem atrás dela de outubro a dezembro; isso lembra a
-> venda para abater imposto, não a reação exagerada do artigo. Não há lucro demonstrado: com peso pelo tamanho das empresas, a regra dá −0,23% ao mês depois de custos, também sem se separar de zero. Quem paga, provavelmente, é quem vende a ação perdedora em dezembro, pouco antes da alta.
+> **Summary.** The paper bought the stocks that had fallen most in three years and sold those that had risen most; in the next three years the
+> losers ended 24.6 points ahead, or 0.68% a month. Our version, with five years of past returns, earned 1.36% a month in the sample (0.56% and
+> 0.69% in the versions closest to the paper) and 0.36% from 1981 to 2026, which the data cannot tell from zero. What is still clear is January: the
+> losers beat the average stock by 5.1%, after falling behind it from October to December; this looks like selling to lower a tax bill, not like the
+> overreaction of the paper. A profit is not shown: weighted by company size, the rule gives −0.23% a month after costs, which also cannot be told
+> from zero. The payer is probably whoever sells the losing stock in December, just before the rise.
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
@@ -140,7 +143,7 @@ averages are the true ones, that the seller would else sell in January (waiting 
 ## Deviations and limits
 
 - **The strategy is similar, not identical**: five years of returns without the last, tenths of all exchanges, sorted anew each month. The paper ranks three years and holds 35 NYSE stocks a side for three. Its average stock covers all stocks, ours only the sort.
-- **Later data were opened before**, on 2026-12-23 in the old project, under the protocol of commit [`875fbf2`](../../legacy/config/research/protocol.toml): the main effect and the version by size with its cost. We knew them, and a three-year sort in [another study
+- **Later data were opened before**, on 2026-12-23 in the old project, under the protocol of commit [`875fbf2`](https://github.com/SamoraDC/RustAlgorithmTrading/blob/42706b2/legacy/config/research/protocol.toml): the main effect and the version by size with its cost. We knew them, and a three-year sort in [another study
   here](../publication-decay/SIGNALS.md), when we wrote this design. The other effects and the seasons describe who earns and when; they are not blind tests. The authors themselves saw 1981 and 1982 in their other sorts (Table I, Figure 3).
 - **The cost is an assumption**, as we found none published for this sort: that of momentum, 0.65% ([Novy-Marx and Velikov 2016](https://doi.org/10.1093/rfs/hhv063), [authors' version](https://mysimon.rochester.edu/novy-marx/research/ToAatTC.pdf), Table 3), scaled down
   for a slower sort. The measured one is from [Chen and Velikov (2023)](https://doi.org/10.1017/S0022109022000874).
