@@ -99,7 +99,9 @@ def draw(study: Study, effect: Effect, file: Path) -> None:
         axis.xaxis.set_major_formatter(mdates.ConciseDateFormatter(axis.xaxis.get_major_locator()))
     span = f"{years:g}-year" if years >= 1 else f"{years * 12:.0f}-month" if years * 12 >= 1 else f"{years * 365.25:.0f}-day"
     figure.tight_layout(rect=(0.0, 0.0, 1.0, 0.86))
-    figure.text(0.012, 0.975, design["label"], va="top", fontsize=11, fontweight="bold")
+    title = figure.text(0.012, 0.975, design["label"], va="top", fontsize=11, fontweight="bold")
+    wide = title.get_window_extent(figure.canvas.get_renderer()).width / figure.bbox.width
+    title.set_fontsize(min(11.0, 11.0 * 0.976 / wide))  # a long label gets smaller letters instead of being cut off
     figure.text(0.012, 0.905, f"{design['unit']}, estimate and 95% interval in {span} blocks", va="top", color=MUTED)
     file.parent.mkdir(parents=True, exist_ok=True)
     figure.savefig(file, metadata={"Date": None} if file.suffix == ".svg" else None)
