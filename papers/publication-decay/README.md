@@ -30,7 +30,7 @@ McLean and Pontiff (2016), [Does Academic Research Destroy Stock Return Predicta
 \* the 95% interval excludes “no effect”.
 
 - Left after the sample: **122%** of the effect in the sample (95% interval 56% to 245%). The drop is −10.7 (t = −0.59, p = 0.72).
-- Half-life, if it decayed exponentially from the end of the sample: none, the estimate did not fall (95% interval 6.38 to never).
+- Half-life, if it decayed exponentially from the end of the sample: none, the estimate did not fall (95% interval: 6.38 years or longer, or no fall at all).
 - What these data can show: an unchanged effect would come out above zero with probability 87%; the smallest effect that would be found with a probability of 80% is 44.0. If half of the effect were lost, this would show as a drop with probability 37%, and as *decayed* less often, since the effect must then also stay above zero.
 
 ![Fall of the average signal after publication over time](results/effect.svg)
