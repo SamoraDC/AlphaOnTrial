@@ -120,7 +120,7 @@ says = [
 ]
 
 [summary]
-note = "After 8108 crashes of futures on coins from 2021 to 2026 the price did not come back within the hour; a version that had earned 0.91% per trade after costs in 2020, with a t-value of 4.3, lost money in the years that followed."
+note = "After 8,108 crashes of futures on coins from 2021 to 2026 the price did not come back within the hour; a version that had earned 0.91% per trade after costs in 2020, with a t-value of 4.3, lost money in the years that followed."
 who_pays = "Whoever buys right after the crash gets no rebound and pays the fees and the spread; it is not shown that they also lose to the sellers."
 kind = "reversal"
 horizon = "1 hour"
