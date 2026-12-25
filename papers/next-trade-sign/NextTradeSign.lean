@@ -6,7 +6,7 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 /-!
-# Muni Toke and Yoshida (2020): which order comes next, and what is it worth to know it?
+# Muni Toke and Yoshida (2020): which order comes next, and what is it worth to know this?
 
 Orders of several kinds (here buyers and sellers) arrive with intensities that share one unknown factor, the activity of the
 market, and differ by observed covariates: the book, the last side, the recent flow.
@@ -14,9 +14,9 @@ market, and differ by observed covariates: the book, the last side, the recent f
 1. The activity cancels: the chance that the next order is of a kind depends on the covariates alone (`first_order`), and the
    parameters can be learned from the kinds of the orders without knowing the activity (`truth_wins`).
 2. A forecast beats a rule of thumb only where it contradicts the rule (`gain_over_rule`).
-3. To know the side is not to know the price. If the price is fair, an order that nobody expected moves it more, by exactly so much that a
-   follower of the forecast earns nothing, however often they are right (`fair_price_charges_misses`). In general they
-   gain exactly when their share of hits exceeds a bound set by the two moves and their cost (`taker_gains_iff`).
+3. To know the side is not to know the price. If the price is fair, an order that nobody expected moves it more, by exactly the amount that leaves a
+   follower of the forecast with nothing, however often they are right (`fair_price_charges_misses`). In general they gain exactly when their share of
+   hits exceeds a bound set by the two moves and their cost (`taker_gains_iff`).
 -/
 
 @[expose] public section
@@ -38,7 +38,7 @@ def score (θ : Kind → Covariate → ℝ) (x : Covariate → ℝ) (i : Kind) :
 noncomputable def intensity (activity : ℝ) (θ : Kind → Covariate → ℝ) (x : Covariate → ℝ) (i : Kind) : ℝ :=
   activity * exp (score θ x i)
 
-/-- Equation (3): the part of kind `i` in all intensities. -/
+/-- Equation (3): the share of kind `i` in the sum of all intensities. -/
 noncomputable def share (θ : Kind → Covariate → ℝ) (x : Covariate → ℝ) (i : Kind) : ℝ :=
   exp (score θ x i) / ∑ k, exp (score θ x k)
 
@@ -144,7 +144,7 @@ noncomputable def likelihood (μ : Measure Ω) (X : Ω → Covariate → ℝ) (a
 random and related to the covariates as it may be, no parameters have a higher likelihood than the true ones, and those with the same
 likelihood differ from them only by something that no ratio can show. This is (52) to (55) of the paper, the core of its Theorem 3.1.
 
-`enough` is its condition [A3]: at active moments the covariates are not all bound to one plane. -/
+`enough` is its condition [A3]: at active moments the covariates do not all lie in one plane through the origin. -/
 theorem truth_wins (X : Ω → Covariate → ℝ) {activity : Ω → ℝ} (active : ∀ ω, 0 ≤ activity ω)
     (finite : ∀ η : Kind → Covariate → ℝ, Integrable (fun ω => ∑ i, intensity (activity ω) truth (X ω) i * log (share η (X ω) i)) μ)
     (enough : ∀ u : Covariate → ℝ, (∀ᵐ ω ∂μ, activity ω = 0 ∨ ∑ j, u j * X ω j = 0) → u = 0) :
@@ -193,8 +193,8 @@ example (truth θ : Bool → Bool → ℝ) :
   funext j
   cases j <;> simp <;> linarith
 
-/-- With two sides a model gains over any rule of thumb only at the moments at which it names the other side, and there twice what its
-probability exceeds one half: a model that never contradicts the rule, or does so without being sure, adds nothing. -/
+/-- With two sides a model gains over any rule of thumb only at the moments when it names the other side. There it gains twice the amount by which the
+probability of the side that it names exceeds one half. So a model that never contradicts the rule, or does so without being sure, adds nothing. -/
 theorem gain_over_rule [IsFiniteMeasure μ] {p : Ω → Bool → ℝ} (two : ∀ ω, p ω true + p ω false = 1) {model rule : Ω → Bool}
     (model_meas : Measurable model) (rule_meas : Measurable rule) (int : ∀ side, Integrable (fun ω => p ω side) μ) :
     ∫ ω, p ω (model ω) ∂μ - ∫ ω, p ω (rule ω) ∂μ = ∫ ω in {ω | model ω ≠ rule ω}, (2 * p ω (model ω) - 1) ∂μ := by
@@ -251,11 +251,11 @@ theorem follower (side_meas : Measurable[full] side) (forecast_meas : Measurable
     rcases two ω with a | a <;> rcases names ω with b | b <;> simp_all
 
 /-- **A fair price takes back in the misses what it gives in the hits.** `known` is what the forecast is made of, `A` any moments chosen with it, for
-example those with a sure forecast, and the price is fair: nothing in `known` foretells its `move`, at whatever horizon. Then the moves
-after expected and after unexpected orders, times their numbers, are equal. If the forecast is right more often than wrong and the price goes with
-the orders that it expected, the rare unexpected ones move the price more. So where expected orders hurt the waiting
-orders at least as much as unexpected ones, the price was not fair. For a mid-price this has two causes that the theorem cannot tell apart: quotes
-that are slower than the signal, or a coarse price step that keeps the mid-price away from the fair one. -/
+example those with a sure forecast, and the price is fair: nothing in `known` foretells its `move`, at whatever horizon. Then the average move after
+expected orders times their number equals the average move after unexpected orders times theirs. If the forecast is right more often than wrong and
+the price moves in the direction of the orders that it expected, the rarer unexpected orders move the price more. So where expected orders hurt the
+waiting orders at least as much as unexpected ones, the price was not fair. For a mid-price this has two causes that the theorem cannot tell apart:
+quotes that are slower than the signal, or a coarse price step that keeps the mid-price away from the fair one. -/
 theorem fair_price_charges_misses (less : known ≤ full) (side_meas : Measurable[full] side) (forecast_meas : Measurable[known] forecast)
     (two : ∀ ω, side ω = 1 ∨ side ω = -1) (names : ∀ ω, forecast ω = 1 ∨ forecast ω = -1) (int : Integrable move μ)
     (moments : MeasurableSet[known] A) (fair : μ[move | known] =ᵐ[μ] 0) :
@@ -325,8 +325,8 @@ theorem taker_gains_iff (side_meas : Measurable[full] side) (forecast_meas : Mea
   rw [show p * μ.real A * a - (μ.real A - p * μ.real A) * b - μ.real A * cost = μ.real A * (p * (a + b) - (b + cost)) by ring]
   exact mul_pos_iff_of_pos_left some
 
-/-- If the price goes less far after a hit than the round trip costs, no forecast is good enough, not even one that is always right. The two moves
-together must not be negative: a hit is worth no less than a miss. -/
+/-- If the price goes less far after a hit than the round trip costs, no forecast is good enough, not even one that is always right. Assumed: the sum
+of the two moves is not negative, that is, a hit is worth no less than a miss. -/
 theorem no_forecast_is_enough (side_meas : Measurable[full] side) (forecast_meas : Measurable[full] forecast) (two : ∀ ω, side ω = 1 ∨ side ω = -1)
     (names : ∀ ω, forecast ω = 1 ∨ forecast ω = -1) (int : Integrable move μ) (moments : MeasurableSet[full] A) (some : 0 < μ.real A) {cost : ℝ}
     (small : follows μ side move (A ∩ hit side forecast) ≤ cost)
