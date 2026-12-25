@@ -14,6 +14,19 @@ in Lean is on a page of its own.
 
 **Counted together.** 10 of them were traded on paper after costs. If none of these earned or lost anything, luck alone would still put 0.2 on the shelf of those that work. After a correction for 10 tests at once, none still earns something and 3 still lose (Buying an hour's crash, Market making, Short-term reversal).
 
+| Kind of strategy | Studies | There later, before costs | Earns after costs | Loses after costs |
+| --- | ---: | ---: | ---: | ---: |
+| momentum | 2 | 1 | 0 | 0 |
+| reversal | 2 | 1 | 0 | 2 |
+| carry | 1 | 0 | 0 | 0 |
+| low risk | 1 | 1 | 0 | 0 |
+| market making | 1 | 1 | 0 | 1 |
+| market timing | 1 | 0 | 0 | 0 |
+| portfolio rule | 1 | 0 | 0 | 0 |
+| value | 1 | 0 | 0 | 0 |
+
+*Counted only where the 95% interval of the study excludes zero.*
+
 ## There before costs, no profit shown after them
 
 The effect is still visible in later data. What is left after costs is too small or too uncertain.
