@@ -118,8 +118,8 @@ tradable = true
 module = "PerpetualArbitrage"
 theorems = ["PerpetualArbitrage.Terms.pays_when_prices_meet", "PerpetualArbitrage.Terms.random_maturity_arbitrage", "PerpetualArbitrage.Terms.can_ruin_before_it_pays"]
 says = [
-  "A perpetual sold beyond the cost of a round trip and bought back when it is no longer too expensive has earned more than its cost on every path of the prices.",
-  "If the price and the gap stay within bounds, there is a last day, known at the start, by which every path has offered a moment to close with a profit, even if the prices never meet.",
+  "Suppose that buyers pay more funding than the interest on a loan whenever the perpetual is above its fair price. Whoever sells it when it is above that price by more than the cost of a round trip, holds the coin with borrowed money and closes when it is no longer above it has earned more than this cost on every path of the prices.",
+  "Under the same terms, if the perpetual is sold and the coin bought when the gap to the fair price is larger than the cost of a round trip, and the price and the gap stay within bounds, there is a last day, known at the start, by which every path has offered a moment to close with a profit, even if the prices never meet.",
   "For every sum of money there is a path on which the trade first loses more than that sum and pays only afterwards.",
 ]
 
