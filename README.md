@@ -11,7 +11,7 @@ is not to knock papers down. It is to learn what works, where, for how long, and
 ## Scoreboard
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
-**25 studies.** Reproduction: reproduced 11, partly 6, not testable 8. After the sample: holds 4, present 4, still positive 3, decayed 1, inconclusive 5, mostly gone 1, absent 3, reversed 1, nothing to follow 2, too few data 1. Tradable after costs: not shown 14, no 8, not a strategy 3.
+**26 studies.** Reproduction: reproduced 11, partly 6, not testable 9. After the sample: holds 4, present 5, still positive 3, decayed 1, inconclusive 5, mostly gone 1, absent 3, reversed 1, nothing to follow 2, too few data 1. Tradable after costs: not shown 14, no 9, not a strategy 3.
 
 ### Bonds, currencies and commodities
 
@@ -38,6 +38,7 @@ Who pays:
 | Study | Paper | Unit | Published | Ours, in sample | After the sample (t) | Left | After costs (t) | Verdict |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | [What a backtest without delay invents](papers/exploratory-latency/README.md) | Albers et al. (2025), QF | basis points per order | 2.09 | 1.43 | 2.35 (17.4)\* | 164% | −0.38 → −11.5 (−62.6)\* | holds |
+| [Market making with queue imbalance](papers/imbalance-market-making/README.md) | Cartea et al. (2018), AMF | Sharpe ratio a year | 13.0 | other data | 15.1 (8.6)\* | – | −1.52 → −4.14 (−23.3)\* | present |
 | [Market making](papers/market-making/README.md) | Avellaneda and Stoikov (2008), QF | % of the risk of symmetric quotes | 48.0 | 51.5 | 56.5 (31.5)\* | 110% | −94.6 → −1,350 (−11.1)\* | holds |
 | [Mechanical arbitrage](papers/mechanical-arbitrage/README.md) | Budish et al. (2015), QJE | basis points | 0.74 | other data | 0.73 (22.0)\* | – | 0.88 → −22.2 (−146.5)\* | present |
 | [Order flow imbalance](papers/order-flow-imbalance/README.md) | Cont et al. (2014), JFEC | R² in % | 65.0 | other data | 67.7 (68.1)\* | – | n/a | present |
@@ -47,6 +48,7 @@ Who pays:
 Who pays:
 
 - **What a backtest without delay invents**: The slow follower: he is filled mostly when the price does not move his way, and pays the book and two fees. Where a fast trader wins, the owner of the old quote pays.
+- **Market making with queue imbalance**: Owners of resting orders, above all those who wait while their own queue is the short one; a newcomer who follows the rule is one of them.
 - **Market making**: In the model, traders in a hurry; on Binance, the slow dealer himself, whose quotes are filled mostly when the price is running through them.
 - **Mechanical arbitrage**: Owners of resting orders in the inverse contract, who lose more when hit on the side of an open gap; and whoever trades the gap with public fees.
 - **Order flow imbalance**: The owners of resting orders: the price moves further against them within ten seconds than they earned at the fill.
