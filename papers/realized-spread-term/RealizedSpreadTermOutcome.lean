@@ -3,13 +3,13 @@ module
 public import Common
 
 /-!
-# Conrad and Wahal (2020) on another market: the passive side loses, and waiting is still the cheap way to trade
+# Conrad and Wahal (2020) on another market: the passive side loses, and waiting is still the cheaper way to trade
 
-A resting order that is filled earns its distance from the mid-price and then stands on the wrong side of the move that follows. The first
-theorem says when that is a business, for any distribution of the two. The second puts the average dollar traded at Bybit into it. The
-third asks another question: somebody has to buy anyway. Is it cheaper to wait in the book than to buy at the market, although good moments are
-missed and filled orders are the unlucky ones, and how large a rise must he expect to hurry? The fourth puts our simulated orders into it. All
-amounts are in basis points of the price.
+A resting order that is filled earns its distance from the mid-price and then stands on the wrong side of the move that follows. The first theorem
+says when that earns money, for any distribution of the two. The second puts the average dollar traded at Bybit into it. The third asks another
+question: somebody has to buy anyway. Is it cheaper to wait in the book than to buy at the market, although good moments are missed and filled orders
+are the unlucky ones, and how large a rise must this buyer expect before hurrying is better? The fourth puts our simulated orders into it. All amounts
+are in basis points of the price.
 -/
 
 @[expose] public section
@@ -20,10 +20,9 @@ namespace RealizedSpreadTermOutcome
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
 
-/-- **When resting orders are a business.** `P` picks one of the dollars that were traded against them. It `earned` the distance to the
-mid-price at the fill, the price then moved by `move` against it, and every fill gets the same `rebate` (a fee is a negative one). There is a
-profit on average exactly when the rebate is more than the average move exceeds what was earned. Nothing is assumed about how the two
-are distributed or related. -/
+/-- **When resting orders earn money.** `P` picks one of the dollars that were traded against them. It `earned` the distance to the mid-price at the
+fill, the price then moved by `move` against it, and every fill gets the same `rebate` (a fee is a negative one). There is a profit on average exactly
+when the rebate is more than the average move exceeds what was earned. Nothing is assumed about how the two are distributed or related. -/
 theorem resting_pays_iff [IsProbabilityMeasure P] {earned move : Ω → ℝ} (earned_int : Integrable earned P) (move_int : Integrable move P)
     (rebate : ℝ) :
     0 < ∫ ω, (earned ω - move ω + rebate) ∂P ↔ ∫ ω, move ω ∂P < ∫ ω, earned ω ∂P + rebate := by
@@ -44,9 +43,9 @@ noncomputable def left : ℝ := -0.629076
 pays a fee of 2 instead, and the largest clients without such a contract pay nothing. -/
 noncomputable def topRebate : ℝ := 0.5
 
-/-- **The average dollar.** If the averages are the two that we measured, the price moved 1.795396 basis points against the passive side, half as
-much again as it had earned. Both of these are rough by the same amount, for they use the book before the order; what was left is not. Then only
-a rebate above 0.629076 makes a profit, and the highest one for these contracts does not. -/
+/-- **The average dollar.** If the averages are the two that we measured, the price moved 1.795396 basis points against the passive side, half as much
+again as it had earned. Both of these numbers are rough by the same amount, because they use the book before the order; what was left is not rough.
+Then only a rebate above 0.629076 makes a profit, and the highest one for these contracts does not. -/
 theorem the_average_dollar_loses [IsProbabilityMeasure P] {earned move : Ω → ℝ} (earned_int : Integrable earned P)
     (move_int : Integrable move P) (at_fill : ∫ ω, earned ω ∂P = earnedAtFill) (later : ∫ ω, (earned ω - move ω) ∂P = left) :
     ∫ ω, move ω ∂P = 1.795396 ∧ 1.5 * ∫ ω, earned ω ∂P < ∫ ω, move ω ∂P
@@ -65,9 +64,9 @@ theorem the_average_dollar_loses [IsProbabilityMeasure P] {earned move : Ω → 
     have : topRebate < 0.629076 := by norm_num [topRebate]
     linarith
 
-/-- What a buyer pays above the mid-price of the start if he first waits at the bid and, where nobody sold to him, buys at the market when his
-time is over. `move` is the rise of the mid-price until then, `taker` all that a market order pays beyond the half-spread: the fee and, for a large
-order, the way deeper into the book. -/
+/-- What buyers pay above the mid-price of the start if they first wait at the bid and, where nobody sold to them, buy at the market when their time
+is over. `move` is the rise of the mid-price until then, `taker` all that a market order pays beyond the half-spread: the fee and, for a large order,
+the way deeper into the book. -/
 noncomputable def waitThenTake (filled : Set Ω) (move : Ω → ℝ) (half maker taker : ℝ) (ω : Ω) : ℝ :=
   open Classical in if ω ∈ filled then maker - half else move ω + half + taker
 
@@ -75,11 +74,11 @@ noncomputable def waitThenTake (filled : Set Ω) (move : Ω → ℝ) (half maker
 noncomputable def lossPerFill (P : Measure Ω) (filled : Set Ω) (move : Ω → ℝ) (half : ℝ) : ℝ :=
   (∫ ω in filled, -move ω ∂P) / P.real filled - half
 
-/-- **Why somebody waits although waiting loses, and who should not.** In the cases without a fill the price rose, over all cases together, by the
-rise that the buyer expects plus exactly what the price takes from the filled orders, before the half-spread that they earn. He saves the chance of a
-fill times the difference between a market order and a filled one, and pays the rise that he expects. So he should hurry only if he expects a rise
-larger than that saving. If he knows nothing about the next move (`∫ move = 0`), the chance of a fill decides how much he saves, but not whether:
-waiting is cheaper exactly when the loss per fill and the maker's fee are less than the half-spread and the taker's fee.
+/-- **Why somebody waits although waiting loses, and who should not.** In the cases without a fill the price rose, averaged over all cases, by the
+rise that the buyer expects plus exactly what the price takes from the filled orders, before the half-spread that they earn. Buyers who wait save the
+chance of a fill times the difference between a market order and a filled one, and pay the rise that they expect. So they should hurry only if they
+expect a rise larger than that saving. If they know nothing about the next move (`∫ move = 0`), the chance of a fill decides how much they save, but
+not whether they save: waiting is cheaper exactly when the loss per fill and the maker's fee are less than the half-spread and the taker's fee.
 
 Nothing is assumed about how fills and moves are related. Assumed is that a market order costs the same at the end of the wait as at its start; after
 a run of the price the book may be thinner. -/
@@ -138,18 +137,18 @@ noncomputable def coarseMinute : ℝ := -2.32309
 -- measured: maker[Price steps = coarse; Filled = back][Out at the market]
 noncomputable def coarseOut : ℝ := -18.2969
 -- measured: maker[Price steps = fine; Filled = back][% filled]
-/-- Of a hundred orders at the end of the queue so many were filled within ten seconds; for the others he has to go to the market. -/
+/-- How many of a hundred orders at the end of the queue were filled within ten seconds; for the others the buyer has to go to the market. -/
 noncomputable def fineFilled : ℝ := 51.1439
 -- measured: maker[Price steps = coarse; Filled = back][% filled]
 noncomputable def coarseFilled : ℝ := 33.4228
 
 /-- The maker's fee of a regular client. -/
 noncomputable def makerFee : ℝ := (fineSecond - fineTwoFees) / 2
-/-- What a market order costs him: the way through the book and the taker's fee. -/
+/-- What a market order costs this client: the way through the book and the taker's fee. -/
 noncomputable def fineMarket : ℝ := fineSecond - makerFee - fineOut
 noncomputable def coarseMarket : ℝ := coarseSecond - makerFee - coarseOut
 
-/-- What he saves by waiting first if he expects no move, and so the rise that he must expect before hurrying is better. -/
+/-- What this client saves by waiting first if no move is expected, and so the rise that the client must expect before hurrying is better. -/
 noncomputable def fineSaving : ℝ := fineFilled / 100 * (fineMarket - (-fineMinute + makerFee))
 noncomputable def coarseSaving : ℝ := coarseFilled / 100 * (coarseMarket - (-coarseMinute + makerFee))
 
@@ -157,10 +156,10 @@ noncomputable def coarseSaving : ℝ := coarseFilled / 100 * (coarseMarket - (-c
 /-- By how much the price goes on, within a minute, after an unusual amount of market orders. No other horizon of the table has more. -/
 noncomputable def signal : ℝ := 0.627673
 
-/-- **For a regular client who has to trade, waiting was the cheap way, even with our signal.** Take any buyer who is filled as often as our orders
-and whose filled orders lose what ours lost after a minute, the larger of our two losses with these rules. He does better by hurrying only if he
-expects a rise of more than 2.1 basis points with fine price steps and 3.3 with coarse ones, more than three times what our signal announces on
-average. Without a view he pays between 70% and 80% of what a market order costs, the missed orders included.
+/-- **For a regular client who has to trade, waiting was the cheaper way, even with our signal.** Take any buyer who is filled as often as our orders
+and whose filled orders lose what ours lost after a minute, the larger of our two losses with these rules. This buyer does better by hurrying only
+when expecting a rise of more than 2.1 basis points with fine price steps and 3.3 with coarse ones, more than three times what our signal predicts on
+average. Without a view this buyer pays between 70% and 80% of what a market order costs, the missed orders included.
 
 The chance and the loss are averages over days and contracts, so this is an average buyer and no real one. Our orders knew nothing; those of a buyer
 who follows a signal would probably be filled less often, and that we did not measure. -/
