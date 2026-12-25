@@ -5,9 +5,9 @@ public import ImbalanceMakerTaker
 /-!
 # Albers, Cucuringu, Howison and Shestopaloff (2025) on later days: the choice of the fills costs more than the rebate brings
 
-Taken together, all orders at the best price are worth about nothing. The market chooses which of them are filled, and it fills the bad ones.
-The first theorem splits the result of a maker into these two parts, whatever decides about the fills. The second says what a place further in
-front in the queue is worth. The third and the fourth put the measured averages into them. All amounts are in basis points of the price.
+Taken together, all orders at the best price are worth about nothing. The market chooses which of them are filled, and it fills the bad ones. The
+first theorem splits the result of a maker into these two parts, whatever decides about the fills. The second says what a place nearer to the front of
+the queue is worth. The third and the fourth put the measured averages into them. All amounts are in basis points of the price.
 -/
 
 @[expose] public section
@@ -41,10 +41,10 @@ theorem sent_brings (integrable : Integrable worth P) (measurable : MeasurableSe
   rw [integral_indicator measurable, integral_add integrable.integrableOn paid, setIntegral_const, smul_eq_mul, sum_is_average]
   ring
 
-/-- **The fills decide.** `worth` is what the order would be worth some time later, if it were filled at its price; `filled` is any event, so
-nothing is assumed about who is filled or why. (1) An order that was sent brings the chance of a fill times (the average worth of the filled orders
-plus the rebate): what the missed orders were worth does not appear. (2) A filled order is worth the average of all orders less the share of the
-missed ones times the lead of the missed over the filled. (3) So the maker earns exactly when his rebate is larger than the average loss after a fill. -/
+/-- **The fills decide.** `worth` is what the order would be worth some time later, if it were filled at its price; `filled` is any event, so nothing
+is assumed about who is filled or why. (1) An order that was sent brings the chance of a fill times (the average worth of the filled orders plus the
+rebate): what the missed orders were worth does not appear. (2) A filled order is worth the average of all orders minus the share of the missed ones
+times the lead of the missed over the filled. (3) So the maker earns exactly when their rebate is larger than the average loss after a fill. -/
 theorem fills_decide (integrable : Integrable worth P) (measurable : MeasurableSet filled) (some_fills : 0 < P.real filled) (rebate : ℝ) :
     ∫ ω, sent filled worth rebate ω ∂P = P.real filled * (average P filled worth + rebate)
       ∧ average P filled worth = ∫ ω, worth ω ∂P - P.real filledᶜ * (average P filledᶜ worth - average P filled worth)
@@ -59,8 +59,8 @@ theorem fills_decide (integrable : Integrable worth P) (measurable : MeasurableS
     constructor <;> intro h <;> linarith
 
 /-- **What a place is worth.** Two orders at the same price, valued at the same later moment. Whenever the one further behind is filled, so is the one
-ahead, and a price that has moved against them has filled both. Then the place ahead is worth exactly the fills that only it gets. In none of
-them has the price moved against the order, so each brings at least `pay`: half of the spread and the rebate, less the fee. -/
+ahead, and a price that has moved against them has filled both. Then the place ahead is worth exactly the fills that only it gets. In none of them has
+the price moved against the order, so each brings at least `pay`: half of the spread and the rebate, minus the fee. -/
 theorem worth_of_a_place {move : Ω → ℝ} {ahead behind : Set Ω} (integrable : Integrable move P) (first : MeasurableSet ahead)
     (last : MeasurableSet behind) (sooner : behind ⊆ ahead) (passes : ∀ ω, move ω < 0 → ω ∈ behind) (pay : ℝ) :
     ∫ ω, sent ahead move pay ω ∂P - ∫ ω, sent behind move pay ω ∂P = ∫ ω in ahead \ behind, (move ω + pay) ∂P
@@ -107,8 +107,8 @@ noncomputable def bestMaker : ℝ := 0
 noncomputable def bestTaker : ℝ := 1.25
 
 /-- **What went wrong for the maker.** In every market with the measured share of fills and the two measured averages, (1) all orders together are
-worth about nothing; (2) so a test whose fills know nothing about the price, as if a coin decided (`blind`), shows a gain with the paper's
-rebate; (3) the orders that the market fills lose with it; (4) exactly a rebate above 0.871447 would have been enough. -/
+worth about nothing; (2) so a test whose fills know nothing about the price, as if a coin decided (`blind`), shows a gain with the paper's rebate; (3)
+the orders that the market fills lose even with this rebate; (4) a rebate would have been enough exactly if it had been above 0.871447. -/
 theorem the_choice_of_fills_ate_the_rebate (integrable : Integrable worth P) (measurable : MeasurableSet filled)
     (chance : P.real filled = share / 100) (fill : average P filled worth = afterFill) (miss : average P filledᶜ worth = afterMiss) :
     |∫ ω, worth ω ∂P| < 0.04
