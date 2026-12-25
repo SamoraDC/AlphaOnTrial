@@ -24,7 +24,7 @@ Lean checks that the statements follow, a reader has to judge whether they say s
   (`fast_enough_iff`). If it is worth no more than the cost, no speed helps (`speed_does_not_help`).
 
 <!-- proofs: written by `python -m paperlab report`, do not edit -->
-**257 theorems** about 39 papers.
+**261 theorems** about 39 papers.
 
 ## Betting against beta
 
@@ -360,7 +360,12 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 - If the price is fair, unexpected orders move it more, by exactly so much that a follower of the forecast earns nothing before costs, however often they are right. (`fair_price_charges_misses`)
 - The follower gains exactly when their share of hits times the two moves together exceeds the move after a miss plus the cost of the round trip. (`taker_gains_iff`)
 
-**What decided the outcome**: the later data are still sealed.
+**What decided the outcome**, [`NextTradeSignOutcome.lean`](../papers/next-trade-sign/NextTradeSignOutcome.lean), in the words of [the report](../papers/next-trade-sign/README.md#what-lean-proves):
+
+- If a miss does not bring more than a hit, whoever trades with the forecast loses at least the cost less the move after a hit, however often they are right and for any distribution of the moves. (`always_right_still_loses`)
+- For somebody who has to trade anyway the cost drops out if it is the same now and later: against trading at once and against waiting they save together what a follower earns before costs. (`cost_drops_out`)
+- If the quotes that stay are filled as before, withdrawing the others on a forecast can earn a maker money exactly when one of the classes that it tells apart earns on average. (`some_class_must_earn`)
+- In any market with our averages, following the surest forecasts loses more than 19.7 basis points a round trip whatever the share of hits, and a maker at least 0.69 a fill before fees, whichever side they withdraw. (`three_traders`)
 
 ## Order flow imbalance
 
