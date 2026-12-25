@@ -5,10 +5,10 @@ Jegadeesh and Titman (1993), [Returns to Buying Winners and Selling Losers](http
 [data library of Kenneth French](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html).
 
 > **Summary.** Buying the stocks that rose most in a year and selling those that fell most earned 1.31% a month in the paper and 1.33% in our
-> reproduction. After the sample (1990–2026) half was left, 0.70% a month, but with so many sudden crashes that we can say neither that the effect
-> is alive nor that it is dead. In the version that can be traded, weighted by company size, 0.84% is left before costs and 0.19% after: a profit
-> not shown. The losses of those who follow the rule come in a few months when the market recovers and the losing stocks shoot up (a loss of 45% in
-> April 2009).
+> reproduction. After the sample (1990–2026) half was left, 0.70% a month, but with so many sudden crashes that we can say neither that the effect is
+> alive nor that it is dead. In the version that can be traded, weighted by company size, 0.84% is left before costs and 0.19% after them: a profit is
+> not shown. Our data do not show who pays; other papers point to people who sell winners early or hold on to losers. Those who follow the rule lose
+> in a few months when the market recovers and the prices of the losers jump (a loss of 45% in April 2009).
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
@@ -30,7 +30,7 @@ Jegadeesh and Titman (1993), [Returns to Buying Winners and Selling Losers](http
 
 - Left after the sample: **53%** of the effect in the sample (95% interval −5% to 129%). The drop is 0.63 (t = 1.40, p = 0.085).
 - Half-life, if it decayed exponentially from the end of the sample: 17.5 years (95% interval 0 to never).
-- What these data can show: an unchanged effect would come out above zero with probability 93%; the smallest effect found with 80% is 1.09. The loss of half of it would show as a drop with probability 42%, and as *decayed* less often, since it must also stay above zero.
+- What these data can show: an unchanged effect would come out above zero with probability 93%; the smallest effect that would be found with a probability of 80% is 1.09. If half of the effect were lost, this would show as a drop with probability 42%, and as *decayed* less often, since the effect must then also stay above zero.
 - Most likely single break: 2002-10, from 1.36 to 0.33, p = 0.44 (searched from 1968-03 to 2023-09).
 
 ![Winners minus losers over time](results/effect.svg)
@@ -46,15 +46,15 @@ that follow, and in January the strategy loses.
 
 ## Reproduction
 
-We use the ten portfolios of Kenneth French, ranked on the returns of months 12 to 2 before the holding month. The paper
-holds for three months and does not skip a month; ours holds for one and skips one. The result is the same size, with
-the same January pattern: a loss of 5.3% on average against 6.9% in the paper.
+We use the ten portfolios of Kenneth French, ranked on the returns of months 12 to 2 before the holding month. The paper holds for three months and
+does not skip a month; ours holds for one and skips the month between the ranking and the purchase. The result has the same size and the same January
+pattern: a loss of 5.3% on average against 6.9% in the paper.
 
 ## After the sample
 
-About half is left, but the answer is *inconclusive* rather than *decayed*: the interval for what is left runs from nothing
-to more than the original effect. Even 37 years are short for a strategy this violent. If half of the effect had been lost, the drop would have shown
-with a probability of only 42%.
+About half is left, but the answer is *inconclusive* rather than *decayed*: the interval for what is left runs from nothing to more than the original
+effect. Even 37 years are short for a strategy whose returns swing this much. If half of the effect had been lost, the drop would have shown with a
+probability of only 42%.
 
 The average also hides two opposite things. Outside January the strategy still earns 1.34% per month, clearly above zero. The
 damage is done in January and in a few violent months:
@@ -74,37 +74,33 @@ damage is done in January and in a few violent months:
 
 *Stocks weighted by size, 1927 to 2026. The two worst months ever were in 1932.*
 
-Six of the eight came when the market had lost more than a fifth in two years. The losers are then the shares of companies close to
-failure, and they multiply when the market turns. Daniel and Moskowitz
-([2016](https://doi.org/10.1016/j.jfineco.2015.12.002)) study these crashes.
+Six of the eight came when the market had lost more than a fifth in two years. The losers are then the shares of companies close to failure, and their
+prices jump when the market turns up. Daniel and Moskowitz ([2016](https://doi.org/10.1016/j.jfineco.2015.12.002)) study these crashes.
 
 ## Can it be traded?
 
-A profit is not shown. The version that can be traded weights stocks by size. It has decayed, from 1.64% to 0.84% per month (p = 0.04),
-and is still above zero before costs. About a third of each side is replaced every month, which costs 0.65% per month according to
-Novy-Marx and Velikov ([2016](https://doi.org/10.1093/rfs/hhv063)). The 0.19% that remain cannot be told apart from zero.
-Their number is an average over 1963 to 2013, so today's cost is probably lower. The fee for borrowing the losers is not
-included and works the other way.
+A profit is not shown. The version that can be traded weights stocks by size. It has decayed, from 1.64% to 0.84% per month (p = 0.04, the probability
+of such a drop by luck alone), and is still above zero before costs. About a third of each side is replaced every month, which costs 0.65% per month
+according to Novy-Marx and Velikov ([2016](https://doi.org/10.1093/rfs/hhv063)). The 0.19% that remains cannot be told apart from zero. Their number
+is an average over 1963 to 2013, so today's cost is probably lower. The fee for borrowing the losers is not included; it would raise the cost.
 
 ## Who pays
 
-**In the authors' view** there are two candidates, and they say plainly that the paper "does not allow us to distinguish"
-between them (p. 90). Either traders who chase past returns push prices too far, and lose when prices come back; or
-investors react too slowly to news about the next few quarters, and those who sell a winner early or keep a loser pay.
+**In the authors' view** there are two candidates, and they say plainly that the paper "does not allow us to distinguish" between them (p. 90). Either
+traders who chase past returns push prices too far, and they lose when prices come back. Or investors react too slowly to news about the next few
+quarters; then those who sell a winner early or keep a loser pay.
 
-**In the data** both sides contribute. Against the average decile, holders of losers gave up 0.69% per month in the sample and 0.41%
-since; people who did not own the winners missed 0.63% and 0.29%. Since 1990 neither side alone is clearly above zero.
+**In the data** both sides contribute. Against the average decile (the mean of the ten portfolios), holders of losers gave up 0.69% per month in the
+sample and 0.41% since; people who did not own the winners missed 0.63% and 0.29%. Since 1990 neither side alone is clearly above zero.
 
-**Why they accept it.** Many investors sell winners to lock in a gain and hold losers to avoid admitting a loss. Grinblatt
-and Han ([2005](https://doi.org/10.1016/j.jfineco.2004.10.006)) show that such holders slow down the price, and that a
-measure of their unrealised gains explains momentum in US stocks. Hong, Lim and Stein
-([2000](https://doi.org/10.1111/0022-1082.00206)) add that bad news travels slowly: momentum is stronger in stocks that few
-analysts follow, above all among losers. These sellers and holders do not compare themselves with a strategy; they see
-only their own gain or loss. *This is evidence from other papers, not from our data.*
+**Why they accept it.** Many investors sell winners to lock in a gain and hold losers to avoid admitting a loss. Grinblatt and Han
+([2005](https://doi.org/10.1016/j.jfineco.2004.10.006)) show that such holders slow down the movement of the price, and that a measure of their
+unrealised gains explains momentum in US stocks. Hong, Lim and Stein ([2000](https://doi.org/10.1111/0022-1082.00206)) add that bad news travels
+slowly: momentum is stronger in stocks that few analysts follow, above all among losers. These sellers and holders do not compare themselves with a
+strategy; they see only their own gain or loss. *This is evidence from other papers, not from our data.*
 
-**What changed.** The most likely single break is in October 2002, close to decimal prices and to the growth of funds that
-trade such signals, but the test cannot confirm that there was a break at all (p = 0.44). A handful of months weighs as much
-as any slow decline:
+**What changed.** The most likely single break is in October 2002, close to the change to prices in cents and to the growth of funds that trade such
+signals, but the test cannot confirm that there was a break at all (p = 0.44). A handful of months weighs as much as any slow decline:
 
 <!-- table without_crashes -->
 | Months | Number | Winners minus losers % | t |
@@ -113,34 +109,36 @@ as any slow decline:
 | Without January 2001 and March to May 2009 | 438 | 1.04 | 3.07 |
 <!-- /table -->
 
-About half of the fall comes from those four months, which we picked after seeing them. *Whether arbitrage or bad luck did the
-rest remains open.*
+About half of the fall comes from those four months, which we picked after seeing them. *Whether the rest was bad luck or arbitrage (traders who use
+the signal until little of it is left) remains open.*
 
 ## What Lean proves
 
-[`Momentum.lean`](Momentum.lean) proves equation (3) of the paper. In a one-factor market the expected profit has three sources: stocks that
-always earn more, a factor that repeats itself, and company news absorbed slowly. Without the first two, a profit requires slow news. No
-stock may follow the market or another with a delay; real ones do, a fourth source. The theorem weights every stock by its past return;
-we hold two tenths.
+[`Momentum.lean`](Momentum.lean) proves equation (3) of the paper. In a one-factor market, where one common factor moves all stocks and the rest is
+news of single companies, the expected profit has three sources: stocks that always earn more, a factor that repeats itself, and company news absorbed
+slowly. Without the first two, a profit requires slow news. The theorem assumes that no stock follows the market or another stock with a delay; real
+stocks do, and this is a fourth source. The theorem weights every stock by its past return, while we hold only the best and the worst tenth.
 
-**When it crashes.** [`MomentumOutcome.lean`](MomentumOutcome.lean): after a fall the strategy is short the market, for it sold the stocks that move
-most with it, unless alphas or company news did the sorting. A rebound costs it fall times rebound times the spread of the betas. The table of the
-worst months points that way but does not test it: it counts the fall over 24 months, the theorem over the time in which stocks are ranked.
-Real betas move in a crash, the model's do not.
+**When it crashes.** [`MomentumOutcome.lean`](MomentumOutcome.lean): after a fall the strategy is short the market (it loses when the market rises),
+because it has sold the stocks that move most with the market. This holds unless the ranking came from company news or from alphas, the returns that
+the market does not explain. A rebound then costs the strategy the fall, times the rebound, times the spread of the betas (beta says how strongly a
+stock moves with the market). The table of the worst months points that way but does not test it: it counts the fall over 24 months, the theorem over
+the time in which stocks are ranked. Real betas change in a crash; those of the model do not.
 
-**What a hedge leaves.** If, in the same model, betas are known and explain expected returns, a hedged strategy earns something exactly when news is slow. With betas
-estimated in time, Daniel and Moskowitz find no improvement.
+**What a hedge leaves.** If, in the same model, betas are known and explain expected returns, a strategy that is hedged against the market earns
+something exactly when prices absorb news slowly. With betas estimated only from data known at the time, Daniel and Moskowitz find no improvement.
 
-**Why it cannot be told.** At 1.04% in other months and minus 37% in a crash, twelve crashes in 442 months leave something, thirteen
-nothing; we saw four. They still decide the verdict: without them the t-value is 3.07 instead of 1.88, and it falls mostly because they lower the
-average, not because they add noise. But we picked them after seeing them, so a profit is not shown, and the answer stays *inconclusive*.
+**Why it cannot be told.** If the other months earn 1.04% and a crash loses 37%, twelve crashes in 442 months still leave a gain and thirteen leave
+none; we saw four. These four still decide the verdict: without them the t-value (the average divided by its error) is 3.07 instead of 1.88, and it
+falls mostly because they lower the average, not because they add noise. But we picked them after seeing them, so a profit is not shown, and the
+answer stays *inconclusive*.
 
 ## Deviations and limits
 
 - **The strategy is similar, not identical** (see the reproduction). Table IV of the paper, used for January, holds for six months.
-- **The later data were opened before.** The main effect and its cost were tested on 2026-12-23 in the old project, under
-  the protocol of commit [`875fbf2`](https://github.com/SamoraDC/AlphaOnTrial/blob/42706b2/legacy/config/research/protocol.toml). The January, side and size
-  effects were added after that and are descriptions, not tests made in advance.
+- **The later data had been opened before.** The main effect and its cost were tested on 2026-12-23 in the old project, under the protocol of commit
+  [`875fbf2`](https://github.com/SamoraDC/AlphaOnTrial/blob/42706b2/legacy/config/research/protocol.toml). The January, side and size effects were
+  added after that and are descriptions, not tests made in advance.
 - **An error was corrected after the results were known.** The first version of this page subtracted the cost of the strategy weighted by
   size and showed the result under the one weighted equally. A review by a second AI agent found it. The shared standard errors
   changed in the same review.
