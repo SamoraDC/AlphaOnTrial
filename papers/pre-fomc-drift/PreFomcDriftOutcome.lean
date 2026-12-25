@@ -5,10 +5,10 @@ public import PreFomcDrift
 /-!
 # Lucca and Moench (2015) after the sample: two ways to use the same days, and the bar that each must pass
 
-Somebody who believes in the meeting days can do two things. They can *replace* holding the market always by holding it only on these days, or
-they can go on holding it always and hold *more* on these days. The first theorem says what the days must earn for the first plan, the second for
-the other one. Both hold for any number of days, any distribution with a variance and any cost. The first bar rises with what the market
-pays on all the other days, so a calendar can lose although its own days pay as before. The third theorem puts the measured numbers in.
+Somebody who believes in the meeting days can do two things. They can *replace*: hold the market only on these days instead of always. Or they can
+go on holding it always and hold *more* on these days. The first theorem says what the days must earn for the first plan, and the second theorem
+says it for the second plan. Both hold for any number of days, any distribution with a variance and any cost. The first bar rises with what the
+market pays on all the other days, so a calendar can lose although its own days pay as before. The third theorem puts the measured numbers in.
 -/
 
 @[expose] public section
@@ -42,10 +42,10 @@ theorem sharpe_minus_cost (mem : ∀ d, MemLp (r d) 2 P) (h : Day → ℝ) (cost
     variance_sub_const m.aestronglyMeasurable cost]
   simp
 
-/-- **Replacing: the days that one sits out set the bar.** Returns of different days are uncorrelated, the market earns something in total, and
-both the chosen days `S` and the others carry some risk. Holding only `S`, after costs, has a better Sharpe ratio than holding always exactly
+/-- **Replacing: the days on which one stays out set the bar.** Returns of different days are uncorrelated, the market earns something in total,
+and both the chosen days `S` and the others carry some risk. Holding only `S`, after costs, has a better Sharpe ratio than holding always exactly
 when the chosen days earn more than `bar`. With the risks unchanged, this bar rises with every percent that the other days pay (`bar_rises`):
-whoever sits out pays for it. -/
+whoever stays out pays for it. -/
 theorem replacing_pays_iff (mem : ∀ d, MemLp (r d) 2 P) (apart : ∀ d e, d ≠ e → cov[r d, r e; P] = 0) (S : Finset Day) (cost : ℝ)
     (earns : 0 < ∑ d, premium P r d) (risky : 0 < ∑ d ∈ S, Var[r d; P]) (rest : ∑ d ∈ S, Var[r d; P] < ∑ d, Var[r d; P]) :
     sharpe P (gain r always) < sharpe P (fun ω => gain r (only S) ω - cost)
@@ -102,9 +102,9 @@ theorem a_little_more {m v a u : ℝ} (hm : 0 < m) (hu : 0 < u) (le : u ≤ v) :
     nlinarith [mul_pos t0 this]
 
 /-- **Holding more: a much lower bar.** Same days, same hypotheses. Somebody who holds the market always can improve the Sharpe ratio by holding a
-little more on the days `S`, where one unit more costs `cost`, exactly when the share of the premium on these days, after that cost,
-exceeds their share of the variance, not the square root of it. A share below one is smaller than its root, so days can be worth more
-weight and still not be worth sitting out the others. -/
+little more on the days `S`, where one unit more costs `cost`, exactly when the share of the premium on these days, after that cost, exceeds their
+share of the variance, not the square root of it. A share below one is smaller than its root, so days can deserve more weight and still not be good
+enough to stay out on all the others. -/
 theorem holding_more_pays_iff (mem : ∀ d, MemLp (r d) 2 P) (apart : ∀ d e, d ≠ e → cov[r d, r e; P] = 0) (S : Finset Day) (cost : ℝ)
     (earns : 0 < ∑ d, premium P r d) (risky : 0 < ∑ d ∈ S, Var[r d; P]) :
     (∃ t > 0, sharpe P (gain r always) < sharpe P (fun ω => gain r (more S t) ω - t * cost))
@@ -131,7 +131,7 @@ theorem holding_more_pays_iff (mem : ∀ d, MemLp (r d) 2 P) (apart : ∀ d e, d
 /-! ## The hypotheses can hold together -/
 
 /-- Two days with independent coins, equally risky; the first earns 2 on average and the second 1. The first day has two thirds of the premium and
-half of the variance: enough to hold more on it, not enough (the root of one half is 0.71) to sit out the second. -/
+half of the variance: enough to hold more on it, not enough (the root of one half is 0.71) to stay out on the second. -/
 example : ∃ (P : Measure (Bool × Bool)) (_ : IsProbabilityMeasure P) (r : Fin 2 → Bool × Bool → ℝ),
     (∀ d, MemLp (r d) 2 P) ∧ (∀ d e, d ≠ e → cov[r d, r e; P] = 0)
       ∧ (∃ t > 0, sharpe P (gain r always) < sharpe P (fun ω => gain r (more {0} t) ω - t * 0))
@@ -205,9 +205,9 @@ noncomputable def premiumShare (gain cost : ℝ) : ℝ :=
 
 1. in the sample a meeting had to earn only 0.10% to 0.11% for the calendar to beat holding always, and it earned 0.36%;
 2. afterwards it had to earn 0.35%, and it earned 0.13%;
-3. neither change alone would have been enough: with the gain of the sample the later calendar would still be just above its bar, and with the
-   quiet other days of the sample the smaller gain would be too;
-4. holding a little more on the meeting days would have helped before costs and not after them. -/
+3. neither change alone would have been enough: with the gain of the sample the later calendar would still be just above its bar, and with the low pay
+   of the other days in the sample the smaller gain would be above it too;
+4. holding a little more on the meeting days would have helped before costs but not after them. -/
 theorem what_went_wrong :
     (0.10 < barPerMeeting rootBefore otherBefore daysBefore meetingsBefore ∧ barPerMeeting rootBefore otherBefore daysBefore meetingsBefore < 0.11
         ∧ 0.11 < gainBefore)
