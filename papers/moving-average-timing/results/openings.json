@@ -1,0 +1,11 @@
+[
+ {
+  "inherited": true,
+  "opened": "2026-12-23",
+  "effects": [
+   "sharpe_gain",
+   "five_classes_sharpe"
+  ],
+  "note": "in the old project, under the protocol of commit `875fbf2`: the first with the US market of Kenneth French, the second with five index funds"
+ }
+]
