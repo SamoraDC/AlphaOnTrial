@@ -33,7 +33,7 @@ and the appendix of the [first version](https://arxiv.org/abs/2108.09750) of Aug
 
 ![Bybit's inverse Bitcoin perpetual: next 0.5 s explained out of sample over time](results/effect.svg)
 
-Data: 2496 public files, addresses and hashes in `results/results.json`. The design was public in commit `9aa16ef` before the later data were opened on 2026-12-25.
+Data: 2,496 public files, addresses and hashes in `results/results.json`. The design was public in commit `9aa16ef` before the later data were opened on 2026-12-25.
 <!-- /results -->
 
 ## The claim
@@ -169,15 +169,16 @@ signal](../exploratory-latency) fewer and fewer orders still find the price that
 ## What Lean proves
 
 [The proof](BitcoinLeadLag.lean) makes a model of section 4.2: a slow price follows a leading one only when the two are further apart than a trade
-costs. First, the next move of the slow price can then be forecast although that of the leader cannot. Second, no strategy on the slow market has a
-positive expected profit after costs. Third, trades on any forecast can pay only if its R² is larger than a limit: the share of the moments in which
-one trades, times the square of the ratio of the cost to the usual size of the move. The second result needs a leader that nobody can forecast (in the
-paper it can be forecast a little) and no trader with a lower fee.
+costs. First, if the slow price is behind and the leader can move far enough to pull it along, its next move can be forecast although that of the
+leader cannot. Second, no strategy on the slow market that closes its positions at the end has a positive expected profit after costs. Third, trades
+can pay only if the best forecast from what the trader knows has an R² larger than a limit: the share of the moments in which one trades, times the
+square of the ratio of the cost to the usual size of the move. The second result needs a leader that nobody can forecast (in the paper it can be
+forecast a little) and no trader with a lower fee.
 
 **What went wrong.** [The outcome](BitcoinLeadLagOutcome.lean) names the condition. The best rule trades only while the forecast exceeds the cost of a
 round trip, and earns the part of the forecast above this cost. So a forecast can pay exactly when it exceeds the cost at some moments. Before costs
-it is worth at most the average size of the move, and at most the square root of its R² times the usual size of the move. A trader could change four
-things:
+it is worth at most the average size of the move, and at most the square root of the best R² that can be reached with the same information, times the
+usual size of the move. A trader could change four things:
 - *Forecast better.* Not enough: on none of the nine contracts can a rule that is always in the market, as the paper's is, earn anything even with a
   perfect forecast, unless it holds its position for over 150 half seconds. Ours turned its position every 12 seconds.
 - *Hold longer.* With an R² of 4.25%, a rule that trades in a tenth of all moments of the inverse contract must hold for over 1,000 half seconds, with a
