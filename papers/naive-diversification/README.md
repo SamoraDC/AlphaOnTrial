@@ -4,11 +4,11 @@ DeMiguel, Garlappi and Uppal (2009), [Optimal Versus Naive Diversification: How 
 Strategy?](https://doi.org/10.1093/rfs/hhm075), *Review of Financial Studies* 22(5), 1915–1953. The journal version, its appendix and the authors' code
 and data are on the [page of Lorenzo Garlappi](https://sites.google.com/site/lorenzogarlappi/). We run that code.
 
-> **Resumo.** O artigo compara dividir o dinheiro em partes iguais com carteiras "ótimas" e conclui que nenhuma é sempre melhor. O programa dos autores
-> nos deu os mesmos números, mas a vantagem média das partes iguais sobre a otimização clássica (0,053 no índice de Sharpe mensal, o ganho dividido pela
-> oscilação) já não se distinguia da sorte na própria amostra: não há efeito para seguir. De dezembro de 2004 a outubro de 2026 ela foi de 0,026, também
-> dentro do acaso e medida em outra edição dos dados. Desde 2004, partes iguais de dez setores não mostraram ganho sobre o mercado. Quem perde é quem
-> confia nas próprias estimativas: na otimização sem limites, os custos levam todo o ganho.
+> **Summary.** The paper compares splitting the money into equal parts with "optimal" portfolios and concludes that none of them is always better.
+> The authors' program gave us the same numbers, but the average lead of equal parts over classic optimisation (0.053 in the monthly Sharpe ratio,
+> gain divided by swings) could not be told from luck even in the sample itself: there is no effect to follow. From December 2004 to October 2026 it
+> was 0.026, also within chance and measured on another edition of the data. Since 2004 equal parts of ten industries showed no gain over the
+> market. The loser is whoever trusts their own estimates: in optimisation without limits, costs take the whole gain.
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
