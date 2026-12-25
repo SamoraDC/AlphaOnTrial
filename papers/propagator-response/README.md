@@ -5,7 +5,7 @@ changes](https://doi.org/10.1080/14697680400000022), *Quantitative Finance* 4(2)
 version](https://arxiv.org/abs/cond-mat/0307332v2) of August 2003; pages are its pages. We found no code of this paper;
 [priceprop](https://github.com/felixpatzelt/priceprop) goes with a [later one](https://arxiv.org/abs/1708.02411).
 
-> **Resumo.** TODO after opening
+> **Summary.** TODO after opening
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
