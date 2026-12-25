@@ -128,8 +128,8 @@ theorem impact_grows {loss speed σ τ : ℝ} (positive : 0 < loss) (fast : 0 < 
   have : exp (-(speed * τ)) < exp (-(speed * σ)) := exp_lt_exp.2 (neg_lt_neg (mul_lt_mul_of_pos_left later fast))
   exact mul_lt_mul_of_pos_left (by linarith) positive
 
-/-- **The falling curve of the paper.** The expected realized spread is the half-spread minus the impact. If the news costs the passive side
-anything on average, it falls all the time. -/
+/-- **The falling curve of the paper.** Under the assumptions of `Trade`, the expected realized spread is the half-spread minus the impact. If the
+news costs the passive side anything on average, it falls all the time. -/
 theorem expected_realized_spread {P : Measure Ω} [IsProbabilityMeasure P] (T : Trade P) :
     (∀ τ, 0 ≤ τ → ∫ ω, T.realizedSpread τ ω ∂P = T.halfSpread - impact T.loss T.speed τ)
       ∧ (0 < T.loss → StrictAntiOn (fun τ => ∫ ω, T.realizedSpread τ ω ∂P) (Set.Ici 0)) := by
