@@ -144,7 +144,7 @@ This assumes that two similar sorts belong together.
 
 ## Deviations and limits
 
-- **Later data were opened before**, on 2026-12-23 in the old project, under the protocol of commit [`875fbf2`](https://github.com/SamoraDC/RustAlgorithmTrading/blob/42706b2/legacy/config/research/protocol.toml): the main
+- **Later data were opened before**, on 2026-12-23 in the old project, under the protocol of commit [`875fbf2`](https://github.com/SamoraDC/AlphaOnTrial/blob/42706b2/legacy/config/research/protocol.toml): the main
   effect and the version by size. It compared a plain average with 2.49%; the article says an intercept of 1.99%.
 - **The other effects were chosen after that.** We also knew later averages of the same sort by Chen and Zimmermann, of French's reversal factor and, up to 2013, of
   Novy-Marx and Velikov; [another study here](../publication-decay) had published the month a year before.
