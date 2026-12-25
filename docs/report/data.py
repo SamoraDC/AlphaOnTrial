@@ -12,6 +12,11 @@ import pandas as pd
 from paperlab.report import surnames
 
 ROOT = Path(__file__).resolve().parents[2]
+UNITS = {  # units that do not explain themselves in a table of many studies
+    ("har-volatility", "explained_tomorrow"): "% of the variation explained", ("intraday-crash-reversal", "rebound"): "% per trade",
+    ("intraday-crash-reversal", "late_buyer"): "% per trade", ("mechanical-arbitrage", "gap_profit"): "basis points per gap",
+    ("spread-impact-volatility", "level"): "% of the break-even spread", ("imbalance-maker-taker", "taker_loss"): "basis points lost per round trip",
+}
 AREAS = [  # chapters stand in this order; the topics are those of study.toml
     ("Stocks", ["Stock selection", "The effect of publication", "Portfolio choice"]),
     ("Market timing, calendar and volatility", ["Market timing and calendar", "Volatility and risk"]),
@@ -66,7 +71,7 @@ class Study:
 
     @property
     def name(self) -> str:
-        return self.paper.get("short", self.paper["title"])
+        return self.paper.get("short", self.paper["title"]).replace("'", "’")
 
     @property
     def area(self) -> int:
@@ -82,6 +87,17 @@ class Study:
     def proofs(self) -> List[Dict[str, Any]]:
         proof = self.design.get("proof", {})
         return [part for part in (proof, proof.get("outcome", {})) if part.get("theorems")]
+
+    @cached_property
+    def blind(self) -> bool:
+        """The later data were opened once, and nobody had seen a part of them before the design."""
+        openings = json.loads((self.folder / "results" / "openings.json").read_text(encoding="utf-8"))
+        return len(openings) == 1 and not openings[0].get("inherited")
+
+    def unit(self, effect: str) -> str:
+        """The unit of an effect without its explanation; a ratio per year gets its name."""
+        unit = self.effects[effect]["unit"].split(",")[0]
+        return UNITS.get((self.slug, effect)) or {"per year": "Sharpe ratio a year", "a year": "Sharpe ratio a year"}.get(unit, unit)
 
     def table(self, name: str) -> pd.DataFrame:
         return pd.read_csv(self.folder / "results" / f"{name}.csv")
