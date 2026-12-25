@@ -7,10 +7,10 @@ public import Mathlib.Tactic.LinearCombination
 /-!
 # Faber (2007): when does leaving the market now and then raise the Sharpe ratio?
 
-A rule holds stocks in some months, the event `A`, and bills in the others. `R` is the return of stocks above bills in the
-month after the decision. The paper shows that such a rule is calmer than the market and has the higher Sharpe ratio. Being out in
-a part of the months makes every rule calmer, also one that tosses a coin. The question is what the signal must know for the
-Sharpe ratio to rise. Nothing is assumed about the shape of the distribution or about one month and the next.
+A rule holds stocks in some months, the event `A`, and bills in the others. `R` is the return of stocks above bills in the month after the decision.
+The paper shows that such a rule is calmer than the market and has the higher Sharpe ratio. Being out in a part of the months makes every rule calmer,
+even one that tosses a coin. The question is what the signal must know for the Sharpe ratio to rise. Nothing is assumed about the shape of the
+distribution or about how one month is related to the next.
 -/
 
 @[expose] public section
@@ -83,7 +83,7 @@ theorem variance_of_an_empty_signal (hA : MeasurableSet A) (hR : MemLp R 2 μ) (
   rw [variance_rule hA hR, variance_market hR, empty.mean, empty.square]
   ring
 
-/-- **What an empty signal does.** The Sharpe ratio falls by the root of the time invested, and slightly more. -/
+/-- **What an empty signal does.** The Sharpe ratio is multiplied by the square root of the share of time invested, and is slightly lower still. -/
 theorem sharpe_of_an_empty_signal (hA : MeasurableSet A) (hR : MemLp R 2 μ) (empty : Empty μ A R)
     (sometimes_in : 0 < μ.real A) (risky : 0 < Var[R; μ]) :
     sharpe μ (rule A R) = sharpe μ R * √(μ.real A / (1 + (1 - μ.real A) * sharpe μ R ^ 2)) := by
