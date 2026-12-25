@@ -125,3 +125,21 @@ says = [
   "The gain of a pair that comes together is sure whatever the market does exactly when both coins have the same standard deviation and the gap exceeds the difference of their old trends.",
   "For two equally restless coins the trade pays exactly when the gap at the opening exceeds the cost and the difference of the old trends, divided by the standard deviation.",
 ]
+
+[proof.outcome]
+module = "CryptoPairsOutcome"
+theorems = ["CryptoPairsOutcome.pays_iff_one_trip_pays", "CryptoPairsOutcome.more_trips_help_iff_they_pay", "CryptoPairsOutcome.gain_of_one_trip", "CryptoPairsOutcome.one_trip_stopped_paying"]
+says = [
+  "The rule pays exactly when the average round trip gains more than its four trades cost, however many round trips there are.",
+  "Looking more often raises the profit exactly when the added round trips gain more than they cost.",
+  "The average gain of one round trip can be read from the profit before and after costs.",
+  "With the measured averages a round trip of the paper's coins gained 0.99% in the sample and 0.53% later, at a cost of 0.6%; on the futures it earned less than half of its cost.",
+]
+
+[summary]
+note = "Trading pairs of coins every five minutes earned 8% a month in 2018 and 2019 and no profit on average since; what still comes back is less than the four trades are assumed to cost."
+who_pays = "Hypothesis: traders of small coins in a hurry, who paid whoever took the other side; candles do not show who they were."
+kind = "pairs"
+horizon = "a day"
+why = "The gain of one round trip fell from about 1.0% to 0.5% while its assumed cost stayed at 0.6%, and most of the fall came before the article was printed."
+fades = "gone by 2020"
