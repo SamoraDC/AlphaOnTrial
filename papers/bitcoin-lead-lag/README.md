@@ -4,12 +4,11 @@ Albers, Cucuringu, Howison and Shestopaloff (2021), [Fragmentation, Price Format
 *Applied Mathematical Finance* 28(5), 395–448, online in June 2022. We read the journal version, [open at Oxford](https://ora.ox.ac.uk/objects/uuid:c124591c-2dc9-4bbb-90a8-ebc4d7f2caf8),
 and the appendix of the [first version](https://arxiv.org/abs/2108.09750) of August 2021. No code was found.
 
-> **Resumo.** Em 2021 os autores previram 28,9% da variância do meio segundo seguinte num futuro lento de Bitcoin da Bybit, a partir de 14 mercados.
-> Os dados são privados; com três desses mercados, de junho de 2023 a dezembro de 2026, ainda prevemos 4,3%, claramente acima de zero
-> (menos de 2% em 2026), mas os dois níveis não se comparam.
-> A regra do artigo, com um décimo de segundo de atraso, não mostra ganho antes das taxas (0,06 ponto-base, ou centésimo de 1%, por ida e volta) e perde 11,0 depois delas.
-> A previsão existe, mas o movimento é pequeno: 0,59 ponto-base em meio segundo, contra 12,2 de custo.
-> Quem deixa ordens paradas perde um pouco; quem segue a previsão paga o livro e duas taxas, e a bolsa ganha.
+> **Summary.** In 2021 the authors forecast 28.9% of the variance of the next half second in a slow Bitcoin future of Bybit, using 14 markets. Their
+> data are private. With three of these markets, from June 2023 to December 2026, we still forecast 4.3%, clearly above zero (less than 2% in 2026),
+> but the two levels cannot be compared. The paper's rule, a tenth of a second late, shows no gain before fees (0.06 basis points, or hundredths of
+> 1%, per round trip) and loses 11.0 after them. The forecast is real, but the move is small: 0.59 basis points in half a second, against a cost of
+> 12.2. Whoever leaves orders waiting loses a little; whoever follows the forecast pays the book and two fees, and the exchange earns.
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
