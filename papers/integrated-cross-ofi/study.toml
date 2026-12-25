@@ -89,3 +89,20 @@ says = [
   "If a price moves only with its own flow, other assets appear in the regression exactly as far as that flow is measured with an error.",
   "Orders at the market can earn money only if the move that can be known is large enough for their cost and their number.",
 ]
+
+[proof.outcome]
+module = "IntegratedCrossOfiOutcome"
+theorems = ["IntegratedCrossOfiOutcome.knowing_nothing_costs", "IntegratedCrossOfiOutcome.the_printed_gain_needs_no_information", "IntegratedCrossOfiOutcome.minutes_worth_trading", "IntegratedCrossOfiOutcome.the_rule_trades_too_often"]
+says = [
+  "If nothing can be forecast, least squares with q slopes on n minutes has an average out-of-sample R² of at most -q / (n + 1 - q), whatever the predictors are; with the paper's 30 minutes and eight numbers to estimate that is about -35%.",
+  "The score printed for the own flow does not pass this limit, the printed gain is smaller than the gain of random numbers, and with one estimator for both models the measured gain is below zero.",
+  "Orders at the market can pay only if the share of minutes traded is below the average square of what is known of the move, over the squared cost.",
+  "With what the forecasts know, that is fewer than one minute in a thousand at the measured cost; the rule was in the market in more than one in ten.",
+]
+
+[summary]
+note = "Ten levels of the book explain a minute as in the paper, but the published gain from forecasting with the flow of other assets also appears with random numbers, because it compares two estimators."
+who_pays = "Whoever trades on the forecast pays the owners of the quotes and the exchange; nobody is seen to lose by noticing the flow of other assets late."
+kind = "price impact"
+horizon = "1 minute"
+why = "The two forecasts were estimated by different methods; with one method the flow of other contracts adds nothing, so no move is there to pay the costs."
