@@ -31,7 +31,7 @@ replication of [Chen and Zimmermann](https://www.openassetpricing.com/) ([code](
 \* the 95% interval excludes “no effect”.
 
 - Left after the sample: **30%** of the effect in the sample (95% interval 7% to 58%). The drop is 1.67 (t = 3.97, p < 0.001).
-- Half-life, if it decayed exponentially from the end of the sample: 8.30 years (95% interval 1.79 to 22.0).
+- Half-life, if it decayed exponentially from the end of the sample: 8.30 years (95% interval 1.79 to 22.0 years).
 - What these data can show: an unchanged effect would come out above zero with probability 100%; the smallest effect that would be found with a probability of 80% is 0.78. If half of the effect were lost, this would show as a drop with probability 87%, and as *decayed* less often, since the effect must then also stay above zero.
 - Most likely single break: 1942-08, from 5.72 to 1.33, p = 0.001 (searched from 1938-09 to 2022-03).
 
