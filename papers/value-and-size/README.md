@@ -4,11 +4,12 @@ Fama and French (1993), [Common risk factors in the returns on stocks and bonds]
 *Journal of Financial Economics* 33(1), 3–56 ([copy](https://www.bauer.uh.edu/rsusmel/phd/Fama-French_JFE93.pdf) on a course page). No code
 was published; the portfolios are the authors' own ([library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html)).
 
-> **Resumo.** O artigo diz que empresas baratas (muito patrimônio contábil para o preço) e pequenas rendem mais porque dividem um risco.
-> Reproduzimos: de 1963 a 1991 as baratas renderam 0,38% ao mês a mais que as caras (0,40% no artigo); o ganho das pequenas nunca foi claro.
-> Depois da amostra o prêmio das baratas foi de 0,23%, mas oscila tanto que pode estar inteiro ou ter sumido: não dá para dizer que "valor"
-> morreu. Lucro depois de custos não foi demonstrado, e quem comprou baratas e vendeu caras perdeu 58% entre 2007 e 2020 e ainda não se
-> recuperou. Na amostra pagava, provavelmente, quem comprava ações de crescimento da moda; de 2007 a 2020 pagou quem apostou nas baratas.
+> **Summary.** The paper says that cheap companies (a high book value for their price) and small ones earn more because they share a risk. We
+> reproduce it: from 1963 to 1991 cheap companies earned 0.38% a month more than expensive ones (0.40% in the paper); the gain of small ones was
+> never clear. After the sample the premium of cheap companies was 0.23%, but it swings so much that it may be whole or gone: we cannot say that
+> "value" is dead. A profit after costs is not shown, and whoever bought cheap and sold expensive companies lost 58% between 2007 and 2020 and has
+> not recovered yet. In the sample the payers were probably those who bought fashionable growth stocks; from 2007 to 2020 those who bet on the cheap
+> ones paid.
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
@@ -138,9 +139,9 @@ size and swings of the later years needs more than 1530 months, 127 years. The w
 ## Deviations and limits
 
 - **Some later results were known.** The old project tested value and size on 2026-12-23, under the protocol of commit
-  [`875fbf2`](../../legacy/config/research/protocol.toml): 0.23% per month (t = 1.2) and 0.05% (t = 0.4) for 1992 to 2026, 0.45% (t = 2.1) and
+  [`875fbf2`](https://github.com/SamoraDC/RustAlgorithmTrading/blob/42706b2/legacy/config/research/protocol.toml): 0.23% per month (t = 1.2) and 0.05% (t = 0.4) for 1992 to 2026, 0.45% (t = 2.1) and
   0.20% (t = 1.2) for 1926 to 1963, with an older error formula. It also opened the earnings-yield premium after March 1971 and two index funds
-  after May 2000 ([report](../../legacy/README.md)). The other effects and all tables were chosen after that, before their later numbers were
+  after May 2000 ([report](https://github.com/SamoraDC/RustAlgorithmTrading/blob/42706b2/legacy/README.md)). The other effects and all tables were chosen after that, before their later numbers were
   seen. Also known: months before 1963, averages to 2013 (cost article), the last months (library), bad years of value after 2007.
 - **The costs were raised after that opening,** from 0.05% for value and 0.04% for size, which belong to tenths of the market.
 - **Two effects say less than they seem to.** More factors hardly ever lower the R², and these are made of the same companies as the 25
