@@ -38,7 +38,7 @@ books have to be bought, so we could not compute its own numbers again.
 
 ![Gain of a next-minute forecast from others' flow, LASSO for both models over time](results/effect.svg)
 
-Data: 1536 public files, addresses and hashes in `results/results.json`. The design was public in commit `72256b7` before the later data were opened on 2026-12-25.
+Data: 1,536 public files, addresses and hashes in `results/results.json`. The design was public in commit `72256b7` before the later data were opened on 2026-12-25.
 <!-- /results -->
 
 ## The claim
@@ -180,7 +180,7 @@ random numbers, shows the mistake. We do not know who trades like this. *Hypothe
 [`IntegratedCrossOfi.lean`](IntegratedCrossOfi.lean) takes the argument in three steps, for any distribution.
 
 1. **A gain without information.** Take a return that is zero on average and two forecasts that are independent of it. The smaller forecast still has
-   the higher R², by exactly the difference in size.
+   the higher R², by exactly the difference between their mean squares, as a share of the mean square of the return.
 2. **Cross-impact as a measurement error.** A price moves only with its own flow, but we see that flow with an error. Then the regression gives the
    other asset a slope, but only if there is such an error and the two flows have something in common; without the error the slope is zero. This makes
    the authors' explanation (p. 1382) exact, if the error is unrelated to the flows.
