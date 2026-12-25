@@ -40,11 +40,11 @@ claim. After `:= by` come the steps, and Lean checks each of them.
 
 Four more, whose statements stand in the chapters:
 
-- **A forecast can pay exactly when it exceeds the cost at some moments.** How good it is on average does not decide ([slow Bitcoin markets](../../papers/bitcoin-lead-lag/README.md)).
-- **Waiting orders earn on average exactly when the average spread earned and the rebate exceed the average move against them,** however the two are distributed ([realized spreads](../../papers/realized-spread-term/README.md)).
-- **A rule that leaves the market for most days has the higher Sharpe ratio (gain per unit of risk) exactly when, after its costs, it keeps a larger share of the premium than of the swings** ([turn of the month](../../papers/turn-of-the-month/README.md)).
+- **A forecast can pay exactly when it exceeds the cost at some moments.** How good it is on average does not decide ([slow Bitcoin markets](../../../papers/bitcoin-lead-lag/README.md)).
+- **Waiting orders earn on average exactly when the average spread earned and the rebate exceed the average move against them,** however the two are distributed ([realized spreads](../../../papers/realized-spread-term/README.md)).
+- **A rule that leaves the market for most days has the higher Sharpe ratio (gain per unit of risk) exactly when, after its costs, it keeps a larger share of the premium than of the swings** ([turn of the month](../../../papers/turn-of-the-month/README.md)).
 - **Acting on a forecast pays exactly when the foreseen move exceeds what its user gives up.** This is little for somebody who trades anyway, and much for everybody else. The theorem explains why one strategy survived and its relatives did
-  not ([choosing the moment](../../papers/execution-timing/README.md)).
+  not ([choosing the moment](../../../papers/execution-timing/README.md)).
 
 ## How measured numbers enter
 
