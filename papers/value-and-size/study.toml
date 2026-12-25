@@ -90,7 +90,7 @@ theorems = [
 ]
 says = [
   "If one value of a dollar prices every stock and company news can be diversified away, the squares of the premiums that common risks do not explain add up to no more than a fixed number, however many stocks there are.",
-  "Under the same assumptions, a gap in expected return between two separate groups of equally many companies with equal weights, once they are large enough for its size, needs a difference in their average sensitivity to a common risk.",
+  "Under the same assumptions, if two separate groups of equally many companies with equal weights differ in expected return, and the groups are large enough for the size of this gap, then they differ in their average sensitivity to a common risk.",
   "If the factors can be bought and no mix of them is free of risk, they explain every expected return exactly when all intercepts of the regressions are zero.",
 ]
 
@@ -102,14 +102,14 @@ theorems = [
 ]
 says = [
   "If one value of a dollar prices every stock and the returns of different months are not correlated, no strategy, of however many stocks, is expected to reach a t-value of z in fewer months than z² divided by the square of the best monthly return per unit of risk that this value allows.",
-  "Such a strategy can be expected to stand out from luck in the 418 later months only if fair prices allow a yearly Sharpe ratio above 0.33, and to reach the sample's t-value of value in its 342 months only if they allow one above 0.44.",
-  "With the premium and the variation of the years after the sample, it takes more than 127 years until the premium is expected to stand out from luck.",
+  "Such a strategy can be expected to stand out from luck in the 418 later months only if fair prices allow a yearly Sharpe ratio above 0.33, and to reach the t-value that value had in the 342 months of the sample only if they allow one above 0.44.",
+  "With the premium and the variation of the years after the sample, it takes more than 127 years before the premium is expected to stand out from luck.",
   "Even the whole premium of the sample would be expected to come to a t-value of only 1.7 in the 35 later years.",
 ]
 
 [summary]
-note = "Cheap companies still earned more on average after 1991, but the swings are so large that the premium may be whole or gone; the size premium was never clear, and no profit after costs is shown."
+note = "Cheap companies still earned more on average after 1991, but the swings are so large that the premium may be as large as before or gone; the size premium was never clear, and no profit after costs is shown."
 who_pays = "In the sample, most likely buyers of popular growth stocks, among them fund managers; from 2007 to 2020 those who bet on cheap companies."
 kind = "value"
 horizon = "a year"
-why = "The premium swings so much that 35 years cannot tell; most of the loss from 2007 to 2020 came from growth stocks becoming dearer."
+why = "The premium swings so much that 35 years cannot tell; most of the loss from 2007 to 2020 came from growth stocks becoming more expensive."
