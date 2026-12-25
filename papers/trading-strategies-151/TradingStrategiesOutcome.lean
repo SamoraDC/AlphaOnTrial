@@ -6,8 +6,8 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 /-!
 # Kakushadze and Serur (2018) after 2020: a catalogue is a lottery with many tickets, and every trade must earn its cost
 
-Two conditions decide what the later years can say. The first is about the reader of a catalogue, who sees the best of many rules: one of
-them looks good by luck alone unless its p-value is small enough for all of them. The second is about each rule: what it earns per
+Two conditions decide what the later years can say. The first is about the reader of a catalogue, who sees the best of many rules: one of them can
+look good by luck alone, unless its p-value is small enough for the number of rules that were tried. The second is about each rule: what it earns per
 dollar traded must exceed what a dollar traded costs.
 -/
 
@@ -29,7 +29,7 @@ theorem luck_of_the_best {Ω ι : Type*} [MeasurableSpace Ω] {μ : Measure Ω} 
     _ ≤ ∑ _i : ι, a := Finset.sum_le_sum fun i _ => worthless i a ha
     _ = Fintype.card ι * a := by simp
 
-/-- So a bar of `level / n` for each of `n` rules keeps the chance of any false alarm at `level`. -/
+/-- So a limit of `level / n` for the p-value of each of `n` rules keeps the chance of any false alarm at or below `level`. -/
 theorem one_bar_for_all {Ω ι : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ] [Fintype ι] [Nonempty ι] (p : ι → Ω → ℝ)
     (worthless : ∀ i a, 0 ≤ a → μ.real {ω | p i ω ≤ a} ≤ a) {level : ℝ} (positive : 0 ≤ level) :
     μ.real {ω | ∃ i, p i ω ≤ level / Fintype.card ι} ≤ level := by
@@ -46,21 +46,21 @@ example (a : ℝ) (ha : 0 ≤ a) : (volume.restrict (Set.Icc (0 : ℝ) 1)).real 
 /-- Rules in the catalogue that were tried, each of them once. -/
 def tried : ℝ := 32
 -- measured: rules[Rule = Momentum with a moving average as filter][p after costs]
-/-- The best of them after costs: the chance to look at least as good without being worth anything. -/
+/-- The p-value of the best of them after costs: the chance that a worthless rule looks at least as good. -/
 noncomputable def best : ℝ := 0.0132331
 -- measured: rules[Rule = Reversal of the day, optimised][p after costs]
-/-- The same number for the worst; one minus it is the chance to look at least as bad. -/
+/-- The same number for the worst; one minus it is the chance that a worthless rule looks at least as bad. -/
 noncomputable def worst : ℝ := 0.99992
 -- measured: rules[Rule = Reversal of the day, free of market and size][p after costs]
 noncomputable def nextWorst : ℝ := 0.99967
 
-/-- The best rule misses the bar for 32 rules: among so many worthless ones the bound on such luck is 42%, not 5%. The two worst rules pass
-the same bar on the other side, even when both sides of all rules count as tries. -/
+/-- The best rule misses the limit for 32 rules: among so many worthless rules the upper limit for the chance of such luck is 42%, not 5%. The two
+worst rules pass the same limit on the losing side, even when both sides of all rules count as tries. -/
 theorem no_winner_but_two_losers :
     0.05 / tried < best ∧ 0.42 < tried * best ∧ 1 - worst < 0.05 / (2 * tried) ∧ 1 - nextWorst < 0.05 / (2 * tried) := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> norm_num [tried, best, worst, nextWorst]
 
-/-- What is left of `gained` when `traded` dollars were bought or sold and each cost `cost`. -/
+/-- What is left of `gained` when `traded` dollars were bought or sold and each of them cost `cost`. -/
 def left (gained traded cost : ℝ) : ℝ := gained - traded * cost
 
 /-- A rule pays exactly when it earns more per dollar traded than a dollar traded costs. -/
@@ -86,8 +86,8 @@ noncomputable def momentumTraded : ℝ := 0.12001
 /-- Cost of a traded dollar in percent: what trading took in a year over what was traded in a year. -/
 noncomputable def costOf (gained kept traded : ℝ) : ℝ := (gained - kept) / (365 * traded)
 
-/-- Both families paid between 0.07 and 0.08 cents per dollar traded. Reversal earned less than 0.01 cents with it and momentum more than
-one cent, so that they stand on the two sides of the condition. -/
+/-- Both families paid between 0.07 and 0.08 cents per dollar traded. Before costs, reversal earned less than 0.01 cents per dollar traded and
+momentum more than one cent, so they stand on the two sides of the condition. -/
 theorem same_cost_two_sides :
     (0.07 < costOf reversalGain reversalKept reversalTraded ∧ costOf reversalGain reversalKept reversalTraded < 0.08) ∧
     (0.07 < costOf momentumGain momentumKept momentumTraded ∧ costOf momentumGain momentumKept momentumTraded < 0.08) ∧
