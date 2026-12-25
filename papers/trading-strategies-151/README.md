@@ -129,8 +129,9 @@ fees ([Jia and others 2026](https://doi.org/10.4230/LIPIcs.AFT.2026.36), abstrac
 ## What Lean proves
 
 [`TradingStrategies.lean`](TradingStrategies.lean) takes the simplest rule, to hold every contract in proportion to minus the distance of its last return from the average (3.9 and 10.3), and splits its expected profit into three
-sources, as [Lo and MacKinlay (1990)](https://doi.org/10.1093/rfs/3.2.175) did: what the average of all contracts carries over to the next period, less what each contract carries over by itself, less the spread between their average
-returns. Momentum earns the opposite. Its profit does not show that anything can be forecast: if no return says anything about a later one and each contract keeps its own average, it still earns that spread, and reversal loses it.
+sources, as [Lo and MacKinlay (1990)](https://doi.org/10.1093/rfs/3.2.175) did: what the average of all contracts carries over to the next period, less what each contract carries over by itself, less how far contracts with a high
+average return before also have one after. Momentum earns the opposite. Its profit does not show that anything can be forecast: if no return says anything about a later one and each contract keeps its own average, it still earns the spread of these
+averages, and reversal loses it. A coin that rises 340% in a week, as SIREN did in 2026, does not keep its average. Of a rule and its opposite at most one earns after costs, and both lose if the gain before costs is smaller than the cost.
 The theorem does not say which source is at work, and it is about weights in proportion to the return, not about the best and the worst tenth.
 
 **What went wrong.** [`TradingStrategiesOutcome.lean`](TradingStrategiesOutcome.lean) has two conditions. *For the reader of a catalogue:* if each of *n* worthless rules has a chance of at most *a* to look so good, the chance that
