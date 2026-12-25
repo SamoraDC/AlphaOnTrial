@@ -8,7 +8,7 @@ method from the [abstract](https://ideas.repec.org/a/taf/quantf/v16y2016i9p1445-
 > **Summary.** The paper of 2016 says that somebody who has to sell within a minute saves about a third of the spread by letting the order book
 > choose the moment. The original data are sold; in six crypto futures with a coarse price step, from 2023 to 2026, the saving without delay was
 > larger, 72% of the spread. With a delay of 0.1 second and an order of 10,000 dollars, in eight contracts, 0.31 basis points are left, or 31 cents
-> an order, and the saving seems to shrink. A final test on 96 days that no study had read confirms it (0.30), but not clearly the fall. The "yes"
+> an order, and the saving seems to shrink. A final test on 96 days kept apart confirms it (0.30), but not clearly the fall. The "yes"
 > in the table is not a profit: it holds only for somebody who will trade anyway and uses market orders only. Waiting first with a limit order saves
 > far more (4.11, in a simulated queue), and the rule spoils that waiting; somebody who need not trade loses 21 a round trip. The payer is the owner
 > of the last orders in a queue that is running out.
@@ -88,8 +88,8 @@ for another market. All our days come years after the article, so they cannot sh
 
 - **What a real order keeps.** The client saves 0.90 basis points at the best price, 0.1 second late. An order of 10,000 dollars goes deeper into a
   thin queue, and 0.31 is left (interval 0.25 to 0.38).
-- **The final test confirms it.** On 96 [reserved days](../../library/reserve/README.md) that no study had read, the same program finds 0.30 (t = 13.7,
-  interval 0.25 to 0.35). An order of 400,000 dollars keeps only 0.12 in Bitcoin and nothing clear in Ether.
+- **The final test confirms it.** On 96 [reserved days](../../library/reserve/README.md), on which this rule had never been tried, the same program finds 0.30
+  (t = 13.7, interval 0.25 to 0.35). An order of 400,000 dollars keeps only 0.12 in Bitcoin, barely above zero, and nothing clear in Ether.
 - **It fades.** The 0.31 loses 17.7% of its average size a year (t = −2.6, interval −34 to −1.5): 0.40 in late 2023, 0.20 in late 2026
   ([table](results/calendar.csv)). By contract the fall is clear only in Bitcoin and Ether (our check of the saved rows, not a
   saved table). At the best price it fell from 1.18 to 0.78. As a share of the spread the figure shows no steady fall.
@@ -169,6 +169,11 @@ alternative, acting pays exactly when the foreseen fall exceeds this hurdle.
 If a round trip costs something and the fills given up were worth at least a market order at the end, a rule that helps the second or third user helps
 the first too (for the second: the rule used only while the limit order is open). The first can gain alone. **For a trader:** a weak forecast is for
 orders that you would send anyway.
+
+*Why the final test counts.* The best of many rules looks good by luck: of a hundred worthless ones, each with a chance of 5%, at least one does so in
+more than 99% of all cases (`the_search_finds_luck`). A last test on new, independent days does not care how many were tried. A worthless rule is chosen
+and confirmed at most as often as the test errs (`one_last_test`), and the new average is honest (`the_new_average_is_honest`). *What real markets
+break:* our reserved days lie between the others and resemble them.
 
 *Not shown by the data:* what just the lost fills were worth. *Not true:* one fee for all days, which the theorem assumes. The 0.90 is from the 86
 later days, the other numbers from all 96.
