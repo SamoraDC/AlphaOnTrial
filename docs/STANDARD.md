@@ -96,6 +96,8 @@ Topics: `Stock selection`, `Market timing and calendar`, `Market microstructure`
   made-up data like the paper's that a false claim appears about 5% of the time, or use non-overlapping returns.
 - Missing values stay missing. Never fill a gap with zero, and never let a day without data count as a day without a return.
 - `paperlab.sorts.sides` splits a spread into its long and its short side.
+- Keep nothing on the study object (`study.rows = …`). `finalize` estimates twice with the same object, first sealed and then open, and the second
+  pass would find the rows of the first. A cache on a function of the module (`lru_cache`) is safe: the module is loaded anew for every pass.
 - Keep the whole run under two minutes and 2 GB. Reduce large files day by day with `paperlab.sources.cached(name, make, keep_raw=False)`,
   which keeps their addresses and hashes on record. Put `make` in a file of its own, for example `reduce.py`, and load it with
   `study.module("reduce")`: the table is made again whenever that file changes. `make` sees whole files, also while the study is
