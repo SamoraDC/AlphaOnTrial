@@ -1,0 +1,107 @@
+# Written before any later day was read for this study. What was known by then is in README.md, "Deviations and limits".
+
+[paper]
+title = "Fluctuations and response in financial markets: the subtle nature of 'random' price changes"
+short = "Fading impact of trades"
+authors = ["Jean-Philippe Bouchaud", "Yuval Gefen", "Marc Potters", "Matthieu Wyart"]
+year = 2004
+journal = "Quantitative Finance"
+journal_short = "QF"
+reference = "4(2), 176-190"
+doi = "10.1080/14697680400000022"
+published = "2004-04"        # on arXiv from July 2003
+topic = "Market microstructure"
+
+# The trades and quotes of Paris stocks in 2001 and 2002 are not public: another market.
+[windows]
+development = ["2023-01-19", "2023-06-08"]
+
+[data]
+sources = ["Bybit public archive: order books every 0.1 second and every trade of eight USDT perpetuals, one day in 15"]
+fidelity = "transfer"
+note = "crypto futures instead of Paris stocks; the book is up to 0.1 second old when an order arrives"
+
+# Contracts: the eight shared USDT perpetuals (arena.LINEAR), chosen from outside before any result. For the first two effects a day of a
+# contract counts with 10,000 orders or more, the number of France Telecom, on which the paper measures (section 2.1); with 1,000 a day it
+# does not see the end of the curve itself (section 2.3). A contract counts in a window when at least half of the days do.
+[method]
+trades_later = 1000          # "between l = 1 and l* = 1000" (section 2.3)
+least_orders = 10000
+fit_from = 10                # trades: exponents are about long lags, and in XRP and DOGE the sides of neighbouring orders alternate
+shift = 20.0                 # l0 of equation (22), the value of Figure 9
+surprise_after = 1           # trades: exact balance and the paper's own fitted curve both say that a surprise moves the next price more;
+                             # from about five trades on the fitted curve says the opposite, because expected orders have more followers
+settled_after = 100          # trades: what the waiting side has lost by then, where the response of the paper ends its rise ("100-1000 trades")
+ahead = 100                  # orders whose side is forecast, for the traded signal
+coarse_bp = 1.0              # a price step of the day worth so much or more is coarse; the paper finds other prices there (Figure 2)
+hold = 10.0                  # seconds, as in the other studies on order books
+
+[paper_curve]                # Figure 9 and section 3.3: the signs and the impact that the paper fits to France Telecom in 2002
+gamma = 0.24
+start = 0.20                 # C0
+beta = 0.42
+shift = 20.0                 # l0
+
+[costs]
+client = "regular"           # fee of a client without discount on that day (catalogue/fees.csv, with sources)
+order_dollars = 10000        # through the book, 0.1 s after the signal
+
+[figure]
+block_years = 0.5
+
+# The paper's puzzle and its solution in one number. If impact stayed, the response to a trade would grow about 50 times over 1,000 trades; it
+# grows about twice. Zero means that impact stays; it can be below zero.
+[[effect]]
+id = "hidden"
+label = "Growth of the response over 1,000 trades that the fading of old impact hides"
+unit = "% of the response with permanent impact"
+published = 96.0             # 1 - 2 / 50, our division of two numbers that the paper prints
+where = "France Telecom, 2002: growth by a factor of about 2 (section 2.3, Figure 3) against about 50 (equation 8)"
+main = true
+
+# The balance of the two exponents. Equation 23, 2 beta + gamma = 1, holds for pure power laws and endless lags. A fit up to 1,000 trades to the
+# signs of our development days gives 1.2 to 1.4 for a market in exact balance too. So beta is compared with the beta_c of a balanced market
+# with the same signs, from the exact relation of the appendix and by the same fit. The paper prints beta 0.42 against beta_c 0.38, but the
+# first leans on the shift of 20 trades and the second on endless lags. Read by one fit, its curve has 0.44 against 0.50: impact fades a little
+# too slowly, which is why its response still doubles. Zero is exact balance, below zero prices turn back. 2 beta + gamma is in the tables.
+[[effect]]
+id = "balance"
+label = "How much too slowly impact fades: βc of a market in balance less β"
+unit = "exponent"
+published = 0.06             # our fit to the curve that the paper prints (table match, "Its curve by our fit"); no error is given
+where = "France Telecom, 2002: γ 0.24, C0 0.20, β 0.42 and ℓ0 20 of Figure 9 and section 3.3, read by our fit; printed are β 0.42 and βc 0.38"
+
+# The claim out of sample: whoever knows the signs forecasts the price better with an impact that fades than with one that stays. "Orders are
+# foreseen better than prices" would not test it: with news in the price that is so in every market, also if impact stays.
+[[effect]]
+id = "fading_forecasts"
+label = "Foreseen of the price move over the next 100 orders: with impact that fades less with impact that stays"
+unit = "points of R²"
+
+# Who pays: if waiting orders have already moved away from the flow that they expect, an order on the unexpected side moves the price more.
+# With an impact that stays the difference is zero.
+[[effect]]
+id = "surprise"
+label = "Price move up to the next order after an order on the unlikely side less that after an expected one"
+unit = "basis points"
+
+# What persistence is worth: buy when the next 100 orders are expected to buy, one of the strongest tenth of forecasts.
+[[effect]]
+id = "follow"
+label = "Follow the expected side of the next orders for 10 s, 0.1 s late, at mid-prices"
+unit = "basis points per round trip"
+tradable = true
+
+[[effect]]
+id = "follow_fades"
+label = "Change per year of that gain"
+unit = "% of the average"
+
+[proof]
+module = "PropagatorResponse"
+theorems = ["PropagatorResponse.Market.balanced_impact_hides_persistence", "PropagatorResponse.diffusive_iff", "PropagatorResponse.following_pays_iff"]
+says = [
+  "However persistent the orders are: if the old trades give back exactly what the expected next order brings, nobody who knows the past can forecast the next price change, the response to a trade is the same after one trade and after any number of them, and the variances of the price changes add up as in a random walk.",
+  "When the impact of a trade and the correlation of the signs fade as power laws, the variance of the price grows in proportion to time exactly when 2β + γ = 1; below 1 it grows faster (prices trend), above 1 more slowly (prices turn back).",
+  "Some rule that knows the past earns money after costs exactly when the best forecast of the price move is sometimes larger than the cost of a round trip; how well the side of the next order is forecast does not enter.",
+]
