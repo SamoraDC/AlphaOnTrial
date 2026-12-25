@@ -90,11 +90,11 @@ capital a year. A future is sold short without borrowing a coin; instead, longs 
 
 ## Who pays
 
-**In the authors' view.** They speak of "over-reaction" (pp. 2 and 16): somebody pushes one price too far from its peers, and whoever trades against him is paid when it returns. For the losses of August 2007 they follow Khandani and Lo: many funds may have held the same positions and closed them at the same
+**In the authors' view.** They speak of "over-reaction" (pp. 2 and 16): somebody pushes one price too far from its peers, and whoever takes the other side is paid when it returns. For the losses of August 2007 they follow Khandani and Lo: many funds may have held the same positions and closed them at the same
 time (p. 41). So the follower of the strategy can be the one who pays.
 
-**In the data** nobody is seen to pay the rule. Whoever follows it pays, in two ways. *Costs* go to the exchange and to those who quote the prices: 4.1% of the capital a year, or 22.9% a year for the version in steps of four hours. *Funding* goes to the traders on the other side of his contracts, [not to the
-exchange](https://www.binance.com/en/support/faq/360033525031), and he paid it in five of six years: 7.0% in 2025 and 8.8% in 2026, while prices gave him 7.5% and 4.2%. The nine reversal rules of our [151 strategies](../trading-strategies-151) paid funding too. *Evidence*, though the loss before
+**In the data** nobody is seen to pay the rule. Whoever follows it pays, in two ways. *Costs* go to the exchange and to those who quote the prices: 4.1% of the capital a year, or 22.9% a year for the version in steps of four hours. *Funding* goes to the traders on the other side of the contracts, [not to the
+exchange](https://www.binance.com/en/support/faq/360033525031), and the follower paid it in five of six years: 7.0% in 2025 and 8.8% in 2026, while prices brought 7.5% and 4.2%. The nine reversal rules of our [151 strategies](../trading-strategies-151) paid funding too. *Evidence*, though the loss before
 costs may be chance. One test looked for the loser of the paper: if moves on little volume are mere pushes, betting against them should pay more. It was 0.39% more in a week (t = 0.4, interval −1.5% to 2.3%), which says nothing either way.
 
 **Why they accept it.** In US shares the loser is probably someone in a hurry, such as a fund that must sell today and pays whoever takes the shares. Nagel ([2012](https://doi.org/10.1093/rfs/hhs066); [abstract](https://ideas.repec.org/p/nbr/nberwo/17653.html)) reads the gain of short-term reversal
@@ -114,17 +114,19 @@ Vine](https://bryanvine.github.io/alpha-research/paper3.html) tested the paper's
 
 ## What Lean proves
 
-[`ResidualArbitrage.lean`](ResidualArbitrage.lean) says what the signal promises and what it cannot show.
+[`ResidualArbitrage.lean`](ResidualArbitrage.lean) is about the signal.
 
-1. If the residual really is pulled back, so that after *h* steps the part *b*ʰ of its distance is left, buying at a score *s* pays on average exactly when *s* is further below zero than the cost divided by the deviation times (1 − *b*ʰ).
-2. The estimate shows a pull even where there is none. The residuals of the regression add up to zero, so their sum begins and ends at zero; and for *every* path that does so and moves in between, the slope over all steps shows a pull. The paper leaves out the first step, so a path with one huge
-   first move could escape. In [made-up random walks](../../tests/papers/test_pca_statistical_arbitrage.py) of 60 steps the time to come back has quartiles of 5, 8 and 12 steps. The paper's Table 3 has 4.9, 7.5 and 11 days for shares in 2007: that table alone is no evidence of a pull.
-3. Half of the score is old. Because the regression has a constant, the score does not measure how far today's price is from the average of the window, but how far the middle between the first and the last price is from it. The price of sixty days ago counts as much as that of today. The authors
-   note that the sum ends at zero (p. 45), not this consequence. This is exact for the average of the window; the regression of the paper gives nearly the same middle. None of the three statements says that residuals of coins or shares are pulled back.
+1. If the residual is pulled back to a known middle, so that after *h* steps the part *b*ʰ of its distance is left, buying at a score *s* pays on average exactly when *s* is further below zero than the cost divided by the deviation times (1 − *b*ʰ). The traded score only estimates that middle.
+2. The estimate shows a pull even where there is none. The residuals of the regression add up to zero, so their sum begins and ends at zero; for *every* such path that moves in between, the slope over all steps shows a pull. The paper leaves out the first step, so a path with one huge
+   first move could escape. In [made-up random walks](../../tests/papers/test_pca_statistical_arbitrage.py) of 60 steps the time to come back has quartiles of 5, 8 and 12 steps. The paper's Table 3 has 4.9, 7.5 and 11 days for shares in 2007, which alone is no evidence of a pull.
+3. Half of the score is old. Because the regression has a constant, the score measures how far the middle between the first and the last price is from the average of the window (up to 1/120 of the move between them), not how far today's price is. The price of sixty days ago counts as
+   much as that of today. The authors note only that the sum ends at zero (p. 45). Their regression gives nearly the same average. None of the three says that real residuals are pulled back.
 
-**What went wrong.** [`ResidualArbitrageOutcome.lean`](ResidualArbitrageOutcome.lean) proves the condition that decides: a rule pays exactly when it earns more per dollar traded than a dollar traded costs. The daily rule had to earn 0.073% and on average earned less than nothing. The second theorem is about
-haste: a version that trades *k* times as much, at no lower price and without gaining more, ends at least *k* − 1 times the old costs behind. Every four hours *k* was 5.5, which alone puts it at least 18 points a year behind; we measured 20.6. Two things the data do not show: that the true gain
-before costs is zero or less, since our average has an error, and that a faster version can never gain more; it did not in these averages.
+**What went wrong.** [`ResidualArbitrageOutcome.lean`](ResidualArbitrageOutcome.lean) proves for every path that holding one unit per unit of distance from a middle earns, before costs, half of the
+squared steps plus the squared distance at the start less that at the end. Swings pay, journeys away lose. If neither the first distance nor any step between decisions exceeds the cost of a round
+trip, no path leaves a profit; above that some path does. Neither is a measurement: the paper trades at thresholds, and our tables lack the squared steps. On average neither version gained before
+costs. A version trading *k* times as much, at no lower price and without gaining more, ends at least *k* − 1 times the old costs behind: at 5.5, at least 18 points a year; we measured 20.6. Not
+shown: that the true gain is zero or less, or that haste can never gain more.
 
 ## Deviations and limits
 
