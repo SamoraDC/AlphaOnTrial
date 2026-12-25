@@ -35,8 +35,8 @@ all_at_once = ["d/p", "e/p", "svar", "b/m", "ntis", "eqis", "tbl", "lty", "ltr",
 draws = 10000                # samples of the paper's bootstrap
 seed = 2008
 
-# The investor of Table 3, taken from Campbell and Thompson (2008, doi 10.1093/rfs/hhm055): he holds forecast / (risk
-# aversion x variance) of his money in stocks, never less than nothing and never more than the limit. The variance is
+# The investor of Table 3, taken from Campbell and Thompson (2008, doi 10.1093/rfs/hhm055): they hold forecast / (risk
+# aversion x variance) of their money in stocks, never less than nothing and never more than the limit. The variance is
 # that of the last five years; they say so, the paper does not.
 [timing]
 first_month = "1927-12"      # start of the data; the first forecast is 20 years later
@@ -126,7 +126,7 @@ tradable = true
 module = "EquityPremium"
 theorems = ["EquityPremium.expected_gain", "EquityPremium.late_failure_means_change", "EquityPremium.assumptions_are_possible"]
 says = [
-  "With a stable relation, the expected gain of the regression over the past average is the squared signal times the squared slope less the sampling variance of the fitted slope.",
+  "With a stable relation, the expected gain of the regression over the past average is a product: the squared signal times the difference between the squared slope and the sampling variance of the fitted slope.",
   "A regression that is expected to win early and to lose later has changed by then: with a stable relation, more years never turn an expected winner into an expected loser.",
   "All these assumptions can hold together, for every line, every path of the predictor and every pattern of changes.",
 ]
@@ -136,13 +136,13 @@ module = "EquityPremiumOutcome"
 theorems = ["EquityPremiumOutcome.timing_pays_iff", "EquityPremiumOutcome.lower_risk_did_not_make_it_good"]
 says = [
   "A timer earns more than an investor who always holds the same share of stocks exactly when the timer's skill, the covariance of the share held with the return that follows, exceeds the reward for the stocks that were not held.",
-  "Since 2006 the timer of the dividend-price ratio fell short by half a percent a month, and the lower risk made good little more than half of that.",
+  "Since 2006 the timer who follows the dividend-price ratio has fallen short by half a percent a month, and the lower risk made up for little more than half of that.",
 ]
 
 [summary]
 note = "On average, sixteen famous predictors again missed the US stock market by a little more than its own past average did, but twenty yearly forecasts are too few to tell."
-who_pays = "Investors who leave stocks because a model calls them expensive: they miss the reward for risk, which goes to those who hold on. After counting their lower risk, the loss is not clear."
+who_pays = "Investors who leave stocks because a model calls them expensive: they miss the reward for risk, which goes to those who keep their stocks. After counting their lower risk, the loss is not clear."
 kind = "market timing"
 horizon = "a month"
 fades = "no: the predictors still miss"
-why = "The predictors were never clearly better than the past average; who left stocks because of them missed part of the reward for risk."
+why = "The predictors were never clearly better than the past average; people who left stocks because of them missed part of the reward for risk."
