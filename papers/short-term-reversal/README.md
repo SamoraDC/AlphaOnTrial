@@ -4,11 +4,12 @@ Jegadeesh (1990), [Evidence of Predictable Behavior of Security Returns](https:/
 *Journal of Finance* 45(3), 881–898; the author links a scan of the journal version on [a page of the author](https://sites.google.com/view/njegadeesh/home).
 We found no code of the author. Portfolios: [Kenneth French](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html) and the replication of [Chen and Zimmermann](https://www.openassetpricing.com/) ([code](https://github.com/OpenSourceAP/CrossSection)).
 
-> **Resumo.** Comprar as ações que mais caíram no último mês e vender as que mais subiram rendia 1,99% ao mês no artigo e 2,38% na nossa reprodução, além do que o
-> mercado explica. Depois da amostra (1988–2026) sobrou menos de um terço, 0,70% ao mês, e só nas empresas menores; para quem compra um pregão mais tarde, o resto já
-> não se distingue de zero. Não dá para operar: com peso pelo tamanho das empresas, a regra não mostra ganho nem antes dos custos (−0,36% ao mês). Quem paga,
-> provavelmente, é quem vende com pressa na queda ou compra na alta. O primeiro já não paga um preço visível, talvez porque mais gente espera para comprar dele; o
-> segundo ainda perde 0,58% ao mês em relação à ação média.
+> **Summary.** Buying the stocks that fell most in the last month and selling those that rose most earned 1.99% a month in the paper and 2.38% in
+> our reproduction, beyond what the market explains. After the sample (1988–2026) less than a third was left, 0.70% a month, and only in smaller
+> companies; for whoever buys one trading day later, the rest can no longer be told from zero. It cannot be traded: weighted by company size, the
+> rule shows no gain even before costs (−0.36% a month). The payer is probably whoever sells in a hurry during the fall or buys into the rise. The
+> first no longer pays a visible price, perhaps because more people wait to buy from them; the second still loses 0.58% a month against the average
+> stock.
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
@@ -143,7 +144,7 @@ This assumes that two similar sorts belong together.
 
 ## Deviations and limits
 
-- **Later data were opened before**, on 2026-12-23 in the old project, under the protocol of commit [`875fbf2`](../../legacy/config/research/protocol.toml): the main
+- **Later data were opened before**, on 2026-12-23 in the old project, under the protocol of commit [`875fbf2`](https://github.com/SamoraDC/RustAlgorithmTrading/blob/42706b2/legacy/config/research/protocol.toml): the main
   effect and the version by size. It compared a plain average with 2.49%; the article says an intercept of 1.99%.
 - **The other effects were chosen after that.** We also knew later averages of the same sort by Chen and Zimmermann, of French's reversal factor and, up to 2013, of
   Novy-Marx and Velikov; [another study here](../publication-decay) had published the month a year before.
