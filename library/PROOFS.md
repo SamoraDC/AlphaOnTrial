@@ -24,7 +24,7 @@ Lean checks that the statements follow, a reader has to judge whether they say s
   (`fast_enough_iff`). If it is worth no more than the cost, no speed helps (`speed_does_not_help`).
 
 <!-- proofs: written by `python -m paperlab report`, do not edit -->
-**118 theorems** about 25 papers.
+**136 theorems** about 28 papers.
 
 ## Betting against beta
 
@@ -39,6 +39,16 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 - Borrowing multiplies gain and cost alike: the bet pays exactly when the cost per dollar traded is below the gain per dollar. (`borrowing_does_not_help`)
 - The later gain of 0.50% a month lies between two measured costs, 0.29% for 2008 to 2017 and 0.63% for 1968 to 2017. (`the_cost_decides`)
 - What is left at the lower cost is expected to stand out from luck only after more than 40 years. (`forty_years`)
+
+## Slow Bitcoin markets
+
+**The argument of the paper**, [`BitcoinLeadLag.lean`](../papers/bitcoin-lead-lag/BitcoinLeadLag.lean), in the words of [the report](../papers/bitcoin-lead-lag/README.md#what-lean-proves):
+
+- If a slow market follows a leading one only when they are further apart than a trade costs, its next move can be forecast although that of the leader cannot. (`slow_price_can_be_forecast`)
+- In such a market no strategy has a positive expected profit after costs, however well the slow price can be forecast. (`lag_pays_nobody`)
+- Trades on a forecast can pay only if its R² for the move until they are closed is larger than the share of the moments in which one trades, times the square of the cost over the usual size of that move. (`pays_only_if`)
+
+**What decided the outcome**: the later data are still sealed.
 
 ## Bitcoin momentum
 
@@ -103,7 +113,13 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 - If larger gains bring more rivals, the orders that are filled earn less on average than the backtest says. (`backtest_too_good`)
 - The strategy earns money exactly when its paper gain covers the cost of a trade and what the backtest invents; if the paper gain does not cover the cost, the strategy cannot earn money. (`pays_iff`)
 
-**What decided the outcome**: the later data are still sealed.
+**What decided the outcome**, [`ExploratoryLatencyOutcome.lean`](../papers/exploratory-latency/ExploratoryLatencyOutcome.lean), in the words of [the report](../papers/exploratory-latency/README.md#what-lean-proves):
+
+- Whoever gets fewer of the good orders keeps a worse average, although each order is as good as before. (`average_rises_with_the_good_fills`)
+- A strategy pays exactly when it gets more than a certain share of the good orders; if even a good order is not worth its cost, no share is enough. (`pays_iff_enough_good_fills`)
+- The dearer a trade, the larger the share of the good orders that a strategy needs. (`threshold_rises_with_the_cost`)
+- From the paper's week to late 2026 the gain of the backtest more than doubled, while what was filled of it, per order sent, fell to less than a tenth. (`the_backtest_grew_and_the_money_did_not`)
+- Even the missed orders of the best half-year earned less than two market orders at the lowest public fee, averaged over the years. (`no_speed_would_have_paid`)
 
 ## The 101 formulas
 
@@ -212,6 +228,16 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 - The averages after the sample are such a bet, with four losses of about 37% in 442 months. (`the_later_years_are_such_a_bet`)
 - With thirteen such months instead of four nothing would be left, before costs. (`thirteen_crashes_take_it_all`)
 
+## Moving-average timing
+
+**The argument of the paper**, [`MovingAverageTiming.lean`](../papers/moving-average-timing/MovingAverageTiming.lean), in the words of [the report](../papers/moving-average-timing/README.md#what-lean-proves):
+
+- If the signal knows nothing about the next return, the Sharpe ratio of the rule is that of the market times the root of the time invested, and slightly less. (`sharpe_of_an_empty_signal`)
+- So such a rule always looks calmer and always has the lower Sharpe ratio. (`empty_signal_loses`)
+- If the signal forecasts only volatility, the rule has the higher Sharpe ratio exactly when the variance outside exceeds that inside by a factor of one plus one over the time invested, and a little more. (`volatility_signal_wins_iff`)
+
+**What decided the outcome**: the later data are still sealed.
+
 ## Equal weights against optimised ones
 
 **The argument of the paper**, [`NaiveDiversification.lean`](../papers/naive-diversification/NaiveDiversification.lean), in the words of [the report](../papers/naive-diversification/README.md#what-lean-proves):
@@ -249,7 +275,12 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 - The sum of the residuals begins and ends at zero, and the slope over all steps of every such path shows a pull back to the middle, whether there is one or not. (`a_pinned_path_always_returns`)
 - Because the regression has a constant, the score measures how far the middle between the first and the last price of the window is from its average: half of the signal is the price of sixty days ago. (`half_of_the_score_is_old`)
 
-**What decided the outcome**: the later data are still sealed.
+**What decided the outcome**, [`ResidualArbitrageOutcome.lean`](../papers/pca-statistical-arbitrage/ResidualArbitrageOutcome.lean), in the words of [the report](../papers/pca-statistical-arbitrage/README.md#what-lean-proves):
+
+- A rule that trades pays exactly when it earns more per dollar traded than a dollar traded costs. (`pays_iff_a_traded_dollar_earns_its_cost`)
+- A version that trades k times as much, at no lower price and without gaining more, ends the year behind the slow one by at least k - 1 times the slow one's costs. (`faster_without_more_gain_pays_more`)
+- From 2021 to 2026 the daily rule paid about 0.073% per dollar traded and, on average, earned less than nothing with it. (`the_daily_rule_did_not_earn_its_costs`)
+- Every four hours the rule traded five and a half times as much and did not gain more, which alone puts it at least 18 points a year behind the daily one. (`every_four_hours_the_bill_grew`)
 
 ## How far the book sees
 
@@ -295,6 +326,16 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 **What decided the outcome**, [`ShortTermReversalOutcome.lean`](../papers/short-term-reversal/ShortTermReversalOutcome.lean), in the words of [the report](../papers/short-term-reversal/README.md#what-lean-proves):
 
 - On whichever day of the month the bet is closed, its gain since 1988 stays below the cost of getting in and out, also at the lower cost since 2001. (`no_day_of_closing_pays`)
+
+## Trend following
+
+**The argument of the paper**, [`TimeSeriesMomentum.lean`](../papers/time-series-momentum/TimeSeriesMomentum.lean), in the words of [the report](../papers/time-series-momentum/README.md#what-lean-proves):
+
+- Trend following earns the average covariance of each market with its own past year, plus a part that needs no trend: twelve times the average squared expected return. (`trend_following_earns`)
+- Relative momentum earns the same covariance, less all covariances between and within markets divided by the square of their number, plus twelve times the variance of expected returns across markets. (`relative_momentum_earns`)
+- If no market has an expected return, trend following earns something on average exactly when markets continue their own past year. (`gain_needs_continuation`)
+
+**What decided the outcome**: the later data are still sealed.
 
 ## 151 Trading Strategies
 
