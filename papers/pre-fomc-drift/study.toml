@@ -80,7 +80,7 @@ module = "PreFomcDrift"
 theorems = ["PreFomcDrift.calendar_beats_always_iff", "PreFomcDrift.no_timetable_beats_always_iff", "PreFomcDrift.absent_share"]
 says = [
   "If returns of different days are uncorrelated and the market earns something, holding only chosen days has a better Sharpe ratio than holding always exactly when their share of the premium exceeds the square root of their share of the variance.",
-  "There is exactly one case in which no timetable fixed in advance beats holding always: the market earns no less than bills, and every day pays in proportion to the risk that it adds. So a calendar that wins shows a day that pays without its share of risk.",
+  "There is exactly one case in which no timetable fixed in advance beats holding always: the market earns no less than bills, and every day pays in proportion to the risk that it adds. So if the market earns more than bills, a calendar that wins shows that some day pays more than its share of the risk.",
   "If a high premium comes only from investors who step aside, the share of the capacity to bear risk that is absent is one minus the ordinary premium per unit of variance divided by that of the day.",
 ]
 
