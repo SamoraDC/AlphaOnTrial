@@ -24,20 +24,21 @@ Lean checks that the statements follow, a reader has to judge whether they say s
   (`fast_enough_iff`). If it is worth no more than the cost, no speed helps (`speed_does_not_help`).
 
 <!-- proofs: written by `python -m paperlab report`, do not edit -->
-**221 theorems** about 33 papers.
+**228 theorems** about 35 papers.
 
 ## Betting against beta
 
 **The argument of the paper**, [`BettingAgainstBeta.lean`](../papers/betting-against-beta/BettingAgainstBeta.lean), in the words of [the report](../papers/betting-against-beta/README.md#what-lean-proves):
 
-- Where a borrowing limit binds, expected returns rise with beta more slowly than the CAPM says. (`security_market_line`)
-- The bet against beta never loses on average, and it pays exactly when a borrowing limit keeps some investor from a portfolio that he would prefer. (`bab_pays_iff_a_limit_binds`)
+- Expected returns rise with beta, but more slowly than the CAPM says exactly when a borrowing limit keeps some investor from a portfolio that would be preferred. (`security_market_line`)
+- If the low beta is above zero and below the high one, the bet against beta never loses on average before costs, and it pays exactly when such a limit binds. (`bab_pays_iff_a_limit_binds`)
 - Over all investors alphas add up to zero: if betas differ, those whose limit binds more than average pay those whose limit binds less. (`who_pays`)
 
 **What decided the outcome**, [`BettingAgainstBetaOutcome.lean`](../papers/betting-against-beta/BettingAgainstBetaOutcome.lean), in the words of [the report](../papers/betting-against-beta/README.md#what-lean-proves):
 
-- Borrowing multiplies gain and cost alike: the bet pays exactly when the cost per dollar traded is below the gain per dollar. (`borrowing_does_not_help`)
-- The later gain of 0.50% a month lies between two measured costs, 0.29% for 2008 to 2017 and 0.63% for 1968 to 2017. (`the_cost_decides`)
+- Dollar for dollar, calm stocks are expected to earn less than wild ones even before costs: with equal sums on both sides the bet loses. (`without_borrowing_it_loses`)
+- With betas above zero, the bet pays after costs exactly when the borrowing limits are worth more than the interest gap plus the cost per dollar held times the sum of the two betas over their difference; if trading costs anything and they are worth no more than the gap plus the cost of one dollar, it loses however far apart the betas are. (`the_hurdle`)
+- With the paper's positions and the later gain, the bet breaks even at a cost of 0.22% a month per dollar held, bought or sold: above the cost of 2008 to 2017 and below that of 1968 to 2017. (`the_cost_decides`)
 - What is left at the lower cost is expected to stand out from luck only after more than 40 years. (`forty_years`)
 
 ## Slow Bitcoin markets
@@ -381,6 +382,16 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 - Whatever the fees, there is a market in which a backtest without costs earns any sum you name and nobody can earn anything after them. (`noise_alone`)
 - The rule opened less than a seventeenth as often as in the sample, while an opening held for a week still brought over three quarters as much; in 2026 Bitcoin showed over 40% a year without costs and not one trade after them. (`the_occasions_went`)
 
+## Pre-FOMC drift
+
+**The argument of the paper**, [`PreFomcDrift.lean`](../papers/pre-fomc-drift/PreFomcDrift.lean), in the words of [the report](../papers/pre-fomc-drift/README.md#what-lean-proves):
+
+- If returns of different days are uncorrelated and the market earns something, holding only chosen days has a better Sharpe ratio than holding always exactly when their share of the premium exceeds the square root of their share of the variance. (`calendar_beats_always_iff`)
+- No timetable fixed in advance beats holding always exactly when the market earns no less than bills and every day pays in proportion to the risk that it adds, so a calendar that wins shows a day that pays without its share of risk. (`no_timetable_beats_always_iff`)
+- If a high premium comes only from investors who step aside, the share of the capacity to bear risk that is absent is one minus the ordinary premium per unit of variance divided by that of the day. (`absent_share`)
+
+**What decided the outcome**: the later data are still sealed.
+
 ## How far the book sees
 
 **The argument of the paper**, [`PredictableHorizon.lean`](../papers/predictable-horizon/PredictableHorizon.lean), in the words of [the report](../papers/predictable-horizon/README.md#what-lean-proves):
@@ -395,6 +406,16 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 - With the measured share and cost, a rule that trades the same amount in at least a tenth of all moments could only gain if the typical move of ten seconds were above 38 basis points. (`move_needed`)
 - A better forecast of the same shape pays exactly when it foresees more than the share of now times the square of cost over gain. (`better_forecast_pays_iff`)
 - Even a book that foresaw the whole move of ten seconds, with a forecast of the same shape, would bring less than 6 basis points per round trip against a cost above 22, and for Bitcoin less than 4 against more than 11. (`even_the_whole_move_is_too_small`)
+
+## Pre-holiday returns
+
+**The argument of the paper**, [`PreholidayReturns.lean`](../papers/preholiday-returns/PreholidayReturns.lean), in the words of [the report](../papers/preholiday-returns/README.md#what-lean-proves):
+
+- Holding stocks only on a few days known in advance has a higher Sharpe ratio than holding them always exactly when these days' share of the gain, after costs, is above the square root of their share of the risk. (`rule_beats_holding_iff`)
+- No calendar fixed in advance has a higher Sharpe ratio than holding always if and only if every day pays the same price for its risk; so one that does shows that days are paid differently for the same risk. (`no_calendar_beats_holding_iff`)
+- However the days are weighted to measure a premium before holidays without bias, a given t-value on average needs a number of holidays that grows with the risk of these days and falls with the square of the premium; more other days do not replace them. (`holidays_needed`)
+
+**What decided the outcome**: the later data are still sealed.
 
 ## Decay of published stock signals
 
