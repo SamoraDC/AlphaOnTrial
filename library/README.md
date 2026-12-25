@@ -33,13 +33,13 @@ in Lean is on a page of its own.
 - **Risk is easier to cut than a gain is to earn.** Leaving stocks below their [ten-month average](../papers/moving-average-timing/README.md) still
   saves 19.3% of the volatility, and a dealer who [leans against his stock](../papers/market-making/README.md) still cuts 57% of his risk. Neither
   shows a profit.
-  *In Lean:* a rule whose signal knows nothing always looks calmer too, and has the lower Sharpe ratio
+  *In Lean:* where stocks beat bills, a rule whose signal knows nothing looks calmer too, and has the lower Sharpe ratio
   ([`empty_signal_loses`](../papers/moving-average-timing/MovingAverageTiming.lean)), so calm alone is no proof of skill.
 - **Buying winners is seen more often in later data than buying losers, and it lives where little money fits.** [Three signals on
   stocks](../papers/triple-momentum/README.md) kept 90% of their gain, but weighted by company size nothing is shown after costs. Among [32 rules on
   coins](../papers/trading-strategies-151/README.md) momentum is the only family with a clear gain after costs, 45.6% a year, and a few coins and
   one year made most of it.
-  *In Lean:* the profit of buying winners has three sources, and only one of them is slow news
+  *In Lean:* in a market with one common factor the profit of buying winners has three sources, and only one of them is slow news
   ([`expected_profit`](../papers/momentum/Momentum.lean)); it pays only while crashes are rare enough
   ([`pays_iff_crashes_are_rare`](../papers/momentum/MomentumOutcome.lean)).
 - **Waiting saves money for somebody who has to trade anyway.** It costs 20% to 30% less to [wait in the book
@@ -110,18 +110,18 @@ in Lean is on a page of its own.
 ## The shelves
 
 <!-- shelves: written by `python -m paperlab report`, do not edit -->
-**26 strategies and laws**: there before costs, no profit shown after them 4, cannot be told yet 10, loses after costs 9, laws and measurements 3.
+**29 strategies and laws**: there before costs, no profit shown after them 5, cannot be told yet 11, loses after costs 10, laws and measurements 3.
 
-**Counted together.** 23 of them were traded on paper after costs. If none of these earned or lost anything, luck alone would still put 0.6 on the shelf of those that work. After a correction for 23 tests at once, none still earns something and 8 still lose (What a backtest without delay invents, Market making with queue imbalance, Buying an hour's crash, Market making, Mechanical arbitrage, How far the book sees, Term structure of realized spreads, Short-term reversal).
+**Counted together.** 26 of them were traded on paper after costs. If none of these earned or lost anything, luck alone would still put 0.7 on the shelf of those that work. After a correction for 26 tests at once, none still earns something and 9 still lose (What a backtest without delay invents, Imbalance, taking or making, Market making with queue imbalance, Buying an hour's crash, Market making, Mechanical arbitrage, How far the book sees, Term structure of realized spreads, Short-term reversal).
 
 | Kind of strategy | Studies | There later, before costs | Earns after costs | Loses after costs |
 | --- | ---: | ---: | ---: | ---: |
+| market making | 4 | 3 | 0 | 4 |
+| momentum | 4 | 3 | 0 | 0 |
 | reversal | 4 | 1 | 0 | 2 |
-| market making | 3 | 2 | 0 | 3 |
-| momentum | 3 | 2 | 0 | 0 |
+| arbitrage | 2 | 2 | 0 | 1 |
 | many rules | 2 | 1 | 0 | 1 |
 | trend | 2 | 0 | 0 | 0 |
-| arbitrage | 1 | 1 | 0 | 1 |
 | carry | 1 | 0 | 0 | 0 |
 | lead and lag | 1 | 1 | 0 | 1 |
 | low risk | 1 | 1 | 0 | 0 |
@@ -139,6 +139,7 @@ The effect is still visible in later data. What is left after costs is too small
 
 | Strategy | Kind | Holds for | In the paper | Later, before costs | Later, after costs | Fades | Who pays | Why |
 | --- | --- | --- | ---: | ---: | ---: | --- | --- | --- |
+| [Perpetual against spot](../papers/perpetual-arbitrage/README.md) | arbitrage | hours to weeks | 3.79 (per year) | 2.30 (6.0)\* | 0.23 (1.0) (% per year) | 56% left | Buyers of perpetuals who paid dearly for borrowed money in the boom of 2020 and 2021; today they seldom pay more than the trade costs. | Fees stayed while gaps shrank, so the occasions went: most of the income was gone by May 2021, before the paper appeared, and what came back in 2024 did not last. |
 | [151 Trading Strategies](../papers/trading-strategies-151/README.md) | many rules | a day to 12 weeks | – (a year) | 0.22 (2.1)\* | −19.8 (−1.5) (% per year) |  | Probably those who sell short what has just risen, which is not proved; whoever trades his whole capital every day pays the costs himself. | What the average rule earned was no more than its trades cost; momentum trades little and kept its gain, but most of that came in 2026. |
 | [Bitcoin momentum](../papers/bitcoin-momentum/README.md) | momentum | a week | 0.19 (% next week per 1% this week) | 0.12 (2.2)\* | 3.72 (1.8) (% per week) | 61% left | Probably large, early holders who sell into a rise to take their gain and miss the next week's extra gain; this is a hypothesis. | The rise after a good week is smaller than before and hangs on few very good weeks; fees and spread make it uncertain. |
 | [Betting against beta](../papers/betting-against-beta/README.md) | low risk | a month | 0.70 (% per month) | 0.50 (2.9)\* | 0.36 (1.3) (% per month) | 74% left | Investors who want more than the market but may not or will not borrow, so they hold high-beta stocks that pay too little for their risk. | The gain is still there before costs, but it needs borrowed money and much trading in small companies, and in the paper's version that costs as much as it earns. |
@@ -154,6 +155,7 @@ The later data are too few or too noisy, or there was no clear effect to follow.
 | [Residuals of common factors](../papers/pca-statistical-arbitrage/README.md) | reversal | about a week | 1.44 (a year) | −0.40 (−1.2) | −0.51 (−1.5) |  | Nobody was seen to pay the rule; whoever follows it pays the exchange, those who quote the prices and, through funding, the traders on the other side. | In the first five days after the signal, prices came back on average by less than a round trip costs; decided six times a day, the same rule gained no more and paid five and a half times the costs. |
 | [Currency carry](../papers/currency-carry/README.md) | carry | a month | 5.08 (% per year) | 0.34 (0.2) | 0.34 (0.2) | 7% left | Most likely those who owe high-rate currencies and pay for foreign money; perhaps also savers who hold low-rate currencies as shelter from crises. | Since 2010 high-rate currencies fell by about as much as their extra interest paid, so almost nothing was left; eleven years cannot say whether that lasts. |
 | [Forecasting the stock market](../papers/equity-premium-prediction/README.md) | market timing | a month | 0.23 (points per year) | 0.31 (1.9) | −0.059 (−0.7) (% per month) | no: the predictors still miss | Investors who leave stocks because a model calls them expensive: they miss the reward for risk, which goes to those who hold on. After counting their lower risk, the loss is not clear. | The predictors were never clearly better than the past average; who left stocks because of them missed part of the reward for risk. |
+| [Industry momentum](../papers/industry-momentum/README.md) | momentum | 6 months | 0.43 (% per month) | 0.37 (2.3)\* | 0.17 (1.1) | 121% left | Hypothesis: investors who are slow to take in news about an industry, and others who arrive late when it is already popular; our numbers show no loser clearly. | The average gain of the six-month rule was small in every period, and after costs thirty years cannot tell it from luck; the one-month rule gains no more and trades almost six times as much. |
 | [Long-term reversal](../papers/long-term-reversal/README.md) | reversal | a month (in the paper 3 years) | 0.68 (% per month) | 0.36 (1.1) | −0.23 (−0.7) (% per month) | 27% left | Most likely people who sell losers just before the new year, many of them to save tax, and miss the January that follows. | Losers rebound by about 5% in January, most of all in the smallest companies, but fall behind from October to December; weighted by size, January does not pay for the rest of the year and the trades. |
 | [Momentum](../papers/momentum/README.md) | momentum | 6 months | 1.31 (% per month) | 0.70 (1.9) | 0.19 (0.6) (% per month) | 53% left | Holders of past losers and people who sell winners early, most likely because they do not want to admit a loss; followers of the rule pay in crashes such as 2009. | Winners were ahead by about half as much as before, which is not clearly more than nothing; weighted by company size, trading takes most of what is left. |
 | [Moving-average timing](../papers/moving-average-timing/README.md) | trend | a month | 0.14 (per year) | 0.057 (0.2) | 0.050 (0.2) | the calm stayed, the gain is not shown | No loser is seen, because no gain is shown. The follower goes without what the wild months earn; whoever keeps the shares receives it. | Stocks are still twice as wild while the rule is out, but since 2006 these months earned 0.99% a month above bills, so leaving them gained little. With 48 such months this may be chance. |
@@ -168,6 +170,7 @@ The version that can be traded lost money after costs, and that is not bad luck.
 | Strategy | Kind | Holds for | In the paper | Later, before costs | Later, after costs | Fades | Who pays | Why |
 | --- | --- | --- | ---: | ---: | ---: | --- | --- | --- |
 | [What a backtest without delay invents](../papers/exploratory-latency/README.md) | lead and lag | 2 seconds | 2.09 (basis points per order) | 2.35 (17.4)\* | −11.5 (−62.6)\* (basis points per round trip) | on paper it grew; the round trip before fees went from 1.25 to -0.38, which cannot be told from zero | The slow follower: he is filled mostly when the price does not move his way, and pays the book and two fees. Where a fast trader wins, the owner of the old quote pays. | The price moves before an order arrives, above all when the signal is right; more and faster rivals would explain it, but the data do not name them. |
+| [Imbalance, taking or making](../papers/imbalance-maker-taker/README.md) | market making | seconds | 1.96 (basis points per round trip) | 1.93 (42.0)\* | −22.6 (−11.5)\* (basis points per round trip) | 101% left | By our estimate of the queues, owners of resting orders behind the first place: after a fill the price is 0.87 basis points against them; the taker who gains it pays more than that to the exchange. | The market fills a waiting order mostly when the price turns against it, which costs more than the rebate, and what the taker gains by the signal is less than half of the lowest public fees. |
 | [Mechanical arbitrage](../papers/mechanical-arbitrage/README.md) | arbitrage | seconds | 0.74 (basis points) | 0.73 (22.0)\* | −22.2 (−146.5)\* (basis points per round trip) | −10.4 % per year | Owners of resting orders in the inverse contract, who lose more when hit on the side of an open gap; and whoever trades the gap with public fees. | The gaps are real and close within seconds, but each is worth less than a basis point, and the lowest public fees for four orders cost about ten times that. |
 | [How far the book sees](../papers/predictable-horizon/README.md) | price forecast | 10 seconds | 3.89 (average price changes) | 28.5 (7.3)\* | −21.8 (−12.3)\* (basis points per round trip) | the next second: not shown (-4.2% a year, t = -0.7); ten seconds: from above 6.3% in 2023 to 3.4% or less since (a description, not tested) | The owner of a resting order that the forecast points against: 1.12 basis points more per fill if he is first in the queue; further back both sides lose, and the gap of about 0.2 may be chance. | The book does see the next seconds, but the strongest forecasts bring about 1 basis point and a round trip costs more than 20; even in Bitcoin, the cheapest contract, two fees are over ten times the move. |
 | [Term structure of realized spreads](../papers/realized-spread-term/README.md) | market making | 1 second | 1.46 (basis points of the dollars traded, all contracts together) | −0.63 (−16.1)\* | −14.4 (−16.1)\* (basis points per fill, average contract) | no clear change: a loss of 0.5 to 0.8 in every half-year | The owners of resting orders: within a second the price moves further against them than they earned at the fill, and what traders in a hurry gain from it goes to the exchange as fees. | In the most traded contracts the spread is one tiny price step, and the price moved half as much again as the passive side earned at the fill; only a rebate above 0.63 basis points would have covered it. |
