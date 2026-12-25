@@ -52,7 +52,7 @@ def test_fills_and_profit_by_hand():
     market = small_market(top=[2, 2], bottom=[-1, 0], seen=[0, 1], end=5)
     leaning = quotes.replay(market, lean=1.0, base=1.0, inventory=True)
     assert (leaning.profit[0], leaning.held[0], leaning.trades[0]) == (1.25, 0.0, 2.0)
-    # one step late the dealer does not know that he sold: bid at 1 - 1.25, nothing bought
+    # one step late the dealers do not know that they sold: bid at 1 - 1.25, nothing bought
     late = quotes.replay(market, lean=1.0, base=1.0, inventory=True, late=1)
     assert (late.profit[0], late.held[0], late.trades[0]) == (1.5 - 5.0, -1.0, 1.0)
     # symmetric quotes use the average spread: 0 -+ 1.25 and 1 -+ 1.25
