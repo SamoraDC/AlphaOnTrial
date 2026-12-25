@@ -1,0 +1,2 @@
+Half-year,Days,Drift (steps),Formula (steps),Drift of the first (steps),Kept by the first (steps),Kept by the last (steps),Last: profit per fill (bp),Last: fee that leaves nothing (bp),First: fee that leaves nothing (bp),Price step (bp),Copying the move: after 1 s (bp),Copying the move: after fees (bp)
+"2023, first half",10,1.02755,0.757772,0.649099,-0.176129,-0.709836,-2.38204,-2.5874,-0.193493,5.2261,0.410181,-17.0405
