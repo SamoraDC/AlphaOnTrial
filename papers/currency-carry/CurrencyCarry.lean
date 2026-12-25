@@ -6,12 +6,11 @@ public import Mathlib.Probability.Independence.Integration
 /-!
 # Lustig, Roussanov and Verdelhan (2011), section 4: what does the carry trade pay for?
 
-Every country has a discount factor: the value today of one unit of money next month. It moves with a
-shock of its own and with a world shock. Markets are complete, so an exchange rate moves by the difference
-of two discount factors. Then lending in some currencies and borrowing in others pays a premium for world
-risk only. The premium is positive only if the countries whose currencies are borrowed are the more exposed
-ones. If volatility lowers interest rates, a country that is not behind another in its loading on world risk
-nor in its present volatility has no higher rate. The way back, from a low rate to a high exposure, is not proved.
+Every country has a discount factor: the value today of one unit of money next month. It moves with a shock of its own and with a world shock. Markets
+are complete, so an exchange rate moves by the difference of two discount factors. Then lending in some currencies and borrowing in others pays a
+premium for world risk only. The premium is positive only if the countries whose currencies are borrowed are the more exposed ones. If volatility
+lowers interest rates, a country whose loading on world risk (its lasting sensitivity to the world shock) and whose present volatility are both at
+least those of another has no higher rate. The converse, from a low rate to a high exposure, is not proved.
 
 Two assumptions of the paper do not hold in markets: the shocks are normal, while carry returns have rare large
 losses, and all countries share the same parameters except the loading.
@@ -220,9 +219,8 @@ theorem premium_eq {home i : Country} (foreign : i ≠ home) : E.premium S home 
 
 variable {home : Country} {high low : Finset Country}
 
-/-- **What the carry trade pays for.** The premium of `high` over `low` is the exposure of the home investor
-to the world shock, times how much more exposed the countries in `low` are than those in `high`. The own
-shocks of the countries and their size, `γ zⁱ`, do not appear in it. -/
+/-- **What the carry trade pays for.** The premium of `high` over `low` is the exposure of the home investor to the world shock, times how much
+more exposed the countries in `low` are than those in `high`. The countries' own shocks and their size, `γ zⁱ`, do not appear in it. -/
 theorem carry_premium (some_high : high.Nonempty) (some_low : low.Nonempty) (foreign_high : home ∉ high)
     (foreign_low : home ∉ low) : average high (E.premium S home) - average low (E.premium S home)
       = E.worldRisk home * (average low E.worldRisk - average high E.worldRisk) := by
@@ -294,8 +292,8 @@ theorem carry_surprise (some_high : high.Nonempty) (some_low : low.Nonempty) (ω
   · exact (integrable_finsetSum _ fun i _ => integrable i).div_const _
   · exact (integrable_finsetSum _ fun i _ => integrable i).div_const _
 
-/-- The own shocks average out: the variance of what is left is at most a bound that falls with the size of both
-baskets. The paper uses the limit, in which it is zero. -/
+/-- The countries' own shocks average out: the variance of what is left is at most a bound that falls with the size of both baskets. The paper uses
+the limit, in which it is zero. -/
 theorem own_noise_vanishes (some_high : high.Nonempty) (some_low : low.Nonempty) {largest : ℝ}
     (bounded : ∀ i, E.gamma * E.z i ≤ largest) :
     Var[E.ownNoise S high low; P] ≤ largest * (1 / #low + 1 / #high) := by
