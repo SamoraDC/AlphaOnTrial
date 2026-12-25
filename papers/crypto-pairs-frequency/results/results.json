@@ -1,11 +1,22 @@
 {
  "slug": "crypto-pairs-frequency",
- "sealed": true,
+ "sealed": false,
  "design_sha256": "4ac543a498cc22718401cdc87b1da9eda3ff03b9d6f183449c782f3eba72bf01",
  "engine_sha256": "23930b2483f5370cf93e9110c567b847fdafe50a19905f7c5ff5c9d1d1747172",
- "openings": [],
+ "openings": [
+  {
+   "design_commit": "72256b73ceb352afbaa4b56537003af9782f452c",
+   "design_sha256": "4ac543a498cc22718401cdc87b1da9eda3ff03b9d6f183449c782f3eba72bf01",
+   "engine_commit": "6f71ab7c4a580870b9dffaf888a79493ce460aff",
+   "engine_sha256": "23930b2483f5370cf93e9110c567b847fdafe50a19905f7c5ff5c9d1d1747172",
+   "opened": "2026-12-24",
+   "moved": []
+  }
+ ],
  "verdict": {
-  "reproduction": "partly"
+  "reproduction": "partly",
+  "after_sample": "mostly gone",
+  "tradable": "not shown"
  },
  "effects": {
   "five_minutes": {
@@ -25,12 +36,90 @@
      "clear": true,
      "net": null,
      "details": {}
+    },
+    "after_sample": {
+     "from": "2019-10-01",
+     "to": "2026-11-29",
+     "estimate": -1.3206,
+     "std_error": 0.989216,
+     "t": -1.335,
+     "n": 873,
+     "freedom": 36.0,
+     "interval": [
+      -3.32683,
+      0.685621
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    },
+    "until_publication": {
+     "from": "2019-10-01",
+     "to": "2020-09-28",
+     "estimate": -1.4963,
+     "std_error": 2.77942,
+     "t": -0.538349,
+     "n": 122,
+     "freedom": 9.0,
+     "interval": [
+      -7.78378,
+      4.79119
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    },
+    "after_publication": {
+     "from": "2020-10-01",
+     "to": "2026-11-29",
+     "estimate": -1.29206,
+     "std_error": 1.02226,
+     "t": -1.26393,
+     "n": 751,
+     "freedom": 33.0,
+     "interval": [
+      -3.37186,
+      0.787738
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
     }
    },
    "verdict": {
-    "reproduction": "partly"
+    "reproduction": "partly",
+    "after_sample": "mostly gone"
    },
-   "ours_over_published": 0.687877
+   "ours_over_published": 0.687877,
+   "decay": {
+    "kept": -0.16536,
+    "kept_interval": [
+     -0.549668,
+     0.0887297
+    ],
+    "drop": 9.30685,
+    "drop_t": 4.00011,
+    "drop_p": 0.000338466,
+    "half_life_years": 0.0,
+    "half_life_interval": [
+     0.0,
+     0.440502
+    ],
+    "power": 1.0,
+    "power_of_halving": 0.505722,
+    "detectable": 2.8481
+   },
+   "break": {
+    "date": "2019-09-10",
+    "before": 8.62317,
+    "after": -1.3935,
+    "statistic": 24.0506,
+    "p": 0.001,
+    "searched": [
+     "2018-06-23",
+     "2026-06-20"
+    ]
+   }
   },
   "beyond_random": {
    "windows": {
@@ -49,12 +138,90 @@
      "clear": true,
      "net": null,
      "details": {}
+    },
+    "after_sample": {
+     "from": "2019-10-01",
+     "to": "2026-11-29",
+     "estimate": 0.982945,
+     "std_error": 0.717993,
+     "t": 1.36902,
+     "n": 873,
+     "freedom": 36.0,
+     "interval": [
+      -0.473213,
+      2.4391
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    },
+    "until_publication": {
+     "from": "2019-10-01",
+     "to": "2020-09-28",
+     "estimate": 1.35402,
+     "std_error": 2.79281,
+     "t": 0.484823,
+     "n": 122,
+     "freedom": 9.0,
+     "interval": [
+      -4.96376,
+      7.6718
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    },
+    "after_publication": {
+     "from": "2020-10-01",
+     "to": "2026-11-29",
+     "estimate": 0.922664,
+     "std_error": 0.734255,
+     "t": 1.2566,
+     "n": 751,
+     "freedom": 33.0,
+     "interval": [
+      -0.57119,
+      2.41652
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
     }
    },
    "verdict": {
-    "reproduction": "reproduced"
+    "reproduction": "reproduced",
+    "after_sample": "inconclusive"
    },
-   "ours_over_published": 1.02233
+   "ours_over_published": 1.02233,
+   "decay": {
+    "kept": 0.18964,
+    "kept_interval": [
+     -0.0956796,
+     0.733467
+    ],
+    "drop": 4.20026,
+    "drop_t": 2.34627,
+    "drop_p": 0.0148018,
+    "half_life_years": 0.946453,
+    "half_life_interval": [
+     0.0,
+     7.57195
+    ],
+    "power": 1.0,
+    "power_of_halving": 0.402347,
+    "detectable": 2.06721
+   },
+   "break": {
+    "date": "2018-10-09",
+    "before": 9.94469,
+    "after": 1.05002,
+    "statistic": 14.0045,
+    "p": 0.0074713,
+    "searched": [
+     "2018-06-23",
+     "2026-06-20"
+    ]
+   }
   },
   "next_trade": {
    "windows": {
@@ -73,9 +240,88 @@
      "clear": true,
      "net": null,
      "details": {}
+    },
+    "after_sample": {
+     "from": "2019-10-01",
+     "to": "2026-11-29",
+     "estimate": -2.55093,
+     "std_error": 1.09875,
+     "t": -2.32167,
+     "n": 873,
+     "freedom": 36.0,
+     "interval": [
+      -4.7793,
+      -0.322565
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    },
+    "until_publication": {
+     "from": "2019-10-01",
+     "to": "2020-09-28",
+     "estimate": -0.224423,
+     "std_error": 2.7647,
+     "t": -0.0811744,
+     "n": 122,
+     "freedom": 9.0,
+     "interval": [
+      -6.4786,
+      6.02975
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    },
+    "after_publication": {
+     "from": "2020-10-01",
+     "to": "2026-11-29",
+     "estimate": -2.92888,
+     "std_error": 1.13576,
+     "t": -2.57877,
+     "n": 751,
+     "freedom": 33.0,
+     "interval": [
+      -5.2396,
+      -0.618147
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
     }
    },
-   "verdict": {}
+   "verdict": {
+    "after_sample": "reversed"
+   },
+   "decay": {
+    "kept": -0.239685,
+    "kept_interval": [
+     -0.564424,
+     -0.0317155
+    ],
+    "drop": 13.1938,
+    "drop_t": 5.09734,
+    "drop_p": 2.57578e-05,
+    "half_life_years": 0.0,
+    "half_life_interval": [
+     0.0,
+     0.0
+    ],
+    "power": 1.0,
+    "power_of_halving": 0.63394,
+    "detectable": 3.16346
+   },
+   "break": {
+    "date": "2022-09-18",
+    "before": 5.59394,
+    "after": -6.22286,
+    "statistic": 53.5397,
+    "p": 0.001,
+    "searched": [
+     "2018-06-23",
+     "2026-06-20"
+    ]
+   }
   },
   "hourly": {
    "windows": {
@@ -94,16 +340,151 @@
      "clear": true,
      "net": null,
      "details": {}
+    },
+    "after_sample": {
+     "from": "2019-10-02",
+     "to": "2026-11-24",
+     "estimate": -0.635759,
+     "std_error": 0.748475,
+     "t": -0.849406,
+     "n": 262,
+     "freedom": 16.0,
+     "interval": [
+      -2.22245,
+      0.950937
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    },
+    "until_publication": {
+     "from": "2019-10-02",
+     "to": "2020-09-26",
+     "estimate": 0.669533,
+     "std_error": 2.52501,
+     "t": 0.265161,
+     "n": 37,
+     "freedom": 4.0,
+     "interval": [
+      -6.34102,
+      7.68008
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    },
+    "after_publication": {
+     "from": "2020-10-06",
+     "to": "2026-11-24",
+     "estimate": -0.850407,
+     "std_error": 0.864251,
+     "t": -0.983982,
+     "n": 225,
+     "freedom": 14.0,
+     "interval": [
+      -2.70404,
+      1.00323
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
     }
    },
    "verdict": {
-    "reproduction": "reproduced"
+    "reproduction": "reproduced",
+    "after_sample": "mostly gone"
    },
-   "ours_over_published": 1.06822
+   "ours_over_published": 1.06822,
+   "decay": {
+    "kept": -0.191987,
+    "kept_interval": [
+     -0.965805,
+     0.325722
+    ],
+    "drop": 3.94723,
+    "drop_t": 3.16649,
+    "drop_p": 0.00368212,
+    "half_life_years": 0.0,
+    "half_life_interval": [
+     0.0,
+     1.70778
+    ],
+    "power": 0.985588,
+    "power_of_halving": 0.350048,
+    "detectable": 2.23386
+   },
+   "break": {
+    "date": "2020-04-29",
+    "before": 3.46697,
+    "after": -1.03262,
+    "statistic": 9.38174,
+    "p": 0.0373626,
+    "searched": [
+     "2019-06-04",
+     "2025-08-01"
+    ]
+   }
   },
   "futures": {
-   "windows": {},
-   "verdict": {}
+   "windows": {
+    "after_sample": {
+     "from": "2020-03-04",
+     "to": "2026-11-28",
+     "estimate": 2.08758,
+     "std_error": 1.40176,
+     "t": 1.48926,
+     "n": 821,
+     "freedom": 35.0,
+     "interval": [
+      -0.758143,
+      4.93331
+     ],
+     "clear": false,
+     "net": {
+      "estimate": -2.45189,
+      "std_error": 1.4147,
+      "t": -1.73316,
+      "n": 821,
+      "freedom": 35.0,
+      "interval": [
+       -5.32387,
+       0.420096
+      ],
+      "clear": false
+     },
+     "details": {}
+    },
+    "after_publication": {
+     "from": "2020-10-03",
+     "to": "2026-11-28",
+     "estimate": 1.75378,
+     "std_error": 1.53348,
+     "t": 1.14366,
+     "n": 750,
+     "freedom": 33.0,
+     "interval": [
+      -1.36611,
+      4.87367
+     ],
+     "clear": false,
+     "net": {
+      "estimate": -2.68831,
+      "std_error": 1.55447,
+      "t": -1.72941,
+      "n": 750,
+      "freedom": 33.0,
+      "interval": [
+       -5.8509,
+       0.474269
+      ],
+      "clear": false
+     },
+     "details": {}
+    }
+   },
+   "verdict": {
+    "after_sample": "inconclusive"
+   }
   },
   "fade": {
    "windows": {
@@ -124,10 +505,26 @@
      "details": {}
     }
    },
-   "verdict": {}
+   "verdict": {
+    "after_sample": "too few data"
+   }
   }
  },
  "sources": [
+  {
+   "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/",
+   "files": 22525,
+   "sha256": "bc3ddb5d9bf0cf260ec941dd8ef45b770ba8fcda1d386160204d281bd9e18f35",
+   "bytes": 23150247,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://data.binance.vision/data/futures/um/monthly/klines/",
+   "files": 24050,
+   "sha256": "1e6ef56502bd8e1a3387a20b8c7677f7b38ee1a4a33cba34e8d134d255733967",
+   "bytes": 7128760843,
+   "retrieved": "2026-12-24"
+  },
   {
    "url": "https://data.binance.vision/data/spot/monthly/klines/",
    "files": 2312,
