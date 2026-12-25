@@ -104,9 +104,9 @@ Since 2010 one half of the story is stronger and the other cannot be seen. Specu
 −0.072% to 0.048%, leaves out the paper's 0.07%. On the same 10,000 dollars speculators lost 0.8 dollars a month and hedgers gained 2.1 (t = −0.5 and 0.9, [table](results/who_gains.csv)). All of these may be zero. So we cannot say that hedgers *stopped* paying: in these 12 contracts it was
 never clear that they paid. Certain are only the follower's own costs, which go to brokers and dealers.
 
-**Why they accept it.** In the authors' story a hedger is a firm that must be rid of a risk. He looks at his business and not at the futures account; a small loss there is the price of an insurance. Two reasons why he may pay less now, *both hypotheses for our contracts*: more speculators
+**Why they accept it.** In the authors' story a hedger is a firm that must be rid of a risk. Such a firm looks at the business and not at the futures account; a small loss there is the price of an insurance. Two reasons why hedgers may pay less now, *both hypotheses for our contracts*: more speculators
 offer the insurance, so it is cheap; or the speculators pay as well. In commodities, Kang, Rouwenhorst and Tang ([2020](https://doi.org/10.1111/jofi.12845), abstract) find that hedgers largely win back what they pay for insurance, by taking the other side when speculators need to trade
-quickly. Another possible loser is whoever reacts late to news and sells a rise too early. Our data cannot see him.
+quickly. Another possible loser is whoever reacts late to news and sells a rise too early. Our data cannot show such a loser.
 
 **What changed.** Four things can shrink an effect; our numbers separate only some of them.
 - *Luck.* Pure chance around one constant gain is unlikely (p = 0.004). But rules become known because their past was good, so the old number is probably somewhat too high. The test does not know this, and we cannot say how much of the fall it explains. Huang and others
@@ -124,13 +124,17 @@ quickly. Another possible loser is whoever reacts late to news and sells a rise 
 
 ## What Lean proves
 
-[`TimeSeriesMomentum.lean`](TimeSeriesMomentum.lean) proves equations (6) and (7) of the paper for any number of markets and any relation between them. A trend follower who holds each market in proportion to its past year earns two things: how strongly markets continue their own past, and
-a part that needs no trend, twelve times the average squared expected return. Someone who always earns a reward for holding bonds looks like a trend follower. The relative trader earns the same first part, less what all markets have in common, plus a reward if average returns differ
-between markets. The third theorem is the authors' test of the random walk: if no market has an expected return, trend following gains on average exactly when markets continue their own past. It does not show that they do.
+[`TimeSeriesMomentum.lean`](TimeSeriesMomentum.lean) proves equations (6) and (7) of the paper for any markets, related in any way, whose average returns stay the same. Who holds each market
+in proportion to its past year earns two things: how strongly markets continue their own past, and a part that needs no trend, twelve times the average squared expected return. The relative
+trader earns the same first part, less the trend in the average of all markets, plus a reward if average returns differ between markets. If no market earns anything on average, the rule
+gains on average exactly when markets continue their own past. Lean cannot show that they do.
 
-**What went wrong.** [`TimeSeriesMomentumOutcome.lean`](TimeSeriesMomentumOutcome.lean) turns equation (7) into a condition: the rule pays exactly when markets continue their past by more than the costs, less the part that needs no trend. If markets pay the same average rewards in two
-periods, any loss is lost continuation. With 1.42% before and 0.44% after, at least 69% of it would then be gone. The rest still covered the costs of the design on average, but by so little that it would take more than 96 years to tell the profit from zero. The data do not show the
-hypotheses: that average rewards stayed the same, that our rule, which uses only the sign of the past return and divides by volatility, earns what the one of equation (7) earns, and that the measured averages are the true ones.
+**What went wrong.** [`TimeSeriesMomentumOutcome.lean`](TimeSeriesMomentumOutcome.lean) treats the traded rule, which uses only the sign of the past year. It earns the share of a past move
+that goes on times the size of the moves, plus a steady part: the drift in the direction that the rule takes more often. So in the same markets its gain before costs can fall for three
+reasons only: less of a move goes on, moves are smaller for their volatility, or the steady part shrinks. We did not measure which it was; the evidence of others above speaks for smaller moves
+and more turns. If the steady part stayed the same and is not negative, 1.42% before and 0.44% after mean that trends pay at most 31% of what they paid. The whole gain still covered the costs
+on average; trends alone do so only if the steady part is below 0.19%. If it is a third of the old gain, about its share in the paper, they pay nothing now. The profit after costs, if it is
+real, would take more than 96 years to show. We know neither whether the steady part stayed the same nor the true averages.
 
 ## Deviations and limits
 
