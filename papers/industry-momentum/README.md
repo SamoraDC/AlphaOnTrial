@@ -72,7 +72,7 @@ August 1995 (t = 2.3). Each average may be off by 0.3 to 0.4 points either way, 
 not say that the gain died. It says that the 0.30% of the sample could be luck.
 
 The later months alone are just above zero (interval 0.036% to 0.69%), but that hangs on how the error is computed: with another common formula the
-[old project](https://github.com/SamoraDC/RustAlgorithmTrading/blob/42706b2/legacy/data/research/results/papers.json) found t = 1.8 for the same gain. A gain this small drowns in the monthly swings: a true
+[old project](https://github.com/SamoraDC/AlphaOnTrial/blob/42706b2/legacy/data/research/results/papers.json) found t = 1.8 for the same gain. A gain this small drowns in the monthly swings: a true
 0.30% would have shown in these 31 years with a probability of only 44%, the loss of half of it with 15%. Publication left no visible mark (0.58%
 before it, 0.33% since, neither clear).
 
@@ -178,7 +178,7 @@ proves the same for a split by regression, which is what we measured. By size th
 - **The split was changed by the second reader** before the opening but after seeing the sample, from the public sort by size to six months of holding
   without a gap, as in the paper.
 - **Later data were known.** The old project tested the main effect with the same cost on 2026-12-23
-  ([protocol](https://github.com/SamoraDC/RustAlgorithmTrading/blob/42706b2/legacy/config/research/protocol.toml)). The rest was chosen after that. [Publication decay](../publication-decay/README.md) had
+  ([protocol](https://github.com/SamoraDC/AlphaOnTrial/blob/42706b2/legacy/config/research/protocol.toml)). The rest was chosen after that. [Publication decay](../publication-decay/README.md) had
   opened both public sorts, [Momentum](../momentum/README.md) similar portfolios. Novy-Marx and Velikov report the one-month rule until 2013: 0.93%
   before and −0.29% after costs.
 - **Neighbours.** [Short-term reversal](../short-term-reversal/README.md): after one month single stocks turned back, while industries went on.
