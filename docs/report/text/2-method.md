@@ -30,8 +30,9 @@ days of the project, were opened again after a correction or had been seen in pa
 One set of 96 days of order books was kept apart for a [final test](../../library/reserve/README.md). It was used once, for the only strategy that had earned something after costs. The
 second reader of this test found that a study with a calendar of its own had read prices of seven of these days. Without them the result is the same.
 
-The Git history documents the order of designs and openings. It was written again once, on 25 December 2026, so that each commit changes one file. Contents, order and dates are those of the original
-commits, and the commits named in the chapters are those of the new history. Anybody can set a date in Git, so the history is a record and not an independent proof.
+The Git history documents the order of designs and openings. It was written again once, on 25 December 2026, so that each commit of this project changes one file and names the owner of the repository as
+its author. Order, dates and contents are those of the original commits, except that an old access key was removed and that commits named in files were translated into the new ones. The chapters name
+commits of the new history. Anybody can set a date in Git, so the history is a record and not an independent proof.
 
 ## What counts as evidence
 
@@ -61,8 +62,8 @@ in short samples. A program turns the intervals into words, by the same rules fo
 
 ## Costs
 
-In doubt we take the higher cost. For most portfolios of stocks it comes from spreads that other researchers measured. For the calendar rules and moving-average timing, which trade a whole index, we charge a twentieth of a percent each way,
-more than a large index fund cost in 2015, and for forecasts of the stock market almost a fifth of a percent. For long-term reversal the cost is our assumption. Where the cost decides the verdict, the report says so. One cost is missing everywhere: public data do not show what it costs to
+In doubt we take the higher cost. For most portfolios of stocks it comes from spreads that other researchers measured. For the calendar rules and moving-average timing, which trade a whole index, we charge a twentieth of a percent each way.
+That is more than it cost to buy or sell the largest fund on the S&P 500 in 2015. For forecasts of the stock market we charge almost a fifth of a percent. For long-term reversal the cost is our assumption. Where the cost decides the verdict, the report says so. One cost is missing everywhere: public data do not show what it costs to
 borrow shares, so strategies that sell stocks short look better here than they are. This saves none of them, because none shows a gain even without that fee.
 
 For order books, each
