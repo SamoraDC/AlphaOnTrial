@@ -82,3 +82,20 @@ says = [
   "So such a rule always looks calmer and always has the lower Sharpe ratio.",
   "If the signal forecasts only volatility, the rule has the higher Sharpe ratio exactly when the variance outside exceeds that inside by a factor of one plus one over the time invested, and a little more.",
 ]
+
+[proof.outcome]
+module = "MovingAverageTimingOutcome"
+theorems = ["MovingAverageTimingOutcome.leaving_pays_iff", "MovingAverageTimingOutcome.unpaid_storms_are_worth_leaving", "MovingAverageTimingOutcome.later_storms_were_nearly_paid_enough"]
+says = [
+  "Leaving raises the Sharpe ratio exactly when the months outside raise the square of the average return by a smaller share than the average square of the returns.",
+  "Months outside that pay nothing or less on average are always worth leaving.",
+  "Since 2006 the months outside earned 0.99% a month above bills, which left the rule on the paying side; with 1.4% buy and hold would have had the higher ratio.",
+]
+
+[summary]
+note = "Leaving US stocks below their ten-month average cut the largest loss since 2006 from 50% to 22%, a difference made by the crash of 2008. More return per unit of risk is not shown, and the return was two points a year lower."
+who_pays = "No loser is seen, because no gain is shown. The follower goes without what the wild months earn; whoever keeps the shares receives it."
+kind = "trend"
+horizon = "a month"
+why = "Stocks are still twice as wild while the rule is out, but since 2006 these months earned 0.99% a month above bills, so leaving them gained little. With 48 such months this may be chance."
+fades = "the calm stayed, the gain is not shown"
