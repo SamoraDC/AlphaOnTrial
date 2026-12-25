@@ -9,14 +9,9 @@ from typing import Any, Dict, List, Optional
 
 import pandas as pd
 
-from paperlab.report import surnames
+from paperlab.report import surnames, unit
 
 ROOT = Path(__file__).resolve().parents[2]
-UNITS = {  # units that do not explain themselves in a table of many studies
-    ("har-volatility", "explained_tomorrow"): "% of the variation explained", ("intraday-crash-reversal", "rebound"): "% per trade",
-    ("intraday-crash-reversal", "late_buyer"): "% per trade", ("mechanical-arbitrage", "gap_profit"): "basis points per gap",
-    ("spread-impact-volatility", "level"): "% of the break-even spread", ("imbalance-maker-taker", "taker_loss"): "basis points lost per round trip",
-}
 AREAS = [  # chapters stand in this order; the topics are those of study.toml
     ("Stocks", ["Stock selection", "The effect of publication", "Portfolio choice"]),
     ("Market timing, calendar and volatility", ["Market timing and calendar", "Volatility and risk"]),
@@ -95,9 +90,8 @@ class Study:
         return len(openings) == 1 and not openings[0].get("inherited")
 
     def unit(self, effect: str) -> str:
-        """The unit of an effect without its explanation; a ratio per year gets its name."""
-        unit = self.effects[effect]["unit"].split(",")[0]
-        return UNITS.get((self.slug, effect)) or {"per year": "Sharpe ratio a year", "a year": "Sharpe ratio a year"}.get(unit, unit)
+        """The unit as the front page writes it."""
+        return unit(self.slug, self.effects[effect])
 
     def table(self, name: str) -> pd.DataFrame:
         return pd.read_csv(self.folder / "results" / f"{name}.csv")
