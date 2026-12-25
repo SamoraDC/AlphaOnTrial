@@ -24,7 +24,7 @@ Lean checks that the statements follow, a reader has to judge whether they say s
   (`fast_enough_iff`). If it is worth no more than the cost, no speed helps (`speed_does_not_help`).
 
 <!-- proofs: written by `python -m paperlab report`, do not edit -->
-**250 theorems** about 38 papers.
+**253 theorems** about 39 papers.
 
 ## Betting against beta
 
@@ -445,6 +445,16 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 - Somebody who stays in the market all year gains from some extra money on the chosen days exactly when they pass a lower bar, with their share of the risk in place of its root. (`tilt_helps_iff`)
 - If shares close at least as near to the asking price on the second day as on the first, whoever buys at the asking price and sells at the bid earns less than closing prices show by at least the whole spread. (`closing_prices_hide_the_spread`)
 - With the measured averages and swings taken as true, the days before holidays passed the bar for replacing the market until 1982 and miss it since, even with free trades; the smaller gain alone was enough for that. (`after_the_sample`)
+
+## Fading impact of trades
+
+**The argument of the paper**, [`PropagatorResponse.lean`](../papers/propagator-response/PropagatorResponse.lean), in the words of [the report](../papers/propagator-response/README.md#what-lean-proves):
+
+- However persistent the orders are: if the old trades give back exactly what the expected next order brings, nobody who knows the past can forecast the next price change, the response to a trade is the same after one trade and after any number of them, and the variances of the price changes add up as in a random walk. (`balanced_impact_hides_persistence`)
+- When the impact of a trade and the correlation of the signs fade as power laws, the variance of the price grows in proportion to time exactly when 2β + γ = 1; below 1 it grows faster (prices trend), above 1 more slowly (prices turn back). (`diffusive_iff`)
+- Some rule that knows the past earns money after costs exactly when the best forecast of the price move is sometimes larger than the cost of a round trip; how well the side of the next order is forecast does not enter. (`following_pays_iff`)
+
+**What decided the outcome**: the later data are still sealed.
 
 ## Decay of published stock signals
 
