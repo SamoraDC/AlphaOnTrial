@@ -5,12 +5,11 @@ Frazzini and Pedersen (2014), [Betting against beta](https://doi.org/10.1016/j.j
 Tables B1 to B9 are in the [authors' version of May 2013](https://pages.stern.nyu.edu/~lpederse/papers/BettingAgainstBeta.pdf). We found no code of
 theirs, but we use [the factor that they publish](https://www.aqr.com/Insights/Datasets/Betting-Against-Beta-Equity-Factors-Monthly).
 
-> **Resumo.** Ações calmas, que balançam menos que o mercado, rendem quase o mesmo que as agitadas. O artigo compra as calmas com dinheiro
-> emprestado, vende as agitadas e ganha 0,70% ao mês; o arquivo atualizado dos autores dá 0,68%. Depois da amostra (2012–2026) o ganho foi de
-> 0,50% ao mês antes de custos: não morreu, mas não dá para saber se encolheu. Lucro para quem opera não está demonstrado: com o custo médio
-> de 1968 a 2017 a versão do artigo fica em −0,14%, e a versão com peso pelo tamanho das empresas fica em 0,36%, valor que ainda pode ser
-> sorte. Quem paga é quem quer ganhar mais que o mercado, não pode ou não quer tomar emprestado e por isso aceita ações agitadas que rendem
-> pouco para o risco que têm.
+> **Summary.** Calm stocks, which swing less than the market, earn almost the same as wild ones. The paper buys calm stocks with borrowed money,
+> sells wild ones short and gains 0.70% a month; the authors' updated file gives 0.68%. After the sample (2012–2026) the gain was 0.50% a month
+> before costs: it is not dead, but we cannot tell whether it has shrunk. A profit for a trader is not shown: at the average cost of 1968 to 2017
+> the paper's version ends at −0.14%, and the version weighted by company size at 0.36%, which may still be luck. The payers are people who want to
+> earn more than the market, cannot or will not borrow, and so accept wild stocks that pay little for their risk.
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
