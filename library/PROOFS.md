@@ -24,7 +24,7 @@ Lean checks that the statements follow, a reader has to judge whether they say s
   (`fast_enough_iff`). If it is worth no more than the cost, no speed helps (`speed_does_not_help`).
 
 <!-- proofs: written by `python -m paperlab report`, do not edit -->
-**156 theorems** about 31 papers.
+**169 theorems** about 31 papers.
 
 ## Betting against beta
 
@@ -129,7 +129,13 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 - However many formulas are added, the mix never passes the ratio of one divided by the root of the correlation. (`correlation_sets_the_ceiling`)
 - Because purchases of one formula are set off against sales of another, the mix pays after costs whenever its formulas pay on average, also when it is scaled up to use the whole capital. (`the_mix_pays_first`)
 
-**What decided the outcome**: the later data are still sealed.
+**What decided the outcome**, [`FormulaicAlphasOutcome.lean`](../papers/formulaic-alphas/FormulaicAlphasOutcome.lean), in the words of [the report](../papers/formulaic-alphas/README.md#what-lean-proves):
+
+- However many formulas are mixed, with any fixed weights that add up to one and any correlation, the mix is expected to earn something exactly when its weights know more than the average formula loses. (`a_mix_gains_iff`)
+- Weights that are chosen anew again and again change nothing in this: the mix earns what the average formula earns plus what the weights know. (`gain_of_changing_weights`)
+- Mixing formulas that are alike keeps the sign of their ratio of gain to risk: it multiplies a gain and turns nothing into nothing. (`mixing_keeps_the_sign`)
+- If the formulas earn nothing on average before costs, setting off purchases against sales cannot save their mix in equal parts: it loses as soon as it trades. (`netting_cannot_save_it`)
+- With the measured averages, even formulas better than measured by twice the standard error, if they were alike, would have together too little gain per unit of risk to pay the costs of our mix. (`not_even_with_luck`)
 
 ## Volatility from three averages (HAR)
 
@@ -352,7 +358,12 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 - If the informed take more in the end than the half-spread, the passive side has a profit before one moment and a loss after it, and quotes that learn twice as fast halve that time. (`zero_profit_horizon`)
 - After costs a waiting order earns exactly when the half-spread exceeds all costs and either the news is worth no more than the difference or the order is closed in time; otherwise no speed helps. (`waiting_order_earns_iff`)
 
-**What decided the outcome**: the later data are still sealed.
+**What decided the outcome**, [`RealizedSpreadTermOutcome.lean`](../papers/realized-spread-term/RealizedSpreadTermOutcome.lean), in the words of [the report](../papers/realized-spread-term/README.md#what-lean-proves):
+
+- Resting orders earn money on average exactly when what they earn at the fill plus the rebate exceeds the move of the price against them, however the two are distributed. (`resting_pays_iff`)
+- With the averages that we measured the price moved half as much again as the passive side had earned, so only a rebate above 0.63 basis points would turn the loss, more than the exchange pays anyone in its most traded contracts. (`the_average_dollar_loses`)
+- Somebody who must trade and knows nothing about the next move pays less by waiting first exactly when the loss per fill and the maker's fee are less than the half-spread and the taker's fee; the chance of a fill decides only how much he saves. (`waiting_is_cheaper_iff`)
+- With what our simulated orders lost and how often they were filled, a regular client who waits first and otherwise buys at the market pays 70% to 80% of what a market order costs, so for him the losing side of the trade was the cheap one. (`waiting_was_cheaper`)
 
 ## Short-term reversal
 
@@ -374,7 +385,12 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 - Relative momentum earns the same covariance, less all covariances between and within markets divided by the square of their number, plus twelve times the variance of expected returns across markets. (`relative_momentum_earns`)
 - If no market has an expected return, trend following earns something on average exactly when markets continue their own past year. (`gain_needs_continuation`)
 
-**What decided the outcome**: the later data are still sealed.
+**What decided the outcome**, [`TimeSeriesMomentumOutcome.lean`](../papers/time-series-momentum/TimeSeriesMomentumOutcome.lean), in the words of [the report](../papers/time-series-momentum/README.md#what-lean-proves):
+
+- Trend following pays after costs exactly when markets continue their own past by more than the costs, less the part that needs no trend. (`pays_after_costs_iff`)
+- If markets pay the same average rewards in two periods, whatever trend following loses from one to the other is lost continuation. (`a_loss_is_lost_continuation`)
+- If so, the measured gains mean that at least 69% of the continuation was gone after 2009, and that the rest still covered the costs of the design on average. (`two_thirds_of_the_continuation_are_gone`)
+- If the gain after costs is what the later years show, it takes more than 96 years to tell it from zero. (`a_century_to_tell`)
 
 ## 151 Trading Strategies
 
