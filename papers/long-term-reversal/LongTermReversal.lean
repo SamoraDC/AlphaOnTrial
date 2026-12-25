@@ -12,7 +12,7 @@ The paper compares two hypotheses (p. 795-796). In an efficient market nothing k
 beyond the market. If people overreact, prices move too far on news and come back later, so that (1) extreme movements
 are followed by movements in the opposite direction, and (2) the more extreme the first, the greater the second.
 
-* `contrarian_profit`: whatever the rule of choice, its expected profit is the risk premium of the stocks chosen plus
+* `contrarian_profit`: whatever rule chooses the stocks, its expected profit is their risk premium plus
   a fixed share of what they had lost against each other.
 * `profit_needs_overreaction`: the inference of the paper, with the assumption it rests on.
 * `more_extreme_more_reversal`: hypothesis (2).
