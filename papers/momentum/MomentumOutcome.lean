@@ -53,8 +53,8 @@ def newMarket (ω : Ω) : ℝ := premium + M.newFactor ω
 /-- What a stock earns on average beyond the premium for its beta. -/
 def alpha (i : Stock) : ℝ := M.mean i - M.beta i * premium
 
-/-- The beta of the strategy in the holding period. It depends on past returns and on the betas of the stocks only, so somebody who knows the
-betas knows it before he trades. -/
+/-- The beta of the strategy in the holding period. It depends on past returns and on the betas of the stocks only, so somebody who knows
+the betas knows it before they trade. -/
 noncomputable def exposure (ω : Ω) : ℝ := cross M.beta fun i => M.oldReturn i ω
 
 /-- The part of the profit that has nothing to do with the market: past returns against what the stocks earn beyond their betas. -/
@@ -62,11 +62,11 @@ noncomputable def picking (ω : Ω) : ℝ := cross (fun i => M.oldReturn i ω) f
 
 /-- **When momentum crashes.** On every path, whatever the probabilities are:
 
-1. the beta of the strategy is the spread of the betas times the past return of the market, plus what alphas and past company news add if they go
-   with the betas;
+1. the beta of the strategy is the spread of the betas times the past return of the market, plus what alphas and past company news add if
+   they are related to the betas;
 2. the profit is that beta times the new return of the market, plus the picking of stocks;
-3. if alphas and past news do not go with the betas, the market part is a loss exactly when the market turns, and its size is the spread of the
-   betas times the past move times the new one.
+3. if alphas and past news are not related to the betas, the market part is a loss exactly when the market turns, and its size is the spread
+   of the betas times the past move times the new one.
 
 So a rebound after a deep fall hits hardest. The rule is symmetric: a fall after a long rise hurts as much. Betas are fixed here; in a real
 crash those of the losers rise, which the theorem does not cover. `premium` may be any number. -/
@@ -94,8 +94,9 @@ theorem market_part_loses_when_the_market_turns (ω : Ω) :
 
 /-- **What the hedge costs and what it leaves.** Somebody knows the betas and sells `exposure` units of the market, on average over all paths:
 
-1. he gives up the spread of the betas times (the squared premium plus the momentum of the factor), and what alphas add if they go with the betas;
-2. he keeps what stocks earn beyond their betas and the slow reaction to company news;
+1. they give up the spread of the betas times (the squared premium plus the momentum of the factor), and what alphas add if they are related
+   to the betas;
+2. they keep what stocks earn beyond their betas and the slow reaction to company news;
 3. if beta explains all differences in expected returns, the hedged strategy earns something exactly when prices absorb company news slowly.
 
 So the hedge removes the crash of the first theorem, and what is left is a cleaner test of the story of slow news than the raw profit. As in
@@ -208,14 +209,14 @@ noncomputable def allMonths : ℝ := 0.700271
 noncomputable def allT : ℝ := 1.88454
 -- measured: without_crashes[Months = All months after the sample][Number]
 noncomputable def allNumber : ℝ := 442
-/-- Average loss in the four months that were left out. It is not measured apart: it is what the two averages leave for them. -/
+/-- Average loss in the four months that were left out. It is not measured separately: it follows from the two averages. -/
 noncomputable def crash : ℝ := (calmNumber * calmMonths - allNumber * allMonths) / 4
 
 /-- **The months after the sample.** The four months lost between 36% and 37% on average. If the other months keep their average, twelve crashes
 of this size in 442 months still leave something before costs, and thirteen do not; four were seen.
 
 The rest says how four months push the t-value from 3.1 down to 1.9. `all` and `calm` are the noise per month behind the two t-values, 7.8% and
-7.1%. It is not the plain standard deviation of a month: the standard errors of this library also count how months hang together. With the
+7.1%. It is not the plain standard deviation of a month: the standard errors of this library also allow for months that are related. With the
 average of the calm months and the noise of all months the t-value would be above 2.8; with the average of all months and the noise of the calm
 ones it would stay below 2.1. So the four months hurt mostly through the average and only a little through the noise. -/
 theorem months_after_the_sample :
