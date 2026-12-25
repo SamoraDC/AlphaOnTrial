@@ -50,10 +50,10 @@ def surprise (i : Stock) (ω : Ω) : ℝ := ∑ k, M.slope i k * M.shock k ω + 
 def excess (i : Stock) (ω : Ω) : ℝ := M.premium i + M.surprise i ω
 
 /-- **Rational prices.** `m` says what a dollar is worth to investors in each state of the world, typically
-more in bad times. The same `m` prices every stock: buying one with borrowed money costs nothing and is
-worth nothing, and so is selling it short. Real markets break this where a short sale is dear or
-forbidden. Of `m` itself we only ask that a dollar is worth something on average. That is less than
-the word says: investors may judge badly, as long as one `m` fits all stocks. -/
+more in bad times. The same `m` prices every stock: buying one with borrowed money costs nothing and is worth
+nothing, and so is selling it short. Real markets break this where a short sale is expensive or forbidden. Of
+`m` itself we only ask that a dollar is worth something on average. That is less than "rational" says: investors
+may judge badly, as long as one `m` fits all stocks. -/
 structure Rational (m : Ω → ℝ) : Prop where
   mem : MemLp m 2 P
   positive : 0 < P[m]
