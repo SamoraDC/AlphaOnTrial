@@ -1,0 +1,7 @@
+The taker looks and trades,Paper,Our week,After the paper's fees,Lowest 79 hours,Highest 79 hours,Bybit,Trades a day (paper),Trades a day (ours)
+"ten times a second, at once",1.0379,1.09559,-1.90441,1.06045,1.11697,1.39156,5749.97,16959.9
+… 0.1 s later,,0.812922,-2.18708,0.767613,0.872868,1.10023,,16959.9
+… 0.5 s later,,0.470548,-2.52945,0.386685,0.602013,0.754617,,16959.9
+"every 2 s, at once",,1.08262,-1.91738,1.02918,1.11843,1.52679,,6549.38
+"every 10 s, at once",,1.02175,-1.97825,0.957145,1.08568,1.52796,,2000.62
+"at every quote, at once",,0.331758,-2.66824,0.319413,0.358759,,,61772.6
