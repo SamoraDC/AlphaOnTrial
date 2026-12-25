@@ -11,7 +11,7 @@ is not to knock papers down. It is to learn what works, where, for how long, and
 ## Scoreboard
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
-**23 studies.** Reproduction: reproduced 11, partly 5, not testable 7. After the sample: holds 4, present 3, still positive 3, decayed 1, inconclusive 4, mostly gone 1, absent 3, reversed 1, nothing to follow 2, too few data 1. Tradable after costs: not shown 13, no 7, not a strategy 3.
+**24 studies.** Reproduction: reproduced 11, partly 6, not testable 7. After the sample: holds 4, present 3, still positive 3, decayed 1, inconclusive 5, mostly gone 1, absent 3, reversed 1, nothing to follow 2, too few data 1. Tradable after costs: not shown 14, no 7, not a strategy 3.
 
 ### Bonds, currencies and commodities
 
@@ -98,6 +98,7 @@ Who pays:
 | Study | Paper | Unit | Published | Ours, in sample | After the sample (t) | Left | After costs (t) | Verdict |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | [Betting against beta](papers/betting-against-beta/README.md) | Frazzini and Pedersen (2014), JFE | % per month | 0.70 | 0.68 | 0.50 (2.9)\* | 74% | 0.48 → 0.36 (1.3) | still positive |
+| [Long-term reversal](papers/long-term-reversal/README.md) | Bondt and Thaler (1985), JF | % per month | 0.68 | 1.36 | 0.36 (1.1) | 27% | 0.076 → −0.23 (−0.7) | inconclusive |
 | [Momentum](papers/momentum/README.md) | Jegadeesh and Titman (1993), JF | % per month | 1.31 | 1.33 | 0.70 (1.9) | 53% | 0.84 → 0.19 (0.6) | inconclusive |
 | [Short-term reversal](papers/short-term-reversal/README.md) | Jegadeesh (1990), JF | % per month | 1.99 | 2.38 | 0.70 (2.6)\* | 30% | −0.36 → −2.01 (−6.6)\* | decayed |
 | [Triple momentum](papers/triple-momentum/README.md) | Chen et al. (2014), JBF | % per month | 0.59 | 0.58 | 0.52 (3.4)\* | 90% | 0.17 → −0.35 (−1.8) | still positive |
@@ -106,6 +107,7 @@ Who pays:
 Who pays:
 
 - **Betting against beta**: Investors who want more than the market but may not or will not borrow, so they hold high-beta stocks that pay too little for their risk.
+- **Long-term reversal**: Most likely people who sell losers just before the new year, many of them to save tax, and miss the January that follows.
 - **Momentum**: Holders of past losers and people who sell winners early, most likely because they do not want to admit a loss; followers of the rule pay in crashes such as 2009.
 - **Short-term reversal**: Hurried sellers of falling stocks, whose loss no longer shows, and those who own or buy stocks that just rose, whose loss still does.
 - **Triple momentum**: Perhaps private investors in smaller companies who sell on good news and buy on bad; a hypothesis from another study of brokerage accounts, our data do not show it.
