@@ -14,7 +14,7 @@ its user gives up by acting on it.
 1. `the_hurdle_decides`: for any price, any rule and any alternative, acting pays exactly when the foreseen fall is larger than the hurdle: the cost
    of the order plus what the alternative brings above the mid-price at the end.
 2. `the_client_gains_first`: if a round trip costs something and the fills given up are worth at least a market order at the end, a rule that helps
-   one of the others helps the client whose alternative is a market order later too.
+   one of the others also helps the client whose alternative is a later market order.
 3. `waiting_gives_up`: for a client who waits with a limit order, every fill that the rule gives up costs the difference of the two fees as well.
 4. `what_we_measured`: our numbers in these conditions.
 5. `one_last_test`, `the_new_average_is_honest`: why a last test on new days is not fooled by the search before it, however long that was, and what is
@@ -32,7 +32,7 @@ namespace ExecutionTimingOutcome
 
 variable {Ω : Type*} {m : MeasurableSpace Ω} {P : Measure Ω} {F : Filtration ℕ m} {N : ℕ} {S sell : ℕ → Ω → ℝ}
 
-/-- What a market order brings that comes at the step of the rule `τ`: the mid-price, less what the book takes there, less the fee. -/
+/-- What a market order at the step of the rule `τ` brings: the mid-price, less what the book takes there, less the fee. -/
 def act (S sell : ℕ → Ω → ℝ) (taker : ℝ) (τ : Rule F N) (ω : Ω) : ℝ := at_ S τ ω - at_ sell τ ω - taker
 
 /-- What the market order at the last step brings: the alternative of the client who has to trade and uses market orders only. -/
@@ -110,7 +110,7 @@ noncomputable def waiting (S sell : ℕ → Ω → ℝ) (N : ℕ) (taker maker :
 noncomputable def waitingWithRule (S sell : ℕ → Ω → ℝ) (taker maker : ℝ) (limit : Ω → ℝ) (fill : Ω → ℕ) (σ : Rule F N) (ω : Ω) : ℝ :=
   if fill ω ≤ σ.step ω then limit ω - maker else act S sell taker σ ω
 
-/-- What a fill brings more than the market order at the end. -/
+/-- How much more a fill brings than the market order at the end. -/
 def worth (S sell : ℕ → Ω → ℝ) (N : ℕ) (taker maker : ℝ) (limit : Ω → ℝ) (ω : Ω) : ℝ := limit ω - maker - later S sell N taker ω
 
 theorem lost_measurable (σ : Rule F N) {fill : Ω → ℕ} (seen : ∀ k, MeasurableSet[F k] {ω | fill ω ≤ k}) : MeasurableSet (lost σ fill) := by
@@ -125,7 +125,7 @@ theorem lost_measurable (σ : Rule F N) {fill : Ω → ℕ} (seen : ∀ k, Measu
   rw [shape]
   exact (Finset.measurableSet_biUnion _ fun j _ => (F.le j _ (σ.known j)).inter (F.le j _ (seen j)).compl).inter (F.le N _ (seen N))
 
-/-- In every single case: the rule adds to waiting what it brings to a client without a limit order, less the worth of a fill that it gives up. -/
+/-- In every single case: the rule adds to waiting what it brings to a client without a limit order, less the value of a fill that it gives up. -/
 theorem adds (σ : Rule F N) {fill : Ω → ℕ} (seen : ∀ k, MeasurableSet[F k] {ω | fill ω ≤ k}) (taker maker : ℝ) (limit : Ω → ℝ) (ω : Ω) :
     waitingWithRule S sell taker maker limit fill σ ω - waiting S sell N taker maker limit fill ω
       = act S sell taker (unlessFilled σ fill seen) ω - later S sell N taker ω
@@ -174,7 +174,7 @@ theorem the_client_gains_first [IsProbabilityMeasure P] {buy limit : Ω → ℝ}
 
 /-- **Every fill given up costs the difference of the fees as well.** What the rule adds to waiting is what it would add without any fee, less the
 taker's fee above the maker's times the share of orders whose fill is given up; that share is what the rule takes from the chance of a fill. So if the
-rule adds nothing before fees, it helps under no fee table in which a market order costs at least as much as a filled limit order. -/
+rule adds nothing before fees, it does not help under any fee table in which a market order costs at least as much as a filled limit order. -/
 theorem waiting_gives_up [IsProbabilityMeasure P] {limit : Ω → ℝ} {fill : Ω → ℕ} (fine : ∀ k, Integrable (S k) P)
     (sells : ∀ k, Integrable (sell k) P) (offered : Integrable limit P) (seen : ∀ k, MeasurableSet[F k] {ω | fill ω ≤ k}) (σ : Rule F N)
     (taker maker : ℝ) :
@@ -238,14 +238,14 @@ noncomputable def filledWaiting : ℝ := 67.2712
 -- measured: waiting[Place in the queue = back][Filled, with the rule %]
 noncomputable def filledWithRule : ℝ := 40.662
 
-/-- By how much a filled limit order would have to be dearer than a market order, in fees, before the rule helps a client who waits. -/
+/-- How much more in fees a filled limit order would have to cost than a market order before the rule helps a client who waits. -/
 noncomputable def breakEven : ℝ := -addedFree / ((filledWaiting - filledWithRule) / 100)
 
 /-- **The three users in our numbers.** (a) The client with market orders meets a deeper book that takes back between 65% and 66% of the saving, and
 keeps the rest. (b) Take any market in which the rule adds to waiting before fees, and takes from the chance of a fill, what we measured at the end of
-the queue. Then it helps the waiting client exactly if a filled limit order pays a fee at least 1.66 basis points *above* that of a
-market order, so under no fee table where market orders are the dearer ones. (c) For a trader who need not trade the book alone takes more than
-seven times the gain, before any fee. -/
+the queue. Then it helps the waiting client exactly if a filled limit order pays a fee at least 1.66 basis points *above* that of a market order, so
+it helps under no fee table where market orders are the more expensive ones. (c) For a trader who need not trade, the book alone takes more than seven
+times the gain, before any fee. -/
 theorem what_we_measured :
     (0 < saved ∧ 0.65 * atBestPrice < atBestPrice - saved ∧ atBestPrice - saved < 0.66 * atBestPrice) ∧ 7 * idleGain < idleBook ∧
     (1.66 < breakEven ∧ breakEven < 1.67) ∧
