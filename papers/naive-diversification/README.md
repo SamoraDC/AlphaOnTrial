@@ -136,9 +136,10 @@ In the main difference nothing is clear enough to separate them.
 ## What Lean proves
 
 [`NaiveDiversification.lean`](NaiveDiversification.lean) proves the core of section 4. A rule's expected loss is its average squared distance, in
-risk, from the best portfolio. Proposition 1: optimising loses less than 1/N if and only if `k S*² > S_ew² + h`, with `S*` and `S_ew` the Sharpe
-ratios of the best portfolio and of 1/N; `k` and `h` measure estimation error. With 0.15 and 0.12, the US values of Figure 1, that takes more than
-3000 months for 25 assets, 6000 for 50. Estimated covariances are assumed to behave as for normal returns. Not proved: that markets are like this.
+risk, from the best portfolio, times half of the investor's risk aversion. Proposition 1: optimising loses less than 1/N if and only if
+`k S*² > S_ew² + h`, with `S*` and `S_ew` the Sharpe ratios of the best portfolio and of 1/N; `k` and `h` measure estimation error. With 0.15 and
+0.12, the US values of Figure 1, that takes more than 3000 months for 25 assets, 6000 for 50. Months are assumed to be uncorrelated and alike, and
+estimated covariances to behave as for normal returns, without shrinking the weights towards zero. Not proved: that markets are like this.
 
 **What went wrong.** [`NaiveDiversificationOutcome.lean`](NaiveDiversificationOutcome.lean): suppose that long and short weights can almost cancel.
 More exactly, the chance that their net sum falls into any range just above zero is at least proportional to the length of that range, while the raw
