@@ -24,7 +24,7 @@ Lean checks that the statements follow, a reader has to judge whether they say s
   (`fast_enough_iff`). If it is worth no more than the cost, no speed helps (`speed_does_not_help`).
 
 <!-- proofs: written by `python -m paperlab report`, do not edit -->
-**253 theorems** about 39 papers.
+**257 theorems** about 39 papers.
 
 ## Betting against beta
 
@@ -124,7 +124,12 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 - If the imbalance alone tells its own future and the price plus a multiple of the imbalance is a fair game, the authors' rule saves at least as much on average as any other rule with the same delay, even one that remembers the whole past, and a longer delay never saves more. (`the_rule_is_best`)
 - A client who has to sell gains exactly when the foreseen fall exceeds what the book takes in addition at that moment, compared with the end, whatever the fee; a trader who need not trade needs a fall above both costs of the book and both fees; the owner of the order that is hit loses when the fall exceeds what the book paid them. (`who_can_use_the_forecast`)
 
-**What decided the outcome**: the later data are still sealed.
+**What decided the outcome**, [`ExecutionTimingOutcome.lean`](../papers/execution-timing/ExecutionTimingOutcome.lean), in the words of [the report](../papers/execution-timing/README.md#what-lean-proves):
+
+- For any price, any rule and any alternative, acting on a forecast pays on average exactly when the foreseen fall exceeds what its user gives up: for a client who would send a market order later only the additional cost of the book, for a trader who need not trade both costs of the book and both fees. (`the_hurdle_decides`)
+- If a round trip costs something and the fills given up were on average worth at least a market order at the end, a rule that helps a client who waits with a limit order, or a trader who need not trade, helps the client with market orders as well (for the first of them: the rule used only while the limit order is open); the reverse is false. (`the_client_gains_first`)
+- What the rule adds to waiting is what it adds without fees, less the taker's fee above the maker's times the share of fills given up; so if it adds nothing before fees, it helps under no fee table in which market orders are at least as dear as filled limit orders. (`waiting_gives_up`)
+- In our numbers the deeper book takes back two thirds of what the client with market orders saves; the waiting client would gain only if a filled limit order paid at least 1.66 basis points more in fees than a market order; and the book alone takes more than seven times what a trader gains who need not trade. (`what_we_measured`)
 
 ## What a backtest without delay invents
 
