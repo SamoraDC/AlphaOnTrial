@@ -8,9 +8,10 @@ public import Mathlib.Probability.Moments.Variance
 # Lakonishok and Smidt (1988) after the sample: when four days are enough
 
 A rule that holds the market only on a few days gives up a part of the premium and avoids a part of the swings. Which part is larger decides
-everything. The first two theorems say this for any returns and any choice of days: when the rule beats holding always, and when the other days are
-worth holding at all. The next two say what can be concluded when a pattern moves inside the month: how much of the pressure on the price left a
-fixed window, and when "the four days minus four average days" measures this pressure. The last puts the measured months on the two sides.
+everything. The first two theorems say this for any distribution of returns and any choice of days, if the market and the rule earn more than bills on
+average: when the rule beats holding always, and when the other days are worth holding at all. The next two say what can be concluded when a pattern
+moves inside the month: how much of the pressure on the price left a fixed window, and when "the four days minus four average days" measures this
+pressure. The last puts the measured months on the two sides.
 -/
 
 @[expose] public section
@@ -30,9 +31,9 @@ noncomputable def sharpe (μ : Measure Ω) (X : Ω → ℝ) : ℝ := (∫ ω, X 
 the market held always; `cost` is what the rule pays for its trades. -/
 def KeepsMoreThanItSwings (swing swingAll mean cost meanAll : ℝ) : Prop := swing / swingAll < (mean - cost) / meanAll
 
-/-- **When a calendar rule beats holding always.** `all` is the return of the market over a month and `chosen` its return on the days of the
-rule, in any relation to each other and with any distribution. After costs the rule has the higher Sharpe ratio exactly when it keeps a
-larger share of the premium than of the swings. -/
+/-- **When a calendar rule beats holding always.** `all` is the return of the market over a month and `chosen` its return on the days of the rule, in
+any relation to each other and with any distribution; the market earns more than bills on average (`premium`). After costs the rule has the higher
+Sharpe ratio exactly when it keeps a larger share of the premium than of the swings. -/
 theorem rule_wins_iff [IsProbabilityMeasure μ] {chosen all : Ω → ℝ} (cost : ℝ) (hc : MemLp chosen 2 μ) (premium : 0 < ∫ ω, all ω ∂μ)
     (swings : 0 < Var[chosen; μ]) (swings_all : 0 < Var[all; μ]) :
     sharpe μ all < sharpe μ (fun ω => chosen ω - cost) ↔
