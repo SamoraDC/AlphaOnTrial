@@ -1,7 +1,7 @@
 # Written by `python -m paperlab proofs --write` from the [proof] tables of the studies.
 name = "papers"
 version = "0.1.0"
-defaultTargets = ["Common", "BettingAgainstBeta", "BettingAgainstBetaOutcome", "BitcoinMomentum", "BitcoinMomentumOutcome", "CryptoPairs", "CurrencyCarry", "CurrencyCarryOutcome", "EquityPremium", "EquityPremiumOutcome", "ExploratoryLatency", "FormulaicAlphas", "Har", "HarOutcome", "ImbalanceMarketMaking", "IntegratedCrossOfi", "IntradayCrash", "IntradayCrashOutcome", "MarketMaking", "MarketMakingOutcome", "MechanicalArbitrage", "Momentum", "MomentumOutcome", "NaiveDiversification", "NaiveDiversificationOutcome", "OrderFlowImbalance", "OrderFlowImbalanceOutcome", "PredictableHorizon", "PublicationDecay", "PublicationDecayOutcome", "RealizedSpreadTerm", "ResidualArbitrage", "ShortTermReversal", "ShortTermReversalOutcome", "TradingStrategies", "TripleMomentum", "ValueAndSize", "ValueAndSizeOutcome"]
+defaultTargets = ["Common", "BettingAgainstBeta", "BettingAgainstBetaOutcome", "BitcoinMomentum", "BitcoinMomentumOutcome", "CryptoPairs", "CryptoPairsOutcome", "CurrencyCarry", "CurrencyCarryOutcome", "EquityPremium", "EquityPremiumOutcome", "ExploratoryLatency", "FormulaicAlphas", "Har", "HarOutcome", "ImbalanceMarketMaking", "IntegratedCrossOfi", "IntradayCrash", "IntradayCrashOutcome", "LongTermReversal", "MarketMaking", "MarketMakingOutcome", "MechanicalArbitrage", "Momentum", "MomentumOutcome", "NaiveDiversification", "NaiveDiversificationOutcome", "OrderFlowImbalance", "OrderFlowImbalanceOutcome", "PredictableHorizon", "PublicationDecay", "PublicationDecayOutcome", "RealizedSpreadTerm", "ResidualArbitrage", "ShortTermReversal", "ShortTermReversalOutcome", "TradingStrategies", "TradingStrategiesOutcome", "TripleMomentum", "ValueAndSize", "ValueAndSizeOutcome"]
 
 [[require]]
 name = "mathlib"
@@ -30,6 +30,10 @@ srcDir = "papers/bitcoin-momentum"
 
 [[lean_lib]]
 name = "CryptoPairs"
+srcDir = "papers/crypto-pairs-frequency"
+
+[[lean_lib]]
+name = "CryptoPairsOutcome"
 srcDir = "papers/crypto-pairs-frequency"
 
 [[lean_lib]]
@@ -79,6 +83,10 @@ srcDir = "papers/intraday-crash-reversal"
 [[lean_lib]]
 name = "IntradayCrashOutcome"
 srcDir = "papers/intraday-crash-reversal"
+
+[[lean_lib]]
+name = "LongTermReversal"
+srcDir = "papers/long-term-reversal"
 
 [[lean_lib]]
 name = "MarketMaking"
@@ -146,6 +154,10 @@ srcDir = "papers/short-term-reversal"
 
 [[lean_lib]]
 name = "TradingStrategies"
+srcDir = "papers/trading-strategies-151"
+
+[[lean_lib]]
+name = "TradingStrategiesOutcome"
 srcDir = "papers/trading-strategies-151"
 
 [[lean_lib]]
