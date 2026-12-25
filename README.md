@@ -11,7 +11,7 @@ is not to knock papers down. It is to learn what works, where, for how long, and
 ## Scoreboard
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
-**31 studies.** Reproduction: reproduced 13, partly 6, not reproduced 1, not testable 11. After the sample: holds 5, present 6, still positive 3, decayed 2, inconclusive 5, mostly gone 1, absent 3, reversed 2, nothing to follow 3, too few data 1. Tradable after costs: not shown 16, no 12, not a strategy 3.
+**32 studies.** Reproduction: reproduced 13, partly 6, not reproduced 1, not testable 12. After the sample: holds 5, present 7, still positive 3, decayed 2, inconclusive 5, mostly gone 1, absent 3, reversed 2, nothing to follow 3, too few data 1. Tradable after costs: not shown 16, no 13, not a strategy 3.
 
 ### Bonds, currencies and commodities
 
@@ -37,6 +37,7 @@ Who pays:
 
 | Study | Paper | Unit | Published | Ours, in sample | After the sample (t) | Left | After costs (t) | Verdict |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| [Slow Bitcoin markets](papers/bitcoin-lead-lag/README.md) | Albers et al. (2021), AMF | R² in % | 28.9 | other data | 4.25 (6.1)\* | – | 0.058 → −11.0 (−42.7)\* | present |
 | [What a backtest without delay invents](papers/exploratory-latency/README.md) | Albers et al. (2025), QF | basis points per order | 2.09 | 1.43 | 2.35 (17.4)\* | 164% | −0.38 → −11.5 (−62.6)\* | holds |
 | [Imbalance, taking or making](papers/imbalance-maker-taker/README.md) | Albers et al. (2025), arXiv | basis points per round trip | 1.96 | 1.91 | 1.93 (42.0)\* | 101% | 1.07 → −22.6 (−11.5)\* | holds |
 | [Market making with queue imbalance](papers/imbalance-market-making/README.md) | Cartea et al. (2018), AMF | Sharpe ratio a year | 13.0 | other data | 15.1 (8.6)\* | – | −1.52 → −4.14 (−23.3)\* | present |
@@ -50,15 +51,16 @@ Who pays:
 
 Who pays:
 
-- **What a backtest without delay invents**: The slow follower: he is filled mostly when the price does not move his way, and pays the book and two fees. Where a fast trader wins, the owner of the old quote pays.
+- **Slow Bitcoin markets**: Owners of resting orders lose a little on average, whether or not a forecast warned of the order; the trader on the forecast pays the book and two fees, and the exchange earns.
+- **What a backtest without delay invents**: The slow follower, who is filled mostly when the price does not move the right way, and pays the book and two fees. Where a fast trader wins, the owner of the old quote pays.
 - **Imbalance, taking or making**: By our estimate of the queues, owners of resting orders behind the first place: after a fill the price is 0.87 basis points against them; the taker who gains it pays more than that to the exchange.
 - **Market making with queue imbalance**: Owners of resting orders, above all those who wait while their own queue is the short one; a newcomer who follows the rule is one of them.
 - **Cross-impact**: Whoever trades on the forecast pays the owners of the quotes and the exchange; nobody is seen to lose by noticing the flow of other assets late.
-- **Market making**: In the model, traders in a hurry; on Binance, the slow dealer himself, whose quotes are filled mostly when the price is running through them.
+- **Market making**: In the model, traders in a hurry; on Binance, the slow dealer, whose quotes are filled mostly when the price is running through them.
 - **Mechanical arbitrage**: Owners of resting orders in the inverse contract, who lose more when hit on the side of an open gap; and whoever trades the gap with public fees.
 - **Negative drift of limit orders**: The owners of waiting orders, most of all those at the end of the queue; the trader in a hurry gains the move and hands it to the exchange as a fee.
 - **Order flow imbalance**: The owners of resting orders: the price moves further against them within ten seconds than they earned at the fill.
-- **How far the book sees**: The owner of a resting order that the forecast points against: 1.12 basis points more per fill if he is first in the queue; further back both sides lose, and the gap of about 0.2 may be chance.
+- **How far the book sees**: The owner of a resting order that the forecast points against: 1.12 basis points more per fill at the front of the queue; further back both sides lose, and the gap of about 0.2 may be chance.
 - **Term structure of realized spreads**: The owners of resting orders: within a second the price moves further against them than they earned at the fill, and what traders in a hurry gain from it goes to the exchange as fees.
 
 ### Market timing and calendar
@@ -100,10 +102,10 @@ Who pays:
 
 - **Pairs of coins**: Hypothesis: traders of small coins in a hurry, who paid whoever took the other side; candles do not show who they were.
 - **The 101 formulas**: Nobody was seen to pay the formulas; whoever follows them pays the exchange and those who quote the prices.
-- **Buying an hour's crash**: Whoever buys the crash at once: he gets no rebound and pays the fees and the spread; that he also lost to the sellers is not shown.
+- **Buying an hour's crash**: Whoever buys the crash at once gets no rebound and pays the fees and the spread; a loss to the sellers as well is not shown.
 - **Residuals of common factors**: Nobody was seen to pay the rule; whoever follows it pays the exchange, those who quote the prices and, through funding, the traders on the other side.
 - **Perpetual against spot**: Buyers of perpetuals who paid dearly for borrowed money in the boom of 2020 and 2021; today they seldom pay more than the trade costs.
-- **151 Trading Strategies**: Probably those who sell short what has just risen, which is not proved; whoever trades his whole capital every day pays the costs himself.
+- **151 Trading Strategies**: Probably those who sell short what has just risen, which is not proved; whoever trades the whole capital every day is the one who pays the costs.
 
 ### Stock selection
 
