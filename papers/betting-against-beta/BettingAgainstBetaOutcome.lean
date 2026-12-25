@@ -97,8 +97,9 @@ noncomputable def sold : ℝ := 0.7
 noncomputable def interest : ℝ := 0.587 / 12
 
 /-- **The cost decides.** Take a market of the model in which the factor has the positions of the paper and is expected to earn what it earned since
-April 2012. Then the hurdle is three times the cost of a dollar of positions, and the bet breaks even when each dollar of positions costs 0.22% per
-month. The cost of 2008 to 2017 (0.26% on 2.10 dollars) is below that, the one of 1968 to 2017 (0.60%) above it. -/
+April 2012. Then the hurdle is the interest gap plus three times the cost of a dollar of positions, and with the paper's gap (`interest`) the bet
+breaks even when each dollar of positions costs 0.22% per month. The cost of 2008 to 2017 (0.26% on 2.10 dollars) is below that, the one of 1968 to
+2017 (0.60%) above it. -/
 theorem the_cost_decides [IsProbabilityMeasure P] (E : Equilibrium S Investor)
     (long : E.beta low = 1 / bought) (short : E.beta high = 1 / sold) (earned : ∫ ω, E.bab low high ω ∂P = gain / 100) :
     (E.beta high + E.beta low) / (E.beta high - E.beta low) = 3
