@@ -31,13 +31,13 @@ we took the details of the rule from there. A web search found no code by the au
 \* the 95% interval excludes “no effect”.
 
 - Left after the sample: **−17%** of the effect in the sample (95% interval −55% to 9%). The drop is 9.31 (t = 4.00, p < 0.001).
-- Half-life, if it decayed exponentially from the end of the sample: 0 years (95% interval 0 to 0.44).
+- Half-life, if it decayed exponentially from the end of the sample: 0 years (95% interval 0 to 0.44 years).
 - What these data can show: an unchanged effect would come out above zero with probability 100%; the smallest effect that would be found with a probability of 80% is 2.85. If half of the effect were lost, this would show as a drop with probability 51%, and as *decayed* less often, since the effect must then also stay above zero.
 - Most likely single break: 2019-09, from 8.62 to −1.39, p = 0.001 (searched from 2018-06 to 2026-06).
 
 ![Profit of pairs of coins, looked at every five minutes over time](results/effect.svg)
 
-Data: 48887 public files, addresses and hashes in `results/results.json`. The design was public in commit `72256b7` before the later data were opened on 2026-12-24.
+Data: 48,887 public files, addresses and hashes in `results/results.json`. The design was public in commit `72256b7` before the later data were opened on 2026-12-24.
 <!-- /results -->
 
 ## The claim
@@ -151,12 +151,12 @@ rule pays the exchange and those who quote the prices more than the return of th
 
 [`CryptoPairs.lean`](CryptoPairs.lean) first takes a pair that has come together. The rule measures the gap in standard deviations but puts a dollar
 on each side. So the profit before costs has three parts: the gap, turned into returns; less the lead that the coin that ran ahead would have gained
-anyway if both coins had kept their old trends; plus a bet on the direction of the market. The gain is sure only if both coins are equally volatile,
-which hardly ever happens. So a pair can come together and still lose. The third theorem does not assume that the pair comes together. It assumes that
-some parts of the gap, open on average at the signal, are expected to shrink by a fixed share from one look at the prices to the next, and that the
-rest is a fair game, which on average brings neither gain nor loss. Then a pair pays on average only if the closing parts that are still open when the
-trader arrives exceed the cost. This can be true only up to one last delay, however long the trader holds the pair. The theorem does not cover shares
-that change over time or a rule that closes when the prices meet; the holding time is fixed in advance.
+anyway if both coins had kept their old trends; plus a bet on the direction of the coin that fell behind. The gain is sure only if both coins are
+equally volatile, which hardly ever happens. So a pair can come together and still lose. The third theorem does not assume that the pair comes
+together. It assumes that some parts of the gap, open on average at the signal, are expected to shrink by a fixed share from one look at the prices to
+the next, and that the rest is a fair game, which on average brings neither gain nor loss. Then a pair pays on average only if the closing parts that
+are still open when the trader arrives exceed the cost. This can be true only up to one last delay, however long the trader holds the pair. The
+theorem does not cover shares that change over time or a rule that closes when the prices meet; the holding time is fixed in advance.
 
 **What went wrong.** [`CryptoPairsOutcome.lean`](CryptoPairsOutcome.lean) proves that looking more often helps only if the added round trips pay for
 themselves. We can compute the gain of the average round trip from the profit before and after costs: it was 0.99% in the sample and 0.53% later,
