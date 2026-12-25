@@ -19,14 +19,14 @@ The formulas are "also computer code" (p. 1), but the returns behind the tables 
 | Estimate (t) | Published | Ours, days used to write the code | Ours, all other days |
 | --- | ---: | ---: | ---: |
 |  | 2010-01 to 2013-12 | 2020-01 to 2020-12 | 2021-01 to 2026-12 |
-| **Average Sharpe ratio of the formulas**, a year | 2.27 | −0.48 (−1.6) | −0.0026 (−0.0) |
+| **Average Sharpe ratio of the formulas**, a year | 2.27 | −0.48 (−1.6) | −0.0026 (0.0) |
 | … the same after trading costs |  | −1.60 (−5.9)\* | −0.85 (−6.8)\* |
 | All formulas in equal parts, % per year |  | −38.1 (−1.9) | −1.52 (−0.1) |
 | … the same after trading costs |  | −64.1 (−3.2)\* | −26.2 (−2.4)\* |
 | The ten best of the past year, chosen anew each month, % per year |  |  | −9.02 (−0.8) |
 | … the same after trading costs |  |  | −28.0 (−2.5)\* |
 | What two formulas do not share: 100 less their average correlation, % | 84.1 | 91.6 (62.0)\* | 90.6 (102.3)\* |
-| Change of the average Sharpe ratio from one year to the next, per year |  | −1.66 (−1.0) | −0.0010 (−0.0) |
+| Change of the average Sharpe ratio from one year to the next, per year |  | −1.66 (−1.0) | −0.0010 (0.0) |
 
 \* the 95% interval excludes “no effect”.
 
@@ -34,7 +34,7 @@ The formulas are "also computer code" (p. 1), but the returns behind the tables 
 
 ![Average Sharpe ratio of the formulas over time](results/effect.svg)
 
-Data: 46576 public files, addresses and hashes in `results/results.json`. The design was public in commit `6f71ab7` before the later data were opened on 2026-12-24.
+Data: 46,576 public files, addresses and hashes in `results/results.json`. The design was public in commit `6f71ab7` before the later data were opened on 2026-12-24.
 <!-- /results -->
 
 ## The claim
@@ -146,10 +146,11 @@ first.
 ## What Lean proves
 
 [`FormulaicAlphas.lean`](FormulaicAlphas.lean) proves the argument for mixing, for formulas that are alike (the same average return, the same risk and
-the same correlation between any two). Together, *n* formulas with the correlation ρ have the Sharpe ratio of one of them times the square root of
-*n*/(1 + (*n* − 1)ρ). So the correlation sets a ceiling: with the averages of the paper, 101 formulas would reach 5.5 and a million would stay below
-5.7. The mix also saves trades, because what one formula buys is set off against what another one sells. So whenever the formulas pay on average after
-costs, their mix pays too; an example shows that the reverse is false. Nothing here says that a single formula earns anything.
+the same correlation between any two). Mixed in equal parts, *n* formulas with a correlation ρ that is not below zero have the Sharpe ratio of one of
+them times the square root of *n*/(1 + (*n* − 1)ρ). So the correlation sets a ceiling: with the averages of the paper, 101 formulas would reach 5.5
+and a million would stay below 5.7. The mix also saves trades, because what one formula buys is set off against what another one sells. So whenever
+the formulas pay on average after costs, their mix pays too; an example shows that the reverse is false. Nothing here says that a single formula earns
+anything.
 
 **What went wrong.** [`FormulaicAlphasOutcome.lean`](FormulaicAlphasOutcome.lean) says where the gain of a mix can come from. The result holds for any
 number of formulas, any correlation and any weights that add up to one, fixed or chosen anew each month. The gain is what the average formula earns
