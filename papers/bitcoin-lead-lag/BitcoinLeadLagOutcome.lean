@@ -10,7 +10,7 @@ The next half second of a slow Bitcoin contract can still be forecast, and tradi
 the forecast. A forecast can never be worth more than the move that it forecasts, and the usual move of half a second is a small part of what a
 round trip costs.
 
-* `worth_at_most` bounds what any forecast is worth, by the average size of the move and by the square root of the R² times its usual size.
+* `worth_at_most` bounds what any forecast is worth, by the average size of the move and by the square root of the best R² times its usual size.
 * `best_rule_earns` and `pays_iff_forecast_beats_cost`: the best rule trades only while the forecast is larger than the cost, so some rule pays exactly
   when the forecast is that large at some moments.
 * `can_pay_only_if` contains everything that a trader could change: trade more rarely, hold longer, trade cheaper, forecast better.
@@ -277,10 +277,10 @@ noncomputable def explained : ℝ := 4.25454
 
 variable {Ω : Type*} {known all : MeasurableSpace Ω} {P : Measure[all] Ω} [IsProbabilityMeasure P]
 
-/-- **What went wrong.** A rule takes a position in the share `∫ |side|` of all moments, holds it for `n` half seconds and pays the measured cost of a round
-trip. On none of the nine contracts can it earn anything while `n` is at most 150 times that share, not even with a perfect forecast (`known` may be
-everything). So a rule that is always in the market would have to hold for more than 150 half seconds, and one that holds for a single half second
-would have to choose fewer than one moment in 150. -/
+/-- **What went wrong.** A rule takes a position in the share `∫ |side|` of all moments, holds it for `n` half seconds and pays the measured cost of a
+round trip. If the moves of different half seconds are unrelated, it cannot earn anything on any of the nine contracts while `n` is at most 150 times
+that share, not even with a perfect forecast (`known` may be everything). So a rule that is always in the market would have to hold for more than 150
+half seconds, and one that holds for a single half second would have to choose fewer than one moment in 150. -/
 theorem no_contract_pays (c : Contract) (less : known ≤ all) {x : ℕ → Ω → ℝ} {n : ℕ} (square : ∀ i, MemLp (x i) 2 P)
     (same : ∀ i < n, ∫ ω, x i ω ^ 2 ∂P = usual c ^ 2) (unrelated : ∀ i < n, ∀ j < n, i ≠ j → ∫ ω, x i ω * x j ω ∂P = 0) (some_steps : 0 < n)
     {side : Ω → ℝ} (informed : StronglyMeasurable[known] side) (unit : ∀ ω, |side ω| ≤ 1) (short : (n : ℝ) ≤ 150 * ∫ ω, |side ω| ∂P) :
@@ -300,10 +300,10 @@ theorem no_contract_pays (c : Contract) (less : known ≤ all) {x : ℕ → Ω �
   have least := mul_lt_mul_of_pos_left dear trades
   linarith [needed.1.trans_le needed.2]
 
-/-- **What would have to change on the inverse contract.** A rule that knows as much as our regression explained, and no more, and that holds for `n`
-half seconds can pay at the cost `cost` only if one of three things is very different. At the measured cost, a rule that holds for half a second must
-trade in fewer than one of 10,000 moments, and a rule that trades in at least a tenth of the moments must hold for more than 1,000 half seconds with
-the same R². A rule that holds for half a second and trades in at least a tenth of the moments needs a cost below 0.39 basis points. -/
+/-- **What would have to change on the inverse contract.** Take a rule that knows as much as our regression explained, and no more, and that holds for
+`n` half seconds, with unrelated moves. If it pays, three things follow. At the measured cost, a rule that holds for half a second must trade in fewer
+than one of 10,000 moments, and a rule that trades in at least a tenth of the moments must hold for more than 1,000 half seconds with the same R². A
+rule that holds for half a second and trades in at least a tenth of the moments needs a cost below 0.39 basis points. -/
 theorem what_the_main_contract_needs (less : known ≤ all) {x : ℕ → Ω → ℝ} {cost : ℝ} {n : ℕ} (square : ∀ i, MemLp (x i) 2 P)
     (same : ∀ i < n, ∫ ω, x i ω ^ 2 ∂P = usual .inverse ^ 2) (unrelated : ∀ i < n, ∀ j < n, i ≠ j → ∫ ω, x i ω * x j ω ∂P = 0) (some_steps : 0 < n)
     {side : Ω → ℝ} (informed : StronglyMeasurable[known] side) (unit : ∀ ω, |side ω| ≤ 1) (costly : 0 < cost)
