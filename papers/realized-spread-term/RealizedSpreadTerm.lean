@@ -12,7 +12,7 @@ foresee. The expected realized spread then falls with the horizon as the paper's
 half-spread there is one moment at which the profit of the passive side is gone. With costs that moment comes sooner; if the costs reach the
 half-spread there is no profit at any moment.
 
-Two assumptions are doubtful in a real market. The quotes may learn large news faster than small (`unaware`), and a waiting order is filled more
+Two assumptions are doubtful in a real market. The quotes may learn large news faster than small news (`unaware`), and a waiting order is filled more
 often when the price is about to pass it (`noise_fair`). Both would leave the passive side less than here.
 -/
 
@@ -32,9 +32,10 @@ structure Trade (P : Measure Ω) where
   halfSpread : ℝ
   /-- How fast the quotes learn it: the average time is `1 / speed`. -/
   speed : ℝ
-  /-- 1 if the trader in a hurry buys, -1 if he sells. -/
+  /-- 1 if the trader in a hurry buys, -1 if they sell. -/
   side : Ω → ℝ
-  /-- What he knows: by how much the price will still move in his direction. It is 0 if he knows nothing and differs from trade to trade. -/
+  /-- What this trader knows: by how much the price will still move in the direction of the trade. It is 0 if the trader knows nothing, and it differs
+  from trade to trade. -/
   news : Ω → ℝ
   /-- When the quotes have learned it, in seconds after the trade. -/
   learned : Ω → ℝ
@@ -44,10 +45,10 @@ structure Trade (P : Measure Ω) where
   side_sign : ∀ ω, side ω = 1 ∨ side ω = -1
   news_integrable : Integrable news P
   learned_measurable : Measurable learned
-  /-- The time follows the exponential law: news that is not out yet is as likely as ever to come out in the next moment. -/
+  /-- The time follows the exponential law: news that is not out yet is always equally likely to come out in the next moment. -/
   learned_law : P.map learned = expMeasure speed
-  /-- What is already out by a moment is on average as large as all the news: the quotes learn large news neither faster nor slower than small. This
-  holds if the time is independent of the news. -/
+  /-- What is already out by a moment is on average as large as all the news: the quotes learn large news neither faster nor slower than small news.
+  This holds if the time is independent of the news. -/
   unaware : ∀ τ, ∫ ω in {ω | learned ω ≤ τ}, news ω ∂P = P.real {ω | learned ω ≤ τ} * ∫ ω, news ω ∂P
   noise_integrable : ∀ τ, Integrable (fun ω => side ω * noise τ ω) P
   /-- The other movements do not favour either side of the trade. -/
