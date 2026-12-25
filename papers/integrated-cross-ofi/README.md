@@ -146,12 +146,12 @@ An hour after a forecast the price stood 4.6 bp against it (t = −3.7): one of 
 ## Who pays
 
 **In the authors' view.** They name no loser but suspect a delay "between when the OFIs of a given stock are formed […] and the actual time when
-traders notice this change of flow" (p. 1387). Then the owner of an old quote pays: hit by a strong forecast, he should lose more in a minute than the
-half-spread he earned.
+traders notice this change of flow" (p. 1387). Then the owner of an old quote pays: hit by a strong forecast, such a quote should lose more in a minute than the
+half-spread that it earned.
 
 **In the data** it is the other way round. If every strong forecast hits the best quote at once, its owner is ahead by 1.24 bp a minute later (t =
-−6.2 for a loss), at the mid-price and before his own fee: half of the 2.20 that a round trip pays for the spread, and 0.14 because the price went his
-way. The loser is the one who trades on the forecast. He pays the owners of quotes, and about as much again to the exchange. *Evidence, for these
+−6.2 for a loss), at the mid-price and before the fee: half of the 2.20 that a round trip pays for the spread, and 0.14 because the price went the
+owner's way. The loser is the one who trades on the forecast, and pays the owners of quotes and about as much again to the exchange. *Evidence, for these
 forecasts.* The average quote does lose when hit, [0.62 in ten seconds](../order-flow-imbalance/README.md); these do not, because whoever hits them
 knows nothing that shows.
 
