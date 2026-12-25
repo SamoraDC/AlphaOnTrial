@@ -2,6 +2,7 @@ module
 
 public import Common
 public import ExecutionTiming
+public import Mathlib.Probability.Independence.Integration
 
 /-!
 # Who gains from a weak forecast? Somebody who gives up nothing by acting on it
@@ -16,6 +17,8 @@ its user gives up by acting on it.
    one of the others helps the client whose alternative is a market order later too.
 3. `waiting_gives_up`: for a client who waits with a limit order, every fill that the rule gives up costs the difference of the two fees as well.
 4. `what_we_measured`: our numbers in these conditions.
+5. `one_last_test`, `the_new_average_is_honest`: why a last test on new days is not fooled by the search before it, however long that was, and what is
+   lost if the new days are not independent of the old ones. `the_search_finds_luck`: why the old days alone are not enough.
 
 The seller is described; for a buyer everything is mirrored. All amounts are in basis points of the price at the start of the minute, and a fee is the
 same amount for every order (that a fee of 5.5 is taken from a price 10 basis points higher or lower changes it by less than 0.01).
@@ -279,5 +282,123 @@ example : ∃ (F : Filtration ℕ (inferInstance : MeasurableSpace Unit)) (σ : 
   · norm_num [act, later, at_]
   · norm_num [waitingWithRule, waiting, act, at_]
   · norm_num [act, idle, at_]
+
+/-! ## Why one last test on new days is not fooled by the search before it
+
+The rule was the only survivor of about a dozen studies, and the best of many can be luck. So it was tested once more on days kept apart. A *candidate* is a
+rule together with the side on which it is said to work (saves, or loses); there may be any number of them. `old` is everything that was seen before the
+last test, `new` the days kept for it. `pick` is the candidate that goes into the test and may depend on `old` in any way: the best of thousands, or a guess.
+What counts as "confirmed" may not depend on `new`: the design of the test must stand before the new days are read.
+-/
+
+section LastTest
+
+open ProbabilityTheory
+
+variable {Old New ι : Type*} [MeasurableSpace Old] [MeasurableSpace New] [Fintype ι] [MeasurableSpace ι] [MeasurableSingletonClass ι]
+  {old : Ω → Old} {new : Ω → New} {pick : Old → ι}
+
+/-- **One last test is enough.** `confirms i` are the results of the new days on which the test says "confirmed" for candidate `i`. For each worthless one
+that happens with a chance of at most `α`. (a) If the old days tell nothing about the new ones, the chance that a worthless candidate is chosen *and*
+confirmed is at most `α` times the chance that a worthless one is chosen, whatever the search was and however many candidates it had. (b) If they
+do tell something, only one thing counts: by how much the chance that a worthless candidate is confirmed rises in the cases in which it was chosen. If that
+is at most `leak`, the bound is `α + leak`: still without the number of candidates. -/
+theorem one_last_test [IsProbabilityMeasure P] (seen : Measurable old) (choice : Measurable pick)
+    {confirms : ι → Set New} (clear : ∀ i, MeasurableSet (confirms i)) (worthless : Set ι) {α : ℝ}
+    (level : ∀ i ∈ worthless, P.real (new ⁻¹' confirms i) ≤ α) :
+    (IndepFun old new P → P.real {ω | pick (old ω) ∈ worthless ∧ new ω ∈ confirms (pick (old ω))} ≤ α * P.real {ω | pick (old ω) ∈ worthless}) ∧
+    ∀ leak : ℝ, (∀ i ∈ worthless, P.real ({ω | pick (old ω) = i} ∩ new ⁻¹' confirms i)
+        ≤ P.real {ω | pick (old ω) = i} * (P.real (new ⁻¹' confirms i) + leak)) →
+      P.real {ω | pick (old ω) ∈ worthless ∧ new ω ∈ confirms (pick (old ω))} ≤ (α + leak) * P.real {ω | pick (old ω) ∈ worthless} := by
+  classical
+  have general : ∀ leak : ℝ,
+      (∀ i ∈ worthless, P.real ({ω | pick (old ω) = i} ∩ new ⁻¹' confirms i)
+        ≤ P.real {ω | pick (old ω) = i} * (P.real (new ⁻¹' confirms i) + leak)) →
+      P.real {ω | pick (old ω) ∈ worthless ∧ new ω ∈ confirms (pick (old ω))} ≤ (α + leak) * P.real {ω | pick (old ω) ∈ worthless} := by
+    intro leak near
+    let bad : Finset ι := univ.filter (· ∈ worthless)
+    have one : ∀ i, MeasurableSet (pick ⁻¹' {i}) := fun i => choice (measurableSet_singleton i)
+    have parts : {ω | pick (old ω) ∈ worthless} = ⋃ i ∈ bad, old ⁻¹' (pick ⁻¹' {i}) := by ext ω; simp [bad]
+    have fooled : {ω | pick (old ω) ∈ worthless ∧ new ω ∈ confirms (pick (old ω))}
+        = ⋃ i ∈ bad, (old ⁻¹' (pick ⁻¹' {i}) ∩ new ⁻¹' confirms i) := by ext ω; simp [bad]
+    have total : P.real {ω | pick (old ω) ∈ worthless} = ∑ i ∈ bad, P.real (old ⁻¹' (pick ⁻¹' {i})) := by
+      rw [parts]
+      refine measureReal_biUnion_finset (fun i _ j _ other => ?_) fun i _ => seen (one i)
+      exact Set.disjoint_left.mpr fun ω hi hj => other (hi.symm.trans hj)
+    rw [fooled, total, mul_sum]
+    refine (measureReal_biUnion_finset_le _ _).trans (sum_le_sum fun i hi => ?_)
+    calc _ ≤ P.real (old ⁻¹' (pick ⁻¹' {i})) * (P.real (new ⁻¹' confirms i) + leak) := near i (by simpa [bad] using hi)
+      _ ≤ P.real (old ⁻¹' (pick ⁻¹' {i})) * (α + leak) :=
+          mul_le_mul_of_nonneg_left (by linarith [level i (by simpa [bad] using hi)]) measureReal_nonneg
+      _ = _ := mul_comm _ _
+  refine ⟨fun apart => ?_, general⟩
+  have := general 0 fun i _ => by
+    rw [add_zero, measureReal_def]
+    exact (congrArg ENNReal.toReal (apart.measure_inter_preimage_eq_mul _ _ (choice (measurableSet_singleton i)) (clear i))).trans_le
+      ENNReal.toReal_mul.le
+  rwa [add_zero] at this
+
+/-- **The new average is honest.** `average i` is what the new days show for candidate `i`, and its mean over all the new days that could have come is the
+true value of `i`. If the old days tell nothing about the new ones, the new average of the chosen candidate is on average the true value of the chosen
+one, not more: also taken over just those cases in which a given candidate was chosen. -/
+theorem the_new_average_is_honest [IsProbabilityMeasure P] (seen : Measurable old) (apart : IndepFun old new P)
+    (choice : Measurable pick) {average : ι → New → ℝ} (clear : ∀ i, Measurable (average i)) (finite : ∀ i, Integrable (fun ω => average i (new ω)) P) :
+    let truth := fun i => ∫ ω, average i (new ω) ∂P
+    (∀ i, ∫ ω in {ω | pick (old ω) = i}, average i (new ω) ∂P = P.real {ω | pick (old ω) = i} * truth i) ∧
+    ∫ ω, average (pick (old ω)) (new ω) ∂P = ∫ ω, truth (pick (old ω)) ∂P := by
+  classical
+  intro truth
+  have one : ∀ i, MeasurableSet {ω | pick (old ω) = i} := fun i => seen (choice (measurableSet_singleton i))
+  have each : ∀ i, ∫ ω in {ω | pick (old ω) = i}, average i (new ω) ∂P = P.real {ω | pick (old ω) = i} * truth i := by
+    intro i
+    have flag : Measurable ((pick ⁻¹' {i}).indicator fun _ => (1 : ℝ)) := measurable_const.indicator (choice (measurableSet_singleton i))
+    have product := (apart.comp flag (clear i)).integral_fun_mul_eq_mul_integral (flag.comp seen).aestronglyMeasurable (finite i).aestronglyMeasurable
+    have count : ∫ ω, ((pick ⁻¹' {i}).indicator (fun _ => (1 : ℝ)) ∘ old) ω ∂P = P.real {ω | pick (old ω) = i} := by
+      rw [← integral_indicator_one (one i)]
+      exact integral_congr_ae (.of_forall fun ω => by simp [Set.indicator])
+    rw [count] at product
+    rw [← integral_indicator (one i)]
+    refine Eq.trans ?_ product
+    exact integral_congr_ae (.of_forall fun ω => by by_cases h : pick (old ω) = i <;> simp [Set.indicator, h])
+  refine ⟨each, ?_⟩
+  have split : ∀ g : ι → Ω → ℝ, (fun ω => g (pick (old ω)) ω) = fun ω => ∑ i, {ω | pick (old ω) = i}.indicator (g i) ω := fun g => by
+    funext ω; simp [Set.indicator]
+  rw [split fun i ω => average i (new ω), split fun i _ => truth i, integral_finsetSum _ fun i _ => (finite i).indicator (one i),
+    integral_finsetSum _ fun i _ => (integrable_const _).indicator (one i)]
+  refine sum_congr rfl fun i _ => ?_
+  rw [integral_indicator (one i), each, integral_indicator_const _ (one i), smul_eq_mul]
+
+/-- **The old days are not enough.** Of `n` worthless candidates, each looks good on the old days with a chance `α`, independently of the others. Then at
+least one looks good with the chance `1 - (1 - α)^n`: with 5% and a hundred candidates more than 99%. -/
+theorem the_search_finds_luck [IsProbabilityMeasure P] {κ : Type*} [Fintype κ] {looksGood : κ → Set Ω} (clear : ∀ i, MeasurableSet (looksGood i))
+    (unrelated : iIndepSet looksGood P) {α : ℝ} (level : ∀ i, P.real (looksGood i) = α) :
+    P.real (⋃ i, looksGood i) = 1 - (1 - α) ^ Fintype.card κ ∧ (α = 0.05 → Fintype.card κ = 100 → 0.99 < P.real (⋃ i, looksGood i)) := by
+  have none : P.real (⋂ i, (looksGood i)ᶜ) = (1 - α) ^ Fintype.card κ := by
+    have all := ((iIndepSet_iff_iIndep _ _).1 unrelated).meas_iInter (s := fun i => (looksGood i)ᶜ) fun i =>
+      (MeasurableSpace.measurableSet_generateFrom (Set.mem_singleton _)).compl
+    rw [measureReal_def, all, ENNReal.toReal_prod]
+    calc _ = ∏ _i : κ, (1 - α) := prod_congr rfl fun i _ => by
+          rw [← level i]; exact probReal_compl_eq_one_sub (clear i)
+      _ = _ := by simp
+  have some_ : P.real (⋃ i, looksGood i) = 1 - (1 - α) ^ Fintype.card κ := by
+    rw [← none, ← Set.compl_iUnion, probReal_compl_eq_one_sub (MeasurableSet.iUnion clear)]; ring
+  refine ⟨some_, fun five hundred => ?_⟩
+  rw [some_, five, hundred]; norm_num
+
+/-- The hypotheses can hold together, and the bound cannot be better: two worthless candidates, an old and a new day that are two throws of a fair coin, and
+a test that confirms either candidate when the new coin shows heads. The search takes the candidate that the old coin names. It is always worthless,
+and it is confirmed in exactly half of the cases, as `α = 1/2` says. -/
+example : ∃ P : Measure (Bool × Bool), IsProbabilityMeasure P ∧ IndepFun Prod.fst Prod.snd P ∧
+    (∀ i ∈ (Set.univ : Set Bool), P.real (Prod.snd ⁻¹' (fun _ : Bool => ({true} : Set Bool)) i) ≤ 1 / 2) ∧
+    P.real {ω | id ω.1 ∈ (Set.univ : Set Bool) ∧ ω.2 ∈ (fun _ : Bool => ({true} : Set Bool)) (id ω.1)} = 1 / 2 := by
+  let coin : Measure Bool := (1 / 2 : ENNReal) • Measure.dirac true + (1 / 2 : ENNReal) • Measure.dirac false
+  have fair : IsProbabilityMeasure coin := ⟨by simp [coin, ENNReal.inv_two_add_inv_two]⟩
+  have heads : (coin.prod coin).real (Prod.snd ⁻¹' {true}) = 1 / 2 := by
+    rw [← Set.univ_prod, measureReal_prod_prod, probReal_univ, one_mul]
+    simp [coin, measureReal_def]
+  refine ⟨coin.prod coin, inferInstance, indepFun_prod (X := id) (Y := id) measurable_id measurable_id, fun _ _ => heads.le, ?_⟩
+  rw [← heads]; congr 1; ext ω; simp
+
+end LastTest
 
 end ExecutionTimingOutcome
