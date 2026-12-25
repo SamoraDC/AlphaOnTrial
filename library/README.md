@@ -12,7 +12,8 @@ in Lean is on a page of its own.
 ## What the studies teach so far
 
 > **Em português.** O que dura: as leis do livro de ofertas e da volatilidade, o corte de risco e, com reservas, o momentum. O que não
-> paga: correr atrás de ganhos de segundos com taxa comum, esperar no livro como negócio e comprar o que caiu. O que engana: backtest sem
+> paga: correr atrás de ganhos de segundos com taxa comum, esperar no livro como negócio e comprar o que caiu. O que ajuda quem já vai
+> negociar de qualquer forma: esperar no livro e, para quem só usa ordens a mercado, deixar o livro escolher o momento. O que engana: backtest sem
 > atraso, um ano bom e a melhor de muitas regras. Cada frase abaixo leva ao estudo que a mede, e um programa confere se cada número está
 > no relatório citado. A linha *In Lean* diz o que está provado sobre cada lição, com o nome do teorema: a prova mostra o que se segue das
 > hipóteses, e os dados dizem se o mercado é assim. No fim estão as portas que os dados ainda deixam abertas.
@@ -47,6 +48,12 @@ in Lean is on a page of its own.
   orders are a losing business.
   *In Lean:* for somebody who knows nothing about the next move, waiting is cheaper exactly when the loss per filled order and the maker's fee are
   less than the half-spread and the taker's fee ([`waiting_is_cheaper_iff`](../papers/realized-spread-term/RealizedSpreadTermOutcome.lean)).
+- **A weak forecast is worth something to somebody who would trade anyway.** For a client who has to send a market order within a minute, the two best
+  queues of the [order book](../papers/execution-timing/README.md) choose a moment that saves 0.31 basis points on 10,000 dollars, after the book and the
+  fees (t = 11.5). The same signal takes 1.40 away from a client who waits with a limit order first, and costs 21.0 a round trip if nobody has to
+  trade. The saving loses 17.7% of its average size a year.
+  *In Lean:* for any price, any rule and any alternative, acting on a forecast pays exactly when the foreseen move exceeds what its user gives up, and
+  for this client that is only a thinner book ([`the_hurdle_decides`](../papers/execution-timing/ExecutionTimingOutcome.lean)).
 - **A small gain can stay for a century, and costs kill its fast version first.** Buying the [strongest
   industries](../papers/industry-momentum/README.md) of six months gained about the same in three periods since 1927 (0.30%, 0.30% and 0.37% a
   month), and still no profit is shown after costs; the version of one month gained as much since 1995 and lost 0.73% a month after them.
@@ -143,16 +150,16 @@ in Lean is on a page of its own.
   may be chance (t = 1.44), and public data do not show places. Only orders of one's own can decide it.
 - **Momentum among coins.** The best single rule of [32](../papers/trading-strategies-151/README.md) does not stand out once all are counted; it
   needs a test of its own on other data.
-- **A forecast in the hands of somebody who has to trade anyway.** It is far too weak to pay for a trade, but it might tell such a trader when to wait
-  and when to hurry. Not tested here yet.
+- **The moment of an order, on days that nobody has looked at.** The [saving](../papers/execution-timing/README.md) is small, falls from year to year and was
+  measured for one size of order. It is the first candidate for the days that are kept in reserve.
 - **Losers held only in January.** The [rebound](../papers/long-term-reversal/README.md) is clear, its cost in the smallest companies is not known.
 
 ## The shelves
 
 <!-- shelves: written by `python -m paperlab report`, do not edit -->
-**35 strategies and laws**: there before costs, no profit shown after them 7, cannot be told yet 12, loses after costs 13, laws and measurements 3.
+**36 strategies and laws**: works after costs 1, there before costs, no profit shown after them 7, cannot be told yet 12, loses after costs 13, laws and measurements 3.
 
-**Counted together.** 32 of them were traded on paper after costs. If none of these earned or lost anything, luck alone would still put 0.8 on the shelf of those that work. After a correction for 32 tests at once, none still earns something and 12 still lose (Slow Bitcoin markets, What a backtest without delay invents, Imbalance, taking or making, Market making with queue imbalance, Cross-impact, Buying an hour's crash, Market making, Mechanical arbitrage, Negative drift of limit orders, How far the book sees, Term structure of realized spreads, Short-term reversal).
+**Counted together.** 33 of them were traded on paper after costs. If none of these earned or lost anything, luck alone would still put 0.8 on the shelf of those that work. After a correction for 33 tests at once, 1 still earns something (Choosing the moment to trade) and 12 still lose (Slow Bitcoin markets, What a backtest without delay invents, Imbalance, taking or making, Market making with queue imbalance, Cross-impact, Buying an hour's crash, Market making, Mechanical arbitrage, Negative drift of limit orders, How far the book sees, Term structure of realized spreads, Short-term reversal).
 
 | Kind of strategy | Studies | There later, before costs | Earns after costs | Loses after costs |
 | --- | ---: | ---: | ---: | ---: |
@@ -165,6 +172,7 @@ in Lean is on a page of its own.
 | many rules | 2 | 1 | 0 | 1 |
 | trend | 2 | 0 | 0 | 0 |
 | carry | 1 | 0 | 0 | 0 |
+| execution | 1 | 1 | 1 | 0 |
 | low risk | 1 | 1 | 0 | 0 |
 | pairs | 1 | 0 | 0 | 0 |
 | portfolio rule | 1 | 0 | 0 | 0 |
@@ -173,6 +181,14 @@ in Lean is on a page of its own.
 | value | 1 | 0 | 0 | 0 |
 
 *Counted only where the 95% interval of the study excludes zero.*
+
+## Works after costs
+
+The version that can be traded earned something after costs, after the sample.
+
+| Strategy | Kind | Holds for | In the paper | Later, before costs | Later, after costs | Fades | Who pays | Why |
+| --- | --- | --- | ---: | ---: | ---: | --- | --- | --- |
+| [Choosing the moment to trade](../papers/execution-timing/README.md) | execution | 1 minute | 33.3 (% of the spread) | 72.0 (15.1)\* | 0.31 (11.5)\* (basis points of the value traded) | −17.7 % per year | The owners of the last resting orders on a thin queue: most or all of the half-spread, which they keep when a client trades by the clock, is gone ten seconds later. | The forecast is far too small to pay for a trade, but this client would trade and pay the fee anyway, and gives up only a somewhat thinner book. |
 
 ## There before costs, no profit shown after them
 
