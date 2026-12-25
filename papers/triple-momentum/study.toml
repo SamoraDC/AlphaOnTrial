@@ -101,7 +101,7 @@ theorems = ["TripleMomentumOutcome.pays_iff_enough_is_saved", "TripleMomentumOut
 says = [
   "Strategies held side by side pay exactly when the share of the trading costs that they save is larger than the share that their average gain leaves uncovered.",
   "Some division of the capital pays exactly when one strategy alone, held the right way round, would pay with the same share of the costs saved: mixing itself makes no profit.",
-  "One more signal lowers the average return of an equal mix exactly when it earns less than the signals that are there already.",
+  "One more signal lowers the average return of an equal mix exactly when it earns less than the average of the signals that are there already.",
   "With the averages after 2009, stocks weighted by size and the historical costs, no division of the capital would have paid unless more than 54.7% of the costs had fallen away; equal parts would have needed about two thirds.",
 ]
 
