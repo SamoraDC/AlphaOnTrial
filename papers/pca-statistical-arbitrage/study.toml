@@ -81,19 +81,19 @@ unit = "%"
 module = "ResidualArbitrage"
 theorems = ["ResidualArbitrage.buying_pays_iff", "ResidualArbitrage.a_pinned_path_always_returns", "ResidualArbitrage.half_of_the_score_is_old"]
 says = [
-  "If the residual is pulled back to its middle, buying pays on average exactly when the score is further below zero than the cost divided by the deviation times the part of the way back.",
-  "The sum of the residuals begins and ends at zero, and the slope over all steps of every such path shows a pull back to the middle, whether there is one or not.",
-  "Because the regression has a constant, the score measures how far the middle between the first and the last price of the window is from its average: half of the signal is the price of sixty days ago.",
+  "If the residual is pulled back to a middle that is known, buying pays on average exactly when the score is further below zero than the cost divided by the deviation times the part of the way back.",
+  "The sum of the residuals begins and ends at zero, and the slope over all steps of every such path that moves in between shows a pull back to the middle, whether there is one or not.",
+  "Because the regression has a constant, the score measures how far the middle between the first and the last price of the window is from its average, up to 1/120 of the move of a window of sixty steps: the price of sixty days ago counts as much as that of today.",
 ]
 
 [proof.outcome]
 module = "ResidualArbitrageOutcome"
-theorems = ["ResidualArbitrageOutcome.pays_iff_a_traded_dollar_earns_its_cost", "ResidualArbitrageOutcome.faster_without_more_gain_pays_more", "ResidualArbitrageOutcome.the_daily_rule_did_not_earn_its_costs", "ResidualArbitrageOutcome.every_four_hours_the_bill_grew"]
+theorems = ["ResidualArbitrageOutcome.a_bet_on_a_return_pays_iff", "ResidualArbitrageOutcome.small_moves_never_pay", "ResidualArbitrageOutcome.faster_without_more_gain_pays_more", "ResidualArbitrageOutcome.neither_speed_earned_its_costs"]
 says = [
-  "A rule that trades pays exactly when it earns more per dollar traded than a dollar traded costs.",
+  "On every path, whoever holds one unit against each unit of distance from a middle earns half of the squared steps plus the squared distance at the start less that at the end; after costs there is a gain exactly when this exceeds the bill.",
+  "If neither the distance of the first such bet nor any step between two decisions is larger than the cost of a round trip, no path leaves a profit; above that size some path does.",
   "A version that trades k times as much, at no lower price and without gaining more, ends the year behind the slow one by at least k - 1 times the slow one's costs.",
-  "From 2021 to 2026 the daily rule paid about 0.073% per dollar traded and, on average, earned less than nothing with it.",
-  "Every four hours the rule traded five and a half times as much and did not gain more, which alone puts it at least 18 points a year behind the daily one.",
+  "From 2021 to 2026 neither the daily rule nor the one in steps of four hours gained anything before costs on average, and the second traded five and a half times as much, which alone puts it at least 18 points a year behind.",
 ]
 
 [summary]
