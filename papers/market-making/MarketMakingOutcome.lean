@@ -6,10 +6,10 @@ public import Mathlib.Probability.Martingale.Basic
 /-!
 # Avellaneda and Stoikov (2008) on a real market: why the profit became a loss
 
-In the model an order that reaches a quote knows nothing about the price, so the dealer keeps the whole distance between his quote and the market
-price. The first theorem splits the profit of any dealer in any market into two parts: where the price stands at the end of the step of
-the fill, and where it goes from there. Only the first part is left when the price has no drift. The second theorem puts the measured numbers in: both
-parts were losses. The third asks why the loss exploded over the years, and the fourth why no year could have paid a regular fee.
+In the model an order that reaches a quote knows nothing about the price, so the dealer keeps the whole distance between the quote and the market
+price. The first theorem splits the profit of any dealer in any market into two parts: where the price stands at the end of the step of the fill, and
+where it goes from there. Only the first part is left when the price has no drift. The second theorem puts the measured numbers in: both parts were
+losses. The third asks why the loss exploded over the years, and the fourth why no year could have paid a regular fee.
 -/
 
 @[expose] public section
@@ -22,9 +22,9 @@ section TwoParts
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
 
-/-- Average profit of all trades up to step `N`, valued at the price of step `N`. In step `n` the dealer buys `trade n` shares more than he sells and
-pays `spent n` dollars more than he receives, so both of his quotes may be hit in the same step: then `trade n = 0` and `spent n` is minus the
-spread. `S n` is the market price at the end of that step. -/
+/-- Average profit of all trades up to step `N`, valued at the price of step `N`. In step `n` the dealer's
+purchases minus sales are `trade n` shares, and payments minus receipts are `spent n` dollars. Both quotes may be hit in the same step: then
+`trade n = 0` and `spent n` is minus the spread. `S n` is the market price at the end of that step. -/
 noncomputable def profit (P : Measure Ω) (S spent trade : ℕ → Ω → ℝ) (N : ℕ) : ℝ :=
   ∫ ω, ∑ n ∈ Finset.range (N + 1), (trade n ω * S N ω - spent n ω) ∂P
 
@@ -36,9 +36,10 @@ noncomputable def atTheFill (P : Measure Ω) (S spent trade : ℕ → Ω → ℝ
 noncomputable def afterwards (P : Measure Ω) (S trade : ℕ → Ω → ℝ) (N : ℕ) : ℝ :=
   ∫ ω, ∑ n ∈ Finset.range (N + 1), trade n ω * (S N ω - S n ω) ∂P
 
-/-- **A fair price decides at the fill.** Whatever the quotes, the orders and the price are, the profit is the sum of the two parts. If the price has no
-drift given what is known (a martingale, as in the paper), the second is zero, whatever the dealer holds and however long: he loses exactly
-what the price has run beyond his quotes when their step ends. Real prices may break this assumption, and the next theorem shows that ours did. -/
+/-- **A fair price decides at the fill.** Whatever the quotes, the orders and the price are, the profit is the sum of the two parts. If the price has
+no drift given what is known (a martingale, as in the paper), the second is zero, whatever the dealer holds and however long. The loss is then exactly
+what the price has run beyond the quotes when the step of the fill ends. Real prices may break this assumption, and the next theorem shows that ours
+did. -/
 theorem a_fair_price_decides_at_the_fill [IsFiniteMeasure P] {ℱ : Filtration ℕ ‹MeasurableSpace Ω›} {S spent trade : ℕ → Ω → ℝ} {most : ℝ}
     (known : ∀ n, StronglyMeasurable[ℱ n] (trade n)) (bounded : ∀ n ω, |trade n ω| ≤ most)
     (price : ∀ n, Integrable (S n) P) (spent_int : ∀ n, Integrable (spent n) P) (N : ℕ) :
@@ -78,10 +79,11 @@ noncomputable def keptAtOnce : ℝ := -203.425
 /-- The same at the end of the session of 200 seconds. -/
 noncomputable def keptAtTheEnd : ℝ := -354.083
 
-/-- **Both parts were losses.** Take a dealer of the first theorem whose trades, `count` shares on average, have left the two measured parts of the half-spread
-`half`. Then (1) the price took another one and a half half-spreads per share after the step of the fill; (2) so it was not a price without
-drift, against him; (3) without any fee he needs a rebate of more than three and a half half-spreads per share, and of more than two even if he could
-close every trade at the end of its own second at the market price. So neither patience nor closing at once would have saved him. -/
+/-- **Both parts were losses.** Take a dealer of the first theorem whose trades, `count` shares on average, have left the two measured parts of the
+half-spread `half`. Then (1) the price took another one and a half half-spreads per share after the step of the fill; (2) so the price did have a
+drift, and it went against the dealer; (3) without any fee the dealer needs a rebate of more than three and a half half-spreads per share, and of more
+than two even if every trade could be closed at the end of its own second at the market price. So neither patience nor closing at once would have
+saved the dealer. -/
 theorem lost_at_once_and_afterwards [IsFiniteMeasure P] {ℱ : Filtration ℕ ‹MeasurableSpace Ω›} {S spent trade : ℕ → Ω → ℝ} {most : ℝ}
     (known : ∀ n, StronglyMeasurable[ℱ n] (trade n)) (bounded : ∀ n ω, |trade n ω| ≤ most)
     (price : ∀ n, Integrable (S n) P) (spent_int : ∀ n, Integrable (spent n) P) {N : ℕ} {half count : ℝ} (spread : 0 < half) (trades : 0 < count)
