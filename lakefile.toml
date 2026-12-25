@@ -1,7 +1,7 @@
 # Written by `python -m paperlab proofs --write` from the [proof] tables of the studies.
 name = "papers"
 version = "0.1.0"
-defaultTargets = ["Common", "BettingAgainstBeta", "BettingAgainstBetaOutcome", "BitcoinMomentum", "BitcoinMomentumOutcome", "CryptoPairs", "CurrencyCarry", "CurrencyCarryOutcome", "EquityPremium", "EquityPremiumOutcome", "ExploratoryLatency", "FormulaicAlphas", "Har", "HarOutcome", "ImbalanceMarketMaking", "IntegratedCrossOfi", "IntradayCrash", "IntradayCrashOutcome", "MarketMaking", "MarketMakingOutcome", "MechanicalArbitrage", "Momentum", "MomentumOutcome", "NaiveDiversification", "NaiveDiversificationOutcome", "OrderFlowImbalance", "OrderFlowImbalanceOutcome", "PublicationDecay", "PublicationDecayOutcome", "RealizedSpreadTerm", "ResidualArbitrage", "ShortTermReversal", "ShortTermReversalOutcome", "TradingStrategies", "ValueAndSize", "ValueAndSizeOutcome"]
+defaultTargets = ["Common", "BettingAgainstBeta", "BettingAgainstBetaOutcome", "BitcoinMomentum", "BitcoinMomentumOutcome", "CryptoPairs", "CurrencyCarry", "CurrencyCarryOutcome", "EquityPremium", "EquityPremiumOutcome", "ExploratoryLatency", "FormulaicAlphas", "Har", "HarOutcome", "ImbalanceMarketMaking", "IntegratedCrossOfi", "IntradayCrash", "IntradayCrashOutcome", "MarketMaking", "MarketMakingOutcome", "MechanicalArbitrage", "Momentum", "MomentumOutcome", "NaiveDiversification", "NaiveDiversificationOutcome", "OrderFlowImbalance", "OrderFlowImbalanceOutcome", "PredictableHorizon", "PublicationDecay", "PublicationDecayOutcome", "RealizedSpreadTerm", "ResidualArbitrage", "ShortTermReversal", "ShortTermReversalOutcome", "TradingStrategies", "TripleMomentum", "ValueAndSize", "ValueAndSizeOutcome"]
 
 [[require]]
 name = "mathlib"
@@ -117,6 +117,10 @@ name = "OrderFlowImbalanceOutcome"
 srcDir = "papers/order-flow-imbalance"
 
 [[lean_lib]]
+name = "PredictableHorizon"
+srcDir = "papers/predictable-horizon"
+
+[[lean_lib]]
 name = "PublicationDecay"
 srcDir = "papers/publication-decay"
 
@@ -143,6 +147,10 @@ srcDir = "papers/short-term-reversal"
 [[lean_lib]]
 name = "TradingStrategies"
 srcDir = "papers/trading-strategies-151"
+
+[[lean_lib]]
+name = "TripleMomentum"
+srcDir = "papers/triple-momentum"
 
 [[lean_lib]]
 name = "ValueAndSize"
