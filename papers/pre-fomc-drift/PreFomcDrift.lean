@@ -125,9 +125,9 @@ theorem calendar_beats_always_iff (mem : ∀ d, MemLp (r d) 2 P) (apart : ∀ d 
   exact ratio_iff earns risky all
 
 /-- **When no timetable beats holding always.** Nothing is assumed about the days; their returns may also be related. Holding always is at least as
-good as every timetable exactly when the market earns no less than bills and every day pays in proportion to its covariance with the whole, which
-is the risk that this day adds. So a calendar that wins shows a day that pays without its share of risk, and the other way round: such a day always
-gives a timetable that wins. -/
+good as every timetable exactly when the market earns no less than bills and every day pays in proportion to its covariance with the whole, which is
+the risk that this day adds. So if the market earns more than bills, a calendar that wins shows a day that pays more than its share of the risk, and
+the other way round: such a day always gives a timetable that wins. -/
 theorem no_timetable_beats_always_iff (mem : ∀ d, MemLp (r d) 2 P) (risky : 0 < Var[gain r always; P]) :
     (∀ h, sharpe P (gain r h) ≤ sharpe P (gain r always))
       ↔ 0 ≤ ∫ ω, gain r always ω ∂P
