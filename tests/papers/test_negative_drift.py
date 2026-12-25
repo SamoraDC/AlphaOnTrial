@@ -33,7 +33,7 @@ def random_market(seed: int, size: int = 1500) -> arena.Market:
 
 
 def one_by_one(m: arena.Market, single: pd.DataFrame, rule: str, start: int, stop: int) -> tuple:
-    """The same maker for one session, written as he would act; ``single`` has the fill of every order he could send, from ``arena.rest``."""
+    """The same maker for one session, written as they would act; ``single`` has the fill of every order they could send, from ``arena.rest``."""
     live, position, fills, orders = {1: None, -1: None}, 0, [], []
     asked = {1: None, -1: None}
     for k in range(start, stop):
