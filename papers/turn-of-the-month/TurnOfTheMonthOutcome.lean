@@ -42,9 +42,9 @@ theorem rule_wins_iff [IsProbabilityMeasure μ] {chosen all : Ω → ℝ} (cost 
   rw [sharpe, sharpe, mean, variance_sub_const hc.aestronglyMeasurable, KeepsMoreThanItSwings,
     div_lt_div_iff₀ (Real.sqrt_pos.2 swings_all) (Real.sqrt_pos.2 swings), div_lt_div_iff₀ (Real.sqrt_pos.2 swings_all) premium, mul_comm]
 
-/-- **The yardstick when all days are alike.** If every trading day swings by the same amount and days know nothing of each other, the rule
-keeps the square root of its share of the days as its share of the swings: 4 of 21 days carry 44 percent, so they must earn more than 44
-percent of the month after costs. -/
+/-- **The yardstick when all days are alike.** If every trading day swings by the same amount and the days are unrelated to each other, the rule keeps
+the square root of its share of the days as its share of the swings: 4 of 21 days carry 44 percent, so they must earn more than 44 percent of the
+month after costs. -/
 theorem days_alike {Day : Type*} [DecidableEq Day] [IsProbabilityMeasure μ] {day : Day → Ω → ℝ} {month rule : Finset Day} (inside : rule ⊆ month)
     (h : ∀ d ∈ month, MemLp (day d) 2 μ) {v : ℝ} (moves : 0 < v) (alike : ∀ d ∈ month, Var[day d; μ] = v)
     (apart : ∀ d ∈ month, ∀ e ∈ month, d ≠ e → cov[day d, day e; μ] = 0) :
@@ -56,13 +56,13 @@ theorem days_alike {Day : Type*} [DecidableEq Day] [IsProbabilityMeasure μ] {da
       covariance_self (h d (hs hd)).aemeasurable, alike d (hs hd)]
   rw [sum rule inside, sum month subset_rfl, ← Real.sqrt_div (by positivity), mul_div_mul_right _ _ moves.ne']
 
-/-- The other days earn more than their relation to the chosen days is worth. `mean` and `variance` belong to the chosen days, `other` is
+/-- The other days earn more than the hurdle set by their covariance with the chosen days. `mean` and `variance` belong to the chosen days, `other` is
 the average return of the other days and `joint` the covariance of the two. -/
 def OtherDaysPay (mean variance other joint : ℝ) : Prop := joint * mean < other * variance
 
-/-- **When the other days are worth holding.** Some amount of money on the other days raises the Sharpe ratio of a rule that earns something
-exactly when they earn more than their covariance with the chosen days is worth. If the two parts of the month are unrelated, this means: as
-soon as they earn anything. -/
+/-- **When the other days are worth holding.** Some amount of money on the other days raises the Sharpe ratio of a rule that earns something exactly
+when they earn more than the hurdle set by their covariance with the chosen days. If the two parts of the month are unrelated, this means: as soon as
+they earn anything. -/
 theorem other_days_worth_holding_iff [IsProbabilityMeasure μ] {chosen others : Ω → ℝ} (hc : MemLp chosen 2 μ) (ho : MemLp others 2 μ)
     (gain : 0 < ∫ ω, chosen ω ∂μ) (swings : 0 < Var[chosen; μ]) :
     (∃ size > (0 : ℝ), sharpe μ chosen < sharpe μ (chosen + size • others)) ↔
@@ -155,9 +155,9 @@ section Shift
 
 open TurnOfTheMonth
 
-/-- **What a window loses to other days, the other days gain.** `C` and `E` are two months of the same length in which people with fixed
-payment dates, and those who trade ahead of them, press on the price in any two ways. The other days of the month improve by what the chosen
-days lose, plus what the value of the market rose more in the whole month. So a mere move of the trades leaves the month as it was. -/
+/-- **What a window loses to other days, the other days gain.** `C` and `E` are two months of the same length in which people with fixed payment
+dates, and those who trade ahead of them, press on the price in any two ways. The other days of the month improve by what the chosen days lose, plus
+the extra rise of the market's value over the whole month. So a mere move of the trades leaves the month as it was. -/
 theorem rest_gains_what_the_window_loses (C E : PaymentCycle) (length : E.days = C.days) {window : Finset ℕ} (inside : window ⊆ range C.days) :
     E.gain (range C.days \ window) - C.gain (range C.days \ window) =
       (C.gain window - E.gain window) + ((E.value C.days - E.value 0) - (C.value C.days - C.value 0)) := by
@@ -171,7 +171,7 @@ theorem rest_gains_what_the_window_loses (C E : PaymentCycle) (length : E.days =
 /-- What the trades of the people with fixed dates, and of those who come before them, add to the price on the chosen days. -/
 def push (C : PaymentCycle) (chosen : Finset ℕ) : ℝ := ∑ t ∈ chosen, (C.pressure (C.holding (t + 1)) - C.pressure (C.holding t))
 
-/-- What the value of the market rises on the chosen days. -/
+/-- How much the value of the market rises on the chosen days. -/
 def rise (C : PaymentCycle) (chosen : Finset ℕ) : ℝ := ∑ t ∈ chosen, (C.value (t + 1) - C.value t)
 
 theorem gain_eq (C : PaymentCycle) (chosen : Finset ℕ) : C.gain chosen = rise C chosen + push C chosen := by
@@ -182,9 +182,9 @@ theorem gain_eq (C : PaymentCycle) (chosen : Finset ℕ) : C.gain chosen = rise 
 theorem push_month (C : PaymentCycle) : push C (range C.days) = 0 := by
   rw [push, Finset.sum_range_sub fun t => C.pressure (C.holding t), C.closes, sub_self]
 
-/-- **How much moved.** The other days get back in full the pressure that left the window, whether it moved there or only became
-smaller. It is what the window lost plus what value rose more on its days: when the market rises faster than before, the loss of the window
-alone shows too little of the move. -/
+/-- **How much moved.** The other days get back in full the pressure that left the window, whether it moved there or only became smaller. It is what
+the window lost plus the extra rise of value on its days: when the market rises faster than before, the loss of the window alone shows too little of
+the move. -/
 theorem what_moved (C E : PaymentCycle) (length : E.days = C.days) {window : Finset ℕ} (inside : window ⊆ range C.days) :
     push E (range C.days \ window) - push C (range C.days \ window) = push C window - push E window ∧
       push C window - push E window = (C.gain window - E.gain window) + (rise E window - rise C window) := by
@@ -195,8 +195,8 @@ theorem what_moved (C E : PaymentCycle) (length : E.days = C.days) {window : Fin
   · linarith [parts C, parts E, push_month C]
   · rw [gain_eq, gain_eq]; ring
 
-/-- **What the main measure sees.** If value rises by the same amount on every day of the month, the gain of the chosen days minus that of as many
-average days is exactly the pressure on them. -/
+/-- **What the main measure sees.** If value rises by the same amount on every day of the month, the gain of the chosen days minus that of the same
+number of average days is exactly the pressure on them. -/
 theorem excess_is_pressure (C : PaymentCycle) {window : Finset ℕ} (inside : window ⊆ range C.days) (some_day : 0 < C.days) {v : ℝ}
     (even : ∀ t ∈ range C.days, C.value (t + 1) - C.value t = v) :
     C.gain window - #window / C.days * C.gain (range C.days) = push C window := by
