@@ -13,12 +13,11 @@ public import Mathlib.Tactic.Ring
 /-!
 # Cont, Kukanov and Stoikov (2014), sections 2.2 and 2.3: why price changes follow order flow
 
-In the stylised order book of the paper every price level behind the best one holds `D` shares, and
-orders arrive only at the best prices. The paper counts every share. The imbalance that one computes from quotes
-does not: when one large order takes more than the first queue between two quotes, it sees the first queue only. So
-the price change in ticks is the imbalance plus the shares that such sweeps took unseen, over `2 D`, with an error
-below one tick. The fewer shares go unseen, the closer a regression of price changes on the imbalance must come to
-the slope `1 / (2 D)` and to a perfect fit.
+In the stylised order book of the paper every price level behind the best one holds `D` shares, and orders arrive only at the best prices. The paper
+counts every share. The imbalance that one computes from quotes does not: when one large order takes more than the first queue between two quotes, the
+imbalance sees only the first queue. So the price change in ticks is the imbalance plus the shares that such sweeps took unseen, over `2 D`, with an
+error below one tick. The fewer shares go unseen, the closer a regression of price changes on the imbalance must come to the slope `1 / (2 D)` and to
+a perfect fit.
 -/
 
 @[expose] public section
@@ -45,12 +44,11 @@ noncomputable def demand (old new : Quote) : ℝ :=
 noncomputable def supply (old new : Quote) : ℝ :=
   (if new.ask ≤ old.ask then new.askSize else 0) - (if old.ask ≤ new.ask then old.askSize else 0)
 
-/-- What can happen between two quotes to the best price `p` with a queue of `q` shares when every level behind it
-holds `D` shares. A limit order joins the queue, or bids one tick more once the level is full. A cancellation or
-a market order takes part of the queue, or the last of it. The book does not tell these two apart, which is why
-the imbalance counts them alike. One order may also take `k` full levels more and stop anywhere in the next one,
-where it leaves `x` shares: a sweep. In a real book the levels behind differ and may be empty, and a new order may
-jump over several ticks. Both are left out here. -/
+/-- What can happen between two quotes to the best price `p` with a queue of `q` shares when every level behind it holds `D` shares. A limit order
+joins the queue, or bids one tick more once the level is full. A cancellation or a market order takes part of the queue, or the last of it. The book
+does not tell these two apart, which is why the imbalance counts them alike. One order may also take `k` more full levels and stop anywhere in the
+next one, where it leaves `x` shares: a sweep. In a real book the levels behind differ and may be empty, and a new order may jump over several ticks.
+Both are left out here. -/
 inductive Change (D : ℝ) : ℤ → ℝ → ℤ → ℝ → Prop
   | join {p q x} : 0 < x → q + x ≤ D → Change D p q p (q + x)
   | improve {p x} : 0 < x → x ≤ D → Change D p D (p + 1) x
