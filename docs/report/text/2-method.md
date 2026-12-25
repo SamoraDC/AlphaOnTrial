@@ -15,7 +15,7 @@ A study works like a clinical trial. The design is public before the data are op
 
 ## Which papers
 
-The {{n:studies}} papers come from a [list of {{n:catalogue}}](../../catalogue/README.md) that appeared in a journal or are widely used, and that public data can test. They were chosen because they are well known and because the data exist, with a
+The {{n:studies}} papers come from a [list of {{n:catalogue}}](../../../catalogue/README.md) that appeared in a journal or are widely used, and that public data can test. They were chosen because they are well known and because the data exist, with a
 weight on order books, and not drawn by lot. So the counts in this report describe these papers and not all of finance. The eight crypto futures of the order book studies were fixed from outside before any
 result was known: four of the largest on Binance in April 2023, and the five of an earlier study by other authors, with Bitcoin in both.
 
@@ -27,12 +27,12 @@ hash of the design. Any later change of the design or of the study’s own code 
 shared statistics does not close a study, but then all numbers are computed again, and the report says so. {{n:opened_once}} of the {{n:studies}} studies were opened once and blindly. The other {{n:not_blind}}, most of them from the first
 days of the project, were opened again after a correction or had been seen in part before, and their reports say why.
 
-One set of 96 days of order books was kept apart for a [final test](../../library/reserve/README.md). It was used once, for the only strategy that had earned something after costs. The
+One set of 96 days of order books was kept apart for a [final test](../../../library/reserve/README.md). It was used once, for the only strategy that had earned something after costs. The
 second reader of this test found that a study with a calendar of its own had read prices of seven of these days. Without them the result is the same.
 
 The Git history documents the order of designs and openings. It was written again on 25 December 2026, so that each commit of this project changes one file and names the owner of the repository as
-its author. Order, dates and contents are those of the original commits, except that an old access key and a folder of books and articles were taken out, and that commits named in files were translated
-into the new ones. The chapters name commits of the new history. Anybody can set a date in Git, so the history is a record and not an independent proof.
+its author. Order, dates and contents are those of the original commits, except that an old access key and files of other people (books, articles, prices, tools) were taken out, with the commits that touched
+nothing else, and that commits named in files were translated into the new ones. The chapters name commits of the new history. Anybody can set a date in Git, so the history is a record and not an independent proof.
 
 ## What counts as evidence
 
@@ -94,6 +94,6 @@ it, and marks what is evidence and what is only a hypothesis.
 ## What went wrong, and where it is told
 
 - The second readers, who are AI agents too, found mistakes, also in the shared statistics. They were corrected, everything was computed again, and the affected reports say so.
-- The first estimate after the opening of [the study that survived](../../papers/execution-timing/README.md) found no later day, because the program had kept rows of the sealed run. It was
+- The first estimate after the opening of [the study that survived](../../../papers/execution-timing/README.md) found no later day, because the program had kept rows of the sealed run. It was
   computed again without a change of the design or the code, so this counts as one opening. A test now looks for this mistake in every study.
 - Some weaknesses were found after the data were opened. They were not repaired quietly but written into the section *Deviations and limits* of the study.
