@@ -464,8 +464,6 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 - When the impact of a trade and the correlation of the signs fade as power laws, the variance of the price grows in proportion to time exactly when 2β + γ = 1; below 1 it grows faster (prices trend), above 1 more slowly (prices turn back). (`diffusive_iff`)
 - Some rule that knows the past earns money after costs exactly when the best forecast of the price move is sometimes larger than the cost of a round trip; how well the side of the next order is forecast does not enter. (`following_pays_iff`)
 
-**What decided the outcome**: the later data are still sealed.
-
 ## Decay of published stock signals
 
 **The argument of the paper**, [`PublicationDecay.lean`](../papers/publication-decay/PublicationDecay.lean), in the words of [the report](../papers/publication-decay/README.md#what-lean-proves):
@@ -517,8 +515,6 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 - Among all rules that deal at the prices of trades and know only the past, none earns on average if and only if the price of the next trade cannot be forecast. (`nobody_earns_iff`)
 - In such a market the average spread equals 2 R/(1-C) for the next trade and for every later one, whatever the sizes and also when the spread changes: the impact grows only as fast as the order flow forgets its side. (`spread_on_the_line`)
 - With a constant spread the paper's fast market maker earns exactly when it is wider than two fees plus 2 R/(1-C) of one trade, whatever moves the prices. (`earns_after_fee_iff`)
-
-**What decided the outcome**: the later data are still sealed.
 
 ## Trend following
 
