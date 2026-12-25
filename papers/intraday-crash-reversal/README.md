@@ -37,7 +37,7 @@ no code by the authors.
 
 ![Rise in the hour after a fall of more than 4% over time](results/effect.svg)
 
-Data: 45,576 public files, addresses and hashes in `results/results.json`. The design was public in commit `72256b7` before the later data were opened on 2026-12-24.
+Data: 45,576 public files, addresses and hashes in `results/results.json`. What is made from the data of [Binance Vision](https://data.binance.vision/) keeps its licence, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The design was public in commit `72256b7` before the later data were opened on 2026-12-24.
 <!-- /results -->
 
 ## The claim
