@@ -4,12 +4,12 @@ Welch and Goyal (2008), [A Comprehensive Look at The Empirical Performance of Eq
 *Review of Financial Studies* 21(4), 1455–1508. We used the journal version, on [Amit Goyal's page](https://sites.google.com/view/agoyal145)
 with the data; the [first](https://doi.org/10.3386/w10483) is of May 2004. Welch wrote an [R script](https://www.ivo-welch.org/professional/goyal-welch/).
 
-> **Resumo.** Dividendos, lucros, juros e outros indicadores famosos prometiam prever quanto a bolsa renderia acima do juro de
-> curto prazo, mas o artigo mostra que eles erram um pouco mais do que quem espera sempre a média do passado. Refizemos a conta:
-> 0,22 ponto de erro a mais por ano (0,23 no artigo), pouco demais para ter certeza. De 2006 a 2025 eles voltaram a errar mais
-> (0,31), mas vinte previsões anuais não bastam para um veredito. Lucro não foi demonstrado: o melhor sinal do artigo passou de um
-> ganho de 0,14% para uma perda de 0,05% ao mês, também incerta. Quem paga é quem sai da bolsa porque ela parece cara: deixou de
-> ganhar 0,51% ao mês, que ficou com quem manteve as ações. Descontado o risco menor que correu, a perda já não é clara.
+> **Summary.** Dividends, earnings, interest rates and other famous indicators promised to forecast how much stocks would earn above short-term
+> interest. The paper shows that they miss by a little more than somebody who always expects the average of the past. We repeated the calculation:
+> 0.22 points more error a year (0.23 in the paper), too little to be sure. From 2006 to 2025 they again missed by more (0.31), but twenty yearly
+> forecasts are not enough for a verdict. A profit is not shown: the paper's best signal went from a gain of 0.14% to a loss of 0.05% a month, which
+> is also uncertain. The payer is whoever leaves the stock market because it looks expensive: they missed 0.51% a month, which went to those who
+> kept their shares. Once their lower risk is counted, the loss is no longer clear.
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
