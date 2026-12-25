@@ -45,8 +45,8 @@ def missing(folder: Path, studies: List[Study]) -> List[str]:
     return [f"{s.slug}: write its name in the column 'study' of catalogue/papers.csv" for s in studies if s.slug not in named]
 
 
-def write(folder: Path, studies: List[Study]) -> List[str]:
-    """Refresh README.md in ``folder`` from papers.csv; its name if it changed."""
+def write(folder: Path, studies: List[Study], save: bool = True) -> List[str]:
+    """Refresh README.md in ``folder`` from papers.csv; its name if it changed. Without ``save`` the file stays as it is."""
     readme, papers = folder / "README.md", folder / "papers.csv"
     if not (papers.exists() and readme.exists()):
         return []
@@ -55,5 +55,6 @@ def write(folder: Path, studies: List[Study]) -> List[str]:
     new = f"{head}{START}\n{page(pd.read_csv(papers, keep_default_na=False), studies)}\n{END}{rest.split(END, 1)[1]}"
     if new == text:
         return []
-    readme.write_text(new, encoding="utf-8")
+    if save:
+        readme.write_text(new, encoding="utf-8")
     return [f"{folder.name}/README.md"]
