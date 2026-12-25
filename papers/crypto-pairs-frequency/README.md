@@ -123,15 +123,15 @@ then the roles have changed: whoever follows the rule pays the exchange and thos
 
 ## What Lean proves
 
-[`CryptoPairs.lean`](CryptoPairs.lean) looks at a pair that has come together. The rule measures the gap in standard deviations of each coin and against its old pace, but puts a dollar
-on each side. So the profit is the gap at the opening, less the lead that the old pace gave to the dear coin, plus a bet on the direction of the market, which vanishes only if both coins
-are equally restless. The gain is sure if and only if they are and the gap is wider than the difference of the old trends: a pair can come together and still lose. In calm markets the
-same gap in standard deviations is worth less, while the cost stays. Not shown: that any pair comes together. Returns are taken as small and the entry as made at the price of the signal.
+[`CryptoPairs.lean`](CryptoPairs.lean) first takes a pair that has come together. The rule measures the gap in standard deviations but puts a dollar on each side. So the profit before
+costs is the gap, turned into returns, less the lead that the old pace gave to the dear coin, plus a bet on the direction of the market. The gain is sure only if both coins are equally
+restless, which hardly happens: a pair can come together and still lose. The third theorem assumes instead that parts of the gap, open on average at the signal,
+are expected to shrink by a fixed share from look to look, and that the rest is a fair game. Then a pair pays on average only if the closing parts still open on arrival exceed the cost:
+up to one last delay, however long one holds. Not covered: shares that change, and a rule that closes when prices meet; the holding time is fixed in advance.
 
-**What went wrong.** [`CryptoPairsOutcome.lean`](CryptoPairsOutcome.lean) proves that trading often cannot rescue a pair: the rule pays exactly when the average round trip gains more
-than its four trades cost, and looking more often helps only if the added trips do so too. The gain of one trip follows from the profit before and after costs, at the last price of a
-candle: 0.99% in the sample and 0.53% later, against 0.6%. On the futures it was less than half of the cost. The theorem needs only that profits add up over the trips, as they do in our
-test. What it cannot give: the averages have an error, so a true gain below the cost is not proven, and the 0.6% is assumed.
+**What went wrong.** [`CryptoPairsOutcome.lean`](CryptoPairsOutcome.lean) proves that looking often helps only if the added round trips pay for themselves. From the profit before and
+after costs, the average trip gained 0.99% in the sample and 0.53% later, against 0.6%; on the futures less than half of its cost. If waiting never helps, every wait up to an hour paid in the
+sample, and later none of five minutes or more. These are averages with an error, at the last price of a candle, and the 0.6% is assumed.
 
 ## Deviations and limits
 
