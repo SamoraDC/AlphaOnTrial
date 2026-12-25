@@ -147,8 +147,8 @@ def missing(studies: List[Study]) -> List[str]:
     return out
 
 
-def write(folder: Path, studies: List[Study], results: Dict[str, Dict[str, Any]]) -> List[str]:
-    """Refresh the pages in ``folder``; the names of those that changed."""
+def write(folder: Path, studies: List[Study], results: Dict[str, Dict[str, Any]], save: bool = True) -> List[str]:
+    """Refresh the pages in ``folder``; the names of those that changed. Without ``save`` they stay as they are."""
     changed = []
     for name, start, end, block in (("README.md", START, END, lambda: page(studies, results)),
                                     ("PROOFS.md", PROVED, PROVED_END, lambda: theorems(studies))):
@@ -158,6 +158,7 @@ def write(folder: Path, studies: List[Study], results: Dict[str, Dict[str, Any]]
             head, rest = text.split(start, 1)
             new = f"{head}{start}\n{block()}\n{end}{rest.split(end, 1)[1]}"
             if new != text:
-                file.write_text(new, encoding="utf-8")
                 changed.append(f"{folder.name}/{name}")
+                if save:
+                    file.write_text(new, encoding="utf-8")
     return changed
