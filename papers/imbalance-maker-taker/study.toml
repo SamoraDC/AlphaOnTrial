@@ -109,3 +109,20 @@ says = [
   "If the price can move against an order at all, the average move after a fill is a loss, while the average move after an order that was not filled is none.",
   "Maker and taker of a trade together lose what the exchange keeps, and both lose exactly when the average move after the trade lies between the half-spread plus rebate and the half-spread plus fee.",
 ]
+
+[proof.outcome]
+module = "ImbalanceMakerTakerOutcome"
+theorems = ["ImbalanceMakerTakerOutcome.fills_decide", "ImbalanceMakerTakerOutcome.worth_of_a_place", "ImbalanceMakerTakerOutcome.the_choice_of_fills_ate_the_rebate", "ImbalanceMakerTakerOutcome.who_loses_at_which_fees"]
+says = [
+  "Whatever decides who is filled, a maker earns exactly when his rebate is larger than the average loss after a fill, and what the missed orders were worth never reaches him.",
+  "If a price that has moved against two orders has filled both, the place further in front is worth exactly the fills that only it gets, and in none of them has the price moved against the order.",
+  "With the measured averages all orders together are worth about nothing, so a test that fills by a coin shows a gain, while the orders that the market fills lose; only a rebate above 0.87 would have helped.",
+  "At the measured move after a fill maker and taker both lose with the paper's fees, with those of regular clients and with the best public ones; the first in the queue gains with the paper's rebate and loses without it.",
+]
+
+[summary]
+note = "The imbalance of the two best queues foretells about 1 basis point a round trip in Bitcoin, in the paper's week and in 69 later days on another exchange; the paper's fees of 3 turn it into a loss of 1.9, and makers behind the first place in the queue lose too."
+who_pays = "By our estimate of the queues, owners of resting orders behind the first place: after a fill the price is 0.87 basis points against them; the taker who gains it pays more than that to the exchange."
+kind = "market making"
+horizon = "seconds"
+why = "The market fills a waiting order mostly when the price turns against it, which costs more than the rebate, and what the taker gains by the signal is less than half of the lowest public fees."
