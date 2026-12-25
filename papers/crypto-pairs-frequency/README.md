@@ -103,12 +103,12 @@ untested, in thinner contracts that may cost more than we charge. How much money
 
 **In the data.** The rule earned what others lost who bought the coin that had run ahead or sold the one that had fallen behind. Two things fit people in a hurry. Random pairs earned
 2.80% after costs in the sample, which may be chance but agrees with the paper: a price moved too far and came back, without any link between two coins. And the gain was made in the
-first minutes: 13.1% without a wait, 8.0% after five minutes, 0.3% after an hour. But a dealer who was slow to move his quotes would leave the same pattern, and candles do not show who
+first minutes: 13.1% without a wait, 8.0% after five minutes, 0.3% after an hour. But a dealer who was slow to move the quotes would leave the same pattern, and candles do not show who
 traded. *Who lost is a hypothesis.* For daily prices it has support: reversals pay mostly in small, little traded coins (Bianchi, Babiak and Dickerson
 [2022](https://doi.org/10.2139/ssrn.3239670); Zaremba and co-authors [2021](https://doi.org/10.1016/j.irfa.2021.101908)), and the first paper reads this as the pay of those who take the
 other side.
 
-**Why they accept it.** Whoever wants out of a small coin now does not compare it with another coin, and about 1% per round trip is little next to his fear or hope. *Hypothesis.* Since
+**Why they accept it.** Whoever wants out of a small coin now does not compare it with another coin, and about 1% per round trip is little next to fear or hope. *Hypothesis.* Since
 then the roles have changed: whoever follows the rule pays the exchange and those who quote the prices more than the convergence still brings, if a round trip costs 0.6%.
 
 **What changed.** Of four possible sources of the loss our numbers separate some:
