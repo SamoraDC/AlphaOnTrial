@@ -31,12 +31,12 @@ whole article in the [open copy of the University of Oxford](https://ora.ox.ac.u
 \* the 95% interval excludes “no effect”.
 
 - Left after the sample: **164%** of the effect in the sample (95% interval 111% to 296%). The drop is −0.92 (t = −2.85, p = 0.99).
-- Half-life, if it decayed exponentially from the end of the sample: none, the estimate did not fall (95% interval never to never).
+- Half-life, if it decayed exponentially from the end of the sample: none, the estimate did not fall, and the 95% interval allows no fall either.
 - What these data can show: an unchanged effect would come out above zero with probability 100%; the smallest effect that would be found with a probability of 80% is 0.44. If half of the effect were lost, this would show as a drop with probability 68%, and as *decayed* less often, since the effect must then also stay above zero.
 
 ![Lead-lag orders: gain after ten trigger events, at the price last seen over time](results/effect.svg)
 
-Data: 2614 public files, addresses and hashes in `results/results.json`. The design was public in commit `371311b` before the later data were opened on 2026-12-24.
+Data: 2,614 public files, addresses and hashes in `results/results.json`. The design was public in commit `371311b` before the later data were opened on 2026-12-24.
 <!-- /results -->
 
 ## The claim
@@ -164,9 +164,9 @@ backtest is a ceiling, not a forecast. The share of lost races that the trader m
 paper)*, and no less if the best races are the hardest to win. By late 2026 the paper gain had more than doubled, but what the filled orders earned,
 per order sent, had fallen to less than a tenth of its first value. A regular client pays 5.5 or more per order, which is above the paper gain of
 every half-year. So no speed helps them, unless the best races are the easier ones. The lowest public fee was 1.8 in most of 2026. Whoever closes the
-position a few seconds later pays it twice, and that is too much as well. Whoever waits for the next opposite order (as on p. 943) pays it once per
-order; then about 4% of the lost races are enough in late 2026, before any spread. The proof assumes that the missed orders would have kept their
-gain.
+position a few seconds later pays it twice, and that is too much as well. At the 1.5 of December 2026, paid twice, about 32% of the lost races would
+be enough, before any spread. Whoever waits for the next opposite order (as on p. 943) pays it once per order; then about 4% of the lost races are
+enough in late 2026, before any spread. The proof assumes that the missed orders would have kept their gain.
 
 ## Deviations and limits
 
