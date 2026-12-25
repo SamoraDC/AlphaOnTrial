@@ -1,110 +1,143 @@
 # How long can a market maker hold what he bought?
 
-Conrad and Wahal (2020), [The term structure of liquidity provision](https://doi.org/10.1016/j.jfineco.2019.09.008), *Journal of Financial Economics* 136(1),
-239–259. We read the [open working paper](https://conference.nber.org/conf_papers/f90128/f90128.pdf) of September 2016, whose pages and tables we cite, and of the
-journal version only the [abstract](https://ideas.repec.org/a/eee/jfinec/v136y2020i1p239-259.html). We searched and found no code by the authors.
+Conrad and Wahal (2020), [The term structure of liquidity provision](https://doi.org/10.1016/j.jfineco.2019.09.008), *Journal of Financial Economics* 136(1), 239–259. We read and cite the [open working paper](https://conference.nber.org/conf_papers/f90128/f90128.pdf) of September 2016 and, of the journal version, only the [abstract](https://ideas.repec.org/a/eee/jfinec/v136y2020i1p239-259.html). We found no code.
 
-> **Resumo.** TODO after opening
+> **Resumo.** Em ações dos EUA, um segundo depois de cada negócio ainda sobrava 1,46 ponto-base (centésimo de 1%) do valor negociado para quem tinha deixado a oferta no livro (2015). Esses dados são pagos; medimos o mesmo em oito futuros de criptomoedas da
+> Bybit, de junho de 2023 a dezembro de 2026. Ali o lado que espera perde 0,63, antes de qualquer taxa; a média é negativa em cada contrato e em cada semestre, sem mudança clara com o tempo. Não dá para operar com as taxas comuns: só uma devolução acima de 0,63
+> cobriria a perda média, e a Bybit paga no máximo 0,50 aos maiores formadores de mercado nos contratos mais negociados. Quem paga é o dono da ordem parada; mesmo assim, para quem precisa negociar e não sabe para onde o preço vai, esperar primeiro sairia 20% a 30% mais barato que uma ordem a mercado, pelas nossas ordens simuladas.
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
 | --- | --- | --- |
-| **not testable** | **sealed** | **sealed** |
+| **not testable** | **reversed** | **no** |
 
-| Estimate (t) | Published |
-| --- | ---: |
-|  | 2010-01 to 2017-12 |
-| **What the passive side has left one second after a trade**, basis points of the dollars traded, all contracts together | 1.46 |
-| How fast that falls within the first second, basis points per second, average contract | 0.65 (4.6)\* |
-| What is left after one second: contracts with coarse price steps minus those with fine ones, basis points |  |
-| What is left after one second: every order alike minus every dollar alike, basis points, average contract |  |
-| Profit of a filled resting order that is closed one second later, basis points per fill, average contract |  |
-| Yearly fall of what is left after one second, basis points per year, all contracts together | 0.13 |
+| Estimate (t) | Published | Ours, all other days |
+| --- | ---: | ---: |
+|  | 2010-01 to 2017-12 | 2023-06 to 2026-12 |
+| **What the passive side has left one second after a trade**, basis points of the dollars traded, all contracts together | 1.46 | −0.63 (−16.1)\* |
+| How fast that falls within the first second, basis points per second, average contract | 0.65 (4.6)\* | 0.37 (25.5)\* |
+| What is left after one second: contracts with coarse price steps minus those with fine ones, basis points |  | 0.082 (1.2) |
+| What is left after one second: every order alike minus every dollar alike, basis points, average contract |  | 0.070 (0.5) |
+| Profit of a filled resting order that is closed one second later, basis points per fill, average contract |  | −1.56 (−13.6)\* |
+| … the same after trading costs |  | −14.4 (−16.1)\* |
+| Yearly fall of what is left after one second, basis points per year, all contracts together | 0.13 | −0.029 (−0.6) |
 
 \* the 95% interval excludes “no effect”.
 
+- Size against the published number: −43% (95% interval −49% to −37%). Another market or period is used, so a difference may come from the market and not from time.
+
 ![What the passive side has left one second after a trade over time](results/effect.svg)
 
-Data: 160 public files, addresses and hashes in `results/results.json`. The later data are still sealed.
+Data: 1536 public files, addresses and hashes in `results/results.json`. The design was public in commit `371311b` before the later data were opened on 2026-12-24.
 <!-- /results -->
 
 ## The claim
 
-Whoever leaves an offer in the market and is taken at it earns half of the spread, the gap between the best buying and the best selling price, unless the
-price then moves against him. The *realized spread* measures what is left: the distance between the price of a trade and the mid-price some time later, usually
-five minutes. The authors take 0.1 second to ten minutes after every trade in US stocks and find a quick fall. One second after the trade 17 basis points (bp,
-hundredths of a percent) of the dollars traded were left in 2000, 0.16 in 2012 and 1.46 in 2015 (pp. 10–11; Figure 3 shows only about 0.9 for 2015, we keep the
-number of the text). A line through the points gives the moment at which nothing is left: 96 seconds for large stocks in 2000 and 3 in 2015, 128 and 18 for small
-ones (p. 4). The journal version has 1.9 bp in 2010 and 1.0 in 2017, after 0.1 second. So a market maker needs speed, and the horizon decides what one finds.
+Whoever leaves an offer in the market and is taken at it earns half of the spread, the gap between the best buying and the best selling price, unless the price then moves against him. The *realized spread* is what is left some time later, measured at the
+mid-price. The authors take 0.1 second to ten minutes after every trade in US stocks and find a quick fall. After one second 17 basis points (bp, hundredths of a percent) of the dollars traded were left in 2000, 0.16 in 2012 and 1.46 in 2015 (pp. 10–11; Figure
+3 shows only about 0.9 for 2015, we keep the number of the text). By their regression nothing is left after 96 seconds for large stocks in 2000 and after 3 in 2015, 128 and 18 for small ones (p. 4). The journal version has 1.9 bp in 2010 and 1.0 in 2017, after 0.1 second.
 
 ## Reproduction
 
-The quotes of all US stocks are sold, so the number cannot be repeated. We use the same formula (equation 2) on another market: eight futures on
-cryptocurrencies at Bybit, contracts without an end date, with every trade and a book every 0.1 second. The ten development days run from January to June
-2023. *Fine* and *coarse steps* are two halves of the contracts, sorted every day by the price step against the price; the coarse ones stand in for small stocks.
-
-<!-- table curve: Seconds, Paper, Development days, All together, t, Fine steps, Coarse steps, Every order alike -->
-| Seconds | Paper | Development days | All together | t | Fine steps | Coarse steps | Every order alike |
-| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 0.00 | 2.00 | 1.04 | 1.04 |  | 1.75 | 4.16 | 1.87 |
-| 0.10 | 1.30 | −0.17 | −0.17 |  | −0.16 | 0.19 | 0.38 |
-| 0.20 |  | −0.53 | −0.53 |  | −0.70 | −0.59 | 0.054 |
-| 0.50 |  | −0.68 | −0.68 |  | −0.94 | −0.76 | −0.080 |
-| 1.00 | 1.46 | −0.73 | −0.73 |  | −0.99 | −0.85 | −0.14 |
-| 5.00 |  | −0.68 | −0.68 |  | −1.04 | −0.97 | −0.29 |
-| 15.0 |  | −0.68 | −0.68 |  | −1.06 | −1.18 | −0.43 |
-| 60.0 |  | −0.79 | −0.79 |  | −0.73 | −1.59 | −0.55 |
-| 600 |  | 0.30 | 0.30 |  | 0.18 | −0.35 | −0.087 |
-<!-- /table -->
-*Basis points. 0 seconds: the effective spread that the trader in a hurry pays. Paper: 2015, working paper (pp. 10–11). The columns after "Development days"
-use the later days once they are open; ten days are too few for a t. "All together" adds up dollars, as the paper does; the rest are averages over contracts.
-Our book is up to 0.1 second old: horizons below half a second are rough, above all the first, and the effective spread is too high in a hurry.*
-
-- **Same shape, another level.** The curve falls at once, but where stocks had 1.46 bp left after a second, these futures were at −0.73.
-- **The fall per second hangs on one point.** Table 2 has 0.65 bp for large and 0.57 for small stocks (2015). We find 0.25 with fine and 0.56 with coarse steps, but only
-  0.14 and 0.29 without the unreliable first point (`results/regression.csv`). Only the coarse half has a moment without profit, after 0.85 second.
-- **The likely reason is the spread:** in Bitcoin one price step, less than a tenth of a basis point (`results/contracts.csv`). Two markets differ; no decay is shown.
+The quotes of US stocks are sold, so the number cannot be repeated. We use the same formula (equation 2) on eight cryptocurrency futures without an end date at Bybit, with every trade and a book every 0.1 second. *Fine* and *coarse steps* are two halves of the
+contracts, sorted every day by the price step against the price; coarse ones stand in for small stocks. On the ten development days, January to June 2023, the curve had **the same shape at another level**: it fell at once, but to −0.73 after a second, not
+1.46. **The fall per second hangs on one point.** Table 2 has 0.65 bp for large and 0.57 for small stocks (2015). We found 0.25 with fine and 0.56 with coarse steps, but only 0.14 and 0.29 without the point at 0.1 second ([table](results/regression.csv)).
 
 ## After the sample
 
-TODO after opening
+***Reversed* means below zero in another market, not a profit that turned into a loss with time.** On 86 days, June 2023 to December 2026, the passive side lost 0.63 bp within a second (interval −0.72 to −0.54). A tenth of the 1.46 would have shown.
+
+<!-- table curve: Seconds, Paper, Development days, All together, t, Fine steps, Coarse steps, Smaller than the queue, Whole best price -->
+| Seconds | Paper | Development days | All together | t | Fine steps | Coarse steps | Smaller than the queue | Whole best price |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.00 | 2.00 | 1.04 | 1.17 | 23.0 | 1.98 | 4.78 | 1.43 | 4.46 |
+| 0.10 | 1.30 | −0.17 | −0.21 | −8.08 | −0.16 | 0.18 | −0.41 | 0.15 |
+| 0.20 |  | −0.53 | −0.52 | −19.1 | −0.54 | −0.34 | −0.84 | −0.31 |
+| 0.50 |  | −0.68 | −0.59 | −16.4 | −0.62 | −0.44 | −1.03 | −0.33 |
+| 1.00 | 1.46 | −0.73 | −0.63 | −16.1 | −0.64 | −0.56 | −1.14 | −0.38 |
+| 5.00 |  | −0.68 | −0.70 | −11.1 | −0.73 | −0.77 | −1.33 | −0.49 |
+| 15.0 |  | −0.68 | −0.70 | −7.64 | −0.75 | −0.70 | −1.39 | −0.44 |
+| 60.0 |  | −0.79 | −0.64 | −4.73 | −0.62 | −0.70 | −1.45 | −0.32 |
+| 600 |  | 0.30 | −0.42 | −1.45 | −0.22 | 0.078 | −1.53 | 0.74 |
+<!-- /table -->
+*Basis points; above zero the passive side gains. 0 seconds: the effective spread, what the trader in a hurry pays. "All together", the paper's measure, adds up dollars, later days; "Development days" is the same before them. The rest are averages over
+contracts, later days. The last two split the market orders: smaller than what waited at the best price, or all of it. Our book is up to 0.1 second old: the first two rows are rough.*
+
+- **No last second to get out.** The loss is there after 0.2 second and lasts for a minute; after ten it cannot be told from zero. The fall of 0.37 per second leans on the first point; without it, it is 0.15 (fine) and 0.29 (coarse).
+- **It is no matter of one contract or one year.** The average is below zero in each contract, from −0.25 to −0.74 ([table](results/contracts.csv)), and in each half-year, from −0.51 to −0.83 ([table](results/calendar.csv)).
+  But in the two small contracts, ROSE and ENJ, the passive side gained on 48% and 43% of the days. There the loss may be chance.
+- **No change with time is shown.** The yearly fall is −0.03 (interval −0.15 to 0.09); the 0.13 of US stocks from 2010 to 2017 does not fit. All our days come after the article: no split at publication.
+- **Orders that fit into the queue left the larger loss.** After a second an order smaller than the queue left −1.14, one that took the whole best price −0.38. The large one moved the price further, by 4.84 against 2.56 (what it paid plus what the
+  other side lost), but paid far more, 4.46 against 1.43, for it reached into worse prices. So the loss seems to sit with those who wait at the best price. The table has no test of the gap, and *why it exists is open*. It is not about few dollars: see the next line.
+- **Two tests gave no answer.** Coarse steps leave 0.08 more than fine ones (−0.07 to 0.24), and counting orders instead of dollars adds 0.07 (−0.28 to 0.42).
 
 ## Can it be traded?
 
-Two traders can use the curve. **The passive one** leaves a buy and a sell order at the best prices every ten seconds, withdraws them after ten, and closes each
-fill after a second. **The follower** stands on the other side: when the market orders of a tenth of a second add up to an unusual amount, he trades in their
-direction and holds for 15 seconds, the time in which most of the impact in large stocks happens (abstract). Each order is worth 10,000 dollars and arrives
-0.1 second late, at the [fee](../../catalogue/fees.csv) of a client without discount. The data show no queue, so `results/maker.csv` has four answers for a resting
-order; the one that counts here puts it behind everybody who was there before. TODO after opening
+No, and the reason is the size of the loss, not a lack of data. Both rules are ours, with orders of 10,000 dollars that arrive 0.1 second late.
+
+**Waiting.** Every ten seconds a buy and a sell order at the best prices, withdrawn after ten. The public data show no queue, so there are four answers:
+
+<!-- table maker: Price steps, Filled, % filled, After 1 s, After 60 s, Two maker fees off, Out at the market, Break-even fee -->
+| Price steps | Filled | % filled | After 1 s | After 60 s | Two maker fees off | Out at the market | Break-even fee |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| fine | front | 72.8 | −0.45 | −0.58 | −4.45 | −9.93 | −0.23 |
+| fine | middle | 53.1 | −1.00 | −1.28 | −5.00 | −10.5 | −0.50 |
+| fine | back | 51.1 | −1.07 | −1.35 | −5.07 | −10.6 | −0.54 |
+| fine | through | 49.2 | −1.17 | −1.46 | −5.17 | −10.7 | −0.58 |
+| coarse | front | 43.3 | −0.87 | −1.20 | −4.87 | −17.2 | −0.44 |
+| coarse | middle | 34.2 | −1.95 | −2.25 | −5.95 | −18.2 | −0.98 |
+| coarse | back | 33.4 | −2.04 | −2.32 | −6.04 | −18.3 | −1.02 |
+| coarse | through | 32.4 | −2.21 | −2.48 | −6.21 | −18.4 | −1.10 |
+<!-- /table -->
+*Basis points per fill. "Front": filled first at its price; "back": after all who came before; "through": when the price passes. "Two maker fees off": out at the mid-price, fee 2. "Out at the market": pays book and fee. Below zero the last column is a rebate.*
+
+- **Every line loses before fees**, on average 1.56 at the end of the queue. Whoever leaves at the market with the [fees](../../catalogue/fees.csv) of a regular client loses 14.4.
+- **The rebate it would take** is 0.2 to 0.6 with fine and 0.4 to 1.1 with coarse steps, if the way out costs nothing but the fee. If the way out is another resting order that loses as much, twice that.
+- **What clients pay.** A regular client pays 2 per filled resting order, the best public tier 0. Market makers have to apply, but Bybit publishes its rates. By its page of [7 December 2026](https://www.bybit.com/en/help-center/article/Introduction-to-the-Market-Maker-Incentive-Program) it returns 0.20 to 0.50 in the most traded contracts and 0.20 to 0.60 in
+  others, the most to those with 1% of the weighted resting volume. From [August 2025](https://announcements.bybit.com/en/article/bybit-fee-structure-update-for-pro-and-market-maker-clients-blt06875b6d623e7581/) it was 0.075 to 0.25 in the most traded and up to 1.25 in the least traded. Earlier rates we did not find.
+- **Where something could be left.** In Bitcoin, Ether, Dogecoin and XRP ([same group](https://www.bybit.com/en/help-center/article/Group-Fee-Structure-Symbol-Grouping)) the average dollar lost 0.59 to 0.70, more than 0.50. The order at the very front lost 0.17, 0.36, 0.34 and, in XRP, nothing: first place plus the highest rebate might
+  pay, if the way out costs nothing. In ROSE and ENJ the average dollar lost 0.55 and 0.25, less than today's 0.60, but our orders lost 1.83 and 1.09 even at the front ([table](results/contracts.csv)).
+
+**Following.** The other side trades in the direction of an unusual amount of market orders and holds for 15 seconds. The price does go on, by 0.63 after a minute (t = 12.5), but half of that comes within the first 0.1 second ([table](results/horizon.csv)). An order 0.1 second
+late keeps 0.29, pays 11.0 to walk through the book, and loses 21.8 after regular fees, 14.7 after the best public ones ([table](results/delay.csv)).
 
 ## Who pays
 
-**In the authors' view.** Traders in a hurry pay the spread, and part of it goes on to those who know more: "Liquidity providers do not earn effective spreads
-because of losses to information" (p. 10). As an example of the informed they name fast traders (p. 2). They explain the lower profits by competition in price and
-speed (p. 11). Where the price step stops competition in price, more is left: a spread of one cent, the smallest step, adds 3.31 bp in large stocks below 10
-dollars (2015, Table 9, pp. 23–24). Coarse against fine steps is our version of that test.
+**In the authors' view.** Traders in a hurry pay the spread, and part of it goes on to those who know more: "Liquidity providers do not earn effective spreads because of losses to information" (p. 10). They name fast traders (p. 2). They explain the lower
+profits by competition in price and speed; in 2012 even US stocks left less than nothing after more than a second (p. 11). Where the price step stops competition, more is left: a spread of one cent adds 3.31 bp in large stocks below 10 dollars (Table 9).
 
-**In the data, why they accept it, what changed.** TODO after opening
+**In the data** the owner of the resting order pays. He earns 1.17 at the fill, and within a second the price moves 1.80 against him, the sum of 1.17 and 0.63. *Evidence*; the split is rough, the 0.63 is not. Elsewhere we find the same: 0.62 after ten seconds on [Binance's futures](../order-flow-imbalance),
+and a second after the fill 3.5 half-spreads on [its spot market](../market-making). The trader in a hurry wins these 0.63 but pays a fee of 5.5, so two regular clients both lose and the exchange earns. Winners include [fast orders that hit an old price](../exploratory-latency). A [crash](../intraday-crash-reversal) fills waiting buyers, and the price did not come back.
+
+**Why they accept it.**
+1. *Waiting is cheaper than hurrying.* With fine steps a filled order from the end of the queue cost 3.35, its loss after a minute and its fee. A market order cost 7.5, book and fee ("After 1 s" less "Out at the market" above, less the maker's fee).
+   With coarse steps it is 4.3 against 14.3. But only 51% and 33% were filled. Whoever then buys at the market pays 5.4 and 10.9 in all, a fifth to three tenths less than by hurrying (see the proof). *Evidence from simulated orders, for somebody without a
+   view on the next move. That many owners are such traders is a hypothesis.* In the model of Li, Wang and Ye ([2021](https://ideas.repec.org/a/eee/jfinec/v141y2021i3p968-980.html), abstract) cost-saving programs wait too,
+   but fast traders dominate where the spread is one step.
+2. *Rebates.* A dealer with the best contract gets back up to 0.50 of the 0.63. *The rates are public, who gets them is not.*
+3. *The average hides the skilled.* With fine steps the loss is 0.45 at the front of the queue, 1.07 at its end. On Binance, with real orders, Albers and others ([2025](https://arxiv.org/abs/2502.18625), abstract) find worse returns after likelier fills. *That some earn is a hypothesis.*
+
+**What changed.** Between 1.46 and −0.63 lie another market and other years. Luck, readers who learned, costs and rules, or a loser who left: for US stocks we can test none of the four. Our own years show no clear change, although the market did change:
+- *Fees and rebates.* A regular client paid 1 for a filled resting order in March 2023 and 2 from August at the latest ([our list](../../catalogue/fees.csv)); the 0.63 is before fees. A market order still costs 3.5 more in fees, so that reason to wait stayed. The top rebate for the
+  most traded contracts rose from 0.25 in August 2025 to 0.50 in December 2026.
+- *Speed.* On [9 December 2025](https://www.aap.com.au/aapreleases/cision20251209ae42250) Bybit announced 5 milliseconds for a round trip of institutions, down from 30. The loss was 0.56 in the half-year before and 0.58 in the one after.
+- *Orders for people only.* Selected market makers could offer prices that [programs cannot hit](https://www.bybit.com/en/help-center/article/Retail-Price-Improvement-RPI-Order). In our data they appear from 2025 on and only in ETC and ENJ (2.6% of the dollars in late 2026, averaged over the eight contracts), so they cannot have moved the 0.63. Bybit [announced their end](https://announcements.bybit.com/en/article/new-fee-structure-rpi-phase-out-passive-liquidity-protection-plan--arta469efa4263c/) for 15 December 2026. *That dealers fear programs is a hypothesis.*
 
 ## What Lean proves
 
-[`RealizedSpreadTerm.lean`](RealizedSpreadTerm.lean) describes one trade. With some probability the trader in a hurry knows where the price will go, and the quotes learn
-it after a random time (exponential law). All other movements favour neither side. This does not show that a market behaves so: in the model every order is
-filled at once; a real one is filled more often when the price is about to pass it.
+[`RealizedSpreadTerm.lean`](RealizedSpreadTerm.lean) describes one trade. The trader in a hurry may know where the price will go, and the quotes learn it after a random time (exponential law). The expected realized spread is then the half-spread minus an impact that grows with time.
+If the news takes more in the end than the half-spread, there is a profit before one moment and a loss after it, and quotes that learn twice as fast halve that time. After costs a waiting order earns exactly when the half-spread exceeds all costs and either
+the news is worth no more than the difference or the order is closed in time; otherwise no speed helps. In the model every order is filled at once, a real one more often when the price is about to pass it.
 
-1. The expected realized spread is the half-spread minus an impact that grows with the horizon: the falling curve.
-2. If the news takes more in the end than the half-spread, there is a profit before one moment and a loss after it. Quotes that learn twice as fast halve that time.
-3. After costs a waiting order earns exactly when the half-spread exceeds all costs of the round trip and either the news is worth no more than the difference
-   or the order is closed in time. Otherwise no speed helps.
+**What went wrong.** [`RealizedSpreadTermOutcome.lean`](RealizedSpreadTermOutcome.lean) asks two questions. *Is waiting a business?* Exactly when the half-spread earned at the fill plus the rebate exceeds the average move against the order, for any distribution of the two. We measured 1.17
+earned and a move of 1.80, half as much again. Only a rebate above 0.63 helps. *Why wait then?* A buyer waits, and buys at the market if nobody sold. If the price has no drift for him, what he misses costs exactly what filled
+orders lose. Waiting is then cheaper exactly when loss plus maker's fee is less than half-spread plus taker's fee, and the chance of a fill decides only how much he saves. With our numbers he pays 70% to 80% of a market order. Not shown: that he has no view, that
+a later market order costs the same, and that he loses like our orders, whose loss we took a minute after the fill and not at the end of the wait.
 
 ## Deviations and limits
 
-- **Another market and other years.** A difference from 1.46 mixes both. Only our own days, half-year by half-year, can show a change over time. The journal has
-  another sample than the version we could read. Every day counts the same here; the paper adds up the dollars of a year.
-- **One market order counts once**, at its average price; the paper counts its parts. Orders that met hidden offers for retail clients count too. Orders without
-  a valid book up to ten minutes later are left out (`results/calendar.csv`).
-- **Fills are simulated.** Nobody reacts to our orders, and our own size is not counted in the queue. The paper proposes no trade: both rules are ours.
-- **Known when the design was written:** the development days. There all eight contracts kept less per dollar than per order, so we made that the test of who
-  pays; small orders against orders that take the whole best price showed nothing clear (`results/curve.csv`). A loss was expected: on Binance's bitcoin perpetual,
-  the likelier a resting order is filled, the worse the return after it (Albers and others, [2025](https://arxiv.org/abs/2502.18625)); on its spot market simple
-  resting quotes lost before fees from 2020 to 2026 ([our study](../market-making)); a fee of 2 bp is many times the spread of Bitcoin.
+- **What could overturn the result:** first place in the queue together with a high rebate, a forecast that withdraws the order in time, or a reaction faster than our 0.1 second. We reject the average resting order, not every dealer.
+- **Another market and other years.** The journal has another sample than the version we could read. Every day counts the same here; the paper adds up the dollars of a year.
+- **One market order counts once** at its average price; the paper counts its parts. Orders that met hidden offers for people are in. Orders without a valid book up to ten minutes later are left out, 0.5% to 2.0% ([table](results/calendar.csv)).
+- **Fills are simulated.** Nobody reacts to our orders, and our own size is not counted in the queue. No table has rebates.
+- **Known when the design was written:** the development days. There all eight contracts kept less per dollar than per order; the later days do not confirm it. A loss was expected after Albers and others and [our study](../market-making) of Binance's spot market.
