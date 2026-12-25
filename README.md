@@ -3,8 +3,8 @@
 **What is left of published trading strategies?** Each study repeats a famous result of quantitative finance from public data, tests it on later data,
 subtracts the costs of trading, asks who pays for the gain, and proves the argument in the proof assistant Lean 4.
 
-The aim is not to attack the papers. It is to learn what works, where, for how long, and why. Like a clinical trial, every test has a design that is
-public before the data are opened, and every outcome is published.
+The aim is not to attack the papers. It is to learn what works, where, for how long, and why. Like a clinical trial, every test has a public design, for
+most studies from before anybody here had seen the later data, and every outcome is published.
 
 ![The verdicts of all studies in three bars: does the result repeat, is it there in later data, what is left after costs](docs/report/three_questions.svg)
 
@@ -42,7 +42,7 @@ Who pays:
 
 | Study | Paper | Unit | Published | Ours, in sample | After the sample (t) | Left | After costs (t) | Verdict |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| [Bitcoin momentum](papers/bitcoin-momentum/README.md) | Liu and Tsyvinski (2021), RFS | % next week per 1% this week | 0.19 | 0.19 | 0.12 (2.2)\* | 61% | 4.97 → 3.72 (1.8) | still positive |
+| [Bitcoin momentum](papers/bitcoin-momentum/README.md) | Liu and Tsyvinski (2021), RFS | % next week per 1% this week | 0.19 | 0.19 | 0.12 (2.2)\* | 61% | 4.97 → 3.72 (1.8)<br>% per week | still positive |
 
 Who pays:
 
@@ -52,21 +52,21 @@ Who pays:
 
 | Study | Paper | Unit | Published | Ours, in sample | After the sample (t) | Left | After costs (t) | Verdict |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| [Slow Bitcoin markets](papers/bitcoin-lead-lag/README.md) | Albers et al. (2021), AMF | R² in % | 28.9 | other data | 4.25 (6.1)\* | – | 0.058 → −11.0 (−42.7)\* | present |
-| [Choosing the moment to trade](papers/execution-timing/README.md) | Stoikov and Waeber (2016), QF | % of the spread | 33.3 | other data | 72.0 (15.1)\* | – | 0.90 → 0.31 (11.5)\* | present |
-| [What a backtest without delay invents](papers/exploratory-latency/README.md) | Albers et al. (2025), QF | basis points per order | 2.09 | 1.43 | 2.35 (17.4)\* | 164% | −0.38 → −11.5 (−62.6)\* | holds |
-| [Imbalance, taking or making](papers/imbalance-maker-taker/README.md) | Albers et al. (2025), arXiv | basis points per round trip | 1.96 | 1.91 | 1.93 (42.0)\* | 101% | 1.07 → −22.6 (−11.5)\* | holds |
-| [Market making with queue imbalance](papers/imbalance-market-making/README.md) | Cartea et al. (2018), AMF | Sharpe ratio a year | 13.0 | other data | 15.1 (8.6)\* | – | −1.52 → −4.14 (−23.3)\* | present |
-| [Cross-impact](papers/integrated-cross-ofi/README.md) | Cont et al. (2023), QF | points of R² | 27.0 | other data | −4.05 (−4.5)\* | – | −0.072 → −22.0 (−11.9)\* | reversed |
-| [Market making](papers/market-making/README.md) | Avellaneda and Stoikov (2008), QF | % of the risk of symmetric quotes | 48.0 | 51.5 | 56.5 (31.5)\* | 110% | −94.6 → −1,350 (−11.1)\* | holds |
-| [Mechanical arbitrage](papers/mechanical-arbitrage/README.md) | Budish et al. (2015), QJE | basis points | 0.74 | other data | 0.73 (22.0)\* | – | 0.88 → −22.2 (−146.5)\* | present |
-| [Negative drift of limit orders](papers/negative-drift/README.md) | DeLise (2024), arXiv | price steps | 0.45 | other data | 1.42 (14.4)\* | – | −1.95 → −4.07 (−29.4)\* | present |
-| [Side of the next trade](papers/next-trade-sign/README.md) | Muni Toke and Yoshida (2020), QF | percentage points | 3.00 | other data | 1.85 (12.0)\* | – | 0.72 → −21.7 (−12.0)\* | present |
+| [Slow Bitcoin markets](papers/bitcoin-lead-lag/README.md) | Albers et al. (2021), AMF | R² in % | 28.9 | other data | 4.25 (6.1)\* | – | 0.058 → −11.0 (−42.7)\*<br>basis points per round trip | present |
+| [Choosing the moment to trade](papers/execution-timing/README.md) | Stoikov and Waeber (2016), QF | % of the spread | 33.3 | other data | 72.0 (15.1)\* | – | 0.90 → 0.31 (11.5)\*<br>basis points of the value traded | present |
+| [What a backtest without delay invents](papers/exploratory-latency/README.md) | Albers et al. (2025), QF | basis points per order | 2.09 | 1.43 | 2.35 (17.4)\* | 164% | −0.38 → −11.5 (−62.6)\*<br>basis points per round trip | holds |
+| [Imbalance, taking or making](papers/imbalance-maker-taker/README.md) | Albers et al. (2025), arXiv | basis points lost per round trip | 1.96 | 1.91 | 1.93 (42.0)\* | 101% | 1.07 → −22.6 (−11.5)\*<br>basis points per round trip | holds |
+| [Market making with queue imbalance](papers/imbalance-market-making/README.md) | Cartea et al. (2018), AMF | Sharpe ratio a year | 13.0 | other data | 15.1 (8.6)\* | – | −1.52 → −4.14 (−23.3)\*<br>basis points per fill | present |
+| [Cross-impact](papers/integrated-cross-ofi/README.md) | Cont et al. (2023), QF | points of R² | 27.0 | other data | −4.05 (−4.5)\* | – | −0.072 → −22.0 (−11.9)\*<br>basis points per round trip | reversed |
+| [Market making](papers/market-making/README.md) | Avellaneda and Stoikov (2008), QF | % of the risk of symmetric quotes | 48.0 | 51.5 | 56.5 (31.5)\* | 110% | −94.6 → −1,350 (−11.1)\*<br>half-spreads per session | holds |
+| [Mechanical arbitrage](papers/mechanical-arbitrage/README.md) | Budish et al. (2015), QJE | basis points per gap | 0.74 | other data | 0.73 (22.0)\* | – | 0.88 → −22.2 (−146.5)\*<br>basis points per round trip | present |
+| [Negative drift of limit orders](papers/negative-drift/README.md) | DeLise (2024), arXiv | price steps | 0.45 | other data | 1.42 (14.4)\* | – | −1.95 → −4.07 (−29.4)\*<br>basis points per fill | present |
+| [Side of the next trade](papers/next-trade-sign/README.md) | Muni Toke and Yoshida (2020), QF | percentage points | 3.00 | other data | 1.85 (12.0)\* | – | 0.72 → −21.7 (−12.0)\*<br>basis points per round trip | present |
 | [Order flow imbalance](papers/order-flow-imbalance/README.md) | Cont et al. (2014), JFEC | R² in % | 65.0 | other data | 67.7 (68.1)\* | – | n/a | present |
-| [How far the book sees](papers/predictable-horizon/README.md) | Lucchese et al. (2024), IJF | average price changes | 3.89 | other data | 28.5 (7.3)\* | – | 1.03 → −21.8 (−12.3)\* | present |
-| [Fading impact of trades](papers/propagator-response/README.md) | Bouchaud et al. (2004), QF | % of the response with permanent impact | 96.0 | other data | 78.9 (41.0)\* | – | 0.48 → −16.3 (−18.4)\* | present |
-| [Term structure of realized spreads](papers/realized-spread-term/README.md) | Conrad and Wahal (2020), JFE | basis points of the dollars traded, all contracts together | 1.46 | other data | −0.63 (−16.1)\* | – | −1.56 → −14.4 (−16.1)\* | reversed |
-| [Spread, impact and volatility](papers/spread-impact-volatility/README.md) | Wyart et al. (2008), QF | % of the line | 108 | other data | 26.4 (−24.3)\* | – | −1.76 → −14.7 (−16.4)\* | reversed |
+| [How far the book sees](papers/predictable-horizon/README.md) | Lucchese et al. (2024), IJF | average price changes | 3.89 | other data | 28.5 (7.3)\* | – | 1.03 → −21.8 (−12.3)\*<br>basis points per round trip | present |
+| [Fading impact of trades](papers/propagator-response/README.md) | Bouchaud et al. (2004), QF | % of the response with permanent impact | 96.0 | other data | 78.9 (41.0)\* | – | 0.48 → −16.3 (−18.4)\*<br>basis points per round trip | present |
+| [Term structure of realized spreads](papers/realized-spread-term/README.md) | Conrad and Wahal (2020), JFE | basis points of the dollars traded | 1.46 | other data | −0.63 (−16.1)\* | – | −1.56 → −14.4 (−16.1)\*<br>basis points per fill | reversed |
+| [Spread, impact and volatility](papers/spread-impact-volatility/README.md) | Wyart et al. (2008), QF | % of the break-even spread | 108 | other data | 26.4 (−24.3)\* | – | −1.76 → −14.7 (−16.4)\*<br>basis points per fill | reversed |
 
 Who pays:
 
@@ -90,8 +90,8 @@ Who pays:
 
 | Study | Paper | Unit | Published | Ours, in sample | After the sample (t) | Left | After costs (t) | Verdict |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| [Forecasting the stock market](papers/equity-premium-prediction/README.md) | Welch and Goyal (2008), RFS | points per year | 0.23 | 0.22 | 0.31 (1.9) | 142% | −0.054 → −0.059 (−0.7) | too few data |
-| [Moving-average timing](papers/moving-average-timing/README.md) | Faber (2007), JWM | per year | 0.14 | 0.18 | 0.057 (0.2) | 32% | 0.050 (0.2) | nothing to follow |
+| [Forecasting the stock market](papers/equity-premium-prediction/README.md) | Welch and Goyal (2008), RFS | points per year | 0.23 | 0.22 | 0.31 (1.9) | 142% | −0.054 → −0.059 (−0.7)<br>% per month | too few data |
+| [Moving-average timing](papers/moving-average-timing/README.md) | Faber (2007), JWM | Sharpe ratio a year | 0.14 | 0.18 | 0.057 (0.2) | 32% | 0.050 (0.2) | nothing to follow |
 | [Pre-FOMC drift](papers/pre-fomc-drift/README.md) | Lucca and Moench (2015), JF | % per meeting | 0.36 | 0.36 | 0.13 (1.2) | 36% | 0.031 (0.3) | inconclusive |
 | [Pre-holiday returns](papers/preholiday-returns/README.md) | Ariel (1990), JF | % per holiday | 0.34 | 0.34 | 0.096 (2.7)\* | 28% | 0.13 → 0.030 (0.9) | decayed |
 | [Trend following](papers/time-series-momentum/README.md) | Moskowitz et al. (2012), JFE | % per month | 1.58 | 1.24 | 0.29 (1.1) | 23% | 0.44 → 0.19 (0.8) | inconclusive |
@@ -121,11 +121,11 @@ Who pays:
 | Study | Paper | Unit | Published | Ours, in sample | After the sample (t) | Left | After costs (t) | Verdict |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | [Pairs of coins](papers/crypto-pairs-frequency/README.md) | Fil and Kristoufek (2020), IEEE Access | % per month | 11.6 | 7.99 | −1.32 (−1.3) | −17% | 2.09 → −2.45 (−1.7) | mostly gone |
-| [The 101 formulas](papers/formulaic-alphas/README.md) | Kakushadze (2016), Wilmott | a year | 2.27 | other data | −0.0026 (0.0) | – | −1.52 → −26.2 (−2.4)\* | absent |
-| [Buying an hour's crash](papers/intraday-crash-reversal/README.md) | Zawadowski et al. (2006), QF | % | 1.93 | other data | −0.13 (−1.7) | – | −0.070 → −0.38 (−5.1)\* | absent |
-| [Residuals of common factors](papers/pca-statistical-arbitrage/README.md) | Avellaneda and Lee (2010), QF | a year | 1.44 | other data | −0.40 (−1.2) | – | −0.51 (−1.5) | absent |
-| [Perpetual against spot](papers/perpetual-arbitrage/README.md) | He et al. (2022), Working paper | per year | 3.79 | 4.13 | 2.30 (6.0)\* | 56% | 0.29 → 0.23 (1.0) | decayed |
-| [151 Trading Strategies](papers/trading-strategies-151/README.md) | Kakushadze and Serur (2018), Palgrave | a year | – | other data | 0.22 (2.1)\* | – | 2.42 → −19.8 (−1.5) | present |
+| [The 101 formulas](papers/formulaic-alphas/README.md) | Kakushadze (2016), Wilmott | Sharpe ratio a year | 2.27 | other data | −0.0026 (0.0) | – | −1.52 → −26.2 (−2.4)\*<br>% per year | absent |
+| [Buying an hour's crash](papers/intraday-crash-reversal/README.md) | Zawadowski et al. (2006), QF | % per trade | 1.93 | other data | −0.13 (−1.7) | – | −0.070 → −0.38 (−5.1)\* | absent |
+| [Residuals of common factors](papers/pca-statistical-arbitrage/README.md) | Avellaneda and Lee (2010), QF | Sharpe ratio a year | 1.44 | other data | −0.40 (−1.2) | – | −0.51 (−1.5) | absent |
+| [Perpetual against spot](papers/perpetual-arbitrage/README.md) | He et al. (2022), Working paper | Sharpe ratio a year | 3.79 | 4.13 | 2.30 (6.0)\* | 56% | 0.29 → 0.23 (1.0)<br>% per year | decayed |
+| [151 Trading Strategies](papers/trading-strategies-151/README.md) | Kakushadze and Serur (2018), Palgrave | Sharpe ratio a year | – | other data | 0.22 (2.1)\* | – | 2.42 → −19.8 (−1.5)<br>% per year | present |
 
 Who pays:
 
@@ -172,7 +172,7 @@ Who pays:
 
 | Study | Paper | Unit | Published | Ours, in sample | After the sample (t) | Left | After costs (t) | Verdict |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| [Volatility from three averages (HAR)](papers/har-volatility/README.md) | Corsi (2009), JFEC | % | 69.6 | 68.1 | 72.7 (14.9)\* | 107% | n/a | holds |
+| [Volatility from three averages (HAR)](papers/har-volatility/README.md) | Corsi (2009), JFEC | % of the variation explained | 69.6 | 68.1 | 72.7 (14.9)\* | 107% | n/a | holds |
 
 Who pays:
 
@@ -180,8 +180,11 @@ Who pays:
 
 \* the 95% interval excludes “no effect”.
 
-a → b: the version of the strategy that can be traded is not the one in the rest of the row; a is its result before costs, b its result after them.
+a → b: the version of the strategy that can be traded is not the one in the rest of the row; a is its result before costs, b its result after them. If this version has another unit, the unit stands below.
 <!-- /results -->
+
+For *Spread, impact and volatility* “no effect” means 100%, the spread at which a fast market maker breaks even, so its t-value measures the distance from
+there.
 
 **[The library of strategies](library/README.md)** says [what the studies teach so far](library/README.md#what-the-studies-teach-so-far) and puts
 every finished study on a shelf: what works after costs, what is there only before costs, what lost money and what cannot be decided yet, each with
@@ -255,7 +258,7 @@ python -m paperlab proofs                    # needs Lean: https://lean-lang.org
 python -m pytest -n 4
 ```
 
-Data and articles are not in the repository: they belong to their publishers. The code downloads the public files, and
+Data and articles are not part of the project: they belong to their publishers. The code downloads the public files, and
 `results/results.json` keeps the address, date and hash of each one.
 
 ## What this is not
@@ -266,8 +269,10 @@ Data and articles are not in the repository: they belong to their publishers. Th
 - Not peer review: studies, reviews and proofs were written by AI agents under the direction of the owner of the repository. Lean checks the proofs,
   and other agents checked the statistics again and found errors, which were corrected and are described in the reports. No human has checked the
   interpretation; that is left to the reader.
-- Not proof by dates: the history of this repository was written again on 25 December 2026, so that each commit changes one file. Contents, order and
-  dates are those of the original commits, and the commits named in the reports are those of the new history. Anybody can set a date in Git. The order of the work is documented, not independently proved.
+- Not proof by dates: the history of this repository was written again on 25 December 2026. Each commit of this project now changes one file and names
+  the owner as its author; older commits, from before the project, may change many files. Order, dates and contents are those of the original commits,
+  except that an old access key was removed and that commits named in files were translated into the new ones. Anybody can set a date in Git, so the order
+  of the work is documented, not independently proved.
 
 The trading project that used to be here is in the history of the repository, up to commit
 [`42706b2`](https://github.com/SamoraDC/AlphaOnTrial/tree/42706b2/legacy).
