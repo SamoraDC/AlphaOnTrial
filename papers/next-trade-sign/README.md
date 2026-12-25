@@ -4,10 +4,11 @@ Muni Toke and Yoshida (2020), [Analyzing order flows in limit order books with r
 intensities](https://doi.org/10.1080/14697688.2019.1637927), *Quantitative Finance* 20(1), 81–98. We read the last [arXiv
 version](https://arxiv.org/abs/1805.06682) (v3, August 2019), not the typeset article. No code of the authors was found.
 
-> **Resumo.** O artigo adivinha se a próxima ordem a mercado será de compra ou de venda, olhando o livro de ofertas e a última ordem: cerca de 85% de
-> acerto em ações de Paris. Aqueles dados não são públicos; em oito futuros de criptomoedas, de 2023 a 2026, o modelo acerta 73,4%, só 1,85 ponto a mais que repetir o
-> último lado, e em Bitcoin e Ether o livro não acrescenta nada visível. Acertar não paga: mesmo com o modelo mais de 90% seguro, o preço anda em média 2,6
-> centésimos de 1% a favor, e a ida e volta custa 22,5. Quem perde é o dono da oferta parada diante da ordem esperada, e também quem segue a previsão.
+> **Summary.** The paper guesses whether the next market order will buy or sell, from the order book and the last order: right in about 85% of the
+> cases in Paris stocks. Those data are not public; in eight crypto futures, from 2023 to 2026, the model is right in 73.4%, only 1.85 points more
+> than repeating the last side, and in Bitcoin and Ether the book adds nothing visible. Being right does not pay: even when the model is more than
+> 90% sure, the price moves on average 2.6 hundredths of 1% the right way, and a round trip costs 22.5. The losers are the owner of the offer
+> standing in front of the expected order, and also whoever follows the forecast.
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
