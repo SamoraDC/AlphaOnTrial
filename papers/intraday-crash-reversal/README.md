@@ -37,7 +37,7 @@ no code by the authors.
 
 ![Rise in the hour after a fall of more than 4% over time](results/effect.svg)
 
-Data: 45576 public files, addresses and hashes in `results/results.json`. The design was public in commit `72256b7` before the later data were opened on 2026-12-24.
+Data: 45,576 public files, addresses and hashes in `results/results.json`. The design was public in commit `72256b7` before the later data were opened on 2026-12-24.
 <!-- /results -->
 
 ## The claim
@@ -69,7 +69,7 @@ it to the design as a separate effect before any later day was opened.
 
 ## After the sample
 
-*Absent* means: not shown to be above zero, and less than half of the published size. In 8108 crashes on 1807 days from 2021 to November 2026 the
+*Absent* means: not shown to be above zero, and less than half of the published size. In 8,108 crashes on 1,807 days from 2021 to November 2026 the
 price fell on average by another 0.13% in the next hour. That may be chance (t = −1.7, interval −0.28% to 0.02%), but a rebound of 1.93%, or even a
 tenth of it, does not fit these data. Larger crashes did not rebound more (−0.095% per percent, t = −1.8). The average is below zero for each of the
 paper's nine filters ([`filters.csv`](results/filters.csv)), and also when Bitcoin's move is subtracted. After rises the price fell by 0.14% (t =
@@ -81,8 +81,8 @@ cannot be distinguished from zero:
 <!-- table together -->
 | Events that count | Events | Days | Fall % | Next hour % | Late buyer % | After costs % | t after costs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| an hour apart, as in the paper | 8108 | 1807 | 8.02 | −0.13 | −0.070 | −0.38 | −5.14 |
-| all | 30948 | 1808 | 7.71 | 0.13 | 0.14 | −0.18 | −2.09 |
+| an hour apart, as in the paper | 8,108 | 1,807 | 8.02 | −0.13 | −0.070 | −0.38 | −5.14 |
+| all | 30,948 | 1,808 | 7.71 | 0.13 | 0.14 | −0.18 | −2.09 |
 <!-- /table -->
 
 A t-value only measures how much luck there can be in the days of one year. It does not tell us whether the next year will be similar, and it does not
@@ -93,10 +93,10 @@ take into account that we picked this version because of its result. Year by yea
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 2021 | 428 | 202 | 8.19 | 0.60 | 0.44 | 0.26 | 1.04 |
 | 2022 | 623 | 249 | 6.58 | −0.34 | −0.32 | −0.64 | −3.85 |
-| 2023 | 1167 | 328 | 5.47 | −0.051 | 0.095 | −0.26 | −2.08 |
-| 2024 | 1320 | 336 | 6.53 | −0.17 | −0.16 | −0.48 | −3.10 |
-| 2025 | 2010 | 358 | 8.80 | −0.29 | −0.18 | −0.53 | −3.18 |
-| 2026 | 2560 | 334 | 9.66 | −0.28 | −0.14 | −0.42 | −2.28 |
+| 2023 | 1,167 | 328 | 5.47 | −0.051 | 0.095 | −0.26 | −2.08 |
+| 2024 | 1,320 | 336 | 6.53 | −0.17 | −0.16 | −0.48 | −3.10 |
+| 2025 | 2,010 | 358 | 8.80 | −0.29 | −0.18 | −0.53 | −3.18 |
+| 2026 | 2,560 | 334 | 9.66 | −0.28 | −0.14 | −0.42 | −2.28 |
 <!-- /table -->
 
 In 2021 the price still rose, but a profit after costs is not shown (t = 1.0). Since 2022 the average of the next hour has been below zero in every
@@ -114,8 +114,8 @@ The next table groups the crashes by how much the contract is traded:
 <!-- table liquidity -->
 | Traded a day, dollars | Events | Days | Fall % | Next hour % | Late buyer % | After costs % | t after costs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 10 to 50 million | 5334 | 1511 | 7.83 | −0.18 | −0.070 | −0.41 | −5.29 |
-| 50 to 250 million | 2178 | 1223 | 8.58 | −0.26 | −0.29 | −0.56 | −4.20 |
+| 10 to 50 million | 5,334 | 1,511 | 7.83 | −0.18 | −0.070 | −0.41 | −5.29 |
+| 50 to 250 million | 2,178 | 1,223 | 8.58 | −0.26 | −0.29 | −0.56 | −4.20 |
 | above 250 million | 596 | 468 | 7.63 | 0.49 | 0.45 | 0.27 | 1.17 |
 <!-- /table -->
 
