@@ -11,7 +11,8 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
-from data import AREAS, ROOT, Study  # noqa: E402
+from data import ROOT, Study  # noqa: E402
+from paperlab.report import number  # noqa: E402
 
 INK, MUTED, GRID, BAND, WHITE = "#191919", "#666666", "#e4e4e4", "#f3f3f3", "#ffffff"
 BLUE, ORANGE, AQUA, GRAY, RED = "#257de0", "#f47230", "#00b894", "#8f8f8f", "#dc3c3d"
@@ -23,7 +24,7 @@ plt.rcParams.update({"font.family": ["Inter", "DejaVu Sans"], "font.size": 8, "s
 
 # the signals of the order book studies in plain words
 SIGNALS = {"execution-timing": "Imbalance of the two best queues, one minute", "imbalance-market-making": "Imbalance, as a market maker reads it", "imbalance-maker-taker": "Strong imbalance",
-           "predictable-horizon": "Ten levels of the book, ten seconds", "next-trade-sign": "Side of the next order", "mechanical-arbitrage": "Gap between two Bitcoin futures",
+           "predictable-horizon": "Ten levels of the book, ten seconds", "next-trade-sign": "Side of the next order", "mechanical-arbitrage": "Gap between two Bitcoin futures, late contract only",
            "exploratory-latency": "Lead of another exchange", "propagator-response": "Foreseeable order flow", "bitcoin-lead-lag": "Books and trades of three markets, half a second",
            "spread-impact-volatility": "Copying the last large trade", "integrated-cross-ofi": "Order flow of eight contracts, next minute"}
 
@@ -78,11 +79,8 @@ def after_costs(studies: List[Study]):
         x = float(np.clip(net["t"], -edge, edge))
         axis.plot([0, x], [k, k], color=color, linewidth=1.6)
         axis.plot(x, k, "o" if abs(net["t"]) <= edge else "<", color=color, markersize=5.5, markeredgecolor=WHITE, markeredgewidth=0.8)
-        unit = s.effects[s.traded]["unit"].split(",")[0]
-        unit = {"per year": "Sharpe ratio a year", "a year": "Sharpe ratio a year", "basis points of the value traded": "basis points per order"}.get(unit, unit)
-        size = abs(net["estimate"])
-        value = f"{net['estimate']:,.0f}" if size >= 100 else signed(net["estimate"], 1 if size >= 10 else 2 if size >= 0.05 else 3)
-        axis.text(edge + 0.8, k, f"{value.replace('-', '−')} {unit}", va="center", fontsize=7, color=INK)
+        unit = s.unit(s.traded).replace("basis points of the value traded", "basis points per order")
+        axis.text(edge + 0.8, k, number(net["estimate"]) + ("" if unit.startswith("%") else " ") + unit, va="center", fontsize=7, color=INK)
     rows_axis(axis, [s.name for s, _ in found])
     axis.axvline(0, color=INK, linewidth=0.8)
     axis.set_xlim(-edge - 0.5, edge)
@@ -92,14 +90,14 @@ def after_costs(studies: List[Study]):
 
 
 def paper_to_pocket(studies: List[Study]):
-    """Monthly long-short strategies: published, our sample, later, and later after costs."""
+    """Monthly long-short strategies: published, our sample, later, and the version that can be traded before and after costs."""
     slugs = ["short-term-reversal", "time-series-momentum", "momentum", "betting-against-beta", "long-term-reversal", "triple-momentum", "industry-momentum", "value-and-size"]
     chosen = [next(s for s in studies if s.slug == slug) for slug in slugs]
     figure, axis = plt.subplots(figsize=(WIDE, 2.9), layout="constrained")
-    marks = [("published", GRAY, "o", WHITE), ("our repetition in the paper's sample", GRAY, "o", GRAY), ("later data, before costs", BLUE, "o", BLUE), ("later data, after costs", ORANGE, "D", ORANGE)]
+    marks = [("published", GRAY, "o", WHITE), ("repeated by us", GRAY, "o", GRAY), ("later data", BLUE, "o", BLUE), ("later, version that can be traded", ORANGE, "D", WHITE), ("the same after costs", ORANGE, "D", ORANGE)]
     for k, s in enumerate(chosen):
-        net = s.window(effect=s.traded).get("net", {}).get("estimate")
-        values = [s.effects[s.main].get("published"), s.window("in_sample").get("estimate"), s.window().get("estimate"), net]
+        traded = s.window(effect=s.traded)
+        values = [s.effects[s.main].get("published"), s.window("in_sample").get("estimate"), s.window().get("estimate"), traded.get("estimate"), traded["net"]["estimate"]]
         known = [v for v in values if v is not None]
         axis.plot([min(known), max(known)], [k, k], color=GRID, linewidth=2.2, zorder=1)
         for (label, edge, shape, fill), value in zip(marks, values):
@@ -108,7 +106,7 @@ def paper_to_pocket(studies: List[Study]):
     rows_axis(axis, [s.name for s in chosen])
     axis.axvline(0, color=INK, linewidth=0.8)
     axis.set_xlabel("% per month")
-    figure.legend(loc="outside upper left", ncols=4, frameon=False, fontsize=7.5, handletextpad=0.3, columnspacing=1.4)
+    figure.legend(loc="outside upper left", ncols=5, frameon=False, fontsize=7.5, handletextpad=0.3, columnspacing=1.4)
     return figure
 
 
@@ -141,9 +139,9 @@ def signal_and_cost(studies: List[Study]):
 def resting_orders(studies: List[Study]):
     """What a filled resting order has left some seconds later, before fees."""
     by = {s.slug: s for s in studies}
-    rows = [("All trades, one second later", by["realized-spread-term"].window()), ("Orders at the best price, ten seconds later (Binance)", by["order-flow-imbalance"].window(effect="resting_order_loss")),
-            ("End of the queue, imbalance rule", by["imbalance-market-making"].window(effect="resting_rule")), ("End of the queue, always quoting", by["realized-spread-term"].window(effect="resting_order")),
-            ("End of the queue, after a wide spread", by["spread-impact-volatility"].window(effect="resting")), ("End of the queue, newcomer", by["negative-drift"].window(effect="newcomer"))]
+    rows = [("Waiting side of all trades, one second", by["realized-spread-term"].window()), ("Best price on Binance, ten seconds", by["order-flow-imbalance"].window(effect="resting_order_loss")),
+            ("End of the queue, imbalance rule, ten seconds", by["imbalance-market-making"].window(effect="resting_rule")), ("End of the queue, always quoting, one second", by["realized-spread-term"].window(effect="resting_order")),
+            ("End of the queue, after a wide spread, ten seconds", by["spread-impact-volatility"].window(effect="resting")), ("End of the queue, newcomer, one second", by["negative-drift"].window(effect="newcomer"))]
     figure, axis = plt.subplots(figsize=(WIDE, 0.27 * len(rows) + 0.6), layout="constrained")
     for k, (label, window) in enumerate(rows):
         value = -abs(window["estimate"])
@@ -163,7 +161,7 @@ def latency(studies: List[Study]):
     table = next(s for s in studies if s.slug == "exploratory-latency").table("years")
     label = [h.replace(", first half", " I").replace(", second half", " II").replace("the paper's week", "paper") for h in table["Half-year"]]
     figure, (a, b) = plt.subplots(1, 2, figsize=(WIDE, 2.2), layout="constrained")
-    for axis, column, color, title, unit in ((a, "On paper, bp", BLUE, "Gain in a backtest without delay", " bp"), (b, "Filled %", ORANGE, "Orders that still find the price they saw", "%")):
+    for axis, column, color, title, unit in ((a, "On paper, bp", BLUE, "Gain in a backtest without delay, basis points", ""), (b, "Filled %", ORANGE, "Orders that still find the price they saw, %", "%")):
         y = table[column].to_numpy(float)
         axis.plot(range(len(y)), y, color=color, linewidth=2, marker="o", markersize=4.5, markeredgecolor=WHITE)
         axis.set_xticks(range(len(y)), label, rotation=35, ha="right", fontsize=7)
@@ -173,7 +171,8 @@ def latency(studies: List[Study]):
         axis.set_xlim(-0.6, len(y) - 0.4)
         axis.tick_params(axis="y", colors=MUTED)
         for k in (0, len(y) - 1):
-            axis.annotate(f"{y[k]:.3g}{unit}", (k, y[k]), xytext=(0, 6), textcoords="offset points", ha="center", fontsize=8)
+            below = k == 0 and y[1] > y[0]
+            axis.annotate(f"{y[k]:.3g}{unit}", (k, y[k]), xytext=(0, -13 if below else 6), textcoords="offset points", ha="center", fontsize=8)
     return figure
 
 
@@ -184,16 +183,18 @@ def final_test(studies: List[Study]):
     net = study.window(effect="must_trade")["net"]
     first = {"main": net, "added": study.window(effect="beyond_waiting")["net"] if study.window(effect="beyond_waiting").get("net") else study.window(effect="beyond_waiting")}
     names = [("main", "Choosing the moment instead of the end of the minute"), ("added", "The same rule added to a waiting limit order")]
-    figure, axis = plt.subplots(figsize=(WIDE, 1.5), layout="constrained")
+    figure, axis = plt.subplots(figsize=(WIDE, 1.85), layout="constrained")
     for k, (id, _) in enumerate(names):
         one, two = first[id], said[id]
         low, high = one["interval"] if one.get("interval") else (one["estimate"] - 2 * one["std_error"], one["estimate"] + 2 * one["std_error"])
-        for offset, x, a, b, color in ((-0.16, one["estimate"], low, high, GRAY), (0.16, two["estimate"], two["low"], two["high"], BLUE)):
+        for offset, x, a, b, color in ((-0.2, one["estimate"], low, high, GRAY), (0.2, two["estimate"], two["low"], two["high"], BLUE)):
             axis.plot([a, b], [k + offset] * 2, color=color, linewidth=1.8)
             axis.plot(x, k + offset, "o", color=color, markersize=6.5, markeredgecolor=WHITE, label=None if k else ("study, 86 days" if color == GRAY else "final test, 96 days kept apart for it"))
             axis.text(b + 0.05, k + offset, signed(x), va="center", fontsize=7.5)
     rows_axis(axis, [n for _, n in names])
     axis.axvline(0, color=INK, linewidth=0.8)
+    axis.set_xlim(-2.1, 0.65)
+    axis.set_xticks([-2, -1.5, -1, -0.5, 0, 0.5], ["−2", "−1.5", "−1", "−0.5", "0", "0.5"])
     axis.set_xlabel("basis points saved per order of 10,000 dollars, after the book and the fees")
     figure.legend(loc="outside upper left", ncols=2, frameon=False, fontsize=7.5)
     return figure
@@ -208,7 +209,7 @@ def signals_of_212(studies: List[Study]):
     a.bar(range(3), values, width=0.55, color=[GRAY, "#9cc4f2", BLUE])
     for k, value in enumerate(values):
         a.text(k, value + 0.015, f"{value:.2f}", ha="center", fontsize=8)
-    a.set_xticks(range(3), ["in the paper's\nsample", "until\npublication", "after\npublication"], fontsize=7.5)
+    a.set_xticks(range(3), ["in the paper’s\nsample", "until\npublication", "after\npublication"], fontsize=7.5)
     a.set_yticks([])
     a.set_ylim(0, max(values) * 1.15)
     a.set_title("Average signal, % per month before costs", loc="left", fontsize=8.5, fontweight="bold")
@@ -252,15 +253,14 @@ def windows(studies: List[Study]):
     for s in studies:
         if s.area != area:
             row, area = row + (0.7 if area is not None else 0), s.area
-        for name, color in (("in_sample", GRAY), ("after_sample", BLUE)):
-            w = s.window(name)
-            if w:
-                a, b = max(year(w["from"]), 1960), year(w["to"])
-                axis.barh(row, max(b - a, 0.35), left=a, height=0.62, color=color)
-        sample = s.paper.get("sample")
-        if not s.window("in_sample") and sample:
+        later, inside, sample = s.window(), s.window("in_sample"), s.paper.get("sample")
+        axis.barh(row, year(later["to"]) - max(year(later["from"]), 1960), left=max(year(later["from"]), 1960), height=0.62, color=BLUE)
+        if inside and s.slug != "market-making":  # a simulation has no years
+            a, b = max(year(inside["from"]), 1960), year(inside["to"])
+            axis.barh(row, max(b - a, 0.35), left=b - max(b - a, 0.35), height=0.62, color=GRAY)  # a sample of a week is drawn wider, and ends where it ends
+        elif sample and not inside:
             a, b = max(year(sample[0]), 1960), year(sample[1])
-            axis.barh(row, max(b - a, 0.35), left=a, height=0.62, facecolor=WHITE, edgecolor=GRAY, linewidth=0.9)
+            axis.barh(row, max(b - a, 0.35), left=b - max(b - a, 0.35), height=0.62, facecolor=WHITE, edgecolor=GRAY, linewidth=0.9)
         ticks.append(row); names.append(s.name); row += 1
     axis.set_yticks(ticks, names, fontsize=7)
     axis.set_ylim(row - 0.3, -0.7)
@@ -268,7 +268,7 @@ def windows(studies: List[Study]):
     axis.xaxis.grid(True, color=GRID, linewidth=0.6)
     axis.set_axisbelow(True)
     handles = [plt.Rectangle((0, 0), 1, 1, color=GRAY), plt.Rectangle((0, 0), 1, 1, facecolor=WHITE, edgecolor=GRAY), plt.Rectangle((0, 0), 1, 1, color=BLUE)]
-    figure.legend(handles, ["the paper's sample, repeated", "the paper's sample, data not public", "later data, tested once"], loc="outside upper left", ncols=3, frameon=False, fontsize=7.5)
+    figure.legend(handles, ["the paper’s sample, repeated", "the paper’s sample, data not public", "later data"], loc="outside upper left", ncols=3, frameon=False, fontsize=7.5)
     return figure
 
 
@@ -341,11 +341,11 @@ def three_questions(studies: List[Study]):
         return sum(s.verdict[key] in words for s in studies)
 
     pale_blue, pale_orange, neutral = "#9cc4f2", "#f9b48f", "#c9c9c9"
-    rows = [("Does it repeat on the paper's own years?", [("as published", among("reproduction", "reproduced"), BLUE), ("in part", among("reproduction", "partly"), pale_blue),
+    rows = [("Does it repeat on the paper’s own years?", [("as published", among("reproduction", "reproduced"), BLUE), ("in part", among("reproduction", "partly"), pale_blue),
                                                            ("no", among("reproduction", "not reproduced"), ORANGE)]),
             ("Is it there in later data?", [("clearly there", among("after_sample", "holds", "present", "still positive", "decayed"), BLUE),
                                             ("cannot be told", among("after_sample", "inconclusive", "nothing to follow", "too few data"), neutral),
-                                            ("gone", among("after_sample", "absent", "mostly gone"), pale_orange), ("reversed", among("after_sample", "reversed"), ORANGE)]),
+                                            ("not there", among("after_sample", "absent", "mostly gone"), pale_orange), ("reversed", among("after_sample", "reversed"), ORANGE)]),
             ("What is left after the costs of trading?", [("a gain", among("tradable", "yes"), BLUE), ("cannot be told from zero", among("tradable", "not shown"), neutral),
                                                           ("a loss", among("tradable", "no"), ORANGE)])]
     figure, axis = plt.subplots(figsize=(WIDE, 2.3), layout="constrained")
