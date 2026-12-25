@@ -85,19 +85,21 @@ unit = "% per month"
 
 [proof]
 module = "PublicationDecay"
-theorems = ["PublicationDecay.selection_alone_lowers_later_returns", "PublicationDecay.first_fall_bounds_the_bias"]
+theorems = ["PublicationDecay.selection_alone_lowers_later_returns", "PublicationDecay.first_fall_bounds_the_bias", "PublicationDecay.extra_fall_is_learned_iff"]
 says = [
-  "If only estimates above a bar are published, later data show less on average even when no effect has changed.",
-  "The fall before publication is at least the selection bias, and the extra fall after it contains none.",
+  "If luck is independent of the true effect and only estimates above a bar are published, later data show less on average with no trader involved, exactly when luck decides about some of the signals.",
+  "The fall before publication is at least the average luck of the published signals, exactly when traders and the calendar together did not raise the return in those months.",
+  "The extra fall after publication contains no luck, but it is the work of readers only if the calendar had taken just as much before publication as after it; comparing with signals still inside their samples in the same months removes a calendar that hit both groups alike, but not the luck in the fall since the sample.",
 ]
 
 [proof.outcome]
 module = "PublicationDecayOutcome"
-theorems = ["PublicationDecayOutcome.what_is_left_covers_the_cost", "PublicationDecayOutcome.their_cost_is_at_most", "PublicationDecayOutcome.most_is_left_where_trading_is_hard"]
+theorems = ["PublicationDecayOutcome.what_is_left_covers_the_cost", "PublicationDecayOutcome.their_cost_is_at_most", "PublicationDecayOutcome.more_is_left_where_dearer_or_less_crowded", "PublicationDecayOutcome.short_side_is_dearer_or_less_crowded"]
 says = [
-  "When equal traders compete for a return, however many they are, what they leave is at least their cost.",
+  "When equal traders compete for a return that was worth its cost, more of them leave less, down to their cost and never below it.",
   "If the average return after publication is the rest of such a competition, trading one of these signals costs the competitors at most 0.31% a month.",
-  "Two thirds of what is left lies on the short side, where the stock must also be borrowed.",
+  "Of two returns that were worth their cost, the one that keeps a larger part of itself loses a larger part to trading costs or has fewer competitors; with equally many traders the cost alone decides.",
+  "The short side keeps 54% of its in-sample return and the long side 33%: if both are such rests and luck inflated both alike, trading takes a larger part of the original return on the short side, or fewer compete there; the gap between the two shares is within its error, so it may be chance.",
 ]
 
 [summary]
