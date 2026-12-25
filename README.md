@@ -11,7 +11,7 @@ is not to knock papers down. It is to learn what works, where, for how long, and
 ## Scoreboard
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
-**30 studies.** Reproduction: reproduced 13, partly 6, not reproduced 1, not testable 10. After the sample: holds 5, present 6, still positive 3, decayed 2, inconclusive 5, mostly gone 1, absent 3, reversed 1, nothing to follow 3, too few data 1. Tradable after costs: not shown 16, no 11, not a strategy 3.
+**31 studies.** Reproduction: reproduced 13, partly 6, not reproduced 1, not testable 11. After the sample: holds 5, present 6, still positive 3, decayed 2, inconclusive 5, mostly gone 1, absent 3, reversed 2, nothing to follow 3, too few data 1. Tradable after costs: not shown 16, no 12, not a strategy 3.
 
 ### Bonds, currencies and commodities
 
@@ -40,6 +40,7 @@ Who pays:
 | [What a backtest without delay invents](papers/exploratory-latency/README.md) | Albers et al. (2025), QF | basis points per order | 2.09 | 1.43 | 2.35 (17.4)\* | 164% | −0.38 → −11.5 (−62.6)\* | holds |
 | [Imbalance, taking or making](papers/imbalance-maker-taker/README.md) | Albers et al. (2025), arXiv | basis points per round trip | 1.96 | 1.91 | 1.93 (42.0)\* | 101% | 1.07 → −22.6 (−11.5)\* | holds |
 | [Market making with queue imbalance](papers/imbalance-market-making/README.md) | Cartea et al. (2018), AMF | Sharpe ratio a year | 13.0 | other data | 15.1 (8.6)\* | – | −1.52 → −4.14 (−23.3)\* | present |
+| [Cross-impact](papers/integrated-cross-ofi/README.md) | Cont et al. (2023), QF | points of R² | 27.0 | other data | −4.05 (−4.5)\* | – | −0.072 → −22.0 (−11.9)\* | reversed |
 | [Market making](papers/market-making/README.md) | Avellaneda and Stoikov (2008), QF | % of the risk of symmetric quotes | 48.0 | 51.5 | 56.5 (31.5)\* | 110% | −94.6 → −1,350 (−11.1)\* | holds |
 | [Mechanical arbitrage](papers/mechanical-arbitrage/README.md) | Budish et al. (2015), QJE | basis points | 0.74 | other data | 0.73 (22.0)\* | – | 0.88 → −22.2 (−146.5)\* | present |
 | [Negative drift of limit orders](papers/negative-drift/README.md) | DeLise (2024), arXiv | price steps | 0.45 | other data | 1.42 (14.4)\* | – | −1.95 → −4.07 (−29.4)\* | present |
@@ -52,6 +53,7 @@ Who pays:
 - **What a backtest without delay invents**: The slow follower: he is filled mostly when the price does not move his way, and pays the book and two fees. Where a fast trader wins, the owner of the old quote pays.
 - **Imbalance, taking or making**: By our estimate of the queues, owners of resting orders behind the first place: after a fill the price is 0.87 basis points against them; the taker who gains it pays more than that to the exchange.
 - **Market making with queue imbalance**: Owners of resting orders, above all those who wait while their own queue is the short one; a newcomer who follows the rule is one of them.
+- **Cross-impact**: Whoever trades on the forecast pays the owners of the quotes and the exchange; nobody is seen to lose by noticing the flow of other assets late.
 - **Market making**: In the model, traders in a hurry; on Binance, the slow dealer himself, whose quotes are filled mostly when the price is running through them.
 - **Mechanical arbitrage**: Owners of resting orders in the inverse contract, who lose more when hit on the side of an open gap; and whoever trades the gap with public fees.
 - **Negative drift of limit orders**: The owners of waiting orders, most of all those at the end of the queue; the trader in a hurry gains the move and hands it to the exchange as a fee.
