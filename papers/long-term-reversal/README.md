@@ -26,13 +26,13 @@ Zimmermann](https://www.openassetpricing.com/) ([code](https://github.com/OpenSo
 | Losers minus winners, February to December, % per month | 0.12 | 0.59 (1.5) | −0.22 (−0.8) | 0.31 (0.5) | −0.28 (−0.9) |
 | Losers against the average stock, % per month | 0.54 | 0.86 (3.1)\* | 0.10 (0.4) | 0.026 (0.0) | 0.11 (0.4) |
 | Average stock against the winners, % per month | 0.14 | 0.50 (2.4)\* | 0.26 (2.1)\* | 0.69 (1.9) | 0.22 (1.7) |
-| Losers minus winners, stocks weighted by size, % per month |  | 0.72 (1.8) | 0.076 (0.2) | 0.91 (1.3) | −0.017 (−0.0) |
+| Losers minus winners, stocks weighted by size, % per month |  | 0.72 (1.8) | 0.076 (0.2) | 0.91 (1.3) | −0.017 (0.0) |
 | … the same after trading costs |  | 0.41 (1.0) | −0.23 (−0.7) | 0.60 (0.9) | −0.33 (−0.9) |
 
 \* the 95% interval excludes “no effect”.
 
 - Left after the sample: **27%** of the effect in the sample (95% interval −26% to 123%). The drop is 0.99 (t = 1.79, p = 0.040).
-- Half-life, if it decayed exponentially from the end of the sample: 8.76 years (95% interval 0 to never).
+- Half-life, if it decayed exponentially from the end of the sample: 8.76 years (95% interval: 0 years or longer, or no fall at all).
 - What these data can show: an unchanged effect would come out above zero with probability 98%; the smallest effect that would be found with a probability of 80% is 0.97. If half of the effect were lost, this would show as a drop with probability 33%, and as *decayed* less often, since the effect must then also stay above zero.
 - Most likely single break: 1943-06, from 3.60 to 0.53, p = 0.002 (searched from 1937-10 to 2022-02).
 
