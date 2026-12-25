@@ -112,8 +112,15 @@ says = [
 
 [proof.outcome]
 module = "BitcoinMomentumOutcome"
-theorems = ["BitcoinMomentumOutcome.pays_iff_prices_swing_enough", "BitcoinMomentumOutcome.calmer_prices_did_more"]
+theorems = [
+  "BitcoinMomentumOutcome.pays_iff_prices_swing_enough",
+  "BitcoinMomentumOutcome.calmer_prices_pay_less",
+  "BitcoinMomentumOutcome.calmer_prices_did_more",
+  "BitcoinMomentumOutcome.pays_on_average_not_surely",
+]
 says = [
-  "The gain of the rule grows with the square of the weekly swings, its trades only with the swings: it pays exactly when prices swing by more than a threshold given by cost and slope.",
-  "The rule can bear a quarter of the old cost; calmer prices took more of it than the smaller slope.",
+  "If the slope is positive, the timing of the rule earns more than its costs exactly when the weekly swing exceeds the fee times the churn, divided by the slope; churn is the average size of the change from one weekly return to the next, in units of the swing.",
+  "If all returns shrink by the same factor and nothing else changes, the slope stays, the gain of the rule shrinks with the square of the factor and its trades only with the factor, so with the same fee there is a swing below which it no longer pays.",
+  "By the measured averages the rule can bear a quarter of the old fee; the later swings alone would have left half of it, the later slope alone 61%, the later churn alone 83%.",
+  "By the measured averages the rule pays its fee since 2018 and needs only 39% of the swing that there was; but if its profit and noise stay as they are, a t-value of 2 takes more than 976 weeks, and we have 447.",
 ]
