@@ -87,8 +87,8 @@ unit = "per year"
 module = "FormulaicAlphas"
 theorems = ["FormulaicAlphas.sharpe_of_mix", "FormulaicAlphas.correlation_sets_the_ceiling", "FormulaicAlphas.the_mix_pays_first"]
 says = [
-  "Formulas that are alike and have the correlation ρ with each other have, together, the Sharpe ratio of one of them times the square root of n / (1 + (n − 1) ρ).",
-  "However many formulas are added, a mix of formulas that do not lose never exceeds the Sharpe ratio of one formula divided by the square root of the correlation.",
+  "Take n formulas that are alike and have the same correlation ρ, not below zero, with each other. Mixed in equal parts, they have the Sharpe ratio of one of them times the square root of n / (1 + (n − 1) ρ).",
+  "However many such formulas are added, if they do not lose and ρ is above zero, their mix never exceeds the Sharpe ratio of one formula divided by the square root of the correlation.",
   "Because purchases of one formula are set off against sales of another, the mix pays after costs whenever its formulas pay on average, even when it is scaled up to use the whole capital.",
 ]
 
