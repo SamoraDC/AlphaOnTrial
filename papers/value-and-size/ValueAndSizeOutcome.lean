@@ -21,8 +21,8 @@ namespace ValueAndSizeOutcome
 
 variable {Ω Stock Factor : Type*} [MeasurableSpace Ω] {P : Measure Ω} [Fintype Stock] [Fintype Factor] {best : ℝ} {n : ℕ}
 
-/-- `n` months of a strategy in a market with rational prices. The market, what a dollar is worth and the weights may be others in each month,
-but the weights are numbers fixed beforehand. For a strategy that follows a ranking, `Stock` is a place in it, such as the tenth cheapest company. -/
+/-- `n` months of a strategy in a market with rational prices. The market, what a dollar is worth and the weights may differ from month to month, but
+the weights are numbers fixed beforehand. For a strategy that follows a ranking, `Stock` is a place in it, such as the tenth cheapest company. -/
 structure FairMonths (P : Measure Ω) (Stock Factor : Type*) [Fintype Stock] [Fintype Factor] (best : ℝ) (n : ℕ) where
   market : Fin n → Market P Stock Factor
   worth : Fin n → Ω → ℝ
@@ -161,7 +161,7 @@ noncomputable def sampleT : ℝ := 2.38189
 
 /-- **What fair prices would have to allow.** `√(12 * best)` is the ceiling for a yearly return per unit of risk (Sharpe ratio), twelve
 uncorrelated months taken together. Only if it is above 0.33 can a fair strategy be expected to stand out from luck in the 418 months after
-the sample, and only if it is above 0.44 can one be expected to reach the t-value of value in the 342 months of the sample. -/
+the sample, and only if it is above 0.44 can one be expected to reach the t-value that value had in the 342 months of the sample. -/
 theorem fair_pay_needed [IsProbabilityMeasure P] (plan : FairMonths P Stock Factor best n) :
     ((n : ℝ) = months → 2 ≤ plan.standsOut → 0.33 < √(12 * best))
       ∧ ((n : ℝ) = sampleMonths → sampleT ≤ plan.standsOut → 0.44 < √(12 * best)) := by
@@ -173,9 +173,9 @@ theorem fair_pay_needed [IsProbabilityMeasure P] (plan : FairMonths P Stock Fact
     rw [time, sampleMonths, sampleT] at this
     exact Real.lt_sqrt_of_sq_lt (by linarith)
 
-/-- Without any assumption about prices: if the premium is what the later months show, and swings as they do, it takes more than 1530
-months, 127 years, until it is expected to reach a t-value of two. `σ` is the swing of a month that belongs to the measured t-value, which
-already allows for good and bad months that come in runs. -/
+/-- Without any assumption about prices: if the premium is what the later months show, and swings as they do, it takes more than 1530 months, 127
+years, before it is expected to reach a t-value of two. `σ` is the swing of a month that belongs to the measured t-value, which already allows for
+good and bad months that come in runs. -/
 theorem more_than_a_century {mean σ m : ℝ} (positive : 0 < mean) (noise : 0 < σ) (time : 0 ≤ m)
     (seen : expectedT mean σ months = t) (clear : 2 ≤ expectedT mean σ m) : 1530 < m := by
   have := (observations_needed (n := months) positive noise (by norm_num [months]) time (by norm_num : (0 : ℝ) < 2)).1 clear
