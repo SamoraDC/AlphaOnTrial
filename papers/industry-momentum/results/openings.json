@@ -1,0 +1,10 @@
+[
+ {
+  "inherited": true,
+  "opened": "2026-12-23",
+  "effects": [
+   "industry_momentum"
+  ],
+  "note": "in the old project, under the protocol of commit `875fbf2`"
+ }
+]
