@@ -6,11 +6,11 @@ public import MechanicalArbitrage
 /-!
 # Budish, Cramton and Shim (2015) on Bitcoin, 2023 to 2026: the prize is the same for all, the cost is not
 
-A gap between two contracts on the same asset is open to everybody. What it leaves after the book, `left`, depends on the gap and on how late a
-trader comes. What he pays depends on his fee, and he pays it four times: both contracts, in and out. He may choose his gaps by what he sees when
-they open. All numbers are in basis points of one leg.
+A gap between two contracts on the same asset is open to everybody. What it leaves after the cost of the order book, `left`, depends on the gap and on
+how late a trader comes. What this trader pays depends on their fee, and they pay it four times: for both contracts, when they open the position and
+when they close it. They may choose gaps by what they see when the gaps open. All numbers are in basis points of one leg.
 
-The first two theorems hold for gaps of any distribution: who can earn from speed and choice at all, and how much. The others put our numbers in.
+The first two theorems hold for gaps of any distribution: who can earn from speed and choice at all, and how much. The others insert our numbers.
 -/
 
 @[expose] public section
@@ -27,7 +27,7 @@ def Rule (P : Measure Ω) (take : Ω → ℝ) : Prop := AEStronglyMeasurable tak
 /-- Profit per gap seen of a trader who follows `take`, when a round trip leaves `left` after the book and costs `cost` in fees. -/
 noncomputable def profit (P : Measure Ω) (left : Ω → ℝ) (cost : ℝ) (take : Ω → ℝ) : ℝ := ∫ ω, take ω * (left ω - cost) ∂P
 
-/-- What the gaps are worth to somebody with this cost: only what exceeds it counts. -/
+/-- What the gaps are worth to somebody with this cost: only the part above the cost counts. -/
 noncomputable def worth (P : Measure Ω) (left : Ω → ℝ) (cost : ℝ) : ℝ := ∫ ω, max (left ω - cost) 0 ∂P
 
 /-- This is the paper's own prize for one jump, with the cost of the trader in the place of half of the spread. -/
@@ -73,11 +73,11 @@ theorem worth_pos_iff {left : Ω → ℝ} (known : Integrable left P) (cost : �
       exact (lt_max_of_lt_left (by linarith)).ne'
   rw [same]
 
-/-- **Speed and choice help only below a certain fee.** `left delay ω` is what gaps that look like `ω` when they open leave on average to a trader
-who comes `delay` seconds late. If no kind of gap gets better by waiting, there are a delay and a way to choose that earn money exactly when some
-gaps leave more than four fees without any delay. So a fee is a wall and not a tax: what lies below it earns nothing at any speed and by any choice.
-Nothing is assumed about how the gaps are distributed. The assumption about waiting can fail in a market: a distance may first grow. A trader who
-chooses by what he sees after the opening is not covered. -/
+/-- **Speed and choice help only below a certain fee.** `left delay ω` is what gaps that look like `ω` when they open leave on average to a trader who
+comes `delay` seconds late. If waiting makes no kind of gap better, a delay and a way to choose that earn money exist exactly when some gaps leave
+more than four fees without any delay. So a fee works like a wall: gaps below it earn nothing at any speed and by any choice. Nothing is assumed about
+how the gaps are distributed. The assumption about waiting can fail in a market: a distance may first grow. A trader who chooses by what they see
+after the opening is not covered. -/
 theorem speed_helps_only_below_a_fee {left : ℝ → Ω → ℝ} (known : Integrable (left 0) P)
     (later_is_never_better : ∀ delay, 0 ≤ delay → ∀ᵐ ω ∂P, left delay ω ≤ left 0 ω) {fee : ℝ} :
     (∃ delay, 0 ≤ delay ∧ ∃ take, Rule P take ∧ 0 < profit P (left delay) (4 * fee) take) ↔ 0 < P {ω | 4 * fee < left 0 ω} := by
@@ -95,9 +95,9 @@ theorem speed_helps_only_below_a_fee {left : ℝ → Ω → ℝ} (known : Integr
     simp only [profit, onlyAbove_mul]
     exact (worth_pos_iff known _).2 some
 
-/-- **What choice can earn, and what a lower fee adds.** No way to choose earns more than `worth`, and taking exactly the gaps above the cost earns it.
-If the cost falls from `cost` to `cheaper`, the best choice gains at least the difference on every gap that paid before, and at most the difference on
-every gap that pays now. So a cheaper fee is worth little as long as few gaps exceed it. -/
+/-- **What choice can earn, and what a lower fee adds.** No way to choose earns more than `worth`, and taking exactly the gaps above the cost earns
+it. If the cost falls from `cost` to `cheaper`, the best choice gains at least the difference on every gap that paid before, and at most the
+difference on every gap that pays at the lower cost. So a lower fee is worth little as long as few gaps exceed it. -/
 theorem best_choice_and_a_lower_fee {left : Ω → ℝ} (known : Integrable left P) {cheaper cost : ℝ} (order : cheaper ≤ cost) :
     (∀ take, Rule P take → profit P left cost take ≤ worth P left cost)
       ∧ Rule P (onlyAbove left cost) ∧ profit P left cost (onlyAbove left cost) = worth P left cost
@@ -143,15 +143,15 @@ end Any
 /-- An average round trip without delay, at mid-prices. -/
 noncomputable def atMid : ℝ := 1.13543
 -- measured: both_legs[Delay, s = 0][Half-spreads]
-/-- The least that its four orders at the market pay to the book, whatever their size. -/
+/-- The least that the four orders at the market lose to the order book, whatever their size. -/
 noncomputable def halfSpreads : ℝ := 0.109571
 -- measured: both_legs[Delay, s = 0][Before fees]
 /-- What an order of 10,000 dollars in each leg keeps after the book and before fees. -/
 noncomputable def beforeFees : ℝ := 0.197185
 -- measured: both_legs[Delay, s = 0][After the best fees]
 noncomputable def afterBestFees : ℝ := -8.09897
-/-- The best public fee for one order: a quarter of what the four fees took, averaged over the 78 days on which the book held every order. Over all 86
-days it is a little lower, 2.04 instead of 2.07; the theorems below leave more room than that. -/
+/-- The best public fee for one order: a quarter of what the four fees took, averaged over the 78 days on which the book had enough waiting orders for
+every order of ours. Over all 86 days it is a little lower, 2.04 instead of 2.07; the theorems below leave more room than that. -/
 noncomputable def bestFee : ℝ := (beforeFees - afterBestFees) / 4
 -- measured: paper[Number = … mean, bp][Later days]
 /-- What the average gap promises when it opens. -/
@@ -159,12 +159,12 @@ noncomputable def meanPromise : ℝ := 0.771773
 -- measured: paper[Number = … 99th percentile, bp][Later days]
 /-- One gap in a hundred promises more than this: the percentile of each day, averaged over the days. -/
 noncomputable def topPromise : ℝ := 1.9785
-/-- What the smallest orders kept on average beyond the promise, because the price overshoots when the distance comes back. -/
+/-- What the smallest orders kept on average beyond the promise, because the distance moves beyond its usual value when it comes back. -/
 noncomputable def overshoot : ℝ := atMid - halfSpreads - meanPromise
 
-/-- **What went wrong: the wall stands above nearly all gaps.** Take a day like our average one: at most one gap in a hundred promises more than
-the measured percentile. For whoever pays the best public fee or a higher one, a gap that leaves more than four fees is then one of two things: it
-promised more than that percentile, or it kept over twenty times the average overshoot (5 basis points) beyond its promise. So at most one gap in a
+/-- **What went wrong: the wall stands above nearly all gaps.** Take a day like our average day, on which at most one gap in a hundred promises more
+than the measured percentile. For whoever pays the best public fee or a higher one, a gap that leaves more than four fees is then one of two things:
+it promised more than that percentile, or it kept over twenty times the average overshoot (5 basis points) beyond its promise. So at most one gap in a
 hundred pays, plus the share of those lucky ones. Nothing is assumed about how large that share is, and we did not measure it; the average overshoot
 only says how far away it is. -/
 theorem a_public_fee_needs_a_rare_gap [IsProbabilityMeasure P] {promise left : Ω → ℝ} (rare : P.real {ω | topPromise < promise ω} ≤ 1 / 100)
@@ -182,17 +182,18 @@ theorem a_public_fee_needs_a_rare_gap [IsProbabilityMeasure P] {promise left : �
     _ ≤ P.real {ω | topPromise < promise ω} + P.real {ω | promise ω + 20 * overshoot < left ω} := measureReal_union_le _ _
     _ ≤ 1 / 100 + P.real {ω | promise ω + 20 * overshoot < left ω} := by linarith
 
-/-- **Without choice every public fee loses.** Whoever takes every gap with four orders at the market and earns something, at any speed, pays less than
-a seventh of the best public fee. `average delay` is what a gap leaves on average; without delay it is at most what the smallest order kept, which
-pays only the half-spreads. That waiting makes the average worse is what we saw at five delays up to one second (`results/both_legs.csv`). -/
+/-- **Without choice, every trader who pays a public fee loses.** Whoever takes every gap with four orders at the market and earns something, at any
+speed, pays less than a seventh of the best public fee. `average delay` is what a gap leaves on average; without delay it is at most what the smallest
+order kept, which pays only the half-spreads. That waiting makes the average worse is what we saw at five delays up to one second
+(`results/both_legs.csv`). -/
 theorem who_earns_pays_less_than_a_seventh {average : ℝ → ℝ} (later_is_never_better : ∀ delay, 0 ≤ delay → average delay ≤ average 0)
     (start : average 0 ≤ atMid - halfSpreads) {fee delay : ℝ} (late : 0 ≤ delay) (earns : 0 < average delay - 4 * fee) : 7 * fee < bestFee := by
   have worse := later_is_never_better delay late
   have start_is_small : 7 * (atMid - halfSpreads) < 4 * bestFee := by norm_num [atMid, halfSpreads, bestFee, beforeFees, afterBestFees]
   linarith
 
-/-- The assumptions of the first theorem are possible, and both sides of the wall too: gaps that all start at ten basis points and lose one per second
-earn something at a fee of two and nothing at a fee of three. -/
+/-- The assumptions of the first theorem can hold, and both sides of the wall can occur: gaps that all start at ten basis points and lose one per
+second earn something at a fee of two and nothing at a fee of three. -/
 example : let left : ℝ → ℝ → ℝ := fun delay gap => gap - delay
     Integrable (left 0) (Measure.dirac 10) ∧ (∀ delay, 0 ≤ delay → ∀ᵐ gap ∂(Measure.dirac (10 : ℝ)), left delay gap ≤ left 0 gap)
       ∧ 0 < Measure.dirac (10 : ℝ) {gap | 4 * 2 < left 0 gap} ∧ ¬ 0 < Measure.dirac (10 : ℝ) {gap | 4 * 3 < left 0 gap} := by
@@ -202,8 +203,8 @@ example : let left : ℝ → ℝ → ℝ := fun delay gap => gap - delay
   · norm_num
   · norm_num
 
-/-- The third is about something, and its bound cannot be lowered: if 99 gaps in a hundred promise one basis point and one promises ten, and each keeps
-its promise, then the assumption holds, exactly one gap in a hundred pays the best public fee, and none is lucky. -/
+/-- The assumptions of the third theorem can hold, and its bound cannot be lowered: if 99 gaps in a hundred promise one basis point and one promises
+ten, and each keeps its promise, then the assumption holds, exactly one gap in a hundred pays the best public fee, and none is lucky. -/
 example : let P : Measure ℝ := ENNReal.ofReal (99 / 100) • Measure.dirac 1 + ENNReal.ofReal (1 / 100) • Measure.dirac 10
     IsProbabilityMeasure P ∧ P.real {gap | topPromise < gap} = 1 / 100 ∧ P.real {gap | 4 * bestFee < gap} = 1 / 100
       ∧ P.real {gap | gap + 20 * overshoot < gap} = 0 := by
