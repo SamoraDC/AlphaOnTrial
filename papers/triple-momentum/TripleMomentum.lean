@@ -7,11 +7,11 @@ public import Mathlib.Data.Fintype.BigOperators
 /-!
 # Chen, Chen, Hsin and Lee (2014): do three signals at once show that investors misjudge them together?
 
-Stocks are sorted into fifths by revenue surprise, earnings surprise and past return. The paper finds that returns rise with every
-signal and that the stocks which are best in all three beat those which are worst in all three by most, and reads this as a sign that
-investors underestimate the *joint* meaning of the news. Three theorems ask which numbers can show that the signals act jointly. The size
-of the crossed return never can. Returns that rise with every signal are there without it. What does show it is that the gain of one signal
-depends on the level of another, and the paper has such a number too: price momentum is stronger after good company news than after bad (Table 7).
+Stocks are sorted into fifths by revenue surprise, earnings surprise and past return. The paper finds that returns rise with every signal and that the
+stocks which are best in all three beat those which are worst in all three by the widest margin, and reads this as a sign that investors underestimate
+the *joint* meaning of the news. Three theorems ask which numbers can show that the signals act jointly. The size of the crossed return never can.
+Returns can rise with every signal without any joint effect. What does show it is that the gain of one signal depends on the level of another, and the
+paper has such a number too: price momentum is stronger after good company news than after bad (Table 7).
 
 The first and the third theorem are about averages of the 125 portfolios and hold for any returns of any stocks. A joint effect in them need not be
 a mistake: it may be a reward for risk, or the stocks with the best earnings and the best price may also be smaller or have more extreme news.
@@ -41,7 +41,7 @@ namespace Separate
 def expected (M : Separate Stock) (i : Stock) : ℝ :=
   M.base + M.fromRevenue (M.revenue i) + M.fromEarnings (M.earnings i) + M.fromPrice (M.price i)
 
-/-- What the best fifth of a signal earns more than the worst when the other signals are the same. -/
+/-- How much more the best fifth of a signal earns than the worst when the other signals are the same. -/
 def ownPart (g : Fin 5 → ℝ) : ℝ := g 4 - g 0
 
 end Separate
@@ -51,7 +51,7 @@ open Separate
 /-- Average over a portfolio in which every stock counts the same. -/
 noncomputable def average (S : Finset Stock) (x : Stock → ℝ) : ℝ := (∑ i ∈ S, x i) / S.card
 
-/-- What the portfolio `long` earns more than the portfolio `short`. -/
+/-- How much more the portfolio `long` earns than the portfolio `short`. -/
 noncomputable def spread (long short : Finset Stock) (x : Stock → ℝ) : ℝ := average long x - average short x
 
 theorem average_of_equal {S : Finset Stock} (some : S.Nonempty) {x : Stock → ℝ} {c : ℝ} (h : ∀ i ∈ S, x i = c) : average S x = c := by
@@ -114,7 +114,7 @@ theorem returns_rise_with_every_signal (M : Separate Stock) (r : StrictMono M.fr
 def GoesWith (s : Stock → Fin 5) (long short : Finset Stock) : Prop :=
   ∀ g : Fin 5 → ℝ, Monotone g → average short (fun i => g (s i)) ≤ average long (fun i => g (s i))
 
-/-- A single sort earns its own part and what its stocks have of the other two signals. -/
+/-- A single sort earns the part of its own signal and what its stocks earn through the other two signals. -/
 theorem a_single_sort (base : ℝ) (own : Fin 5 → ℝ) (s : Stock → Fin 5) (x y : Stock → ℝ) {long short : Finset Stock}
     (someLong : long.Nonempty) (someShort : short.Nonempty) (inLong : ∀ i ∈ long, s i = 4) (inShort : ∀ i ∈ short, s i = 0) :
     spread long short (fun i => base + own (s i) + x i + y i) = ownPart own + spread long short x + spread long short y := by
@@ -178,7 +178,7 @@ theorem averaged_of_equal {weight gain : Fin 5 → Fin 5 → ℝ} {c : ℝ} (one
   between the two shows a joint effect as well; but the example below has a joint effect and no gap.
 
 The paper has 1.08% against 0.34% for price by revenue and 0.92% against 0.45% for price by earnings (Table 7, where the third signal is not held the
-same), and 1.44% against a sum of 1.37% (a regression, Table 6). These are averages of the past: whether a difference is more than chance is a question for a test, not for this theorem. -/
+same; its single cells give 0.22% instead of 0.45%), and 1.44% against a sum of 1.37% (a regression, Table 6). These are averages of the past: whether a difference is more than chance is a question for a test, not for this theorem. -/
 theorem what_shows_a_joint_mistake (cell : Cells Stock) (x : Stock → ℝ) :
     (OneByOne cell x ↔
       (∀ r e e' p p', spread (cell r e p) (cell r e p') x = spread (cell r e' p) (cell r e' p') x) ∧
