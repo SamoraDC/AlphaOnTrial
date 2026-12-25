@@ -14,9 +14,10 @@ market, and differ by observed covariates: the book, the last side, the recent f
 1. The activity cancels: the chance that the next order is of a kind depends on the covariates alone (`first_order`), and the
    parameters can be learned from the kinds of the orders without knowing the activity (`truth_wins`).
 2. A forecast beats a rule of thumb only where it contradicts the rule (`gain_over_rule`).
-3. To know the side is not to know the price. If the price is fair, an order that nobody expected moves it more, by exactly the amount that leaves a
-   follower of the forecast with nothing, however often they are right (`fair_price_charges_misses`). In general they gain exactly when their share of
-   hits exceeds a bound set by the two moves and their cost (`taker_gains_iff`).
+3. To know the side is not to know the price. If the price is fair, hits and misses cancel for a follower of the forecast, however often they are
+   right; so if hits are more frequent than misses and the price goes with the expected orders, it goes further with the unexpected ones
+   (`fair_price_charges_misses`). In general they gain exactly when their share of hits exceeds a bound set by the two moves and their cost
+   (`taker_gains_iff`).
 -/
 
 @[expose] public section
@@ -141,8 +142,9 @@ noncomputable def likelihood (μ : Measure Ω) (X : Ω → Covariate → ℝ) (a
   ∫ ω, ∑ i, intensity (activity ω) truth (X ω) i * log (share θ (X ω) i) ∂μ
 
 /-- **The unknown activity does not disturb the learning.** For any number of kinds and covariates, any law `μ` of the covariates and any activity,
-random and related to the covariates as it may be, no parameters have a higher likelihood than the true ones, and those with the same
-likelihood differ from them only by something that no ratio can show. This is (52) to (55) of the paper, the core of its Theorem 3.1.
+random and related to the covariates as it may be, no parameters have a higher likelihood on average than the true ones if the orders follow the
+model, and those with the same average differ from them only by something that no ratio can show. This is (52) to (55) of the paper, the core of its
+Theorem 3.1.
 
 `enough` is its condition [A3]: at active moments the covariates do not all lie in one plane through the origin. -/
 theorem truth_wins (X : Ω → Covariate → ℝ) {activity : Ω → ℝ} (active : ∀ ω, 0 ≤ activity ω)
