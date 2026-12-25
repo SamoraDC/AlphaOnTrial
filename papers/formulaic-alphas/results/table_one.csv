@@ -1,6 +1,6 @@
 Quantity,"Paper, median","Paper, mean","Ours, median","Ours, mean"
-Yearly Sharpe ratio before costs,2.224,2.265,-0.482717,-0.480381
-Yearly Sharpe ratio after costs,,,-1.62524,-1.59198
-"Traded per day, share of the capital",0.4752,0.5456,0.716144,0.783286
-Days held,2.104,2.391,1.39637,1.52084
-"Correlation of two formulas, %",14.31,15.86,7.00684,8.38192
+Yearly Sharpe ratio before costs,2.224,2.265,-0.0111704,-0.00257595
+Yearly Sharpe ratio after costs,,,-0.754451,-0.846529
+"Traded per day, share of the capital",0.4752,0.5456,0.709455,0.768278
+Days held,2.104,2.391,1.40971,1.51779
+"Correlation of two formulas, %",14.31,15.86,8.06837,9.42236
