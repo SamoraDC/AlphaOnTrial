@@ -10,7 +10,7 @@ public import Mathlib.Tactic.FinCases
 # Chen, Chen, Hsin and Lee (2014) after the sample: a mix cannot earn what none of its parts earns
 
 Three strategies are held side by side. The gain of the mix is the average of the gains of its parts, and so is its cost, less what is
-saved where one part buys what another sells. Mixing makes the result steadier; it does not lift it above the best part. The numbers are averages of
+saved where one part buys what another sells. So a mix can only pay if the saving alone would make one of its parts pay. The numbers are averages of
 the past. They are known only roughly, and the theorem about them says nothing about that error.
 -/
 
@@ -25,25 +25,43 @@ variable {Signal : Type*} [Fintype Signal]
 /-- Average over the signals, with the share of the capital that each of them gets. -/
 def mix (share x : Signal → ℝ) : ℝ := ∑ s, share s * x s
 
-/-- What is left of the mix when the part `saved` of the trading costs falls away: trades that cancel, patience, cheaper markets. -/
-def net (share gain cost : Signal → ℝ) (saved : ℝ) : ℝ := mix share gain - (1 - saved) * mix share cost
+/-- What the mix pays for trading if nothing is saved. A strategy held the wrong way round, with a negative share, costs as much. -/
+def bill (share cost : Signal → ℝ) : ℝ := mix (fun s => |share s|) cost
+
+/-- What is left of the mix when the part `saved` of the whole bill falls away: trades that cancel, patience, cheaper markets. -/
+def net (share gain cost : Signal → ℝ) (saved : ℝ) : ℝ := mix share gain - (1 - saved) * bill share cost
 
 /-- **A mix pays exactly when it saves enough of its costs**: more than the part that its average gain does not cover. With nothing saved,
 its average gain must exceed its average cost. -/
-theorem pays_iff_enough_is_saved (share gain cost : Signal → ℝ) {saved : ℝ} (costly : 0 < mix share cost) :
-    0 < net share gain cost saved ↔ 1 - mix share gain / mix share cost < saved := by
-  have key : 1 - mix share gain / mix share cost < saved ↔ 1 - saved < mix share gain / mix share cost := by
+theorem pays_iff_enough_is_saved (share gain cost : Signal → ℝ) {saved : ℝ} (costly : 0 < bill share cost) :
+    0 < net share gain cost saved ↔ 1 - mix share gain / bill share cost < saved := by
+  have key : 1 - mix share gain / bill share cost < saved ↔ 1 - saved < mix share gain / bill share cost := by
     constructor <;> intro h <;> linarith
   rw [key, lt_div_iff₀ costly, net, sub_pos]
 
-/-- **No mix rescues parts that do not cover their costs.** The shares are not negative and add up to one, but may be chosen with hindsight. -/
-theorem no_mix_pays {share gain cost : Signal → ℝ} (long : ∀ s, 0 ≤ share s) (whole : ∑ s, share s = 1)
-    (short_of_cost : ∀ s, gain s < cost s) : net share gain cost 0 < 0 := by
-  have some : ∃ s ∈ univ, 0 < share s := exists_lt_of_sum_lt (s := univ) (f := fun _ => (0 : ℝ)) (by simp [whole])
-  obtain ⟨s, -, hs⟩ := some
-  have : mix share gain < mix share cost :=
-    sum_lt_sum (fun i _ => mul_le_mul_of_nonneg_left (short_of_cost i).le (long i)) ⟨s, mem_univ s, mul_lt_mul_of_pos_left (short_of_cost s) hs⟩
-  simp only [net]; linarith
+/-- **A mix can pay exactly when one part can pay alone**, held the right way round. `saved` is the part of the bill that falls away, the same for the mix
+and for the part. The shares may be chosen with hindsight and may be negative, and they need not add up to one. So mixing itself makes
+no profit: a mix of parts that do not cover their costs pays only if it saves more of its bill than would make the best part pay. -/
+theorem a_mix_pays_iff_a_part_pays (gain cost : Signal → ℝ) (saved : ℝ) :
+    (∃ share, 0 < net share gain cost saved) ↔ ∃ s, (1 - saved) * cost s < |gain s| := by
+  classical
+  constructor
+  · rintro ⟨share, pays⟩
+    by_contra! none
+    have : mix share gain ≤ (1 - saved) * bill share cost := by
+      rw [bill, mix, mix, mul_sum]
+      refine sum_le_sum fun s _ => ?_
+      calc share s * gain s ≤ |share s| * |gain s| := by rw [← abs_mul]; exact le_abs_self _
+        _ ≤ |share s| * ((1 - saved) * cost s) := mul_le_mul_of_nonneg_left (none s) (abs_nonneg _)
+        _ = (1 - saved) * (|share s| * cost s) := by ring
+    unfold net at pays
+    linarith
+  · rintro ⟨s, pays⟩
+    have alone (c : ℝ) : net (Pi.single s c) gain cost saved = c * gain s - (1 - saved) * (|c| * cost s) := by
+      simp [net, bill, mix, Pi.single_apply, apply_ite abs, ite_mul]
+    rcases abs_cases (gain s) with ⟨h, -⟩ | ⟨h, -⟩
+    · exact ⟨Pi.single s 1, by rw [alone, abs_one]; linarith⟩
+    · exact ⟨Pi.single s (-1), by rw [alone, abs_neg, abs_one]; linarith⟩
 
 /-- **One more signal lowers the average exactly when it earns less than the signals that are there already.** `n` signals in equal parts earn
 `before`, the new one earns `new`; both before costs or both after them. -/
@@ -68,16 +86,23 @@ noncomputable def historicalCost : Fin 3 → ℝ := ![0.46, 0.46, 0.65]
 /-- A third of the capital in each. -/
 noncomputable def equalParts : Fin 3 → ℝ := fun _ => 1 / 3
 
-/-- **The version by size.** At these averages and the historical costs it lost what the results say, no other division of the capital would have
-paid, and equal parts would have paid only if about two thirds of the costs had fallen away. -/
+/-- **The version by size.** At these averages and the historical costs it lost what the results say. No division of the capital would have paid, not
+even with parts held the wrong way round, unless more than 54.7% of the bill had fallen away; at 54.8% the price strategy alone just pays.
+Equal parts would have needed about two thirds. -/
 theorem the_version_by_size :
     |net equalParts later historicalCost 0 - afterCosts| < 0.00001 ∧
-      (∀ share : Fin 3 → ℝ, (∀ s, 0 ≤ share s) → ∑ s, share s = 1 → net share later historicalCost 0 < 0) ∧
+      (∀ saved ≤ 0.547, ∀ share, net share later historicalCost saved ≤ 0) ∧
+      0 < net ![0, 0, 1] later historicalCost 0.548 ∧
       (net equalParts later historicalCost 0.66 < 0 ∧ 0 < net equalParts later historicalCost 0.67) := by
-  refine ⟨?_, fun share long whole => no_mix_pays long whole fun s => ?_, ?_, ?_⟩
-  · rw [abs_lt]; constructor <;> norm_num [net, mix, Fin.sum_univ_three, equalParts, later, historicalCost, revenue, earnings, price, afterCosts]
-  · fin_cases s <;> norm_num [later, historicalCost, revenue, earnings, price]
-  · norm_num [net, mix, Fin.sum_univ_three, equalParts, later, historicalCost, revenue, earnings, price]
-  · norm_num [net, mix, Fin.sum_univ_three, equalParts, later, historicalCost, revenue, earnings, price]
+  have third : |(1 : ℝ) / 3| = 1 / 3 := abs_of_pos (by norm_num)
+  refine ⟨?_, fun saved little share => ?_, ?_, ?_, ?_⟩
+  · rw [abs_lt]
+    constructor <;> norm_num [net, bill, mix, Fin.sum_univ_three, equalParts, later, historicalCost, revenue, earnings, price, afterCosts, third]
+  · by_contra! pays
+    obtain ⟨s, h⟩ := (a_mix_pays_iff_a_part_pays later historicalCost saved).1 ⟨share, pays⟩
+    fin_cases s <;> norm_num [later, historicalCost, revenue, earnings, price, abs_of_pos] at h <;> linarith
+  · norm_num [net, bill, mix, Fin.sum_univ_three, later, historicalCost, revenue, earnings, price]
+  · norm_num [net, bill, mix, Fin.sum_univ_three, equalParts, later, historicalCost, revenue, earnings, price, third]
+  · norm_num [net, bill, mix, Fin.sum_univ_three, equalParts, later, historicalCost, revenue, earnings, price, third]
 
 end TripleMomentumOutcome
