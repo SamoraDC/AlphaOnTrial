@@ -30,7 +30,7 @@ public since September 2011 and revised in August 2013; page and table numbers a
 \* the 95% interval excludes “no effect”.
 
 - Left after the sample: **36%** of the effect in the sample (95% interval −34% to 445%). The drop is 0.23 (t = 1.24, p = 0.12).
-- Half-life, if it decayed exponentially from the end of the sample: 4.24 years (95% interval 0 to never).
+- Half-life, if it decayed exponentially from the end of the sample: 4.24 years (95% interval: 0 years or longer, or no fall at all).
 - What these data can show: an unchanged effect would come out above zero with probability 85%; the smallest effect that would be found with a probability of 80% is 0.33. If half of the effect were lost, this would show as a drop with probability 24%, and as *decayed* less often, since the effect must then also stay above zero.
 - Most likely single break: 2012-10, from 0.39 to 0.074, p = 0.43 (searched from 1999-10 to 2022-01).
 
