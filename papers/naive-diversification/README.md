@@ -66,10 +66,10 @@ the published one but cannot be told apart from zero. The paper agrees: one of i
 sample that adds most to its variance. The sets: ten industries; the size and value factors; 20 portfolios of stocks sorted by size and value; the same
 20 with the size, value and momentum factors. Each includes the market.*
 
-The paper divides the mean-variance weights by their sum. When the sum is near zero the positions explode: one month lost 3019%, thirty times the
-wealth. Such a rule reacts strongly to small corrections of the data: in the same months today's library gives twice the difference (0.107 against
-0.053). An investor who may hold cash or borrow need not divide, and optimisation is then ahead of 1/N by 0.075 (appendix, Table 17), not clearly (t =
-1.4). But trading 244 times the wealth a month (Table 19) at 0.5% (p. 1929) leaves nothing.
+The paper divides the mean-variance weights by their sum. When the sum is near zero the positions explode: one month lost 3019%. Small corrections of
+the data matter: in the same months today's library gives twice the difference (0.107 against 0.053). An investor who may hold cash or borrow need not
+divide, and optimisation is then ahead of 1/N by 0.075 (appendix, Table 17), not clearly (t = 1.4). But trading 244 times the wealth a month (Table
+19) at 0.5% (p. 1929) leaves nothing.
 
 ## After the sample
 
@@ -98,13 +98,13 @@ sold short, and large companies dominate each industry, so capacity should not b
 
 ## Who pays
 
-**In the authors' view** the paper names no counterparty. The loser trusts his own estimates: "the gain from optimal diversification is more than offset
+**In the authors' view** the paper names no counterparty. The loser trusts their own estimates: "the gain from optimal diversification is more than offset
 by estimation error" (p. 1915), above all in the average returns (p. 1939). 1/N is a benchmark, not advice (p. 1917).
 
 **In the data** there are two possible losers.
 - *The optimiser.* Plain mean-variance trades thousands of times its wealth a month on average, and costs erase its whole Sharpe ratio. The one without
   short sales trades 20% a month and had 0.122 after costs in the sample, against 0.171 for equal weights. Later this gap is gone: 0.148 against 0.145
-  ([table](results/rules.csv); these gaps are not tested). His costs go to brokers and dealers.
+  ([table](results/rules.csv); these gaps are not tested). The costs go to brokers and dealers.
 - *The holder of the largest industries.* Before costs all investors together earn the market (Sharpe,
   [1991](https://web.stanford.edu/~wfsharpe/art/active/active.htm)). If equal parts earn more, those who own more of the large industries earn less.
   Until 2004 equal parts were ahead by a little (0.022 per unit of risk, not clear); since then no lead is visible (0.001).
@@ -127,16 +127,18 @@ In the main difference nothing is clear enough to separate them.
 
 ## What Lean proves
 
-[`NaiveDiversification.lean`](NaiveDiversification.lean) proves the core of section 4. The expected loss of any rule is the average squared distance,
-measured in risk, between its portfolio and the best one. Proposition 1: optimising loses less than 1/N if and only if `k S*² > S_ew² + h`, where `S*`
-and `S_ew` are the Sharpe ratios of the best portfolio and of 1/N, and `k` and `h` measure the estimation error. With 0.15 and 0.12, the values for the
-US market in Figure 1, this takes more than 3000 months for 25 assets and 6000 for 50. An example with known covariances satisfies every assumption.
-When they are estimated too, two facts about normal returns are assumed: averages and covariances are estimated independently, and the size and spread
-of the estimated inverse. The formula allows cash. Not proved: the case of known averages, that markets are like this, Table 3.
+[`NaiveDiversification.lean`](NaiveDiversification.lean) proves the core of section 4. A rule's expected loss is its average squared distance, in
+risk, from the best portfolio. Proposition 1: optimising loses less than 1/N if and only if `k S*² > S_ew² + h`, with `S*` and `S_ew` the Sharpe
+ratios of the best portfolio and of 1/N; `k` and `h` measure estimation error. With 0.15 and 0.12, the US values of Figure 1, that takes more than
+3000 months for 25 assets, 6000 for 50. Estimated covariances are assumed to behave as for normal returns. Not proved: that markets are like this.
 
-**Why it cannot be told.** [`NaiveDiversificationOutcome.lean`](NaiveDiversificationOutcome.lean): the error of an average falls with the root of the number of months. An
-effect with the lead and the variation of the paper's 377 months is therefore expected to reach a t-value of two only after more than
-1700 months, 141 years. The question was too fine for the data, then and now.
+**What went wrong.** [`NaiveDiversificationOutcome.lean`](NaiveDiversificationOutcome.lean): suppose long and short weights cancel to a net sum in
+any range just above zero with a chance at least proportional to its length, while the raw position and its gain or loss do not vanish too. Then
+weights divided by that sum have no finite average position or return, so no true Sharpe ratio, and with more months the average position grows without
+bound. This is assumed, as is, for the growth, that months 120 apart are independent and alike, which markets meet only roughly. The data fit: in the
+three extreme months of the table the net sum was 0.03 to 0.27, against medians of 3.6 to 21 (side calculation, not stored). Dividing by the sum of
+absolute values, or no short sales, avoids it. Even with constant, finite variation, a lead expected to show the sample's t-value of 0.9 needs more
+than 1700 months, 141 years, to reach two, if its error falls with the root of time. The true lead may be larger or zero.
 
 ## Deviations and limits
 
