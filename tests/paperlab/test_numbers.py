@@ -27,7 +27,7 @@ def test_every_number_shows_where_it_may_come_from(tmp_path):
     (tmp_path / "results" / "large.csv").write_text("Name,Value\n" + "a,0.71\n" * 100)
     (tmp_path / "README.md").write_text(
         f"{START}\n99.99\n{END}\n"
-        "> Sobrou 53% e o valor 0,67.\n"
+        "> 53% was left, and the value 0.67.\n"
         "Left 53%, t = −1.9, 1,300 rows in 1993, 10 deciles, [paper](https://x.y/77.77).\n"
         "Invented 0.71 and 14%. Not a share: 53.\n"
         "<!-- table small -->\n| 88.88 |\n<!-- /table -->\n"
