@@ -258,7 +258,7 @@ python -m paperlab proofs                    # needs Lean: https://lean-lang.org
 python -m pytest -n 4
 ```
 
-Data and articles are not part of the project: they belong to their publishers. The code downloads the public files, and
+Data and articles are not in the repository: they belong to their publishers. The code downloads the public files, and
 `results/results.json` keeps the address, date and hash of each one.
 
 ## What this is not
@@ -271,8 +271,8 @@ Data and articles are not part of the project: they belong to their publishers. 
   interpretation; that is left to the reader.
 - Not proof by dates: the history of this repository was written again on 25 December 2026. Each commit of this project now changes one file and names
   the owner as its author; older commits, from before the project, may change many files. Order, dates and contents are those of the original commits,
-  except that an old access key was removed and that commits named in files were translated into the new ones. Anybody can set a date in Git, so the order
-  of the work is documented, not independently proved.
+  except that an old access key and a folder of books and articles were taken out, and that commits named in files were translated into the new ones.
+  Anybody can set a date in Git, so the order of the work is documented, not independently proved.
 
 The trading project that used to be here is in the history of the repository, up to commit
 [`42706b2`](https://github.com/SamoraDC/AlphaOnTrial/tree/42706b2/legacy).
