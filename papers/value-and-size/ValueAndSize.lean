@@ -51,7 +51,8 @@ def excess (i : Stock) (ω : Ω) : ℝ := M.premium i + M.surprise i ω
 
 /-- **Rational prices.** `m` says what a dollar is worth to investors in each state of the world, typically
 more in bad times. The same `m` prices every stock: buying one with borrowed money costs nothing and is
-worth nothing. Of `m` itself we only ask that a dollar is worth something on average. That is less than
+worth nothing, and so is selling it short. Real markets break this where a short sale is dear or
+forbidden. Of `m` itself we only ask that a dollar is worth something on average. That is less than
 the word says: investors may judge badly, as long as one `m` fits all stocks. -/
 structure Rational (m : Ω → ℝ) : Prop where
   mem : MemLp m 2 P
@@ -73,7 +74,8 @@ noncomputable def unexplained (m : Ω → ℝ) (i : Stock) : ℝ := M.premium i 
 
 end Market
 
-/-- The square of the best expected return per unit of risk, see `no_position_beats_bestReward`. -/
+/-- The square of the best expected return per unit of risk that this value of a dollar allows, see `no_position_beats_bestReward`. The stocks
+of a market may offer less. It is large only if the value of a dollar swings a lot from one state of the world to another. -/
 noncomputable def bestReward (P : Measure Ω) (m : Ω → ℝ) : ℝ := Var[m; P] / P[m] ^ 2
 
 /-! ## Rational prices leave little unexplained -/
@@ -189,9 +191,10 @@ theorem premium_is_pay_for_slopes [Fintype Stock] (rational : M.Rational m) (div
 /-- Average over a group of companies. -/
 noncomputable def average (group : Finset Stock) (x : Stock → ℝ) : ℝ := (∑ i ∈ group, x i) / #group
 
-/-- **The central theme of the paper.** Buy `n` companies with high and sell `n` companies with low
-book-to-market equity. If prices are rational, a gap between their expected returns is only possible,
-once `n` is large enough, if the two groups differ in their sensitivity to a common factor:
+/-- **The central theme of the paper.** Buy `n` companies with high and sell `n` others with low
+book-to-market equity, the same amount of each. If one `m` prices all stocks and company news can be
+diversified away, a gap between their expected returns is only possible, once `n` is large enough for the
+size of the gap, if the two groups differ in their average sensitivity to a common factor:
 book-to-market then stands for a shared risk. -/
 theorem value_premium_needs_shared_risk [Fintype Stock] (rational : M.Rational m) (diversifiable : M.Diversifiable noise)
     {high low : Finset Stock} (apart : Disjoint high low) {n : ℕ} (high_n : #high = n) (low_n : #low = n)
