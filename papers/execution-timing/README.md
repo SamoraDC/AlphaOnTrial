@@ -40,7 +40,7 @@ profit. Whoever can wait with a limit order, or need not trade, does worse with 
 
 ![Saving against an order at the end of the minute, no delay, best price over time](results/effect.svg)
 
-Data: 1536 public files, addresses and hashes in `results/results.json`. The design was public in commit `579763b` before the later data were opened on 2026-12-25.
+Data: 1,536 public files, addresses and hashes in `results/results.json`. The design was public in commit `579763b` before the later data were opened on 2026-12-25.
 <!-- /results -->
 
 ## The claim
@@ -104,7 +104,7 @@ word that we use for an effect found in another market. All our days come years 
 ## Can it be traded?
 
 **Yes, by one kind of user: somebody who has to trade anyway and uses market orders only.** The table gives the same signal to three users, 0.1 second
-late, after fees, on all 96 days, in basis points:
+late, after fees, on all 96 days of the study (86 later ones and ten for the code), in basis points:
 
 | Without the signal the user … | With the signal |
 | --- | --- |
@@ -155,8 +155,8 @@ withdraw or trade sooner would explain it (*a hypothesis*). We cannot see whethe
 
 **The mechanism.** [`ExecutionTiming.lean`](ExecutionTiming.lean) takes any price process and any rule that uses only what is known at its moment.
 
-1. **The saving is the forecast**: on average exactly the fall of the price that could be foreseen after the order *arrived*. Without a forecast
-   no rule saves anything.
+1. **The saving is the forecast**: compared with selling at the last moment, and before the cost of the book, it is on average exactly the fall of the
+   price that could be foreseen after the order *arrived*. Without a forecast no rule saves anything.
 2. **The authors' rule is the best one** if the present imbalance tells everything that the past can tell about the next one, and if the price plus a
    fixed multiple of the imbalance is a fair game (nobody can foresee its change). Then no rule with the same delay saves more on average, and a
    slower order never saves more. An example shows that both conditions can hold together.
@@ -173,9 +173,9 @@ alternative, acting pays exactly when the foreseen fall exceeds this hurdle.
   order would have to cost 1.66 *more* in fees than a market order.
 - *A user who need not trade* pays both costs of the book and both fees. The book alone took more than seven times the gain at mid-prices.
 
-If a round trip costs something and the fills given up were worth at least a market order at the end, a rule that helps the second or third user helps
-the first too (for the second: the rule used only while the limit order is open). The first user can be the only one who gains. **For a trader:** a
-weak forecast is useful for orders that you would send anyway.
+If a round trip costs something, a rule that helps the third user helps the first too. If the fills given up were on average worth at least a market
+order at the end, a rule that helps the second user helps the first too, when it is used only while the limit order is open. The reverse is false: an
+example shows that the first user can be the only one who gains. **For a trader:** a weak forecast is useful for orders that you would send anyway.
 
 *Why the final test counts.* The best of many rules looks good by luck: if each of a hundred worthless rules looks good with a chance of 5%, at least
 one of them does so in more than 99% of all cases (`the_search_finds_luck`). A last test on new, independent days is not affected by how many were
