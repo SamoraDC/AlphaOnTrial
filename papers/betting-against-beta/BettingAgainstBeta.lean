@@ -6,21 +6,20 @@ public import Mathlib.Probability.UniformOn
 /-!
 # Frazzini and Pedersen (2014): why the bet against beta pays, and who pays it
 
-One period of the model in Section 2. Every investor holds the portfolio that he likes best among those
-his borrowing limit allows, and together they hold all shares. The Lagrange multipliers `ψ` of the paper are
-derived from this, not assumed.
+One period of the model in Section 2. Every investor holds the portfolio that they like best among those their borrowing limit allows, and together
+they hold all shares. The Lagrange multipliers `ψ` of the paper are derived from this, not assumed.
 
-* `security_market_line` (Proposition 1): the expected return is `r_f + ψ + β λ`, with a slope `λ` above zero that is
-  smaller than that of the CAPM exactly when the limit keeps some investor from a portfolio that he would prefer.
-* `bab_pays_iff_a_limit_binds` (Proposition 2): the factor earns `ψ (β_H - β_L) / (β_L β_H)`, which is above zero
-  exactly when the limit keeps some investor from a portfolio that he would prefer.
+* `security_market_line` (Proposition 1): the expected return is `r_f + ψ + β λ`, with a slope `λ` above zero that is smaller than that of the CAPM
+  exactly when the limit keeps some investor from a portfolio that they would prefer.
+* `bab_pays_iff_a_limit_binds` (Proposition 2): the factor earns `ψ (β_H - β_L) / (β_L β_H)`, which is above zero exactly when the limit keeps some
+  investor from a portfolio that they would prefer.
 * `who_pays`: over all investors alphas add up to zero. They are negative for those whose limit binds more than
   average and positive for those whose limit binds less.
 * `tight_limit_means_high_beta` (first part of Proposition 5): those who pay hold a portfolio with a beta above one.
 * `assumptions_are_possible`: an economy with two investors and two securities satisfies every assumption.
 
-Assumed, and broken by real markets: all investors have the same, correct beliefs about payoffs (`P` is one measure for all),
-they lend and borrow at one riskless rate, they like nothing but mean and variance, there is one period, and trading is free.
+Assumed, although real markets violate it: all investors have the same, correct beliefs about payoffs (`P` is one measure for all), they lend and
+borrow at one riskless rate, they like nothing but mean and variance, there is one period, and trading is free.
 -/
 
 @[expose] public section
@@ -153,7 +152,7 @@ structure Equilibrium {P : Measure Ω} (S : Securities P Security) (Investor : T
   margin_nonneg : ∀ i, 0 ≤ margin i
   /-- The limit (2). -/
   affordable : ∀ i, margin i * S.cost (holding i) ≤ wealth i
-  /-- Each investor has the best portfolio that he can afford. -/
+  /-- Each investor has the best portfolio that they can afford. -/
   best : ∀ i x, margin i * S.cost x ≤ wealth i → S.utility (aversion i) x ≤ S.utility (aversion i) (holding i)
   /-- Demand equals supply (3). -/
   clearing : ∑ i, holding i = supply
@@ -165,7 +164,7 @@ namespace Equilibrium
 
 variable {P : Measure Ω} {S : Securities P Security} (E : Equilibrium S Investor)
 
-/-- The limit keeps investor `i` from a portfolio that he would prefer. -/
+/-- The limit keeps investor `i` from a portfolio that they would prefer. -/
 def LimitBinds (i : Investor) : Prop := ∃ x, S.utility (E.aversion i) (E.holding i) < S.utility (E.aversion i) x
 
 /-- Sum of the risk tolerances, `1 / γ`. -/
@@ -352,8 +351,8 @@ theorem expected_bab (low_priced : S.cost low ≠ 0) (high_priced : S.cost high 
   field_simp
   ring
 
-/-- **Proposition 2 without multipliers.** The bet against beta never loses on average, and it pays exactly when
-some investor is kept by his limit from a portfolio that he would prefer. -/
+/-- **Proposition 2 without multipliers.** The bet against beta never loses on average, and it pays exactly when a borrowing limit keeps some
+investor from a portfolio that they would prefer. -/
 theorem bab_pays_iff_a_limit_binds (low_priced : S.cost low ≠ 0) (high_priced : S.cost high ≠ 0)
     (low_pos : 0 < E.beta low) (spread : E.beta low < E.beta high) :
     0 ≤ ∫ ω, E.bab low high ω ∂P ∧ (0 < ∫ ω, E.bab low high ω ∂P ↔ ∃ i, E.LimitBinds i) := by
@@ -363,8 +362,8 @@ theorem bab_pays_iff_a_limit_binds (low_priced : S.cost low ≠ 0) (high_priced 
   rw [E.expected_bab low_priced high_priced low_pos high_pos, ← tightness_pos_iff]
   exact ⟨mul_nonneg size.le E.tightness_nonneg, mul_pos_iff_of_pos_left size⟩
 
-/-- The alpha of an investor has the sign of `ψ - ψ^i`. The factor `v` is the variance of what he holds apart
-from the market; it can vanish only if all betas are one. -/
+/-- The alpha of an investor has the sign of `ψ - ψ^i`. The factor `v` is the variance of what they hold apart from the market; it can vanish only if
+all betas are one. -/
 theorem gap_mul_alpha (i : Investor) : ∃ v, 0 ≤ v
     ∧ E.aversion i * ((E.tightness - E.multiplier i) * E.alpha (E.holding i)) = E.tightness * v
     ∧ (v = 0 → E.multiplier i ≠ E.tightness → ∀ x, S.cost x ≠ 0 → E.beta x = 1) := by
@@ -432,15 +431,15 @@ theorem who_pays (low_priced : S.cost low ≠ 0) (high_priced : S.cost high ≠ 
         (not_lt.mpr (mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr tight.le) wrong))
     · exact (mul_pos_iff_of_pos_left (sub_pos.mpr loose)).mp (signs loose.ne ((E.multiplier_nonneg i).trans_lt loose))
 
-/-- An investor who can borrow all he wants gains as soon as the limit binds for somebody else. -/
+/-- An investor who can borrow all they want gains as soon as the limit binds for somebody else. -/
 theorem free_investor_gains (low_priced : S.cost low ≠ 0) (high_priced : S.cost high ≠ 0)
     (spread : E.beta low < E.beta high) {i : Investor} (free : ¬ E.LimitBinds i) (limited : ∃ j, E.LimitBinds j) :
     0 < E.alpha (E.holding i) := by
   rw [← multiplier_pos_iff, not_lt] at free
   exact ((E.who_pays low_priced high_priced spread).2 i).2 (free.trans_lt (E.tightness_pos_iff.mpr limited))
 
-/-- **Proposition 5, first part.** An investor whose limit binds more than average holds a portfolio with a beta
-above one, if he has money in the market at all. -/
+/-- **Proposition 5, first part.** An investor whose limit binds more than average holds a portfolio with a beta above one, if they have money in the
+market at all. -/
 theorem tight_limit_means_high_beta (low_priced : S.cost low ≠ 0) (high_priced : S.cost high ≠ 0)
     (spread : E.beta low < E.beta high) {i : Investor} (invested : 0 < S.cost (E.holding i))
     (tight : E.tightness < E.multiplier i) : 1 < E.beta (E.holding i) := by
@@ -462,7 +461,7 @@ theorem mean_coins (f : Fin 4 → ℝ) : ∫ ω, f ω ∂coins = (f 0 + f 1 + f 
   simp [coins, uniformOn, ProbabilityTheory.cond, integral_smul_measure, integral_count, Fin.sum_univ_four]
   ring
 
-/-- A calm security, worth 3 ± 1 tomorrow, and a lively one, worth 6 ± 2. Both cost 1 today. -/
+/-- A calm security, worth 3 ± 1 tomorrow, and a wild one, worth 6 ± 2. Both cost 1 today. -/
 noncomputable def pair : Securities coins (Fin 2) where
   payoff := ![![4, 4, 2, 2], ![8, 4, 8, 4]]
   price := ![1, 1]
