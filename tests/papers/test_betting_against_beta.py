@@ -220,8 +220,8 @@ def test_the_report_says_what_the_tables_say():
         f"rises from {old['Mean %'][listed + ', original file']:.2f}% to {old['Mean %'][listed + ', update']:.2f}%",
         f"It earns {mean[by_size]:.2f}% with stocks weighted by size and {mean[equal]:.2f}% with equal weights, "
         f"against {mean['Original file of the authors']:.2f}% for the authors",
-        f"in equal parts we get {sizes['All five in equal parts']:.2f}%",
-        f"nothing to earn**: −{-mean['Ours, weighted by size, without leverage']:.2f}% here",
+        f"equally over five groups of companies by size, we get {sizes['All five in equal parts']:.2f}%",
+        f"nothing to earn**: −{-mean['Ours, weighted by size, without leverage']:.2f}% in our data",
         f"to February 2000 the factor lost {-fall['Factor %']:.0f}% while the market gained {fall['Market %']:.0f}%",
         f"beat it by {sides[0, 0]:.2f}% per month (t = {sides[0, 1]:.1f})",
         f"fell short of it by {sides[1, 0]:.2f}% (t = {sides[1, 1]:.1f})",
