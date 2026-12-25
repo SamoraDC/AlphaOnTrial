@@ -5,10 +5,10 @@ public import Common
 /-!
 # McLean and Pontiff (2016) after their sample: why the fall may stop above zero
 
-Traders who read about a signal compete for it, but none of them trades below his own cost. If they are equal, if each of them moves the
-price in proportion to his trade and if the market has come to rest, more of them leave less, and the return falls to their cost and
-not to zero. What is left then says something about those who trade: their cost, or how few they are. The data do not test the
-assumptions. A return that is pay for risk, or one that is still falling, says nothing about costs.
+Traders who read about a signal compete for it, but none of them trades when the return is below their own cost. If they are equal, if each
+of them moves the price in proportion to their trade and if the market has come to rest, more of them leave less, and the return falls to
+their cost and not to zero. What is left then says something about those who trade: their cost, or how few they are. The data do not test
+the assumptions. A return that is pay for risk, or one that is still falling, says nothing about costs.
 -/
 
 @[expose] public section
@@ -81,21 +81,21 @@ noncomputable def sampleLong : ℝ := 0.299714
 /-- What the stocks sold short earned in the samples of the papers. -/
 noncomputable def sampleShort : ℝ := 0.38612
 
-/-- **The most that trading can cost.** If the average after publication is the rest of such a competition, for a return that was once worth
-its cost, then trading one of these signals costs the competitors at most 0.31% a month. -/
+/-- **The most that trading can cost.** If the average after publication is what such a competition has left, for a return that was once
+worth its cost, then trading one of these signals costs the competitors at most 0.31% a month. -/
 theorem their_cost_is_at_most {gap cost impact : ℝ} {n : ℕ} (pays : cost ≤ gap) (positive : 0 < impact)
     (rest : gapLeft gap cost impact n = left) : cost ≤ 0.307982 := by
   have := (what_is_left_covers_the_cost pays positive).2.1 n
   rw [rest] at this
   simpa [left] using this
 
-/-- Both rests of the next theorem are possible: all of the in-sample return was real, two traders act on each side, and trading costs
-0.118% on the short side and 0.0007% on the long side. -/
+/-- Both returns that are left in the next theorem are possible: all of the in-sample return was real, two traders act on each side, and
+trading costs 0.118% on the short side and 0.0007% on the long side. -/
 example : gapLeft (1 * sampleShort) 0.118367 1 2 = leftShort ∧ gapLeft (1 * sampleLong) 0.000689 1 2 = leftLong := by
   rw [gap_left _ _ _ _ one_pos, gap_left _ _ _ _ one_pos]
   norm_num [sampleShort, leftShort, sampleLong, leftLong]
 
-/-- **The short side is dearer or less crowded.** 54% of the in-sample return is left on the short side and 33% on the long side. If both
+/-- **The short side costs more to trade or is less crowded.** 54% of the in-sample return is left on the short side and 33% on the long side. If both
 are at rest after such a competition, and the same part `real` of both in-sample returns was more than luck, then trading takes a larger
 part of the original return on the short side, or fewer traders compete there. If equally many compete on both sides, it is the cost.
 The theorem takes the two shares as exact. In the data the gap between them is smaller than its standard error, so it may be chance. -/
