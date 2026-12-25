@@ -4,12 +4,12 @@ Albers, Cucuringu, Howison and Shestopaloff (2025), [The Market Maker's Dilemma:
 Trade-Off](https://doi.org/10.48550/arXiv.2502.18625), working paper, February 2025. We read [version 2](https://arxiv.org/pdf/2502.18625v2) of November
 2025. We found no journal version and no code.
 
-> **Resumo.** O desequilíbrio do livro do Bitcoin (há mais volume esperando na compra ou na venda?) costuma acertar o próximo preço e mesmo assim dá
-> prejuízo dos dois lados: quem executa a mercado ganha 1,04 ponto-base (0,01%) por ida e volta e paga 3 de taxa; quem deixa ordem parada é executado
-> quando o preço vira contra ele. Reproduzimos as duas perdas (a primeira: 1,91 contra 1,96), mas não a estratégia do artigo que ganhava. De 2024 a
-> 2026, em outra bolsa, a primeira perda continuou em 1,93; esse "holds" é quase todo taxa, e o ganho antes dela também ficou: 1,07. Não dá para
-> operar: em oito contratos, com 0,1 segundo de atraso e taxa comum, perdem-se 22,6 por ida e volta. Quem paga, pela nossa estimativa das filas, é a
-> ordem parada no meio ou no fim, e a bolsa cobra dos dois.
+> **Summary.** The imbalance of the Bitcoin order book (is more volume waiting to buy or to sell?) is usually right about the next price and still
+> loses money on both sides: whoever trades at the market earns 1.04 basis points (0.01%) a round trip and pays 3 in fees; whoever leaves an order
+> waiting is filled when the price turns against it. We reproduced both losses (the first: 1.91 against 1.96), but not the paper's strategy that
+> gained. From 2024 to 2026, on another exchange, the first loss was still 1.93; this "holds" is almost all fee, and the gain before it also stayed:
+> 1.07. It cannot be traded: in eight contracts, 0.1 second late and at the usual fee, it loses 22.6 a round trip. The payer, by our estimate of the
+> queues, is the order waiting in the middle or at the end, and the exchange charges both.
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
