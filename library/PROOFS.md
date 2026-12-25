@@ -24,7 +24,7 @@ Lean checks that the statements follow, a reader has to judge whether they say s
   (`fast_enough_iff`). If it is worth no more than the cost, no speed helps (`speed_does_not_help`).
 
 <!-- proofs: written by `python -m paperlab report`, do not edit -->
-**205 theorems** about 33 papers.
+**215 theorems** about 33 papers.
 
 ## Betting against beta
 
@@ -48,7 +48,14 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 - In such a market no strategy has a positive expected profit after costs, however well the slow price can be forecast. (`lag_pays_nobody`)
 - Trades on a forecast can pay only if its R² for the move until they are closed is larger than the share of the moments in which one trades, times the square of the cost over the usual size of that move. (`pays_only_if`)
 
-**What decided the outcome**: the later data are still sealed.
+**What decided the outcome**, [`BitcoinLeadLagOutcome.lean`](../papers/bitcoin-lead-lag/BitcoinLeadLagOutcome.lean), in the words of [the report](../papers/bitcoin-lead-lag/README.md#what-lean-proves):
+
+- The best rule trades only while the forecast of the move is larger than the cost of a round trip, and it earns the average of what is left above that cost. (`best_rule_earns`)
+- So some rule on a forecast earns something after costs exactly when the forecast itself is larger than the cost at some moments; how good it is on average does not decide. (`pays_iff_forecast_beats_cost`)
+- Before costs a forecast is worth at most the average size of the move that it forecasts, and at most the root of its R² times the usual size of that move. (`worth_at_most`)
+- A rule can pay only if the share of moments in which it trades, times the squared cost, is below the R² times the holding time times the mean square of the move of one step. (`can_pay_only_if`)
+- With the measured moves and costs no rule earns on any of the nine contracts, even with a perfect forecast, unless its fixed holding time is longer than 150 half seconds times the share of moments in which it trades. (`no_contract_pays`)
+- With the R² that was measured on the inverse contract, trades of half a second pay only in less than one of 10,000 moments; whoever trades in a tenth of them needs over 1,000 half seconds or a cost below 0.39 basis points. (`what_the_main_contract_needs`)
 
 ## Bitcoin momentum
 
@@ -82,15 +89,16 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 
 **The argument of the paper**, [`CurrencyCarry.lean`](../papers/currency-carry/CurrencyCarry.lean), in the words of [the report](../papers/currency-carry/README.md#what-lean-proves):
 
-- High-rate minus low-rate currencies earn a premium for the world shock only: the investor's exposure to it, times how much more exposed the low-rate countries are. (`carry_premium`)
-- If volatility lowers interest rates, a country that is at least as exposed to the world as another has no higher rate, and its currency no higher premium. (`lower_rate_lower_premium`)
-- What surprises the carry trader is the world shock, plus a remainder of the countries' own shocks that shrinks as both groups grow. (`carry_is_world_shock`)
+- Lending in some currencies and borrowing in others earns a premium for the world shock only: the investor's exposure to it, times how much more exposed the countries are whose currencies are borrowed. (`carry_premium`)
+- If volatility lowers interest rates, a country whose loading on world risk and whose present volatility are both at least those of another has no higher rate, and its currency no higher premium. (`lower_rate_lower_premium`)
+- What surprises the carry trader is the world shock, plus a remainder of the countries' own shocks whose variance is at most a bound that shrinks as both groups grow. (`carry_is_world_shock`)
 
 **What decided the outcome**, [`CurrencyCarryOutcome.lean`](../papers/currency-carry/CurrencyCarryOutcome.lean), in the words of [the report](../papers/currency-carry/README.md#what-lean-proves):
 
-- The carry trade earns money exactly when the part of the interest gap that the trader keeps exceeds the cost as a part of the gap. (`pays_iff_enough_is_kept`)
-- From publication to April 2020 he kept 37% of the gap instead of 75%, and his costs took 22%. (`less_was_kept`)
-- Six tenths of the fall came from the smaller interest gap, four tenths from exchange rates that took back more of it. (`the_smaller_gap_did_more`)
+- In the paper's model, between two equally volatile countries, the part of the interest gap that the trader keeps on average is the trader's own exposure to the world shock over the middle of theirs, and the trade pays on average exactly when this part exceeds the cost as a part of the gap. (`pays_iff_exposed_enough`)
+- If the variances of all shocks in the model fall by the same factor, the interest gap and the expected return fall by that factor too, and the part kept stays the same. (`calm_leaves_the_part_kept`)
+- From publication to April 2020 the trader kept 37% of the gap instead of 75%, and costs took 22%; if the averages of the sample were what one could expect and the gap had shrunk by such a calm alone, 5.1% a year before costs could still have been expected, not the 2.5% that was earned. (`less_was_kept`)
+- If nothing had changed, two independent estimates of the part kept with our standard errors would have a squared distance larger on average than that of ours (71% and 30%, in logs), so luck is enough to explain the fall. (`luck_is_enough`)
 
 ## Forecasting the stock market
 
@@ -102,8 +110,8 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 
 **What decided the outcome**, [`EquityPremiumOutcome.lean`](../papers/equity-premium-prediction/EquityPremiumOutcome.lean), in the words of [the report](../papers/equity-premium-prediction/README.md#what-lean-proves):
 
-- A timer earns more than an investor who always holds the same share of stocks exactly when his skill, the covariance of his share with the return that follows, exceeds the reward for the stocks that he did not hold. (`timing_pays_iff`)
-- Since 2006 the timer of the dividend-price ratio fell short by half a percent a month, and his lower risk made good little more than half of that. (`lower_risk_did_not_make_it_good`)
+- A timer earns more than an investor who always holds the same share of stocks exactly when the timer's skill, the covariance of the share held with the return that follows, exceeds the reward for the stocks that were not held. (`timing_pays_iff`)
+- Since 2006 the timer of the dividend-price ratio fell short by half a percent a month, and the lower risk made good little more than half of that. (`lower_risk_did_not_make_it_good`)
 
 ## What a backtest without delay invents
 
@@ -115,7 +123,7 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 
 **What decided the outcome**, [`ExploratoryLatencyOutcome.lean`](../papers/exploratory-latency/ExploratoryLatencyOutcome.lean), in the words of [the report](../papers/exploratory-latency/README.md#what-lean-proves):
 
-- Whoever loses money today and becomes faster, winning good and bad races alike, can earn it exactly when the gain of the naive backtest exceeds the cost of a trade, and then he must win more of the lost races than today's loss divided by the sum of this loss and the profit on paper. (`pays_iff_enough_races_won`)
+- Whoever loses money today and becomes faster, winning good and bad races alike, can earn it exactly when the gain of the naive backtest exceeds the cost of a trade, and then it takes more of the lost races than today's loss divided by the sum of this loss and the profit on paper. (`pays_iff_enough_races_won`)
 - If the missed orders with the larger gains are never the easier ones to get, whoever loses money today earns nothing with this share of the lost races or a smaller one, and nothing at all with a backtest that does not exceed the cost. (`hard_races_need_no_less`)
 - From the paper's week to late 2026 the gain of the backtest more than doubled, while what was filled of it, per order sent, fell to less than a tenth. (`the_backtest_grew_and_the_money_did_not`)
 - With the averages of late 2026, the best half-year on paper, an order that costs twice the lowest public fee of 1.8 basis points or more leaves no profit at any speed, unless the best races are the easier ones; if it costs this fee once, about 4% of the races that we lost are enough, before any spread. (`races_needed_at_the_public_fee`)
@@ -140,14 +148,15 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 
 **The argument of the paper**, [`Har.lean`](../papers/har-volatility/Har.lean), in the words of [the report](../papers/har-volatility/README.md#what-lean-proves):
 
-- If traders with a daily, a weekly and a monthly horizon each react to what they expect of the next longer horizon, the best forecast of tomorrow's volatility is a constant plus three weights on its averages over the last day, week and month. (`cascade_is_a_regression`)
-- If volatility was above its mean on each of 22 days, the forecast for k days ahead keeps at least the share s^k of the smallest of these distances and at most s^(k/22), exponent rounded up, of the largest, where s, below one, is the sum of the weights. (`memory_between_two_bounds`)
-- The forecast always returns to the mean at a geometric rate: the model only looks like long memory. (`memory_ends`)
+- If traders with a daily, a weekly and a monthly horizon each react to what they expect of the next longer horizon, and news and errors cannot be foreseen, the best forecast of tomorrow's volatility is a constant plus three weights on its averages over the last day, week and month. (`cascade_is_a_regression`)
+- Let no weight be negative and their sum s be below one: if volatility was above its mean on each of 22 days, the forecast for k days ahead keeps at least the share s^k of the smallest of these distances and at most s^(k/22), exponent rounded up, of the largest. (`memory_between_two_bounds`)
+- Under the same condition on the weights the forecast returns to the mean, and its distances from the mean on all later days add up to a finite number that the last 22 days and the weights give: the model only looks like long memory. (`memory_is_finite`)
 
 **What decided the outcome**, [`HarOutcome.lean`](../papers/har-volatility/HarOutcome.lean), in the words of [the report](../papers/har-volatility/README.md#what-lean-proves):
 
-- The three weights moved by up to 0.17 after the sample, but their sum, the memory of the model, by less than 0.001. (`the_sum_stayed`)
-- In the model with the later weights, volatility that was above its mean for 22 days is expected to keep more than half of the smallest of these distances ten trading days later. (`half_is_left_after_two_weeks`)
+- If no weight is negative and their sum is below one, this sum alone decides how much one wild day adds to all later forecasts together; after 22 equally wild days it also matters how old the days are that carry the weight. (`a_day_and_a_month`)
+- If no weight is negative and their sum is below one, and the day gets no less weight, the month no more and all three together no more, then after 22 equally wild days the forecast is no further above its mean on any later day. (`younger_weights_forget_faster`)
+- With the weights measured before and after August 2007 one wild day adds 14.5 times its size to all later forecasts together before and 14.7 times after, but of a wild month the model expects at least 70% before and at most 60% after to be left twenty trading days later, and at least 65 and at most 41 days' worth in all. (`a_month_is_forgotten_sooner`)
 
 ## Imbalance, taking or making
 
@@ -159,7 +168,7 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 
 **What decided the outcome**, [`ImbalanceMakerTakerOutcome.lean`](../papers/imbalance-maker-taker/ImbalanceMakerTakerOutcome.lean), in the words of [the report](../papers/imbalance-maker-taker/README.md#what-lean-proves):
 
-- Whatever decides who is filled, a maker earns exactly when his rebate is larger than the average loss after a fill, and what the missed orders were worth never reaches him. (`fills_decide`)
+- Whatever decides who is filled, a maker earns exactly when the rebate is larger than the average loss after a fill, and what the missed orders were worth never reaches the maker. (`fills_decide`)
 - If a price that has moved against two orders has filled both, the place further in front is worth exactly the fills that only it gets, and in none of them has the price moved against the order. (`worth_of_a_place`)
 - With the measured averages all orders together are worth about nothing, so a test that fills by a coin shows a gain, while the orders that the market fills lose; only a rebate above 0.87 would have helped. (`the_choice_of_fills_ate_the_rebate`)
 - At the measured move after a fill maker and taker both lose with the paper's fees, with those of regular clients and with the best public ones; the first in the queue gains with the paper's rebate and loses without it. (`who_loses_at_which_fees`)
@@ -174,7 +183,7 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 
 **What decided the outcome**, [`ImbalanceMarketMakingOutcome.lean`](../papers/imbalance-market-making/ImbalanceMarketMakingOutcome.lean), in the words of [the report](../papers/imbalance-market-making/README.md#what-lean-proves):
 
-- If the price moves further against an order the more of the queue goes, then whoever stands further back in the queue meets a larger average move when he is filled. (`further_back_meets_larger_moves`)
+- If the price moves further against an order the more of the queue goes, then whoever stands further back in the queue meets a larger average move at a fill. (`further_back_meets_larger_moves`)
 - So there is one place in the queue before which waiting orders earn money and behind which they do not, and a wider spread, a lower fee or a rebate can only move it back. (`one_place_decides`)
 - With the averages we measured, the first place paid with the best public fee, which is none, and not with the regular one; from the middle of the queue on no place paid, not even with a rebate of 1.25 basis points. (`the_queue_decided`)
 
@@ -213,14 +222,14 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 **The argument of the paper**, [`IntradayCrash.lean`](../papers/intraday-crash-reversal/IntradayCrash.lean), in the words of [the report](../papers/intraday-crash-reversal/README.md#what-lean-proves):
 
 - If a move is news that stays plus pressure that passes, and the two are not correlated, the slope of the rebound on the fall is the share of pressure in the variance of the moves. (`slope_is_the_share_of_pressure`)
-- Buyers who dislike risk, each to his own degree but all with the same cost and the same view of the risk, together take over what others must sell exactly when the price is expected to come back by their cost plus a reward that grows with the amount and the variance and shrinks with every further buyer. (`the_rebound_pays_the_risk`)
+- Buyers who dislike risk, each to a different degree but all with the same cost and the same view of the risk, together take over what others must sell exactly when the price is expected to come back by their cost plus a reward that grows with the amount and the variance and shrinks with every further buyer. (`the_rebound_pays_the_risk`)
 - If the same part of every fall is expected to come back, the average rebound of any filter that uses only what is known when the fall ends is that part of its average fall, and buying pays exactly when this average fall is larger than the average cost of these events divided by the part. (`pays_iff_the_average_fall_is_large`)
 
 **What decided the outcome**, [`IntradayCrashOutcome.lean`](../papers/intraday-crash-reversal/IntradayCrashOutcome.lean), in the words of [the report](../papers/intraday-crash-reversal/README.md#what-lean-proves):
 
 - Buying crashes pays on average exactly when a larger part of the average fall comes back than the average cost divided by the average fall. (`pays_iff_enough_comes_back`)
-- Some choice among the crashes pays on average exactly when the buyer can sometimes recognise, from what he knows when he buys, a crash whose expected rise exceeds the expected cost; a loss over all crashes does not exclude that. (`some_filter_pays_iff`)
-- If the expected rise is the same part of every fall and that part is not above zero, every choice of falls from what is known when he buys loses once trading costs anything, and one with larger falls that cost no less keeps no more. (`no_filter_helps`)
+- Some choice among the crashes pays on average exactly when the buyer can sometimes recognise, from what is known at the purchase, a crash whose expected rise exceeds the expected cost; a loss over all crashes does not exclude that. (`some_filter_pays_iff`)
+- If the expected rise is the same part of every fall and that part is not above zero, every choice of falls from what is known at the purchase loses once trading costs anything, and one with larger falls that cost no less keeps no more. (`no_filter_helps`)
 - With our averages from 2021 on, about a twenty-fifth of the fall would have paid for both trades and slightly less than nothing came back; in the most traded contracts less than a fortieth was needed and more than a twentieth came back, which may be chance. (`a_twenty_fifth_was_needed`)
 
 ## Long-term reversal
@@ -242,17 +251,16 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 
 **The argument of the paper**, [`MarketMaking.lean`](../papers/market-making/MarketMaking.lean), in the words of [the report](../papers/market-making/README.md#what-lean-proves):
 
-- The two prices at which one more or one less share changes nothing exist, and their middle falls with the shares held. (`reservation_price`)
-- The best bid and ask lie half a spread around that middle price, every other price is worse, and the spread does not depend on the shares held. (`optimal_quotes`)
-- With these quotes a dealer who holds shares sells more often than he buys, and one who is short buys more often. (`inventory_pulls_back`)
-- If orders know nothing about the later price and the price has no drift, a filled bid earns on average the whole distance at which it was quoted. (`random_fill_keeps_the_distance`)
-- If only a falling price fills the bid and the price has no drift, the shares bought earn nothing or lose on average. (`fill_by_the_price_keeps_nothing`)
+- For a dealer who values the shares held as if they were kept to the end, the best bid and ask lie half a spread around a price that falls with these shares, every other price is worse, and the spread does not depend on these shares. (`optimal_quotes`)
+- If the chance of an order depends only on the shares held, with these quotes the average squared holdings are no larger than with symmetric quotes of the same spread, and with a price without drift neither is the variance of what the holdings gain and lose; the risk of the whole profit is not covered. (`leaning_cuts_the_holding_risk`)
+- If orders run beyond the price as in the paper and a part of their way stays in the price, a bid at distance d earns money exactly when that part is less than kd / (1 + kd), and at the distance that is best for the paper's dealer without shares at the end of a session half is already too much. (`what_stays_decides`)
 
 **What decided the outcome**, [`MarketMakingOutcome.lean`](../papers/market-making/MarketMakingOutcome.lean), in the words of [the report](../papers/market-making/README.md#what-lean-proves):
 
-- If the price has no drift and fills are not more likely before a good move than before a bad one, a filled quote earns at most its distance from the market price, less the fee. (`keeps_at_most_the_distance`)
-- Even in the year with the widest quotes that distance was half of what a regular customer pays per trade. (`no_year_pays_the_regular_fee`)
-- Before any fee, a dealer who keeps what symmetric quotes kept needs a rebate of more than three and a half half-spreads per trade. (`lost_before_any_fee`)
+- Any dealer's profit is what the trades are worth when the step of the fill ends plus what the price does afterwards, and if the price has no drift the second part is zero, however long the shares are held. (`a_fair_price_decides_at_the_fill`)
+- With the measured averages both parts were losses, two half-spreads within the second of the fill and one and a half after it, so the price did have a drift against the fills, and the dealer needs a rebate of more than 3.5 half-spreads per trade, or more than 2 if every trade could be closed at the end of its second for nothing. (`lost_at_once_and_afterwards`)
+- The average fills of 2019 would have lost more than six half-spreads each with the half-spread of 2026, an eighth of theirs, and those of 2026 less than a fifth of one with the half-spread of 2019. (`the_narrow_spread_multiplied_the_loss`)
+- If the price has no drift over all moments and a fill is not more likely before a good move than before a bad one, a filled quote keeps at most its distance less the fee, so with 5.14 bp in the widest year and a fee of 10 bp no year could pay. (`no_year_pays_the_regular_fee`)
 
 ## Mechanical arbitrage
 
@@ -279,7 +287,7 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 **What decided the outcome**, [`MomentumOutcome.lean`](../papers/momentum/MomentumOutcome.lean), in the words of [the report](../papers/momentum/README.md#what-lean-proves):
 
 - With fixed betas, and if alphas and past company news do not go with them, the market part of the profit is a loss exactly when the market turns, and it is the spread of the betas times the past move times the new one. (`market_part_loses_when_the_market_turns`)
-- If no stock follows the market or another stock with a delay, somebody who knows the fixed betas and hedges them keeps, on average, only alphas and slow news; if beta explains all differences in expected returns, he earns something exactly when prices absorb company news slowly. (`hedge_leaves_slow_news`)
+- If no stock follows the market or another stock with a delay, somebody who knows the fixed betas and hedges them keeps, on average, only alphas and slow news; if beta explains all differences in expected returns, there is something to earn exactly when prices absorb company news slowly. (`hedge_leaves_slow_news`)
 - For any distribution of returns, a strategy earns something on average exactly when the share of its crash months is below the calm average divided by the calm average plus the crash loss. (`pays_iff_crashes_are_rare`)
 - If the other months keep their average, twelve crashes of about 37% in the 442 months after the sample would leave something before costs and thirteen would not; four came, and they push the t-value from 3.1 to 1.9 mostly through the average and only a little through the noise. (`months_after_the_sample`)
 
@@ -307,7 +315,10 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 
 **What decided the outcome**, [`NaiveDiversificationOutcome.lean`](../papers/naive-diversification/NaiveDiversificationOutcome.lean), in the words of [the report](../papers/naive-diversification/README.md#what-lean-proves):
 
-- With the lead and the variation of the paper's 31 years, it takes more than 141 years until the lead of equal weights is expected to stand out from luck. (`more_than_a_century`)
+- If long and short weights cancel to a net sum in any range just above zero with a chance at least proportional to the length of the range, while the raw position and its gain or loss do not vanish too, weights divided by that sum, as in the paper, have no finite average position and no finite average return. (`net_scaling_has_no_average`)
+- Then more months do not help: the average position over the months grows without bound, if months a whole estimation window apart are independent and alike. (`more_months_do_not_help`)
+- Weights divided by the sum of their absolute values never move more than the asset that moves most, and without short sales both ways of dividing are the same. (`gross_scaling_is_bounded`)
+- Even with a finite and constant variation, a lead expected to show the t-value of the paper's 31 years is expected to stand out from luck only after more than 141 years. (`more_than_a_century`)
 
 ## Negative drift of limit orders
 
@@ -319,41 +330,39 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 
 **What decided the outcome**, [`NegativeDriftOutcome.lean`](../papers/negative-drift/NegativeDriftOutcome.lean), in the words of [the report](../papers/negative-drift/README.md#what-lean-proves):
 
-- A maker who withdraws orders on a forecast earns exactly when the bad fills that he still gets lose less than his other fills bring, whatever the forecast. (`forecast_pays_iff`)
+- A maker who withdraws orders on a forecast earns exactly when the bad fills that remain lose less than the other fills bring, whatever the forecast. (`forecast_pays_iff`)
 - The larger the share of bad fills and the larger the average loss, the larger the part of the losses that a forecast must avoid; three averages give a lower bound. (`what_a_forecast_must_avoid`)
-- With the averages measured here a forecast must avoid more than 56% of the losses in bad fills for the first in the queue and more than 92% for the last, if the other fills together do not lose and those he keeps bring at most one price step each, before fees. (`how_good_the_forecast_must_be`)
+- With the averages measured here a forecast must avoid more than 56% of the losses in bad fills for the first in the queue and more than 92% for the last, if the other fills together do not lose and those that the maker keeps bring at most one price step each, before fees. (`how_good_the_forecast_must_be`)
 
 ## Order flow imbalance
 
 **The argument of the paper**, [`OrderFlowImbalance.lean`](../papers/order-flow-imbalance/OrderFlowImbalance.lean), in the words of [the report](../papers/order-flow-imbalance/README.md#what-lean-proves):
 
-- In the stylised book the best bid moves by the net number of shares added at the bid, divided by the depth and rounded up. (`bid_change`)
-- There the mid-price changes by the order flow imbalance over twice the depth, with an error below one tick. (`price_change`)
-- A regression on data from such a book finds a slope close to one over twice the depth, and the more the price moves the better it fits. (`regression_finds_the_depth`)
+- In the stylised book, if the queue at the best bid is full at the start, the bid moves by the net number of shares added there, divided by the depth and rounded up, whether orders take one level or sweep several. (`bid_change`)
+- There the mid-price changes by the order flow imbalance, plus the shares that sweeps took behind the first queue, over twice the depth, with an error below one tick. (`price_change`)
+- The fewer shares sweeps take behind the first queue and the more the price moves, the better a regression on data from such a book must at least fit, with a slope near one over twice the depth. (`regression_finds_the_depth`)
 
 **What decided the outcome**, [`OrderFlowImbalanceOutcome.lean`](../papers/order-flow-imbalance/OrderFlowImbalanceOutcome.lean), in the words of [the report](../papers/order-flow-imbalance/README.md#what-lean-proves):
 
-- The flow of now forecasts the next price change only through the flow that follows it: as much as the flow repeats itself. (`the_law_forecasts_only_what_repeats`)
+- The correlation of the flow of now with the next price change is that of the law times that of one flow with the next, exactly when the flow of now foresees nothing of what the law leaves unexplained; otherwise it is off by at most what these two leave open. (`forecast_is_law_times_repetition`)
 - Where the next flow is balanced and independent of the flow of now, no rule that trades on the flow of now gains anything, even if the law is exact. (`an_exact_law_can_forecast_nothing`)
-- Following the flow gains on average exactly when the slope of the law times the flow that the follower caught is more than his costs. (`following_pays_iff`)
-- Following a strong imbalance for a minute earned 0.41 basis points, less than a twentieth of two fees of 5. (`following_does_not_pay`)
-- Resting orders come out even exactly when the rebate covers what the price moved against them beyond what they earned at the fill. (`resting_pays_iff`)
-- With the averages that we measured, that takes a rebate of 0.62 basis points. (`resting_needs_a_rebate`)
+- Following gains on average exactly when the slope times the flow caught, plus what is foreseen of the rest, exceeds the costs; 24 times the 0.41 basis points that we measured would still not pay two fees of 5. (`following_does_not_pay`)
+- If each kind of fill loses what we measured, a resting order loses at any rebate up to 0.43 basis points, and at the highest, 0.5, unless less than a fifth of the filled value came with the flow, where the market had 56%. (`resting_needs_a_rebate`)
 
 ## Residuals of common factors
 
 **The argument of the paper**, [`ResidualArbitrage.lean`](../papers/pca-statistical-arbitrage/ResidualArbitrage.lean), in the words of [the report](../papers/pca-statistical-arbitrage/README.md#what-lean-proves):
 
-- If the residual is pulled back to its middle, buying pays on average exactly when the score is further below zero than the cost divided by the deviation times the part of the way back. (`buying_pays_iff`)
-- The sum of the residuals begins and ends at zero, and the slope over all steps of every such path shows a pull back to the middle, whether there is one or not. (`a_pinned_path_always_returns`)
-- Because the regression has a constant, the score measures how far the middle between the first and the last price of the window is from its average: half of the signal is the price of sixty days ago. (`half_of_the_score_is_old`)
+- If the residual is pulled back to a middle that is known, buying pays on average exactly when the score is further below zero than the cost divided by the deviation times the part of the way back. (`buying_pays_iff`)
+- The sum of the residuals begins and ends at zero, and the slope over all steps of every such path that moves in between shows a pull back to the middle, whether there is one or not. (`a_pinned_path_always_returns`)
+- Because the regression has a constant, the score measures how far the middle between the first and the last price of the window is from its average, up to 1/120 of the move of a window of sixty steps: the price of sixty days ago counts as much as that of today. (`half_of_the_score_is_old`)
 
 **What decided the outcome**, [`ResidualArbitrageOutcome.lean`](../papers/pca-statistical-arbitrage/ResidualArbitrageOutcome.lean), in the words of [the report](../papers/pca-statistical-arbitrage/README.md#what-lean-proves):
 
-- A rule that trades pays exactly when it earns more per dollar traded than a dollar traded costs. (`pays_iff_a_traded_dollar_earns_its_cost`)
+- On every path, whoever holds one unit against each unit of distance from a middle earns half of the squared steps plus the squared distance at the start less that at the end; after costs there is a gain exactly when this exceeds the bill. (`a_bet_on_a_return_pays_iff`)
+- If neither the distance of the first such bet nor any step between two decisions is larger than the cost of a round trip, no path leaves a profit; above that size some path does. (`small_moves_never_pay`)
 - A version that trades k times as much, at no lower price and without gaining more, ends the year behind the slow one by at least k - 1 times the slow one's costs. (`faster_without_more_gain_pays_more`)
-- From 2021 to 2026 the daily rule paid about 0.073% per dollar traded and, on average, earned less than nothing with it. (`the_daily_rule_did_not_earn_its_costs`)
-- Every four hours the rule traded five and a half times as much and did not gain more, which alone puts it at least 18 points a year behind the daily one. (`every_four_hours_the_bill_grew`)
+- From 2021 to 2026 neither the daily rule nor the one in steps of four hours gained anything before costs on average, and the second traded five and a half times as much, which alone puts it at least 18 points a year behind. (`neither_speed_earned_its_costs`)
 
 ## Perpetual against spot
 
@@ -410,8 +419,8 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 
 - Resting orders earn money on average exactly when what they earn at the fill plus the rebate exceeds the average move of the price against them, however the two are distributed. (`resting_pays_iff`)
 - With the averages that we measured the price moved half as much again as the passive side had earned, so only a rebate above 0.63 basis points would turn the loss, more than the exchange pays anyone in its most traded contracts. (`the_average_dollar_loses`)
-- Somebody who must buy pays less by waiting first exactly when the rise that he expects is smaller than the chance of a fill times what a filled order saves him; if he expects none, exactly when the loss per fill and the maker's fee are less than the half-spread and the taker's fee. (`waiting_is_cheaper_iff`)
-- An average buyer who is filled as often as our simulated orders, and loses as much on a fill, should hurry only if he expects a rise of more than 2.1 basis points (3.3 with coarse price steps), over three times the 0.63 that our signal announces on average; without a view he pays 70% to 80% of what a market order costs. (`waiting_was_cheaper`)
+- Somebody who must buy pays less by waiting first exactly when the expected rise is smaller than the chance of a fill times what a filled order saves; if none is expected, exactly when the loss per fill and the maker's fee are less than the half-spread and the taker's fee. (`waiting_is_cheaper_iff`)
+- An average buyer who is filled as often as our simulated orders, and loses as much on a fill, should hurry only when expecting a rise of more than 2.1 basis points (3.3 with coarse price steps), over three times the 0.63 that our signal announces on average; without a view this buyer pays 70% to 80% of what a market order costs. (`waiting_was_cheaper`)
 
 ## Short-term reversal
 
@@ -484,12 +493,14 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 
 **The argument of the paper**, [`ValueAndSize.lean`](../papers/value-and-size/ValueAndSize.lean), in the words of [the report](../papers/value-and-size/README.md#what-lean-proves):
 
-- If one value of a dollar prices every stock and company news can be diversified away, the premiums that common risks do not explain stay small together, however many stocks there are. (`unexplained_premiums_are_bounded`)
-- Under the same assumptions, a gap in expected return between two equally weighted groups of companies, once they are large enough for its size, needs a difference in their sensitivity to a common risk. (`value_premium_needs_shared_risk`)
+- If one value of a dollar prices every stock and company news can be diversified away, the squares of the premiums that common risks do not explain add up to no more than a fixed number, however many stocks there are. (`unexplained_premiums_are_bounded`)
+- Under the same assumptions, a gap in expected return between two separate groups of equally many companies with equal weights, once they are large enough for its size, needs a difference in their average sensitivity to a common risk. (`value_premium_needs_shared_risk`)
 - If the factors can be bought and no mix of them is free of risk, they explain every expected return exactly when all intercepts of the regressions are zero. (`zero_intercepts_iff_priced`)
 
 **What decided the outcome**, [`ValueAndSizeOutcome.lean`](../papers/value-and-size/ValueAndSizeOutcome.lean), in the words of [the report](../papers/value-and-size/README.md#what-lean-proves):
 
+- If one value of a dollar prices every stock and the returns of different months are not correlated, no strategy, of however many stocks, is expected to reach a t-value of z in fewer months than z² divided by the square of the best monthly return per unit of risk that this value allows. (`fair_premium_is_slow_to_see`)
+- Such a strategy can be expected to stand out from luck in the 418 later months only if fair prices allow a yearly Sharpe ratio above 0.33, and to reach the sample's t-value of value in its 342 months only if they allow one above 0.44. (`fair_pay_needed`)
 - With the premium and the variation of the years after the sample, it takes more than 127 years until the premium is expected to stand out from luck. (`more_than_a_century`)
 - Even the whole premium of the sample would be expected to come to a t-value of only 1.7 in the 35 later years. (`the_whole_premium_would_not_show`)
 <!-- /proofs -->
