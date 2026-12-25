@@ -7,9 +7,8 @@ public import Mathlib.Probability.Moments.Variance
 /-!
 # Liu and Tsyvinski (2021): the regression, the groups of weeks and who pays
 
-The paper shows the momentum of Bitcoin twice: as the slope of next week's return on this week's
-(Table 14) and as the gap between the weeks that follow good and bad weeks (Table 15). Both are
-the profit of somebody who changes his position with this week's return, in different units. And
+The paper shows the momentum of Bitcoin twice: as the slope of next week's return on this week's (Table 14) and as the gap between the weeks that
+follow good and bad weeks (Table 15). Both are the profit of somebody who changes their position with this week's return, in different units. And
 because every coin has an owner, that profit is paid by those who hold less after good weeks.
 -/
 
@@ -150,11 +149,9 @@ theorem groups_show_the_slope {a b : ℝ} (forecast : W.LinearForecast a b) {bes
   field_simp
   ring
 
-/-- **Who pays.** The investors own all coins between them: next week investor `i` holds the share
-`share i` of all coins, for whatever reason, and the shares add up to one. Then the timing profits,
-as shares of the value of all coins, add up to zero. Under the forecasting model with a positive slope,
-whoever tends to hold more after better weeks gains, and whoever tends to hold less, for example
-because he sells his winners, loses. -/
+/-- **Who pays.** The investors own all coins between them: next week investor `i` holds the share `share i` of all coins, for whatever reason, and
+the shares add up to one. Then the timing profits, as shares of the value of all coins, add up to zero. Under the forecasting model with a positive
+slope, whoever tends to hold more after better weeks gains, and whoever tends to hold less, for example because they sell after a rise, loses. -/
 theorem who_pays {Investor : Type*} [Fintype Investor] {a b : ℝ} (forecast : W.LinearForecast a b)
     (momentum : 0 < W.slope) (share : Investor → Ω → ℝ) (rules : ∀ i, W.Rule (share i))
     (all_coins : ∀ ω, ∑ i, share i ω = 1) :
