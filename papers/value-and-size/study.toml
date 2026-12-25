@@ -101,7 +101,7 @@ theorems = [
   "ValueAndSizeOutcome.more_than_a_century", "ValueAndSizeOutcome.the_whole_premium_would_not_show",
 ]
 says = [
-  "If one value of a dollar prices every stock and the returns of different months are not correlated, no strategy, of however many stocks, is expected to reach a t-value of z in fewer months than z² divided by the square of the best monthly return per unit of risk that this value allows.",
+  "If one value of a dollar prices every stock and the returns of different months are not correlated, no strategy with weights fixed in advance, of however many stocks, is expected to reach a t-value of z in fewer months than z² divided by the square of the best monthly return per unit of risk that this value allows.",
   "Such a strategy can be expected to stand out from luck in the 418 later months only if fair prices allow a yearly Sharpe ratio above 0.33, and to reach the t-value that value had in the 342 months of the sample only if they allow one above 0.44.",
   "With the premium and the variation of the years after the sample, it takes more than 127 years before the premium is expected to stand out from luck.",
   "Even the whole premium of the sample would be expected to come to a t-value of only 1.7 in the 35 later years.",
