@@ -89,15 +89,20 @@ theorems = [
   "ValueAndSize.zero_intercepts_iff_priced",
 ]
 says = [
-  "If one value of a dollar prices every stock and company news can be diversified away, the premiums that common risks do not explain stay small together, however many stocks there are.",
-  "Under the same assumptions, a gap in expected return between two equally weighted groups of companies, once they are large enough for its size, needs a difference in their sensitivity to a common risk.",
+  "If one value of a dollar prices every stock and company news can be diversified away, the squares of the premiums that common risks do not explain add up to no more than a fixed number, however many stocks there are.",
+  "Under the same assumptions, a gap in expected return between two separate groups of equally many companies with equal weights, once they are large enough for its size, needs a difference in their average sensitivity to a common risk.",
   "If the factors can be bought and no mix of them is free of risk, they explain every expected return exactly when all intercepts of the regressions are zero.",
 ]
 
 [proof.outcome]
 module = "ValueAndSizeOutcome"
-theorems = ["ValueAndSizeOutcome.more_than_a_century", "ValueAndSizeOutcome.the_whole_premium_would_not_show"]
+theorems = [
+  "ValueAndSizeOutcome.fair_premium_is_slow_to_see", "ValueAndSizeOutcome.fair_pay_needed",
+  "ValueAndSizeOutcome.more_than_a_century", "ValueAndSizeOutcome.the_whole_premium_would_not_show",
+]
 says = [
+  "If one value of a dollar prices every stock and the returns of different months are not correlated, no strategy, of however many stocks, is expected to reach a t-value of z in fewer months than z² divided by the square of the best monthly return per unit of risk that this value allows.",
+  "Such a strategy can be expected to stand out from luck in the 418 later months only if fair prices allow a yearly Sharpe ratio above 0.33, and to reach the sample's t-value of value in its 342 months only if they allow one above 0.44.",
   "With the premium and the variation of the years after the sample, it takes more than 127 years until the premium is expected to stand out from luck.",
   "Even the whole premium of the sample would be expected to come to a t-value of only 1.7 in the 35 later years.",
 ]
