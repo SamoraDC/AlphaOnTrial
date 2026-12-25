@@ -1,6 +1,16 @@
 Months,Industries,On each side,Winners minus losers %,t
 In the sample,10,2,0.200942,1.09555
+Before the sample,10,2,0.425735,2.90793
+After the sample,10,2,0.336753,1.65537
 In the sample,12,2,0.271907,1.55921
+Before the sample,12,2,0.390225,2.5557
+After the sample,12,2,0.385091,1.99059
 In the sample,17,3,0.300704,1.71324
+Before the sample,17,3,0.304478,1.51828
+After the sample,17,3,0.365203,2.31525
 In the sample,30,4,0.531951,3.22168
+Before the sample,30,4,0.464886,2.0538
+After the sample,30,4,0.543827,2.41423
 In the sample,49,7,0.650647,3.38921
+Before the sample,49,7,0.417562,2.13767
+After the sample,49,7,0.509369,2.84287
