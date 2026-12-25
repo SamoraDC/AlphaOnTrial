@@ -103,7 +103,7 @@ module = "OrderFlowImbalance"
 theorems = ["OrderFlowImbalance.bid_change", "OrderFlowImbalance.price_change", "OrderFlowImbalance.regression_finds_the_depth"]
 says = [
   "In the stylised book, if the queue at the best bid is full at the start, the bid moves by the net number of shares added there, divided by the depth and rounded up, whether orders take one level or sweep through several.",
-  "There the mid-price changes by the order flow imbalance, plus the shares that sweeps took behind the first queue, over twice the depth, with an error below one tick.",
+  "In the stylised book the mid-price changes by the order flow imbalance plus the shares that sweeps took behind the first queue, those of buyers less those of sellers, all divided by twice the depth, with an error below one tick.",
   "The fewer shares sweeps take behind the first queue and the more the price moves, the better a regression on data from such a book must at least fit, with a slope near one over twice the depth.",
 ]
 
@@ -113,7 +113,7 @@ theorems = ["OrderFlowImbalanceOutcome.forecast_is_law_times_repetition", "Order
             "OrderFlowImbalanceOutcome.following_does_not_pay", "OrderFlowImbalanceOutcome.resting_needs_a_rebate"]
 says = [
   "The correlation of the present flow with the next price change equals that of the law times that of one flow with the next, exactly when the present flow predicts nothing of what the law leaves unexplained; otherwise it differs from this product by at most what these two leave open.",
-  "Where the next flow is balanced and independent of the present flow, no rule that trades on the present flow gains anything, even if the law is exact.",
+  "Where the next flow is balanced and independent of the present flow, no rule that trades on the present flow gains anything on average, even if the law is exact.",
   "Following gains on average exactly when the slope of the law times the flow that the trader catches, plus what the trader predicts of the rest, exceeds the costs; 24 times the 0.41 basis points that we measured would still not pay two fees of 5.",
   "If each kind of fill loses what we measured, a resting order loses at any rebate up to 0.43 basis points, and also at the highest rebate, 0.5, unless less than a fifth of the filled value came from trades in the direction of the flow; in the whole market it was 56%.",
 ]
