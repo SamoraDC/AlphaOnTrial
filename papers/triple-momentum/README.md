@@ -31,7 +31,7 @@ of one of the authors). We found no code by the authors.
 \* the 95% interval excludes “no effect”.
 
 - Left after the sample: **90%** of the effect in the sample (95% interval 33% to 195%). The drop is 0.058 (t = 0.29, p = 0.39).
-- Half-life, if it decayed exponentially from the end of the sample: 51.3 years (95% interval 3.95 to never).
+- Half-life, if it decayed exponentially from the end of the sample: 51.3 years (95% interval: 3.95 years or longer, or no fall at all).
 - What these data can show: an unchanged effect would come out above zero with probability 94%; the smallest effect that would be found with a probability of 80% is 0.46. If half of the effect were lost, this would show as a drop with probability 41%, and as *decayed* less often, since the effect must then also stay above zero.
 - Most likely single break: 2008-07, from 0.68 to 0.33, p = 0.64 (searched from 1979-04 to 2020-10).
 
@@ -191,8 +191,8 @@ belong to smaller companies.
 can only save the cost of trades that cancel between the strategies. Some division of the capital pays exactly when one strategy alone would, with the
 same share of its costs saved. With stocks weighted by size, none does: they earn 0.14%, 0.085% and 0.29% against costs of 0.46%, 0.46% and 0.65%. Any
 mix would have needed more than 54.7% of the costs to fall away, equal parts about two thirds. One more signal lowers the average exactly when it
-earns less than those already there, as earnings now does. The numbers are averages with large errors and the costs are historical: nothing is proved
-about the true return, today's cost or stocks that pass all three sorts, because holding those is not a mix of the three strategies.
+earns less than the average of those already there, as earnings now does. The numbers are averages with large errors and the costs are historical:
+nothing is proved about the true return, today's cost or stocks that pass all three sorts, because holding those is not a mix of the three strategies.
 
 ## Deviations and limits
 
