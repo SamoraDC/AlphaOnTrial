@@ -56,7 +56,8 @@ noncomputable def timingProfit (position : Ω → ℝ) : ℝ :=
 noncomputable def average (_ : Weeks P) (x : Ω → ℝ) (group : Set Ω) : ℝ := (∫ ω in group, x ω ∂P) / P.real group
 
 /-- The forecasting model behind the regression: given everything known, the expected return of
-next week is `a + b` times this week's return. -/
+next week is `a + b` times this week's return. This is the strong assumption of the file: nobody knows more than the return
+says, and the gain grows evenly with it. The data make the second part doubtful, since most of the gain follows the best weeks. -/
 def LinearForecast (a b : ℝ) : Prop := P[W.next | W.known] =ᵐ[P] fun ω => a + b * W.current ω
 
 end Weeks
