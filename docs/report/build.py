@@ -14,11 +14,12 @@ import sys
 from collections import Counter
 from functools import lru_cache
 from pathlib import Path
-from typing import Dict, List, Set
+from typing import Dict, List
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parents[1] / "src")]
 
+import pandas as pd  # noqa: E402
 from markdown_it import MarkdownIt  # noqa: E402
 from pypdf import PdfReader  # noqa: E402
 
@@ -28,7 +29,7 @@ from paperlab.report import number, percent, with_t  # noqa: E402
 
 BUILD, OUTPUT = ROOT / "data" / "report", HERE / "AlphaOnTrial.pdf"
 SITE = "https://github.com/SamoraDC/AlphaOnTrial/blob/main/"
-MARKDOWN = MarkdownIt("commonmark", {"html": True}).enable("table")
+MARKDOWN = MarkdownIt("commonmark", {"html": True, "typographer": True}).enable(["table", "smartquotes"])
 GOOD, BAD = {"reproduced", "holds", "present", "still positive", "yes"}, {"not reproduced", "absent", "reversed", "mostly gone", "no"}
 PLAIN = {"not a strategy", "not testable", "nothing to follow", "too few data"}
 STUDIES = studies()
@@ -55,9 +56,40 @@ def render(text: str, folder: Path = ROOT, deeper: int = 0) -> str:
     text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
     if deeper:
         text = re.sub(r"^(#{1,4}) ", lambda m: "#" * (len(m[1]) + deeper) + " ", text, flags=re.M)
+    text = re.sub(r"\b([tp]) ([=<]) (?=[−\d])", "\\1\u00a0\\2\u00a0", text)  # no line ends inside "t = 2.1"
+    text = re.sub(r"\b(pp?\.) (?=\d)", "\\1\u00a0", text)  # nor inside "p. 15"
     out = MARKDOWN.render(text)
-    out = re.sub(r"<table>.*?</table>", lambda m: m[0].replace("<table>", '<table class="short">', 1) if m[0].count("<tr>") <= 15 else m[0], out, flags=re.S)
-    return re.sub(r'(<a href=")([^"]*)"', lambda m: m[1] + html.escape(address(folder, html.unescape(m[2])), quote=True) + '"', out)
+    out = re.sub(r"<table>.*?</table>", classified, out, flags=re.S)
+    out = re.sub(r"<td.*?</td>", unbroken, out, flags=re.S)
+    out = re.sub(r'(<a href=")([^"]*)"', lambda m: m[1] + html.escape(address(folder, html.unescape(m[2])), quote=True) + '"', out)
+    out = re.sub(r"<p>(?=(.*?)</p>)", lambda m: '<p class="whole">' if len(re.sub(r"<.*?>", "", m[1])) < 360 else m[0], out, flags=re.S)  # not cut at a page end
+    if folder.parent.name == "papers":  # a file of results that is named without a link gets one
+        here = SITE + folder.relative_to(ROOT).as_posix()
+        out = re.sub(r"(?<!\">)<code>(results/[\w.]+)</code>", lambda m: f'<a href="{here}/{m[1]}"><code>{m[1]}</code></a>', out)
+    return out
+
+
+def classified(table: "re.Match[str]") -> str:
+    """Short tables stay on one page, tables with many columns get narrower ones."""
+    kinds = ["short"] * (table[0].count("<tr>") <= 15) + ["wide"] * (table[0].split("</tr>", 1)[0].count("<th") >= 12)
+    return table[0].replace("<table>", f'<table class="{" ".join(kinds)}">', 1) if kinds else table[0]
+
+
+def inline(text: str) -> str:
+    """One paragraph of Markdown without the paragraph around it."""
+    return re.sub(r"^<p[^>]*>|</p>\s*$", "", render(text))
+
+
+def unbroken(cell: "re.Match[str]") -> str:
+    """Dates and values with their t-value stay on one line."""
+    text = re.sub(r"\d{4}-\d\d(?:-\d\d)?|\d{4}–\d{4}|\d{4}, (?:first|second) half", r'<span class="nb">\g<0></span>', cell[0])
+    return re.sub(r">(−?[\d.,]+ \(−?[\d.]+\)\*?)<", r'><span class="nb">\1</span><', text)
+
+
+def words(text: str) -> str:
+    """Plain text of a design as HTML: curly quotation marks and raised powers."""
+    out = MARKDOWN.renderInline(text.replace("*", "\\*").replace("_", "\\_"))
+    return re.sub(r"\^\((.*?)\)|\^(\w)", lambda m: f"<sup>{m[1] or m[2]}</sup>", out)
 
 
 def chip(word: str) -> str:
@@ -68,10 +100,13 @@ def chip(word: str) -> str:
 
 def code(source: str) -> str:
     """A piece of Lean with a little colour."""
-    out = html.escape(source, quote=False)
+    out = re.sub(r" :$", "\u00a0:", html.escape(source, quote=False), flags=re.M)  # the colon before the claim never stands alone
     out = re.sub(r"(/--.*?-/|--[^\n]*)", r'<span class="c">\1</span>', out, flags=re.S)
     out = re.sub(r"\b(theorem|structure|def|noncomputable|fun|if|then|else)\b", r'<span class="k">\1</span>', out)
-    return re.sub(r'(<span class="k">(?:theorem|def|structure)</span>) (\S+)', r'\1 <span class="n">\2</span>', out)
+    out = re.sub(r'(<span class="k">(?:theorem|def|structure)</span>) (\S+)', r'\1 <span class="n">\2</span>', out)
+    if "/--" in source:  # a comment over several lines cannot be cut into lines
+        return out
+    return "".join(f'<span class="l" style="--i:{len(line) - len(line.lstrip())}">{line.lstrip() or " "}</span>' for line in out.split("\n"))
 
 
 def theorem(file: Path, name: str, whole: bool = False) -> str:
@@ -115,7 +150,7 @@ def in_short() -> str:
     text = (ROOT / "library" / "README.md").read_text(encoding="utf-8")
     block = re.search(r"^> \*\*In short\.\*\* (.*?)\n\n", text, re.S | re.M)[1]
     said = re.sub(r"\s*\n> ?", " ", block)
-    return "<ul>" + "".join(f"<li>{render(part.strip())[3:-5]}</li>" for part in re.split(r"(?=\*What )", said) if part.strip()) + "</ul>"
+    return "<ul>" + "".join(f"<li>{inline(part.strip())}</li>" for part in re.split(r"(?=\*What )", said) if part.strip()) + "</ul>"
 
 
 def value(place: str) -> str:
@@ -162,9 +197,15 @@ def counts() -> Dict[str, str]:
     out = {"studies": len(STUDIES), "journals": len({s.paper["journal"] for s in STUDIES}), "listed": sum(len(p["theorems"]) for s in STUDIES for p in s.proofs),
            "theorems": sum(len(re.findall(r"^\s*(?:@\[[^\]]*\]\s*)?(?:private |protected )?(?:theorem|lemma) ", t, re.M)) for t in proofs), "lines": f"{sum(t.count(chr(10)) for t in source) // 1000 * 1000:,}",
            "tested": len(STUDIES) - words["repeated"]["not testable"], "strategies": sum(n for w, n in words["costs"].items() if w != "not a strategy")}
-    openings = [json.loads((s.folder / "results" / "openings.json").read_text(encoding="utf-8")) for s in STUDIES]
-    out["opened_once"] = sum(len(o) == 1 and not o[0].get("inherited") for o in openings)
-    out["files"] = f"{len({source['url'] for s in STUDIES for source in s.results['sources']}):,}"
+    out["opened_once"] = sum(s.blind for s in STUDIES)
+    out["not_blind"] = len(STUDIES) - out["opened_once"]
+    out["catalogue"] = len(pd.read_csv(ROOT / "catalogue" / "papers.csv"))
+    best = [-s.table("delay").set_index("Delay, s").loc[0.1, "After the best fees"] for s in STUDIES if s.slug in charts.SIGNALS]
+    out["best_fee_low"], out["best_fee_high"] = f"{min(best):.0f}", f"{max(best):.0f}"
+    files: Dict[str, int] = {}  # an address can stand for a folder with many files
+    for source in (source for s in STUDIES for source in s.results["sources"]):
+        files[source["url"]] = max(files.get(source["url"], 0), int(source.get("files", 1)))
+    out["files"] = f"{round(sum(files.values()), -3):,}"
     out["made"] = made()
     out["later_clear"] = sum(words["later"][w] for w in ("holds", "present", "still positive", "decayed"))
     for kind, found in words.items():
@@ -174,40 +215,55 @@ def counts() -> Dict[str, str]:
 
 def made() -> str:
     """Date and commit of the studies that the report shows."""
-    said = subprocess.run(["git", "log", "-1", "--format=%cd, from commit %h", "--date=format:%d %B %Y"], cwd=ROOT, capture_output=True, text=True)
-    return said.stdout.strip().lstrip("0") or "December 2026"
+    def git(*words: str) -> str:
+        return subprocess.run(["git", *words], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+
+    changed = [line for line in git("status", "--porcelain").splitlines() if not line.endswith((OUTPUT.name, ".svg"))]
+    date, commit = git("log", "-1", "--format=%cd", "--date=format:%d %B %Y").lstrip("0"), git("log", "-1", "--format=%h")
+    return "December 2026" if not date else date if changed else f"{date}, from commit {commit}"
 
 
 def scoreboard() -> str:
-    head = ["Study and paper", "Unit", "Published", "Ours, same years", "Later data (t)", "Left", "After costs (t)", "Later data", "After costs"]
-    widths = [25, 13, 7.5, 7.5, 10, 6, 11, 11, 9]
+    head = ["Study and paper", "Unit", "Published", "Ours, same years", "Later data (t)", "Left", "After costs (t)", "Verdict: later data", "Verdict: after costs"]
+    widths = [25, 12.5, 7.5, 7.5, 10, 6, 11.5, 11, 9]
     rows = []
     for area, (title, _) in enumerate(AREAS):
         rows.append(f'<tr class="area"><td colspan="{len(head)}">{title}</td></tr>')
         for s in (s for s in STUDIES if s.area == area):
-            design, inside = s.effects[s.main], s.window("in_sample")
-            cells = [f'<a href="#{s.slug}">{html.escape(s.name)}</a><br><span>{html.escape(s.authors)}, {html.escape(s.paper.get("journal_short", s.paper["journal"]))}</span>',
-                     html.escape(design["unit"].split(",")[0]), number(design.get("published")), number(inside.get("estimate")) if inside else "other data",
-                     with_t(s.window()), percent(s.decay.get("kept")), with_t(s.window(effect=s.traded).get("net")) or "–", chip(s.verdict["after_sample"]), chip(s.verdict["tradable"])]
+            design, inside, net = s.effects[s.main], s.window("in_sample"), with_t(s.window(effect=s.traded).get("net"))
+            if net and s.unit(s.traded) != s.unit(s.main):
+                net += f"<br><span>{html.escape(s.unit(s.traded))}</span>"
+            cells = [f'<a href="#{s.slug}">{html.escape(s.name)}</a>{"" if s.blind else "\u00a0†"}<br><span>{html.escape(s.authors)}, {html.escape(s.paper.get("journal_short", s.paper["journal"]))}</span>',
+                     html.escape(s.unit(s.main)), number(design.get("published")), number(inside.get("estimate")) if inside else "other data",
+                     with_t(s.window()), percent(s.decay.get("kept")), net or "–", chip(s.verdict["after_sample"]), chip(s.verdict["tradable"])]
             rows.append("<tr>" + "".join(f"<td>{cell or '–'}</td>".replace("\\*", "*") for cell in cells) + "</tr>")
     columns = "".join(f'<col style="width:{w}%">' for w in widths)
     return f'<table class="board"><colgroup>{columns}</colgroup><thead><tr>{"".join(f"<th>{h}</th>" for h in head)}</tr></thead><tbody>{"".join(rows)}</tbody></table>'
 
 
 def answers() -> str:
-    """The question of every report, what was found, and why."""
+    """The question of every report, what was found, why, and who pays."""
     rows = []
     for area, (title, _) in enumerate(AREAS):
-        rows.append(f'<tr class="area"><td colspan="3">{title}</td></tr>')
+        rows.append(f'<tr class="area"><td colspan="4">{title}</td></tr>')
         for s in (s for s in STUDIES if s.area == area):
-            rows.append(f'<tr><td><a href="#{s.slug}">{STUDIES.index(s) + 1}. {html.escape(heading(s))}</a></td>'
-                        + "".join(f'<td>{render(s.design["summary"][key])[3:-5]}</td>' for key in ("note", "why")) + "</tr>")
-    return f'<table class="board"><thead><tr><th style="width:40mm">Question</th><th>What we found</th><th style="width:62mm">Why</th></tr></thead><tbody>{"".join(rows)}</tbody></table>'
+            rows.append(f'<tr><td><a href="#{s.slug}">{STUDIES.index(s) + 1}. {words(heading(s))}</a></td>'
+                        + "".join(f'<td>{inline(s.design["summary"][key])}</td>' for key in ("note", "why", "who_pays")) + "</tr>")
+    return f'<table class="board"><thead><tr><th style="width:33mm">Question</th><th>What we found</th><th style="width:47mm">Why</th><th style="width:40mm">Who pays</th></tr></thead><tbody>{"".join(rows)}</tbody></table>'
 
 
-def payers() -> str:
-    rows = "".join(f'<tr><td><a href="#{s.slug}">{html.escape(s.name)}</a></td><td>{render(s.design["summary"]["who_pays"])[3:-5]}</td></tr>' for s in STUDIES if s.design.get("summary", {}).get("who_pays"))
-    return f'<table><thead><tr><th style="width:42mm">Study</th><th>Who pays for the gain, or for the attempt</th></tr></thead><tbody>{rows}</tbody></table>'
+def groups() -> str:
+    """What came out in each group of studies."""
+    head = ["Group", "Studies", "Came out as published", "Clearly there in later data", "Reversed, absent or mostly gone", "Gain after costs", "Loss after costs", "Cannot be told after costs"]
+    rows = []
+    for area, (title, _) in enumerate(AREAS):
+        found = [s.verdict for s in STUDIES if s.area == area]
+        repeated, traded = [v for v in found if v["reproduction"] != "not testable"], [v["tradable"] for v in found if v["tradable"] != "not a strategy"]
+        clear, gone = (sum(v["after_sample"] in kind for v in found) for kind in (("holds", "present", "still positive", "decayed"), ("reversed", "absent", "mostly gone")))
+        rows.append([title, len(found), f'{sum(v["reproduction"] == "reproduced" for v in repeated)} of {len(repeated)}' if repeated else "–", clear, gone,
+                     *(f"{traded.count(word)} of {len(traded)}" for word in ("yes", "no", "not shown"))])
+    body = "".join("<tr>" + "".join(f"<td>{cell}</td>" for cell in row) + "</tr>" for row in rows)
+    return f'<table class="board"><thead><tr>{"".join(f"<th>{h}</th>" for h in head)}</tr></thead><tbody>{body}</tbody></table>'
 
 
 def datasets() -> str:
@@ -215,6 +271,7 @@ def datasets() -> str:
     words = {"same": "the same", "similar": "similar", "transfer": "another market"}
     rows = "".join(f'<tr><td><a href="#{s.slug}">{html.escape(s.name)}</a></td><td>{html.escape("; ".join(s.design["data"]["sources"]))}</td>'
                    f'<td>{words[s.design["data"]["fidelity"]]}</td></tr>' for s in STUDIES)
+    rows = re.sub(r"<td.*?</td>", unbroken, rows.replace("realised", "realized"), flags=re.S)  # spelled as in the papers that defined it
     return f'<table class="board"><thead><tr><th style="width:42mm">Study</th><th>Data</th><th style="width:24mm">Next to the paper’s</th></tr></thead><tbody>{rows}</tbody></table>'
 
 
@@ -232,12 +289,14 @@ def proof_box(s: Study) -> str:
         file = s.folder / f"{part['module']}.lean"
         out.append(f'<h5>{title} (<a href="{SITE}papers/{s.slug}/{file.name}">{file.name}</a>)</h5>')
         for name, said in zip(part["theorems"], part["says"]):
-            out.append(f'<div class="fact"><p>{html.escape(said)}</p><pre>{theorem(file, name.split(".")[-1])}</pre></div>')
-    return ('<div class="box"><h4>Proved in Lean 4</h4>' + "".join(out) + '<p class="small">Lean accepted every proof without gaps. A proof shows what follows from its '
-            "assumptions, not that the market fulfils them. Names that a statement uses are defined in its file.</p></div>")
+            out.append(f'<div class="fact"><p>{words(said)}</p><pre>{theorem(file, name.split(".")[-1])}</pre></div>')
+    head = ('<h4>Proved in Lean 4</h4><p class="small">Lean accepted every proof without gaps. A proof shows what follows from its assumptions, '
+            "not that the market fulfils them. Names that a statement uses are defined in its file.</p>")
+    return f'<div class="box"><div class="whole">{head}{"".join(out[:2])}</div>{"".join(out[2:])}</div>'  # the box never begins without a theorem
 
 
-def chapter(s: Study, count: int, tight: bool = False) -> str:
+def chapter(s: Study, count: int, closer: int = 0) -> str:
+    """One study; ``closer`` sets the text of a chapter a little tighter, so that it does not end with a few lines on a page of their own."""
     text = (s.folder / "README.md").read_text(encoding="utf-8")
     title = re.match(r"# (.*)", text)[1]
     start, end = text.index("<!-- results:"), text.index("<!-- /results -->")
@@ -249,15 +308,16 @@ def chapter(s: Study, count: int, tight: bool = False) -> str:
     numbers, notes = (block[:picture.start()], block[picture.end():]) if picture else (block, "")
     table, _, facts = numbers.partition('\\* the 95% interval')
     drawing = (s.folder / "results" / "effect.svg").read_text(encoding="utf-8").replace("'DejaVu Sans'", "Inter, 'DejaVu Sans'")
+    drawing = re.sub(r"(?<=\w)'(?=\w)", "’", drawing)
     (BUILD / f"{s.slug}.svg").write_text(drawing, encoding="utf-8")
     body, limits = (after.split("## Deviations and limits", 1) + [""])[:2]
     verdict = s.verdict
     return "".join([
-        f'<section class="study{" tight" * tight}" id="{s.slug}"><p class="kicker">Study {count} · {html.escape(AREAS[s.area][0])}</p><h2 class="title">{html.escape(title)}</h2>',
+        f'<section class="study{" tight" * (closer > 0)}{" tighter" * (closer > 1)}" id="{s.slug}"><p class="kicker">Study {count} · {html.escape(AREAS[s.area][0])}</p><h2 class="title">{words(title)}</h2>',
         f'<div class="chips"><span>Repeated: {chip(verdict["reproduction"])}</span><span>Later data: {chip(verdict["after_sample"])}</span><span>After costs: {chip(verdict["tradable"])}</span></div>',
         f'<div class="source">{render(source, s.folder)}</div>',
         '<div class="summary">' + render(re.sub(r"^> ?", "", summary.strip(), flags=re.M), s.folder) + "</div>", render(extra, s.folder),
-        render(table, s.folder), f'<p class="small">* the 95% interval {render(facts.split(chr(10))[0].strip())[3:-5]}</p>',
+        render(table, s.folder), f'<p class="small">* the 95% interval {inline(facts.split(chr(10))[0].strip())}</p>',
         f'<figure><img src="{s.slug}.svg" alt="{html.escape(picture[1])}"></figure>' if picture else "",
         f'<div class="small">{render(chr(10).join(facts.split(chr(10))[1:]) + chr(10) + notes, s.folder)}</div>',
         render(body, s.folder, deeper=1), proof_box(s),
@@ -283,10 +343,10 @@ def part(file: Path) -> str:
 
     text = re.sub(r"\{\{v:(.*?)\}\}", lambda m: value(m[1]), text)
     tools = {"chart": lambda a: figure(*a.split("|")), "lean": lean, "proof": lambda a: lean(a, whole=True), "lesson": lesson, "inshort": lambda _: in_short(),
-             "scoreboard": lambda _: scoreboard(), "payers": lambda _: payers(), "answers": lambda _: answers(), "datasets": lambda _: datasets()}
-    text = re.sub(r"\{\{(chart|lean|proof|lesson|inshort|scoreboard|payers|answers|datasets)(?::(.*?))?\}\}", lambda m: hold(tools[m[1]](m[2])), text, flags=re.S)
+             "scoreboard": lambda _: scoreboard(), "answers": lambda _: answers(), "groups": lambda _: groups(), "datasets": lambda _: datasets()}
+    text = re.sub(r"\{\{(chart|lean|proof|lesson|inshort|scoreboard|answers|groups|datasets)(?::(.*?))?\}\}", lambda m: hold(tools[m[1]](m[2])), text, flags=re.S)
     out = render(text, HERE)
-    out = re.sub(r"<p>KEPT(\d+)KEPT</p>", lambda m: kept[int(m[1])], out)
+    out = re.sub(r"<p[^>]*>KEPT(\d+)KEPT</p>", lambda m: kept[int(m[1])], out)
     return f'<section class="part" id="{file.stem}">{out}</section>'
 
 
@@ -303,7 +363,7 @@ def contents(pages: Dict[str, int]) -> str:
     lines = []
     for file in sorted((HERE / "text").glob("[1-9]*.md")):
         lines.append(f'<a class="p" href="#{file.stem}"><span>{html.escape(title_of(file))}</span><i></i><span>{pages.get(plain(title_of(file)), "")}</span></a>')
-        if file.stem.startswith("6"):
+        if file.stem.startswith("7"):
             for k, s in enumerate(STUDIES, 1):
                 lines.append(f'<a class="s" href="#{s.slug}"><span>{k}. {html.escape(s.name)}</span><i></i><span>{pages.get(plain(heading(s)), "")}</span></a>')
     return f'<section class="front toc"><h1>Contents</h1>{"".join(lines)}</section>'
@@ -316,16 +376,16 @@ def running_heads() -> str:
     return "".join(f'@page p-{key} {{ @top-right {{ content: "{name}"; }} }} [id="{key}"] {{ page: p-{key}; }}\n' for key, name in names.items())
 
 
-def document(pages: Dict[str, int], tight: Set[str] = frozenset()) -> str:
-    """The whole report as HTML: ``pages`` for the contents, ``tight`` for chapters that are set closer."""
+def document(pages: Dict[str, int], closer: Dict[str, int]) -> str:
+    """The whole report as HTML: ``pages`` for the contents, ``closer`` for chapters that are set tighter."""
     out = [f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>AlphaOnTrial</title><style>{(HERE / "style.css").read_text(encoding="utf-8")}{running_heads()}</style></head><body>']
     for file in sorted((HERE / "text").glob("*.md")):
         if file.stem.startswith("0"):
             out += [fill(file.read_text(encoding="utf-8")), contents(pages)]
             continue
         out.append(part(file))
-        if file.stem.startswith("6"):
-            out += [chapter(s, k, s.slug in tight) for k, s in enumerate(STUDIES, 1)]
+        if file.stem.startswith("7"):
+            out += [chapter(s, k, closer.get(s.slug, 0)) for k, s in enumerate(STUDIES, 1)]
     return "".join(out) + "</body></html>"
 
 
@@ -346,14 +406,14 @@ def outline(reader: PdfReader) -> Dict[str, int]:
     return found
 
 
-def nearly_empty_ends(reader: PdfReader, pages: Dict[str, int]) -> Set[str]:
-    """Studies whose last page holds only a few lines."""
-    starts = [pages[plain(heading(s))] for s in STUDIES] + [pages[plain(title_of(HERE / "text" / "7-repeat.md"))]]
-    out = set()
+def nearly_empty_ends(reader: PdfReader, pages: Dict[str, int], few: int) -> List[str]:
+    """Studies whose last page holds only a few lines; three of them are the head and the foot of the page."""
+    starts = [pages[plain(heading(s))] for s in STUDIES] + [pages[plain(title_of(HERE / "text" / "8-repeat.md"))]]
+    out = []
     for s, first, after in zip(STUDIES, starts, starts[1:]):
         lines = [line for line in reader.pages[after - 2].extract_text().splitlines() if line.strip()]
-        if after - 1 > first and len(lines) <= 14:  # three of them are the head and the foot of the page
-            out.add(s.slug)
+        if after - 1 > first and len(lines) <= few:
+            out.append(s.slug)
     return out
 
 
@@ -373,13 +433,13 @@ def main() -> None:
     charts.make(STUDIES, BUILD)
     charts.for_the_front_page(STUDIES, HERE)
     pages: Dict[str, int] = {}
-    tight: Set[str] = set()
-    for turn in range(3):  # first the length of the chapters, then the page numbers, then both
-        (BUILD / "report.html").write_text(document(pages, tight), encoding="utf-8")
+    closer: Dict[str, int] = {}
+    for few in (22, 14, 14, 0, 0):  # chapters with a short last page are set closer, at most twice; then the page numbers settle
+        (BUILD / "report.html").write_text(document(pages, closer), encoding="utf-8")
         subprocess.run(["node", str(HERE / "print.js"), str(BUILD / "report.html"), str(OUTPUT)], check=True)
         reader = PdfReader(OUTPUT)
         pages = outline(reader)
-        tight = tight or nearly_empty_ends(reader, pages)
+        closer.update({slug: min(closer.get(slug, 0) + 1, 2) for slug in nearly_empty_ends(reader, pages, few)})
     smaller(OUTPUT)
     print(f"{OUTPUT.relative_to(ROOT)}: {len(reader.pages)} pages, {OUTPUT.stat().st_size / 1e6:.1f} MB")
 
