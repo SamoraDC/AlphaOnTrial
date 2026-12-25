@@ -6,8 +6,8 @@ public import BettingAgainstBeta
 /-!
 # Frazzini and Pedersen (2014) after the sample: the bet must buy more than it sells, and it pays costs on both sides
 
-The model of the paper has no costs. Here a trader pays them who is too small to move prices. The investors of the model still trade free of cost,
-so the theorems do not say how costs would change the expected returns themselves.
+The model of the paper has no costs. Here a trader who is too small to move prices pays them. The investors of the model still trade free of cost, so
+the theorems do not say how costs would change the expected returns themselves.
 
 * `without_borrowing_it_loses`: dollar for dollar, calm stocks are expected to earn less than wild ones, even before costs. The gain needs
   unequal sides: the calm side is made larger with borrowed money and the wild side smaller, so that both move as much as the market.
@@ -15,10 +15,10 @@ so the theorems do not say how costs would change the expected returns themselve
   `1 / β_L - 1 / β_H`, the cost with their sum. If the borrowing limits are worth no more than the interest gap
   plus the cost of a dollar of positions, no two betas are far enough apart.
 * `the_cost_decides`: with the positions of the paper and the gain since April 2012, the two measured costs lie on the two sides of the hurdle.
-* `forty_years`: why a rest as small as the one at the lower cost is not a proven gain.
+* `forty_years`: why the small gain that is left at the lower cost is not a proven gain.
 
-What a dollar of positions costs in a month is given, not explained: it is the turnover times the cost of a dollar traded, and it is high because
-the factor holds many shares of the smallest companies. A fee for borrowing shares is not included.
+The monthly cost of a dollar of positions is taken as given, not explained. It is the turnover times the cost of a dollar traded, and it is high
+because the factor holds many shares of the smallest companies. A fee for borrowing shares is not included.
 -/
 
 @[expose] public section
@@ -30,9 +30,9 @@ namespace BettingAgainstBetaOutcome
 variable {Ω Investor Security : Type*} [MeasurableSpace Ω] [Fintype Investor] [Fintype Security] {P : Measure Ω}
   {S : Securities P Security} {low high : Security → ℝ}
 
-/-- **With equal dollars on both sides, so that nothing is borrowed, the bet loses.** In every equilibrium of the model, whether limits bind
-or not, a dollar in low-beta stocks is expected to earn less than a dollar in high-beta stocks. Limits that bind take `ψ` off the return per
-unit of beta (`security_market_line`), but they cannot turn its sign. -/
+/-- **With equal dollars on both sides, so that nothing is borrowed, the bet loses.** In every equilibrium of the model, whether limits bind or not, a
+dollar in low-beta stocks is expected to earn less than a dollar in high-beta stocks. Limits that bind take `ψ` off the return per unit of beta
+(`security_market_line`), but they cannot reverse its sign. -/
 theorem without_borrowing_it_loses [IsProbabilityMeasure P] (E : Equilibrium S Investor) (low_priced : S.cost low ≠ 0)
     (high_priced : S.cost high ≠ 0) (spread : E.beta low < E.beta high) :
     ∫ ω, S.ret low ω ∂P < ∫ ω, S.ret high ω ∂P := by
@@ -97,8 +97,8 @@ noncomputable def sold : ℝ := 0.7
 noncomputable def interest : ℝ := 0.587 / 12
 
 /-- **The cost decides.** Take a market of the model in which the factor has the positions of the paper and is expected to earn what it earned since
-April 2012. Then the hurdle is three times the cost of a dollar of positions, and the bet breaks even at 0.22% per month for each. The cost of
-2008 to 2017 (0.26% on 2.10 dollars) is below that, the one of 1968 to 2017 (0.60%) above it. -/
+April 2012. Then the hurdle is three times the cost of a dollar of positions, and the bet breaks even when each dollar of positions costs 0.22% per
+month. The cost of 2008 to 2017 (0.26% on 2.10 dollars) is below that, the one of 1968 to 2017 (0.60%) above it. -/
 theorem the_cost_decides [IsProbabilityMeasure P] (E : Equilibrium S Investor)
     (long : E.beta low = 1 / bought) (short : E.beta high = 1 / sold) (earned : ∫ ω, E.bab low high ω ∂P = gain / 100) :
     (E.beta high + E.beta low) / (E.beta high - E.beta low) = 3
@@ -118,7 +118,7 @@ theorem the_cost_decides [IsProbabilityMeasure P] (E : Equilibrium S Investor)
 
 section Example
 
-/-- The tightness that belongs to the measured gain, 0.71% per month. -/
+/-- The tightness `ψ` that would produce the measured gain, 0.71% per month. -/
 noncomputable def ψ : ℝ := gain / 100 / (bought - sold)
 
 /-- A calm security that gains or loses one, and a wild one that gains or loses two around a higher mean. Both cost 1 today. -/
@@ -182,8 +182,8 @@ noncomputable def months : ℝ := 175
 -- measured: net_returns[Bet = As in the paper; Cost measured in = 2008 to 2017][After the sample t]
 noncomputable def t : ℝ := 1.19263
 
-/-- Even at the lower cost, a rest of this size and variation is expected to stand out (t-value of two) only after more than 490
-months, 40 years. -/
+/-- Even at the lower cost, a remaining gain of this size and variation is expected to stand out (t-value of two) only after more than 490 months, 40
+years. -/
 theorem forty_years {mean σ m : ℝ} (positive : 0 < mean) (noise : 0 < σ) (time : 0 ≤ m) (seen : expectedT mean σ months = t)
     (clear : 2 ≤ expectedT mean σ m) : 490 < m := by
   have := (observations_needed (n := months) positive noise (by norm_num [months]) time (by norm_num : (0 : ℝ) < 2)).1 clear
