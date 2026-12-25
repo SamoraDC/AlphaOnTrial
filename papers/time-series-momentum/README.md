@@ -3,9 +3,11 @@
 Moskowitz, Ooi and Pedersen (2012), [Time series momentum](https://doi.org/10.1016/j.jfineco.2011.11.003), *Journal of Financial Economics* 104(2), 228–250. We read the journal version in the [open copy of Lasse Pedersen](https://pages.stern.nyu.edu/~lpederse/papers/TimeSeriesMomentum.pdf).
 We found no code of the authors, but AQR, the firm of two of them, publishes the [monthly returns of the paper](https://www.aqr.com/Insights/Datasets/Time-Series-Momentum-Original-Paper-Data) and an [update](https://www.aqr.com/Insights/Datasets/Time-Series-Momentum-Factors-Monthly).
 
-> **Resumo.** Comprar o que subiu em doze meses e vender o que caiu, mercado por mercado, rendia no artigo 1,58% ao mês além do que as ações e outros fatores conhecidos explicam. Com os retornos dos próprios autores achamos 1,24%, porque o número publicado parece incluir os juros do caixa.
-> De 2010 a maio de 2026 sobraram 0,29% ao mês: a queda é clara, mas os dados não dizem se resta algo ou nada. Para operar, o ganho inteiro foi de 0,44% ao mês antes dos custos e 0,19% depois: lucro não demonstrado. O artigo diz que quem paga são as empresas que se protegem de um risco no
-> mercado futuro; nos doze contratos que pudemos medir isso nunca ficou claro e, desde 2010, não aparece.
+> **Summary.** Buying what rose over twelve months and selling what fell, market by market, earned 1.58% a month in the paper beyond what stocks and
+> other known factors explain. With the authors' own returns we find 1.24%, because the published number seems to include the interest on cash. From
+> 2010 to May 2026, 0.29% a month was left: the fall is clear, but the data do not say whether something or nothing remains. For a trader, the whole
+> gain was 0.44% a month before costs and 0.19% after: a profit not shown. The paper says that the payers are companies that protect themselves
+> against a risk in the futures market; in the twelve contracts that we could measure this was never clear, and since 2010 it is not seen.
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
