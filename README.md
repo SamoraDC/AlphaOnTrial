@@ -44,7 +44,7 @@ Who pays:
 | [Market making](papers/market-making/README.md) | Avellaneda and Stoikov (2008), QF | % of the risk of symmetric quotes | 48.0 | 51.5 | 56.5 (31.5)\* | 110% | −94.6 → −1,350 (−11.1)\* | holds |
 | [Mechanical arbitrage](papers/mechanical-arbitrage/README.md) | Budish et al. (2015), QJE | basis points | 0.74 | other data | 0.73 (22.0)\* | – | 0.88 → −22.2 (−146.5)\* | present |
 | [Negative drift of limit orders](papers/negative-drift/README.md) | DeLise (2024), arXiv | price steps | 0.45 | other data | 1.42 (14.4)\* | – | −1.95 → −4.07 (−29.4)\* | present |
-| [Side of the next trade](papers/next-trade-sign/README.md) | Toke and Yoshida (2020), QF | percentage points | 3.00 | other data | 1.85 (12.0)\* | – | 0.72 → −21.7 (−12.0)\* | present |
+| [Side of the next trade](papers/next-trade-sign/README.md) | Muni Toke and Yoshida (2020), QF | percentage points | 3.00 | other data | 1.85 (12.0)\* | – | 0.72 → −21.7 (−12.0)\* | present |
 | [Order flow imbalance](papers/order-flow-imbalance/README.md) | Cont et al. (2014), JFEC | R² in % | 65.0 | other data | 67.7 (68.1)\* | – | n/a | present |
 | [How far the book sees](papers/predictable-horizon/README.md) | Lucchese et al. (2024), IJF | average price changes | 3.89 | other data | 28.5 (7.3)\* | – | 1.03 → −21.8 (−12.3)\* | present |
 | [Fading impact of trades](papers/propagator-response/README.md) | Bouchaud et al. (2004), QF | % of the response with permanent impact | 96.0 | other data | 78.9 (41.0)\* | – | 0.48 → −16.3 (−18.4)\* | present |
@@ -123,7 +123,7 @@ Who pays:
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | [Betting against beta](papers/betting-against-beta/README.md) | Frazzini and Pedersen (2014), JFE | % per month | 0.70 | 0.68 | 0.50 (2.9)\* | 74% | 0.48 → 0.36 (1.3) | still positive |
 | [Industry momentum](papers/industry-momentum/README.md) | Moskowitz and Grinblatt (1999), JF | % per month | 0.43 | 0.30 | 0.37 (2.3)\* | 121% | 0.17 (1.1) | nothing to follow |
-| [Long-term reversal](papers/long-term-reversal/README.md) | Bondt and Thaler (1985), JF | % per month | 0.68 | 1.36 | 0.36 (1.1) | 27% | 0.076 → −0.23 (−0.7) | inconclusive |
+| [Long-term reversal](papers/long-term-reversal/README.md) | De Bondt and Thaler (1985), JF | % per month | 0.68 | 1.36 | 0.36 (1.1) | 27% | 0.076 → −0.23 (−0.7) | inconclusive |
 | [Momentum](papers/momentum/README.md) | Jegadeesh and Titman (1993), JF | % per month | 1.31 | 1.33 | 0.70 (1.9) | 53% | 0.84 → 0.19 (0.6) | inconclusive |
 | [Short-term reversal](papers/short-term-reversal/README.md) | Jegadeesh (1990), JF | % per month | 1.99 | 2.38 | 0.70 (2.6)\* | 30% | −0.36 → −2.01 (−6.6)\* | decayed |
 | [Triple momentum](papers/triple-momentum/README.md) | Chen et al. (2014), JBF | % per month | 0.59 | 0.58 | 0.52 (3.4)\* | 90% | 0.17 → −0.35 (−1.8) | still positive |
