@@ -10,14 +10,15 @@ one why it worked or failed; the reports say which part of that is evidence and 
 in Lean is on a page of its own.
 
 <!-- shelves: written by `python -m paperlab report`, do not edit -->
-**17 strategies and laws**: there before costs, no profit shown after them 3, cannot be told yet 7, loses after costs 4, laws and measurements 3.
+**19 strategies and laws**: there before costs, no profit shown after them 4, cannot be told yet 7, loses after costs 5, laws and measurements 3.
 
-**Counted together.** 14 of them were traded on paper after costs. If none of these earned or lost anything, luck alone would still put 0.4 on the shelf of those that work. After a correction for 14 tests at once, none still earns something and 4 still lose (What a backtest without delay invents, Buying an hour's crash, Market making, Short-term reversal).
+**Counted together.** 16 of them were traded on paper after costs. If none of these earned or lost anything, luck alone would still put 0.4 on the shelf of those that work. After a correction for 16 tests at once, none still earns something and 5 still lose (What a backtest without delay invents, Buying an hour's crash, Market making, Mechanical arbitrage, Short-term reversal).
 
 | Kind of strategy | Studies | There later, before costs | Earns after costs | Loses after costs |
 | --- | ---: | ---: | ---: | ---: |
+| momentum | 3 | 2 | 0 | 0 |
 | reversal | 3 | 1 | 0 | 2 |
-| momentum | 2 | 1 | 0 | 0 |
+| arbitrage | 1 | 1 | 0 | 1 |
 | carry | 1 | 0 | 0 | 0 |
 | lead and lag | 1 | 1 | 0 | 1 |
 | low risk | 1 | 1 | 0 | 0 |
@@ -39,6 +40,7 @@ The effect is still visible in later data. What is left after costs is too small
 | [151 Trading Strategies](../papers/trading-strategies-151/README.md) | many rules | a day to 12 weeks | – (a year) | 0.22 (2.1)\* | −19.8 (−1.5) (% per year) |  | Probably those who sell short what has just risen, which is not proved; whoever trades his whole capital every day pays the costs himself. | What the average rule earned was no more than its trades cost; momentum trades little and kept its gain, but most of that came in 2026. |
 | [Bitcoin momentum](../papers/bitcoin-momentum/README.md) | momentum | a week | 0.19 (% next week per 1% this week) | 0.12 (2.2)\* | 3.72 (1.8) (% per week) | 61% left | Probably large, early holders who sell into a rise to take their gain and miss the next week's extra gain; this is a hypothesis. | The rise after a good week is smaller than before and hangs on few very good weeks; fees and spread make it uncertain. |
 | [Betting against beta](../papers/betting-against-beta/README.md) | low risk | a month | 0.70 (% per month) | 0.50 (2.9)\* | 0.36 (1.3) (% per month) | 74% left | Investors who want more than the market but may not or will not borrow, so they hold high-beta stocks that pay too little for their risk. | The gain is still there before costs, but it needs borrowed money and much trading in small companies, and in the paper's version that costs as much as it earns. |
+| [Triple momentum](../papers/triple-momentum/README.md) | momentum | 1 to 3 months | 0.59 (% per month) | 0.52 (3.4)\* | −0.35 (−1.8) (% per month) | 90% left | Perhaps private investors in smaller companies who sell on good news and buy on bad; a hypothesis from another study of brokerage accounts, our data do not show it. | The mix stayed above zero mostly because past returns earned more, which may be chance, while earnings news earned less, perhaps because prices now take it in faster; weighted by company size, too little is left to pay for the trading. |
 
 ## Cannot be told yet
 
@@ -61,6 +63,7 @@ The version that can be traded lost money after costs, and that is not bad luck.
 | Strategy | Kind | Holds for | In the paper | Later, before costs | Later, after costs | Fades | Who pays | Why |
 | --- | --- | --- | ---: | ---: | ---: | --- | --- | --- |
 | [What a backtest without delay invents](../papers/exploratory-latency/README.md) | lead and lag | 2 seconds | 2.09 (basis points per order) | 2.35 (17.4)\* | −11.5 (−62.6)\* (basis points per round trip) | on paper it grew; the round trip before fees went from 1.25 to -0.38, which cannot be told from zero | The slow follower: he is filled mostly when the price does not move his way, and pays the book and two fees. Where a fast trader wins, the owner of the old quote pays. | The price moves before an order arrives, above all when the signal is right; more and faster rivals would explain it, but the data do not name them. |
+| [Mechanical arbitrage](../papers/mechanical-arbitrage/README.md) | arbitrage | seconds | 0.74 (basis points) | 0.73 (22.0)\* | −22.2 (−146.5)\* (basis points per round trip) | fade | Owners of resting orders in the inverse contract, who lose more when hit on the side of an open gap; and whoever trades the gap with public fees. | The gaps are real and close within seconds, but each is worth less than a basis point, and the lowest public fees for four orders cost about ten times that. |
 | [Market making](../papers/market-making/README.md) | market making | 3 minutes | 48.0 (% of the risk of symmetric quotes) | 56.5 (31.5)\* | −1,350 (−11.1)\* (half-spreads per session) | the cut in risk held, the profit became a loss | In the model, traders in a hurry; on Binance, the slow dealer himself, whose quotes are filled mostly when the price is running through them. | Leaning against the inventory cuts the risk as promised, but real prices keep moving against a filled quote by more than the half-spread it earned. |
 | [Buying an hour's crash](../papers/intraday-crash-reversal/README.md) | reversal | 1 hour | 1.93 (%) | −0.13 (−1.7) | −0.38 (−5.1)\* (%) | no rebound since 2022 | Whoever buys the crash at once: he gets no rebound and pays the fees and the spread; that he also lost to the sellers is not shown. | On average nothing of the fall came back, so nothing could pay for two trades; in the most traded contracts the price rose, but a profit after costs is not shown there. |
 | [Short-term reversal](../papers/short-term-reversal/README.md) | reversal | a month | 1.99 (% per month) | 0.70 (2.6)\* | −2.01 (−6.6)\* (% per month) | 30% left | Hurried sellers of falling stocks, whose loss no longer shows, and those who own or buy stocks that just rose, whose loss still does. | The rebound is left only in the smallest companies and mostly on the first day, where part of it may be the jump between bid and ask; costs are larger than the gain. |
