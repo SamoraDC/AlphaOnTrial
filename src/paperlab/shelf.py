@@ -19,7 +19,7 @@ SHELVES = {
     WORKS: ("Works after costs", "The version that can be traded earned something after costs, after the sample."),
     THERE: ("There before costs, no profit shown after them", "The effect is still visible in later data. What is left after costs is too small or too uncertain."),
     OPEN: ("Cannot be told yet", "The later data are too few or too noisy, or there was no clear effect to follow."),
-    LOSES: ("Loses after costs", "The version that can be traded lost money after costs, and that is not bad luck."),
+    LOSES: ("Loses after costs", "The version that can be traded lost money after costs: the whole 95% interval of its later result is below zero."),
     LAWS: ("Laws and measurements", "Not a strategy by itself: facts that strategies build on, such as volatility, impact and spread."),
 }
 HEAD = "| Strategy | Kind | Holds for | In the paper | Later, before costs | Later, after costs | Fades | Who pays | Why |"
@@ -49,9 +49,9 @@ def together(studies: List[Study], results: Dict[str, Dict[str, Any]]) -> str:
     if not tests:
         return ""
     left = [(name, test.estimate) for name, test, p in zip(names, tests, stats.holm([stats.p_two_sided(test) for test in tests])) if p < 0.05]
-    said = [f"{len(own) or 'none'} still {what}{'' if len(own) > 1 else 's'}{more}" + (f" ({', '.join(own)})" if own else "")
+    said = [f"{len(own) or 'none'} still {what}{'' if len(own) > 1 else 's'}{more}" + (f" ({'; '.join(own)})" if own else "")
             for what, more, own in (("earn", " something", [n for n, e in left if e > 0]), ("lose", "", [n for n, e in left if e < 0]))]
-    return (f"**Counted together.** {len(tests)} of them were traded on paper after costs. If none of these earned or lost anything, luck alone would still put "
+    return (f"**Counted together.** {len(tests)} of them were traded in a simulation and judged after costs. If none of these earned or lost anything, luck alone would still put "
             f"{0.025 * len(tests):.1f} on the shelf of those that work. After a correction for {len(tests)} tests at once, {' and '.join(said)}.")
 
 
