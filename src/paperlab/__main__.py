@@ -2,7 +2,7 @@
 python -m paperlab run STUDY...       estimate what the study may see now
 python -m paperlab finalize STUDY...  open the later data; the design must be on the remote branch
 python -m paperlab report [STUDY...]   rewrite the generated tables of these studies, or of all and the front page;
-                                      --check fails if a table or a result was old
+                                      --check changes nothing and fails if a table or a result is old
 python -m paperlab numbers [STUDY...]  where every number in the prose comes from, for a person to check
 python -m paperlab article DOI...      the reference and where the article can be read legally
 python -m paperlab prove STUDY...      check the Lean proof of these studies alone
@@ -40,7 +40,8 @@ def main() -> int:
     options = parser.parse_args()
     if options.command == "report":
         chosen = [Study(name) for name in options.studies]
-        changed = [name for study in chosen for name in report.write_study(study)] if chosen else report.write_all()
+        save = not options.check
+        changed = [name for study in chosen for name in report.write_study(study, save)] if chosen else report.write_all(save)
         old = report.stale(chosen or report.studies())
         print("\n".join(changed + old) if changed or old else "every table is current")
         return int(options.check and bool(changed or old))
