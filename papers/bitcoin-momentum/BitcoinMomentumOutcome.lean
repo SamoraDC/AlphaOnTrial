@@ -6,9 +6,9 @@ public import BitcoinMomentum
 /-!
 # Liu and Tsyvinski (2021) after the sample: calmer prices pay less for the same trades
 
-The rule of the mechanism holds more Bitcoin the better the past week was. When all returns shrink by the same factor, its gain shrinks
-with the square of the factor and the money that it moves only with the factor. So there is a swing of prices below which it does not
-pay its costs. By the measured averages Bitcoin still swings more than that: what is missing for a profit is certainty.
+The rule of `BitcoinMomentum.lean` holds more Bitcoin the better the past week was. When all returns shrink by the same factor, its gain shrinks with
+the square of the factor and the money that it moves only with the factor. So there is a swing of prices below which it does not pay its costs. By the
+measured averages Bitcoin still swings more than that: what is missing for a profit is certainty.
 
 Returns, swings and fees are in percent.
 -/
@@ -153,8 +153,8 @@ theorem calmer_prices_did_more {W : Weeks P} {V : Weeks P'} {previous : Ω → �
     norm_num [bearable, slopeBefore, slopeAfter, announcedBefore, announcedAfter, bearableBefore, bearableAfter]
 
 /-- **On the paying side, but not surely.** Take the later numbers as the true ones. Then the rule pays the charged fee, and the swing it needs is
-39% of the one that there was. But the 447 weeks gave a t-value of only 1.35 after costs. If the profit and its `noise` per week stay as they
-are, a t-value of 2 is to be expected only from more than 976 weeks, over eighteen years. -/
+39% of the actual one. But the 447 weeks gave a t-value of only 1.35 after costs. If the profit and its `noise` per week stay as they are, a
+t-value of 2 is to be expected only from more than 976 weeks, over eighteen years. -/
 theorem pays_on_average_not_surely [IsProbabilityMeasure P] {W : Weeks P} {previous : Ω → ℝ} {base tilt noise n : ℝ} (positive : 0 < tilt)
     (slope : W.slope = slopeAfter) (able : bearable W.slope (churn W previous) (swing W) = bearableAfter) (noisy : 0 < noise)
     (found : Common.expectedT (profitAfterCosts W previous base tilt chargedFee) noise weeksAfter = tAfterCosts) (weeks : 0 ≤ n) :
