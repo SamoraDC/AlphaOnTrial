@@ -1,16 +1,17 @@
 # AlphaOnTrial
 
-**What is left of published trading strategies?** Each study repeats a famous result of quantitative finance from public data, tests it once on later
-data, subtracts the costs of trading, asks who pays for the gain, and proves the argument in the proof assistant Lean 4.
+**What is left of published trading strategies?** Each study repeats a famous result of quantitative finance from public data, tests it on later data,
+subtracts the costs of trading, asks who pays for the gain, and proves the argument in the proof assistant Lean 4.
 
 The aim is not to attack the papers. It is to learn what works, where, for how long, and why. Like a clinical trial, every test has a design that is
 public before the data are opened, and every outcome is published.
 
 ![The verdicts of all studies in three bars: does the result repeat, is it there in later data, what is left after costs](docs/report/three_questions.svg)
 
-**Most of the results can be repeated, most of the gains have shrunk since, and almost none of them survives the costs of trading.** The one that does is
-not a source of income: it helps a client who has to trade anyway to choose the moment. A last test on days kept apart for it confirmed this result.
-The next chart shows why the fast strategies fail: the gain of each signal is real (blue), but trading on it costs many times more (orange).
+**Of the results that can be repeated on the paper's own years, most come out as published. Most gains look smaller in later data. After costs one
+strategy clearly shows a gain, sixteen clearly lose, and for the others the data cannot tell.** The one gain is not a source of income: it is a saving for
+a client who has to trade anyway and lets the order book choose the moment. A last test on days kept apart for it confirmed the saving. The next chart
+shows why the fast strategies fail: the gain of each signal is real (blue), but trading on it costs many times more (orange).
 
 ![Gain of each order book signal per round trip next to the cost of the same round trip](docs/report/signal_and_cost.svg)
 
@@ -120,7 +121,7 @@ Who pays:
 | Study | Paper | Unit | Published | Ours, in sample | After the sample (t) | Left | After costs (t) | Verdict |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | [Pairs of coins](papers/crypto-pairs-frequency/README.md) | Fil and Kristoufek (2020), IEEE Access | % per month | 11.6 | 7.99 | −1.32 (−1.3) | −17% | 2.09 → −2.45 (−1.7) | mostly gone |
-| [The 101 formulas](papers/formulaic-alphas/README.md) | Kakushadze (2016), Wilmott | a year | 2.27 | other data | −0.0026 (−0.0) | – | −1.52 → −26.2 (−2.4)\* | absent |
+| [The 101 formulas](papers/formulaic-alphas/README.md) | Kakushadze (2016), Wilmott | a year | 2.27 | other data | −0.0026 (0.0) | – | −1.52 → −26.2 (−2.4)\* | absent |
 | [Buying an hour's crash](papers/intraday-crash-reversal/README.md) | Zawadowski et al. (2006), QF | % | 1.93 | other data | −0.13 (−1.7) | – | −0.070 → −0.38 (−5.1)\* | absent |
 | [Residuals of common factors](papers/pca-statistical-arbitrage/README.md) | Avellaneda and Lee (2010), QF | a year | 1.44 | other data | −0.40 (−1.2) | – | −0.51 (−1.5) | absent |
 | [Perpetual against spot](papers/perpetual-arbitrage/README.md) | He et al. (2022), Working paper | per year | 3.79 | 4.13 | 2.30 (6.0)\* | 56% | 0.29 → 0.23 (1.0) | decayed |
@@ -211,7 +212,7 @@ are one-sided tests at 5%. What cannot be shown is called open, not dead.
 
 | Question | Answers |
 | --- | --- |
-| Reproduction | **reproduced**: 75% to 133% of the published size, and above zero unless the paper's own number was not. **partly**: our number is positive, but only one of these two conditions holds. **not reproduced**. **not testable**: the paper's data are not public. |
+| Reproduction | **reproduced**: 75% to 133% of the published size, and above zero unless the paper's own number was not. **partly**: our number is positive, but only one of these two conditions holds. **not reproduced**. **not testable**: the paper's own result cannot be repeated from public data. |
 | After the sample | **holds**: above zero, and more than half of the effect in the sample. **decayed**: above zero, but smaller than in the sample. **still positive**: above zero, but neither of these can be shown. **mostly gone**: not above zero, and less than half. **inconclusive**: not above zero, but half or more may still be there. **reversed**: below zero. **nothing to follow**: our own number in the sample was not above zero. |
 | In another market | For papers whose data are not public. **present**: above zero. **absent**: not above zero, and less than half of the published size; a smaller effect may still be there. **inconclusive**: neither can be shown. **reversed**: below zero. A smaller size alone is not called decay, because it may come from the market and not from time. |
 | Tradable after costs | **yes**: the version that can be traded earned something after costs, after the sample. **no**: it lost. **not shown**: neither is clear. **not a strategy**: the paper proposes none. **not tested**: the costs are not known for most of the later years. |
@@ -236,8 +237,9 @@ break, that is, the date of a sudden change.
 ## Running it
 
 > **To rebuild everything on your own computer:** `python rebuild.py` downloads the public data, builds the order book tables again, runs all studies
-> and compares every table and every number with those published here. You can stop it and continue later. It needs Python 3.12,
-> [Rust](https://rustup.rs) and disk space; `python rebuild.py --help` explains the options, for example how to keep the original files.
+> and compares every table and every number with those published here. You can stop it and continue later. It needs Python 3.12 or later,
+> [Rust](https://rustup.rs), 40 GB of disk and patience: about 150 GB are downloaded, reduced day by day and deleted again. `python rebuild.py --help`
+> explains the options, for example how to keep the original files.
 
 ```bash
 python rebuild.py                            # everything: data, results, comparison with what is published
@@ -264,6 +266,8 @@ Data and articles are not in the repository: they belong to their publishers. Th
 - Not peer review: studies, reviews and proofs were written by AI agents under the direction of the owner of the repository. Lean checks the proofs,
   and other agents checked the statistics again and found errors, which were corrected and are described in the reports. No human has checked the
   interpretation; that is left to the reader.
+- Not proof by dates: the history of this repository was written again on 25 December 2026, so that each commit changes one file. Contents, order and
+  dates are those of the original commits, and the commits named in the reports are those of the new history. Anybody can set a date in Git. The order of the work is documented, not independently proved.
 
 The trading project that used to be here is in the history of the repository, up to commit
 [`42706b2`](https://github.com/SamoraDC/AlphaOnTrial/tree/42706b2/legacy).
