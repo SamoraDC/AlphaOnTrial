@@ -10,9 +10,9 @@ one why it worked or failed; the reports say which part of that is evidence and 
 in Lean is on a page of its own.
 
 <!-- shelves: written by `python -m paperlab report`, do not edit -->
-**19 strategies and laws**: there before costs, no profit shown after them 4, cannot be told yet 7, loses after costs 5, laws and measurements 3.
+**20 strategies and laws**: there before costs, no profit shown after them 4, cannot be told yet 8, loses after costs 5, laws and measurements 3.
 
-**Counted together.** 16 of them were traded on paper after costs. If none of these earned or lost anything, luck alone would still put 0.4 on the shelf of those that work. After a correction for 16 tests at once, none still earns something and 5 still lose (What a backtest without delay invents, Buying an hour's crash, Market making, Mechanical arbitrage, Short-term reversal).
+**Counted together.** 17 of them were traded on paper after costs. If none of these earned or lost anything, luck alone would still put 0.4 on the shelf of those that work. After a correction for 17 tests at once, none still earns something and 5 still lose (What a backtest without delay invents, Buying an hour's crash, Market making, Mechanical arbitrage, Short-term reversal).
 
 | Kind of strategy | Studies | There later, before costs | Earns after costs | Loses after costs |
 | --- | ---: | ---: | ---: | ---: |
@@ -27,6 +27,7 @@ in Lean is on a page of its own.
 | market timing | 1 | 0 | 0 | 0 |
 | pairs | 1 | 0 | 0 | 0 |
 | portfolio rule | 1 | 0 | 0 | 0 |
+| trend | 1 | 0 | 0 | 0 |
 | value | 1 | 0 | 0 | 0 |
 
 *Counted only where the 95% interval of the study excludes zero.*
@@ -53,6 +54,7 @@ The later data are too few or too noisy, or there was no clear effect to follow.
 | [Currency carry](../papers/currency-carry/README.md) | carry | a month | 5.08 (% per year) | 0.34 (0.2) | 0.34 (0.2) | 7% left | Most likely those who owe high-rate currencies and pay for foreign money; perhaps also savers who hold low-rate currencies as shelter from crises. | Since 2010 high-rate currencies fell by about as much as their extra interest paid, so almost nothing was left; eleven years cannot say whether that lasts. |
 | [Forecasting the stock market](../papers/equity-premium-prediction/README.md) | market timing | a month | 0.23 (points per year) | 0.31 (1.9) | −0.059 (−0.7) (% per month) | no: the predictors still miss | Investors who leave stocks because a model calls them expensive: they miss the reward for risk, which goes to those who hold on. After counting their lower risk, the loss is not clear. | The predictors were never clearly better than the past average; who left stocks because of them missed part of the reward for risk. |
 | [Momentum](../papers/momentum/README.md) | momentum | 6 months | 1.31 (% per month) | 0.70 (1.9) | 0.19 (0.6) (% per month) | 53% left | Holders of past losers and people who sell winners early, most likely because they do not want to admit a loss; followers of the rule pay in crashes such as 2009. | Winners were ahead by about half as much as before, which is not clearly more than nothing; weighted by company size, trading takes most of what is left. |
+| [Moving-average timing](../papers/moving-average-timing/README.md) | trend | a month | 0.14 (per year) | 0.057 (0.2) | 0.050 (0.2) | the calm stayed, the gain is not shown | No loser is seen, because no gain is shown. The follower goes without what the wild months earn; whoever keeps the shares receives it. | Stocks are still twice as wild while the rule is out, but since 2006 these months earned 0.99% a month above bills, so leaving them gained little. With 48 such months this may be chance. |
 | [Equal weights against optimised ones](../papers/naive-diversification/README.md) | portfolio rule | a month | 0.053 (monthly Sharpe ratio) | 0.026 (0.4) | −0.0017 (−0.1) (monthly Sharpe ratio) | 49% left | Probably investors who trust their own estimates and trade too much; their costs go to brokers and dealers. The paper names nobody on the other side. | The paper blames errors in the estimated averages for the poor optimised portfolios, but the lead of equal weights was never larger than luck, then or later. |
 | [Value and size](../papers/value-and-size/README.md) | value | a year | 0.40 (% per month) | 0.23 (1.0) | 0.18 (0.8) | 62% left | In the sample, most likely buyers of popular growth stocks, among them fund managers; from 2007 to 2020 those who bet on cheap companies. | The premium swings so much that 35 years cannot tell; most of the loss from 2007 to 2020 came from growth stocks becoming dearer. |
 
