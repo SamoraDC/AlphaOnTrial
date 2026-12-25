@@ -61,7 +61,7 @@ def with_t(test: Optional[Dict[str, Any]]) -> str:
     if not test:
         return ""
     clear = test.get("clear", test["t"] is not None and abs(test["t"]) >= 1.96)
-    t = "" if test["t"] is None else f" ({test['t']:.1f})".replace("-", "−")
+    t = "" if test["t"] is None else f" ({round(test['t'], 1) + 0.0:.1f})".replace("-", "−")  # adding zero takes the sign from a zero
     return number(test["estimate"]) + t + ("\\*" if clear else "")
 
 
@@ -123,13 +123,16 @@ def _effect_rows(study: Study, results: Dict[str, Any], shown: List[str]) -> Lis
     return rows
 
 
-def _decay_text(effect: Dict[str, Any]) -> str:
+def _decay_text(effect: Dict[str, Any], null: float = 0.0) -> str:
+    """What is left, how fast it went and what the data could have shown; ``null`` is the value that means "no effect"."""
     d = effect.get("decay")
     if not d:
         if effect.get("over_published") is None:
             return ""
         low, high = effect["over_published_interval"]
-        return (f"- Size against the published number: {percent(effect['over_published'])} (95% interval {percent(low)} to "
+        size = "Size against the published number" if not null else \
+            f'Distance from "no effect" ({null:g}), as a share of the same distance in the paper'
+        return (f"- {size}: {percent(effect['over_published'])} (95% interval {percent(low)} to "
                 f"{percent(high)}). Another market or period is used, so a difference may come from the market and not from time.")
     interval = d["kept_interval"]
     share = f"95% interval {percent(interval[0])} to {percent(interval[1])}" if interval else \
@@ -138,7 +141,11 @@ def _decay_text(effect: Dict[str, Any]) -> str:
              f"The drop is {number(d['drop'])} (t = {number(d['drop_t'])}, {chance(d['drop_p'])})."]
     if d["half_life_years"] is not None:
         life = years_text(d["half_life_years"])
-        between = f" (95% interval {' to '.join(years_text(v) for v in d['half_life_interval'])})" if d["half_life_interval"] else ""
+        between = ""
+        if d["half_life_interval"]:
+            low, high = (years_text(v) for v in d["half_life_interval"])
+            between = ", and the 95% interval allows no fall either" if low == "never" else \
+                f" (95% interval: {low} years or longer, or no fall at all)" if high == "never" else f" (95% interval {low} to {high} years)"
         lines.append("- Half-life, if it decayed exponentially from the end of the sample: "
                      f"{'none, the estimate did not fall' if life == 'never' else life + ' years'}{between}.")
     if d["power"] is not None:
@@ -168,7 +175,7 @@ def study_block(study: Study, results: Dict[str, Any]) -> str:
     parts += [_row(["Estimate (t)", "Published", *(label for _, label in shown)]), "| --- | ---: |" + " ---: |" * len(shown),
               _row(["", _published_span(study), *(_span(main["windows"], name) for name, _ in shown)]),
               *_effect_rows(study, results, [name for name, _ in shown]), "", STAR, ""]
-    text = _decay_text(main)
+    text = _decay_text(main, study.effects[study.main].get("null", 0.0))
     parts += [text, ""] if text else []
     if (study.path / "results" / "effect.svg").exists():
         parts += [f"![{study.effects[study.main]['label']} over time](results/effect.svg)", ""]
@@ -183,7 +190,7 @@ def _published_span(study: Study) -> str:
 
 def _provenance(study: Study, results: Dict[str, Any]) -> str:
     files = sum(int(source.get("files", 1)) for source in results["sources"])
-    text = f"Data: {files} public file{'s' if files != 1 else ''}, addresses and hashes in `results/results.json`. "
+    text = f"Data: {files:,} public file{'s' if files != 1 else ''}, addresses and hashes in `results/results.json`. "
     own = [o for o in results["openings"] if not o.get("inherited")]
     for old in (o for o in results["openings"] if o.get("inherited")):
         named = "; ".join(study.effects[e]["label"] if e in study.effects else e for e in old["effects"])
@@ -292,8 +299,8 @@ def table_block(file: Path, columns: Optional[List[str]] = None) -> str:
     whole = [n and (frame[c].dropna() % 1 == 0).all() for c, n in zip(frame.columns, numeric)]
     lines = ["| " + " | ".join(frame.columns) + " |", "| " + " | ".join("---:" if n else "---" for n in numeric) + " |"]
     for row in frame.itertuples(index=False):
-        cells = ["" if pd.isna(v) else f"{v:.0f}" if w else number(v) if n else str(v).replace("|", "/")
-                 for v, n, w in zip(row, numeric, whole)]
+        cells = ["" if pd.isna(v) else f"{v:{'.0f' if c == 'Year' else ',.0f'}}".replace("-", "−") if w else number(v) if n else str(v).replace("|", "/")
+                 for c, v, n, w in zip(frame.columns, row, numeric, whole)]
         lines.append("| " + " | ".join(cells) + " |")
     return "\n".join(lines)
 
