@@ -125,3 +125,25 @@ says = [
   "Relative momentum earns the same covariance, less all covariances between and within markets divided by the square of their number, plus twelve times the variance of expected returns across markets.",
   "If no market has an expected return, trend following earns something on average exactly when markets continue their own past year.",
 ]
+
+[proof.outcome]
+module = "TimeSeriesMomentumOutcome"
+theorems = [
+  "TimeSeriesMomentumOutcome.pays_after_costs_iff",
+  "TimeSeriesMomentumOutcome.a_loss_is_lost_continuation",
+  "TimeSeriesMomentumOutcome.two_thirds_of_the_continuation_are_gone",
+  "TimeSeriesMomentumOutcome.a_century_to_tell",
+]
+says = [
+  "Trend following pays after costs exactly when markets continue their own past by more than the costs, less the part that needs no trend.",
+  "If markets pay the same average rewards in two periods, whatever trend following loses from one to the other is lost continuation.",
+  "If so, the measured gains mean that at least 69% of the continuation was gone after 2009, and that the rest still covered the costs of the design on average.",
+  "If the gain after costs is what the later years show, it takes more than 96 years to tell it from zero.",
+]
+
+[summary]
+note = "Following the trend of each market earned 1.24% a month beyond known factors until 2009 and 0.29% since, which can no longer be told from zero; after costs a profit is not shown."
+who_pays = "In the paper, firms that use futures to be rid of a risk; in the 12 contracts we could test this was never clear, and since 2010 nobody is seen to pay."
+kind = "trend"
+horizon = "a month"
+why = "The gain fell before costs and before the article was printed, most likely around 2009; others find that prices moved less and turned more often, but the cause is not proved."
