@@ -83,8 +83,8 @@ module = "ExploratoryLatency"
 theorems = ["ExploratoryLatency.lottery", "ExploratoryLatency.Strategy.backtest_too_good", "ExploratoryLatency.Strategy.pays_iff"]
 says = [
   "If the messages for a quote are handled in random order and at least one of them withdraws it, the chance that our order is filled is the paper's formula, and every further rival lowers it.",
-  "If a larger gain never brings fewer rivals, the orders that are filled earn on average at most what the backtest says, and less as soon as one larger gain brings more rivals.",
-  "The strategy earns money exactly when its paper gain exceeds the cost of a trade plus what the backtest invents; under the same assumption about rivals, a paper gain that does not exceed the cost never makes money.",
+  "If luck alone decides who comes first, the number of withdrawals is always the same and a larger gain never brings fewer rivals, the orders that are filled earn on average at most what the backtest says, and less as soon as one larger gain brings more rivals.",
+  "The strategy earns money exactly when its paper gain exceeds the cost of a trade plus what the backtest invents; under the same assumptions, a paper gain that does not exceed the cost never makes money.",
 ]
 
 [proof.outcome]
@@ -94,7 +94,7 @@ says = [
   "Whoever loses money today and becomes faster, winning good and bad races alike, can earn money exactly when the gain of the naive backtest exceeds the cost of a trade. Then they must win a larger share of the lost races than today's loss divided by the sum of this loss and the profit on paper.",
   "If the missed orders with the larger gains are never the easier ones to get, whoever loses money today earns nothing if they win only this share of the lost races or a smaller one, and nothing at any share if the gain of the backtest does not exceed the cost.",
   "From the paper's week to late 2026 the gain of the backtest more than doubled, while what the filled orders earned, per order sent, fell to less than a tenth of its first value.",
-  "With the averages of late 2026, the best half-year on paper, an order that costs twice the lowest public fee of 1.8 basis points or more leaves no profit at any speed, unless the best races are the easier ones; if it costs this fee once, about 4% of the races that we lost are enough, before any spread.",
+  "Take the averages of late 2026, the best half-year on paper. An order that costs at least twice 1.8 basis points, the lowest public fee until December 2026, leaves no profit at any speed, unless the best races are the easier ones. If good and bad races are won alike, it is enough to win about 4% of the races that we lost when an order costs this fee once, and about 32% when it costs twice the fee of 1.5 basis points that holds from 7 December 2026, both before any spread.",
 ]
 
 [summary]
@@ -103,4 +103,4 @@ who_pays = "The slow follower, who is filled mostly when the price does not move
 kind = "lead and lag"
 horizon = "2 seconds"
 why = "The price moves before an order arrives, above all when the signal is right; more and faster rivals would explain this, but the data do not show who they are."
-fades = "on paper it grew; the round trip before fees went from 1.25 to -0.38, which cannot be told from zero"
+fades = "on paper it grew; the round trip before fees went from 1.25 to −0.38, which cannot be told from zero"
