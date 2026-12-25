@@ -91,7 +91,7 @@ module = "PredictableHorizon"
 theorems = ["PredictableHorizon.Price.foreseen_share", "PredictableHorizon.Price.last_horizon", "PredictableHorizon.Price.profit_possible_iff"]
 says = [
   "Once the book says nothing about later steps, the share of the squared move that it foresees falls like one over the horizon, but the forecast itself is as good as before.",
-  "The last horizon at which a test rejects a forecast of no change grows with the number of windows, so it measures the data as well as the market.",
+  "For a forecast that is a direction of fixed size, the last horizon at which a test can be expected to reject no change grows with the number of windows, so it measures the data as well as the market.",
   "Beyond the reach of the book, orders at the market can earn money exactly when the move that is known sometimes exceeds the cost of a round trip, however much longer the position is held.",
 ]
 
@@ -104,8 +104,8 @@ theorems = [
   "PredictableHorizonOutcome.even_the_whole_move_is_too_small",
 ]
 says = [
-  "Whoever acts in a share q of all moments with orders at the market can only gain if the share of the move that is foreseen, times the average squared move, exceeds q times the squared cost of a round trip.",
-  "With the measured share and cost, a rule that acts in at least a tenth of all moments could only gain if the typical move of ten seconds were above 38 basis points.",
+  "Whoever trades the same amount in a share q of all moments with orders at the market can only gain if the share of the move that is foreseen, times the average squared move, exceeds q times the squared cost of a round trip.",
+  "With the measured share and cost, a rule that trades the same amount in at least a tenth of all moments could only gain if the typical move of ten seconds were above 38 basis points.",
   "A better forecast of the same shape pays exactly when it foresees more than the share of now times the square of cost over gain.",
   "Even a book that foresaw the whole move of ten seconds, with a forecast of the same shape, would bring less than 6 basis points per round trip against a cost above 22, and for Bitcoin less than 4 against more than 11.",
 ]
