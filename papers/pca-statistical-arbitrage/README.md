@@ -36,7 +36,7 @@ found no code.
 
 ![Sharpe ratio of the residual strategy (paper: 15 factors; here: factors for 55% of the variance) over time](results/effect.svg)
 
-Data: 46,575 public files, addresses and hashes in `results/results.json`. The design was public in commit `4908e2d` before the later data were opened on 2026-12-24.
+Data: 46,575 public files, addresses and hashes in `results/results.json`. What is made from the data of [Binance Vision](https://data.binance.vision/) keeps its licence, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The design was public in commit `4908e2d` before the later data were opened on 2026-12-24.
 <!-- /results -->
 
 ## The claim
