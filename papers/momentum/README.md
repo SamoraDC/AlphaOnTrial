@@ -139,7 +139,7 @@ average, not because they add noise. But we picked them after seeing them, so a 
 
 - **The strategy is similar, not identical** (see the reproduction). Table IV of the paper, used for January, holds for six months.
 - **The later data were opened before.** The main effect and its cost were tested on 2026-12-23 in the old project, under
-  the protocol of commit [`875fbf2`](https://github.com/SamoraDC/RustAlgorithmTrading/blob/42706b2/legacy/config/research/protocol.toml). The January, side and size
+  the protocol of commit [`875fbf2`](https://github.com/SamoraDC/AlphaOnTrial/blob/42706b2/legacy/config/research/protocol.toml). The January, side and size
   effects were added after that and are descriptions, not tests made in advance.
 - **An error was corrected after the results were known.** The first version of this page subtracted the cost of the strategy weighted by
   size and showed the result under the one weighted equally. A review by a second AI agent found it. The shared standard errors
