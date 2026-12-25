@@ -24,7 +24,7 @@ Lean checks that the statements follow, a reader has to judge whether they say s
   (`fast_enough_iff`). If it is worth no more than the cost, no speed helps (`speed_does_not_help`).
 
 <!-- proofs: written by `python -m paperlab report`, do not edit -->
-**195 theorems** about 32 papers.
+**198 theorems** about 33 papers.
 
 ## Betting against beta
 
@@ -460,6 +460,16 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 - If no part covers its own cost, no way of dividing the capital among them pays, unless trades are saved. (`no_mix_pays`)
 - One more signal lowers the average return of an equal mix exactly when it earns less than the signals that are there already. (`one_more_signal_lowers_iff`)
 - With the averages after 2009, stocks weighted by size and the historical costs, no division of the capital would have paid; equal parts would have needed about two thirds of the costs to fall away. (`the_version_by_size`)
+
+## Turn of the month
+
+**The argument of the paper**, [`TurnOfTheMonth.lean`](../papers/turn-of-the-month/TurnOfTheMonth.lean), in the words of [the report](../papers/turn-of-the-month/README.md#what-lean-proves):
+
+- The rule that was best in the data that were searched earns, on average, no more in new data than it showed there, and less if no rule was sure to win. (`chosen_rule_disappoints`)
+- The rest of the month loses exactly when payments push the price up around its turn by more than value rises on all other days. (`rest_loses_iff`)
+- People who must sell before a date and buy back after it never gain from their timing, and lose whenever their trades move the price. (`payers_lose`)
+
+**What decided the outcome**: the later data are still sealed.
 
 ## Value and size
 
