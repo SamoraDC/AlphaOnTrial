@@ -8,7 +8,8 @@ public import Common
 A resting order that is filled earns its distance from the mid-price and then stands on the wrong side of the move that follows. The first
 theorem says when that is a business, for any distribution of the two. The second puts the average dollar traded at Bybit into it. The
 third asks another question: somebody has to buy anyway. Is it cheaper to wait in the book than to buy at the market, although good moments are
-missed and filled orders are the unlucky ones? The fourth puts our simulated orders into it. All amounts are in basis points of the price.
+missed and filled orders are the unlucky ones, and how large a rise must he expect to hurry? The fourth puts our simulated orders into it. All
+amounts are in basis points of the price.
 -/
 
 @[expose] public section
@@ -65,24 +66,32 @@ theorem the_average_dollar_loses [IsProbabilityMeasure P] {earned move : Ω → 
     linarith
 
 /-- What a buyer pays above the mid-price of the start if he first waits at the bid and, where nobody sold to him, buys at the market when his
-time is over. `move` is the rise of the mid-price until then. -/
+time is over. `move` is the rise of the mid-price until then, `taker` all that a market order pays beyond the half-spread: the fee and, for a large
+order, the way deeper into the book. -/
 noncomputable def waitThenTake (filled : Set Ω) (move : Ω → ℝ) (half maker taker : ℝ) (ω : Ω) : ℝ :=
   open Classical in if ω ∈ filled then maker - half else move ω + half + taker
 
-/-- What a filled order has lost when the time is over: the average fall of the price since the start, less the half-spread that it earned. -/
+/-- What a filled order has lost on average when the time is over: the fall of the price since the start, less the half-spread that it earned. -/
 noncomputable def lossPerFill (P : Measure Ω) (filled : Set Ω) (move : Ω → ℝ) (half : ℝ) : ℝ :=
   (∫ ω in filled, -move ω ∂P) / P.real filled - half
 
-/-- **Why somebody waits although waiting loses.** The buyer knows nothing about the next move (the price has no drift). Then the missed moments,
-when the price ran away, cost him exactly what the filled orders lose. What he saves against buying at once is the chance of a fill times the
-difference between a market order and a filled one. So the chance decides how much he saves, but not whether: waiting is cheaper exactly when the
-loss per fill and the maker's fee are less than the half-spread and the taker's fee. -/
+/-- **Why somebody waits although waiting loses, and who should not.** In the cases without a fill the price rose, over all cases together, by the
+rise that the buyer expects plus exactly what the price takes from the filled orders, before the half-spread that they earn. He saves the chance of a
+fill times the difference between a market order and a filled one, and pays the rise that he expects. So he should hurry only if he expects a rise
+larger than that saving. If he knows nothing about the next move (`∫ move = 0`), the chance of a fill decides how much he saves, but not whether:
+waiting is cheaper exactly when the loss per fill and the maker's fee are less than the half-spread and the taker's fee.
+
+Nothing is assumed about how fills and moves are related. Assumed is that a market order costs the same at the end of the wait as at its start; after
+a run of the price the book may be thinner. -/
 theorem waiting_is_cheaper_iff [IsProbabilityMeasure P] {filled : Set Ω} {move : Ω → ℝ} (filled_set : MeasurableSet filled)
-    (move_int : Integrable move P) (no_drift : ∫ ω, move ω ∂P = 0) (some_fills : 0 < P.real filled) (half maker taker : ℝ) :
-    ∫ ω, waitThenTake filled move half maker taker ω ∂P
-        = half + taker - P.real filled * (half + taker - (lossPerFill P filled move half + maker))
+    (move_int : Integrable move P) (some_fills : 0 < P.real filled) (half maker taker : ℝ) :
+    ∫ ω in filledᶜ, move ω ∂P = ∫ ω, move ω ∂P + P.real filled * (lossPerFill P filled move half + half)
+      ∧ ∫ ω, waitThenTake filled move half maker taker ω ∂P
+        = half + taker + ∫ ω, move ω ∂P - P.real filled * (half + taker - (lossPerFill P filled move half + maker))
       ∧ (∫ ω, waitThenTake filled move half maker taker ω ∂P < half + taker
-        ↔ lossPerFill P filled move half + maker < half + taker) := by
+        ↔ ∫ ω, move ω ∂P < P.real filled * (half + taker - (lossPerFill P filled move half + maker)))
+      ∧ (∫ ω, move ω ∂P = 0 → (∫ ω, waitThenTake filled move half maker taker ω ∂P < half + taker
+        ↔ lossPerFill P filled move half + maker < half + taker)) := by
   classical
   have shape : waitThenTake filled move half maker taker
       = fun ω => (move ω + (half + taker)) + filled.indicator (fun ω => -move ω + (maker - 2 * half - taker)) ω := by
@@ -92,26 +101,25 @@ theorem waiting_is_cheaper_iff [IsProbabilityMeasure P] {filled : Set Ω} {move 
     · simp [waitThenTake, h]; ring
   have part : Integrable (fun ω => -move ω + (maker - 2 * half - taker)) P := move_int.neg.add (integrable_const _)
   have cost : ∫ ω, waitThenTake filled move half maker taker ω ∂P
-      = half + taker + ((∫ ω in filled, -move ω ∂P) + P.real filled * (maker - 2 * half - taker)) := by
+      = half + taker + ∫ ω, move ω ∂P + ((∫ ω in filled, -move ω ∂P) + P.real filled * (maker - 2 * half - taker)) := by
     rw [shape, integral_add (f := fun ω => move ω + (half + taker)) (move_int.add (integrable_const _)) (part.indicator filled_set),
-      integral_add move_int (integrable_const _), no_drift, integral_indicator filled_set,
+      integral_add move_int (integrable_const _), integral_indicator filled_set,
       integral_add (f := fun ω => -move ω) move_int.neg.integrableOn (integrable_const _)]
     simp
+    ring
   have share : ∫ ω in filled, -move ω ∂P = P.real filled * (lossPerFill P filled move half + half) := by
     rw [lossPerFill]; field_simp; ring
-  rw [cost, share]
-  have same : half + taker + (P.real filled * (lossPerFill P filled move half + half) + P.real filled * (maker - 2 * half - taker))
-      = half + taker + P.real filled * (lossPerFill P filled move half + maker - (half + taker)) := by ring
-  rw [same]
-  refine ⟨by ring, ?_⟩
-  constructor
-  · intro h
-    have : P.real filled * (lossPerFill P filled move half + maker - (half + taker)) < 0 := by linarith
-    linarith [neg_of_mul_neg_right this some_fills.le]
-  · intro h
-    have : P.real filled * (lossPerFill P filled move half + maker - (half + taker)) < 0 :=
-      mul_neg_of_pos_of_neg some_fills (by linarith)
-    linarith
+  have missed : ∫ ω in filledᶜ, move ω ∂P = ∫ ω, move ω ∂P + ∫ ω in filled, -move ω ∂P := by
+    rw [integral_neg, ← integral_add_compl filled_set move_int]
+    ring
+  have total : ∫ ω, waitThenTake filled move half maker taker ω ∂P
+      = half + taker + ∫ ω, move ω ∂P - P.real filled * (half + taker - (lossPerFill P filled move half + maker)) := by
+    rw [cost, share]; ring
+  have cheaper : ∫ ω, waitThenTake filled move half maker taker ω ∂P < half + taker
+      ↔ ∫ ω, move ω ∂P < P.real filled * (half + taker - (lossPerFill P filled move half + maker)) := by
+    rw [total]
+    constructor <;> intro h <;> linarith
+  exact ⟨by rw [missed, share], total, cheaper, fun no_view => by rw [cheaper, no_view, mul_pos_iff_of_pos_left some_fills, sub_pos]⟩
 
 -- measured: maker[Price steps = fine; Filled = back][After 1 s]
 /-- A simulated order at the end of the queue, contracts with fine price steps: profit per fill after one second. -/
@@ -141,29 +149,48 @@ noncomputable def makerFee : ℝ := (fineSecond - fineTwoFees) / 2
 noncomputable def fineMarket : ℝ := fineSecond - makerFee - fineOut
 noncomputable def coarseMarket : ℝ := coarseSecond - makerFee - coarseOut
 
-/-- **For a regular client who has to trade, waiting was the cheap way.** Loss and fee of a filled order are less than half the cost of a market
-order. But many orders are not filled, and then he buys at the market after all. Take any buyer without a view on the next move who is filled as
-often as our orders and whose filled orders lose what ours lost after a minute, the larger of our two losses with these rules. With the missed orders
-included he pays between 70% and 80% of what a market order costs. -/
+/-- What he saves by waiting first if he expects no move, and so the rise that he must expect before hurrying is better. -/
+noncomputable def fineSaving : ℝ := fineFilled / 100 * (fineMarket - (-fineMinute + makerFee))
+noncomputable def coarseSaving : ℝ := coarseFilled / 100 * (coarseMarket - (-coarseMinute + makerFee))
+
+-- measured: horizon[Seconds = 60][Move after an event, bp]
+/-- By how much the price goes on, within a minute, after an unusual amount of market orders. No other horizon of the table has more. -/
+noncomputable def signal : ℝ := 0.627673
+
+/-- **For a regular client who has to trade, waiting was the cheap way, even with our signal.** Take any buyer who is filled as often as our orders
+and whose filled orders lose what ours lost after a minute, the larger of our two losses with these rules. He does better by hurrying only if he
+expects a rise of more than 2.1 basis points with fine price steps and 3.3 with coarse ones, more than three times what our signal announces on
+average. Without a view he pays between 70% and 80% of what a market order costs, the missed orders included.
+
+The chance and the loss are averages over days and contracts, so this is an average buyer and no real one. Our orders knew nothing; those of a buyer
+who follows a signal would probably be filled less often, and that we did not measure. -/
 theorem waiting_was_cheaper :
-    makerFee = 2 ∧ 2 * (-fineMinute + makerFee) < fineMarket ∧ 2 * (-coarseMinute + makerFee) < coarseMarket
-      ∧ ∀ {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P] {filled : Set Ω} {move : Ω → ℝ} {half taker : ℝ},
-        MeasurableSet filled → Integrable move P → ∫ ω, move ω ∂P = 0
-        → (lossPerFill P filled move half = -fineMinute ∧ half + taker = fineMarket ∧ P.real filled = fineFilled / 100
-          ∨ lossPerFill P filled move half = -coarseMinute ∧ half + taker = coarseMarket ∧ P.real filled = coarseFilled / 100)
-        → 0.7 * (half + taker) < ∫ ω, waitThenTake filled move half makerFee taker ω ∂P
-          ∧ ∫ ω, waitThenTake filled move half makerFee taker ω ∂P < 0.8 * (half + taker) := by
-  refine ⟨by norm_num [makerFee, fineSecond, fineTwoFees], by norm_num [makerFee, fineMarket, fineSecond, fineTwoFees, fineOut, fineMinute],
-    by norm_num [makerFee, coarseMarket, fineSecond, fineTwoFees, coarseSecond, coarseOut, coarseMinute], ?_⟩
-  intro Ω _ P _ filled move half taker filled_set move_int no_drift averages
+    makerFee = 2 ∧ 2.1 < fineSaving ∧ 3.3 < coarseSaving ∧ 3 * signal < fineSaving
+      ∧ ∀ {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P] {filled : Set Ω} {move : Ω → ℝ} {half taker saving : ℝ},
+        MeasurableSet filled → Integrable move P
+        → (lossPerFill P filled move half = -fineMinute ∧ half + taker = fineMarket ∧ P.real filled = fineFilled / 100 ∧ saving = fineSaving
+          ∨ lossPerFill P filled move half = -coarseMinute ∧ half + taker = coarseMarket ∧ P.real filled = coarseFilled / 100
+            ∧ saving = coarseSaving)
+        → (∫ ω, waitThenTake filled move half makerFee taker ω ∂P < half + taker ↔ ∫ ω, move ω ∂P < saving)
+          ∧ (∫ ω, move ω ∂P = 0 → 0.7 * (half + taker) < ∫ ω, waitThenTake filled move half makerFee taker ω ∂P
+            ∧ ∫ ω, waitThenTake filled move half makerFee taker ω ∂P < 0.8 * (half + taker)) := by
+  refine ⟨by norm_num [makerFee, fineSecond, fineTwoFees],
+    by norm_num [fineSaving, makerFee, fineMarket, fineSecond, fineTwoFees, fineOut, fineMinute, fineFilled],
+    by norm_num [coarseSaving, makerFee, coarseMarket, fineSecond, fineTwoFees, coarseSecond, coarseOut, coarseMinute, coarseFilled],
+    by norm_num [signal, fineSaving, makerFee, fineMarket, fineSecond, fineTwoFees, fineOut, fineMinute, fineFilled], ?_⟩
+  intro Ω _ P _ filled move half taker saving filled_set move_int averages
   have some_fills : 0 < P.real filled := by
-    rcases averages with ⟨_, _, share⟩ | ⟨_, _, share⟩ <;> rw [share]
+    rcases averages with ⟨_, _, share, _⟩ | ⟨_, _, share, _⟩ <;> rw [share]
     · norm_num [fineFilled]
     · norm_num [coarseFilled]
-  rw [(waiting_is_cheaper_iff filled_set move_int no_drift some_fills half makerFee taker).1]
-  rcases averages with ⟨loss, market, share⟩ | ⟨loss, market, share⟩ <;> rw [loss, market, share]
-  · norm_num [makerFee, fineMarket, fineSecond, fineTwoFees, fineOut, fineMinute, fineFilled]
-  · norm_num [makerFee, coarseMarket, fineSecond, fineTwoFees, coarseSecond, coarseOut, coarseMinute, coarseFilled]
+  obtain ⟨-, total, cheaper, -⟩ := waiting_is_cheaper_iff filled_set move_int some_fills half makerFee taker
+  refine ⟨?_, fun no_view => ?_⟩
+  · rw [cheaper]
+    rcases averages with ⟨loss, market, share, rfl⟩ | ⟨loss, market, share, rfl⟩ <;> rw [loss, market, share] <;> rfl
+  · rw [total, no_view]
+    rcases averages with ⟨loss, market, share, -⟩ | ⟨loss, market, share, -⟩ <;> rw [loss, market, share]
+    · norm_num [makerFee, fineMarket, fineSecond, fineTwoFees, fineOut, fineMinute, fineFilled]
+    · norm_num [makerFee, coarseMarket, fineSecond, fineTwoFees, coarseSecond, coarseOut, coarseMinute, coarseFilled]
 
 /-- The assumptions of the third theorem can hold, with filled orders that lose: the price goes up or down by `size`, each half of the time, and the
 order is filled only when it falls. -/
