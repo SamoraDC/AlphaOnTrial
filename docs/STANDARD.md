@@ -161,7 +161,7 @@ Rules for the text:
   numbers up to 12; it does not compare signs. Read each line: it finds numbers without a source, and sentences that quote the right
   number for the wrong thing.
 - Link every source by DOI or stable address, and open it before citing it. Never cite from memory.
-- Short sentences, plain words, no praise. Explain a technical term the first time.
+- Short sentences, plain words, no praise. Explain a technical term the first time. A trader, maker or author is *they*, never *he* or *she*.
 - The purpose is to learn, not to win against the authors. An effect that lasted is as interesting as one that did not.
 
 ## The proof
