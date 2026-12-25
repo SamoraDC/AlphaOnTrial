@@ -30,8 +30,8 @@ section Timetables
 
 variable {Ω Day : Type*} [MeasurableSpace Ω] [Fintype Day]
 
-/-- What a timetable earns above bills: on day `d` it holds `h d` units of the market, whose return above bills is `r d`.
-Any size is allowed, also none or a short position; what counts is that it is fixed in advance, as a calendar is. -/
+/-- What a timetable earns above bills: on day `d` it holds `h d` units of the market, whose return above bills is `r d`. Any size is allowed, even
+none or a short position; what counts is that it is fixed in advance, as a calendar is. -/
 def gain (r : Day → Ω → ℝ) (h : Day → ℝ) (ω : Ω) : ℝ := ∑ d, h d * r d ω
 
 /-- Hold the market on every day. -/
@@ -71,7 +71,7 @@ omit [IsProbabilityMeasure P] in
 theorem var_gain (mem : ∀ d, MemLp (r d) 2 P) (h : Day → ℝ) : Var[gain r h; P] = cov[gain r h, gain r h; P] :=
   (covariance_self (gain_mem mem h).aestronglyMeasurable.aemeasurable).symm
 
-/-- A step from one timetable towards another moves mean and variance as in school. -/
+/-- A step from one timetable towards another changes the mean along a straight line and the variance along a parabola. -/
 theorem var_step (mem : ∀ d, MemLp (r d) 2 P) (g h : Day → ℝ) (a b : ℝ) :
     Var[gain r fun d => a * g d + b * h d; P]
       = a ^ 2 * Var[gain r g; P] + 2 * a * b * cov[gain r h, gain r g; P] + b ^ 2 * Var[gain r h; P] := by
@@ -124,10 +124,10 @@ theorem calendar_beats_always_iff (mem : ∀ d, MemLp (r d) 2 P) (apart : ∀ d 
     not_false_eq_true, zero_pow, ite_mul, one_mul, zero_mul, sum_ite_mem, univ_inter]
   exact ratio_iff earns risky all
 
-/-- **When no timetable beats holding always.** Nothing is assumed about the days, which may also be related. Holding always is at least
-as good as every timetable exactly when the market earns no less than bills and every day pays in proportion to its covariance with the
-whole, which is the risk that this day adds. So a calendar that wins shows a day that pays without its share of risk, and the other
-way round: such a day always gives a timetable that wins. -/
+/-- **When no timetable beats holding always.** Nothing is assumed about the days; their returns may also be related. Holding always is at least as
+good as every timetable exactly when the market earns no less than bills and every day pays in proportion to its covariance with the whole, which
+is the risk that this day adds. So a calendar that wins shows a day that pays without its share of risk, and the other way round: such a day always
+gives a timetable that wins. -/
 theorem no_timetable_beats_always_iff (mem : ∀ d, MemLp (r d) 2 P) (risky : 0 < Var[gain r always; P]) :
     (∀ h, sharpe P (gain r h) ≤ sharpe P (gain r always))
       ↔ 0 ≤ ∫ ω, gain r always ω ∂P
@@ -321,8 +321,8 @@ end StepAside
 
 /-! ## The hypotheses can hold together -/
 
-/-- Two days with independent coins, equally risky. The first earns 9 on average and the second 1: more than `1 + √2` times as much,
-so the calendar wins. -/
+/-- Two days with independent coins, equally risky. The first earns 9 on average and the second 1, so the first earns more than `1 + √2` times as
+much and the calendar wins. -/
 example : ∃ (P : Measure (Bool × Bool)) (_ : IsProbabilityMeasure P) (r : Fin 2 → Bool × Bool → ℝ),
     (∀ d, MemLp (r d) 2 P) ∧ (∀ d e, d ≠ e → cov[r d, r e; P] = 0) ∧ (∀ d, Var[r d; P] = 1)
       ∧ sharpe P (gain r always) < sharpe P (gain r (only {0})) := by
