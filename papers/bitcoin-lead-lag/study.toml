@@ -86,7 +86,7 @@ theorems = ["BitcoinLeadLag.slow_price_can_be_forecast", "BitcoinLeadLag.lag_pay
 says = [
   "If a slow market follows a leading one only when they are further apart than a trade costs, its next move can be forecast although that of the leader cannot.",
   "In such a market no strategy has a positive expected profit after costs, however well the slow price can be forecast.",
-  "Trades on a forecast can pay only if its R² for the move until they are closed is larger than the share of the moments in which one trades, times the square of the cost over the usual size of that move.",
+  "Trades on a forecast can pay only if its R² for the move until they are closed is larger than the share of the moments in which one trades, times the square of the ratio of the cost to the usual size of that move.",
 ]
 
 [proof.outcome]
@@ -94,16 +94,16 @@ module = "BitcoinLeadLagOutcome"
 theorems = ["BitcoinLeadLagOutcome.best_rule_earns", "BitcoinLeadLagOutcome.pays_iff_forecast_beats_cost", "BitcoinLeadLagOutcome.worth_at_most", "BitcoinLeadLagOutcome.can_pay_only_if", "BitcoinLeadLagOutcome.no_contract_pays", "BitcoinLeadLagOutcome.what_the_main_contract_needs"]
 says = [
   "The best rule trades only while the forecast of the move is larger than the cost of a round trip, and it earns the average of what is left above that cost.",
-  "So some rule on a forecast earns something after costs exactly when the forecast itself is larger than the cost at some moments; how good it is on average does not decide.",
-  "Before costs a forecast is worth at most the average size of the move that it forecasts, and at most the root of its R² times the usual size of that move.",
+  "So some rule on a forecast earns something after costs exactly when the forecast itself is larger than the cost at some moments; its average quality does not decide this.",
+  "Before costs a forecast is worth at most the average size of the move that it forecasts, and at most the square root of its R² times the usual size of that move.",
   "A rule can pay only if the share of moments in which it trades, times the squared cost, is below the R² times the holding time times the mean square of the move of one step.",
   "With the measured moves and costs no rule earns on any of the nine contracts, even with a perfect forecast, unless its fixed holding time is longer than 150 half seconds times the share of moments in which it trades.",
-  "With the R² that was measured on the inverse contract, trades of half a second pay only in less than one of 10,000 moments; whoever trades in a tenth of them needs over 1,000 half seconds or a cost below 0.39 basis points.",
+  "With the R² that was measured on the inverse contract, trades of half a second can pay in fewer than one of 10,000 moments; whoever trades in a tenth of all moments must hold for over 1,000 half seconds or have a cost below 0.39 basis points.",
 ]
 
 [summary]
-note = "The next half second of Bybit's Bitcoin futures can still be forecast, about 4% to 5% of its variance, but the usual move of that half second is 0.59 basis points on the inverse contract and a round trip costs 12.2; the paper's rule, 0.1 second late, shows no gain before fees and loses 11.0 after them."
-who_pays = "Owners of resting orders lose a little on average, whether or not a forecast warned of the order; the trader on the forecast pays the book and two fees, and the exchange earns."
+note = "The next half second of Bybit's Bitcoin futures can still be forecast (about 4% to 5% of its variance), but the usual move of that half second is 0.59 basis points on the inverse contract and a round trip costs 12.2. The paper's rule, 0.1 second late, shows no gain before fees and loses 11.0 after them."
+who_pays = "Owners of resting orders lose a little on average, whether or not a forecast warned of the order that hit them; whoever trades on the forecast pays for the book and two fees, and the exchange earns."
 kind = "lead and lag"
 horizon = "0.5 seconds"
 why = "The forecast is real, but the move that it forecasts is about a twentieth of the cost of a round trip."
