@@ -97,3 +97,25 @@ says = [
   "If losers carry no higher risk premium than winners, a profit from buying losers means that prices had overreacted.",
   "If people overreact, the rule whose losers and winners lie further apart earns more, as long as both carry the same risk premium.",
 ]
+
+[proof.outcome]
+module = "LongTermReversalOutcome"
+theorems = [
+  "LongTermReversalOutcome.pays_iff_january_covers_the_year",
+  "LongTermReversalOutcome.january_does_not_pay_the_trades",
+  "LongTermReversalOutcome.december_is_no_mistake_iff",
+  "LongTermReversalOutcome.only_after_a_fall_of_71_percent",
+]
+says = [
+  "A bet that is held all year pays exactly when January earns more than the other eleven months lose and the trades of the year cost.",
+  "Weighted by size, the January since 1981 pays for the other months but not for the trades: they would have to cost less than 0.033% a month, and a similar sort cost four times as much.",
+  "Selling a loser just before it rises is no mistake exactly when a year of interest on the tax saved is worth at least the rise after tax.",
+  "With a tax rate of 30% and interest of at most 5%, that holds for the average January since 1981 only if the share has lost more than 71% of what was paid for it.",
+]
+
+[summary]
+note = "Since 1981 past losers have beaten past winners clearly only in January; over the whole year too little is left to tell from zero, and weighted by company size nothing after costs."
+who_pays = "Most likely people who sell losers just before the new year, many of them to save tax, and miss the January that follows."
+kind = "reversal"
+horizon = "a month (in the paper 3 years)"
+why = "Losers rebound by about 5% in January, most of all in the smallest companies, but fall behind from October to December; weighted by size, January does not pay for the rest of the year and the trades."
