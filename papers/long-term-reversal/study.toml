@@ -93,7 +93,7 @@ theorems = [
   "LongTermReversal.more_extreme_more_reversal",
 ]
 says = [
-  "In a model where prices are wrong only by overreaction, a bet on past losers earns on average the risk premium of the stocks it holds plus a fixed share of the past gap between winners and losers, whatever the rule of choice.",
+  "In a model where prices are wrong only by overreaction, a bet on past losers earns on average the risk premium of the stocks it holds plus a fixed share of the past gap between winners and losers, whatever rule chooses the stocks.",
   "In this model, if losers carry no higher risk premium than winners, an expected profit from buying losers means that prices had overreacted.",
   "In this model, if people overreact, the rule whose losers and winners lie further apart earns more on average, as long as both carry the same risk premium.",
 ]
@@ -108,13 +108,13 @@ theorems = [
 ]
 says = [
   "A bet that is held all year pays exactly when January earns more than the other eleven months lose and the trades of the year cost.",
-  "Weighted by size, the January since 1981 pays for the other months but not for the trades: they would have to cost less than 0.033% a month, and a similar sort cost four times as much.",
+  "Weighted by size, January has paid for the other months since 1981 but not for the trades: they would have to cost less than 0.033% a month, and a similar sort cost four times as much.",
   "Selling a loser just before it rises is no mistake exactly when a year of interest on the tax saved is worth at least the rise after tax.",
   "With a tax rate of 30% and interest of at most 5%, that holds for the average January since 1981 only if the share has lost more than 71% of what was paid for it.",
 ]
 
 [summary]
-note = "Since 1981 past losers have beaten past winners clearly only in January; over the whole year too little is left to tell from zero, and weighted by company size nothing after costs."
+note = "Since 1981 past losers have beaten past winners clearly only in January; over the whole year too little is left to tell from zero, and weighted by company size nothing is left after costs."
 who_pays = "Most likely people who sell losers just before the new year, many of them to save tax, and miss the January that follows."
 kind = "reversal"
 horizon = "a month (in the paper 3 years)"
