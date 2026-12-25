@@ -78,6 +78,19 @@ noncomputable def forecast (t s : ℤ) : Ω → ℝ := P[M.rv s | M.known t]
 /-- The weight of each of the last 22 days: a function with three steps. -/
 noncomputable def weight (i : ℕ) : ℝ := (if i = 0 then M.βD else 0) + (if i < 5 then M.βW / 5 else 0) + M.βM / 22
 
+/-- The volatility still to come. `x i` is how far volatility was above its mean `i` days ago. Each average will count that day
+again until it is 5 or 22 days old; dividing by one minus the sum of the weights adds the effect of the forecasts on later ones. -/
+noncomputable def stillToCome (x : ℕ → ℝ) : ℝ :=
+  (M.βD * x 0 + M.βW * ∑ i ∈ range 5, (5 - i) / 5 * x i + M.βM * ∑ i ∈ range 22, (22 - i) / 22 * x i) / (1 - M.total)
+
+/-- The same, weight by weight. -/
+theorem stillToCome_eq (x : ℕ → ℝ) :
+    M.stillToCome x = (∑ i ∈ range 22, M.weight i * ∑ j ∈ range (i + 1), x j) / (1 - M.total) := by
+  rw [stillToCome]
+  congr 1
+  simp [weight, Finset.sum_range_succ]
+  ring
+
 end Market
 
 /-- The assumptions of the paper. News and errors cannot be foreseen; news that is independent of the
@@ -234,6 +247,68 @@ theorem Path.ceiling (p : Path w s g) {δ : ℝ} (pos : 0 ≤ δ) (start : ∀ i
       rw [Nat.cast_succ, p.step, show (h + 1 + 21) / 22 = h / 22 + 1 by omega, pow_succ']
       linarith
 
+/-- Adding up a series that lags by `i` days: `i + 1` old values come in, the `i + 1` newest are not there yet. -/
+theorem sum_lagged (f : ℤ → ℝ) (i n : ℕ) :
+    ∑ k ∈ range n, f (k - i)
+      = ∑ k ∈ range n, f (k + 1) + ∑ j ∈ range (i + 1), f (-(j : ℤ)) - ∑ j ∈ range (i + 1), f (n - j) := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    have shift : ∑ j ∈ range (i + 1), f ((n + 1 : ℕ) - j) = f (n + 1) + ∑ j ∈ range (i + 1), f (n - j) - f (n - i) := by
+      rw [Finset.sum_range_succ', Finset.sum_range_succ (fun j : ℕ => f (n - j))]
+      have : ∀ j : ℕ, f ((n + 1 : ℕ) - (j + 1 : ℕ)) = f (n - j) := fun j => by congr 1; push_cast; ring
+      simp only [this]
+      push_cast
+      simp
+      ring
+    rw [Finset.sum_range_succ (fun k : ℕ => f (k - i)), ih, shift, Finset.sum_range_succ (fun k : ℕ => f (k + 1))]
+    ring
+
+/-- The sum of all later values of a path, from the 22 it starts with: each weight takes the values that it still has to pass. -/
+theorem Path.hasSum (p : Path w s g) (stable : s < 1) :
+    HasSum (fun k : ℕ => g (k + 1)) ((∑ i ∈ range 22, w i * ∑ j ∈ range (i + 1), g (-(j : ℤ))) / (1 - s)) := by
+  have room : 0 < 1 - s := by linarith
+  have bound : Summable fun k : ℕ => |g (k + 1)| := by
+    refine summable_of_sum_range_le (c := (∑ i ∈ range 22, w i * ∑ j ∈ range (i + 1), |g (-(j : ℤ))|) / (1 - s))
+      (fun _ => abs_nonneg _) fun n => ?_
+    rw [le_div_iff₀ room]
+    have one : ∑ k ∈ range n, |g (k + 1)| ≤ ∑ i ∈ range 22, w i * ∑ k ∈ range n, |g (k - i)| := by
+      simp only [Finset.mul_sum]
+      rw [Finset.sum_comm]
+      refine Finset.sum_le_sum fun k _ => ?_
+      rw [p.step]
+      refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun i _ => ?_)
+      rw [abs_mul, abs_of_nonneg (p.nonneg i)]
+    have two : ∑ i ∈ range 22, w i * ∑ k ∈ range n, |g (k - i)|
+        ≤ ∑ i ∈ range 22, w i * (∑ k ∈ range n, |g (k + 1)| + ∑ j ∈ range (i + 1), |g (-(j : ℤ))|) := by
+      refine Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_left ?_ (p.nonneg i)
+      rw [sum_lagged fun z => |g z|]
+      exact sub_le_self _ (Finset.sum_nonneg fun _ _ => abs_nonneg _)
+    simp only [mul_add, Finset.sum_add_distrib, ← Finset.sum_mul, p.sum] at two
+    linarith
+  have all : Summable fun k : ℕ => g (k + 1) := bound.of_abs
+  rw [all.hasSum_iff_tendsto_nat]
+  have gone : Tendsto (fun n : ℕ => g n) atTop (𝓝 0) :=
+    (tendsto_add_atTop_iff_nat (f := fun n : ℕ => g n) 1).1 (by simpa using all.tendsto_atTop_zero)
+  have exact (n : ℕ) : ∑ k ∈ range n, g (k + 1)
+      = (∑ i ∈ range 22, w i * ∑ j ∈ range (i + 1), g (-(j : ℤ))
+        - ∑ i ∈ range 22, w i * ∑ j ∈ range (i + 1), g (n - j)) / (1 - s) := by
+    rw [eq_div_iff room.ne']
+    have : ∑ k ∈ range n, g (k + 1) = ∑ i ∈ range 22, w i * ∑ k ∈ range n, g (k - i) := by
+      simp only [Finset.mul_sum]
+      rw [Finset.sum_comm]
+      exact Finset.sum_congr rfl fun k _ => p.step k
+    simp only [sum_lagged g, mul_add, mul_sub, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.sum_mul, p.sum] at this
+    linarith
+  have last (j : ℕ) : Tendsto (fun n : ℕ => g (n - j)) atTop (𝓝 0) := by
+    refine (tendsto_add_atTop_iff_nat (f := fun n : ℕ => g (n - j)) j).1 ?_
+    simpa using gone
+  have rest : Tendsto (fun n : ℕ => ∑ i ∈ range 22, w i * ∑ j ∈ range (i + 1), g (n - j)) atTop (𝓝 0) := by
+    simpa using tendsto_finsetSum (range 22) fun i _ =>
+      (tendsto_finsetSum (range (i + 1)) fun j _ => last j).const_mul (w i)
+  simp only [exact]
+  simpa using (rest.const_sub _).div_const (1 - s)
+
 variable {P : Measure Ω} [IsProbabilityMeasure P] {M : Market Ω}
 
 /-- **An autoregression with three steps.** The regression weights each of the last 22 days by `Market.weight`. -/
@@ -308,28 +383,22 @@ theorem memory_between_two_bounds (h : Cascade P M) (nonneg : 0 ≤ M.βD ∧ 0 
   exact ⟨path.floor pos (fun i hi => by simpa only [forecast_past h] using (start i hi).1) k,
     path.ceiling far_pos (fun i hi => by simpa only [forecast_past h] using (start i hi).2) k⟩
 
-/-- **No true long memory.** Whatever happened, the distance of the forecast from the mean shrinks at least
-like a power of `s`, so the forecast returns to the mean. A true long-memory model has no such bound. -/
-theorem memory_ends (h : Cascade P M) (nonneg : 0 ≤ M.βD ∧ 0 ≤ M.βW ∧ 0 ≤ M.βM) (stable : M.total < 1) (t : ℤ) :
-    ∀ᵐ ω ∂P, (∃ far : ℝ, ∀ k : ℕ, |M.forecast P t (t + k) ω - M.mean| ≤ M.total ^ ((k + 21) / 22) * far) ∧
+/-- **No true long memory: how much volatility is still to come.** Add up over all later days how far the forecast is above its mean
+(below counts as negative). If no weight is negative and their sum is below one, this total is finite whatever happened, is
+`Market.stillToCome` of the last 22 days, and the forecast returns to the mean. In a true long-memory model a single shock already
+adds an infinite total. Weights that change, or a mean that moves, are outside the model. -/
+theorem memory_is_finite (h : Cascade P M) (nonneg : 0 ≤ M.βD ∧ 0 ≤ M.βW ∧ 0 ≤ M.βM) (stable : M.total < 1) (t : ℤ) :
+    ∀ᵐ ω ∂P, HasSum (fun k : ℕ => M.forecast P t (t + (k + 1)) ω - M.mean) (M.stillToCome fun i => M.rv (t - i) ω - M.mean) ∧
       Tendsto (fun k : ℕ => M.forecast P t (t + k) ω) atTop (𝓝 M.mean) := by
   filter_upwards [forecast_path h nonneg stable t] with ω path
-  set g : ℤ → ℝ := fun k => M.forecast P t (t + k) ω - M.mean with g_def
-  let far : ℝ := ∑ i ∈ range 22, |g (-(i : ℕ))|
-  have far_pos : 0 ≤ far := Finset.sum_nonneg fun i _ => abs_nonneg _
-  have start : ∀ i < 22, |g (-(i : ℕ))| ≤ far := fun i hi =>
-    Finset.single_le_sum (f := fun i : ℕ => |g (-(i : ℕ))|) (fun _ _ => abs_nonneg _) (mem_range.mpr hi)
-  have mirrored : Path M.weight M.total fun k => -g k :=
-    ⟨path.nonneg, path.sum, path.le_one, fun k => by rw [path.step k, ← Finset.sum_neg_distrib]; simp⟩
-  have bound (k : ℕ) : |g k| ≤ M.total ^ ((k + 21) / 22) * far :=
-    abs_le'.mpr ⟨path.ceiling far_pos (fun i hi => (le_abs_self _).trans (start i hi)) k,
-      mirrored.ceiling far_pos (fun i hi => (neg_le_abs _).trans (start i hi)) k⟩
-  have rate : Tendsto (fun k : ℕ => M.total ^ ((k + 21) / 22) * far) atTop (𝓝 0) := by
-    have power := (tendsto_pow_atTop_nhds_zero_of_lt_one path.sum_nonneg stable).comp
-      ((Nat.tendsto_div_const_atTop (n := 22) (by norm_num)).comp (tendsto_add_atTop_nat 21))
-    simpa using power.mul_const far
-  refine ⟨⟨far, bound⟩, ?_⟩
-  simpa [g_def] using (squeeze_zero_norm bound rate).add_const M.mean
+  have later := path.hasSum stable
+  refine ⟨?_, ?_⟩
+  · convert later using 1
+    rw [Market.stillToCome_eq]
+    simp only [forecast_past h]
+  · have gone := (tendsto_add_atTop_iff_nat (f := fun k : ℕ => M.forecast P t (t + k) ω - M.mean) 1).1
+      (by simpa using later.summable.tendsto_atTop_zero)
+    simpa using gone.add_const M.mean
 
 /-- **Yesterday alone forgets fast.** If the daily traders ignore the others, the model is the first-order
 autoregression, and after `k` days exactly the share `φ ^ k` of a distance from the mean is left. -/
@@ -356,66 +425,69 @@ end Memory
 
 /-! ### The assumptions are possible together -/
 
-/-- Volatility that was high and comes down: every day half of its distance from the mean is left. -/
-noncomputable def calm (t : ℤ) : ℝ := 1 / (1 - (1 / 6 + 5 / 186 + 22 / 25165818)) + (1 / 2) ^ t
+/-- With such weights there is a share `l`: if it is left of the distance from the mean every day, the regression is exact. -/
+theorem steady_decay {D W B : ℝ} (day : 0 ≤ D) (week : 0 ≤ W) (month : 0 < B) (stable : D + W + B < 1) :
+    ∃ l : ℝ, 0 < l ∧ D + W * ((∑ i ∈ range 5, l⁻¹ ^ i) / 5) + B * ((∑ i ∈ range 22, l⁻¹ ^ i) / 22) = l := by
+  let f : ℝ → ℝ := fun l => D + W * ((∑ i ∈ range 5, l⁻¹ ^ i) / 5) + B * ((∑ i ∈ range 22, l⁻¹ ^ i) / 22) - l
+  have low : 0 < B / 22 := by positivity
+  have smooth : ContinuousOn f (Set.Icc (B / 22) 1) := by
+    have inverse : ContinuousOn (fun l : ℝ => l⁻¹) (Set.Icc (B / 22) 1) :=
+      continuousOn_id.inv₀ fun l hl => (low.trans_le hl.1).ne'
+    fun_prop
+  have at_one : f 1 ≤ 0 := by simp [f]; linarith
+  have at_low : 0 ≤ f (B / 22) := by
+    have positive : 0 < (B / 22)⁻¹ := inv_pos.2 low
+    have one : (B / 22)⁻¹ ≤ ∑ i ∈ range 22, (B / 22)⁻¹ ^ i := by
+      simpa using single_le_sum (f := fun i : ℕ => (B / 22)⁻¹ ^ i) (fun i _ => (pow_pos positive i).le)
+        (mem_range.2 (by norm_num : 1 < 22))
+    have weekly : 0 ≤ W * ((∑ i ∈ range 5, (B / 22)⁻¹ ^ i) / 5) :=
+      mul_nonneg week (div_nonneg (sum_nonneg fun i _ => (pow_pos positive i).le) (by norm_num))
+    have monthly := mul_le_mul_of_nonneg_left one low.le
+    rw [mul_inv_cancel₀ low.ne'] at monthly
+    simp only [f]
+    linarith
+  obtain ⟨l, inside, zero⟩ := intermediate_value_Icc' (show B / 22 ≤ 1 by linarith) smooth ⟨at_one, at_low⟩
+  exact ⟨l, low.trans_le inside.1, by simp only [f] at zero; linarith⟩
 
-/-- A market with this volatility in which all three groups of traders matter: each keeps one sixth of the
-distance from the mean, together one half. The odd fractions undo the averages over 5 and 22 days. -/
-noncomputable def calmMarket (Ω : Type*) [m0 : MeasurableSpace Ω] : Market Ω where
-  cD := 1
-  cW := 0
-  cM := 0
-  φD := 1 / 6
-  φW := 5 / 186
-  φM := 22 / 25165818
-  γD := 1
-  γW := 1
-  known := Filtration.const ℤ m0 le_rfl
-  rv t _ := calm t
-  newsD _ _ := 0
-  newsW _ _ := 0
-  newsM _ _ := 0
-  error _ _ := 0
-
-theorem calm_sum (n : ℕ) (t : ℤ) :
-    ∑ i ∈ range n, calm (t - i) = n * (1 / (1 - (1 / 6 + 5 / 186 + 22 / 25165818))) + (1 / 2) ^ t * (2 ^ n - 1) := by
-  induction n with
-  | zero => simp
-  | succ n ih =>
-    rw [Finset.sum_range_succ, ih, calm, zpow_sub₀ (by norm_num), zpow_natCast]
-    simp only [one_div, inv_pow, div_inv_eq_mul, Nat.cast_succ]
-    ring
-
-/-- The assumptions hold in this market, every group has a positive weight, the weights add up to less
-than one and volatility is above its mean on every day: the theorems speak of something. -/
-theorem assumptions_are_possible (P : Measure Ω) [IsProbabilityMeasure P] :
-    Cascade P (calmMarket Ω) ∧ (0 < (calmMarket Ω).βD ∧ 0 < (calmMarket Ω).βW ∧ 0 < (calmMarket Ω).βM) ∧
-      (calmMarket Ω).total < 1 ∧ ∀ t ω, (calmMarket Ω).mean < (calmMarket Ω).rv t ω := by
-  have constant (c : ℝ) (t : ℤ) : P[fun _ => c | (calmMarket Ω).known t] = fun _ => c :=
-    condExp_const ((calmMarket Ω).known.le t) c
-  have zero (t : ℤ) : P[(fun _ => 0 : Ω → ℝ) | (calmMarket Ω).known t] =ᵐ[P] 0 := by rw [constant]; rfl
-  have month (t : ℤ) : (calmMarket Ω).nextMonth t = fun _ =>
-      0 + 22 / 25165818 * ((∑ i ∈ range 22, calm (t - i)) / (22 : ℕ)) + 0 := rfl
-  have week (t : ℤ) : (calmMarket Ω).nextWeek P t = fun _ => 0 + 5 / 186 * ((∑ i ∈ range 5, calm (t - i)) / (5 : ℕ))
-      + 1 * (0 + 22 / 25165818 * ((∑ i ∈ range 22, calm (t - i)) / (22 : ℕ)) + 0) + 0 := by
-    funext ω
-    rw [Market.nextWeek, month, constant]
-    rfl
+/-- Take any three weights, none negative, that of the month above zero and their sum below one. There is a market with these weights in
+which all assumptions hold and volatility is above its mean on every day. The theorems speak of something, also with measured weights. -/
+theorem assumptions_are_possible (P : Measure Ω) [IsProbabilityMeasure P] {D W B : ℝ} (day : 0 ≤ D) (week : 0 ≤ W)
+    (month : 0 < B) (stable : D + W + B < 1) :
+    ∃ M : Market Ω, Cascade P M ∧ (M.βD = D ∧ M.βW = W ∧ M.βM = B) ∧ ∀ t ω, M.mean < M.rv t ω := by
+  obtain ⟨l, positive, decay⟩ := steady_decay day week month stable
+  let M : Market Ω :=
+    { cD := 1 - (D + W + B), cW := 0, cM := 0, φD := D, φW := W, φM := B, γD := 1, γW := 1, known := Filtration.const ℤ m0 le_rfl
+      rv := fun t _ => 1 + l ^ t, newsD := fun _ _ => 0, newsW := fun _ _ => 0, newsM := fun _ _ => 0, error := fun _ _ => 0 }
+  have constant (c : ℝ) (t : ℤ) : P[fun _ => c | M.known t] = fun _ => c := condExp_const (M.known.le t) c
+  have zero (t : ℤ) : P[(fun _ => 0 : Ω → ℝ) | M.known t] =ᵐ[P] 0 := by rw [constant]; rfl
   have finite (c : ℝ) : Integrable (fun _ => c : Ω → ℝ) P := integrable_const c
-  refine ⟨⟨fun _ => stronglyMeasurable_const, fun _ => finite _, fun _ => finite _, fun _ => finite _, fun _ => finite _,
-    fun _ => finite _, zero, zero, zero, zero, fun t => ae_of_all _ fun ω => ?_⟩,
-    ⟨?_, ?_, ?_⟩, ?_, fun t ω => ?_⟩
+  have mean (n : ℕ) (pos : 0 < n) (t : ℤ) : average n M.rv t = fun _ => 1 + l ^ t * ((∑ i ∈ range n, l⁻¹ ^ i) / n) := by
+    funext ω
+    have each (i : ℕ) : l ^ (t - i) = l ^ t * l⁻¹ ^ i := by rw [zpow_sub₀ positive.ne', zpow_natCast, inv_pow, div_eq_mul_inv]
+    have : (n : ℝ) ≠ 0 := by exact_mod_cast pos.ne'
+    simp only [average, M, each, sum_add_distrib, ← mul_sum]
+    simp
+    field_simp
+  have month (t : ℤ) : M.nextMonth t = fun _ => 0 + B * (1 + l ^ t * ((∑ i ∈ range 22, l⁻¹ ^ i) / (22 : ℕ))) + 0 := by
+    funext ω; rw [Market.nextMonth, mean 22 (by norm_num)]
+  have week (t : ℤ) : M.nextWeek P t = fun _ => 0 + W * (1 + l ^ t * ((∑ i ∈ range 5, l⁻¹ ^ i) / (5 : ℕ)))
+      + 1 * (0 + B * (1 + l ^ t * ((∑ i ∈ range 22, l⁻¹ ^ i) / (22 : ℕ))) + 0) + 0 := by
+    funext ω; rw [Market.nextWeek, month, constant, mean 5 (by norm_num)]
+  refine ⟨M, ⟨fun _ => stronglyMeasurable_const, fun _ => finite _, fun _ => finite _, fun _ => finite _, fun _ => finite _,
+    fun _ => finite _, zero, zero, zero, zero, fun t => ae_of_all _ fun ω => ?_⟩, ⟨rfl, ?_, ?_⟩, fun t ω => ?_⟩
   · simp only [Market.nextDay, week, constant]
-    change calm (t + 1) = 1 + 1 / 6 * calm t + 1 * _ + 0 - 0
-    rw [calm_sum, calm_sum, calm, calm, zpow_add₀ (by norm_num)]
-    norm_num
-    ring
-  · norm_num [Market.βD, calmMarket]
-  · norm_num [Market.βW, calmMarket]
-  · norm_num [Market.βM, calmMarket]
-  · norm_num [Market.total, Market.βD, Market.βW, Market.βM, calmMarket]
-  · have positive : (0 : ℝ) < (1 / 2) ^ t := by positivity
-    norm_num [Market.mean, Market.constant, Market.total, Market.βD, Market.βW, Market.βM, calmMarket, calm] at positive ⊢
+    change 1 + l ^ (t + 1) = 1 - (D + W + B) + D * (1 + l ^ t) + 1 * _ + 0 - 0
+    rw [zpow_add_one₀ positive.ne']
+    push_cast
+    linear_combination (-l ^ t) * decay
+  · simp [Market.βW, M]
+  · simp [Market.βM, M]
+  · have : M.mean = 1 := by
+      have : (1 - (D + W + B)) ≠ 0 := by linarith
+      simp [Market.mean, Market.constant, Market.total, Market.βD, Market.βW, Market.βM, M, this]
+    rw [this]
+    have : 0 < l ^ t := zpow_pos positive t
+    change 1 < 1 + l ^ t
     linarith
 
 end Har
