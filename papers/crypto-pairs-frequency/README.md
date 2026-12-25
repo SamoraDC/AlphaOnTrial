@@ -4,10 +4,11 @@ Fil and Kristoufek (2020), [Pairs Trading in Cryptocurrency Markets](https://doi
 open access. The details of the rule come from the [thesis](https://dspace.cuni.cz/handle/20.500.11956/109634) of the first author (Charles University, 2019) on which the article
 builds. A web search found no code of the authors.
 
-> **Resumo.** O artigo compra a moeda que ficou para trás, vende a que disparou e fecha quando as duas se reencontram; olhando os preços a cada cinco minutos, isso rendia 11,6% ao mês
-> depois de custos. Com os mesmos dados achamos 8,0%. O ganho encolheu depressa, já antes de o artigo ser impresso em setembro de 2020: 10,2% ao mês em 2018 e 4,4% em 2019; desde outubro
-> de 2019 a média é −1,3%, que pode ser acaso. As moedas ainda se reaproximam, mas cada operação completa rende cerca de 0,5% e custa 0,6% na hipótese do artigo; nos futuros mais negociados,
-> onde dá para vender a descoberto, também não há lucro demonstrado. Quem pagava era provavelmente quem negociava moedas pequenas com pressa, mas os dados não mostram quem negociou.
+> **Summary.** The paper buys the coin that fell behind, sells the one that ran ahead, and closes when the two meet again. With prices every five
+> minutes this earned 11.6% a month after costs. With the same data we find 8.0%. The gain shrank fast, already before the paper was printed in
+> September 2020: 10.2% a month in 2018 and 4.4% in 2019; since October 2019 the average is −1.3%, which may be chance. The coins still come back
+> together, but a complete trade brings about 0.5% and costs 0.6% under the paper's assumption; in the most traded futures, where short selling is
+> possible, no profit is shown either. The payers were probably people who traded small coins in a hurry, but the data do not show who traded.
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
