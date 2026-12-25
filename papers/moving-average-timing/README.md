@@ -4,10 +4,11 @@ Faber (2007), [A Quantitative Approach to Tactical Asset Allocation](https://doi
 the working paper of July 2006. The author offers [the edition of 2013](https://mebfaber.com/wp-content/uploads/2016/05/SSRN-id962461.pdf) online. We found no
 code.
 
-> **Resumo.** A regra é simples: fique no índice enquanto ele estiver acima da média dos últimos dez fins de mês; abaixo dela, fique em títulos de curto prazo. Para as ações dos
-> EUA de 1900 a 2005, nossos números ficaram muito perto dos do artigo. De 2006 a 2025, o retorno por unidade de risco (índice de Sharpe) foi só 0,057 maior que o de quem comprou e
-> segurou, o que pode ser acaso. A calma continuou: a maior perda foi de 22% em vez de 50%, mas essa diferença vem de uma única crise, a de 2008. No período, a regra rendeu 9,2% ao
-> ano, contra 11,1% de quem segurou. Ela pode ajudar a dormir melhor; que ajude a ganhar mais não está demonstrado.
+> **Summary.** The rule is simple: stay in the index while it is above the average of its last ten month-ends; below it, stay in short-term bills.
+> For US stocks from 1900 to 2005 our numbers came very close to those of the paper. From 2006 to 2025 the return per unit of risk (Sharpe ratio)
+> was only 0.057 higher than that of buying and holding, which may be chance. The calm lasted: the worst loss was 22% instead of 50%, but this
+> difference comes from a single crisis, that of 2008. Over the period the rule earned 9.2% a year, against 11.1% for holding. It may help you to
+> sleep better; that it helps you to earn more is not shown.
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
