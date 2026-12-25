@@ -1,7 +1,5 @@
 # AlphaOnTrial
 
-*By [Davi Samora](https://github.com/SamoraDC)*
-
 **What is left of published trading strategies?** Each study repeats a famous result of quantitative finance from public data, tests it on later data,
 subtracts the costs of trading, asks who pays for the gain, and proves the argument in the proof assistant Lean 4.
 
@@ -277,21 +275,3 @@ Data and articles are not in the repository: they belong to their publishers. Th
   and that commits named in files were translated into the new ones. Anybody can set a date in Git, so the order of the work is documented, not
   independently proved.
 
-The trading project that used to be here is in the history of the repository, up to commit
-[`42706b2`](https://github.com/SamoraDC/AlphaOnTrial/tree/42706b2/legacy).
-
-## Author, licence and citation
-
-**Davi Samora** ([@SamoraDC](https://github.com/SamoraDC)). You may use, change and share the code, the proofs and the texts,
-also in a company, if you name the author and keep the licence notices. Numbers, tables and charts made from data of others follow the terms of the
-providers, and some of these forbid commercial use.
-
-| Part | Licence |
-| --- | --- |
-| code and Lean proofs | [Apache License 2.0](LICENSE) |
-| texts of the reports and of the PDF | [Creative Commons Attribution 4.0](docs/LICENSE) |
-| numbers, tables and charts made from data of others | the terms of each provider, listed in [`docs/DATA.md`](docs/DATA.md); Binance Vision: CC BY-NC-SA 4.0 |
-
-Earlier versions, up to 25 December 2026, are under the GNU General Public License, version 3.
-
-> Samora, D. (2026). *AlphaOnTrial: what is left of published trading strategies*. https://github.com/SamoraDC/AlphaOnTrial
