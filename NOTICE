@@ -3,5 +3,6 @@ Copyright 2025-2026 Davi Samora
 https://github.com/SamoraDC/AlphaOnTrial
 
 Code and Lean proofs are licensed under the Apache License, Version 2.0 (LICENSE).
-Reports, the PDF and charts are licensed under the Creative Commons Attribution 4.0 International Public License (docs/LICENSE).
-Data, articles and programs of others are not covered. docs/DATA.md names the terms of the data.
+The texts of the reports and of the PDF are licensed under the Creative Commons Attribution 4.0 International Public License (docs/LICENSE).
+Numbers, tables and charts made from data of others keep the terms of the providers, which docs/DATA.md names. Those made from data of
+Binance Vision are under CC BY-NC-SA 4.0, those made from data of Coin Metrics under CC BY-NC 4.0.
