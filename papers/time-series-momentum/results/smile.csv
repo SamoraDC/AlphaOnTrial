@@ -1,6 +1,6 @@
 Quarters of the stock market,Number in sample,Stocks in sample %,Trend in sample %,Number after,Stocks after %,Trend after %
-Worst fifth,20,-11.7506,6.50294,,,
-Second,20,-1.19556,3.90671,,,
-Middle,20,1.83104,2.17834,,,
-Fourth,20,5.29288,2.89833,,,
-Best fifth,20,13.7608,6.18782,,,
+Worst fifth,20,-11.7506,6.50294,11,-10.7483,5.30241
+Second,20,-1.19556,3.90671,10,-1.01793,1.00822
+Middle,20,1.83104,2.17834,7,1.15295,-0.982306
+Fourth,20,5.29288,2.89833,23,5.08043,1.79818
+Best fifth,20,13.7608,6.18782,14,10.8547,-1.60688
