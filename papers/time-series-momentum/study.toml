@@ -121,24 +121,24 @@ theorems = [
   "TimeSeriesMomentum.gain_needs_continuation",
 ]
 says = [
-  "Trend following earns the average covariance of each market with its own past year, plus a part that needs no trend: twelve times the average squared expected return.",
+  "If the average return of each market stays the same, trend following in proportion to the past return earns the average covariance of each market with its own past year, plus a part that needs no trend: twelve times the average squared expected return.",
   "Relative momentum earns the same covariance, less all covariances between and within markets divided by the square of their number, plus twelve times the variance of expected returns across markets.",
-  "If no market has an expected return, trend following earns something on average exactly when markets continue their own past year.",
+  "If no market earns anything on average, trend following earns something on average exactly when markets continue their own past year.",
 ]
 
 [proof.outcome]
 module = "TimeSeriesMomentumOutcome"
 theorems = [
-  "TimeSeriesMomentumOutcome.pays_after_costs_iff",
-  "TimeSeriesMomentumOutcome.a_loss_is_lost_continuation",
-  "TimeSeriesMomentumOutcome.two_thirds_of_the_continuation_are_gone",
+  "TimeSeriesMomentumOutcome.traded_rule_pays_iff",
+  "TimeSeriesMomentumOutcome.three_causes_of_a_loss",
+  "TimeSeriesMomentumOutcome.what_is_left_of_the_trends",
   "TimeSeriesMomentumOutcome.a_century_to_tell",
 ]
 says = [
-  "Trend following pays after costs exactly when markets continue their own past by more than the costs, less the part that needs no trend.",
-  "If markets pay the same average rewards in two periods, whatever trend following loses from one to the other is lost continuation.",
-  "If so, the measured gains mean that at least 69% of the continuation was gone after 2009, and that the rest still covered the costs of the design on average.",
-  "If the gain after costs is what the later years show, it takes more than 96 years to tell it from zero.",
+  "The rule that was traded, which looks only at the direction of the past year, earns the share of a past move that goes on times the size of the moves, plus a part that needs no trend, and pays exactly when the first exceeds the costs less the second.",
+  "Before costs its gain in the same markets can fall for three reasons only: a smaller share of a move goes on, markets move less for their volatility, or the part that needs no trend shrinks.",
+  "If the measured gains are the true averages and the part that needs no trend stayed the same and is not negative, trends pay at most 31% of what they paid before 2010, and alone they cover the costs only if that part is below 0.19% a month.",
+  "If the gain after costs is what the later years show, it takes more than 96 years until a t-value of two can be expected.",
 ]
 
 [summary]
