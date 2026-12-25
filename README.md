@@ -1,4 +1,4 @@
-# Alpha on Trial
+# AlphaOnTrial
 
 **What is left of published trading strategies?** Each study repeats a famous result of quantitative finance from public data, tests it once on later
 data, takes off the costs of trading, asks who pays for the gain, and proves the argument in the proof assistant Lean 4.
@@ -247,4 +247,4 @@ Data and articles are not in the repository: they belong to their publishers. Th
   person but the reader has checked the interpretation.
 
 The trading project that used to live here is in the history of the repository, up to commit
-[`42706b2`](https://github.com/SamoraDC/RustAlgorithmTrading/tree/42706b2/legacy).
+[`42706b2`](https://github.com/SamoraDC/AlphaOnTrial/tree/42706b2/legacy).
