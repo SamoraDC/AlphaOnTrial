@@ -11,7 +11,7 @@ is not to knock papers down. It is to learn what works, where, for how long, and
 ## Scoreboard
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
-**19 studies.** Reproduction: reproduced 10, partly 4, not testable 5. After the sample: holds 4, present 3, still positive 3, decayed 1, inconclusive 3, mostly gone 1, absent 2, nothing to follow 1, too few data 1. Tradable after costs: not shown 11, no 5, not a strategy 3.
+**20 studies.** Reproduction: reproduced 10, partly 5, not testable 5. After the sample: holds 4, present 3, still positive 3, decayed 1, inconclusive 3, mostly gone 1, absent 2, nothing to follow 2, too few data 1. Tradable after costs: not shown 12, no 5, not a strategy 3.
 
 ### Bonds, currencies and commodities
 
@@ -54,10 +54,12 @@ Who pays:
 | Study | Paper | Unit | Published | Ours, in sample | After the sample (t) | Left | After costs (t) | Verdict |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | [Forecasting the stock market](papers/equity-premium-prediction/README.md) | Welch and Goyal (2008), RFS | points per year | 0.23 | 0.22 | 0.31 (1.9) | 142% | −0.054 → −0.059 (−0.7) | too few data |
+| [Moving-average timing](papers/moving-average-timing/README.md) | Faber (2007), JWM | per year | 0.14 | 0.18 | 0.057 (0.2) | 32% | 0.050 (0.2) | nothing to follow |
 
 Who pays:
 
 - **Forecasting the stock market**: Investors who leave stocks because a model calls them expensive: they miss the reward for risk, which goes to those who hold on. After counting their lower risk, the loss is not clear.
+- **Moving-average timing**: No loser is seen, because no gain is shown. The follower goes without what the wild months earn; whoever keeps the shares receives it.
 
 ### Portfolio choice
 
