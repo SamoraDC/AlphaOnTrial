@@ -51,7 +51,8 @@ theorem reversal_eq [Nonempty ι] {Ω : Type*} (past later : ι → Ω → ℝ) 
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ] [Nonempty ι]
 
 /-- **Three sources.** The expected profit of betting against the past return is what the average of all contracts carries over to the
-next period, less what each contract carries over by itself, less the spread of the average returns. -/
+next period, less what each contract carries over by itself, less the covariance, across contracts, of their average returns
+before and after. If every contract keeps its average, this last part is the spread of the averages (`without_memory`). -/
 theorem three_sources (past later : ι → Ω → ℝ) (hp : ∀ i, MemLp (past i) 2 μ) (hl : ∀ i, MemLp (later i) 2 μ) :
     ∫ ω, reversal past later ω ∂μ
       = cov[fun ω => average fun i => past i ω, fun ω => average fun i => later i ω; μ] - (average fun i => cov[past i, later i; μ])
