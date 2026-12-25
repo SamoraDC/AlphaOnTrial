@@ -8,9 +8,9 @@ public import ShortTermReversal
 
 * `pays_iff`: in the model of the first file, the trade pays exactly when the part of the spread that a trader pays costs less than
   the measured profit without its bounce between bid and ask.
-* `the_spread_decided`: with the profit and the cost that we measured, nobody gains on average who pays 74% of the spreads or more in the
-  sample, or 65% or more in 2001–2017. Profit and cost belong to the same sort: the tenths of all stocks, equally weighted, of Chen
-  and Zimmermann. The costs end in 2017.
+* `the_spread_decided`: with the profit and the cost that we measured, whoever pays 74% of the spreads or more in the sample, or 65% or more
+  in 2001–2017, does not gain on average. Profit and cost belong to the same sort: the tenths of all stocks, equally weighted, of Chen and
+  Zimmermann. The costs end in 2017.
 * `closing_early_needs_a_hidden_peak`: the gain comes early in the month, so why not close early? At no moment that we measured does it
   cover a round trip. The days between these moments are not measured, so the theorem says what would have to happen there.
   Here the daily gains belong to one sort and the cost to a similar one; that they go together is an assumption. The gains are
@@ -63,7 +63,7 @@ noncomputable def earnedLater : ℝ := 2.06423
 -- measured: costs[Years = Later][cost %]
 noncomputable def costLater : ℝ := 4.69729
 -- measured: costs[Years = 2001–2017][earned %]
-/-- The same since prices are quoted in cents. -/
+/-- The same since prices have been quoted in cents. -/
 noncomputable def earnedInCents : ℝ := 1.54037
 -- measured: costs[Years = 2001–2017][cost %]
 noncomputable def costInCents : ℝ := 2.38603
@@ -182,9 +182,9 @@ noncomputable def restOfMonth : ℝ := -0.255807
 def measured (last : ℕ) : Finset ℕ := {0, 1, 5, 10, last}
 
 /-- **Closing early does not get around the spread.** `gain d` is the average gain of the trading day `d + 1` since 1988, with any values
-that add up to the four measured stretches. If closing after some day covered a round trip even at the lower cost of 2001–2017, then
-that day is not a measured one: closing after the 1st, 5th, 10th or last day does not pay. And the bet had gained more than 0.81% since
-the measured moment just before and lost more than 0.81% until the one just after, a peak that the measured stretches hide. -/
+that add up to the four measured stretches. If closing after some day covered a round trip even at the lower cost of 2001–2017, then that
+day is not a measured one: closing after the 1st, 5th, 10th or last day does not pay. The bet would then have gained more than 0.81%
+since the measured moment just before and lost more than 0.81% by the one just after, a peak that the measured stretches hide. -/
 theorem closing_early_needs_a_hidden_peak (gain : ℕ → ℝ) {last : ℕ} (long : 10 < last)
     (first : ∑ d ∈ range 1, gain d = firstDay) (week : ∑ d ∈ Ico 1 5, gain d = restOfWeek)
     (second : ∑ d ∈ Ico 5 10, gain d = secondWeek) (rest : ∑ d ∈ Ico 10 last, gain d = restOfMonth)
