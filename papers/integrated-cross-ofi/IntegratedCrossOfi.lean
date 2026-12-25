@@ -10,11 +10,11 @@ public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 Three questions of the paper, each with the condition that answers it.
 
-* Next minute: a forecast that knows nothing has an out-of-sample R² below zero, by exactly its own size. So a timid
-  estimator beats a bold one although neither has any information.
-* Same minute: other assets seem to move a price as long as the flow of the asset itself is measured with an error, and
-  no longer when the error is gone.
-* Money: orders at the market can pay only if the part of the price move that can be known is large enough for their cost.
+* Next minute: a forecast that knows nothing has an out-of-sample R² below zero, by exactly its own size. So an estimator that gives small forecasts
+  beats one that gives large forecasts, although neither has any information.
+* Same minute: other assets seem to move a price as long as the flow of the asset itself is measured with an error. Without the error this effect is
+  gone.
+* Money: market orders can pay only if the part of the price move that can be known is large enough for their cost.
 -/
 
 @[expose] public section
@@ -58,9 +58,9 @@ minute to forecast. -/
 noncomputable def leastSquares {n p : ℕ} (X : Matrix (Fin n) (Fin p) ℝ) (new : Fin p → ℝ) (z : Fin n → ℝ) : ℝ :=
   new ⬝ᵥ ((Xᵀ * X)⁻¹ *ᵥ (Xᵀ *ᵥ z))
 
-/-- How bad least squares is when there is nothing to find. All returns have variance `v` and no relation with each other. Then
-the R² is minus the distance of the new predictors from the origin, measured by the predictors of the window: many predictors
-and few minutes make it large, whatever the predictors are. -/
+/-- How bad least squares is when there is nothing to find. All returns have variance `v` and no relation with each other. Then the R² is minus the
+distance of the new predictors from the origin, measured by the predictors of the window. Many predictors and few minutes make this distance large,
+whatever the predictors are. -/
 theorem least_squares_on_noise {n p : ℕ} (X : Matrix (Fin n) (Fin p) ℝ) (new : Fin p → ℝ) (solvable : IsUnit (Xᵀ * X).det)
     {z : Fin n → Ω → ℝ} {y : Ω → ℝ} {v : ℝ} (hz : ∀ s, MemLp (z s) 2 P) (hy : MemLp y 2 P) (positive : 0 < v)
     (size_y : ∫ ω, y ω ^ 2 ∂P = v) (size_z : ∀ s, ∫ ω, z s ω * z s ω ∂P = v)
@@ -100,9 +100,8 @@ theorem least_squares_on_noise {n p : ℕ} (X : Matrix (Fin n) (Fin p) ℝ) (new
 
 /-! ## The same minute -/
 
-/-- A price moves only with the flow of its own book. `flow` is the whole flow of asset i, `seen` what its best level shows of it,
-`other` the flow of asset j. All have mean zero, so that products are covariances. The error of the measurement and the rest of the
-return have no relation with either flow. -/
+/-- A price moves only with the flow of its own book. `flow` is the whole flow of asset i, `seen` what its best level shows of it, `other` the flow of
+asset j. All have mean zero, so that products are covariances. The error of the measurement and the rest of the return are unrelated to either flow. -/
 structure OwnImpact (P : Measure Ω) where
   flow : Ω → ℝ
   error : Ω → ℝ
@@ -129,8 +128,8 @@ def ret (ω : Ω) : ℝ := M.impact * M.flow ω + M.rest ω
 /-- The flow at the best price. -/
 def seen (ω : Ω) : ℝ := M.flow ω + M.error ω
 
-/-- `own` and `cross` are the slopes of the regression of the return on the flow seen in asset i and the flow of asset j: what
-is left has no relation with either. -/
+/-- `own` and `cross` are the slopes of the regression of the return on the flow seen in asset i and the flow of asset j: what is left is unrelated to
+either. -/
 def Regression (own cross : ℝ) : Prop :=
   (∫ ω, (M.ret ω - own * M.seen ω - cross * M.other ω) * M.seen ω ∂P = 0) ∧
     ∫ ω, (M.ret ω - own * M.seen ω - cross * M.other ω) * M.other ω ∂P = 0
@@ -191,7 +190,7 @@ noncomputable def threeStates : OwnImpact (Measure.count : Measure (Fin 3)) wher
 example : threeStates.Regression (1 / 3) (1 / 3) := by
   constructor <;> norm_num [OwnImpact.ret, OwnImpact.seen, threeStates, integral_count, Fin.sum_univ_succ]
 
-/-- The authors' reading: a book that is read completely, without an error, leaves nothing for the other assets. -/
+/-- The authors' explanation: if the book is seen completely, without an error, nothing is left for the other assets to explain. -/
 theorem no_error_no_cross_term (M : OwnImpact P) {own cross : ℝ} (fit : M.Regression own cross) (complete : ∫ ω, M.error ω ^ 2 ∂P = 0)
     (distinct : (∫ ω, M.flow ω * M.other ω ∂P) ^ 2 < (∫ ω, M.flow ω ^ 2 ∂P) * ∫ ω, M.other ω ^ 2 ∂P) : cross = 0 := by
   have := cross_term_is_measurement_error M fit
@@ -200,8 +199,8 @@ theorem no_error_no_cross_term (M : OwnImpact P) {own cross : ℝ} (fit : M.Regr
 
 /-! ## Money -/
 
-/-- What orders at the market earn on average in a minute: `position` is 1, -1 or 0, the price moves by `move`, and every minute with
-a position costs `cost`: the way through the book, in and out, and two fees. -/
+/-- What market orders earn on average in a minute: `position` is 1, -1 or 0, the price moves by `move`, and every minute with a position costs
+`cost`: the way through the book, in and out, and two fees. -/
 noncomputable def profit (P : Measure Ω) (position move : Ω → ℝ) (cost : ℝ) : ℝ :=
   (∫ ω, position ω * move ω ∂P) - cost * ∫ ω, position ω ^ 2 ∂P
 
@@ -227,9 +226,9 @@ theorem average_of_product {f g : Ω → ℝ} (hf : MemLp f 2 P) (hg : MemLp g 2
   rw [discrim] at this
   nlinarith
 
-/-- **What trading needs.** The move is a part that can be known before the minute and a surprise without relation to any
-position. If orders at the market earn money, the average square of the part that can be known exceeds the square of the cost, times
-the share of minutes with a position. No choice of the minutes gets around it. -/
+/-- **What trading needs.** The move is the sum of a part that can be known before the minute and a surprise that is unrelated to any position. If
+market orders earn money, the average square of the part that can be known exceeds the square of the cost, times the share of minutes with a position.
+No choice of the minutes avoids this condition. -/
 theorem trading_needs_skill {position known surprise : Ω → ℝ} {cost : ℝ} (hp : MemLp position 2 P) (hk : MemLp known 2 P)
     (hs : MemLp surprise 2 P) (unknown : ∫ ω, position ω * surprise ω ∂P = 0) (costly : 0 ≤ cost)
     (trades : 0 < ∫ ω, position ω ^ 2 ∂P) (pays : 0 < profit P position (fun ω => known ω + surprise ω) cost) :
