@@ -29,7 +29,7 @@ We found no code of the authors, but AQR, the firm of two of them, publishes the
 \* the 95% interval excludes “no effect”.
 
 - Left after the sample: **23%** of the effect in the sample (95% interval −21% to 75%). The drop is 0.95 (t = 2.87, p = 0.004).
-- Half-life, if it decayed exponentially from the end of the sample: 2.70 years (95% interval 0 to 19.0).
+- Half-life, if it decayed exponentially from the end of the sample: 2.70 years (95% interval 0 to 19.0 years).
 - What these data can show: an unchanged effect would come out above zero with probability 99%; the smallest effect that would be found with a probability of 80% is 0.76. If half of the effect were lost, this would show as a drop with probability 57%, and as *decayed* less often, since the effect must then also stay above zero.
 
 ![Trend following beyond market, size, value and momentum over time](results/effect.svg)
@@ -180,7 +180,7 @@ loser.
 returns stay the same. Whoever holds each market in proportion to its past year earns two things: how strongly markets continue their own past, and a
 part that needs no trend, twelve times the average squared expected return. The relative trader, who compares the markets with each other, earns the
 same first part, less the trend in the average of all markets, plus a reward if average returns differ between markets. If no market earns anything on
-average, the rule gains on average exactly when markets continue their own past. Lean cannot show that they do.
+average, the rule gains on average exactly when markets, on average over all of them, continue their own past. Lean cannot show that they do.
 
 **What went wrong.** [`TimeSeriesMomentumOutcome.lean`](TimeSeriesMomentumOutcome.lean) treats the traded rule, which uses only the sign of the past
 year. Its gain has two parts: the share of a past move that continues, times the size of the moves; and a steady part, the drift in the direction that
