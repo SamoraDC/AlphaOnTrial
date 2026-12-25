@@ -114,7 +114,7 @@ Hwang ([2007](https://doi.org/10.1111/j.1540-6261.2007.01295.x), [draft of 2006]
 gains. They explain winners by tax too: owners put off selling, so the price stays too high. That should show outside January; in our data it does only weakly (0.30% from February to September, t = 1.8). *Against tax alone:* De Bondt and Thaler ask why losers rebound
 again in later Januaries, and by more than they fell (p. 804). *Habit (hypothesis):* tax pays for giving up 5% only after a very large loss (see the proof). Others may sell because the year ends, without seeing the price.
 
-**What changed.** The January payer still seems to be there. Three changes around him, none tested here. *Tax years:* the Tax Reform Act of 1986 gave all mutual funds a tax year that ends on 31 October. They then sold losers earlier (Gibson, Safieddine and Titman
+**What changed.** The January payer still seems to be there. Three changes around this payer, none tested here. *Tax years:* the Tax Reform Act of 1986 gave all mutual funds a tax year that ends on 31 October. They then sold losers earlier (Gibson, Safieddine and Titman
 [2000](https://doi.org/10.2307/2676209), abstract). Bhabra, Dhillon and Ramirez ([1999](https://doi.org/10.2307/3666300), abstract) find a stronger January after the act and suspect the end of the lower tax on capital gains. Our data fit only in part: the autumn fall is
 1.37% per month after the sample and 0.59% in it, but the January gain did not grow (5.23% since publication, 6.79% in the sample). *Interest:* when it is low, saving a tax one year sooner is worth little. Kang, Pekkala, Polk and Ribeiro
 ([2011](https://eprints.lse.ac.uk/43096/1/Stock%20prices%20under%20pressure%28published%29.pdf), p. 28) explain weak recent Januaries with this, not with clever traders. For our bet a *hypothesis*. *Cheaper trading:*
@@ -134,8 +134,8 @@ overreaction: sales under pressure are left out, and a bet that earns 1.10% in t
 **What went wrong.** [`LongTermReversalOutcome.lean`](LongTermReversalOutcome.lean) sets one good month against eleven. A bet held all year pays exactly when January earns more than the other months lose and the trades cost. Weighted by size, January brought 2.03% from
 1981 to 2025 and the average other month −0.15%, or 0.033% per month over the year (the first ten months of 2026 lift this to the 0.076% above). A gain is left only if trading costs less than 0.033% per month, and the similar sort cost 0.13%. The second part is about
 the seller. Selling just before the rise is no mistake exactly when a year of interest on the tax saved is worth at least the rise after tax. With a tax of 30%, interest of at most 5% (the example of Kang and others, p. 2) and our January of 5.06%, the share must have
-lost more than 71% of what he paid. Without interest no loss is large enough. So tax pays for the sale only if most of the money is already lost; whoever lost less sells too cheaply. *Not shown by the data:* that this cost belongs to this sort, that such uncertain
-averages are the true ones, that the seller would else sell in January (waiting for years costs more), that he puts the money into the average stock, and what he had paid.
+lost more than 71% of the price paid. Without interest no loss is large enough. So tax pays for the sale only if most of the money is already lost; whoever lost less sells too cheaply. *Not shown by the data:* that this cost belongs to this sort, that such uncertain
+averages are the true ones, that the seller would else sell in January (waiting for years costs more), that the money goes into the average stock, and what the share had cost.
 
 ## Deviations and limits
 
