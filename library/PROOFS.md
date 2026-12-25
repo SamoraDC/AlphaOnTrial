@@ -24,7 +24,7 @@ Lean checks that the statements follow, a reader has to judge whether they say s
   (`fast_enough_iff`). If it is worth no more than the cost, no speed helps (`speed_does_not_help`).
 
 <!-- proofs: written by `python -m paperlab report`, do not edit -->
-**201 theorems** about 33 papers.
+**205 theorems** about 33 papers.
 
 ## Betting against beta
 
@@ -109,17 +109,16 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 
 **The argument of the paper**, [`ExploratoryLatency.lean`](../papers/exploratory-latency/ExploratoryLatency.lean), in the words of [the report](../papers/exploratory-latency/README.md#what-lean-proves):
 
-- In the paper's lottery for a quote, every further rival lowers the chance that our order is filled. (`fillChance_strictAnti`)
-- If larger gains bring more rivals, the orders that are filled earn less on average than the backtest says. (`backtest_too_good`)
-- The strategy earns money exactly when its paper gain covers the cost of a trade and what the backtest invents; if the paper gain does not cover the cost, the strategy cannot earn money. (`pays_iff`)
+- If the messages for a quote are handled in random order and at least one of them withdraws it, the chance that our order is filled is the paper's formula, and every further rival lowers it. (`lottery`)
+- If a larger gain never brings fewer rivals, the orders that are filled earn on average at most what the backtest says, and less as soon as one larger gain brings more. (`backtest_too_good`)
+- The strategy earns money exactly when its paper gain exceeds the cost of a trade plus what the backtest invents; under the same assumption about rivals, a paper gain that does not exceed the cost never makes money. (`pays_iff`)
 
 **What decided the outcome**, [`ExploratoryLatencyOutcome.lean`](../papers/exploratory-latency/ExploratoryLatencyOutcome.lean), in the words of [the report](../papers/exploratory-latency/README.md#what-lean-proves):
 
-- Whoever gets fewer of the good orders keeps a worse average, although each order is as good as before. (`average_rises_with_the_good_fills`)
-- A strategy pays exactly when it gets more than a certain share of the good orders; if even a good order is not worth its cost, no share is enough. (`pays_iff_enough_good_fills`)
-- The dearer a trade, the larger the share of the good orders that a strategy needs. (`threshold_rises_with_the_cost`)
+- Whoever loses money today and becomes faster, winning good and bad races alike, can earn it exactly when the gain of the naive backtest exceeds the cost of a trade, and then he must win more of the lost races than today's loss divided by the sum of this loss and the profit on paper. (`pays_iff_enough_races_won`)
+- If the missed orders with the larger gains are never the easier ones to get, whoever loses money today earns nothing with this share of the lost races or a smaller one, and nothing at all with a backtest that does not exceed the cost. (`hard_races_need_no_less`)
 - From the paper's week to late 2026 the gain of the backtest more than doubled, while what was filled of it, per order sent, fell to less than a tenth. (`the_backtest_grew_and_the_money_did_not`)
-- Even the missed orders of the best half-year earned less than two market orders at the lowest public fee, averaged over the years. (`no_speed_would_have_paid`)
+- With the averages of late 2026, the best half-year on paper, an order that costs twice the lowest public fee of 1.8 basis points or more leaves no profit at any speed, unless the best races are the easier ones; if it costs this fee once, about 4% of the races that we lost are enough, before any spread. (`races_needed_at_the_public_fee`)
 
 ## The 101 formulas
 
@@ -202,22 +201,27 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 - If a price moves only with its own flow, other assets appear in the regression exactly as far as that flow is measured with an error. (`cross_term_is_measurement_error`)
 - Orders at the market can earn money only if the move that can be known is large enough for their cost and their number. (`trading_needs_skill`)
 
-**What decided the outcome**: the later data are still sealed.
+**What decided the outcome**, [`IntegratedCrossOfiOutcome.lean`](../papers/integrated-cross-ofi/IntegratedCrossOfiOutcome.lean), in the words of [the report](../papers/integrated-cross-ofi/README.md#what-lean-proves):
+
+- If nothing can be forecast, least squares with q slopes on n minutes has an average out-of-sample R² of at most -q / (n + 1 - q), whatever the predictors are; with the paper's 30 minutes and eight numbers to estimate that is about -35%. (`knowing_nothing_costs`)
+- The score printed for the own flow does not pass this limit, the printed gain is smaller than the gain of random numbers, and with one estimator for both models the measured gain is below zero. (`the_printed_gain_needs_no_information`)
+- Orders at the market can pay only if the share of minutes traded is below the average square of what is known of the move, over the squared cost. (`minutes_worth_trading`)
+- With what the forecasts know, that is fewer than one minute in a thousand at the measured cost; the rule was in the market in more than one in ten. (`the_rule_trades_too_often`)
 
 ## Buying an hour's crash
 
 **The argument of the paper**, [`IntradayCrash.lean`](../papers/intraday-crash-reversal/IntradayCrash.lean), in the words of [the report](../papers/intraday-crash-reversal/README.md#what-lean-proves):
 
-- If a move is news that stays plus pressure that passes, the slope of the rebound on the fall is the share of pressure in the variance of the moves. (`slope_is_the_share_of_pressure`)
-- Buyers who dislike risk take over what others must sell exactly when the price is expected to come back by their cost plus a reward that grows with the amount and the variance and shrinks with the number of buyers. (`the_rebound_pays_the_risk`)
-- If a fixed part of every fall is expected to come back, the average rebound of any filter is that part of its average fall, and buying pays exactly when the average fall is larger than the cost divided by the part. (`pays_iff_the_average_fall_is_large`)
+- If a move is news that stays plus pressure that passes, and the two are not correlated, the slope of the rebound on the fall is the share of pressure in the variance of the moves. (`slope_is_the_share_of_pressure`)
+- Buyers who dislike risk, each to his own degree but all with the same cost and the same view of the risk, together take over what others must sell exactly when the price is expected to come back by their cost plus a reward that grows with the amount and the variance and shrinks with every further buyer. (`the_rebound_pays_the_risk`)
+- If the same part of every fall is expected to come back, the average rebound of any filter that uses only what is known when the fall ends is that part of its average fall, and buying pays exactly when this average fall is larger than the average cost of these events divided by the part. (`pays_iff_the_average_fall_is_large`)
 
 **What decided the outcome**, [`IntradayCrashOutcome.lean`](../papers/intraday-crash-reversal/IntradayCrashOutcome.lean), in the words of [the report](../papers/intraday-crash-reversal/README.md#what-lean-proves):
 
-- Buying a crash pays on average exactly when a larger part of the fall comes back than the cost divided by the average fall. (`pays_iff_enough_comes_back`)
-- If the expected rise is a fixed part of the fall and that part is not above zero, every rule that waits for larger crashes loses too, and larger crashes lose at least as much as small ones. (`no_filter_helps`)
-- From 2021 on about a twenty-fifth of the average fall would have paid for both trades; the measured average was slightly less than nothing. (`a_twenty_fifth_was_needed`)
-- With these measured averages the late buyer stood on the losing side of the condition. (`the_late_buyer_lost`)
+- Buying crashes pays on average exactly when a larger part of the average fall comes back than the average cost divided by the average fall. (`pays_iff_enough_comes_back`)
+- Some choice among the crashes pays on average exactly when the buyer can sometimes recognise, from what he knows when he buys, a crash whose expected rise exceeds the expected cost; a loss over all crashes does not exclude that. (`some_filter_pays_iff`)
+- If the expected rise is the same part of every fall and that part is not above zero, every choice of falls from what is known when he buys loses once trading costs anything, and one with larger falls that cost no less keeps no more. (`no_filter_helps`)
+- With our averages from 2021 on, about a twenty-fifth of the fall would have paid for both trades and slightly less than nothing came back; in the most traded contracts less than a fortieth was needed and more than a twentieth came back, which may be chance. (`a_twenty_fifth_was_needed`)
 
 ## Long-term reversal
 
@@ -255,28 +259,29 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 **The argument of the paper**, [`MechanicalArbitrage.lean`](../papers/mechanical-arbitrage/MechanicalArbitrage.lean), in the words of [the report](../papers/mechanical-arbitrage/README.md#what-lean-proves):
 
 - Even when everybody sees the news at the same moment, exactly one spread balances the market, and it is above zero: investors pay for the races. (`public_news_costs_a_spread`)
-- Faster technology or more firms change neither the spread nor the prize for being first; all that is spent on speed is paid by investors. (`speed_does_not_shrink_the_prize`)
-- A pair trade that catches the closing of a gap pays exactly when the gap exceeds what the book takes for four orders and four fees. (`gap_pays_iff`)
+- As long as jumps and investors stay the same and competition leaves every firm just the cost of its speed, faster technology or more firms change neither the spread nor the prize for being first, and investors pay all that is spent on speed. (`speed_does_not_shrink_the_prize`)
+- A pair trade that is held until the distance is usual again pays exactly when the gap, as a share of the price of the contract sold and grown with the market, exceeds what the book takes for four orders and four fees. (`gap_pays_iff`)
 
 **What decided the outcome**, [`MechanicalArbitrageOutcome.lean`](../papers/mechanical-arbitrage/MechanicalArbitrageOutcome.lean), in the words of [the report](../papers/mechanical-arbitrage/README.md#what-lean-proves):
 
-- If waiting never makes a gap better, some speed earns money exactly when the fee per order is below a quarter of what the gap leaves without delay. (`speed_helps_only_below_a_fee`)
-- At the five delays that we measured, from none to one second, each longer wait left less. (`waiting_cost_something_each_time`)
-- At the measured averages no trade of four orders at the market, however small or fast, earns the average of the best public fees. (`no_speed_pays_a_public_fee`)
-- Whoever earns with four orders at the market, at any speed, pays less than an eighth of the best public fee, averaged over the days. (`who_earns_pays_less_than_an_eighth`)
+- If no kind of gap gets better by waiting, some speed and some choice of gaps earn money exactly when some gaps leave more than four fees without delay. (`speed_helps_only_below_a_fee`)
+- The best choice takes exactly the gaps that leave more than they cost, and a lower cost adds to its profit at most the saving on the gaps that pay then. (`best_choice_and_a_lower_fee`)
+- On a day with our average numbers, at most one gap in a hundred leaves more than four of the best public fees, apart from gaps that keep over 5 basis points more than they promised. (`a_public_fee_needs_a_rare_gap`)
+- On a day with our average numbers, and if waiting does not make the average gap better, whoever takes every gap with four orders at the market and earns something, at any speed, pays less than a seventh of the best public fee. (`who_earns_pays_less_than_a_seventh`)
 
 ## Momentum
 
 **The argument of the paper**, [`Momentum.lean`](../papers/momentum/Momentum.lean), in the words of [the report](../papers/momentum/README.md#what-lean-proves):
 
-- The expected profit has exactly three sources: differences in expected returns, a factor that repeats itself, and news absorbed slowly. (`expected_profit`)
-- If the first two are absent, a positive expected profit means that prices absorb company news slowly. (`profit_needs_slow_reaction`)
+- In a one-factor market where no stock follows the factor or another stock with a delay, the expected profit has exactly three sources: differences in expected returns, a factor that repeats itself, and company news absorbed slowly. (`expected_profit`)
+- If the first two are absent in such a market, a positive expected profit means that prices absorb company news slowly. (`profit_needs_slow_reaction`)
 
 **What decided the outcome**, [`MomentumOutcome.lean`](../papers/momentum/MomentumOutcome.lean), in the words of [the report](../papers/momentum/README.md#what-lean-proves):
 
-- A bet that earns a little in most months and loses much in a few earns something on average exactly when the crashes are rarer than a threshold given by the two sizes. (`pays_iff_crashes_are_rare`)
-- The averages after the sample are such a bet, with four losses of about 37% in 442 months. (`the_later_years_are_such_a_bet`)
-- With thirteen such months instead of four nothing would be left, before costs. (`thirteen_crashes_take_it_all`)
+- With fixed betas, and if alphas and past company news do not go with them, the market part of the profit is a loss exactly when the market turns, and it is the spread of the betas times the past move times the new one. (`market_part_loses_when_the_market_turns`)
+- If no stock follows the market or another stock with a delay, somebody who knows the fixed betas and hedges them keeps, on average, only alphas and slow news; if beta explains all differences in expected returns, he earns something exactly when prices absorb company news slowly. (`hedge_leaves_slow_news`)
+- For any distribution of returns, a strategy earns something on average exactly when the share of its crash months is below the calm average divided by the calm average plus the crash loss. (`pays_iff_crashes_are_rare`)
+- If the other months keep their average, twelve crashes of about 37% in the 442 months after the sample would leave something before costs and thirteen would not; four came, and they push the t-value from 3.1 to 1.9 mostly through the average and only a little through the noise. (`months_after_the_sample`)
 
 ## Moving-average timing
 
