@@ -69,17 +69,18 @@ tradable = true
 module = "Momentum"
 theorems = ["Momentum.expected_profit", "Momentum.profit_needs_slow_reaction"]
 says = [
-  "The expected profit has exactly three sources: differences in expected returns, a factor that repeats itself, and news absorbed slowly.",
-  "If the first two are absent, a positive expected profit means that prices absorb company news slowly.",
+  "In a one-factor market where no stock follows the factor or another stock with a delay, the expected profit has exactly three sources: differences in expected returns, a factor that repeats itself, and company news absorbed slowly.",
+  "If the first two are absent in such a market, a positive expected profit means that prices absorb company news slowly.",
 ]
 
 [proof.outcome]
 module = "MomentumOutcome"
-theorems = ["MomentumOutcome.pays_iff_crashes_are_rare", "MomentumOutcome.the_later_years_are_such_a_bet", "MomentumOutcome.thirteen_crashes_take_it_all"]
+theorems = ["MomentumOutcome.market_part_loses_when_the_market_turns", "MomentumOutcome.hedge_leaves_slow_news", "MomentumOutcome.pays_iff_crashes_are_rare", "MomentumOutcome.months_after_the_sample"]
 says = [
-  "A bet that earns a little in most months and loses much in a few earns something on average exactly when the crashes are rarer than a threshold given by the two sizes.",
-  "The averages after the sample are such a bet, with four losses of about 37% in 442 months.",
-  "With thirteen such months instead of four nothing would be left, before costs.",
+  "With fixed betas, and if alphas and past company news do not go with them, the market part of the profit is a loss exactly when the market turns, and it is the spread of the betas times the past move times the new one.",
+  "If no stock follows the market or another stock with a delay, somebody who knows the fixed betas and hedges them keeps, on average, only alphas and slow news; if beta explains all differences in expected returns, he earns something exactly when prices absorb company news slowly.",
+  "For any distribution of returns, a strategy earns something on average exactly when the share of its crash months is below the calm average divided by the calm average plus the crash loss.",
+  "If the other months keep their average, twelve crashes of about 37% in the 442 months after the sample would leave something before costs and thirteen would not; four came, and they push the t-value from 3.1 to 1.9 mostly through the average and only a little through the noise.",
 ]
 
 [summary]
