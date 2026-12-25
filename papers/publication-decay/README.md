@@ -4,12 +4,13 @@ McLean and Pontiff (2016), [Does Academic Research Destroy Stock Return Predicta
 *Journal of Finance* 71(1), 5–32. Portfolios built by Chen and Zimmermann, who publish
 [code and data](https://github.com/OpenSourceAP/CrossSection) (CC BY 4.0).
 
-> **Summary.** The paper shows that a stock market signal earns, on average, 58% less after it has been published. We repeated the calculation with
-> 212 signals from 141 papers: the fall is 49% in the authors' period and 59% in the twelve years after it (2014–2025). The average signal is not
-> dead: it still earns 0.31% a month before costs, against 0.69% in the original sample. For the 151 signals that are reproduced and have the data,
-> weighting stocks by size cuts the later return from 0.39% to 0.19%, and with estimated costs almost nothing is left. Looking at the 152 reproduced
-> signals one by one, for two thirds the data do not yet say whether the effect is over. Two thirds of what is left on average comes from the stocks
-> sold short: the payer is whoever holds expensive stocks that are hard to sell short.
+> **Summary.** A stock market signal is a rule that ranks stocks, buys one end of the ranking and sells the other. The paper shows that such a signal
+> earns on average 58% less after it has been published. We repeated the calculation with 212 signals from 141 papers: the fall is 49% in the authors'
+> period and 59% in the twelve years after it (2014–2025). The average signal is not dead: it still earns 0.31% a month before costs, against 0.69% in
+> the original sample. For the 151 signals that are reproduced and have the data, weighting stocks by size cuts the later return from 0.39% to 0.19%.
+> Where trading costs can be estimated, almost nothing is left after them. Taken one by one, about two thirds of the 152 reproduced signals cannot be
+> judged: the data do not yet say whether the effect is over. Two thirds of what is left on average comes from the stocks sold short, so the payers
+> are mostly people who hold overpriced stocks that are hard to sell short.
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
@@ -30,7 +31,7 @@ McLean and Pontiff (2016), [Does Academic Research Destroy Stock Return Predicta
 
 - Left after the sample: **122%** of the effect in the sample (95% interval 56% to 245%). The drop is −10.7 (t = −0.59, p = 0.72).
 - Half-life, if it decayed exponentially from the end of the sample: none, the estimate did not fall (95% interval 6.38 to never).
-- What these data can show: an unchanged effect would come out above zero with probability 87%; the smallest effect found with 80% is 44.0. The loss of half of it would show as a drop with probability 37%, and as *decayed* less often, since it must also stay above zero.
+- What these data can show: an unchanged effect would come out above zero with probability 87%; the smallest effect that would be found with a probability of 80% is 44.0. If half of the effect were lost, this would show as a drop with probability 37%, and as *decayed* less often, since the effect must then also stay above zero.
 
 ![Fall of the average signal after publication over time](results/effect.svg)
 
@@ -42,21 +43,22 @@ The effect here is itself a fall, so "left: 122%" means that the fall became lar
 
 ## The claim
 
-A signal is a rule that sorts stocks, buys one end and sells the other. The authors follow 97 published signals through
-three stages: the years used by the original paper, the years between that sample and the publication, and the years after
-publication. The average return falls by 26% in the second stage and by 58% in the third. They read the first number as the
-most that luck can explain, and the extra 32 points as the effect of investors who read the paper.
+A signal is a rule that sorts stocks, buys one end and sells the other. The authors follow 97 published signals through three stages: the years used
+by the original paper, the years between that sample and the publication, and the years after publication. The average return falls by 26% in the
+second stage and by 58% in the third. They read the first fall as the most that luck can explain, and the extra 32 points as the effect of investors
+who read the paper.
 
 ## Reproduction
 
-The pattern is there with more than twice as many signals: 34% before publication and 49% after it, in the same years up to
-2013. One conclusion is weaker here. The extra fall that comes with publication itself is 15 points, not 32, and cannot be
-told apart from zero (t = 1.4). In our set most of the loss happens before the paper is in print.
+The pattern is there with more than twice as many signals: in the same years up to 2013 the average return falls by 34% before publication and by 49%
+after it. One conclusion is weaker here. The extra fall that comes with publication itself is 15 points, not 32, and cannot be told apart from zero (t
+= 1.4; t is an estimate divided by its error, and about two is needed to call it clear). In our set most of the loss happens before the paper is in
+print.
 
-The signals themselves are close to the originals. Where the paper prints a plain long-short return, for 73 signals, our
-median is 93% of it. With the textbook t-statistic 186 of the 212 reach 1.96 in their own sample. We use a stricter error, which
-allows for months that depend on each other and for short samples; by that measure 152 are clearly above zero. The averages below use all signals; the count of verdicts and the section on trading
-are limited to these 152.
+The signals themselves are close to the originals. Where the paper prints a plain long-short return, for 73 signals, our median is 93% of it. With the
+textbook t-value 186 of the 212 reach 1.96 in their own sample. We use a stricter error, which allows for months that depend on each other and for
+short samples; by that measure 152 are clearly above zero. The averages below use all signals; the count of signals that are still clear and the
+section on trading are limited to these 152.
 
 ## After the sample
 
@@ -103,19 +105,18 @@ That is the average of many signals. One at a time, the rule used in every study
 
 *"Nothing to follow": not clearly above zero in the paper's own years.*
 
-So 43 signals are still clearly above zero, 17 of them clearly smaller than before. 10 have clearly lost more than half and may
-be gone. For 98, about two in three, the later years cannot tell a living signal from a dead one. With so many tests about 4 of the 43
-would be there by luck alone; 24 pass at a false discovery rate of 5%. Among the survivors are share issuance, external
-financing, short interest and the reaction to earnings. As groups, signals built on past prices, on option prices or on
-analysts' numbers kept a little more than a third of their return.
+So 43 signals are still clearly above zero, 17 of them clearly smaller than before. Another 10 have clearly lost more than half and may be gone. For
+98, about two in three, the later years cannot tell a living signal from a dead one. With so many tests about 4 of the 43 would be there by luck
+alone; 24 pass at a false discovery rate of 5%, a stricter test that limits the expected share of false finds. Among the survivors are share issuance,
+external financing, short interest and the reaction to earnings. As groups, signals built on past prices, on option prices or on analysts' numbers
+kept a little more than a third of their return.
 
 ## Can it be traded?
 
-Much of it cannot. Most papers weight all stocks equally, so tiny companies count as much as large ones. With weights
-by company size, the average of these signals earns 0.19% per month after its sample instead of 0.39%, and 21 of 151 are clearly
-above zero instead of 43. For 85 signals there is an estimate of the cost of trading: the average falls from 0.37% to 0.06% per
-month, and 7 stay clearly above zero. Those costs stop in 2017 and we carry the last five years forward; fees for borrowing the
-shares sold short are not included.
+Much of it cannot. Most papers weight all stocks equally, so tiny companies count as much as large ones. If stocks are weighted by company size, the
+average of these signals earns 0.19% per month after its sample instead of 0.39%, and 21 of 151 are clearly above zero instead of 43. For 85 signals
+there is an estimate of the cost of trading: the average falls from 0.37% to 0.06% per month, and 7 stay clearly above zero. These cost estimates stop
+in 2017 and we use the average of their last five years for all later months; fees for borrowing the shares sold short are not included.
 
 ## Who pays
 
@@ -124,7 +125,7 @@ Publication brings in traders who can: "investors learn about mispricing from ac
 more trading and more short selling in the stocks of a signal after it is published, and less decay where trading is
 expensive (Tables V and VI).
 
-**In the data** we split each spread at the average stock of the same sort:
+**In the data** we split each long-short return at the average stock of the same sort:
 
 <!-- table sides -->
 | Months | Long minus short % | t | Long side % | Long side t | Short side % | Short side t | Share of the short side % |
@@ -134,14 +135,14 @@ expensive (Tables V and VI).
 | After publication | 0.31 | 5.18 | 0.10 | 2.05 | 0.21 | 3.23 | 67.4 |
 <!-- /table -->
 
-Someone who holds the short side of an average signal loses 0.39% per month against comparable stocks in the original samples
-and 0.21% after publication. Someone who does not own the long side misses 0.30%, later 0.10%. The buying side was corrected more
-than the selling side, not by a clear margin: two thirds of what is left comes from stocks that are too expensive.
+Someone who holds the short side of an average signal loses 0.39% per month against comparable stocks in the original samples and 0.21% after
+publication. Someone who does not own the long side misses 0.30%, later 0.10%. The long side was corrected more than the short side, but not by a
+clear margin. Two thirds of what is left comes from stocks that are too expensive.
 
-**Why they accept it.** Overpriced stocks tend to be small, volatile and popular with individual investors. Whoever owns
-them is usually not comparing them with a factor model, and a pessimist has to borrow the share before selling it.
-Miller ([1977](https://doi.org/10.1111/j.1540-6261.1977.tb03317.x)) showed that prices then reflect the optimists. Our split agrees
-with this explanation but does not prove it.
+**Why they accept it.** Overpriced stocks tend to be small, volatile and popular with individual investors. Their owners do not usually compare them
+with a factor model (a formula for the return that a stock should earn), and a pessimist has to borrow the share before selling it. Miller
+([1977](https://doi.org/10.1111/j.1540-6261.1977.tb03317.x)) showed that prices then reflect the optimists. Our split agrees with this explanation but
+does not prove it.
 
 **What changed.** In the same calendar years, signals still waiting for publication also lost part of their return:
 
@@ -162,33 +163,33 @@ with this explanation but does not prove it.
 
 *Return as a percentage of the same signals' in-sample average. Blank when fewer than 10 signals were at that stage.*
 
-So the calendar matters as well as the paper. Prices in cents (2001), automatic quotes and cheaper trading made these
-strategies easier to run whether published or not; Chordia, Subrahmanyam and Tong
-([2014](https://doi.org/10.1016/j.jacceco.2014.06.001)) document it. Comparing signals inside the same month leaves a fall of 38% (t = 2.5). The
-bad years 2016 to 2020 and the recovery after 2021 show that decay is not a smooth line towards zero.
+So the paper is not all that matters: the calendar (what changed for all signals at the same time) does too. Prices in cents (2001), automatic quotes
+and cheaper trading made these strategies easier to run whether published or not; Chordia, Subrahmanyam and Tong
+([2014](https://doi.org/10.1016/j.jacceco.2014.06.001)) document it. Comparing signals inside the same month leaves a fall of 38% (t = 2.5). The bad
+years 2016 to 2020 and the recovery after 2021 show that decay is not a smooth line towards zero.
 
 ## What Lean proves
 
-[`PublicationDecay.lean`](PublicationDecay.lean) assumes that effect and luck are independent and that a signal is published when their sum
-exceeds a bar. Later data then show less, with no trader involved, exactly when luck decides for some signals. The fall before
-publication is at least this luck, unless something else raised the return. The extra fall is the work of readers only if the
-calendar had taken just as much before publication, which the table above makes doubtful. Comparing with signals still in
-their samples, inside the same month, removes a calendar that hit both groups alike; the 38% still contain the luck.
+[`PublicationDecay.lean`](PublicationDecay.lean) assumes that effect and luck are independent and that a signal is published when their sum exceeds a
+bar. Later data then show less, with no trader involved, exactly when luck decides for some signals. The fall before publication is at least as large
+as this luck, unless something else raised the return. The extra fall is the work of readers only if the calendar had taken just as much before
+publication, which the table above makes doubtful. Comparing with signals still in their samples, inside the same month, removes what the calendar did
+to both groups alike; the fall of 38% still contains the luck.
 
-**Why the fall may stop above zero.** [`PublicationDecayOutcome.lean`](PublicationDecayOutcome.lean): equal traders who compete for a return that was worth its
-cost push it down to this cost, never below. If 0.31% per month is such a rest, which we cannot test, trading costs them no more than
-that. The short side keeps 54% of its in-sample return, the long side 33% ([table](results/sides.csv)): in this model its cost takes a
-larger part, or fewer compete there. But this gap is within its error and may be chance.
+**Why the fall may stop above zero.** [`PublicationDecayOutcome.lean`](PublicationDecayOutcome.lean): equal traders who compete for a return that was
+worth its cost push it down to this cost, never below. If the 0.31% per month is what such a competition has left, which we cannot test, trading costs
+these traders no more than that. The short side keeps 54% of its in-sample return, the long side 33% ([table](results/sides.csv)): in this model
+trading costs take a larger part of the return on the short side, or fewer traders compete there. But this gap is within its error and may be chance.
 
 ## Deviations and limits
 
-- **212 signals instead of 97**, each built as in its own paper instead of always in quintiles. Dates are by calendar year, so the months
+- **212 signals instead of 97**, each built as in its own paper instead of always in quintiles (fifths). Dates are by calendar year, so the months
   between publication and the end of that year count as "until publication".
-- **Standard errors** cluster by month and allow for autocorrelation; the paper uses feasible GLS.
-- **The first two versions of this page were too optimistic.** Reviews by other AI agents showed that the first standard error was too
-  small in short windows, and that the regressions gave a short window the certainty of the long one before it. Both were
-  corrected in the shared code, after the results were known and tried on the later data: signals clearly above zero fell from
-  64 to 43. The estimates themselves did not move.
+- **Standard errors** cluster by month and allow for autocorrelation (months that depend on earlier ones); the paper uses feasible GLS, another method
+  for the same problem.
+- **The first two versions of this page were too optimistic.** Reviews by other AI agents showed that the first standard error was too small in short
+  periods, and that the regressions gave a short period the certainty of the long one before it. Both were corrected in the shared code, after the
+  results were known and tried on the later data: signals clearly above zero fell from 64 to 43. The estimates themselves did not move.
 - **What was known when the design was written.** The paper's own results end in 2013. On the same day an AI agent
   surveying data sources had computed later averages for these signals; its summary, which the author of this design
   read, named seven that looked strong since 2015 (SmileSlope, EarningsStreak, XFIN, ShareIss1Y, ShareIss5Y, roaq and GP).
