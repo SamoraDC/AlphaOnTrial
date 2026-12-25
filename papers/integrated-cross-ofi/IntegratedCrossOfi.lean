@@ -169,6 +169,28 @@ theorem cross_term_is_measurement_error (M : OwnImpact P) {own cross : ℝ} (fit
   simp only [integral_const_mul, M.error_flow, M.error_other, M.rest_flow, M.rest_error, M.rest_other] at first second
   linear_combination (∫ ω, M.flow ω * M.other ω ∂P) * first - ((∫ ω, M.flow ω ^ 2 ∂P) + ∫ ω, M.error ω ^ 2 ∂P) * second
 
+/-- The hypotheses hold together. Three states of the world of equal weight: in the first both flows are one, in the second only that of asset j, in
+the third only the error of the measurement. The price follows its own flow alone. -/
+noncomputable def threeStates : OwnImpact (Measure.count : Measure (Fin 3)) where
+  flow := ![1, 0, 0]
+  error := ![0, 0, 1]
+  other := ![1, 1, 0]
+  rest := ![0, 0, 0]
+  impact := 1
+  flow_mem := MemLp.of_discrete
+  error_mem := MemLp.of_discrete
+  other_mem := MemLp.of_discrete
+  rest_mem := MemLp.of_discrete
+  error_flow := by simp [integral_count, Fin.sum_univ_succ]
+  error_other := by simp [integral_count, Fin.sum_univ_succ]
+  rest_flow := by simp [integral_count, Fin.sum_univ_succ]
+  rest_error := by simp [integral_count, Fin.sum_univ_succ]
+  rest_other := by simp [integral_count, Fin.sum_univ_succ]
+
+/-- There the regression gives asset j a slope of one third, as much as the asset itself, although asset j moves nothing. -/
+example : threeStates.Regression (1 / 3) (1 / 3) := by
+  constructor <;> norm_num [OwnImpact.ret, OwnImpact.seen, threeStates, integral_count, Fin.sum_univ_succ]
+
 /-- The authors' reading: a book that is read completely, without an error, leaves nothing for the other assets. -/
 theorem no_error_no_cross_term (M : OwnImpact P) {own cross : ℝ} (fit : M.Regression own cross) (complete : ∫ ω, M.error ω ^ 2 ∂P = 0)
     (distinct : (∫ ω, M.flow ω * M.other ω ∂P) ^ 2 < (∫ ω, M.flow ω ^ 2 ∂P) * ∫ ω, M.other ω ^ 2 ∂P) : cross = 0 := by
