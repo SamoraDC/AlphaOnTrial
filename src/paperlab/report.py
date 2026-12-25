@@ -65,6 +65,12 @@ def with_t(test: Optional[Dict[str, Any]]) -> str:
     return number(test["estimate"]) + t + ("\\*" if clear else "")
 
 
+def surnames(authors: Any) -> List[str]:
+    """Surnames of a list or a sentence of authors; some of them have two words, such as De Bondt."""
+    people = authors if isinstance(authors, list) else re.split(r",\s*|\s+and\s+", authors)
+    return [re.search(r"(?:\b(?:[Dd]e|[Vv]on|[Vv]an|Muni) )?\S+$", person)[0] for person in people]
+
+
 def years_text(value: Any) -> str:
     if value is None:
         return "–"
@@ -242,8 +248,7 @@ def scoreboard(found: List[Study]) -> str:
 
 
 def _citation(paper: Dict[str, Any]) -> str:
-    authors = paper["authors"] if isinstance(paper["authors"], list) else re.split(r",\s*|\s+and\s+", paper["authors"])
-    names = [a.split()[-1] for a in authors]
+    names = surnames(paper["authors"])
     who = names[0] if len(names) == 1 else " and ".join(names) if len(names) == 2 else f"{names[0]} et al."
     return f"{who} ({paper['year']}), {paper.get('journal_short', paper['journal'])}"
 
