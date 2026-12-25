@@ -24,7 +24,7 @@ Lean checks that the statements follow, a reader has to judge whether they say s
   (`fast_enough_iff`). If it is worth no more than the cost, no speed helps (`speed_does_not_help`).
 
 <!-- proofs: written by `python -m paperlab report`, do not edit -->
-**172 theorems** about 32 papers.
+**176 theorems** about 32 papers.
 
 ## Betting against beta
 
@@ -213,7 +213,12 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 - If losers carry no higher risk premium than winners, a profit from buying losers means that prices had overreacted. (`profit_needs_overreaction`)
 - If people overreact, the rule whose losers and winners lie further apart earns more, as long as both carry the same risk premium. (`more_extreme_more_reversal`)
 
-**What decided the outcome**: the later data are still sealed.
+**What decided the outcome**, [`LongTermReversalOutcome.lean`](../papers/long-term-reversal/LongTermReversalOutcome.lean), in the words of [the report](../papers/long-term-reversal/README.md#what-lean-proves):
+
+- A bet that is held all year pays exactly when January earns more than the other eleven months lose and the trades of the year cost. (`pays_iff_january_covers_the_year`)
+- Weighted by size, the January since 1981 pays for the other months but not for the trades: they would have to cost less than 0.033% a month, and a similar sort cost four times as much. (`january_does_not_pay_the_trades`)
+- Selling a loser just before it rises is no mistake exactly when a year of interest on the tax saved is worth at least the rise after tax. (`december_is_no_mistake_iff`)
+- With a tax rate of 30% and interest of at most 5%, that holds for the average January since 1981 only if the share has lost more than 71% of what was paid for it. (`only_after_a_fall_of_71_percent`)
 
 ## Market making
 
