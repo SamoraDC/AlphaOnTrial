@@ -91,7 +91,7 @@ says = [
 module = "ExploratoryLatencyOutcome"
 theorems = ["ExploratoryLatencyOutcome.Backtest.pays_iff_enough_races_won", "ExploratoryLatencyOutcome.Backtest.hard_races_need_no_less", "ExploratoryLatencyOutcome.the_backtest_grew_and_the_money_did_not", "ExploratoryLatencyOutcome.races_needed_at_the_public_fee"]
 says = [
-  "Whoever loses money today and becomes faster, winning good and bad races alike, can earn it exactly when the gain of the naive backtest exceeds the cost of a trade, and then he must win more of the lost races than today's loss divided by the sum of this loss and the profit on paper.",
+  "Whoever loses money today and becomes faster, winning good and bad races alike, can earn it exactly when the gain of the naive backtest exceeds the cost of a trade, and then it takes more of the lost races than today's loss divided by the sum of this loss and the profit on paper.",
   "If the missed orders with the larger gains are never the easier ones to get, whoever loses money today earns nothing with this share of the lost races or a smaller one, and nothing at all with a backtest that does not exceed the cost.",
   "From the paper's week to late 2026 the gain of the backtest more than doubled, while what was filled of it, per order sent, fell to less than a tenth.",
   "With the averages of late 2026, the best half-year on paper, an order that costs twice the lowest public fee of 1.8 basis points or more leaves no profit at any speed, unless the best races are the easier ones; if it costs this fee once, about 4% of the races that we lost are enough, before any spread.",
@@ -99,7 +99,7 @@ says = [
 
 [summary]
 note = "On paper, following Binance on Bybit gained more in 2026 than in 2023, but nearly all of the gain is gone within a tenth of a second: as traded, it left nothing before fees and lost about two fees per round trip."
-who_pays = "The slow follower: he is filled mostly when the price does not move his way, and pays the book and two fees. Where a fast trader wins, the owner of the old quote pays."
+who_pays = "The slow follower, who is filled mostly when the price does not move the right way, and pays the book and two fees. Where a fast trader wins, the owner of the old quote pays."
 kind = "lead and lag"
 horizon = "2 seconds"
 why = "The price moves before an order arrives, above all when the signal is right; more and faster rivals would explain it, but the data do not name them."
