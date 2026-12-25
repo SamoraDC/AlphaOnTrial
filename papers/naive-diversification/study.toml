@@ -155,14 +155,14 @@ theorems = [
   "NaiveDiversificationOutcome.more_than_a_century",
 ]
 says = [
-  "If long and short weights cancel to a net sum in any range just above zero with a chance at least proportional to the length of the range, while the raw position and its gain or loss do not vanish too, weights divided by that sum, as in the paper, have no finite average position and no finite average return.",
-  "Then more months do not help: the average position over the months grows without bound, if months a whole estimation window apart are independent and alike.",
+  "Suppose that the net sum of long and short weights falls into any range just above zero with a chance at least proportional to the length of the range, while the raw position and its gain or loss do not vanish too. Then weights divided by that sum, as in the paper, have no finite average position and no finite average return.",
+  "In that case more months do not help: the average position over the months grows without bound, if months a whole estimation window apart are independent and alike.",
   "Weights divided by the sum of their absolute values never move more than the asset that moves most, and without short sales both ways of dividing are the same.",
-  "Even with a finite and constant variation, a lead expected to show the t-value of the paper's 31 years is expected to stand out from luck only after more than 141 years.",
+  "Even if the variation were finite and constant, a true lead as large as the one in the paper's 31 years could be expected to stand out from luck only after more than 141 years.",
 ]
 
 [summary]
-note = "The published lead of equal weights over optimised ones is matched exactly, but it could not be told apart from luck in the sample or since; equal parts of ten industries show no gain over the market since 2004."
+note = "The published lead of equal weights over optimised ones is matched exactly, but it cannot be told apart from luck, either in the sample or since; since 2004 equal parts of ten industries have shown no gain over the market."
 who_pays = "Probably investors who trust their own estimates and trade too much; their costs go to brokers and dealers. The paper names nobody on the other side."
 kind = "portfolio rule"
 horizon = "a month"
