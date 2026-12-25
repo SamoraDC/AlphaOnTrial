@@ -122,8 +122,8 @@ theorems = [
 ]
 says = [
   "If the average return of each market stays the same, trend following in proportion to the past return earns the average covariance of each market with its own past year (how strongly the two move together), plus a part that needs no trend: twelve times the average squared expected return.",
-  "Relative momentum earns the same covariance, less all covariances between and within markets divided by the square of their number, plus twelve times the variance of expected returns across markets.",
-  "If no market earns anything on average, trend following earns something on average exactly when markets continue their own past year.",
+  "If the average return of each market stays the same, relative momentum earns the average covariance of each market with its own past year, less the sum of all covariances, between and within markets, divided by the square of the number of markets, plus twelve times the variance of expected returns across markets.",
+  "If no market earns anything on average, trend following earns something on average exactly when markets, on average over all of them, continue their own past year: the average covariance of a market with its own past is above zero.",
 ]
 
 [proof.outcome]
