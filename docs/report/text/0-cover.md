@@ -13,6 +13,6 @@
 </div>
 <p class="small" style="margin-top:9mm">{{n:made}} · github.com/SamoraDC/AlphaOnTrial<br>
 Studies, reviews, proofs and this report were made by AI agents under the direction of the owner of the repository. This is research, not investment advice.<br>
-© 2026 Davi Samora. Text and charts may be used under CC BY 4.0. What is made from data of others keeps the terms of the provider; what comes from Binance Vision is under CC BY-NC-SA 4.0.</p>
+© 2026 Davi Samora. The text may be used under CC BY 4.0. Numbers, tables and charts made from data of others keep the terms of the provider; those from Binance Vision are under CC BY-NC-SA 4.0.</p>
 </div>
 </section>
