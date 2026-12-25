@@ -84,3 +84,25 @@ says = [
   "If no return says anything about a later one and every contract keeps its own average, betting against the past still loses that spread, and following it earns as much.",
   "Of a rule and its opposite at most one earns after costs, and both lose exactly when the gain or loss before costs is smaller than the cost.",
 ]
+
+[proof.outcome]
+module = "TradingStrategiesOutcome"
+theorems = [
+  "TradingStrategiesOutcome.luck_of_the_best",
+  "TradingStrategiesOutcome.no_winner_but_two_losers",
+  "TradingStrategiesOutcome.pays_iff",
+  "TradingStrategiesOutcome.same_cost_two_sides",
+]
+says = [
+  "If n rules are worth nothing, the chance that at least one of them shows a p-value of a or less is at most n times a, however they move together.",
+  "The best of the 32 rules after costs misses the bar for 32 tries, 0.05 / 32; the two worst pass the same kind of bar as losers.",
+  "A rule pays exactly when it earns more per dollar traded than a dollar traded costs.",
+  "Reversal and momentum paid the same for a traded dollar, 0.07 to 0.08 cents; reversal earned less than 0.01 cents with it and momentum more than one cent.",
+]
+
+[summary]
+note = "On futures of Binance the average rule earned a little before costs from 2021 to 2026 and nothing after them; only the momentum rules together stand out, and not once all tries are counted."
+who_pays = "Probably those who sell short what has just risen, which is not proved; whoever trades his whole capital every day pays the costs himself."
+kind = "many rules"
+horizon = "a day to 12 weeks"
+why = "What the average rule earned was no more than its trades cost; momentum trades little and kept its gain, but most of that came in 2026."
