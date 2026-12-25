@@ -116,8 +116,9 @@ noncomputable def takerFee : ℝ := 5.5
 /-- The quoted spread in percent of the line, average of eight contracts and 86 days. -/
 noncomputable def level : ℝ := 26.397
 
-/-- **What a spread at 26% of its line means.** In the paper's market with such a spread, the fast market maker does not earn, neither with a
-fee nor without one. But at the fees of a regular client whoever must trade goes on waiting as long as the line is not above 14.8 basis points. -/
+/-- **What a spread at 26% of its line means.** In the paper's market with such a spread, the fast market maker does not earn, neither with a fee nor
+without one. But at the fees of a regular client whoever must trade without a view of the next move goes on waiting as long as the line is not above
+14.8 basis points. -/
 theorem at_a_quarter_of_the_line [IsProbabilityMeasure Q] {s : ℝ} (tape : Tape P price side mid value spread) (constant : ∀ i ω, spread i ω = s)
     (i : ℕ) (open_side : sameSide P side value i 1 < 1) (stands : s = level / 100 * line P side mid value i)
     {filled : Set Ω} {move : Ω → ℝ} (filled_set : MeasurableSet filled) (move_int : Integrable move Q) (some_fills : 0 < Q.real filled)
