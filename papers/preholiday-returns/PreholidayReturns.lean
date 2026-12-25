@@ -27,8 +27,8 @@ namespace PreholidayReturns
 
 variable {Ω Day : Type*} [MeasurableSpace Ω] [Fintype Day] [DecidableEq Day]
 
-/-- Gains of the market above bills on every trading day. Each day may have its own distribution; `unrelated` is the one strong
-assumption: a day tells nothing, in a straight line, about another. -/
+/-- Gains of the market above bills on every trading day. Each day may have its own distribution; `unrelated` is the one strong assumption: the gains
+of two different days are not correlated. -/
 structure Year (P : Measure Ω) (Day : Type*) where
   gain : Day → Ω → ℝ
   square : ∀ t, MemLp (gain t) 2 P
@@ -191,9 +191,9 @@ theorem no_calendar_beats_holding_iff (stocks_pay : 0 < ∑ t, Y.mean t) :
     rw [mul_comm, ← Real.sqrt_mul (Finset.sum_nonneg fun t _ => mul_nonneg (sq_nonneg _) (positive t).le)]
     exact Real.le_sqrt_of_sq_le schwarz
 
-/-- **Only holidays count.** Weigh the days of the data in any way that measures the premium right on average, whatever a day before a
-holiday (`h`) and another day (`o`) earn. If no day before a holiday has less risk than `σ ^ 2`, the variance of this estimate is above `σ ^ 2`
-divided by the number of holidays, however many other days there are and however calm they may be. -/
+/-- **Only holidays count.** Weight the days of the data in any way that measures the premium right on average, whatever a day before a holiday (`h`)
+and another day (`o`) earn. If no day before a holiday has less risk than `σ ^ 2`, the variance of this estimate is above `σ ^ 2` divided by the
+number of holidays, however many other days there are and however calm they may be. -/
 theorem only_holidays_count {H : Finset Day} {w : Day → ℝ} {σ : ℝ}
     (least : ∀ t ∈ H, σ ^ 2 ≤ Y.risk t) (right : ∀ h o : ℝ, ∑ t ∈ H, w t * h + ∑ t ∈ Hᶜ, w t * o = h - o) :
     σ ^ 2 / #H < Var[Y.calendar w; P] := by
