@@ -88,9 +88,9 @@ where = "Published abstract: 1.9 bp in 2010 and 1.0 bp in 2017, after 0.1 second
 module = "RealizedSpreadTerm"
 theorems = ["RealizedSpreadTerm.expected_realized_spread", "RealizedSpreadTerm.zero_profit_horizon", "RealizedSpreadTerm.waiting_order_earns_iff"]
 says = [
-  "When some traders know where the price will go and the quotes learn it after a random time (exponential law), the expected realized spread is the half-spread minus an impact, and it falls all the time if the news costs the passive side anything on average.",
-  "If the news takes more in the end than the half-spread, the passive side has a profit on average before one moment and a loss after it, and quotes that learn twice as fast halve that time.",
-  "After costs a waiting order earns on average exactly when the half-spread exceeds all costs and either the news takes no more than the difference or the order is closed in time; if the costs reach the half-spread, no speed helps.",
+  "Suppose that some traders know where the price will go, that the quotes learn it after a random time (exponential law), large news as fast as small news, and that nothing else moves the price for or against the trade on average. Then the expected realized spread is the half-spread minus an impact, and it falls all the time if the news costs the passive side anything on average.",
+  "In this model, if the news takes more in the end than the half-spread, the passive side has a profit on average before one moment and a loss after it, and quotes that learn twice as fast halve that time.",
+  "In the same model, if the news does not help the passive side on average, a waiting order earns after costs exactly when the half-spread exceeds all costs and either the news takes no more than the difference or the order is closed in time; if the costs reach the half-spread, no speed helps.",
 ]
 
 [proof.outcome]
