@@ -5,11 +5,11 @@ public import Common
 /-!
 # Cartea, Donnelly and Jaimungal (2018) on real queues: how early in the queue must an order be?
 
-The imbalance tells a maker where the price will go. Whether that is worth money depends on his place in the queue. The orders before
-his must be gone before he is filled, so whoever stands further back is filled only when more of the queue goes, and that is when the
-price moves most against him. The first theorem derives this from one assumption. The second says that there is one last place that pays, and
-that a wider spread, a lower fee or a rebate moves it back. The third puts the measured averages on the two sides of it.
-All amounts are in basis points of the price.
+The imbalance tells a maker where the price will go. Whether that is worth money depends on the place in the queue. The orders in front must be gone
+before the maker's order is filled, so whoever stands further back is filled only when more of the queue goes, and that is when the price moves most
+against the order. The first theorem derives this from one assumption. The second says that there is one last place that pays, and that a wider
+spread, a lower fee or a rebate moves it back. The third puts the measured averages on the two sides of it. All amounts are in basis points of the
+price.
 -/
 
 @[expose] public section
@@ -20,13 +20,13 @@ namespace ImbalanceMarketMakingOutcome
 
 variable {μ : Measure ℝ} {move : ℝ → ℝ}
 
-/-- Average move of the price against an order that has the size `x` before it in the queue. `μ` is the distribution of the size that goes from the
-queue while the order waits, and `move v` the average move against the order after the size `v` has gone. The order is filled when more
-than `x` goes, so the average is over these cases alone. The first in the queue has `x = 0`. -/
+/-- Average move of the price against an order that has the size `x` in front of it in the queue. `μ` is the distribution of the size that goes from
+the queue while the order waits, and `move v` the average move against the order after the size `v` has gone. The order is filled when more than `x`
+goes, so the average is over these cases alone. The first in the queue has `x = 0`. -/
 noncomputable def against (μ : Measure ℝ) (move : ℝ → ℝ) (x : ℝ) : ℝ := (∫ v in Ioi x, move v ∂μ) / μ.real (Ioi x)
 
-/-- **Whoever stands further back meets larger moves.** The only assumption about the market is that the price moves further against the order, or at
-least not less, when more of the queue goes. -/
+/-- **Whoever stands further back meets larger moves.** The only assumption about the market is that the price moves at least as far against the order
+when more of the queue goes. -/
 theorem further_back_meets_larger_moves [IsProbabilityMeasure μ] (more : Monotone move) (average : Integrable move μ) {x y : ℝ}
     (behind : x ≤ y) (filled : 0 < μ.real (Ioi y)) : against μ move x ≤ against μ move y := by
   have cut : Ioi x = Ioc x y ∪ Ioi y := (Ioc_union_Ioi_eq_Ioi behind).symm
@@ -124,8 +124,9 @@ theorem the_queue_decided [IsProbabilityMeasure μ] (more : Monotone move) (aver
     have : half + topRebate < middleMove := by norm_num [half, topRebate, middleMove]
     linarith
 
-/-- The assumptions can hold together. Half of the time only the front of the queue goes (size 1) and the price moves a little in favour of the order, half of
-the time the whole queue goes (size 3) and it moves far against it. Then the first place and one with the size 2 before it have the two measured averages. -/
+/-- The assumptions can hold together. Half of the time only the front of the queue goes (size 1) and the price moves a little in favour of the order,
+half of the time the whole queue goes (size 3) and it moves far against it. Then the first place and one with the size 2 in front of it have the two
+measured averages. -/
 example : ∃ (μ : Measure ℝ) (move : ℝ → ℝ), IsProbabilityMeasure μ ∧ Monotone move ∧ Integrable move μ ∧ 0 < μ.real (Ioi 2)
     ∧ against μ move 0 = firstMove ∧ against μ move 2 = middleMove := by
   let μ : Measure ℝ := (2⁻¹ : ENNReal) • Measure.dirac 1 + (2⁻¹ : ENNReal) • Measure.dirac 3
