@@ -87,16 +87,16 @@ module = "TurnOfTheMonthOutcome"
 theorems = ["TurnOfTheMonthOutcome.rule_wins_iff", "TurnOfTheMonthOutcome.other_days_worth_holding_iff", "TurnOfTheMonthOutcome.rest_gains_what_the_window_loses", "TurnOfTheMonthOutcome.what_moved", "TurnOfTheMonthOutcome.excess_is_pressure", "TurnOfTheMonthOutcome.the_other_days_pay_again"]
 says = [
   "For any returns and any choice of days, a rule that holds the market only on some days has a higher Sharpe ratio after costs than holding always exactly when it keeps a larger share of the premium than of the swings.",
-  "Some money in the market on the other days raises the Sharpe ratio of such a rule exactly when these days earn more than their covariance with the chosen days is worth; if the two are unrelated, as soon as they earn anything.",
+  "Some money in the market on the other days raises the Sharpe ratio of such a rule exactly when these days earn more than a hurdle set by their covariance with the chosen days, that is, by how closely the two move together. If the two are unrelated, it is enough that the other days earn anything.",
   "If trades for payment dates move to other days of the month, the other days gain exactly what the chosen days lose; whatever they gain beyond that is matched by a higher rise of the market's value over the month.",
-  "The other days get back in full the pressure that leaves the chosen days, whether it moved or only became smaller; it is what the chosen days lost plus what value rose more on them, so in a market that rises faster the loss alone shows too little of the move.",
-  "If value rises by the same amount on every day of the month, the gain of the chosen days minus that of as many average days is exactly the pressure of the payment trades on them.",
+  "The other days get back in full the pressure that leaves the chosen days, whether it moved or only became smaller. This pressure is what the chosen days lost plus the extra rise of the market's value on them, so in a market that rises faster than before the loss alone shows too little of the move.",
+  "If value rises by the same amount on every day of the month, the gain of the chosen days minus that of the same number of average days is exactly the pressure of the payment trades on them.",
   "With the measured averages and volatilities taken as true, the rule kept more of the premium than of the swings in the sample and, after costs, no longer does; the other days were not worth holding then and are now; what the four days lost is a little more than a third of what the others gained, and the pressure that left them, if value rises evenly over the month, a little less than half.",
 ]
 
 [summary]
 note = "The last trading day of a month and the first three of the next beat four average days of the Dow by 0.41% a month until 1986 and by 0.19% since; the rest of the month, which brought almost nothing before, now brings more than half of the gain."
-who_pays = "Probably funds that must sell before the month ends to have cash for pensions and dividends, and so their clients; this is evidence from another study, and disputed."
+who_pays = "Probably funds that must sell before the month ends to have cash for pensions and dividends, and through them their clients. This is evidence from another study, and disputed."
 kind = "market timing"
 horizon = "4 days a month"
 why = "The four days are now less far ahead of the others, because they earn less and the rest of the month earns more, above all the three days just before them; so a rule that leaves the market for the other days gives up half of the premium to avoid half of the swings."
