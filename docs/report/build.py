@@ -184,7 +184,7 @@ def study(slug: str) -> Study:
 
 
 def figure(name: str, title: str, caption: str) -> str:
-    return f'<figure><h4>{html.escape(title)}</h4><img src="{name}.svg" alt="{html.escape(title)}"><figcaption>{render(caption, HERE)}</figcaption></figure>'
+    return f'<figure><h4>{html.escape(title)}</h4><img src="{name}.svg" alt="{html.escape(title)}"><figcaption>{render(caption, HERE / "text")}</figcaption></figure>'
 
 
 # ------------------------------------------------------------------- numbers
@@ -348,7 +348,7 @@ def part(file: Path) -> str:
     tools = {"chart": lambda a: figure(*a.split("|")), "lean": lean, "proof": lambda a: lean(a, whole=True), "lesson": lesson, "inshort": lambda _: in_short(),
              "scoreboard": lambda _: scoreboard(), "answers": lambda _: answers(), "groups": lambda _: groups(), "datasets": lambda _: datasets()}
     text = re.sub(r"\{\{(chart|lean|proof|lesson|inshort|scoreboard|answers|groups|datasets)(?::(.*?))?\}\}", lambda m: hold(tools[m[1]](m[2])), text, flags=re.S)
-    out = render(text, HERE)
+    out = render(text, HERE / "text")  # links in the texts also work where they stand
     out = re.sub(r"<p[^>]*>KEPT(\d+)KEPT</p>", lambda m: kept[int(m[1])], out)
     return f'<section class="part" id="{file.stem}">{out}</section>'
 
@@ -428,7 +428,7 @@ def smaller(file: Path) -> None:
         return
     with pikepdf.open(file, allow_overwriting_input=True) as pdf:
         pdf.docinfo["/Subject"] = f"What is left of {len(STUDIES)} published results of quantitative finance"
-        pdf.docinfo["/Author"] = "github.com/SamoraDC/AlphaOnTrial"
+        pdf.docinfo["/Author"] = "Davi Samora"
         pdf.save(file, object_stream_mode=pikepdf.ObjectStreamMode.generate, recompress_flate=True)
 
 
