@@ -1,7 +1,7 @@
 [project]
 name = "paperlab"
 version = "0.1.0"
-description = "Published quantitative-finance results, reproduced and tested on later data"
+description = "AlphaOnTrial: published quantitative-finance results, reproduced, tested once on later data, and proved in Lean 4"
 requires-python = ">=3.12"
 license = { file = "LICENSE" }
 dependencies = [
