@@ -1,0 +1,99 @@
+# The rule of the main effect, its data, its published number and its cost come from the old project
+# (legacy/config/research/protocol.toml), which opened the later data for it, and for the version weighted by size,
+# on 2026-12-23. The article, read after that, confirms both published numbers. The other effects were chosen after that opening.
+
+[paper]
+title = "Does the Stock Market Overreact?"
+short = "Long-term reversal"
+authors = ["Werner F. M. De Bondt", "Richard Thaler"]
+year = 1985
+journal = "The Journal of Finance"
+journal_short = "JF"
+reference = "40(3), 793-805"
+doi = "10.1111/j.1540-6261.1985.tb05004.x"
+published = "1985-07"
+topic = "Stock selection"
+
+# The 16 test periods of the main result. The sorts on one, two and five years (Table I, Figures 2 and 3) use returns up to December 1982.
+[windows]
+in_sample = ["1933-01", "1980-12"]
+
+[data]
+sources = [
+  "Kenneth French data library: 10 portfolios formed on returns of months t-60 to t-13, also crossed with five sizes",
+  "Open Source Asset Pricing, October 2026 release (Chen and Zimmermann), CC BY 4.0: fifths formed on returns of months t-36 to t-13, for all stocks, NYSE stocks only and stocks above five dollars",
+  "For two tables: the market, size and value factors of Kenneth French; trading costs from the July 2020 release of Open Source Asset Pricing",
+]
+fidelity = "similar"
+note = "48 months of past returns, the last 12 left out, sorted anew each month, all exchanges; the paper ranks 36 months, leaves none out, holds 35 NYSE stocks per side for three years"
+
+# No published cost was found for this sort. Average cost of a momentum strategy weighted by size, 1963-2013: 0.65
+# (Novy-Marx and Velikov, 2016, Table 3), whose sort uses 11 months. The turnover of a sort on J months falls with the
+# square root of J, so 0.65 x sqrt(11 / 48) = 0.31. An assumption, set in the old project before its opening; the table
+# `costs` compares it with a cost measured for a similar sort. No fee for borrowing shares is included.
+[costs]
+pct_month = 0.31
+
+# Other numbers of Table I, 16 three-year periods, for the tables: the difference between losers and winners after so
+# many months, in percent. January is month 1, 13 and 25.
+[published]
+difference = { 1 = 10.5, 12 = 5.4, 13 = 10.3, 24 = 18.1, 25 = 23.4, 36 = 24.6 }
+losers = 19.6
+winners = -5.0
+
+[[effect]]
+id = "losers_minus_winners"
+label = "Long-term losers minus winners"
+unit = "% per month"
+published = 0.68             # 24.6 / 36
+published_t = 2.20
+where = "Table I, 16 three-year periods, 36 months after the sort: 24.6% (also p. 799), divided by 36"
+main = true
+
+[[effect]]
+id = "january_losers"
+label = "Losers against the average stock in January"
+unit = "% per January"
+published = 5.6
+published_t = 3.07
+where = "p. 799, month t = 13, the January that follows twelve months after the sort"
+
+[[effect]]
+id = "outside_january"
+label = "Losers minus winners, February to December"
+unit = "% per month"
+published = 0.12             # (24.6 - 10.5 - (10.3 - 5.4) - (23.4 - 18.1)) / 33
+where = "Table I, 16 three-year periods: what the three Januaries leave of the 24.6%, divided by 33"
+
+[[effect]]
+id = "losers_side"
+label = "Losers against the average stock"
+unit = "% per month"
+published = 0.54             # 19.6 / 36
+where = "p. 799: 19.6% after 36 months, divided by 36"
+
+[[effect]]
+id = "winners_side"
+label = "Average stock against the winners"
+unit = "% per month"
+published = 0.14             # 5.0 / 36
+where = "p. 799: about 5.0% after 36 months, divided by 36"
+
+[[effect]]
+id = "weighted_by_size"
+label = "Losers minus winners, stocks weighted by size"
+unit = "% per month"
+tradable = true
+
+[proof]
+module = "LongTermReversal"
+theorems = [
+  "LongTermReversal.contrarian_profit",
+  "LongTermReversal.profit_needs_overreaction",
+  "LongTermReversal.more_extreme_more_reversal",
+]
+says = [
+  "Whatever the rule of choice, a bet on past losers earns the risk premium of the stocks it holds plus a fixed share of the past gap between winners and losers, and that share comes from overreaction alone.",
+  "If losers carry no higher risk premium than winners, a profit from buying losers means that prices had overreacted.",
+  "If people overreact, the rule whose losers and winners lie further apart earns more, as long as both carry the same risk premium.",
+]
