@@ -116,4 +116,4 @@ who_pays = "The owner of a resting order that the forecast points against: at th
 kind = "price forecast"
 horizon = "10 seconds"
 why = "The book does help to forecast the next seconds, but the strongest forecasts bring about 1 basis point and a round trip costs more than 20; even in Bitcoin, the cheapest contract, two fees are more than ten times the move."
-fades = "the next second: not shown (-4.2% a year, t = -0.7); ten seconds: from above 6.3% in 2023 to 3.4% or less since (a description, not tested)"
+fades = "the next second: not shown (−4.2% a year, t = −0.7); ten seconds: from above 6.3% in 2023 to 3.4% or less since (a description, not tested)"
