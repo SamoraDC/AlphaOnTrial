@@ -31,7 +31,7 @@ note = "the market data of the paper's week are free, its 232,897 own orders are
 [method]
 threshold = 0.5              # of the absolute imbalance, for takers and makers (section 6)
 delays = [0.0, 0.1, 0.5, 1.0] # seconds
-looks = [2.0, 10.0]          # seconds between two looks of the taker, for a table: at 2 s he trades about as often as the paper's
+looks = [2.0, 10.0]          # seconds between two looks of the taker, for a table: at 2 s they trade about as often as the paper's
 block_hours = 8              # one observation of the paper's week; later a day is one observation
 window_hours = 79            # the paper's run of three days and seven hours, whose dates it does not give
 fill = "middle"              # paperlab.arena.rest: the only rule that is an estimate and not a bound; the others are in the tables
@@ -107,7 +107,7 @@ theorems = ["ImbalanceMakerTaker.Order.who_gets_the_moves", "ImbalanceMakerTaker
 says = [
   "A waiting order collects every price move against it and none in its favour, so a signal that finds good moves is worth nothing to the maker; the taker gets them and pays the fee.",
   "If the price can move against an order at all, the average move after a fill is a loss, while the average move after an order that was not filled is none.",
-  "Maker and taker of a trade together lose what the exchange keeps, and both lose exactly when the average move after the trade lies between the half-spread plus rebate and the half-spread plus fee.",
+  "Maker and taker of a trade together lose what the exchange keeps, and both lose exactly when the average move after the trade lies between the half-spread plus the maker's rebate and the half-spread plus the taker's fee.",
 ]
 
 [proof.outcome]
@@ -116,13 +116,13 @@ theorems = ["ImbalanceMakerTakerOutcome.fills_decide", "ImbalanceMakerTakerOutco
 says = [
   "Whatever decides who is filled, a maker earns exactly when the rebate is larger than the average loss after a fill, and what the missed orders were worth never reaches the maker.",
   "If a price that has moved against two orders has filled both, the place further in front is worth exactly the fills that only it gets, and in none of them has the price moved against the order.",
-  "With the measured averages all orders together are worth about nothing, so a test that fills by a coin shows a gain, while the orders that the market fills lose; only a rebate above 0.87 would have helped.",
+  "With the measured averages all orders together are worth about nothing, so a test in which a coin decides about the fills shows a gain, while the orders that the market fills lose; only a rebate above 0.87 would have helped.",
   "At the measured move after a fill maker and taker both lose with the paper's fees, with those of regular clients and with the best public ones; the first in the queue gains with the paper's rebate and loses without it.",
 ]
 
 [summary]
-note = "The imbalance of the two best queues foretells about 1 basis point a round trip in Bitcoin, in the paper's week and in 69 later days on another exchange; the paper's fees of 3 turn it into a loss of 1.9, and makers behind the first place in the queue lose too."
+note = "The imbalance of the two best queues predicts about 1 basis point per round trip in Bitcoin, in the paper's week and on 69 later days on another exchange; the paper's fees of 3 turn it into a loss of 1.9, and makers behind the first place in the queue lose too."
 who_pays = "By our estimate of the queues, owners of resting orders behind the first place: after a fill the price is 0.87 basis points against them; the taker who gains it pays more than that to the exchange."
 kind = "market making"
 horizon = "seconds"
-why = "The market fills a waiting order mostly when the price turns against it, which costs more than the rebate, and what the taker gains by the signal is less than half of the lowest public fees."
+why = "The market fills a waiting order mostly when the price turns against it, which costs more than the rebate, and what the taker gains from the signal is less than half of the lowest public fees."
