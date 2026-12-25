@@ -38,7 +38,7 @@ The program code in its appendix is for one intraday strategy on stocks, not for
 
 ![Average Sharpe ratio of the rules over time](results/effect.svg)
 
-Data: 46575 public files, addresses and hashes in `results/results.json`. The design was public in commit `6f71ab7` before the later data were opened on 2026-12-24.
+Data: 46,575 public files, addresses and hashes in `results/results.json`. The design was public in commit `6f71ab7` before the later data were opened on 2026-12-24.
 <!-- /results -->
 
 ## The claim
@@ -131,8 +131,8 @@ losing position by force.
 
 **In the authors' view.** For most rules they do not say. Reversal is expected to work because stocks of one industry move together (3.21), and market
 makers lose to those who know more (3.19). They write that nothing explains at first sight why the crossing of two averages should forecast anything
-(p. 64), but they do not advise against it. Signals found by searching through data are "débiles, efímeros y no se pueden operar por sí solos" (p.
-63): weak, short-lived and not to be traded alone.
+(p. 64), but they do not advise against it. Signals found by searching through data are weak, short-lived and
+cannot be traded alone (p. 63 of the Spanish edition, our translation).
 
 **In the data.** The gain of *momentum* had two sources: the contracts bought rose (32.5% a year for the average rule, partly with the whole market),
 and the rules received funding (15.7%). The past losers, which the rules sold short, did not bring a gain: −7.7%. So the payer is on the other side of
@@ -165,10 +165,10 @@ last return was above the average, and buy it in proportion to how far it was be
 parts, as [Lo and MacKinlay (1990)](https://doi.org/10.1093/rfs/3.2.175) did. The first is what the average return of all contracts carries over to
 the next period. From this we subtract what each contract carries over by itself, and also how far contracts with a high average return before still
 have one after. Momentum earns the opposite. A profit of momentum does not show that anything can be forecast: if no return says anything about a
-later one and each contract keeps its own average, momentum still earns the spread of these averages, and reversal loses it. A coin that rises 340% in
-a week, as SIREN did in 2026, does not keep its average. Of a rule and its opposite at most one earns after costs, and both lose if the gain before
-costs is smaller than the cost. The theorem does not say which of the three parts is at work, and it is about weights in proportion to the return, not
-about buying the best tenth and selling the worst.
+later one and each contract keeps its own average, momentum still earns the variance of these averages across contracts, and reversal loses it. A coin
+that rises 340% in a week, as SIREN did in 2026, does not keep its average. Of a rule and its opposite at most one earns after costs, and both lose if
+the gain before costs is smaller than the cost. The theorem does not say which of the three parts is at work, and it is about weights in proportion to
+the return, not about buying the best tenth and selling the worst.
 
 **What went wrong.** [`TradingStrategiesOutcome.lean`](TradingStrategiesOutcome.lean) proves two conditions. *For the reader of a catalogue:* suppose
 that each of *n* worthless rules has a chance of at most *a* to look as good as some given level. Then the chance that at least one of them does is at
