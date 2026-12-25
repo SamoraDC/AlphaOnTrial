@@ -5,7 +5,7 @@ Wyart, Bouchaud, Kockelkoren, Potters and Vettorazzo (2008),
 Finance* 8(1), 41–57. We read the open copy on [arXiv](https://arxiv.org/abs/physics/0603084) (version 3, March 2007), not the journal version.
 No code by the authors was found in the article, on arXiv or on GitHub.
 
-> **Resumo.** TODO after opening
+> **Summary.** TODO after opening
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
