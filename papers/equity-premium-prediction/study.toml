@@ -135,8 +135,8 @@ says = [
 module = "EquityPremiumOutcome"
 theorems = ["EquityPremiumOutcome.timing_pays_iff", "EquityPremiumOutcome.lower_risk_did_not_make_it_good"]
 says = [
-  "A timer earns more than an investor who always holds the same share of stocks exactly when his skill, the covariance of his share with the return that follows, exceeds the reward for the stocks that he did not hold.",
-  "Since 2006 the timer of the dividend-price ratio fell short by half a percent a month, and his lower risk made good little more than half of that.",
+  "A timer earns more than an investor who always holds the same share of stocks exactly when the timer's skill, the covariance of the share held with the return that follows, exceeds the reward for the stocks that were not held.",
+  "Since 2006 the timer of the dividend-price ratio fell short by half a percent a month, and the lower risk made good little more than half of that.",
 ]
 
 [summary]
