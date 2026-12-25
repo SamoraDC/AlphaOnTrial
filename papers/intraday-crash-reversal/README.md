@@ -42,7 +42,7 @@ Data: 45576 public files, addresses and hashes in `results/results.json`. The de
 
 The authors collect crashes of liquid US stocks from 2000 to 2002: falls of more than 4% within an hour that are also more than eight times the usual move at that time of the day. In
 the next hour the price came back by 1.0% on the NYSE and by 1.9% on Nasdaq (Tables 1 and 2), and after that nothing clear happened. Rises were followed by a smaller fall, 0.56% and
-1.49%. The rebound grows with the crash. Whoever bought at the asking price and sold at the bid an hour later kept 1.6% on Nasdaq (Table 8), and still 1.3% if he came two minutes late.
+1.49%. The rebound grows with the crash. Whoever bought at the asking price and sold at the bid an hour later kept 1.6% on Nasdaq (Table 8), and still 1.3% when two minutes late.
 On the NYSE the spread, the difference between the two prices, widened to six times its usual size and took most of the gain.
 
 ## Reproduction
@@ -114,7 +114,7 @@ looked at three groups to find it.
 **In the authors' view.** They only guess, and offer two readings (p. 12). Either traders who follow the chart "simply overreact", and lose when the error is corrected; or nobody can
 tell whether the sellers knew something, and a part of the fall is taken back once it is clear that some did not.
 
-**In the data** the buyer who comes at once pays, and what he surely pays are the costs, to the exchange and to those who quote the prices. That he also lost to the sellers is not
+**In the data** the buyer who comes at once pays, and what is surely paid are the costs, to the exchange and to those who quote the prices. That this buyer also lost to the sellers is not
 shown: the 0.070% may be chance. In the hour that ended with the crash, buyers in a hurry made 46.6% of the traded value instead of the usual 49.7%, so sellers in a hurry weighed more.
 In the hour after it the share was back at 49.8% ([`takers.csv`](results/takers.csv)), but the price was not. So sellers did not, on average, sell too cheaply, and buyers got no reward
 for their risk within the hour. *Evidence.*
