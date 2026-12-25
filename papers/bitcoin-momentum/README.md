@@ -31,7 +31,7 @@ Liu and Tsyvinski (2021), [Risks and Returns of Cryptocurrency](https://doi.org/
 \* the 95% interval excludes “no effect”.
 
 - Left after the sample: **61%** of the effect in the sample (95% interval 5% to 453%). The drop is 0.076 (t = 0.77, p = 0.22).
-- Half-life, if it decayed exponentially from the end of the sample: 5.40 years (95% interval 0.28 to never).
+- Half-life, if it decayed exponentially from the end of the sample: 5.40 years (95% interval: 0.28 years or longer, or no fall at all).
 - What these data can show: an unchanged effect would come out above zero with probability 93%; the smallest effect that would be found with a probability of 80% is 0.16. If half of the effect were lost, this would show as a drop with probability 25%, and as *decayed* less often, since the effect must then also stay above zero.
 
 ![Slope of next week's return on this week's over time](results/effect.svg)
@@ -127,8 +127,9 @@ goes away.
 
 [`BitcoinMomentum.lean`](BitcoinMomentum.lean) shows that the slope is a profit: whoever adds Bitcoin in proportion to this week's return earns, from
 this timing alone, the slope times the variance of the return. Because every coin has an owner, such timing profits, in shares of all coins, add up to
-zero. The rest assumes that, given all that is known, the expected return is a straight line in this week's return. Then the gap between the weeks
-after two groups is the slope times the gap between the groups; and with a positive slope, whoever tends to hold less after better weeks loses against
+zero. The rest assumes that, given all that is known, the expected return is a straight line in this week's return. Then take two groups of weeks that
+can be recognised when the week ends, such as the best and the worst: the average returns of the weeks that follow them differ by the slope times the
+difference between the average returns of the two groups. And with a positive slope, whoever tends to hold less after better weeks loses against
 always holding the same average share. Lean proves neither the slope nor the straight line, and the best weeks speak against the line.
 
 **What decided.** [`BitcoinMomentumOutcome.lean`](BitcoinMomentumOutcome.lean): if all returns shrink by the same factor, the gain of the rule falls
