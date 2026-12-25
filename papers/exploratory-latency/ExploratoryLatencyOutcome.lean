@@ -6,11 +6,11 @@ public import Mathlib.Algebra.Order.Monovary
 /-!
 # Albers, Cucuringu, Howison and Shestopaloff (2025) after the sample: how many of the lost races must be won
 
-A backtest at the price last seen fills every order. A trader gets only some of them, and with those he loses money. How much faster must he
-be? He keeps the orders that he gets today and wins some of the races that he loses today. The first two theorems hold for any orders, gains and
+A backtest at the price last seen fills every order. A trader gets only some of them, and with those they lose money. How much faster must they be?
+They keep the orders that they get today and win some of the races that they lose today. The first two theorems hold for any orders, gains and
 chances: three averages of a backtest (gain on paper, share filled, gain of the filled orders) and the cost of a trade give the share of the lost
-races that he needs. The last two put our measured averages into them. That a missed order would have kept its whole gain, had it been filled,
-is an assumption; it favours the strategy.
+races that they need. The last two put our measured averages into them. That a missed order would have kept its whole gain, had it been filled, is an
+assumption; it favours the strategy.
 -/
 
 @[expose] public section
@@ -25,7 +25,7 @@ structure Backtest (Order : Type*) [Fintype Order] where
   weight : Order → ℝ
   /-- its gain at the price last seen, before costs, in basis points -/
   gain : Order → ℝ
-  /-- the chance that the trader gets it at his speed of today; 0 or 1 for an order that was sent -/
+  /-- the chance that the trader gets it at their speed of today; 0 or 1 for an order that was sent -/
   fill : Order → ℝ
   weight_nonneg : ∀ i, 0 ≤ weight i
   weight_sum : ∑ i, weight i = 1
@@ -49,12 +49,12 @@ noncomputable def actual : ℝ := (∑ i, B.weight i * B.fill i * B.gain i) / B.
 /-- Share of the orders that are missed today: the lost races. -/
 noncomputable def missed : ℝ := ∑ i, B.weight i * (1 - B.fill i)
 
-/-- Profit per order sent of a faster trader. He keeps what is filled today and also gets a missed order `i` with the chance `caught i`. Every
-filled order pays `cost`: spread and fees. -/
+/-- Profit per order sent of a faster trader. They keep what is filled today and also get a missed order `i` with the chance `caught i`. Every filled
+order pays `cost`: spread and fees. -/
 noncomputable def profit (cost : ℝ) (caught : Order → ℝ) : ℝ :=
   ∑ i, B.weight i * (B.fill i + (1 - B.fill i) * caught i) * (B.gain i - cost)
 
-/-- What the trader of today loses per order sent: he wins none of the races that he loses. -/
+/-- What the trader loses per order sent at their speed of today: they win none of the races that they lose today. -/
 noncomputable def loss (cost : ℝ) : ℝ := -B.profit cost fun _ => 0
 
 /-- Share of the lost races that the faster trader wins. -/
@@ -69,7 +69,8 @@ theorem loss_eq (some_filled : B.filled ≠ 0) (cost : ℝ) : B.loss cost = B.fi
   rw [mul_sub, this, loss, profit, filled, sum_mul, ← sum_sub_distrib, ← sum_neg_distrib]
   exact sum_congr rfl fun i _ => by ring
 
-/-- Whoever wins the share `q` of the lost races, good and bad ones alike, stands at the part `q` of the way from today to the paper. -/
+/-- Whoever wins the share `q` of the lost races, good and bad ones alike, stands at the share `q` of the way from the result of today to the profit
+on paper. -/
 theorem profit_mix (cost q : ℝ) : B.profit cost (fun _ => q) = q * (B.onPaper - cost) - (1 - q) * B.loss cost := by
   have paper : B.onPaper - cost = ∑ i, B.weight i * (B.gain i - cost) := by
     simp only [mul_sub, sum_sub_distrib, ← sum_mul, B.weight_sum, onPaper, one_mul]
@@ -81,9 +82,9 @@ theorem won_const (q : ℝ) : B.won (fun _ => q) = q := by
   rw [won, ← sum_mul]
   exact mul_div_cancel_left₀ q this
 
-/-- **How many of the lost races must be won.** Today the trader loses money. Being faster can make it pay exactly when the naive backtest exceeds
-the cost of a trade: it is the ceiling for the fastest and no forecast for anybody else. Then he earns money exactly when he wins more than the
-share `needed` of the races that he loses today, a share between 0 and 1. Here he wins good and bad races equally often. -/
+/-- **How many of the lost races must be won.** Today the trader loses money. Being faster can make it pay exactly when the naive backtest exceeds the
+cost of a trade: it is the ceiling for the fastest trader and no forecast for anybody else. Then they earn money exactly when they win more than the
+share `needed` of the races that they lose today, a share between 0 and 1. Here they win good and bad races equally often. -/
 theorem pays_iff_enough_races_won {cost : ℝ} (loses : 0 < B.loss cost) :
     ((∃ q, 0 ≤ q ∧ q ≤ 1 ∧ 0 < B.profit cost fun _ => q) ↔ cost < B.onPaper)
       ∧ (cost < B.onPaper → 0 < B.needed cost ∧ B.needed cost < 1 ∧ ∀ q, 0 < B.profit cost (fun _ => q) ↔ B.needed cost < q) := by
@@ -101,9 +102,9 @@ theorem pays_iff_enough_races_won {cost : ℝ} (loses : 0 < B.loss cost) :
   have b := mul_nonneg low (sub_nonneg.2 (not_lt.1 dear))
   linarith
 
-/-- **If the best races are the hardest to win, it takes no less.** Crowding says that a missed order with a larger gain is never easier to get. Then
-a profit still needs a backtest above the cost, and more than the share `needed` of the lost races. Only somebody with a signal of
-his own, who wins the best races more often than the others, could do with less. -/
+/-- **If the best races are the hardest to win, the needed share is no smaller.** Crowding says that a missed order with a larger gain is never easier
+to get. Then a profit still needs a backtest above the cost, and more than the share `needed` of the lost races. Only somebody with a signal of their
+own, who wins the best races more often than the others, could manage with less. -/
 theorem hard_races_need_no_less {cost : ℝ} (loses : 0 < B.loss cost) {caught : Order → ℝ} (low : ∀ i, 0 ≤ caught i) (high : ∀ i, caught i ≤ 1)
     (harder : Antivary caught B.gain) (pays : 0 < B.profit cost caught) :
     cost < B.onPaper ∧ B.needed cost < B.won caught := by
@@ -160,15 +161,15 @@ noncomputable def filledNow : ℝ := 4.21774
 -- measured: years[Half-year = 2026, second half][Filled orders, bp]
 noncomputable def gainNow : ℝ := 0.522507
 
-/-- The backtest more than doubled. What reached a trader per order sent, the filled share times the gain of a filled order, fell to less than a
-tenth. -/
+/-- The backtest more than doubled. What reached a trader per order sent, the filled share times the gain of a filled order, fell to less than a tenth
+of its first value. -/
 theorem the_backtest_grew_and_the_money_did_not :
     2 * paperThen < paperNow ∧ 10 * (filledNow / 100 * gainNow) < filledThen / 100 * gainThen := by
   constructor <;> norm_num [paperThen, paperNow, filledThen, filledNow, gainThen, gainNow]
 
-/-- The lowest public fee for a market order on this contract, 0.018% from August 2024 to at least 17 October 2026, by `catalogue/fees.csv`, not a
-measurement; before, it was 2.5 or more, and a regular client pays 5.5 or more in all these years. The rule buys and sells in turn, so each order
-closes one position and opens the next: like the paper (p. 943) we then count one fee per order. -/
+/-- The lowest public fee for a market order on this contract, 0.018% from August 2024 to at least 17 October 2026, according to `catalogue/fees.csv`;
+this is not a measurement. Before, it was 2.5 basis points or more, and a regular client pays 5.5 or more in all these years. The rule buys and sells
+in turn, so each order closes one position and opens the next. So we count one fee per order, like the paper (p. 943). -/
 noncomputable def lowestFee : ℝ := 1.8
 /-- Whoever does not wait for the next order of the rule and closes after these seconds pays two fees for each order. -/
 noncomputable def twoFees : ℝ := 2 * lowestFee
@@ -176,10 +177,10 @@ noncomputable def twoFees : ℝ := 2 * lowestFee
 noncomputable def twoFeesNow : ℝ := 2 * 1.5
 
 /-- **The fee decides whether speed can help.** The half-year with the largest gain on paper was the last one. Take any orders with its three
-averages. If an order costs twice the lowest fee or more, and so for every regular client, nobody earns money, not even whoever wins every race,
-as long as the best races are not the easier ones. At any cost between the gain of the filled orders and the gain on paper a share of the lost
-races is enough: about 4% at the lowest fee paid once, about 32% at the fee of December paid twice, both before any spread. (Some filled orders
-got a better price than on paper. Our average of the filled ones has it, the backtest has not, so the true share is, if anything, lower.) -/
+averages. If an order costs twice the lowest fee or more, and so for every regular client, nobody earns money, not even whoever wins every race, as
+long as the best races are not the easier ones. At any cost between the gain of the filled orders and the gain on paper a share of the lost races is
+enough: about 4% at the lowest fee paid once, about 32% at the fee of December paid twice, both before any spread. (Some filled orders got a better
+price than on paper. This is included in our average of the filled orders but not in the backtest, so the true share is, if anything, lower.) -/
 theorem races_needed_at_the_public_fee {Order : Type*} [Fintype Order] (B : Backtest Order) (paper : B.onPaper = paperNow)
     (share : B.filled = filledNow / 100) (got : B.actual = gainNow) :
     (∀ cost, twoFees ≤ cost → ∀ caught : Order → ℝ, (∀ i, 0 ≤ caught i) → (∀ i, caught i ≤ 1) → Antivary caught B.gain →
@@ -205,7 +206,7 @@ theorem races_needed_at_the_public_fee {Order : Type*} [Fintype Order] (B : Back
   · rw [Backtest.needed, today, paper]
     constructor <;> norm_num [filledNow, gainNow, twoFeesNow, paperNow]
 
-/-- Such orders exist: a filled sort and a missed one with our three averages. -/
+/-- Such orders exist: one kind that is filled and one kind that is missed, with our three averages. -/
 example : ∃ B : Backtest (Fin 2), B.onPaper = paperNow ∧ B.filled = filledNow / 100 ∧ B.actual = gainNow := by
   refine ⟨{ weight := ![filledNow / 100, 1 - filledNow / 100]
             gain := ![gainNow, (paperNow - filledNow / 100 * gainNow) / (1 - filledNow / 100)]
