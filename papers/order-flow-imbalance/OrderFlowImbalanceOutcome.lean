@@ -6,10 +6,10 @@ public import Mathlib.Probability.Independence.Integration
 /-!
 # Cont, Kukanov and Stoikov (2014) after the sample: a law that holds and pays nobody
 
-The order flow of ten seconds explains the price change of the same ten seconds. To earn money with it, one would have to know the
-flow of the next ten. `forecast_is_law_times_repetition` says how much of the next price change the flow of now can forecast: the fit
-of the law times the repetition of the flow, and how far a real market can be from this product. `an_exact_law_can_forecast_nothing` is
-the extreme case. The last two theorems put our measured averages into the conditions under which a follower and a resting order gain.
+The order flow of ten seconds explains the price change of the same ten seconds. To earn money with it, one would have to know the flow of the next
+ten. `forecast_is_law_times_repetition` says how much of the next price change the present flow can forecast: the fit of the law times the repetition
+of the flow. It also says how far a real market can be from this product. `an_exact_law_can_forecast_nothing` is the extreme case. The last two
+theorems put our measured averages into the conditions under which a follower and a resting order gain.
 -/
 
 @[expose] public section
@@ -45,10 +45,10 @@ theorem covariance_rest [IsProbabilityMeasure P] {x flow price : Ω → ℝ} (hx
   have : rest flow price P = price - fun ω => slope flow price P * flow ω := rfl
   rw [this, covariance_sub_right hx hp (hf.const_mul _), covariance_const_mul_right]
 
-/-- **How much a law of the same ten seconds can forecast.** `now` is the flow that is known, `next` the flow of the following interval and
-`price` the price change of that interval. (1) If the flow of now foresees nothing of what the law leaves unexplained, then its correlation
-with the next price change is the product of two correlations: of the flow with the next flow, and of the law. This holds then and only then.
-(2) In any market with finite variances, whether the rest is foreseen or not, the correlation is off this product by at most what the other two
+/-- **How much a law of the same ten seconds can forecast.** `now` is the flow that is known, `next` the flow of the following interval and `price`
+the price change of that interval. (1) If the present flow predicts nothing of what the law leaves unexplained, then its correlation with the next
+price change is the product of two correlations: of the flow with the next flow, and of the law. This holds then and only then.
+(2) In any market with finite variances, whether the rest is predicted or not, the correlation differs from this product by at most what the other two
 leave open. -/
 theorem forecast_is_law_times_repetition [IsProbabilityMeasure P] {now next price : Ω → ℝ} (hn : MemLp now 2 P) (hx : MemLp next 2 P)
     (hp : MemLp price 2 P) (now_varies : 0 < Var[now; P]) (next_varies : 0 < Var[next; P]) (price_varies : 0 < Var[price; P]) :
@@ -68,7 +68,7 @@ theorem forecast_is_law_times_repetition [IsProbabilityMeasure P] {now next pric
     field_simp
   refine ⟨?_, ?_⟩
   · rw [← sub_eq_zero (a := correlation now price P), gap, div_eq_zero_iff, or_iff_left (Real.sqrt_pos.2 (mul_pos now_varies price_varies)).ne']
-  · -- Cauchy-Schwarz for what the next flow does not explain of the flow of now and of the price
+  · -- Cauchy-Schwarz for what the next flow does not explain of the present flow and of the price
     have now_rest : MemLp (rest next now P) 2 P := hn.sub (hx.const_mul _)
     have price_rest : MemLp (rest next price P) 2 P := hp.sub (hx.const_mul _)
     have orthogonal : ∀ {y : Ω → ℝ}, MemLp y 2 P → cov[next, rest next y P; P] = 0 := fun hy => by
@@ -96,9 +96,9 @@ theorem forecast_is_law_times_repetition [IsProbabilityMeasure P] {now next pric
 /-- Share of the price changes that the order flow of the same ten seconds explained on Binance, in %. -/
 noncomputable def explained : ℝ := 67.7043
 
-/-- A market where the law explains what we measured (there the average of regressions over half-hours). If the flow does not repeat itself,
-the flow of now forecasts at most the third that the law leaves open. If the flow of now foresees nothing of that third, and one flow
-has a correlation of at most 0.1 with the next, it forecasts less than 0.7%. -/
+/-- A market where the law explains what we measured (there the average of regressions over half-hours). If the flow does not repeat itself, the
+present flow forecasts at most the third that the law leaves open. If the present flow predicts nothing of that third, and one flow has a correlation
+of at most 0.1 with the next, it forecasts less than 0.7%. -/
 theorem the_measured_law_forecasts_little [IsProbabilityMeasure P] {now next price : Ω → ℝ} (hn : MemLp now 2 P) (hx : MemLp next 2 P)
     (hp : MemLp price 2 P) (now_varies : 0 < Var[now; P]) (next_varies : 0 < Var[next; P]) (price_varies : 0 < Var[price; P])
     (law : correlation next price P ^ 2 = explained / 100) :
@@ -114,9 +114,9 @@ theorem the_measured_law_forecasts_little [IsProbabilityMeasure P] {now next pri
     norm_num [explained] at this ⊢
     linarith
 
-/-- If the next flow is balanced on average and independent of the flow of now, no rule that trades on the flow of now gains anything,
-even where the law is exact and before any cost. `rule` turns the flow into a position and may have any shape. As
-always, an average that does not exist counts as zero in Lean, so this says something about rules and flows whose averages are finite. -/
+/-- If the next flow is balanced on average and independent of the present flow, no rule that trades on the present flow gains anything, even where
+the law is exact and before any cost. `rule` turns the flow into a position and may have any shape. As always, an average that does not exist counts
+as zero in Lean, so this says something about rules and flows whose averages are finite. -/
 theorem an_exact_law_can_forecast_nothing {now next : Ω → ℝ} (measurable_now : AEMeasurable now P)
     (measurable_next : AEStronglyMeasurable next P) (no_repetition : now ⟂ᵢ[P] next) (balanced : ∫ ω, next ω ∂P = 0)
     {rule : ℝ → ℝ} (measurable_rule : Measurable rule) (β : ℝ) :
@@ -134,10 +134,10 @@ noncomputable def followed : ℝ := 0.407277
 -- measured: sides[Who = Fee of a market order][Result]
 noncomputable def marketFee : ℝ := -5
 
-/-- **When following pays.** `position` is what the follower holds: 1 after strong buying, -1 after strong selling, 0 otherwise; every round
-trip costs `cost`. The price change is the slope `β` times the flow still to come, plus a rest. (1) He gains on average exactly when the slope
-times the flow that he caught, plus what he foresaw of the rest, is more than his costs. Whether he foresees the rest is left open. (2) With
-two market fees he loses even if both sources together gave 24 times what we measured for each round trip, at mid-prices. -/
+/-- **When following pays.** `position` is what the follower holds: 1 after strong buying, -1 after strong selling, 0 otherwise; every round trip
+costs `cost`. The price change is the slope `β` times the flow still to come, plus a rest. (1) Followers gain on average exactly when the slope times
+the flow that they caught, plus what they predicted of the rest, is more than their costs. Whether they predict the rest is left open. (2) With two
+market fees they lose even if both sources together gave 24 times what we measured for each round trip, at mid-prices. -/
 theorem following_does_not_pay {position next rest : Ω → ℝ} {β cost : ℝ} (trades : Integrable position P)
     (caught : Integrable (fun ω => position ω * next ω) P) (other : Integrable (fun ω => position ω * rest ω) P)
     (some_trades : 0 < ∫ ω, |position ω| ∂P) :
@@ -190,8 +190,8 @@ noncomputable def marketShare : ℝ := 55.9865
 noncomputable def topRebate : ℝ := 0.5
 
 /-- **What a resting order would have needed.** A dealer has any mix of the two kinds of fills, and each kind loses what we measured for it.
-(1) Without a rebate above 0.43 basis points he loses, whatever the mix. (2) With the highest rebate he breaks even only if less than a fifth
-of his fills, by value, came with the flow: less than half of the share that we measured for the whole market. -/
+(1) Without a rebate above 0.43 basis points the dealer loses, whatever the mix. (2) With the highest rebate the dealer breaks even only if less than
+a fifth of these fills, by value, came with the flow: less than half of the share that we measured for the whole market. -/
 theorem resting_needs_a_rebate {Fill : Type*} [Fintype Fill] [DecidableEq Fill] (value earned moved : Fill → ℝ) (withFlow : Finset Fill)
     {rebate share : ℝ} (some_value : 0 < ∑ i, value i) (mix : 0 ≤ share) (part : ∑ i ∈ withFlow, value i = share * ∑ i, value i)
     (hit_with : ∑ i ∈ withFlow, value i * (moved i - earned i) = -resultWith * ∑ i ∈ withFlow, value i)
