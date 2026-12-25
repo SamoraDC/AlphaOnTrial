@@ -24,7 +24,7 @@ Lean checks that the statements follow, a reader has to judge whether they say s
   (`fast_enough_iff`). If it is worth no more than the cost, no speed helps (`speed_does_not_help`).
 
 <!-- proofs: written by `python -m paperlab report`, do not edit -->
-**240 theorems** about 37 papers.
+**250 theorems** about 38 papers.
 
 ## Betting against beta
 
@@ -410,7 +410,11 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 - No timetable fixed in advance beats holding always exactly when the market earns no less than bills and every day pays in proportion to the risk that it adds, so a calendar that wins shows a day that pays without its share of risk. (`no_timetable_beats_always_iff`)
 - If a high premium comes only from investors who step aside, the share of the capacity to bear risk that is absent is one minus the ordinary premium per unit of variance divided by that of the day. (`absent_share`)
 
-**What decided the outcome**: the later data are still sealed.
+**What decided the outcome**, [`PreFomcDriftOutcome.lean`](../papers/pre-fomc-drift/PreFomcDriftOutcome.lean), in the words of [the report](../papers/pre-fomc-drift/README.md#what-lean-proves):
+
+- If returns of different days are uncorrelated and the market earns something, holding only chosen days beats holding always after costs exactly when these days earn more than a bar that rises with what all other days pay. (`replacing_pays_iff`)
+- Under the same conditions, holding a little more on the chosen days helps exactly when their share of the premium after costs exceeds their share of the variance, which is a much lower bar than its square root. (`holding_more_pays_iff`)
+- With the measured averages, the bar rose from about 0.10% to 0.35% per meeting while the gain fell from 0.36% to 0.13%; either change alone would have left the calendar just ahead before costs, and holding a little more on these days would have helped before costs and not after them. (`what_went_wrong`)
 
 ## How far the book sees
 
@@ -435,7 +439,12 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 - No calendar fixed in advance has a higher Sharpe ratio than holding always if and only if every day pays the same price for its risk; so one that does shows that days are paid differently for the same risk. (`no_calendar_beats_holding_iff`)
 - However the days are weighted to measure a premium before holidays without bias, a given t-value on average needs a number of holidays that grows with the risk of these days and falls with the square of the premium; more other days do not replace them. (`holidays_needed`)
 
-**What decided the outcome**: the later data are still sealed.
+**What decided the outcome**, [`PreholidayReturnsOutcome.lean`](../papers/preholiday-returns/PreholidayReturnsOutcome.lean), in the words of [the report](../papers/preholiday-returns/README.md#what-lean-proves):
+
+- Holding stocks only on chosen days has a higher Sharpe ratio than holding them always exactly when a chosen day earns more than its trading cost plus the root of the days' share of the risk times the gain of the whole year per chosen day. (`rule_wins_iff`)
+- Somebody who stays in the market all year gains from some extra money on the chosen days exactly when they pass a lower bar, with their share of the risk in place of its root. (`tilt_helps_iff`)
+- If shares close at least as near to the asking price on the second day as on the first, whoever buys at the asking price and sells at the bid earns less than closing prices show by at least the whole spread. (`closing_prices_hide_the_spread`)
+- With the measured averages and swings taken as true, the days before holidays passed the bar for replacing the market until 1982 and miss it since, even with free trades; the smaller gain alone was enough for that. (`after_the_sample`)
 
 ## Decay of published stock signals
 
@@ -480,6 +489,16 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 - In the model, a trader who pays the same part of every spread gains on average exactly when this costs less than the average measured profit without its bounce between bid and ask. (`pays_iff`)
 - In a market of the model with the profit and the cost that we measured, nobody gains on average who pays 74% of the spreads or more in the sample, 44% or more in 1988–2017, or 65% or more in 2001–2017. (`the_spread_decided`)
 - Closed after the 1st, 5th, 10th or last trading day, the bet since 1988 does not earn a round trip even at the lower cost of 2001–2017; on another day it could only at a peak that we did not measure, more than 0.81% above the measured days before and after it. (`closing_early_needs_a_hidden_peak`)
+
+## Spread, impact and volatility
+
+**The argument of the paper**, [`SpreadImpact.lean`](../papers/spread-impact-volatility/SpreadImpact.lean), in the words of [the report](../papers/spread-impact-volatility/README.md#what-lean-proves):
+
+- Among all rules that deal at the prices of trades and know only the past, none earns on average if and only if the price of the next trade cannot be forecast. (`nobody_earns_iff`)
+- In such a market the average spread equals 2 R/(1-C) for the next trade and for every later one, whatever the sizes and also when the spread changes: the impact grows only as fast as the order flow forgets its side. (`spread_on_the_line`)
+- With a constant spread the paper's fast market maker earns exactly when it is wider than two fees plus 2 R/(1-C) of one trade, whatever moves the prices. (`earns_after_fee_iff`)
+
+**What decided the outcome**: the later data are still sealed.
 
 ## Trend following
 
