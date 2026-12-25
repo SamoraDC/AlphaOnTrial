@@ -1,0 +1,84 @@
+# Written before any month after December 2005 was used, except for what README.md lists under "Deviations and limits".
+
+[paper]
+title = "A Quantitative Approach to Tactical Asset Allocation"
+short = "Moving-average timing"
+authors = ["Mebane T. Faber"]
+year = 2007
+journal = "The Journal of Wealth Management"
+journal_short = "JWM"
+reference = "9(4), 69-79"
+doi = "10.3905/jwm.2007.674809"
+published = "2007-01"   # Crossref dates the Spring 2007 issue 2007-01-31
+topic = "Market timing and calendar"
+
+[windows]
+in_sample = ["1900-01", "2005-12"]
+
+[data]
+sources = [
+  "Goyal and Welch: S&P 500 with dividends (monthly averages of prices before 1926), Treasury bill rate",
+  "Federal Reserve: yield of ten-year Treasury bonds, from 1971-08",
+  "Kenneth French data library: stocks of all countries outside the United States that MSCI covered, in dollars, from 1975-01",
+  "AQR: equal-weighted portfolio of commodity futures",
+  "Nareit: all US real estate investment trusts, from 1972-01",
+]
+fidelity = "similar"
+note = "Same index and same rule for US stocks; the other four asset classes come from public series close to the paper's, from 1975 instead of 1972"
+
+[rule]
+months = 10        # the average includes the month that just ended
+cash = "Treasury bills"
+
+# The paper takes off nothing and calls commissions and slippage "near negligible" (p. 9 of the working paper). This is the cost of the
+# test in the old project: 0.05% of the money moved, for an index fund. It is an assumption, on the safe side for the years after the sample
+# and far too low for most of the sample, when nobody could trade the index at all.
+[costs]
+one_way_pct = 0.05
+
+[[effect]]
+id = "sharpe_gain"
+label = "Sharpe ratio of the rule minus buy and hold"
+unit = "per year"
+published = 0.14
+where = "Table 2, 0.43 against 0.29, from calendar years and a constant 4% for cash"
+main = true
+tradable = true
+
+# Our own test of the paper's second claim, less risk. A rule without any skill already saves 3.1% (results/no_skill.csv): made-up markets with
+# the average gain of US stocks, where storms do not follow falls. So 3.1 and not zero is "no effect".
+[[effect]]
+id = "calmer_than_chance"
+label = "Volatility saved by the rule beyond what staying out at random saves"
+unit = "% of the volatility of buy and hold"
+null = 3.1
+
+[[effect]]
+id = "loss_avoided"
+label = "What stocks lost against bills while the rule was out"
+unit = "% per month"
+
+[[effect]]
+id = "five_classes_calmer"
+label = "Volatility saved beyond chance, average of five asset classes"
+unit = "% of the volatility of buy and hold"
+
+[[effect]]
+id = "five_classes_sharpe"
+label = "Sharpe ratio, five asset classes with the rule minus without"
+unit = "per year"
+published = 0.45
+where = "Table 7, 1.20 against 0.75"
+
+[proof]
+module = "MovingAverageTiming"
+theorems = [
+  "MovingAverageTiming.sharpe_of_an_empty_signal",
+  "MovingAverageTiming.empty_signal_loses",
+  "MovingAverageTiming.volatility_signal_wins_iff",
+]
+says = [
+  "If the signal knows nothing about the next return, the Sharpe ratio of the rule is that of the market times the root of the time invested, and slightly less.",
+  "So such a rule always looks calmer and always has the lower Sharpe ratio.",
+  "If the signal forecasts only volatility, the rule has the higher Sharpe ratio exactly when the variance outside exceeds that inside by a factor of one plus one over the time invested, and a little more.",
+]
