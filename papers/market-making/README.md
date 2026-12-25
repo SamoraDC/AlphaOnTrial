@@ -1,4 +1,4 @@
-# Should a market maker lean against his inventory?
+# Should a market maker lean against the inventory?
 
 Avellaneda and Stoikov (2008), [High-frequency trading in a limit order book](https://doi.org/10.1080/14697680701381228), *Quantitative Finance* 8(3), 217–224. The [journal version](https://math.nyu.edu/inmemoriam/avellaneda/HighFrequencyTrading.pdf)
 is open at the university of the first author. No code by the authors was found, on their pages or by a search.
@@ -39,9 +39,9 @@ Data: 44 public files, addresses and hashes in `results/results.json`. The desig
 
 ## The claim
 
-A market maker, or dealer, offers to buy at one price, the bid, and to sell at a higher one, the ask. He earns this spread, but holds shares
-while the price moves. The more he holds, the less one more share is worth to him. The authors put bid and ask around this personal price:
-they *lean* against his inventory. *Symmetric* quotes, equally far apart, sit around the market price. In 1000 simulated sessions leaning
+A market maker, or dealer, offers to buy at one price, the bid, and to sell at a higher one, the ask. The dealer earns this spread, but holds shares
+while the price moves. The more shares, the less one more is worth to their holder. The authors put bid and ask around this personal price:
+they *lean* against the inventory. *Symmetric* quotes, equally far apart, sit around the market price. In 1000 simulated sessions leaning
 earns 65.0 dollars instead of 68.4, with a risk (standard deviation) of 6.6 instead of 12.7 (Table 1, p. 222).
 
 ## Reproduction
@@ -98,18 +98,18 @@ also for the shares left at the end: the loss grows to 11.1 bp per trade. With t
 ## Who pays
 
 **In the authors' view.** They do not say who loses. The other side is a stream of market orders: traders who accept a worse price to trade at
-once. In the model these orders know nothing about the next move, so the dealer keeps the whole distance he quotes. The authors name the other
+once. In the model these orders know nothing about the next move, so the dealer keeps the whole distance of the quote. The authors name the other
 danger, "the asymmetric information risk arising from informed traders", and leave it out (p. 217).
 
-**In the data** the loser is the dealer who follows the rule; whoever hits his quotes gains, before his own fee. Orders that know nothing
-would leave him all of the half-spread. Symmetric quotes keep −354%: when the second of the trade ends, the price is already two half-spreads
-beyond his quote, and it does not come back (`results/after_the_trade.csv`). *Evidence.* That fast traders pick off old quotes is a
+**In the data** the loser is the dealer who follows the rule; whoever hits these quotes gains, before the fee of a market order. Orders that know nothing
+would leave the dealer all of the half-spread. Symmetric quotes keep −354%: when the second of the trade ends, the price is already two half-spreads
+beyond the quote, and it runs on (`results/after_the_trade.csv`). *Evidence.* That fast traders pick off old quotes is a
 *hypothesis*, since our data show no names. Others saw the same pattern with real orders. With 232,897 small live orders on Binance's bitcoin
 perpetual (a future without an end date), Albers and others ([2025](https://arxiv.org/abs/2502.18625)) find that the likelier a fill, the worse the return after it; simple
 two-sided quotes lost almost 60% in about three days. In London stocks, races for old quotes are about 20% of the volume (Aquilina, Budish and
 O'Neill, [2022](https://doi.org/10.1093/qje/qjab032)).
 
-**Why they accept it.** Impatient traders pay for speed, as the model assumes. A slow dealer may be misled by what he sees (*hypothesis*): the
+**Why they accept it.** Impatient traders pay for speed, as the model assumes. A slow dealer may be misled by what is easy to see (*hypothesis*): the
 most common round trip ends in a small gain, and larger losses eat it up (Albers and others, *evidence from another market*). Dealers who last
 probably cancel faster (*hypothesis*).
 
@@ -123,17 +123,18 @@ can be repeated. They cannot separate faster rivals, narrower spreads and the pe
 
 ## What Lean proves
 
-[`MarketMaking.lean`](MarketMaking.lean) is about a dealer who dislikes risk (exponential utility) and keeps his shares to the end. Two prices exist at which
-one share more or less changes nothing for him; their middle falls with his shares (equation 8). There is one best bid and one best ask,
-equations (29) and (30). With them he sells more often than he buys when he holds shares, and the reverse when he owes them. Two more theorems
-say what a trade earns on average: the whole distance if orders are independent of a price without drift; nothing or less if only a falling
-price fills the bid. Not proved: that the risk of the profit falls, or by how much, and that these quotes are best if he goes on trading
-(section 3.2).
+[`MarketMaking.lean`](MarketMaking.lean): a risk-averse dealer (exponential utility) who values the shares held as if they were kept to the end has one best
+bid and ask, equations (29) and (30). With them the average squared holdings are no larger than with symmetric quotes of the same spread at
+every step; nor, without drift in the price, is the variance of what they gain. Fills may foretell the price move of their step,
+but their chances must depend only on the shares held. That may be why the cut in risk survived. The profit hangs on the part
+of an order's way that stays in the price: if orders run as in the paper, 1/k on average, a bid at distance d needs less than
+kd / (1 + kd). Not proved: a cut in the risk of the whole profit, or the best quotes of a dealer who trades on.
 
-**What went wrong.** [`MarketMakingOutcome.lean`](MarketMakingOutcome.lean) assumes only a price without drift and fills that are not more likely before a
-good move than before a bad one. Then a filled quote keeps at most its distance from the market price, less the fee. The widest year had
-5.14 bp and a regular customer pays 10 bp, so no year could pay, however harmless the orders. Before fees, whoever keeps −354% of the
-half-spread needs a rebate of more than 3.5 half-spreads per trade.
+**What went wrong.** [`MarketMakingOutcome.lean`](MarketMakingOutcome.lean) splits any profit when the second of the fill ends. Without drift nothing
+comes later. Here two half-spreads were lost by then and 1.5 later: real prices did drift. With the half-spread of
+2026, average fills of 2019 would have lost six half-spreads each: the narrow spread, not a wilder price, multiplied the loss. If the
+price has no drift overall and fills are not likelier before good moves, a quote keeps at most its distance less the fee: 5.14 bp against 10
+in the widest year.
 
 ## Deviations and limits
 
@@ -144,7 +145,7 @@ half-spread needs a rebate of more than 3.5 half-spreads per trade.
   nothing, so we keep what one share does to the quotes at the start: 0.6 times the average reach of an order. Two new orders a second are
   close to the limit of [200,000 orders](https://data-api.binance.vision/api/v3/exchangeInfo?symbol=BTCUSDT) a day.
 - **Fills are simulated.** Nobody reacts to us. The last trade stands for the mid-price, and an order beyond the market trades at the market
-  price (in the paper at its own, worse one). The dealer of Table 3 often does, so he is only simulated.
+  price (in the paper at its own, worse one). The dealer of Table 3 often does, and so is only simulated.
 - **Days left out:** two months in three, by rule, the first day of a month, and days after one with trades in under half of its seconds.
 - **Known when the design was written:** the abstract of Albers and others, and that the fee is many times the spread, so a loss after fees
   was expected.
