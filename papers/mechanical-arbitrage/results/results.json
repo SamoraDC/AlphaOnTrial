@@ -1,45 +1,193 @@
 {
  "slug": "mechanical-arbitrage",
- "sealed": true,
+ "sealed": false,
  "design_sha256": "bb1c65e20d28aea15f1c5e84577a32e53c19891d0f6c3899128d26a1a7a94a7e",
  "engine_sha256": "0722ffa84e0310b388af31455d9f6c675474aeceee2ab51e6699c8580dccc311",
- "openings": [],
+ "openings": [
+  {
+   "design_commit": "6f71ab7c4a580870b9dffaf888a79493ce460aff",
+   "design_sha256": "bb1c65e20d28aea15f1c5e84577a32e53c19891d0f6c3899128d26a1a7a94a7e",
+   "engine_commit": "72256b73ceb352afbaa4b56537003af9782f452c",
+   "engine_sha256": "0722ffa84e0310b388af31455d9f6c675474aeceee2ab51e6699c8580dccc311",
+   "opened": "2026-12-24",
+   "moved": []
+  }
+ ],
  "verdict": {
-  "reproduction": "not testable"
+  "reproduction": "not testable",
+  "after_sample": "present",
+  "tradable": "no"
  },
  "effects": {
   "gap_profit": {
-   "windows": {},
-   "verdict": {
-    "reproduction": "not testable"
+   "windows": {
+    "after_sample": {
+     "from": "2023-06-18",
+     "to": "2026-12-14",
+     "estimate": 0.725425,
+     "std_error": 0.0329013,
+     "t": 22.0485,
+     "n": 86,
+     "freedom": 7.0,
+     "interval": [
+      0.647625,
+      0.803224
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    }
    },
-   "ours_over_published": null
+   "verdict": {
+    "reproduction": "not testable",
+    "after_sample": "present"
+   },
+   "ours_over_published": null,
+   "over_published": 0.980304,
+   "over_published_interval": [
+    0.87517,
+    1.08544
+   ]
   },
   "follows_volatility": {
-   "windows": {},
-   "verdict": {
-    "reproduction": "not testable"
+   "windows": {
+    "after_sample": {
+     "from": "2023-06-18",
+     "to": "2026-12-14",
+     "estimate": 0.812564,
+     "std_error": 0.177952,
+     "t": 4.5662,
+     "n": 86,
+     "freedom": 7.0,
+     "interval": [
+      0.391774,
+      1.23335
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    }
    },
-   "ours_over_published": null
+   "verdict": {
+    "reproduction": "not testable",
+    "after_sample": "present"
+   },
+   "ours_over_published": null,
+   "over_published": 0.873725,
+   "over_published_interval": [
+    0.421263,
+    1.32619
+   ]
   },
   "breakdown": {
-   "windows": {},
-   "verdict": {
-    "reproduction": "not testable"
+   "windows": {
+    "after_sample": {
+     "from": "2023-06-18",
+     "to": "2026-12-14",
+     "estimate": 0.231322,
+     "std_error": 0.0187437,
+     "t": 12.3413,
+     "n": 86,
+     "freedom": 7.0,
+     "interval": [
+      0.187,
+      0.275644
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    }
    },
-   "ours_over_published": null
+   "verdict": {
+    "reproduction": "not testable",
+    "after_sample": "present"
+   },
+   "ours_over_published": null,
+   "over_published": 0.44485,
+   "over_published_interval": [
+    0.359616,
+    0.530084
+   ]
   },
   "stale_quotes": {
-   "windows": {},
-   "verdict": {}
+   "windows": {
+    "after_sample": {
+     "from": "2023-06-18",
+     "to": "2026-12-14",
+     "estimate": 0.820105,
+     "std_error": 0.207244,
+     "t": 3.95719,
+     "n": 86,
+     "freedom": 7.0,
+     "interval": [
+      0.330049,
+      1.31016
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "after_sample": "present"
+   }
   },
   "taker": {
-   "windows": {},
-   "verdict": {}
+   "windows": {
+    "after_sample": {
+     "from": "2023-06-18",
+     "to": "2026-12-14",
+     "estimate": 0.88243,
+     "std_error": 0.0668643,
+     "t": 13.1973,
+     "n": 86,
+     "freedom": 7.0,
+     "interval": [
+      0.724321,
+      1.04054
+     ],
+     "clear": true,
+     "net": {
+      "estimate": -22.153,
+      "std_error": 0.15122,
+      "t": -146.495,
+      "n": 78,
+      "freedom": 7.0,
+      "interval": [
+       -22.5106,
+       -21.7954
+      ],
+      "clear": true
+     },
+     "details": {}
+    }
+   },
+   "verdict": {
+    "after_sample": "present"
+   }
   },
   "fade": {
-   "windows": {},
-   "verdict": {}
+   "windows": {
+    "after_sample": {
+     "from": "2023-06-18",
+     "to": "2026-12-14",
+     "estimate": -10.3541,
+     "std_error": 2.70005,
+     "t": -3.83477,
+     "n": 86,
+     "freedom": 7.0,
+     "interval": [
+      -16.7387,
+      -3.96947
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "after_sample": "reversed"
+   }
   }
  },
  "sources": [
@@ -65,6 +213,486 @@
    "url": "https://data.binance.vision/data/futures/um/daily/bookTicker/BTCUSDT/BTCUSDT-bookTicker-2023-06-03.zip",
    "sha256": "545fb3f4148083f163662358d2f2ba22a20350458e143169af84d8aee65b07ae",
    "bytes": 79679899,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/BTCUSDT/BTCUSDT_2025-05-08.csv.gz",
+   "sha256": "772bc29268a42fad1087ea3ed4568f0a111b13eb6a0ee61f141e7812eac0ef92",
+   "bytes": 8530795,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/BTCUSDT/BTCUSDT_2025-05-23.csv.gz",
+   "sha256": "dfc1129bcbdabcf7fee72108b5b33c61a0dac20111b11d0e19a5cee90e3fe3ff",
+   "bytes": 6889968,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/BTCUSDT/BTCUSDT_2025-06-07.csv.gz",
+   "sha256": "2f5e5993111969f6d73f228389bbd6e6e78dd5569e2531226688bea7c075bdd9",
+   "bytes": 2463990,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/BTCUSDT/BTCUSDT_2025-06-22.csv.gz",
+   "sha256": "7236e537a8fc3d4e2886c434ff45b3078f0aacf66a20c34a64a90718f5efda26",
+   "bytes": 8425009,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/BTCUSDT/BTCUSDT_2025-07-07.csv.gz",
+   "sha256": "56704a4bff0a43c1a73cb4f0e03c189d5548cf23eab45d1b58850f968a3f99df",
+   "bytes": 3508204,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/BTCUSDT/BTCUSDT_2025-07-22.csv.gz",
+   "sha256": "1be1b58293f7ef5abcf36a5cfb100e77f3ae70e6f3a2e7d6927720ad942b2e5f",
+   "bytes": 6431519,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/BTCUSDT/BTCUSDT_2025-08-06.csv.gz",
+   "sha256": "e4140bd91efb64bc28e9c1bf132ef94d5dd6ccc95bb90d0c712bd44fcb906a2a",
+   "bytes": 3501068,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/BTCUSDT/BTCUSDT_2025-08-21.csv.gz",
+   "sha256": "52e76d0c3b1cf570d7032d300a815d8db008713a750fa39022a5b134f6ea7f31",
+   "bytes": 3051792,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/BTCUSDT/BTCUSDT_2025-09-05.csv.gz",
+   "sha256": "b5a24df4419f803ed17067bad7e48431cbba4531371b24264e84df796075e2df",
+   "bytes": 5073700,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/BTCUSDT/BTCUSDT_2025-09-20.csv.gz",
+   "sha256": "af30e2381fc0e534cde8526569730b58c5efe2106228331c7f493d1ab5f51835",
+   "bytes": 1139070,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/BTCUSDT/BTCUSDT_2025-10-05.csv.gz",
+   "sha256": "1c71c6fc317b189248f6ee13ca34b58ad1d1b70f4c3de9b4d1464afd83c24f09",
+   "bytes": 5212296,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/BTCUSDT/BTCUSDT_2025-10-20.csv.gz",
+   "sha256": "db9a20854b8cf681fa40e00c49c15853d0cb4537272d1760cc49cd65cce4f463",
+   "bytes": 4647036,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/BTCUSDT/BTCUSDT_2025-11-04.csv.gz",
+   "sha256": "780b99cde2017289487e02cee80af8643dc02a017c6406e1fb7d073ea2c17ac6",
+   "bytes": 10371492,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/BTCUSDT/BTCUSDT_2025-11-19.csv.gz",
+   "sha256": "d08cbecf7f2a274ae206a5d3cb87307ef4db6799bce7480d8f892204f9139538",
+   "bytes": 7809820,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/BTCUSDT/BTCUSDT_2025-12-04.csv.gz",
+   "sha256": "da6ab06c6f7dea59f30d835ce608c2386aea33f180f6a838a4f75697329b776f",
+   "bytes": 5575819,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/BTCUSDT/BTCUSDT_2025-12-19.csv.gz",
+   "sha256": "a81225c5720a44ef71494d1085152c5c42b03bc1739382498c544ca1e87f4e30",
+   "bytes": 6463137,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/BTCUSDT/BTCUSDT_2026-01-03.csv.gz",
+   "sha256": "580ba85c6296f663b0e3753049521844fa368f913cc2194b4ac5a65c60fdc9db",
+   "bytes": 2246800,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/BTCUSDT/BTCUSDT_2026-01-18.csv.gz",
+   "sha256": "04e2970d381d9e3b5582f5ea00a5c1c9e3eb5184c4161a8404327fdf87cb76a1",
+   "bytes": 2182659,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/BTCUSDT/BTCUSDT_2026-02-02.csv.gz",
+   "sha256": "725bc642f2976c7c27c7551b0a556ba86a257d721db2808f260d5e66f94e9b1a",
+   "bytes": 11763777,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/BTCUSDT/BTCUSDT_2026-02-17.csv.gz",
+   "sha256": "073708e4451ee0dd05314cec994f408c51e3f5eb33f57334ebc6cb73a59204a8",
+   "bytes": 6494413,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/BTCUSDT/BTCUSDT_2026-03-04.csv.gz",
+   "sha256": "3f2175acdc3977ad1f0e1f665fe23700cbe0f749d369b2f46b58f8db1a4b3255",
+   "bytes": 14602937,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/BTCUSDT/BTCUSDT_2026-03-19.csv.gz",
+   "sha256": "74ad490e567a3d26fa16a76de38c86ea4f5c8adf3d611af87c1b6fe9efc78bc4",
+   "bytes": 10477540,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/BTCUSDT/BTCUSDT_2026-04-03.csv.gz",
+   "sha256": "a578806732a7512f1774af66be8b5f20ee0d548507dd2dc18345be559d382fcd",
+   "bytes": 4364061,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/BTCUSDT/BTCUSDT_2026-04-18.csv.gz",
+   "sha256": "3a3ef9a6b758295c9716655c30dcc6f814c089fbc30b8f17d4f19cbeee083f8a",
+   "bytes": 4471086,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/BTCUSDT/BTCUSDT_2026-05-03.csv.gz",
+   "sha256": "fa4016a28545fcb82942cf8f6687e3ba9fabc43a5f1ea38681e86e2c6e63a39f",
+   "bytes": 2463167,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/BTCUSDT/BTCUSDT_2026-05-18.csv.gz",
+   "sha256": "7d207126d77ee8e6ed1c918bb2b3f3b8854bb8920899b1ce99c9afc084c4df67",
+   "bytes": 5366998,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/BTCUSDT/BTCUSDT_2026-06-02.csv.gz",
+   "sha256": "e830fe15f84c44227a81e95bef25e8f378efd6f815ca26fc943ae1cb96c3031b",
+   "bytes": 7708534,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/BTCUSDT/BTCUSDT_2026-06-17.csv.gz",
+   "sha256": "ba0168b754ff8762dcd022eea9e4f81fc255e9e589c31b201802159c72fb84e7",
+   "bytes": 6186799,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/BTCUSDT/BTCUSDT_2026-07-02.csv.gz",
+   "sha256": "2af6d1905da6dce1c7bb5f99c0bf150ed5307a653f442dbec0e97a00e25fdd33",
+   "bytes": 4834401,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/BTCUSDT/BTCUSDT_2026-07-17.csv.gz",
+   "sha256": "3971481064f1be5b4df1aca8d0b0d49ff788070d32fd1460a251009b48c66596",
+   "bytes": 3819830,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/BTCUSDT/BTCUSDT_2026-08-01.csv.gz",
+   "sha256": "be6bf75c371f8cd1afd302bad339e91a17bc6b189343b6712a587b0fba5f7d94",
+   "bytes": 1416832,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/BTCUSDT/BTCUSDT_2026-08-16.csv.gz",
+   "sha256": "0d93c19431d32fbee26cc2337ea76ad42a3eb270b30b36e1e97075d0d0cb4dd1",
+   "bytes": 869336,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/BTCUSDT/BTCUSDT_2026-08-31.csv.gz",
+   "sha256": "d8d9aa7049f93ca312ee3a9ad04b1dfc66a883513fac9e4107fba5f67dc29eab",
+   "bytes": 3866267,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/BTCUSDT/BTCUSDT_2026-09-15.csv.gz",
+   "sha256": "0c0365b074495d2ad70ed65c85bdf206b9fb036b12334b11ab1fb71ed40c9c05",
+   "bytes": 5565948,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/BTCUSDT/BTCUSDT_2026-09-30.csv.gz",
+   "sha256": "f30ef19f9153aa6bf8838860dfacd55af0b83df0ab79f024908b119ae821d798",
+   "bytes": 6292936,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/BTCUSDT/BTCUSDT_2026-10-15.csv.gz",
+   "sha256": "d6c88f8808ebec9faedd222663144be86a6f87baeb465697afd553797853ff3b",
+   "bytes": 9692881,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/BTCUSDT/BTCUSDT_2026-10-30.csv.gz",
+   "sha256": "fe26038a7f58157fa520f613f7c9abcf495925bc4a7c2d5c8ecd9f7920899882",
+   "bytes": 11978026,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/BTCUSDT/BTCUSDT_2026-11-14.csv.gz",
+   "sha256": "acc72b036cdf8192dd629f8caf7b241d1eb3c7c2dff26bb073f27b973aeb3da5",
+   "bytes": 10418098,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/BTCUSDT/BTCUSDT_2026-11-29.csv.gz",
+   "sha256": "e2eca9e71c719e89102c134a314c384dfab115995c4d26bd088bc42ff8d6067d",
+   "bytes": 5014619,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/BTCUSDT/BTCUSDT_2026-12-14.csv.gz",
+   "sha256": "55e2018a3dae8aff9c09be702b29b8d344a4707c216c754d9649a04a95a550ae",
+   "bytes": 7712954,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/ETHUSDT/ETHUSDT_2025-05-08.csv.gz",
+   "sha256": "2e2f3834523e1640787dc03ef7905cad12ea306bd0100942eaa6a839ed1ea4e6",
+   "bytes": 10683572,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/ETHUSDT/ETHUSDT_2025-05-23.csv.gz",
+   "sha256": "1f76262add63610c9fb32dae82566672310f3207643f9c9c10354cf3d976ae1a",
+   "bytes": 6174149,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/ETHUSDT/ETHUSDT_2025-06-07.csv.gz",
+   "sha256": "5ce8ee738c03b2dbb6acb75a9e36f38415e6c8e1e3e4f6a0972900e982512e86",
+   "bytes": 1384524,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/ETHUSDT/ETHUSDT_2025-06-22.csv.gz",
+   "sha256": "62559a777f20b9e6ff779a2b0eb3491ac2ac932e3b1d0e319c83e065578d33bd",
+   "bytes": 7440061,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/ETHUSDT/ETHUSDT_2025-07-07.csv.gz",
+   "sha256": "9a35fe2799c6022589ae75cd078b3ef84486b17d449904b9fa0c4b87b248dd28",
+   "bytes": 2997831,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/ETHUSDT/ETHUSDT_2025-07-22.csv.gz",
+   "sha256": "c747d0d8b3d8a4121de55a88e570416246a92490d5e05f68838ff236802b4e06",
+   "bytes": 7200037,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/ETHUSDT/ETHUSDT_2025-08-06.csv.gz",
+   "sha256": "c35768b34881f6b7db010694fa5edba8a00646d1cc3bc80571771ccf7fac550f",
+   "bytes": 5418907,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/ETHUSDT/ETHUSDT_2025-08-21.csv.gz",
+   "sha256": "433b3908816bd591ba5e60dbbbc14d23dd06170b41fe46994785e7fbb2679a6b",
+   "bytes": 5479584,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/ETHUSDT/ETHUSDT_2025-09-05.csv.gz",
+   "sha256": "3010b540c8f574e7c494a7a7da8b4357dfe439e2b9e6d421f002569bfc1dc799",
+   "bytes": 7002611,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/ETHUSDT/ETHUSDT_2025-09-20.csv.gz",
+   "sha256": "54e2fe3640cd261958a61b5f992c448734d19d8d5d261fc14306313f8d3dbe18",
+   "bytes": 1908190,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/ETHUSDT/ETHUSDT_2025-10-05.csv.gz",
+   "sha256": "66d74d514e591684cae033700f3c2f153bd31e28ab59b5ad2293934f195a0ff5",
+   "bytes": 4980806,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/ETHUSDT/ETHUSDT_2025-10-20.csv.gz",
+   "sha256": "6400a31b10529074ab5a66fb340e60b7e31f1d1dfb696a9f67c072115004621a",
+   "bytes": 5507618,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/ETHUSDT/ETHUSDT_2025-11-04.csv.gz",
+   "sha256": "21849d8f15a2afc39488effd56e202ce4c3554a6ac76a8b6404b4a69a9b441e6",
+   "bytes": 14819938,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/ETHUSDT/ETHUSDT_2025-11-19.csv.gz",
+   "sha256": "262332610be7fbd93a4936ce813b676700eca460747bf22a76c36d0cd314e037",
+   "bytes": 9503971,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/ETHUSDT/ETHUSDT_2025-12-04.csv.gz",
+   "sha256": "52674ce3222a5c360542ee4f006b2e29fdf23c432be09cb3d447a07b7d9f9e33",
+   "bytes": 7702711,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/ETHUSDT/ETHUSDT_2025-12-19.csv.gz",
+   "sha256": "2d758b110f81ae3a62609939f71833aab49c5c71698d88361bf1d66a3a503685",
+   "bytes": 5609528,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/ETHUSDT/ETHUSDT_2026-01-03.csv.gz",
+   "sha256": "fc779baa49ae2f172564043531751ce33086b816384bcb6c2cbfead6132609ba",
+   "bytes": 2056062,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/ETHUSDT/ETHUSDT_2026-01-18.csv.gz",
+   "sha256": "0b0356631e721c84df4af8fd1e7357f993d40e6943a03339929a158c8d815165",
+   "bytes": 2218972,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/ETHUSDT/ETHUSDT_2026-02-02.csv.gz",
+   "sha256": "483511f9fb48ea0221585fa3fb66e63eccb2f8ef8d16f64b50d855fad911b0d6",
+   "bytes": 9354488,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/ETHUSDT/ETHUSDT_2026-02-17.csv.gz",
+   "sha256": "04c057f8c9286fd269a487ac2a4f1b4dca1292c16d98d0602947adb5c70df26e",
+   "bytes": 4410437,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/ETHUSDT/ETHUSDT_2026-03-04.csv.gz",
+   "sha256": "6a002960f5d8c0f9ddf06a827507feccc8cbe3e83189b79ac880fe0f41845218",
+   "bytes": 9108222,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/ETHUSDT/ETHUSDT_2026-03-19.csv.gz",
+   "sha256": "34e2a664ce334b59b8b55d0e111369210c6d54d953c2c8dc042d4384f1b5dbc6",
+   "bytes": 4858301,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/ETHUSDT/ETHUSDT_2026-04-03.csv.gz",
+   "sha256": "db440c6c39eaebbb90917b731829db6243331bd61bc6b21a79c3eb65b0ae3890",
+   "bytes": 2437988,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/ETHUSDT/ETHUSDT_2026-04-18.csv.gz",
+   "sha256": "fdbbcc72f7baa38b08efb2567b4000376456cc84bba1b2cd5de2092005f38093",
+   "bytes": 3055765,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/ETHUSDT/ETHUSDT_2026-05-03.csv.gz",
+   "sha256": "be6600861e1031bc918f84251f4b497263b2a18f55f0189722f9c3eb5b53fb1b",
+   "bytes": 1816302,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/ETHUSDT/ETHUSDT_2026-05-18.csv.gz",
+   "sha256": "952b2444197ad37aa90dec6ffab9b8f5a9ca2c63f51d9828f3026b1caaebe38c",
+   "bytes": 4342858,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/ETHUSDT/ETHUSDT_2026-06-02.csv.gz",
+   "sha256": "09eaa84161567cf213c5d3c59976aa5d1663b72bc02ddcb5f75518dce789c8a5",
+   "bytes": 6672761,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/ETHUSDT/ETHUSDT_2026-06-17.csv.gz",
+   "sha256": "88452f17c7d87471bd0101f862a6ce608dce21914576342ff6ebca99d12fad1c",
+   "bytes": 4050844,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/ETHUSDT/ETHUSDT_2026-07-02.csv.gz",
+   "sha256": "496f90de410041d1f8d43bdb2510246d864d5fb437dce5902b894e1c4de31910",
+   "bytes": 3139035,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/ETHUSDT/ETHUSDT_2026-07-17.csv.gz",
+   "sha256": "6cc6f43d5bc6c7b912564ff36396474fea3374466fcfd881eb8618304194ed07",
+   "bytes": 2301844,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/ETHUSDT/ETHUSDT_2026-08-01.csv.gz",
+   "sha256": "c70b166659252a288f77ffbf409b90e6896bf6fd2bdc1aba6da14e1f2f7429f5",
+   "bytes": 767275,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/ETHUSDT/ETHUSDT_2026-08-16.csv.gz",
+   "sha256": "264982ee59124f84e6169fe46368095f7411e837070c2e5cc6430410915238c9",
+   "bytes": 465876,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/ETHUSDT/ETHUSDT_2026-08-31.csv.gz",
+   "sha256": "1fc1c283e5a1f787c43c2adc990d83cb067c259dc2d96bca687fff404f57dab4",
+   "bytes": 2116491,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/ETHUSDT/ETHUSDT_2026-09-15.csv.gz",
+   "sha256": "adadade4bd3ac390950e64899457dbe59a25fbf17b75ecda4e5f36159ef2abfb",
+   "bytes": 3077522,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/ETHUSDT/ETHUSDT_2026-09-30.csv.gz",
+   "sha256": "45d32d756c750c306d1dc1db3fba73aa28aafc88ed306fd2b098071d6839b270",
+   "bytes": 2045799,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/ETHUSDT/ETHUSDT_2026-10-15.csv.gz",
+   "sha256": "36ee3810befa23dd32c5fbcd4243f99f48f7f53a26e0dae9914ce6f52fa8ffce",
+   "bytes": 3845958,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/ETHUSDT/ETHUSDT_2026-10-30.csv.gz",
+   "sha256": "73b47330179351370856722300ae92b54c7f0a916c64020e5f67f34e67ec7ea0",
+   "bytes": 4024447,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/ETHUSDT/ETHUSDT_2026-11-14.csv.gz",
+   "sha256": "675723ddae9890624cf6aec3ce99f378413d198ef59e75650d467d87c1749c03",
+   "bytes": 4535510,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/ETHUSDT/ETHUSDT_2026-11-29.csv.gz",
+   "sha256": "8bc22b67bf3301a655fe5b62040bca3f2c4607d9e3719c7be1a55d4b5cb8acc5",
+   "bytes": 2160274,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/spot/ETHUSDT/ETHUSDT_2026-12-14.csv.gz",
+   "sha256": "3510e5f89034c33a20c2893569fcf7416c9e312f67a2df989ae7082fdd2a30d3",
+   "bytes": 2988895,
    "retrieved": "2026-12-24"
   },
   {
@@ -128,6 +756,522 @@
    "retrieved": "2026-12-24"
   },
   {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2023-06-18.csv.gz",
+   "sha256": "78273ac8dc9aa2e6e3a6db8368e71696538f652051d7d612baca7946effca9c0",
+   "bytes": 2954506,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2023-07-03.csv.gz",
+   "sha256": "4606844efc015a882e294396ffbc7d2aaad92d215d7b6e31593656a1212e505f",
+   "bytes": 5729509,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2023-07-18.csv.gz",
+   "sha256": "a6d26bcdb978582cfdfe3e8bf4ba57806894c074aa1afb197fe468b066b68cf4",
+   "bytes": 5388824,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2023-08-02.csv.gz",
+   "sha256": "c5a5b59b833eed8250a0ab94c237a87bf07193298a1c0be5f9de811ea41a7bd0",
+   "bytes": 5829715,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2023-08-17.csv.gz",
+   "sha256": "d0b9ce4eb0bc769b71b57ab01334de7540bb2a59ba8db54b00c03c120fc0c3f7",
+   "bytes": 13692025,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2023-09-01.csv.gz",
+   "sha256": "d75e71f1727f7be7c04dab0473af8bec4252388fba549fbc1f77b2ce305fae34",
+   "bytes": 6140402,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2023-09-16.csv.gz",
+   "sha256": "501906e6d35fae85c42439510fafa8845f73b373502bf92241dbb44e6966a819",
+   "bytes": 2515687,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2023-10-01.csv.gz",
+   "sha256": "c018e21928e48698d4e137b5122c592ffd923fc4f89363ec10d79370a4eeebbd",
+   "bytes": 4673708,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2023-10-16.csv.gz",
+   "sha256": "5876ef73708fed7f0d5dc882e8d4dd49e10f4b380f404a2efdc4eb0259b72654",
+   "bytes": 16539407,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2023-10-31.csv.gz",
+   "sha256": "4d6350805e21e1e523bcbae8484438b68d5fbbde927cb40b4f09759656ef32be",
+   "bytes": 5550438,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2023-11-15.csv.gz",
+   "sha256": "63eb001647a9e96d6c4b214368c4a58f187322caa3cdab4fd07648e53c850ea3",
+   "bytes": 9718040,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2023-11-30.csv.gz",
+   "sha256": "d95dad9066dc41899e174da90db5059c7764d8d2fad62fae53113e37b81e65c7",
+   "bytes": 3423490,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2023-12-15.csv.gz",
+   "sha256": "a45f827cd265ce11574f13ee4f2469d0ad5b021997cd67f7e47e25439b629787",
+   "bytes": 4923446,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2023-12-30.csv.gz",
+   "sha256": "8e5a8cd9b2c3a4cce55d342ddc3ce9f527a519dae2df1513dd493ccc39ea8a1f",
+   "bytes": 3343897,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2024-01-14.csv.gz",
+   "sha256": "dbc45171ab97ad4e5a6ce25550a3ec744e1a9ac05c45c5e32b34f81a7bcce711",
+   "bytes": 3751162,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2024-01-29.csv.gz",
+   "sha256": "3223e5498d011095b24037b32b1daf3e295ab504445a837a3c5f6e40fc38bce9",
+   "bytes": 4789555,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2024-02-13.csv.gz",
+   "sha256": "ee0594edd274ba4298a5ad8d625780c5695815f2dc5343ec047c9597fe32c2a5",
+   "bytes": 9430109,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2024-02-28.csv.gz",
+   "sha256": "4649af1a4261224f928345ec7d6272d507a26970482019246cae06d3616c93db",
+   "bytes": 29644760,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2024-03-14.csv.gz",
+   "sha256": "5b0626282353d303f2f514c4f7e9a56078af79d6cb0632c8f58f69093d3079dd",
+   "bytes": 21109709,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2024-03-29.csv.gz",
+   "sha256": "cef4ea4bc6d1ce6659f535b977b8eeee356c5a87c2df900e45636b190260b538",
+   "bytes": 7215277,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2024-04-13.csv.gz",
+   "sha256": "ced6c128863a5e1495ebf7ce3d47a984e8b803f1241cd22a89f811c8529ddb8f",
+   "bytes": 22953825,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2024-04-28.csv.gz",
+   "sha256": "de410ae59398014b397f279b3c7d023c1623e617811f07125f3d9734cd376cfb",
+   "bytes": 3726223,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2024-05-13.csv.gz",
+   "sha256": "e20285690ff6115500778355fe6ece1f02c9038dee0c55ef33dba2940672b531",
+   "bytes": 6423475,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2024-05-28.csv.gz",
+   "sha256": "8a7ee86fc3a257290aaa2d22286fc2c90fbe2beae7cb232384f5462ee8811ddc",
+   "bytes": 9903840,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2024-06-12.csv.gz",
+   "sha256": "6ce06727130cd8936875529fa0ff128b863fa2bf083046d07cdb3269e05357dd",
+   "bytes": 12231813,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2024-06-27.csv.gz",
+   "sha256": "23ade3d9239969ad200a292554e1306e8c3e82e7bb047ceac44c66db995a220b",
+   "bytes": 4431658,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2024-07-12.csv.gz",
+   "sha256": "ad474e3107a4740959ee5a6cf4f582ce7889a74d2b19e8ed66494b9bae09415e",
+   "bytes": 5753019,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2024-07-27.csv.gz",
+   "sha256": "3e31dcfc40bef4245fa5b375cd2df94bf5d45c52eb84438ccae8989665b262d0",
+   "bytes": 11981344,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2024-08-11.csv.gz",
+   "sha256": "c91bf994b54f44f85606589daf554458e6fe661389721854624c0ce1593cd71e",
+   "bytes": 8287958,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2024-08-26.csv.gz",
+   "sha256": "5993411d3aba7cf974f026e83a667e89bab9d084b4746af916d8d70653988184",
+   "bytes": 8173055,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2024-09-10.csv.gz",
+   "sha256": "b783bed39551b2d95757346ba7c5e06e3ca0cbeacd2649ed4004cb0c25779107",
+   "bytes": 5639400,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2024-09-25.csv.gz",
+   "sha256": "ef73cdc03a800050dd93b06898e2739f1c33edba19f52ae01ed5c9b70e85b8b6",
+   "bytes": 5383525,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2024-10-10.csv.gz",
+   "sha256": "6f91c9072506790818d7ea920c933ac19c84e7ce21003a27d84b65635a0b9b77",
+   "bytes": 6558311,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2024-10-25.csv.gz",
+   "sha256": "b6e86f3ef989c55a71e8e508ba581b273323abe5f5b6abe520a45191582657d8",
+   "bytes": 8613134,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2024-11-09.csv.gz",
+   "sha256": "6bd5e49f0992fc1b34321ea0579916f6d9fef300ab997dc425abd8bd08da09e5",
+   "bytes": 4446221,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2024-11-24.csv.gz",
+   "sha256": "9da6099ad658a3b28988871a2fb644fdcc62b00ca0ccc4fdb004fa05253a175c",
+   "bytes": 6736254,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2024-12-09.csv.gz",
+   "sha256": "707169339cbed8d04fbeffbcc11fc6944a9d96b00996480cc7aabcd5b1e49b7a",
+   "bytes": 13938747,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2024-12-24.csv.gz",
+   "sha256": "e5648659e2990435d471391be8be9b53d50be0425b48a2a6e933144f13535b11",
+   "bytes": 10804943,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2025-01-08.csv.gz",
+   "sha256": "e90aaf5b6c72b8f45aadcbd53866eba6dfb68ab9ec2a3287fff24492002ce535",
+   "bytes": 20135948,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2025-01-23.csv.gz",
+   "sha256": "c26b008813c8ce9fb092e06013a23fec5aa0f21abe604f79a12fcb235cf6bfc0",
+   "bytes": 26297700,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2025-02-07.csv.gz",
+   "sha256": "b60f3bc66b407787497df6d32be549bfc56ca29c3c0c5e5fbc35a1dff24791cf",
+   "bytes": 10929628,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2025-02-22.csv.gz",
+   "sha256": "0e0b032b4812451a9bb6d9bd7d5014e2b42f06e92f433397452c6f5806be2295",
+   "bytes": 2998675,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2025-03-09.csv.gz",
+   "sha256": "69ae9e25956f4dbc22401b5e0bc432aab4007dca1456206531f7a1ea1b2bb8ba",
+   "bytes": 10511005,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2025-03-24.csv.gz",
+   "sha256": "fb0f2b48d309dd7f4676d7a85dc39ef181ee9a8454f117549ee042a1f0f66581",
+   "bytes": 9103809,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2025-04-08.csv.gz",
+   "sha256": "55902f1c55bc90027fdf817b446acb6a718a81d2a6cdec7a222499c56735891c",
+   "bytes": 27816214,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2025-04-23.csv.gz",
+   "sha256": "7fc243d30a9cdcc30af456d22b157513ca6d800b22dd5fb24f5925388e43e2b3",
+   "bytes": 34367365,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2025-05-08.csv.gz",
+   "sha256": "d8217d2f86b4b46c155897f910974843fbec2e7b337c798943c7aea4a4476f72",
+   "bytes": 139919544,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2025-05-23.csv.gz",
+   "sha256": "6d2d7f4813ed209d167feeff0b0e96e49618032214ac1fa7ae91fd9e2e68d02f",
+   "bytes": 421333171,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2025-06-07.csv.gz",
+   "sha256": "908384df1fe1a08bdd3cf6d5ac4b036e2890bda7a8df56d1287dd3c3fa0a6885",
+   "bytes": 115090576,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2025-06-22.csv.gz",
+   "sha256": "c73e47355ff8abe5860f46e53440479668b7d00c9fe5075b025f249503107830",
+   "bytes": 609650861,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2025-07-07.csv.gz",
+   "sha256": "1baa3ad16a8c90b22db0e17813d144e6cf0569fdf5b7e6333372c8014cba2460",
+   "bytes": 138832103,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2025-07-22.csv.gz",
+   "sha256": "17f917f3c48376decee3407236d7eb88496c5eed44b934d08d9b401db1ef5865",
+   "bytes": 331949962,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2025-08-06.csv.gz",
+   "sha256": "39e92d207287942396fc022b8d69518469a8d8566cd079d00b7fd7ec890e6050",
+   "bytes": 227865603,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2025-08-21.csv.gz",
+   "sha256": "c24164d5d3af8ce09ad9bd9e1862b942c958c7055d9256947c9960dbb3b7fd91",
+   "bytes": 349247484,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2025-09-05.csv.gz",
+   "sha256": "0b56266d1f82571e168c7aa7c04fbf97b72916dbc47a426d47dcb5d6c13c7ae2",
+   "bytes": 459660926,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2025-09-20.csv.gz",
+   "sha256": "773e70f21d6c55123647ca83c71fd45036d236b3ddaf5931458f82e156995cf4",
+   "bytes": 81462503,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2025-10-05.csv.gz",
+   "sha256": "08b7789fbcc3a761753d6062d2f9434bb662631d86951765dcc121d2d681ecbf",
+   "bytes": 466059516,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2025-10-20.csv.gz",
+   "sha256": "94b90b42a012378605f72a9c1a3754f0562b933004609668e1f850b87890706d",
+   "bytes": 587069765,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2025-11-04.csv.gz",
+   "sha256": "86afec513f65f86d6774a59a4dfb802d403dc2c18531e425797e13d92a57eebc",
+   "bytes": 846357253,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2025-11-19.csv.gz",
+   "sha256": "fb97a2b94e62e08430dd9d3af732e40b543873508ce785345cb68c2551eb4dde",
+   "bytes": 839964905,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2025-12-04.csv.gz",
+   "sha256": "64f06a8331fbbd8275ec9ad67d19306bb129c7dcb3e1b8699256f3e77640a180",
+   "bytes": 685436014,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2025-12-19.csv.gz",
+   "sha256": "3b7b6961a87f16f18417f0592e808a70ac39d9782655db0151be9fad1dff3cc1",
+   "bytes": 13346972,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2026-01-03.csv.gz",
+   "sha256": "200300f40ea7017af58e360c9265ca22dfb393e891b7e073b6e663622880f383",
+   "bytes": 1380574,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2026-01-18.csv.gz",
+   "sha256": "597ad1f729d023ea2dc1c663e2b5930d997743d93a1aa153de58b6e4a48b6f72",
+   "bytes": 2030468,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2026-02-02.csv.gz",
+   "sha256": "d1b0de015a4036b89088ddcca9fceb05d516b18eefcb87f050b8e967abba1ed8",
+   "bytes": 7350954,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2026-02-17.csv.gz",
+   "sha256": "d1d5ef3895deebd5ef009008cfc8eb91255fd384398e429d54e484920699d5af",
+   "bytes": 3850506,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2026-03-04.csv.gz",
+   "sha256": "2d2ad036d50703af6f54cf1216288ae93ace6dcbe4d60f89bbda3b38e7131553",
+   "bytes": 8895409,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2026-03-19.csv.gz",
+   "sha256": "5012bd2c2ad5da0a8b123515d3e64c10a5365dfdac90988531d3c00d0a08d38a",
+   "bytes": 4255181,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2026-04-03.csv.gz",
+   "sha256": "124abe84a5ba9ce90b714ed8318a38376ed4d681bb5d829a741be6777366255e",
+   "bytes": 1353714,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2026-04-18.csv.gz",
+   "sha256": "039369a692b4442298193deea225823e4daf15016f0d9bb000c0a685bcfb857d",
+   "bytes": 1711647,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2026-05-03.csv.gz",
+   "sha256": "4d02bb7262ab8e221175e8924cd51e6cd59756a65787f7e35c3cf7681e6957ba",
+   "bytes": 1283497,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2026-05-18.csv.gz",
+   "sha256": "b513fd0b2249dd5939a5d44d37c3966fcd9e363aa3cd21969b1e25c437624188",
+   "bytes": 2679463,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2026-06-02.csv.gz",
+   "sha256": "fceebc4d7d4458bea824c0ea182af83d9e15e1e99ca695d1b5f8d3891ed8daf3",
+   "bytes": 5208612,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2026-06-17.csv.gz",
+   "sha256": "90070d25de8327e3ffbd80d9de27dd433aca87cba55394d1ed540f03865ddaac",
+   "bytes": 3282945,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2026-07-02.csv.gz",
+   "sha256": "028f11b58a7cb2625562a86478dccab858c8be06c1e8d3e0af37367eff74e8d3",
+   "bytes": 3044596,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2026-07-17.csv.gz",
+   "sha256": "73812a7fc80b96d8720ba9a03978a68534177438f9b4504072dd5829d480b0c6",
+   "bytes": 2272680,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2026-08-01.csv.gz",
+   "sha256": "10b5235e6cd2749592b23d386c379a1facf2326cbba72cf7598fbe5134500fa3",
+   "bytes": 673574,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2026-08-16.csv.gz",
+   "sha256": "48d06af137edd1819eede2500bfa7dc23501bba5652f52a9f114b496c50e6ec6",
+   "bytes": 389487,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2026-08-31.csv.gz",
+   "sha256": "7f682ce86942ef2f7dc0f44877ed943c336d6e5f9015efd7456cb29864ee4d21",
+   "bytes": 2167985,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2026-09-15.csv.gz",
+   "sha256": "ab6ac7312b780089f01930d7d535be6188b6b21c6aeb7a8e686c5d11946c4c43",
+   "bytes": 3392912,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2026-09-30.csv.gz",
+   "sha256": "8f688e14f614ffb9e057ab695bcf1ac35612b6fed8202da3363a0ae79441907c",
+   "bytes": 2503647,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2026-10-15.csv.gz",
+   "sha256": "409e572b67767947fb8cfa203fea76e1a40ba669753e115ad8424e1fde7cc75b",
+   "bytes": 4267982,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2026-10-30.csv.gz",
+   "sha256": "7f4b1946efd69e340d8e2e6753825007e0b520a6b8b6e7976da8e58f5fa73fc3",
+   "bytes": 5269869,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2026-11-14.csv.gz",
+   "sha256": "834d66043e3f05b59580a0686c9f5520faf4946ca1d01529d49ee316c38660e4",
+   "bytes": 5612819,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2026-11-29.csv.gz",
+   "sha256": "78106913fe0fcbbde643806a4dec8f09aa12542dadbc1e1ac5e211f46842da3c",
+   "bytes": 2531817,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2026-12-14.csv.gz",
+   "sha256": "0a4c17ed5b0945e5aa685c632d4ddf43d15dace9f4ed582443d4997af888ee4a",
+   "bytes": 4376736,
+   "retrieved": "2026-12-24"
+  },
+  {
    "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2023-01-19.csv.gz",
    "sha256": "628a7450bf950047fa1145fbd05afdc01b97566738a60551b2a99da2248057fb",
    "bytes": 22722022,
@@ -185,6 +1329,762 @@
    "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2023-06-03.csv.gz",
    "sha256": "c12be1c12ef51ad4cd2fb5ce65eba572e9977864003eb9aa7e2b4483fdfbce31",
    "bytes": 11396536,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2023-06-18.csv.gz",
+   "sha256": "8ec80da261390a1b4881da635d6802c3c1a1198e102e575c8fd5ab8f9908fb53",
+   "bytes": 15035656,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2023-07-03.csv.gz",
+   "sha256": "33547249a95eaf65d3ab5a9b368d009e5c5a36c022aebf126bc231dad0e4f9e5",
+   "bytes": 25020295,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2023-07-18.csv.gz",
+   "sha256": "9d663d43da5994b1ec682382cb6ecc852455220e6680d87422d5e20a46976b01",
+   "bytes": 24460797,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2023-08-02.csv.gz",
+   "sha256": "c5e75a63d4b663bbff88e31afae853df703cea62a30896d6e3c899f01218e491",
+   "bytes": 33386384,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2023-08-17.csv.gz",
+   "sha256": "e91bcb20388e357926f25f1973e78567ab8816272673dbc51abf1d2b1595d5d7",
+   "bytes": 65831822,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2023-09-01.csv.gz",
+   "sha256": "eee39f5864c1ba8221a8c616fb815a1930c4b4a3971242c2f4f207c999fd7196",
+   "bytes": 27077558,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2023-09-16.csv.gz",
+   "sha256": "a11c5a33a63a8476758a2782821e8f5c8e2638982fb02bf31eda1fb6873b572f",
+   "bytes": 20037539,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2023-10-01.csv.gz",
+   "sha256": "2f5482f21fe8de98d42574f59bbf3a1ced2a7d34750c297faaafd4794e8abb77",
+   "bytes": 20661486,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2023-10-16.csv.gz",
+   "sha256": "2e69b4e82010d9b66af1392e5dc7bc690fa99658e2eddec592a692431976a0c4",
+   "bytes": 79975827,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2023-10-31.csv.gz",
+   "sha256": "2244b98a5d7b74166f211162ac86b096db69eb2b7f4a0fa6b2c0fa3d72da1912",
+   "bytes": 26765139,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2023-11-15.csv.gz",
+   "sha256": "50cca6333b61f301f1de0fc160f824227017eb021e7607957d48cf9d9273e4e0",
+   "bytes": 55778772,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2023-11-30.csv.gz",
+   "sha256": "d43514eacb08b142751cc9bc2fec62b8f4621b656272dc27a0b4ae743a7b136f",
+   "bytes": 24678888,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2023-12-15.csv.gz",
+   "sha256": "8f09f9d62f06740ed0c54ae2821fb9e5f72704d19d451a4791e0acc130dbf67d",
+   "bytes": 33102656,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2023-12-30.csv.gz",
+   "sha256": "055437b5c0134bc6e0453e120a65abfb8d8191c23109612294e05c0ff1692920",
+   "bytes": 23730398,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2024-01-14.csv.gz",
+   "sha256": "6458a0efd131ecea1e0c3b21afc7ea795b620c37dd9196f4d06523393feeb345",
+   "bytes": 31909475,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2024-01-29.csv.gz",
+   "sha256": "9d0a486af489990957ff0803ddf76e4073cd20c0403403232923084b14ffea6f",
+   "bytes": 37673961,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2024-02-13.csv.gz",
+   "sha256": "13f977aa66cd2d8b95f109c43b54525a67921d3b211c0f5c234ed2a45cbabece",
+   "bytes": 62275430,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2024-02-28.csv.gz",
+   "sha256": "ca51f873b29c83225d375efa4ef3d6ac8b1469a3dcd708e78151f11c4a03b18f",
+   "bytes": 173346689,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2024-03-14.csv.gz",
+   "sha256": "5152782b35429939387e63b7d8859d0fc968b46ca3104d10bbc122101a4f4b43",
+   "bytes": 103752348,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2024-03-29.csv.gz",
+   "sha256": "b1fde26c77d21b36ac04425c28ed6e988f0d87098ed35f6fd32b37c6c2e6e67a",
+   "bytes": 41826008,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2024-04-13.csv.gz",
+   "sha256": "5af2f75875ceae5cab62ad1bd368c0064dc958aeddbcbb0c4e197576bd2f1585",
+   "bytes": 107094823,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2024-04-28.csv.gz",
+   "sha256": "5ddd3f3a93ea5ecde6250b6c1b0f20e9aa7bb4ce1783c10a831558a354ae6838",
+   "bytes": 26637466,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2024-05-13.csv.gz",
+   "sha256": "80ab51aa282bb18d90cf59fd1ccca152b283d89751b662a7d2435323e9775105",
+   "bytes": 49014507,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2024-05-28.csv.gz",
+   "sha256": "f8a21786252a59a500097b4c44b5ca221c4e2a66ebc43ab59ec026d28bb9d0f4",
+   "bytes": 61155340,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2024-06-12.csv.gz",
+   "sha256": "c963f4f194de04d0ee4e73da7dd9814a76e3824ae89104bb4d78cd75fa4848ff",
+   "bytes": 67634300,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2024-06-27.csv.gz",
+   "sha256": "5f932978e369a3b545711e1109236388fc09e8ce3a85ea3fc6689f8763530e44",
+   "bytes": 34909006,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2024-07-12.csv.gz",
+   "sha256": "36ef20a544024e546afcd491f122fb88f4b0159943fc0b91212ba958e9d9d554",
+   "bytes": 41636702,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2024-07-27.csv.gz",
+   "sha256": "bad698c40cc6abfe86562127068ea0cc41de8bdccfa5a0b0aa0249995e1fde34",
+   "bytes": 65785499,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2024-08-11.csv.gz",
+   "sha256": "45c370ff442e81fdbf6f5bbd5d042ee9dc464e7507c633206651d344780e2831",
+   "bytes": 47636194,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2024-08-26.csv.gz",
+   "sha256": "b282e9d249616bf6b6ff36c716985c5db09db5342f1271d4536a9ac63453a098",
+   "bytes": 55229433,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2024-09-10.csv.gz",
+   "sha256": "67ae200e40384d0a78154de76e8dc6d43b6c0fc3a6fc29b4071eb81898df8242",
+   "bytes": 53005282,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2024-09-25.csv.gz",
+   "sha256": "0f9b438225f033a8d44b5f9cf6fcaeebd6deebc4670547f643155bf47024a584",
+   "bytes": 41593195,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2024-10-10.csv.gz",
+   "sha256": "65e12b2165aac6d0b6e1f5d3c2c3136268b27ba56bc46bd4c0f9e12831c8bb55",
+   "bytes": 62794865,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2024-10-25.csv.gz",
+   "sha256": "720f18c46ad54eb348f1cd6de923d321fea567ccb9e9904cf4fb49c7f555f891",
+   "bytes": 83132506,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2024-11-09.csv.gz",
+   "sha256": "e466225377ec5a1e50dd2046275aa35522dd1eb22334f975e7c2b18619a88bed",
+   "bytes": 30405671,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2024-11-24.csv.gz",
+   "sha256": "b24c8e57c57df72c4cf414898deeee31a58b182e9a4a9ac2d68f8f3d45b049ad",
+   "bytes": 55016168,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2024-12-09.csv.gz",
+   "sha256": "2e5a97934cdb52c4a4eb11f59913a75a91bcbf60cbcdd913ac2c7eb7b192edf0",
+   "bytes": 116102292,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2024-12-24.csv.gz",
+   "sha256": "57f7af58ed30696e55ecc0d876f4c21277d141efe3a7902d3ab349841f105003",
+   "bytes": 80348310,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2025-01-08.csv.gz",
+   "sha256": "7c4b31cd5a7e6791c00e688f0d9a5a4ae185d49db9cf68758727b78dca92f70d",
+   "bytes": 105783548,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2025-01-23.csv.gz",
+   "sha256": "81a80e200d57618f17045549f7965d9964acee372a4967f42135820dc023875b",
+   "bytes": 226795251,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2025-02-07.csv.gz",
+   "sha256": "0bf0e787e470f3f7db84e92030283d1517cfb33695e8dd10e45b7807a325992d",
+   "bytes": 80238067,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2025-02-22.csv.gz",
+   "sha256": "49812712641bc222801d6f6e17a329c7be5d20ba26ce48bcd0ada7d0ccf27ab8",
+   "bytes": 21771457,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2025-03-09.csv.gz",
+   "sha256": "502911cea66523d0b4b61a4d68ec96330a1bb7ca402eec809726bbcd69600c04",
+   "bytes": 92185162,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2025-03-24.csv.gz",
+   "sha256": "b7980db06bf3bdc069c5570c29ff2795725ee01ca36701ce1ed6f33d711edb4f",
+   "bytes": 65568834,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2025-04-08.csv.gz",
+   "sha256": "f37f77876cfb27ccbdf9ef0130e641386d15a0b61a0e33f589846e82762db49a",
+   "bytes": 107955885,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2025-04-23.csv.gz",
+   "sha256": "89784686997ba3d7f0d26419540fdbee9d0a1acde90e2bb7d75f72676eae7ec2",
+   "bytes": 76077338,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2025-05-08.csv.gz",
+   "sha256": "d7ee0aaecfff8a74b5ae96733d86b15a5653828bee360e56fe61982c473be935",
+   "bytes": 94315053,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2025-05-23.csv.gz",
+   "sha256": "d47da885d6c0869878c1af8e967752574ac43c4497b04f03b146981340f1c8ea",
+   "bytes": 95375495,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2025-06-07.csv.gz",
+   "sha256": "dcc1fe49be1aa23ac656677758c36b777620593c90e63af51ffdf0bf0e66a754",
+   "bytes": 26286256,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2025-06-22.csv.gz",
+   "sha256": "43dc1b3e70f58e407041c3804467614f4549fbbeb7fa0c28799ef9fa9e1ef39b",
+   "bytes": 99621613,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2025-07-07.csv.gz",
+   "sha256": "4ba08bcd86c4551ae57afdced8d907e4794c89e649665d489c4c789401dab84b",
+   "bytes": 32986794,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2025-07-22.csv.gz",
+   "sha256": "4fd7557548ecf99a7c05ae21bdac471d301f6c583d1dba5c33101bb6258a8488",
+   "bytes": 58525755,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2025-08-06.csv.gz",
+   "sha256": "13ce963d7a04f78bf61a01be184a5f585830a2c11361748f72467f1e3636db13",
+   "bytes": 37525955,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2025-08-21.csv.gz",
+   "sha256": "741cd8d7132e7dfb715af8c4b3bcc5b0b8f36ee6d206145559461bb7e0de6e6f",
+   "bytes": 40873327,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2025-09-05.csv.gz",
+   "sha256": "8a60c4dd8a7fcd7c26537702600b0af5aee9c689bb6e536a3a140dc1195a28e7",
+   "bytes": 73708285,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2025-09-20.csv.gz",
+   "sha256": "0e7c9b831192f94fcb278838c32a92268cc5cf1927947a2baba9b68af87e754c",
+   "bytes": 11420327,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2025-10-05.csv.gz",
+   "sha256": "1f571cb0ffa8c785f0f449e52d8abd87e9a41c3527cf2273824c1d9e5ca4f330",
+   "bytes": 71319895,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2025-10-20.csv.gz",
+   "sha256": "c2f1ebb9197477c248e7317fa42812c408b4fb8d4bc051cb98fc8d8ee95fb411",
+   "bytes": 80268815,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2025-11-04.csv.gz",
+   "sha256": "8b2f85784b7b4ceb8d5ecd5205a6dd9a2f006f0e5e5d5100928e12cd80e7e444",
+   "bytes": 171528504,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2025-11-19.csv.gz",
+   "sha256": "7a8f7cc01eea34fb8d1e5315040b4cdcaef66f93f189b3ca6ede37f08a422820",
+   "bytes": 112957835,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2025-12-04.csv.gz",
+   "sha256": "38240d2e11b1934cff812390b1faf8d29cbd76eeb46cd0ef8b73629bd6d85dd8",
+   "bytes": 77935892,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2025-12-19.csv.gz",
+   "sha256": "c28f7e9a60901f5b9f76a3f819de846164d4d60e4e5f65db0b16886d8514a83d",
+   "bytes": 107243097,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2026-01-03.csv.gz",
+   "sha256": "a0ab39621b8a21c36f039840b191ea5c4ee29ad70c0ef5b6f06c3cb96cb5737b",
+   "bytes": 25929647,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2026-01-18.csv.gz",
+   "sha256": "34e05f9d7cc12ce090793b9f25e758cd48d2d2da507065a555ace3fe174939a9",
+   "bytes": 23245927,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2026-02-02.csv.gz",
+   "sha256": "f4e45e8c083866a00c352487bd96788199fb4028d7f394f3a04c8b5c04d31034",
+   "bytes": 153964617,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2026-02-17.csv.gz",
+   "sha256": "f63376cb2623ae6604cd188aae733bd3c894ef4c0bab9db2ed49b52c6b90bb4b",
+   "bytes": 84128106,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2026-03-04.csv.gz",
+   "sha256": "f4d5232769fcb5546759dac08f4e527a97b0f1420ddb83a85dc1732be79688e2",
+   "bytes": 158604461,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2026-03-19.csv.gz",
+   "sha256": "76e2ebf30b90da03f9404b1347332bcb399a35f3441d48b3fdccae31c0e9d9c9",
+   "bytes": 88808580,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2026-04-03.csv.gz",
+   "sha256": "8a6276cacb5f16cfc0d2b700271d82a2df56d732ae1985c16246413cac5e15cd",
+   "bytes": 35756338,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2026-04-18.csv.gz",
+   "sha256": "7507aafd025787d9d75a1ea2a9273edbdbc006ffc53ffcb1605517b23a3ebe17",
+   "bytes": 41614480,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2026-05-03.csv.gz",
+   "sha256": "60141fb66a3d2f0404018197c855fe6b83d4cb3c6c6bdc5449e9a88ced672822",
+   "bytes": 32001114,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2026-05-18.csv.gz",
+   "sha256": "8a4167c25fa7fbd46691e31cc737f01073245668391af5eb8053cf15a354cfde",
+   "bytes": 84606350,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2026-06-02.csv.gz",
+   "sha256": "0448d7b7978f3930ebd62545182022498069364cd9d6b3849dcb666a27252876",
+   "bytes": 128688011,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2026-06-17.csv.gz",
+   "sha256": "daf5e58b55da3646ee6046b141ea5566d131a6eb8a95d08fd45ef1aaf7de3b1c",
+   "bytes": 95938905,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2026-07-02.csv.gz",
+   "sha256": "b6efde410380bc521e2ca482c2ab6c1c3c706b672f03c3fcdf0fc7b964b2a8ff",
+   "bytes": 93420203,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2026-07-17.csv.gz",
+   "sha256": "4f9909cef9273b612cb2b0396ee8f3d3a69afb4ca7a5907acdd659ab2cf8db70",
+   "bytes": 72095398,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2026-08-01.csv.gz",
+   "sha256": "471a4758a53559fca85b92c659ec95c25daa2ff8a0c7ee9a71adc11cac38ae7a",
+   "bytes": 18398916,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2026-08-16.csv.gz",
+   "sha256": "25d8c8cb5659a090cf557c45d7d3e91b77718a8f1996391c2cdb64c0dd009722",
+   "bytes": 11483275,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2026-08-31.csv.gz",
+   "sha256": "947828606b036f7a619f123763b93fcefd3c75bb6b80663a43fdbe6eae1affe3",
+   "bytes": 76573898,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2026-09-15.csv.gz",
+   "sha256": "ac5b33e774af39969f652f469420df8e15157c5a4a323b1cfa06a0f2808971a9",
+   "bytes": 98029471,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2026-09-30.csv.gz",
+   "sha256": "b899b828e619293d39543b903fe2e6ac1770b8c52b048288408c858a205f5515",
+   "bytes": 77595072,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2026-10-15.csv.gz",
+   "sha256": "f5ace5d1920ce296ba66da9d7c339049d0844ea1d737e8d887705c877103dd2e",
+   "bytes": 78328845,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2026-10-30.csv.gz",
+   "sha256": "86434b9b984dc862cc3b064bd20049ceae792eb86557cd57e58a305ccf270d33",
+   "bytes": 87867539,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2026-11-14.csv.gz",
+   "sha256": "00f6c0fe83f303a540a244795878a6af832e1536d860275e388fbdd9565ff52c",
+   "bytes": 144164737,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2026-11-29.csv.gz",
+   "sha256": "679eda9b713df265eed07afc4368bad5df4a46d8a95b1a878a20885a7601324f",
+   "bytes": 69048370,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/BTCUSDT/BTCUSDT2026-12-14.csv.gz",
+   "sha256": "dd2c4be1d712f0d0a4b55cacb1a2bec56c40c81465892aeb0c0fe4a6c193356d",
+   "bytes": 116866383,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETHUSDT/ETHUSDT2025-05-08.csv.gz",
+   "sha256": "f1623d5503f709fc3b34bbb5fee82d69af581939c0f6b3d76726b46c457412fa",
+   "bytes": 119553229,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETHUSDT/ETHUSDT2025-05-23.csv.gz",
+   "sha256": "315812ceb0c3ff6caee11ae7c7d6b70f7c191a62169d0080d05d836c5e7ebfdb",
+   "bytes": 108130735,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETHUSDT/ETHUSDT2025-06-07.csv.gz",
+   "sha256": "c14e5c211405877478eeb0fc64bb8c4b7f91a03fa08f5daf5e20c415b2b70a2a",
+   "bytes": 29418427,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETHUSDT/ETHUSDT2025-06-22.csv.gz",
+   "sha256": "8decfee7593c42abe1a0ae30703141bb86bcd3686a53f1088b30652aa0c7b915",
+   "bytes": 119886496,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETHUSDT/ETHUSDT2025-07-07.csv.gz",
+   "sha256": "98c6b5b74f6ee724a4554d561e4aadf225f05e38f41940d3fbca5cd7a7e6c592",
+   "bytes": 42140894,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETHUSDT/ETHUSDT2025-07-22.csv.gz",
+   "sha256": "b9fe50b99e949621092f8a5af4aab233171aa3a5dc2df8fd86f0482c7283316d",
+   "bytes": 96530407,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETHUSDT/ETHUSDT2025-08-06.csv.gz",
+   "sha256": "396490d8853c7b12536c964589370bdf3831cb335059827457ad72d078d3b9dc",
+   "bytes": 59845726,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETHUSDT/ETHUSDT2025-08-21.csv.gz",
+   "sha256": "9b6f7ed0ddccb83e8375a173fedc17f961a0b5149a8b2420d82802560b0a40a1",
+   "bytes": 84053849,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETHUSDT/ETHUSDT2025-09-05.csv.gz",
+   "sha256": "358a704ca961657b1cff40c7eee9fdd4782701cea41550cee3f731da368e1cf1",
+   "bytes": 98663375,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETHUSDT/ETHUSDT2025-09-20.csv.gz",
+   "sha256": "0a935c2c0aae11d07564829de5d518d5f9a59386d079a1791b32c4c3307fd17a",
+   "bytes": 18984849,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETHUSDT/ETHUSDT2025-10-05.csv.gz",
+   "sha256": "a698ff3fe63d822e160136d48b2538ed504a22c1b68cb84aaf735bd5df266fe4",
+   "bytes": 62860774,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETHUSDT/ETHUSDT2025-10-20.csv.gz",
+   "sha256": "ddbb038d5a5c4ac55ba5ceec037c56a099fd1b3da9b169e98c8c75cb1bf506ee",
+   "bytes": 81144360,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETHUSDT/ETHUSDT2025-11-04.csv.gz",
+   "sha256": "c8b327313dcae9dbb39234a219573821c213fc1fe9f579ee85aef9b76281736c",
+   "bytes": 222891108,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETHUSDT/ETHUSDT2025-11-19.csv.gz",
+   "sha256": "303ffd9f09167fca75c335d87090d5fe0a748f4d8a9829f97c794223713d63a0",
+   "bytes": 142783648,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETHUSDT/ETHUSDT2025-12-04.csv.gz",
+   "sha256": "3717ab79f1bbc777297733df24b2ae196321ea2c4d4ec744d664e5c7fd4d3a66",
+   "bytes": 97272138,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETHUSDT/ETHUSDT2025-12-19.csv.gz",
+   "sha256": "b9f95be2e17c2a09af2ea37de55d6d405f0cd8cb4a7c51da6343cd699ae9c119",
+   "bytes": 98552307,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETHUSDT/ETHUSDT2026-01-03.csv.gz",
+   "sha256": "779d3b0e503d370cdcbb7d4f0dc54e61d5a6b91ff7677fe2015c9ea1e92f7ee4",
+   "bytes": 25619827,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETHUSDT/ETHUSDT2026-01-18.csv.gz",
+   "sha256": "b6f012d6baa1ebeb958adbb7b96f2330fc9a50d07cea121fd33b583a7ecc323b",
+   "bytes": 28597770,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETHUSDT/ETHUSDT2026-02-02.csv.gz",
+   "sha256": "c76807a6d2cc37980e5993d48ee25fd51a02f4730970d8265dfb197144fb1253",
+   "bytes": 190411264,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETHUSDT/ETHUSDT2026-02-17.csv.gz",
+   "sha256": "1660b6fe1bb3d7f691032d9f74c3eeeb8208724aa785cac4063b2684149e46b2",
+   "bytes": 84492704,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETHUSDT/ETHUSDT2026-03-04.csv.gz",
+   "sha256": "5c94ef4059ce280ee203ab64a1bc7fa9315f889511be2d2bbce84101a9841eba",
+   "bytes": 140780219,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETHUSDT/ETHUSDT2026-03-19.csv.gz",
+   "sha256": "7841dc4bc08f03fa12c39b5742b0ef705719f5d3561b7f27154191f77c7cb2ee",
+   "bytes": 91347286,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETHUSDT/ETHUSDT2026-04-03.csv.gz",
+   "sha256": "43d7b4389543e0f50e10438b9394745608e05f8a3a67c79a7b4e3b838ced3eee",
+   "bytes": 35405237,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETHUSDT/ETHUSDT2026-04-18.csv.gz",
+   "sha256": "e6a2d38529020ca104ea16faa5d586a00a1d7fae99056a3aba0681e2fdf4620b",
+   "bytes": 48582371,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETHUSDT/ETHUSDT2026-05-03.csv.gz",
+   "sha256": "fafe80c09a91784c6288c13082e9022cd547c291dd87ec980032eda33090255f",
+   "bytes": 35747618,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETHUSDT/ETHUSDT2026-05-18.csv.gz",
+   "sha256": "4800a4a90da8299e5ead5316c02d956beb40bc44493bd5ae904d8ae6bff7fec7",
+   "bytes": 95462844,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETHUSDT/ETHUSDT2026-06-02.csv.gz",
+   "sha256": "9f3c988b91c64b5290bb33e0ee856a82638d3e3f5603af2ffdf5aa73cfd101d2",
+   "bytes": 134365481,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETHUSDT/ETHUSDT2026-06-17.csv.gz",
+   "sha256": "2c13c056310eca9a3197fd5fbf712869d7d90c82c568e05b56eb3089beb0b924",
+   "bytes": 112001711,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETHUSDT/ETHUSDT2026-07-02.csv.gz",
+   "sha256": "a2ac5647627c0b20f94ba1db6ab40d73b42ef71b7682deaafcd20a26ce7f4c49",
+   "bytes": 112710690,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETHUSDT/ETHUSDT2026-07-17.csv.gz",
+   "sha256": "c05f521fc2afcf5d1f1ad766aded475f86926f95f933da5903ff56b48a3baffa",
+   "bytes": 85765174,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETHUSDT/ETHUSDT2026-08-01.csv.gz",
+   "sha256": "5e77a9dc34d62b72931cb66831cb7e3e786558e44b30eedc5c00e9a7c1a708b7",
+   "bytes": 25569491,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETHUSDT/ETHUSDT2026-08-16.csv.gz",
+   "sha256": "85997e3b4a6a364c1d211762fb26a6844c103ffc278ab18b279a37e02471f6aa",
+   "bytes": 14431251,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETHUSDT/ETHUSDT2026-08-31.csv.gz",
+   "sha256": "80dc057c2a2fdff389bfbe3c38a7ad3566b7f9e11bd54fdcac07ec76c81f0212",
+   "bytes": 75953559,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETHUSDT/ETHUSDT2026-09-15.csv.gz",
+   "sha256": "df7ef32bc0ed6bf95abfb4cdef6ad969188afe5e94dfc69e474c4bcef1d1ee99",
+   "bytes": 119940018,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETHUSDT/ETHUSDT2026-09-30.csv.gz",
+   "sha256": "92a0755617b04a17525eaa37cbd6b5684debd7b61c5c9bba9f5784ac949df91a",
+   "bytes": 71662389,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETHUSDT/ETHUSDT2026-10-15.csv.gz",
+   "sha256": "2041f87e86bd436f46247679987743c8c802df15fb4f96e676eab17179a4176a",
+   "bytes": 91209437,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETHUSDT/ETHUSDT2026-10-30.csv.gz",
+   "sha256": "3d4ceea221584c00d5d3806cb28c26004457280cfd8e776a8d99377bd1dc5b03",
+   "bytes": 87727860,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETHUSDT/ETHUSDT2026-11-14.csv.gz",
+   "sha256": "fa0b2cd1298c34c5cc99e206e799f104199a77490795dd8f4f4aab07eef2a915",
+   "bytes": 105790424,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETHUSDT/ETHUSDT2026-11-29.csv.gz",
+   "sha256": "205996178c8c5dd0e3785ce0ef157e110df84f2c4fa86daa0e308bcf3aeddc91",
+   "bytes": 42043221,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://public.bybit.com/trading/ETHUSDT/ETHUSDT2026-12-14.csv.gz",
+   "sha256": "5f046b11016c66cae489d4996d150c7d4f14bf8a3963ba35d0086d88691a714b",
+   "bytes": 59060145,
    "retrieved": "2026-12-24"
   },
   {
@@ -248,6 +2148,522 @@
    "retrieved": "2026-12-24"
   },
   {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2023-06-18_BTCUSD_ob500.data.zip",
+   "sha256": "ea20c8918390abd2ae655b3d91e7b19e6e696cb7c612183b217d0888eac15fa2",
+   "bytes": 30594080,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2023-07-03_BTCUSD_ob500.data.zip",
+   "sha256": "a4f0f1029053f3d74a75947608d73ae47a3738e2f1164b28968eaa1181cbffb5",
+   "bytes": 48469462,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2023-07-18_BTCUSD_ob500.data.zip",
+   "sha256": "094de8a5efebac8f97bc4c31ac75dd51b42864c137cf4ade0f40126f45e3d14a",
+   "bytes": 52016005,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2023-08-02_BTCUSD_ob500.data.zip",
+   "sha256": "dd568b21f82f2972af2d28427a245974bce240decd15b4c546011f68e4770c91",
+   "bytes": 46292961,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2023-08-17_BTCUSD_ob500.data.zip",
+   "sha256": "6caaafaec0a1d32d6b2ba5508b6e26671c67be8c635e8252ac54fe1f808336a6",
+   "bytes": 60705205,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2023-09-01_BTCUSD_ob500.data.zip",
+   "sha256": "138bf3816267e9d74424b879bf0c29b8e6863f7a6a8e32dc05f39e4e62806deb",
+   "bytes": 49398938,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2023-09-16_BTCUSD_ob500.data.zip",
+   "sha256": "314dffcc8e0a52aab32e38dd48cb23c03dd292ec0fc75cd42f12d18d9c71533d",
+   "bytes": 36419833,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2023-10-01_BTCUSD_ob500.data.zip",
+   "sha256": "805274c138a10132f7860057168e97ae9e509a06176359cc259897aea05418ab",
+   "bytes": 40722423,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2023-10-16_BTCUSD_ob500.data.zip",
+   "sha256": "0537e9d5e4ec6e6ef030fd9cf13f41286809ed76f5c56fc17efd1b7f906dba03",
+   "bytes": 91505132,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2023-10-31_BTCUSD_ob500.data.zip",
+   "sha256": "116b18cbcd266a51c4afda30df23bb928e49c6a36d3db6ebcb201abf66c6fafd",
+   "bytes": 81871201,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2023-11-15_BTCUSD_ob500.data.zip",
+   "sha256": "10d8c7352ab6eb666762d587aaffb931805f3f31cd32939144f99bff91e4ecda",
+   "bytes": 103236490,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2023-11-30_BTCUSD_ob500.data.zip",
+   "sha256": "31f41e59c0666d8c092dfe370208a64aa11b8eec5828e9f69320654d8ed00bc1",
+   "bytes": 81868125,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2023-12-15_BTCUSD_ob500.data.zip",
+   "sha256": "a6a1879a810782af11d4b8e42bb6104de6a41a6252efac94890f468523dc5d8b",
+   "bytes": 96267887,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2023-12-30_BTCUSD_ob500.data.zip",
+   "sha256": "6d6ee4d36ab9626b53d8858363e3adb9b35d6bb40028822711c74d9cb8e118e9",
+   "bytes": 86310223,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2024-01-14_BTCUSD_ob500.data.zip",
+   "sha256": "64a786500683d7309b39ecd3038e165d305baee8ef08d226a417fbfd5fa94dfe",
+   "bytes": 92283264,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2024-01-29_BTCUSD_ob500.data.zip",
+   "sha256": "9b7bd33fb6006dbd5dc20d2a2d43ceef538ce9244ec8dd688b25d310b240b8a0",
+   "bytes": 93711211,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2024-02-13_BTCUSD_ob500.data.zip",
+   "sha256": "2ecb28120dcbfb4407ea15077c5d264e75f51b9e1a8318f78fa8e4f4afccfc7b",
+   "bytes": 101448501,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2024-02-28_BTCUSD_ob500.data.zip",
+   "sha256": "471ff100fc6c7f2215de17552e6e265f0b12f66052f9cc70fbc920981343cea1",
+   "bytes": 169612151,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2024-03-14_BTCUSD_ob500.data.zip",
+   "sha256": "37b2e94ea4909ae267372bf169a6204c35da80c727d1d4cfcbf112c4718863a3",
+   "bytes": 141435507,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2024-03-29_BTCUSD_ob500.data.zip",
+   "sha256": "a47cd3f045efb986a044ee0e7f310411a5db76a34233d9e23a866a13cd82d672",
+   "bytes": 99077300,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2024-04-13_BTCUSD_ob500.data.zip",
+   "sha256": "0cd793916a6a0bff7a8cb5d5d79f3450d9d60b14af60186d8304f6537925303e",
+   "bytes": 154663883,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2024-04-28_BTCUSD_ob500.data.zip",
+   "sha256": "c1888d81faa48e3813e086fa9d29ed051098bfa9bf48058eae8e3314c6eb5522",
+   "bytes": 87611293,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2024-05-13_BTCUSD_ob500.data.zip",
+   "sha256": "483572c3175d94df21d653a569405f87c97751e737725916e1c4c5d7844acaf2",
+   "bytes": 111385459,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2024-05-28_BTCUSD_ob500.data.zip",
+   "sha256": "de9405d6431eb7297fca12e0eaacb0ee1e4083ef445732a3d1c4772471ffeace",
+   "bytes": 108786307,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2024-06-12_BTCUSD_ob500.data.zip",
+   "sha256": "63f81ad0aff4a8b11c44e11c91140d81273e190676c54f7976631a643cb131ee",
+   "bytes": 101014576,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2024-06-27_BTCUSD_ob500.data.zip",
+   "sha256": "0aeb272d2311ad3bcdc497ceebe737656a7a0a2e9b46650fe7c10b4e539985e7",
+   "bytes": 93679175,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2024-07-12_BTCUSD_ob500.data.zip",
+   "sha256": "b34bf7c6c4b7aa856dc02bc6f68572cde4215b6953809e4ee04061214317a633",
+   "bytes": 131861403,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2024-07-27_BTCUSD_ob500.data.zip",
+   "sha256": "d9f6269e514e215e30534b125fc7e01ef876baa2aa7840a852af40806ffbfbe8",
+   "bytes": 120231098,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2024-08-11_BTCUSD_ob500.data.zip",
+   "sha256": "d29f94e503f548aa3b03e2ce4c01044190539a8fba9f92531e64899355de290b",
+   "bytes": 107552948,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2024-08-26_BTCUSD_ob500.data.zip",
+   "sha256": "43440a944e577a4cf74e8952cc2878bce45e7498fb5c890c432eb4afd214c599",
+   "bytes": 101392061,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2024-09-10_BTCUSD_ob500.data.zip",
+   "sha256": "43c12e2cf05d9dfa2f88bdffb634e84bef396cccd2013994c97eb87c91c52909",
+   "bytes": 101768041,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2024-09-25_BTCUSD_ob500.data.zip",
+   "sha256": "dec9311a9185100180ec407073b066a10aaf78e97138806f19c7b9df1235407b",
+   "bytes": 92729581,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2024-10-10_BTCUSD_ob500.data.zip",
+   "sha256": "c93c6a5c88892b73532092d0de6f0f53d4ae3a27a84d2cb88f52bd90a30f4267",
+   "bytes": 101594430,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2024-10-25_BTCUSD_ob500.data.zip",
+   "sha256": "863a439f304f71e34277314259c361c46d68044976419eaab3e623cbb2f6fe81",
+   "bytes": 130269840,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2024-11-09_BTCUSD_ob500.data.zip",
+   "sha256": "8f01546968a1596ff9521a41923c7d6869e41d8967fb1c55129c502e583398f4",
+   "bytes": 88100169,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2024-11-24_BTCUSD_ob500.data.zip",
+   "sha256": "59a2832854d6da6c347a54e0833ef390f2a0d18340762c8f3e212722676f82ee",
+   "bytes": 114949140,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2024-12-09_BTCUSD_ob500.data.zip",
+   "sha256": "1f57ef1bb49c124635182a1f5324708d29d5d24b6d896f7c0b38da9edf048bac",
+   "bytes": 186181106,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2024-12-24_BTCUSD_ob500.data.zip",
+   "sha256": "51152622c3970806fb96997fc7fb2e0bd42865691f4ffbb014d98f9b3bb45142",
+   "bytes": 159630028,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2025-01-08_BTCUSD_ob500.data.zip",
+   "sha256": "7b58de735a39a5824012d8afde9e55222f12527ab872d02d21dccbf8127ff623",
+   "bytes": 204781995,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2025-01-23_BTCUSD_ob500.data.zip",
+   "sha256": "1609b08f2e7100c17384259766c65100443489a07da9618bf2615add1ab7ef94",
+   "bytes": 236598129,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2025-02-07_BTCUSD_ob500.data.zip",
+   "sha256": "389390573f9756b71add8c2138bd3f315a624699cb3a2d7f62ccbc6bc29d4553",
+   "bytes": 186201644,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2025-02-22_BTCUSD_ob500.data.zip",
+   "sha256": "63958b2c81d81f8904c12f59fc0f07ebb7fb47c00c661ab0f615039215320efa",
+   "bytes": 44763812,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2025-03-09_BTCUSD_ob500.data.zip",
+   "sha256": "e52d2321f1cf38ead17f56233c075042a24fa704f4949ea56d48736bf8584ed6",
+   "bytes": 206011112,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2025-03-24_BTCUSD_ob500.data.zip",
+   "sha256": "4cedb49ce1a8b391d5ae4ea588abea87b11aa16407df27d427fb453f7caed0f1",
+   "bytes": 198016561,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2025-04-08_BTCUSD_ob500.data.zip",
+   "sha256": "f9bf0b3a3cd8ca037c2b76c61020417c056e417c0bcc6b9fefc5c5d4940fe0c0",
+   "bytes": 268200786,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2025-04-23_BTCUSD_ob500.data.zip",
+   "sha256": "834a8c113b261c0b08b73f74d5bf17269f2904c469f05c46691c9b64d860e006",
+   "bytes": 198127707,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2025-05-08_BTCUSD_ob500.data.zip",
+   "sha256": "7e039bdd29162b2ff8129f5a29a0659dd52e8c82ea3d70e6e4b50c53e6aa7d5b",
+   "bytes": 180018298,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2025-05-23_BTCUSD_ob500.data.zip",
+   "sha256": "cb7bdd9e2e43c02fd490dfb7be9d21915d8643d2b181f7949a3f4f528254c55b",
+   "bytes": 202871710,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2025-06-07_BTCUSD_ob500.data.zip",
+   "sha256": "18406095fa49484614c273cf8198e123081a346fb960e06544d1eb1002241baf",
+   "bytes": 94941975,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2025-06-22_BTCUSD_ob500.data.zip",
+   "sha256": "29d72e2b2c06fd40a7db10a5d1a747df4ea3e57e594348c684fd059f394be93f",
+   "bytes": 218475680,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2025-07-07_BTCUSD_ob500.data.zip",
+   "sha256": "213c833f5369da90a6e807f0dad629dbbbd3aa8030fbf8dab0f2597308107e43",
+   "bytes": 111110843,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2025-07-22_BTCUSD_ob500.data.zip",
+   "sha256": "dc3549e463af9cc93282f6c7a0bafdc0b4bb4791fc8cbca6f07263dec3847c12",
+   "bytes": 157905698,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2025-08-06_BTCUSD_ob500.data.zip",
+   "sha256": "5a1c95a7a09de915db9e0d11cbd829dcb0796f577dfc7b7de2d391d3fbecbbcb",
+   "bytes": 105502613,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2025-08-21_BTCUSD_ob200.data.zip",
+   "sha256": "b406c52f69e200f23b307ca8e64faa54209f70c513c9cfd288b6b410f830d426",
+   "bytes": 53801259,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2025-09-05_BTCUSD_ob200.data.zip",
+   "sha256": "6c54b5a6ab3a624e2c5b61f9bd812a840f24a8a02116116045766ab03ec28883",
+   "bytes": 78547691,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2025-09-20_BTCUSD_ob200.data.zip",
+   "sha256": "870cd069e804e9aa751838afb47841cc1569648c8b8247cdafc9851f11b46832",
+   "bytes": 25932636,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2025-10-05_BTCUSD_ob200.data.zip",
+   "sha256": "5700e2fffcb4756ed31b990c5e67bb08ccfb62d71012bba5db152d77951faa61",
+   "bytes": 68737408,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2025-10-20_BTCUSD_ob200.data.zip",
+   "sha256": "ad74b21b404263e80daee2379a0943a41e4392807b214863a54f2508657178a7",
+   "bytes": 102149152,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2025-11-04_BTCUSD_ob200.data.zip",
+   "sha256": "fb06f36d21b4af9205d9ba7fdc0a6bfcd29b863fd65f4943804431f4b0af88b1",
+   "bytes": 171536162,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2025-11-19_BTCUSD_ob200.data.zip",
+   "sha256": "bbd72f64b8323e1b1b1b780518da2902d9a016557d453502fa0811a45a053c5c",
+   "bytes": 234745771,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2025-12-04_BTCUSD_ob200.data.zip",
+   "sha256": "80a805cf7f11feae0d55a5d2bedd3c02b2906a1880fc4e66e9532ead8304ed17",
+   "bytes": 222814888,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2025-12-19_BTCUSD_ob200.data.zip",
+   "sha256": "7dbf78d3e0d441bdedca7632a53f40b0789e4bd743e2406486c85cee37d64baa",
+   "bytes": 134230163,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2026-01-03_BTCUSD_ob200.data.zip",
+   "sha256": "3f014ddbe25fc52c33ae3a124c4220f61af6769675244fb9a6551bd195fa3beb",
+   "bytes": 55647427,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2026-01-18_BTCUSD_ob200.data.zip",
+   "sha256": "a4cb2c61be66a244649fbd389b94ffa72b374375f7e577a49e54c4a0a35f8461",
+   "bytes": 43837177,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2026-02-02_BTCUSD_ob200.data.zip",
+   "sha256": "4fd128b2c4321e9bf93496a73e9ac7215e9096c23ee7a1e3dbd1f8a1621b3cf7",
+   "bytes": 181928931,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2026-02-17_BTCUSD_ob200.data.zip",
+   "sha256": "8fc8254659d222f715217a26e33b16a118db7f55d0884c4050643411d656f309",
+   "bytes": 117641570,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2026-03-04_BTCUSD_ob200.data.zip",
+   "sha256": "2a7d71dbe6bcfd9fd7f53af1507ad0808c1484c9bb39291d059a3afa1be32ee2",
+   "bytes": 161146572,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2026-03-19_BTCUSD_ob200.data.zip",
+   "sha256": "163b0fbfbdf1f588c6da446f4d561b35471d719a641ac8b5953058edf10528d5",
+   "bytes": 125431513,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2026-04-03_BTCUSD_ob200.data.zip",
+   "sha256": "1e79c1d8979dfa5798b7f8447838b5696c7291d60f29d0270eacfd838858f30d",
+   "bytes": 70194681,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2026-04-18_BTCUSD_ob200.data.zip",
+   "sha256": "d9cec7845ce6b9d6ffe76794309c850e0de67ee51926253fb6052eaca41bf848",
+   "bytes": 69686322,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2026-05-03_BTCUSD_ob200.data.zip",
+   "sha256": "f76d58bbfb05e015139b6ddc9de6cbbfc78ba70773ad7767c77e4172c4c56d66",
+   "bytes": 47345827,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2026-05-18_BTCUSD_ob200.data.zip",
+   "sha256": "05f30af91e00424e1511b41fdbaea279f37b10c17a5e9da2b2d9d7c1d6baa853",
+   "bytes": 95324937,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2026-06-02_BTCUSD_ob200.data.zip",
+   "sha256": "2ecd978cacefb80ba68733a8df4f46aceb0644abd7f99637d1e7387ddeb8e361",
+   "bytes": 105182649,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2026-06-17_BTCUSD_ob200.data.zip",
+   "sha256": "977d2694f49a36df418628a2c8e36b24e898bfc8407318657c4d9b0ef4dc9bc5",
+   "bytes": 78180867,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2026-07-02_BTCUSD_ob200.data.zip",
+   "sha256": "28f7c81f0e0d78c62694cc958af8c79ce9e163725bc6a6159eef513c1b253f64",
+   "bytes": 73620629,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2026-07-17_BTCUSD_ob200.data.zip",
+   "sha256": "f738a355c1b0dae303e46152d13c3abee7506bb7f3853410581f7f4e9cf9bd28",
+   "bytes": 62013410,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2026-08-01_BTCUSD_ob200.data.zip",
+   "sha256": "1373510263be5f12dd59be2a32379a58149873ce29fa8164832107d77cd0c5dc",
+   "bytes": 35284879,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2026-08-16_BTCUSD_ob200.data.zip",
+   "sha256": "c701ae6ec98da7f223e77946884e3d264fb4485b409ad3f45008c582e377db6f",
+   "bytes": 29591752,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2026-08-31_BTCUSD_ob200.data.zip",
+   "sha256": "1fba1e34beeffc6d70f2be4d0cbc2f8a68937796e707fad80c41ea200a22abbc",
+   "bytes": 71009901,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2026-09-15_BTCUSD_ob200.data.zip",
+   "sha256": "1017f66cf73a3e8392e4d4710af2e21d551d46872ba3b58ef231b712560074b4",
+   "bytes": 69599372,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2026-09-30_BTCUSD_ob200.data.zip",
+   "sha256": "2a8ed16d0a1312a2a8f979306b6faca4bdf8da860d0f0f1c84a1298b2aa4f154",
+   "bytes": 68635647,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2026-10-15_BTCUSD_ob200.data.zip",
+   "sha256": "0d6fe01028879d2a0ffc59594a9426a9e02d014cbc5f944efba6d988ab63a026",
+   "bytes": 73796115,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2026-10-30_BTCUSD_ob200.data.zip",
+   "sha256": "9614aec3f3dc5f76a927289dd6facb9d5512130192031fccf1a52f9e68de86fd",
+   "bytes": 79973926,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2026-11-14_BTCUSD_ob200.data.zip",
+   "sha256": "95d8ae2db3f43d2f0ebf086c6de3135ede48c218360b6ec3ee91250292d1d433",
+   "bytes": 121584535,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2026-11-29_BTCUSD_ob200.data.zip",
+   "sha256": "a8fd2055071aa8e8339a5218a3c8bc61d1aafe151b615afb2196a4f6e3b59d55",
+   "bytes": 58429871,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/inverse/BTCUSD/2026-12-14_BTCUSD_ob200.data.zip",
+   "sha256": "6e475bcb7192b8a06d02e4522051a84c32561abb1eb65be6e8a7ea305d09a1bb",
+   "bytes": 77168275,
+   "retrieved": "2026-12-24"
+  },
+  {
    "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2023-01-19_BTCUSDT_ob500.data.zip",
    "sha256": "9679056578ab57aa6018aaeb15d25de572effa15f78a9cfe9589b6d069510255",
    "bytes": 70417192,
@@ -305,6 +2721,1242 @@
    "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2023-06-03_BTCUSDT_ob500.data.zip",
    "sha256": "135397b202ccaf6172824082bdd559dd0d3e023e156670ebaea1a7cbee063023",
    "bytes": 66201865,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2023-06-18_BTCUSDT_ob500.data.zip",
+   "sha256": "cbcd23865aea602f76016bead168d6966488ee00634f113e2c56aa85f8eec0bc",
+   "bytes": 85712173,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2023-07-03_BTCUSDT_ob500.data.zip",
+   "sha256": "abb5e1b6ebebaef72057881327fc29215f30388a6585497a318b9656aa96fe74",
+   "bytes": 105303571,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2023-07-18_BTCUSDT_ob500.data.zip",
+   "sha256": "e0d3ab9ae2b173a6780be5b5dca04848debfd00817ed2106fd1a3dcc2620c2d8",
+   "bytes": 103832586,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2023-08-02_BTCUSDT_ob500.data.zip",
+   "sha256": "e99cffa54f4388cd4e90f863a3bf0da5130c3b7d6d4482d8289439cb05fa0e60",
+   "bytes": 114998059,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2023-08-17_BTCUSDT_ob500.data.zip",
+   "sha256": "ac7df2d95329f257a5f298d91106e79e53a3d6b8012036b85f5fa725b55f871c",
+   "bytes": 152780658,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2023-09-01_BTCUSDT_ob500.data.zip",
+   "sha256": "44830c9b20a4bb9a2598409ccc98d3ccf52193ae052cb277a2d2946fb0e42125",
+   "bytes": 125559738,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2023-09-16_BTCUSDT_ob500.data.zip",
+   "sha256": "6eeb11429988f5c6adedfa2b10c08d9d74e33e9856458b1ba902e17622555d55",
+   "bytes": 79086331,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2023-10-01_BTCUSDT_ob500.data.zip",
+   "sha256": "5d88654b850355e38f63c5e466fc31f0ff5e57c852374c6cad6e5987b1215708",
+   "bytes": 97707572,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2023-10-16_BTCUSDT_ob500.data.zip",
+   "sha256": "67b8458e46939331601439791abaae08bf1a782b0c27098219b960c2ba6f9b69",
+   "bytes": 220228381,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2023-10-31_BTCUSDT_ob500.data.zip",
+   "sha256": "5513023873b7d6b42932823d3e997613a7ff5bcdc66a756a5624d59ec050b491",
+   "bytes": 195080084,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2023-11-15_BTCUSDT_ob500.data.zip",
+   "sha256": "6b62fea94eed9238f5be28aaaf7fad0543dcf61d09bb5b0c2c211c763cdd2364",
+   "bytes": 252579169,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2023-11-30_BTCUSDT_ob500.data.zip",
+   "sha256": "fed24b915c351a37c0f2e59d9f4e709050a196448c9472002b263e8ddcc22ed8",
+   "bytes": 210295805,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2023-12-15_BTCUSDT_ob500.data.zip",
+   "sha256": "4fedffa135a2a7eb6f6d9568bb0a7c61e60ca14bd76a3bc199a08b524fbbc1af",
+   "bytes": 260472797,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2023-12-30_BTCUSDT_ob500.data.zip",
+   "sha256": "7d44f93bca604d3b1b52d75a14943a8ebb309e6b6ab8332baa4f842feaacdb2a",
+   "bytes": 207937620,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2024-01-14_BTCUSDT_ob500.data.zip",
+   "sha256": "c835a9a7a55b92e879e803ada15c3e23c253671522cb1892a4eb7aaee61aaf21",
+   "bytes": 213249856,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2024-01-29_BTCUSDT_ob500.data.zip",
+   "sha256": "fe55d3baa3527905239da3ce9c3d68b25eb5adb56d457069b5061ba6bc7a1ef4",
+   "bytes": 219936815,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2024-02-13_BTCUSDT_ob500.data.zip",
+   "sha256": "7cf77fee76fa4d5ae4b704953eedc405072bc9c8db06cd6ee3a03c30c576629c",
+   "bytes": 263499898,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2024-02-28_BTCUSDT_ob500.data.zip",
+   "sha256": "b374324aadc1721a8f8ac3d3d88338a7490a85d96768f118a1abf4b4e58f3559",
+   "bytes": 410422380,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2024-03-14_BTCUSDT_ob500.data.zip",
+   "sha256": "199107af591b6371fa85dc50b3060b9fee85551ca937b9aa9127ede307600cd5",
+   "bytes": 342546674,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2024-03-29_BTCUSDT_ob500.data.zip",
+   "sha256": "a54a80225c7c0c5337114cf007753ee48018b370f90a8de3e225a1d4922467ea",
+   "bytes": 228288091,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2024-04-13_BTCUSDT_ob500.data.zip",
+   "sha256": "800c5ec5c57a89375ecacaa58ee14bc8fb98347b9feb4dd60a9dad69b12dd673",
+   "bytes": 337235313,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2024-04-28_BTCUSDT_ob500.data.zip",
+   "sha256": "ac035e461994d0077bb1e82929e4d7248b7dc4786a2cdb3b6f12b5045e0668b2",
+   "bytes": 170130180,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2024-05-13_BTCUSDT_ob500.data.zip",
+   "sha256": "46b07b260adecf8a9c6d27cab2bb78125f21326224a39b6b9264a7e3a77175af",
+   "bytes": 231484674,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2024-05-28_BTCUSDT_ob500.data.zip",
+   "sha256": "e38cefd9c67b577e6d2a3094f48d7c54802f3fe449f4eada64d97aaee14c5f07",
+   "bytes": 206518163,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2024-06-12_BTCUSDT_ob500.data.zip",
+   "sha256": "fbeb0582bf4f954674b653f62d5b45ffdb5a5fc08982923862e3d79c7a0ceadb",
+   "bytes": 201769637,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2024-06-27_BTCUSDT_ob500.data.zip",
+   "sha256": "9062a7b6241dd07e69b7c928128af0d652d42e307a59cf3141a960c4dcf4bfa0",
+   "bytes": 196441412,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2024-07-12_BTCUSDT_ob500.data.zip",
+   "sha256": "237eed09b5dda24dedd37e4411d44cb73cbe3b4d8f1233e3bd8ec4e4a90a89ec",
+   "bytes": 256890531,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2024-07-27_BTCUSDT_ob500.data.zip",
+   "sha256": "b9ac42bfb97f9708ebe490f7828c3fa62eca8be49c06be0a601859313ef24462",
+   "bytes": 216279606,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2024-08-11_BTCUSDT_ob500.data.zip",
+   "sha256": "37d937d281d32f5b764a3627f1a249a29444ab921b76fe98fc29a482f4e9f0c6",
+   "bytes": 222268995,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2024-08-26_BTCUSDT_ob500.data.zip",
+   "sha256": "d06a6acd0dafac427b0666710832f496401b7bb39a8ba404d607c82809801d44",
+   "bytes": 230300418,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2024-09-10_BTCUSDT_ob500.data.zip",
+   "sha256": "cb17b9d038c118f340ecb8b3f5629253952041c57c32f9dd261adf499db85329",
+   "bytes": 274374267,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2024-09-25_BTCUSDT_ob500.data.zip",
+   "sha256": "c8d697960c75c37915db4e5018f02f1718037d65e05706ebf9f3ef63d2ed1f42",
+   "bytes": 203984338,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2024-10-10_BTCUSDT_ob500.data.zip",
+   "sha256": "e2739c01463d1766fd5bdd6156632e44858e38b5baeda843605ea2ccc2747e87",
+   "bytes": 249033934,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2024-10-25_BTCUSDT_ob500.data.zip",
+   "sha256": "13e577e7fc92608bbc00979c90ce9ff5d5580bd87769bfb9274db4fa2b3c6e67",
+   "bytes": 257826793,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2024-11-09_BTCUSDT_ob500.data.zip",
+   "sha256": "6ef8514035cb219d80cd45076a2d36d0750209e044b66ed54b135f7fa1c0aa28",
+   "bytes": 186815243,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2024-11-24_BTCUSDT_ob500.data.zip",
+   "sha256": "75a1b08bf7db492adbe6b1499b2923ded13a2ce5110d67010de1dbfc58fc07e8",
+   "bytes": 235630399,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2024-12-09_BTCUSDT_ob500.data.zip",
+   "sha256": "b5ef5b7daf437c3e0fc279e3bfa8f18d4db135dd1d1e88711bb32fad3a4a4282",
+   "bytes": 442684628,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2024-12-24_BTCUSDT_ob500.data.zip",
+   "sha256": "14dc48747808eb0b13223a49556268ec865eabca6fd998d4bdb77dedd3b67be1",
+   "bytes": 321912857,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2025-01-08_BTCUSDT_ob500.data.zip",
+   "sha256": "b810d0f7cdbbcc51581428e535883728f21cdbd08901bb532f52de9f60a128e7",
+   "bytes": 457165167,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2025-01-23_BTCUSDT_ob500.data.zip",
+   "sha256": "d8fa75162bb947648c9f420e321e3d4f71ac1c9bf7d4532e19c599924c287dd6",
+   "bytes": 539784262,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2025-02-07_BTCUSDT_ob500.data.zip",
+   "sha256": "16b615d389b6bf581124ce7866b597ec7a17da50a0466c399a9b8d2b7cd5305f",
+   "bytes": 397975604,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2025-02-22_BTCUSDT_ob500.data.zip",
+   "sha256": "e9567f35499e160c305a833f7b8749320fd96d40b4582275c0c8fa46fdfdf738",
+   "bytes": 179672267,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2025-03-09_BTCUSDT_ob500.data.zip",
+   "sha256": "95dc8dcba47e7159b8cb47f81735375723a7e1341de688f115c01c9731e94080",
+   "bytes": 487840554,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2025-03-24_BTCUSDT_ob500.data.zip",
+   "sha256": "b145a493b8ff0a50f7ebfc24dbcc4d2ab09b090d0b24676b78a9c569475785d8",
+   "bytes": 357511858,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2025-04-08_BTCUSDT_ob500.data.zip",
+   "sha256": "15b60dca15f332dcb5cb7eaa6edf17b3d4faa7045a4fa49fa71764d334868dc2",
+   "bytes": 595934927,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2025-04-23_BTCUSDT_ob500.data.zip",
+   "sha256": "66b311da203443813b9f7013cedb76448c765c1463be9f5fa3ebb2e8363bfade",
+   "bytes": 372680242,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2025-05-08_BTCUSDT_ob500.data.zip",
+   "sha256": "cd79fd8d0a1efdd0c94e3ac4b0e0e6a7974f192787d173878d4e993b9030380f",
+   "bytes": 396334729,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2025-05-23_BTCUSDT_ob500.data.zip",
+   "sha256": "8279bcd81300663902833a068a360792c1fcb1c6498e432cfc3762e6558c8bda",
+   "bytes": 395097751,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2025-06-07_BTCUSDT_ob500.data.zip",
+   "sha256": "eecf38b35e67e81466afac284269211ee04d5167e47c898bea1698323a5a001d",
+   "bytes": 187017165,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2025-06-22_BTCUSDT_ob500.data.zip",
+   "sha256": "1f1e10fa289edca629d44e64ac548a655aca03918898c606d4268b88cbb97e56",
+   "bytes": 419607410,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2025-07-07_BTCUSDT_ob500.data.zip",
+   "sha256": "9ab74f1af416b6294874931b39176edb0d88bf360b49224ac52c587238c21b26",
+   "bytes": 209553574,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2025-07-22_BTCUSDT_ob500.data.zip",
+   "sha256": "669856be62d5dc281a3d08aeb633d98794c8565d737bcc170c4762429743450e",
+   "bytes": 308727813,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2025-08-06_BTCUSDT_ob500.data.zip",
+   "sha256": "396f4beb6a3c1296121351b7137ca3ca9285a66027b0fda3c1de2dc7abfda712",
+   "bytes": 251776707,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2025-08-21_BTCUSDT_ob200.data.zip",
+   "sha256": "c87b5cb2e8eaad2203c654739e6a2d5709b09097b01d30ccd169026f1f114ca1",
+   "bytes": 155822135,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2025-09-05_BTCUSDT_ob200.data.zip",
+   "sha256": "eca5e308847e8b849fb56e3a8355381d79092bd822edf6317fc6e70962f9a99e",
+   "bytes": 181715833,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2025-09-20_BTCUSDT_ob200.data.zip",
+   "sha256": "33f0b3f3852dfc37f10f7e44f2619289f00f9b31374857774deb3ab9a7dede74",
+   "bytes": 67649228,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2025-10-05_BTCUSDT_ob200.data.zip",
+   "sha256": "7b7a6726f29b10ffdd44d0e3d5c7e45e4a28f7ea388550d86cd2bac8cc63d8e4",
+   "bytes": 153307679,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2025-10-20_BTCUSDT_ob200.data.zip",
+   "sha256": "1adb2626cddd22588a1bcc504ecd78c1e904e7ebcfa5669274160a54b8e07e50",
+   "bytes": 197088891,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2025-11-04_BTCUSDT_ob200.data.zip",
+   "sha256": "e56232a01e647932eac7df9adcd7f98eca7562106dc01518d81fbd15baacfe34",
+   "bytes": 332006476,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2025-11-19_BTCUSDT_ob200.data.zip",
+   "sha256": "2b8546493dbceedd668bc16fecc374f57111c405b3df16516c01507237da6311",
+   "bytes": 291149238,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2025-12-04_BTCUSDT_ob200.data.zip",
+   "sha256": "d0c78ab3d6dc7cc5087031c8a471d5d2f172a067f1b47519a2d8d7023d3715e4",
+   "bytes": 234409189,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2025-12-19_BTCUSDT_ob200.data.zip",
+   "sha256": "183f6ef97a80257e9b2a6be1a35c303006387a72dc0b7b47c1113721f77977d4",
+   "bytes": 251743400,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2026-01-03_BTCUSDT_ob200.data.zip",
+   "sha256": "5bf820e9419bc1cf6f5419328afd2e19e35be2214c98e51528841ab283a1014d",
+   "bytes": 123772208,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2026-01-18_BTCUSDT_ob200.data.zip",
+   "sha256": "84e1d6c793d38f77fd03db32afdd2f69714020735077f1914189df655891d296",
+   "bytes": 107889001,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2026-02-02_BTCUSDT_ob200.data.zip",
+   "sha256": "61aff6c1aa476ab5b5b9484ecc974f7cd11a275bac54cbc43e8ff8b685385fc9",
+   "bytes": 379360490,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2026-02-17_BTCUSDT_ob200.data.zip",
+   "sha256": "c78497dc0467e340bc147af544002858c2bc3e008e102368f134fb438171a0f9",
+   "bytes": 263116060,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2026-03-04_BTCUSDT_ob200.data.zip",
+   "sha256": "c4e3af554b73cd15a611a386c8d0ca0634f066885224c7e4cf9d8a1e13bd04a0",
+   "bytes": 314404451,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2026-03-19_BTCUSDT_ob200.data.zip",
+   "sha256": "ea60a1c630e6485633e1acc39845751d926ed8450f446c1d2116df76700a8f26",
+   "bytes": 273931005,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2026-04-03_BTCUSDT_ob200.data.zip",
+   "sha256": "39f41badb18583904567379cc0c6446fa3ae5495105d236fcc4f77e9df227b14",
+   "bytes": 153251170,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2026-04-18_BTCUSDT_ob200.data.zip",
+   "sha256": "70a291364453e391c4060e0a0fb5f79473cb082b3307b4427dbdc81e4219f309",
+   "bytes": 145096340,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2026-05-03_BTCUSDT_ob200.data.zip",
+   "sha256": "507c3b65d36d08b55657399273711b0eb1f088afe145a6c240f1d492d4a597d8",
+   "bytes": 100207740,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2026-05-18_BTCUSDT_ob200.data.zip",
+   "sha256": "8a2643b1174a4a3f3fd15965170e1ce2d1f695823c775f06513e6ef04965573a",
+   "bytes": 193404984,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2026-06-02_BTCUSDT_ob200.data.zip",
+   "sha256": "93c4faeab5f0e98e73750ef9832a4bf1556dfdc4e96bcc84b61dbac2e5a437ec",
+   "bytes": 260817441,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2026-06-17_BTCUSDT_ob200.data.zip",
+   "sha256": "f75f990d6165590ade644d0d21572fca83a405653901bc2ec34a501388eaf8f7",
+   "bytes": 203148420,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2026-07-02_BTCUSDT_ob200.data.zip",
+   "sha256": "46ec0361f1712d910ee62cab78ad9063e0c29a55701fc70a6853e917511cdd1c",
+   "bytes": 208686401,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2026-07-17_BTCUSDT_ob200.data.zip",
+   "sha256": "013db5345a8cebc8422350898f2e9aa59244e215791269fe3cbb339739555d0f",
+   "bytes": 168416966,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2026-08-01_BTCUSDT_ob200.data.zip",
+   "sha256": "d89b38a66d57968a25473a1a176e6e7c76ae2e841b59316aa0ea270dee5ddc96",
+   "bytes": 85745972,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2026-08-16_BTCUSDT_ob200.data.zip",
+   "sha256": "710795afd052c3fd3bcb5d9303fae810b31852e2afb931caf66b69ac3f5c5a14",
+   "bytes": 69613259,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2026-08-31_BTCUSDT_ob200.data.zip",
+   "sha256": "254f57cb02a8642fc9116bc530d6ff590df1273d457eb0d922f94601b57bc808",
+   "bytes": 197432805,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2026-09-15_BTCUSDT_ob200.data.zip",
+   "sha256": "18ce9614a06a8efb047497704dd3679d39b77a454a38b3c9184e77c613273502",
+   "bytes": 201101905,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2026-09-30_BTCUSDT_ob200.data.zip",
+   "sha256": "b562eb954e76774ccd23a29c3e1fb493cce5d20f2d94e722d4157c647310d88c",
+   "bytes": 217352218,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2026-10-15_BTCUSDT_ob200.data.zip",
+   "sha256": "dabc4bbca9384136fa47ff6fe45cb3d951b69f5ccb26b86c1e98d9c34c3795d9",
+   "bytes": 283582865,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2026-10-30_BTCUSDT_ob200.data.zip",
+   "sha256": "6662a5247ce0b3030eacaffcd97c1d210d90c7941c15cdd26ba5969dd1ffd3d0",
+   "bytes": 295531862,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2026-11-14_BTCUSDT_ob200.data.zip",
+   "sha256": "e1015c261a807cc6e1cbd806e2b0b16f32465b2f6be3354369638dc34a03b4a4",
+   "bytes": 329995083,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2026-11-29_BTCUSDT_ob200.data.zip",
+   "sha256": "6700b2cbc7cfcf2c8a42282782c9967e31ecedc70b33fbe121cc090687f21a50",
+   "bytes": 175764779,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/2026-12-14_BTCUSDT_ob200.data.zip",
+   "sha256": "e31429184fc89d9ebef1e12bfa8c9b4c2b43022dbe425824aa9b076cfcfde437",
+   "bytes": 259281641,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETHUSDT/2025-05-08_ETHUSDT_ob500.data.zip",
+   "sha256": "e0648ad52dbacf1d1fa15c125f342c6623c413e8d233c85a9d73019d2562a981",
+   "bytes": 424007704,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETHUSDT/2025-05-23_ETHUSDT_ob500.data.zip",
+   "sha256": "d4c25626022ddbc85227abad7cfa4a255e29505d0604f0a5c34538a0f5cf8a39",
+   "bytes": 368312572,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETHUSDT/2025-06-07_ETHUSDT_ob500.data.zip",
+   "sha256": "57eddd1014533d310d927167bd899308f59a5a4e90b8efebf0e5986347a8d66b",
+   "bytes": 175481288,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETHUSDT/2025-06-22_ETHUSDT_ob500.data.zip",
+   "sha256": "597f466afeb3c00acefee71b3a77512d4532e3b4e55ac0a413efc981e96738be",
+   "bytes": 389543618,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETHUSDT/2025-07-07_ETHUSDT_ob500.data.zip",
+   "sha256": "ed47d65fdda6ee27b7d6866f95cd5c73473365a8bd8e3954b689fa323c727f7e",
+   "bytes": 211569741,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETHUSDT/2025-07-22_ETHUSDT_ob500.data.zip",
+   "sha256": "49f71df852d472255d4e2fb76ddb4b42dabd551628e6c83441c71e66c2c31ac1",
+   "bytes": 308074568,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETHUSDT/2025-08-06_ETHUSDT_ob500.data.zip",
+   "sha256": "8c7406e19592ed82c4f31a5f21cfa529e51795a0749031a2a510e201a7fa7017",
+   "bytes": 273233528,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETHUSDT/2025-08-21_ETHUSDT_ob200.data.zip",
+   "sha256": "b3c28e849a6743ca7a9434459cc47b381ad8bbe58e61651353e3b4b956413be9",
+   "bytes": 238350839,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETHUSDT/2025-09-05_ETHUSDT_ob200.data.zip",
+   "sha256": "0840e6fff6e259b3ddfb290b53770c93983007beb7b93d4e7f91da5cdebde7d5",
+   "bytes": 218797373,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETHUSDT/2025-09-20_ETHUSDT_ob200.data.zip",
+   "sha256": "c810b10f0ddb7ecda40fbebe3e9f5408d43fd228e8cd7c3581f608e602644a95",
+   "bytes": 81830787,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETHUSDT/2025-10-05_ETHUSDT_ob200.data.zip",
+   "sha256": "46e61bea408ec64bfcd9a6f8d32ae42d3aa7ff57f6dec72e91e2c682d9e83535",
+   "bytes": 164476651,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETHUSDT/2025-10-20_ETHUSDT_ob200.data.zip",
+   "sha256": "fc8663a87532940aae63e3f152b92a65607e9d7eb0624033fb834d942e5e75ea",
+   "bytes": 209147897,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETHUSDT/2025-11-04_ETHUSDT_ob200.data.zip",
+   "sha256": "9ce9cc86173cc92c6eb9c975b810bce3838a99ef230a3239dead14597ac93449",
+   "bytes": 368484031,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETHUSDT/2025-11-19_ETHUSDT_ob200.data.zip",
+   "sha256": "567ccdcc667cf94b6487c66ac6628abdd2ed1478c3ec4a81bce029f9f767273f",
+   "bytes": 301988599,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETHUSDT/2025-12-04_ETHUSDT_ob200.data.zip",
+   "sha256": "2337e9d19a448910b9c0ca787dbbc0356e0e0d9b3078323e84807ee0376221f9",
+   "bytes": 233357882,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETHUSDT/2025-12-19_ETHUSDT_ob200.data.zip",
+   "sha256": "c976e7c7947082c5ff5dd1803b4c68c203a6a590c251666a7d7da717563415cf",
+   "bytes": 244358187,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETHUSDT/2026-01-03_ETHUSDT_ob200.data.zip",
+   "sha256": "b2d28c500330958882f545e5c6fa054cfd7e20ca10e7d872095014d976523a5d",
+   "bytes": 104776359,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETHUSDT/2026-01-18_ETHUSDT_ob200.data.zip",
+   "sha256": "15b8a42af68baaf37f0b2d14f9138d347bf16e34aa1b5f84a3ac9d9c4ef64bb1",
+   "bytes": 103440758,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETHUSDT/2026-02-02_ETHUSDT_ob200.data.zip",
+   "sha256": "0504126c87a5a7f686c84ab3e94c0cef0fa433b4d043895a6aafa5cf8c20afff",
+   "bytes": 377709995,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETHUSDT/2026-02-17_ETHUSDT_ob200.data.zip",
+   "sha256": "8fa1c1f82824b2343faba50a391a7830fb0f359514a37ff100a48dd2a95dd57a",
+   "bytes": 206742709,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETHUSDT/2026-03-04_ETHUSDT_ob200.data.zip",
+   "sha256": "557f6afb47f2854c68e4686b823da45e5912fdf93894977a77515636a1eb4af1",
+   "bytes": 295892549,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETHUSDT/2026-03-19_ETHUSDT_ob200.data.zip",
+   "sha256": "afa6f985e2239a3d7e1376d83a904411f71fd025af725da8a230c17ac6166ee2",
+   "bytes": 253757729,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETHUSDT/2026-04-03_ETHUSDT_ob200.data.zip",
+   "sha256": "f88e7d71eb39e6faca2a0172a988750360eb693a2f1d74b758ecbab2d1b02c6b",
+   "bytes": 118413811,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETHUSDT/2026-04-18_ETHUSDT_ob200.data.zip",
+   "sha256": "3e759626210660f37de93514a5fe56a02d3659d88b7928efc096d912b1dbf7f7",
+   "bytes": 118045772,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETHUSDT/2026-05-03_ETHUSDT_ob200.data.zip",
+   "sha256": "aeb8f639396f51fab0f923f01f5ab6d73104f4eedbb23aeb1dbb2dc19435db13",
+   "bytes": 94721964,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETHUSDT/2026-05-18_ETHUSDT_ob200.data.zip",
+   "sha256": "cf70f18413e0a21e15c6a7073f36096a7fcf36fe9fc15afeb30317107641a631",
+   "bytes": 210618891,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETHUSDT/2026-06-02_ETHUSDT_ob200.data.zip",
+   "sha256": "728f6f89841a96a72e9c096d940202c67d7cccdd4ef49d8146e16d2914e7ca9f",
+   "bytes": 259601591,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETHUSDT/2026-06-17_ETHUSDT_ob200.data.zip",
+   "sha256": "7d09f9dd9d02502290b2bcf0d112e99c5cc2c2c57f6d21e75addc0d6f8338558",
+   "bytes": 204451244,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETHUSDT/2026-07-02_ETHUSDT_ob200.data.zip",
+   "sha256": "32ffb62cd066d54b95d19fca8b2e5e0814c9ba42bc437185bbaa9cac7b21c76e",
+   "bytes": 196741292,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETHUSDT/2026-07-17_ETHUSDT_ob200.data.zip",
+   "sha256": "350fb1ec0e74b030f7a43ccef80218362a8e857980b88a70318aee844f34bc69",
+   "bytes": 175121904,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETHUSDT/2026-08-01_ETHUSDT_ob200.data.zip",
+   "sha256": "41c07e543fcae738fd980869ddade104f987a36eeb46cbf70c0015003147255a",
+   "bytes": 76071081,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETHUSDT/2026-08-16_ETHUSDT_ob200.data.zip",
+   "sha256": "c5b77ad3cc1800209f9fe66c4edc44239fe9650ca12e4be993546cad8b2d9f3d",
+   "bytes": 48774949,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETHUSDT/2026-08-31_ETHUSDT_ob200.data.zip",
+   "sha256": "9b9769ea70f162305c50f2d17434fe35410853b1caa5e49c4edf3a539f27c144",
+   "bytes": 156263306,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETHUSDT/2026-09-15_ETHUSDT_ob200.data.zip",
+   "sha256": "f1de9ec689b8ac6aa999465fdb84d83e857409789e8f3c8156b94292599d5ca4",
+   "bytes": 179025484,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETHUSDT/2026-09-30_ETHUSDT_ob200.data.zip",
+   "sha256": "ef11adf6bad5cde14620e80a49f44b15a081e4529008f208536bf3340183a5da",
+   "bytes": 142011007,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETHUSDT/2026-10-15_ETHUSDT_ob200.data.zip",
+   "sha256": "8abbed5198fe3ad873542be387f20afb9d713ec68fe15e2d3e5b277c4213db33",
+   "bytes": 272265117,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETHUSDT/2026-10-30_ETHUSDT_ob200.data.zip",
+   "sha256": "f17a79dd75ad3f58d49fb7a3afcbfce66e6ae0b40a9351c4dec147a2532176a6",
+   "bytes": 263614884,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETHUSDT/2026-11-14_ETHUSDT_ob200.data.zip",
+   "sha256": "58878e75a1bc1f8e141bcf420ac014bfbceef37aebf1dcf611cb8d1f46a0cc27",
+   "bytes": 284792677,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETHUSDT/2026-11-29_ETHUSDT_ob200.data.zip",
+   "sha256": "11dee3808b23e35c195802cbed9676960c01f84a946eab2da7ee785a0e2b92bc",
+   "bytes": 166274901,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/linear/ETHUSDT/2026-12-14_ETHUSDT_ob200.data.zip",
+   "sha256": "41f39f99a9a986dbad650944a9b29893e7bf3f56ea8970715581ed732d3f46cd",
+   "bytes": 214019767,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/BTCUSDT/2025-05-08_BTCUSDT_ob200.data.zip",
+   "sha256": "4f33ee43c87e7ff1781e10c6fbbb4920cd916f3286ac9ec32ec9c5e213c4e6bb",
+   "bytes": 122610834,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/BTCUSDT/2025-05-23_BTCUSDT_ob200.data.zip",
+   "sha256": "03045470f840b5da4d7e3e791fc9ebc35874025bafbf31d9c60a41a805eeb161",
+   "bytes": 126227738,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/BTCUSDT/2025-06-07_BTCUSDT_ob200.data.zip",
+   "sha256": "cbb5dc8ebfa079ffb9f787bc67d826bba5ffe1b621500116bc64141ad619e651",
+   "bytes": 66067287,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/BTCUSDT/2025-06-22_BTCUSDT_ob200.data.zip",
+   "sha256": "162b70eacb3f92e4f01b0f2e2f28ea86ad5f9e7552904e7d9b93096cc4ee0e7d",
+   "bytes": 97501714,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/BTCUSDT/2025-07-07_BTCUSDT_ob200.data.zip",
+   "sha256": "f01e53fdc72c1c595ed667a6610e64351895bd9d11e85f1ed237e78342196156",
+   "bytes": 74208847,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/BTCUSDT/2025-07-22_BTCUSDT_ob200.data.zip",
+   "sha256": "5f32957bffc664de1558e96114257e0c3978c136775188e2a3a5d67c58cba945",
+   "bytes": 90698489,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/BTCUSDT/2025-08-06_BTCUSDT_ob200.data.zip",
+   "sha256": "3a06d8e1c379b448392b8d22b2a18e96b048a4205a853e89b77b76bc602d77f1",
+   "bytes": 70303220,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/BTCUSDT/2025-08-21_BTCUSDT_ob200.data.zip",
+   "sha256": "307ad25a528555765f3792525886d219b6e9704d3695bcf49d23bcf26b60ddbb",
+   "bytes": 86031308,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/BTCUSDT/2025-09-05_BTCUSDT_ob200.data.zip",
+   "sha256": "c3eff53d624ed676ed3dcb3ac05c01a5ca3ba66b6e001343429f8bd9d6448b2a",
+   "bytes": 83329883,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/BTCUSDT/2025-09-20_BTCUSDT_ob200.data.zip",
+   "sha256": "6e383665cdc497e4db7da1156c8d069e48a26ff3a71b1b76ebddac9421252da1",
+   "bytes": 26967529,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/BTCUSDT/2025-10-05_BTCUSDT_ob200.data.zip",
+   "sha256": "e71726dce89255a8124ea8f56d28e3699c316573187ee9e31a476d8478ef4d40",
+   "bytes": 55363025,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/BTCUSDT/2025-10-20_BTCUSDT_ob200.data.zip",
+   "sha256": "406c8c9dcc1538b27c58a1932cd12a7e6503faef6f214311826bbcefa3ad4a8e",
+   "bytes": 76235588,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/BTCUSDT/2025-11-04_BTCUSDT_ob200.data.zip",
+   "sha256": "910488de7e4098d1dcaab81c48341a60e9a924b721f4f2519bfd4ff287bd6b63",
+   "bytes": 100074554,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/BTCUSDT/2025-11-19_BTCUSDT_ob200.data.zip",
+   "sha256": "b59c841fc86b5885f0d59d869651459265f4206e5b824e31c9d8a7efd9709114",
+   "bytes": 91528506,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/BTCUSDT/2025-12-04_BTCUSDT_ob200.data.zip",
+   "sha256": "7ab31b597177fa4f1e028916465a316f90489a48cdcdb727c56be11a6e156974",
+   "bytes": 77128992,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/BTCUSDT/2025-12-19_BTCUSDT_ob200.data.zip",
+   "sha256": "5f95dd6bd4df6179311462ee36e80b0bb10564340c99422116d6c1f8e20c6da2",
+   "bytes": 71973136,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/BTCUSDT/2026-01-03_BTCUSDT_ob200.data.zip",
+   "sha256": "def93828878a046e9db2e86c6d6f777e94b122e649f1935f1d19ef96b3c693ba",
+   "bytes": 33916064,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/BTCUSDT/2026-01-18_BTCUSDT_ob200.data.zip",
+   "sha256": "740209014882cc7df6a21c3cfbd325f6626a4c1450ac8b8ac7378967ecfec4d4",
+   "bytes": 30842867,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/BTCUSDT/2026-02-02_BTCUSDT_ob200.data.zip",
+   "sha256": "88862993be587439ce966f5e678b0334776286f97293f4f0b0269833948ebd5c",
+   "bytes": 116132276,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/BTCUSDT/2026-02-17_BTCUSDT_ob200.data.zip",
+   "sha256": "819f9247f2b8f5b757122aa35eba22e525a669f72b3fd80d38ef2607f7cb9352",
+   "bytes": 67967701,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/BTCUSDT/2026-03-04_BTCUSDT_ob200.data.zip",
+   "sha256": "db3e6173278f8d71426e3a2bc2969682603ca94313bf96fad45d9e486b0edebd",
+   "bytes": 101831416,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/BTCUSDT/2026-03-19_BTCUSDT_ob200.data.zip",
+   "sha256": "2f639549f8a8f0680e3a9b683985d5e0e9106e66772ca8e294011d02493c5029",
+   "bytes": 103142749,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/BTCUSDT/2026-04-03_BTCUSDT_ob200.data.zip",
+   "sha256": "0f780e941fa3e4636b1bd6181b3f9682507acc2799c118ec5eeea7953e1c373b",
+   "bytes": 69427490,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/BTCUSDT/2026-04-18_BTCUSDT_ob200.data.zip",
+   "sha256": "b6ea95dca8606d26c49d31e7600e0ca767229173b08381ec03f345e148b9004d",
+   "bytes": 48613097,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/BTCUSDT/2026-05-03_BTCUSDT_ob200.data.zip",
+   "sha256": "63498743a7bb817cab78bb104fcfc511be53730827234d5fdd817617db55f885",
+   "bytes": 28807160,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/BTCUSDT/2026-05-18_BTCUSDT_ob200.data.zip",
+   "sha256": "359a7d0d613d0d8dcdaa1ba3bdc4ccc8a70d3011b709de92e6f14c640e3bbd84",
+   "bytes": 67798741,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/BTCUSDT/2026-06-02_BTCUSDT_ob200.data.zip",
+   "sha256": "aea2308edef9a1cf90dc90e9271200b947cdb8e57682d20463caa0f6c8ec0037",
+   "bytes": 94346658,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/BTCUSDT/2026-06-17_BTCUSDT_ob200.data.zip",
+   "sha256": "04e11df2a4e24164542e2ea877e856b8fa9b0c534de2fac7ad41136db17a7e1f",
+   "bytes": 71885342,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/BTCUSDT/2026-07-02_BTCUSDT_ob200.data.zip",
+   "sha256": "a8434b7b7a3e5f615b3d1cd6b78a6930b6f0e5e48cdbbc628991049c22133bf2",
+   "bytes": 76583578,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/BTCUSDT/2026-07-17_BTCUSDT_ob200.data.zip",
+   "sha256": "23860de73483a7fe4498b183d34f26b8949e5f88c0fa7d27d2ef565d1b4db02a",
+   "bytes": 60957591,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/BTCUSDT/2026-08-01_BTCUSDT_ob200.data.zip",
+   "sha256": "a92ad77d410450151c4f866a7fcea407d2fc8ca9457ff35c35aebde29d80dcbf",
+   "bytes": 29354465,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/BTCUSDT/2026-08-16_BTCUSDT_ob200.data.zip",
+   "sha256": "afde94d70d45fefeab24b1f1ff331a471cc18820d39b340ecb5d93bd21bb922a",
+   "bytes": 18156824,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/BTCUSDT/2026-08-31_BTCUSDT_ob200.data.zip",
+   "sha256": "bcbd223b0429ee54564238c6e16f21c2eebd941d08b0d58ae6c309bdd5c2e42d",
+   "bytes": 64411367,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/BTCUSDT/2026-09-15_BTCUSDT_ob200.data.zip",
+   "sha256": "99cb3cf56d1592bd113ca8bf23f549c87e2226820f94b68bac553ccd666594bf",
+   "bytes": 59443628,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/BTCUSDT/2026-09-30_BTCUSDT_ob200.data.zip",
+   "sha256": "40e3aadecebab8e9b24b14c99619010c05698723bbc6767bf8c2fb8e4c60ea02",
+   "bytes": 63263003,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/BTCUSDT/2026-10-15_BTCUSDT_ob200.data.zip",
+   "sha256": "9a06d90d0f890255845b267d88e74c64e48b860ca2b7a70c2f8ec576f86a32b7",
+   "bytes": 77273065,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/BTCUSDT/2026-10-30_BTCUSDT_ob200.data.zip",
+   "sha256": "b8e5b0e5cc5a59e1ebdecfbb73e98215e9247cc9948b740289a01007482c2514",
+   "bytes": 70375044,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/BTCUSDT/2026-11-14_BTCUSDT_ob200.data.zip",
+   "sha256": "314fdb8db3fda95035d4c59a7e01136907cd5f381a15ae623fc6d15eb2d573dc",
+   "bytes": 102429266,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/BTCUSDT/2026-11-29_BTCUSDT_ob200.data.zip",
+   "sha256": "4244a928eb2b69b0bdf34495668a0696fc7d5a16a897273bcca80d14ffb81dc3",
+   "bytes": 59345570,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/BTCUSDT/2026-12-14_BTCUSDT_ob200.data.zip",
+   "sha256": "4c76324d9be0b0234b3bb73674f0119aabdb75d9dd4a1bea2b8d223d4c31166d",
+   "bytes": 82791333,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/ETHUSDT/2025-05-08_ETHUSDT_ob200.data.zip",
+   "sha256": "55c34a528b176aa0abd514985d474e94e2e7fb12da80d2abcf8e735de5bf9f7d",
+   "bytes": 131980164,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/ETHUSDT/2025-05-23_ETHUSDT_ob200.data.zip",
+   "sha256": "1771f62c16ab9a9b091e225ede041b163be8b08ba677b8714bed9e0944b346b7",
+   "bytes": 121417181,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/ETHUSDT/2025-06-07_ETHUSDT_ob200.data.zip",
+   "sha256": "54d8e80a88fb591ff4f5d28fe750dded17fc8cde6c2a6a5e6046b3e8d56a4535",
+   "bytes": 53355480,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/ETHUSDT/2025-06-22_ETHUSDT_ob200.data.zip",
+   "sha256": "bac78c07391971b561637b21730da79dd75e9d1d856e6e37989dfd7665b71333",
+   "bytes": 98751714,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/ETHUSDT/2025-07-07_ETHUSDT_ob200.data.zip",
+   "sha256": "efcd4841cf2b03725e5664d0a68fd3f8823241c229bae2a97f2905188412c4e7",
+   "bytes": 72221563,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/ETHUSDT/2025-07-22_ETHUSDT_ob200.data.zip",
+   "sha256": "9341ee37b0f8493934e101848dd7a8cbacc126d2fa8100ff8624c2432e40d563",
+   "bytes": 112582997,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/ETHUSDT/2025-08-06_ETHUSDT_ob200.data.zip",
+   "sha256": "3c91b3b0032e86e1ef3cf66dda34d2b81dcb501f04dfb3a4cdeae74913c7bdfa",
+   "bytes": 92412454,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/ETHUSDT/2025-08-21_ETHUSDT_ob200.data.zip",
+   "sha256": "71206815f1de3f61bc3c080418d62f7c791701688a3b67355b77d6b01a70f75b",
+   "bytes": 106433318,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/ETHUSDT/2025-09-05_ETHUSDT_ob200.data.zip",
+   "sha256": "041c647dc2c2cee12478c142db816086d6d41321394aeb4288c07a709464c66f",
+   "bytes": 100434669,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/ETHUSDT/2025-09-20_ETHUSDT_ob200.data.zip",
+   "sha256": "24be4d342ba5ba2b9026665c0e1d9411c33b1253344ceef04f58886abac3f0d4",
+   "bytes": 34786296,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/ETHUSDT/2025-10-05_ETHUSDT_ob200.data.zip",
+   "sha256": "fe3291e36f3419e2f31cfe19471811afe6c37effc9c28fa9668ed72fd532a7cb",
+   "bytes": 65187178,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/ETHUSDT/2025-10-20_ETHUSDT_ob200.data.zip",
+   "sha256": "29659981479caceb1268e1e9972495df3a6996720b1ca3e46a7fdb90a4acba06",
+   "bytes": 76519879,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/ETHUSDT/2025-11-04_ETHUSDT_ob200.data.zip",
+   "sha256": "47e007e4b5fc334e2f5707387491e9da613be2f754339879130e7e6328a22688",
+   "bytes": 116284473,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/ETHUSDT/2025-11-19_ETHUSDT_ob200.data.zip",
+   "sha256": "b1021a9b80d3bb6e732ada223cba6ddf89b75b9f324b42d6656a2b003e3ce19f",
+   "bytes": 95617072,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/ETHUSDT/2025-12-04_ETHUSDT_ob200.data.zip",
+   "sha256": "68809a3315ce085ea71e7bfbc5922e2e8bc732ae301f1c70c164980e72e0f9e5",
+   "bytes": 66223225,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/ETHUSDT/2025-12-19_ETHUSDT_ob200.data.zip",
+   "sha256": "1371d6878efcd6ea25b62d9ec92c7bf600269e15ea537d57bfb2f0fdc796796c",
+   "bytes": 66479386,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/ETHUSDT/2026-01-03_ETHUSDT_ob200.data.zip",
+   "sha256": "0fd0bad02c080c235a54cffb256b8fcc74fb274c038188e6e52129c63c5cb115",
+   "bytes": 29779266,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/ETHUSDT/2026-01-18_ETHUSDT_ob200.data.zip",
+   "sha256": "2014f3cf4ca19f1b8775c54e8246ef76e1a83ef75e7ab27889681914b337d4b9",
+   "bytes": 31339655,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/ETHUSDT/2026-02-02_ETHUSDT_ob200.data.zip",
+   "sha256": "ba0eac102a94540ee72139f61f93fd28b25f8eb1ecde7ae8047b537d79140573",
+   "bytes": 115134451,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/ETHUSDT/2026-02-17_ETHUSDT_ob200.data.zip",
+   "sha256": "b61d14f2c6a812fedf2cba1464c65a05eff9f43cca96a7787c24e918057e9b5a",
+   "bytes": 58109390,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/ETHUSDT/2026-03-04_ETHUSDT_ob200.data.zip",
+   "sha256": "3072acef9f4719c791780c39fd29e1491d9c5e00e2a0f59ac70fbf39be133cf6",
+   "bytes": 82562794,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/ETHUSDT/2026-03-19_ETHUSDT_ob200.data.zip",
+   "sha256": "9e6d6ca777c6c1bd2926c74499915c2ec2975fb901331a1e347dccece2eddf52",
+   "bytes": 78769038,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/ETHUSDT/2026-04-03_ETHUSDT_ob200.data.zip",
+   "sha256": "756ee70dbc360c743e9a9a71263873f49d9cd2cbafd40cfe7fa68da4b2031c24",
+   "bytes": 41405214,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/ETHUSDT/2026-04-18_ETHUSDT_ob200.data.zip",
+   "sha256": "61629f284b29ed98613f979ee9004a9cec0c1006a90b084f966c9019e9f60bd6",
+   "bytes": 43479168,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/ETHUSDT/2026-05-03_ETHUSDT_ob200.data.zip",
+   "sha256": "7d4162f816804e8ff29fd17469602fa14c07e1a062d90fa6cad51d2d3ac4befc",
+   "bytes": 32622766,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/ETHUSDT/2026-05-18_ETHUSDT_ob200.data.zip",
+   "sha256": "397ebe8a633892f179fbcaa3aa347ad4edc0da84f149a5352c7a6b0d60e37085",
+   "bytes": 65437922,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/ETHUSDT/2026-06-02_ETHUSDT_ob200.data.zip",
+   "sha256": "fd1f76f87ce70d75b1a2346242e261f0f1d9521811f9885c3250978d4ace08c4",
+   "bytes": 79035816,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/ETHUSDT/2026-06-17_ETHUSDT_ob200.data.zip",
+   "sha256": "cd2dd419473652c2878bbf6f1205520e9313baec4c2f87551b1f9aa9c6b451d2",
+   "bytes": 75985561,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/ETHUSDT/2026-07-02_ETHUSDT_ob200.data.zip",
+   "sha256": "341c277c3b68d1690b30043d21dfc91181729cdff1f02473a1ffdac0f574850a",
+   "bytes": 67214719,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/ETHUSDT/2026-07-17_ETHUSDT_ob200.data.zip",
+   "sha256": "1138bea9ba6c4742f2f7ae07b9ab48c2d8d6fe5643259e7c16f692e5ca84058d",
+   "bytes": 61383989,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/ETHUSDT/2026-08-01_ETHUSDT_ob200.data.zip",
+   "sha256": "7eb570f6d637258e59a21657b971b40bb8253dd8792eda2b08ce26f52a8f39e0",
+   "bytes": 23787880,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/ETHUSDT/2026-08-16_ETHUSDT_ob200.data.zip",
+   "sha256": "8d2364a4ccce8a79f68663508cc268a631074df393adf1f7339088dc6a8bed82",
+   "bytes": 22799374,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/ETHUSDT/2026-08-31_ETHUSDT_ob200.data.zip",
+   "sha256": "27938e7acfea1733129f57efacd2275b466388c43e0c73d7ad4de8f8b24221e0",
+   "bytes": 52439962,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/ETHUSDT/2026-09-15_ETHUSDT_ob200.data.zip",
+   "sha256": "dd254d589c094739c9610b014a37b1c360378acdc41970e356c3d2604d2c0cb1",
+   "bytes": 54184200,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/ETHUSDT/2026-09-30_ETHUSDT_ob200.data.zip",
+   "sha256": "7ed3baf898b469ba3876e2314de6e243174545ce335fe3fff3af6e7e0a6515ad",
+   "bytes": 43291205,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/ETHUSDT/2026-10-15_ETHUSDT_ob200.data.zip",
+   "sha256": "228d49bb7bb8af6624931509c1ab7c1149a61980b0bc6b2bf8d4c49130589c74",
+   "bytes": 73433205,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/ETHUSDT/2026-10-30_ETHUSDT_ob200.data.zip",
+   "sha256": "eea12fb0d75c2c88974a9ec7392003bd4b7b51df894d471e8ae4b77cad40af59",
+   "bytes": 74858036,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/ETHUSDT/2026-11-14_ETHUSDT_ob200.data.zip",
+   "sha256": "38bb422f83032896ca34f268356e2cbe4be99be46db5a2409b82f09d479a14e3",
+   "bytes": 113973158,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/ETHUSDT/2026-11-29_ETHUSDT_ob200.data.zip",
+   "sha256": "9f7a34087dbeb0753ac93d219f730214240b091406a00b62937bffb675702d71",
+   "bytes": 66098137,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://quote-saver.bycsi.com/orderbook/spot/ETHUSDT/2026-12-14_ETHUSDT_ob200.data.zip",
+   "sha256": "1247ba11726ef97e5d014cc199870eb2495717512211803966679ce5c5c05a42",
+   "bytes": 95501923,
    "retrieved": "2026-12-24"
   }
  ]
