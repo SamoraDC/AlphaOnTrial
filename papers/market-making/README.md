@@ -31,7 +31,7 @@ found no code by the authors, neither on their pages nor by a search.
 \* the 95% interval excludes “no effect”.
 
 - Left after the sample: **110%** of the effect in the sample (95% interval 103% to 117%). The drop is −5.05 (t = −2.79, p = 1.00).
-- Half-life, if it decayed exponentially from the end of the sample: none, the estimate did not fall (95% interval never to never).
+- Half-life, if it decayed exponentially from the end of the sample: none, the estimate did not fall, and the 95% interval allows no fall either.
 - What these data can show: an unchanged effect would come out above zero with probability 100%; the smallest effect that would be found with a probability of 80% is 5.16. If half of the effect were lost, this would show as a drop with probability 100%, and as *decayed* less often, since the effect must then also stay above zero.
 
 ![Fall in risk when quotes lean against the inventory over time](results/effect.svg)
