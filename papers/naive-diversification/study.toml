@@ -141,9 +141,9 @@ theorems = [
   "NaiveDiversification.Window.thousands_of_months",
 ]
 says = [
-  "The expected loss of any rule is the average squared distance, measured in risk, between its portfolio and the best one.",
-  "Optimising on past data loses less than equal weights if and only if the inequality of the paper's Proposition 1 holds.",
-  "With the paper's Sharpe ratios for the US market this takes more than 3000 months for 25 assets and more than 6000 for 50.",
+  "The expected loss of any rule is the average squared distance, measured in risk, between its portfolio and the best one, times half of the investor's risk aversion.",
+  "If past months are uncorrelated and alike, and the estimated covariances err as they do for normal returns, optimising on past data has a smaller expected loss than equal weights exactly when the following holds (the paper's Proposition 1): the squared Sharpe ratio of the best portfolio, times a factor k of at most one for errors in the covariances, is larger than the squared Sharpe ratio of equal weights plus an amount h for errors in the averages.",
+  "Under the same conditions, with the paper's Sharpe ratios for the US market, and if the investor does not shrink the estimated weights towards zero, optimising needs more than 3000 months to beat equal weights with 25 assets and more than 6000 with 50.",
 ]
 
 [proof.outcome]
