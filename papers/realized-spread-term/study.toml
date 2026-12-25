@@ -92,3 +92,21 @@ says = [
   "If the informed take more in the end than the half-spread, the passive side has a profit before one moment and a loss after it, and quotes that learn twice as fast halve that time.",
   "After costs a waiting order earns exactly when the half-spread exceeds all costs and either the news is worth no more than the difference or the order is closed in time; otherwise no speed helps.",
 ]
+
+[proof.outcome]
+module = "RealizedSpreadTermOutcome"
+theorems = ["RealizedSpreadTermOutcome.resting_pays_iff", "RealizedSpreadTermOutcome.the_average_dollar_loses", "RealizedSpreadTermOutcome.waiting_is_cheaper_iff", "RealizedSpreadTermOutcome.waiting_was_cheaper"]
+says = [
+  "Resting orders earn money on average exactly when what they earn at the fill plus the rebate exceeds the move of the price against them, however the two are distributed.",
+  "With the averages that we measured the price moved half as much again as the passive side had earned, so only a rebate above 0.63 basis points would turn the loss, more than the exchange pays anyone in its most traded contracts.",
+  "Somebody who must trade and knows nothing about the next move pays less by waiting first exactly when the loss per fill and the maker's fee are less than the half-spread and the taker's fee; the chance of a fill decides only how much he saves.",
+  "With what our simulated orders lost and how often they were filled, a regular client who waits first and otherwise buys at the market pays 70% to 80% of what a market order costs, so for him the losing side of the trade was the cheap one.",
+]
+
+[summary]
+note = "In US stocks 1.46 basis points of every dollar traded were left to the passive side one second after a trade; on eight crypto futures from 2023 to 2026 it lost 0.63, before any fee; the average was below zero in every contract and every half-year."
+who_pays = "The owners of resting orders: within a second the price moves further against them than they earned at the fill, and what traders in a hurry gain from it goes to the exchange as fees."
+kind = "market making"
+horizon = "1 second"
+why = "In the most traded contracts the spread is one tiny price step, and the price moved half as much again as the passive side earned at the fill; only a rebate above 0.63 basis points would have covered it."
+fades = "no clear change: a loss of 0.5 to 0.8 in every half-year"
