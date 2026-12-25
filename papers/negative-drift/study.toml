@@ -89,8 +89,8 @@ unit = "% of the average"
 module = "NegativeDrift"
 theorems = ["NegativeDrift.Market.equation_three", "NegativeDrift.Market.blind_test_is_too_good", "NegativeDrift.Market.maker_earns_iff"]
 says = [
-  "If a move against a waiting order always fills it and any other move only sometimes, the average move at the fill is the paper's equation 3, and it goes against the order whenever both directions are equally likely.",
-  "Without a trend, a test that fills orders without looking at the move shows the whole half-spread as profit; the true profit is lower, by an amount that depends on the chances and the size of the moves.",
+  "If the price moves by one step at most, a move against a waiting order always fills it, and any other outcome fills it with one and the same chance below 1, then the average move at the fill is the paper's equation 3, and it goes against the order whenever both directions are equally likely.",
+  "Without a trend, a test that fills orders without looking at the move shows the whole half-spread, less the fee, as profit; the true profit is lower, by an amount that depends on the chances and the size of the moves.",
   "Without a trend, a waiting order earns exactly when it is filled often enough while the price does not turn against it; if the fee is as large as the half-spread, no place in the queue helps.",
 ]
 
@@ -99,7 +99,7 @@ module = "NegativeDriftOutcome"
 theorems = ["NegativeDriftOutcome.forecast_pays_iff", "NegativeDriftOutcome.what_a_forecast_must_avoid", "NegativeDriftOutcome.how_good_the_forecast_must_be"]
 says = [
   "A maker who withdraws orders on a forecast earns exactly when the bad fills that remain lose less than the other fills bring, whatever the forecast.",
-  "The larger the share of bad fills and the larger the average loss, the larger the part of the losses that a forecast must avoid; three averages give a lower bound.",
+  "If the other fills together do not lose, and those that the maker keeps bring no more than a given amount, a forecast that makes the maker earn must avoid more than a certain part of the losses in bad fills. This lower bound follows from three numbers and grows with the share of bad fills and with the average loss without a forecast.",
   "With the averages measured here a forecast must avoid more than 56% of the losses in bad fills for the first in the queue and more than 92% for the last, if the other fills together do not lose and those that the maker keeps bring at most one price step each, before fees.",
 ]
 
