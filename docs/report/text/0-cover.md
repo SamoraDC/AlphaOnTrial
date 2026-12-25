@@ -1,13 +1,13 @@
 <section class="front cover">
 <div>
 <h1>AlphaOnTrial</h1>
-<p class="sub">What is left of {{n:studies}} published results of quantitative finance: repeated from public data, tested once on later data, charged with the costs of trading, and argued in proofs that a computer has checked.</p>
+<p class="sub">What is left of {{n:studies}} published results of quantitative finance: repeated from public data, tested on later data, charged with the costs of trading, and argued in proofs that a computer has checked.</p>
 </div>
 <div>
 <div class="facts">
-<div><b>{{n:studies}}</b><span>papers, one study each, from the cross-section of stocks to order books in steps of 0.1 second</span></div>
+<div><b>{{n:studies}}</b><span>papers, one study each, from the selection of stocks to order books in steps of 0.1 second</span></div>
 <div><b>{{n:repeated:reproduced}} of {{n:tested}}</b><span>results came out as published where the paper’s own years could be repeated</span></div>
-<div><b>{{n:costs:yes}} of {{n:strategies}}</b><span>strategies clearly earned something on later data after the costs of trading</span></div>
+<div><b>{{n:costs:yes}} of {{n:strategies}}</b><span>strategies clearly shows a gain on later data after the costs of trading: a saving for people who have to trade anyway</span></div>
 <div><b>{{n:theorems}}</b><span>theorems and lemmas accepted by the proof assistant Lean 4, without gaps</span></div>
 </div>
 <p class="small" style="margin-top:9mm">{{n:made}} · github.com/SamoraDC/AlphaOnTrial<br>
