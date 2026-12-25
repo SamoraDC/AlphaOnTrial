@@ -1,0 +1,11 @@
+[
+ {
+  "inherited": true,
+  "opened": "2026-12-23",
+  "effects": [
+   "losers_minus_winners",
+   "weighted_by_size"
+  ],
+  "note": "in the old project, under the protocol of commit `875fbf2`"
+ }
+]
