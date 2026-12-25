@@ -121,8 +121,8 @@ unit = "% of the average"
 module = "CryptoPairs"
 theorems = ["CryptoPairs.profit_when_they_meet", "CryptoPairs.sure_iff_equally_restless", "CryptoPairs.only_the_early_are_paid"]
 says = [
-  "When a pair comes together, the profit before costs is the gap, turned into returns with the standard deviation of the coin that ran ahead, less what this coin was expected to gain on the other, plus a bet on the direction of the market.",
-  "Before costs, a pair that comes together is sure to gain, whatever the market does, exactly when two conditions hold: both coins have the same standard deviation, which is hardly ever true of real coins, and the gap in returns exceeds the difference of their old trends.",
+  "When a pair comes together, the profit before costs is the gap, turned into returns with the standard deviation of the coin that ran ahead, less what this coin was expected to gain on the other, plus a bet on the direction of the coin that fell behind. This bet vanishes, whatever that coin does, only if both coins have the same standard deviation.",
+  "Before costs, a pair that comes together is sure to gain, whatever the two prices do, exactly when two conditions hold: both coins have the same standard deviation, and the gap in returns exceeds the difference of their old trends.",
   "Suppose that parts of the gap, open on average at the signal, are expected to shrink by a fixed share from one look at the prices to the next, and that the rest is a fair game. Then some holding time fixed in advance pays on average exactly when the closing parts still open when the trader arrives exceed the cost, and so only up to one last delay.",
 ]
 
