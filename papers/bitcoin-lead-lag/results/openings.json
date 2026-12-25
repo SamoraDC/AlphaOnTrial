@@ -1,0 +1,18 @@
+[
+ {
+  "design_commit": "9aa16efe0f7d86d1479c354ec616e60524c9bba7",
+  "design_sha256": "066822c627c6511bdead113a9b9ce96741296a03cb0211c34f812d3a5a6ce51f",
+  "engine_commit": "72256b73ceb352afbaa4b56537003af9782f452c",
+  "engine_sha256": "0722ffa84e0310b388af31455d9f6c675474aeceee2ab51e6699c8580dccc311",
+  "opened": "2026-12-25",
+  "sealed": {
+   "inverse": {},
+   "usdt": {},
+   "leader": {},
+   "rule": {},
+   "payer": {},
+   "fade": {}
+  },
+  "moved": []
+ }
+]
