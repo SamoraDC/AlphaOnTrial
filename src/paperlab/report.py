@@ -29,7 +29,20 @@ WINDOWS = [
 ]
 STALE = "**The design, its code or the shared code changed after these results were made. Run the study again.**"
 STAR = "\\* the 95% interval excludes “no effect”."
-ARROW = "a → b: the version of the strategy that can be traded is not the one in the rest of the row; a is its result before costs, b its result after them."
+ARROW = "a → b: the version of the strategy that can be traded is not the one in the rest of the row; a is its result before costs, b its result after them. If this version has another unit, the unit stands below."
+
+
+UNITS = {  # units that do not explain themselves in a table of many studies
+    ("har-volatility", "explained_tomorrow"): "% of the variation explained", ("intraday-crash-reversal", "rebound"): "% per trade",
+    ("intraday-crash-reversal", "late_buyer"): "% per trade", ("mechanical-arbitrage", "gap_profit"): "basis points per gap",
+    ("spread-impact-volatility", "level"): "% of the break-even spread", ("imbalance-maker-taker", "taker_loss"): "basis points lost per round trip",
+}
+
+
+def unit(slug: str, effect: Dict[str, Any]) -> str:
+    """The unit of an effect without its explanation; a ratio per year gets its name."""
+    said = effect["unit"].split(",")[0]
+    return UNITS.get((slug, effect.get("id"))) or {"per year": "Sharpe ratio a year", "a year": "Sharpe ratio a year"}.get(said, said)
 
 
 def number(value: Any) -> str:
@@ -238,9 +251,10 @@ def scoreboard(found: List[Study]) -> str:
         traded = results["effects"][study.traded]["windows"].get("after_sample") or {}
         after_costs = with_t(traded.get("net")) or "n/a"
         if traded.get("net") and study.traded != study.main:
-            after_costs = f"{number(traded['estimate'])} → {after_costs}"
+            own = unit(study.slug, study.effects[study.traded])
+            after_costs = f"{number(traded['estimate'])} → {after_costs}" + (f"<br>{own}" if own != unit(study.slug, design) else "")
         rows.setdefault(paper["topic"], []).append(
-            f"| [{name}](papers/{study.slug}/README.md) | {_citation(paper)} | {design['unit']} | {number(design.get('published'))} | "
+            f"| [{name}](papers/{study.slug}/README.md) | {_citation(paper)} | {unit(study.slug, design)} | {number(design.get('published'))} | "
             f"{number(windows['in_sample']['estimate']) if 'in_sample' in windows else 'other data'} | "
             f"{with_t(windows.get('after_sample'))} | {percent(kept)} | {after_costs} | {verdict['after_sample']} |")
         if "who_pays" in study.design.get("summary", {}):
