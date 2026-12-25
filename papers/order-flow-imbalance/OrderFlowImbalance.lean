@@ -15,9 +15,9 @@ public import Mathlib.Tactic.Ring
 
 In the stylised order book of the paper every price level behind the best one holds `D` shares, and orders arrive only at the best prices. The paper
 counts every share. The imbalance that one computes from quotes does not: when one large order takes more than the first queue between two quotes, the
-imbalance sees only the first queue. So the price change in ticks is the imbalance plus the shares that such sweeps took unseen, over `2 D`, with an
-error below one tick. The fewer shares go unseen, the closer a regression of price changes on the imbalance must come to the slope `1 / (2 D)` and to
-a perfect fit.
+imbalance sees only the first queue. So the price change in ticks is the imbalance plus the shares that such sweeps took unseen (buyers' less
+sellers'), over `2 D`, with an error below one tick. The fewer shares go unseen, the closer a regression of price changes on the imbalance must come
+to the slope `1 / (2 D)` and to a perfect fit.
 -/
 
 @[expose] public section
@@ -162,9 +162,9 @@ theorem bid_change {m n : ℕ} (later : m ≤ n) (full : (B.quote m).bidSize = D
   push_cast
   constructor <;> nlinarith
 
-/-- **Equation (1), for the imbalance that quotes show.** Whatever the orders of such a book were, the price change is
-the order flow imbalance plus the shares that sweeps took unseen, over twice the depth, up to less than one tick.
-Without sweeps `B.unseen m n = 0`, and this is the equation of the paper. -/
+/-- **Equation (1), for the imbalance that quotes show.** Whatever the orders of such a book were, the price change is the order flow imbalance plus
+the shares that sweeps took unseen, those of buyers less those of sellers, over twice the depth, up to less than one tick. Without sweeps `B.unseen m
+n = 0`, and this is the equation of the paper. -/
 theorem price_change {m n : ℕ} (later : m ≤ n) :
     |B.priceChange m n - (B.imbalance m n + B.unseen m n) / (2 * D)| < 1 := by
   have total : B.imbalance m n = (D * ((B.quote n).bid + (B.quote n).ask) + (B.quote n).bidSize - (B.quote n).askSize)
