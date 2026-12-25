@@ -93,3 +93,20 @@ says = [
   "Without a trend, a test that fills orders without looking at the move shows the whole half-spread as profit; the true profit is lower by an amount that the chances and the size of the moves fix.",
   "Without a trend, a waiting order earns exactly when it is filled often enough while the price does not turn against it; if the fee is as large as the half-spread, no place in the queue helps.",
 ]
+
+[proof.outcome]
+module = "NegativeDriftOutcome"
+theorems = ["NegativeDriftOutcome.forecast_pays_iff", "NegativeDriftOutcome.what_a_forecast_must_avoid", "NegativeDriftOutcome.how_good_the_forecast_must_be"]
+says = [
+  "A maker who withdraws orders on a forecast earns exactly when the bad fills that he still gets lose less than his other fills bring, whatever the forecast.",
+  "The larger the share of bad fills and the larger the average loss, the larger the part of the losses that a forecast must avoid; three averages give a lower bound.",
+  "With the averages measured here a forecast must avoid more than 56% of the losses in bad fills for the first in the queue and more than 92% for the last, if the other fills together do not lose and those he keeps bring at most one price step each, before fees.",
+]
+
+[summary]
+note = "A waiting order is filled mostly when the price turns against it, and the move is larger than the half-spread that it earned, even for the first in the queue; the last loses 1.95 basis points per fill before fees and 4.07 after them."
+who_pays = "The owners of waiting orders, most of all those at the end of the queue; the trader in a hurry gains the move and hands it to the exchange as a fee."
+kind = "market making"
+horizon = "1 second after the fill"
+why = "Between 70% and 92% of the fills come in the moment of a move against the order, and even the others are followed by one, so the half-spread is lost before any fee."
+fades = "no: the last in the queue lost 1.6 to 2.4 basis points per fill in every half-year; the growth in price steps (13% a year) probably comes from finer steps"
