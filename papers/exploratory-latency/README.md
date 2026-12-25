@@ -119,15 +119,15 @@ No. The reasons are the size of the gain and the costs, not a lack of data: afte
 
 ## What Lean proves
 
-[`ExploratoryLatency.lean`](ExploratoryLatency.lean) starts from the lottery of section 5.1: our order, those of our rivals and the messages that withdraw the quote arrive in random order. Every further rival lowers our chance to
-be filled (equation 16). So if a larger gain never brings fewer rivals, the filled orders earn at most what the backtest says, and less once a larger gain brings more. The strategy earns money exactly when its paper gain exceeds
-the cost of a trade plus what the backtest invents. More rivals for larger gains are an assumption.
+[`ExploratoryLatency.lean`](ExploratoryLatency.lean) counts the orders in which our message, those of our rivals and those that withdraw the quote can arrive (section 5.1). If all are equally likely and somebody withdraws, our
+chance to be filled is equation 16, and every further rival lowers it. So if a larger gain never brings fewer rivals, the filled orders earn at most what the backtest says, and less once a larger gain brings more. The strategy
+earns money exactly when its paper gain exceeds the cost of a trade plus what the backtest invents. Assumed: luck decides, not speed (a slow trader breaks this); more rivals for larger gains; always as many withdrawals.
 
-**What went wrong.** [`ExploratoryLatencyOutcome.lean`](ExploratoryLatencyOutcome.lean) splits the orders into good ones, of which only a share is filled, and others that are always filled. As this share falls, the average filled
-order gets worse. If a good order is worth more than its cost, the strategy pays exactly when the share exceeds a threshold, and the threshold rises with the cost. If a good order is not worth its cost, no share is enough.
-From the paper's week to late 2026 the gain on paper more than doubled, but what was filled of it, per order sent, fell to less than a tenth. The missed orders of late 2026 earned about 3.3 on paper. The paper counts
-one fee against this gain (p. 943); whoever closes the position after these seconds pays two. At the lowest public fee, averaged over our days, two cost 4.3: there no speed would have paid. At the 1.5 of December 2026 they cost
-3.0, before the spread, and the theorem no longer excludes a profit for the fastest. That a missed order would have kept its whole gain is an assumption; no data here show it.
+**What went wrong.** [`ExploratoryLatencyOutcome.lean`](ExploratoryLatencyOutcome.lean) asks how many lost races a faster trader must win, good and bad alike. If he loses today, speed can make it pay exactly when
+the paper gain exceeds the cost: the backtest is a ceiling, not a forecast. He needs the share *today's loss / (today's loss + profit on paper)*, and no less if the best races are the hardest. By late 2026
+the paper gain had more than doubled, but the filled part, per order sent, fell below a tenth. A regular client pays 5.5 or more per order, above the paper gain of every half-year: no speed helps him, unless the best
+races are the easier ones. The lowest public fee was 1.8 in most of 2026. Paid twice, by whoever closes after these seconds, it is too much as well. Paid once, by whoever waits for the next opposite order (as on
+p. 943), about 4% of the lost races suffice in late 2026, before any spread. That missed orders would have kept their gain is assumed.
 
 ## Deviations and limits
 
