@@ -3,7 +3,9 @@ name = "paperlab"
 version = "0.1.0"
 description = "AlphaOnTrial: published quantitative-finance results, reproduced, tested once on later data, and proved in Lean 4"
 requires-python = ">=3.12"
-license = { file = "LICENSE" }
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Davi Samora" }]
 dependencies = [
   "numpy>=2.0",
   "pandas>=2.2",
@@ -22,7 +24,7 @@ dev = ["pytest>=8.3", "pytest-xdist>=3.6", "markdown-it-py>=3"]
 report = ["markdown-it-py>=3", "pikepdf>=9"]  # docs/report/build.py, which also needs node with Playwright
 
 [build-system]
-requires = ["setuptools>=75"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
