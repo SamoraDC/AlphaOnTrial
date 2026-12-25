@@ -24,7 +24,7 @@ Lean checks that the statements follow, a reader has to judge whether they say s
   (`fast_enough_iff`). If it is worth no more than the cost, no speed helps (`speed_does_not_help`).
 
 <!-- proofs: written by `python -m paperlab report`, do not edit -->
-**198 theorems** about 33 papers.
+**201 theorems** about 33 papers.
 
 ## Betting against beta
 
@@ -67,16 +67,16 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 
 **The argument of the paper**, [`CryptoPairs.lean`](../papers/crypto-pairs-frequency/CryptoPairs.lean), in the words of [the report](../papers/crypto-pairs-frequency/README.md#what-lean-proves):
 
-- When a pair comes together, the profit is the gap at the opening, less what the dear coin was expected to gain on the other, plus a bet on the direction of the market. (`profit_when_they_meet`)
-- The gain of a pair that comes together is sure whatever the market does exactly when both coins have the same standard deviation and the gap exceeds the difference of their old trends. (`sure_iff_equally_restless`)
-- For two equally restless coins the trade pays exactly when the gap at the opening exceeds the cost and the difference of the old trends, divided by the standard deviation. (`pays_iff_the_gap_is_wide`)
+- When a pair comes together, the profit before costs is the gap, turned into returns with the standard deviation of the dear coin, less what this coin was expected to gain on the other, plus a bet on the direction of the market. (`profit_when_they_meet`)
+- Before costs the gain of a pair that comes together is sure whatever the market does exactly when both coins have the same standard deviation, which real coins hardly ever have, and the gap in returns exceeds the difference of their old trends. (`sure_iff_equally_restless`)
+- If parts of the gap, open on average at the signal, are expected to shrink by a fixed share from look to look and the rest is a fair game, some holding time fixed in advance pays on average exactly when the closing parts still open on arrival exceed the cost, and so only up to one last delay. (`only_the_early_are_paid`)
 
 **What decided the outcome**, [`CryptoPairsOutcome.lean`](../papers/crypto-pairs-frequency/CryptoPairsOutcome.lean), in the words of [the report](../papers/crypto-pairs-frequency/README.md#what-lean-proves):
 
 - The rule pays exactly when the average round trip gains more than its four trades cost, however many round trips there are. (`pays_iff_one_trip_pays`)
-- Looking more often raises the profit exactly when the added round trips gain more than they cost. (`more_trips_help_iff_they_pay`)
-- The average gain of one round trip can be read from the profit before and after costs. (`gain_of_one_trip`)
-- With the measured averages a round trip of the paper's coins gained 0.99% in the sample and 0.53% later, at a cost of 0.6%; on the futures it earned less than half of its cost. (`one_trip_stopped_paying`)
+- More round trips raise the profit exactly when the added ones gain more than they cost. (`more_trips_help_iff_they_pay`)
+- Round trips with the measured profits gained 0.99% on average in the sample and 0.53% later if each cost 0.6%; on the futures they gained less than half of what they cost. (`one_trip_stopped_paying`)
+- If waiting longer never helps, the measured averages say that every wait up to an hour paid in the sample and that later no wait of five minutes or more did. (`the_last_delay_shrank`)
 
 ## Currency carry
 
@@ -312,7 +312,11 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 - Without a trend, a test that fills orders without looking at the move shows the whole half-spread as profit; the true profit is lower by an amount that the chances and the size of the moves fix. (`blind_test_is_too_good`)
 - Without a trend, a waiting order earns exactly when it is filled often enough while the price does not turn against it; if the fee is as large as the half-spread, no place in the queue helps. (`maker_earns_iff`)
 
-**What decided the outcome**: the later data are still sealed.
+**What decided the outcome**, [`NegativeDriftOutcome.lean`](../papers/negative-drift/NegativeDriftOutcome.lean), in the words of [the report](../papers/negative-drift/README.md#what-lean-proves):
+
+- A maker who withdraws orders on a forecast earns exactly when the bad fills that he still gets lose less than his other fills bring, whatever the forecast. (`forecast_pays_iff`)
+- The larger the share of bad fills and the larger the average loss, the larger the part of the losses that a forecast must avoid; three averages give a lower bound. (`what_a_forecast_must_avoid`)
+- With the averages measured here a forecast must avoid more than 56% of the losses in bad fills for the first in the queue and more than 92% for the last, if the other fills together do not lose and those he keeps bring at most one price step each, before fees. (`how_good_the_forecast_must_be`)
 
 ## Order flow imbalance
 
@@ -393,16 +397,16 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 
 **The argument of the paper**, [`RealizedSpreadTerm.lean`](../papers/realized-spread-term/RealizedSpreadTerm.lean), in the words of [the report](../papers/realized-spread-term/README.md#what-lean-proves):
 
-- When some traders know where the price will go and the quotes learn it after a random time, the expected realized spread is the half-spread minus an impact that grows with the horizon. (`expected_realized_spread`)
-- If the informed take more in the end than the half-spread, the passive side has a profit before one moment and a loss after it, and quotes that learn twice as fast halve that time. (`zero_profit_horizon`)
-- After costs a waiting order earns exactly when the half-spread exceeds all costs and either the news is worth no more than the difference or the order is closed in time; otherwise no speed helps. (`waiting_order_earns_iff`)
+- When some traders know where the price will go and the quotes learn it after a random time (exponential law), the expected realized spread is the half-spread minus an impact, and it falls all the time if the news costs the passive side anything on average. (`expected_realized_spread`)
+- If the news takes more in the end than the half-spread, the passive side has a profit on average before one moment and a loss after it, and quotes that learn twice as fast halve that time. (`zero_profit_horizon`)
+- After costs a waiting order earns on average exactly when the half-spread exceeds all costs and either the news takes no more than the difference or the order is closed in time; if the costs reach the half-spread, no speed helps. (`waiting_order_earns_iff`)
 
 **What decided the outcome**, [`RealizedSpreadTermOutcome.lean`](../papers/realized-spread-term/RealizedSpreadTermOutcome.lean), in the words of [the report](../papers/realized-spread-term/README.md#what-lean-proves):
 
-- Resting orders earn money on average exactly when what they earn at the fill plus the rebate exceeds the move of the price against them, however the two are distributed. (`resting_pays_iff`)
+- Resting orders earn money on average exactly when what they earn at the fill plus the rebate exceeds the average move of the price against them, however the two are distributed. (`resting_pays_iff`)
 - With the averages that we measured the price moved half as much again as the passive side had earned, so only a rebate above 0.63 basis points would turn the loss, more than the exchange pays anyone in its most traded contracts. (`the_average_dollar_loses`)
-- Somebody who must trade and knows nothing about the next move pays less by waiting first exactly when the loss per fill and the maker's fee are less than the half-spread and the taker's fee; the chance of a fill decides only how much he saves. (`waiting_is_cheaper_iff`)
-- With what our simulated orders lost and how often they were filled, a regular client who waits first and otherwise buys at the market pays 70% to 80% of what a market order costs, so for him the losing side of the trade was the cheap one. (`waiting_was_cheaper`)
+- Somebody who must buy pays less by waiting first exactly when the rise that he expects is smaller than the chance of a fill times what a filled order saves him; if he expects none, exactly when the loss per fill and the maker's fee are less than the half-spread and the taker's fee. (`waiting_is_cheaper_iff`)
+- An average buyer who is filled as often as our simulated orders, and loses as much on a fill, should hurry only if he expects a rise of more than 2.1 basis points (3.3 with coarse price steps), over three times the 0.63 that our signal announces on average; without a view he pays 70% to 80% of what a market order costs. (`waiting_was_cheaper`)
 
 ## Short-term reversal
 
