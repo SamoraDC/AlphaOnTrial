@@ -5,12 +5,12 @@ Stoikov and Waeber (2016), [Reducing transaction costs with low-latency trading 
 method from the [abstract](https://ideas.repec.org/a/taf/quantf/v16y2016i9p1445-1451.html) and from Stoikov's
 [slides](https://av.fields.utoronto.ca/programs/scientific/13-14/finance/Stoikov.pdf) of October 2013, "Time is Money". We found no code.
 
-> **Resumo.** O artigo de 2016 diz que quem precisa vender dentro de um minuto economiza cerca de um terço do spread se deixar o livro de ofertas
-> escolher o momento. Os dados originais são pagos; em seis futuros de cripto com passo de preço largo, de 2023 a 2026, a economia sem atraso foi
-> maior, 72% do spread. Com 0,1 segundo de atraso e uma ordem de 10.000 dólares, em oito contratos, sobram 0,31 ponto-base, ou 31 centavos por ordem, e
-> a economia vem caindo. O "sim" do quadro não é um lucro: vale só para quem já vai negociar e só usa ordens a mercado. Esperar primeiro com uma ordem
-> limitada economiza muito mais (4,11, em fila simulada), e a regra atrapalha essa espera; quem não precisa negociar perde 21 por ida e volta. Quem paga
-> é o dono das últimas ordens de uma fila que está acabando.
+> **Summary.** The paper of 2016 says that somebody who has to sell within a minute saves about a third of the spread by letting the order book
+> choose the moment. The original data are sold; in six crypto futures with a coarse price step, from 2023 to 2026, the saving without delay was
+> larger, 72% of the spread. With a delay of 0.1 second and an order of 10,000 dollars, in eight contracts, 0.31 basis points are left, or 31 cents
+> an order, and the saving is shrinking. The "yes" in the table is not a profit: it holds only for somebody who will trade anyway and uses market
+> orders only. Waiting first with a limit order saves far more (4.11, in a simulated queue), and the rule spoils that waiting; somebody who need not
+> trade loses 21 a round trip. The payer is the owner of the last orders in a queue that is running out.
 
 **What "yes" means here:** a client who must trade 10,000 dollars pays 0.31 basis points (hundredths of 1%) less than with a market order at the end of
 the minute: 31 cents, after the book and the fees (t = 11.5, 86 days). It is a smaller cost, not a profit. Whoever can wait with a limit order, or need
