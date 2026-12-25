@@ -33,7 +33,7 @@ Lucchese, Pakkanen and Veraart (2024), [The short-term predictability of returns
 
 ![Longest horizon at which the book beats a forecast of no change over time](results/effect.svg)
 
-Data: 1536 public files, addresses and hashes in `results/results.json`. The design was public in commit `bbc0532` before the later data were opened on 2026-12-25.
+Data: 1,536 public files, addresses and hashes in `results/results.json`. The design was public in commit `bbc0532` before the later data were opened on 2026-12-25.
 <!-- /results -->
 
 ## The claim
