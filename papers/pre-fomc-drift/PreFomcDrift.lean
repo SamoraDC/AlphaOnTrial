@@ -262,7 +262,7 @@ variable {Investor : Type*}
 /-- What `x` units of the market are worth for one day to an investor with risk tolerance `τ`: expected gain minus a penalty for variance. -/
 noncomputable def worth (τ premium variance x : ℝ) : ℝ := premium * x - variance * x ^ 2 / (2 * τ)
 
-/-- A day on which the investors `A` are present: each holds what is best for himself and together they hold all shares. -/
+/-- A day on which the investors `A` are present: each holds what is best for them and together they hold all shares. -/
 structure Clears (τ : Investor → ℝ) (A : Finset Investor) (premium variance supply : ℝ) (hold : Investor → ℝ) : Prop where
   best : ∀ i ∈ A, ∀ y, worth (τ i) premium variance y ≤ worth (τ i) premium variance (hold i)
   all_held : ∑ i ∈ A, hold i = supply
@@ -304,7 +304,7 @@ theorem absent_share {τ : Investor → ℝ} {A B : Finset Investor} {a b u v su
     linear_combination supply * v * few - supply * u * all
   exact mul_left_cancel₀ shares.ne' this
 
-/-- **The authors' objection.** Whoever steps aside does worse than if he had simply kept his usual holding, whenever the day pays
+/-- **The authors' objection.** Whoever steps aside does worse than if they had simply kept their usual holding, whenever the day pays
 at least the usual premium per unit of variance. So stepping aside needs another reason than this comparison. -/
 theorem staying_is_better {τ a b u v : ℝ} (tolerant : 0 < τ) (hu : 0 < u) (hv : 0 < v) (hb : 0 < b) (pays : b / v ≤ a / u) :
     worth τ a u 0 < worth τ a u (τ * b / v) := by
