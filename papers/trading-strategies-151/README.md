@@ -3,10 +3,13 @@
 Kakushadze and Serur (2018), [151 Trading Strategies](https://doi.org/10.1007/978-3-030-02792-6), Palgrave Macmillan. We read the authors' [Spanish edition](https://arxiv.org/abs/1912.04492), which they put on arXiv in full;
 sections and equations below have its numbers. The program code in its appendix is for one strategy on stocks within the day, not for the rules used here.
 
-> **Resumo.** O livro descreve mais de 150 estratégias e não diz quanto nenhuma rendeu; testamos 32 regras, que só precisam de preço, volume e taxa de financiamento, nos 50 futuros mais negociados da Binance. De 2021 a 2026 a regra
-> média ganhou um pouco antes dos custos (índice de Sharpe de 0,22 ao ano) e nada depois deles (−0,03). Só a família de momentum, que compra o que mais subiu e vende o que mais caiu, se destaca: 45,6% ao ano depois dos custos, mas
-> com um ritmo de 212,7% ao ano em 2026 e perdas em 2022 e 2024. Contando que tentamos 32 regras, nenhum ganho isolado se distingue da sorte; as que apostam na volta do preço giram mais que o capital inteiro por dia, e o custo é
-> cerca de dez vezes o ganho. Do outro lado do momentum está provavelmente quem vende a descoberto o que acabou de subir; isso é uma hipótese, que merece um estudo próprio com outros dados.
+> **Summary.** The book describes more than 150 strategies and does not say how much any of them earned. We tested 32 rules, which need only price,
+> volume and funding rates, on the 50 most traded futures of Binance. From 2021 to 2026 the average rule earned a little before costs (a Sharpe
+> ratio of 0.22 a year) and nothing after them (−0.03). Only the momentum family, which buys what rose most and sells what fell most, stands out:
+> 45.6% a year after costs, but at a pace of 212.7% a year in 2026 and with losses in 2022 and 2024. Since we tried 32 rules, no single gain can be
+> told from luck; those that bet on a return of the price turn over more than the whole capital every day, and their cost is about ten times their
+> gain. On the other side of momentum is probably whoever sells short what has just risen; this is a hypothesis that deserves a study of its own
+> with other data.
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
