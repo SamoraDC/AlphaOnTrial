@@ -54,9 +54,9 @@ Text: lines of about 150 characters, every section begins with its answer, no pr
 
 ## Licences
 
-Code and proofs: Apache License 2.0 (`LICENSE`, `NOTICE`). Reports, the PDF and charts: CC BY 4.0 (`docs/LICENSE`). Data of others keep the terms of their
-providers (`docs/DATA.md`); `report` writes the credit that Binance Vision and Coin Metrics ask for. Put no licence file and no licence header into
-`papers/<study>/`: it would change the hash of the design.
+Code and proofs: Apache License 2.0 (`LICENSE`, `NOTICE`). Texts of the reports and of the PDF: CC BY 4.0 (`docs/LICENSE`). Numbers, tables and charts
+made from data of others keep the terms of the providers (`docs/DATA.md`); `report` writes the credit that Binance Vision and Coin Metrics ask for. Put no
+licence file and no licence header into `papers/<study>/`: it would change the hash of the design.
 
 ## Git
 
@@ -65,6 +65,6 @@ message that says what was done and found. Work on a branch; run the tests, `rep
 
 The history was written again on 25 December 2026, for these two rules and to take out files of other people: books, articles, prices, tools. Order,
 dates and contents stayed the same, except for those files and the commits that touched nothing else, for an old access key that was removed, and for
-commits named in files, which were translated into the new ones. The commits from before this project were not split. Do not do it again without being asked: the commits document that each
-design was public before its data were opened. The old trading project is in the history, up to commit
+commits named in files, which were translated into the new ones. The commits from before this project were not split. Do not do it again without being
+asked: the commits document that each design was public before its data were opened. The old trading project is in the history, up to commit
 `42706b2`.
