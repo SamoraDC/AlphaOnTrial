@@ -4,11 +4,11 @@ Corsi (2009), [A Simple Approximate Long-Memory Model of Realized Volatility](ht
 *Journal of Financial Econometrics* 7(2), 174–196: the source of all published numbers, not free to read. The author's
 [PhD thesis](https://susi.usi.ch/usi/documents/317904) (2005, chapter 3) has the model; [the author's page](https://people.unipi.it/fulvio_corsi/pubblicazioni/) has no code.
 
-> **Resumo.** O artigo prevê o quanto o mercado vai oscilar amanhã com três médias da oscilação passada: do último dia, da última semana
-> e do último mês. Reproduzimos o resultado: a conta explicava 68,1% da variação dessa oscilação no S&P 500, contra 69,6% no artigo, e
-> nos 19 anos seguintes explicou 72,7%. Quase tudo vem do último dia, que sozinho já explica 69,6%. Para daqui a duas semanas, as médias
-> longas cortavam 38,0% do erro e depois 20,4%, queda que pode ser acaso. Não é estratégia: prevê o tamanho do movimento, não a direção.
-> Serve para dosar posições ou avaliar opções; ninguém perde dinheiro só porque a previsão acerta, e nenhum lucro foi testado.
+> **Summary.** The paper forecasts how much the market will swing tomorrow from three averages of past swings: the last day, the last week and the
+> last month. We reproduced the result: the calculation explained 68.1% of the variation of these swings in the S&P 500, against 69.6% in the paper,
+> and 72.7% in the 19 years after it. Almost all of it comes from the last day, which alone explains 69.6%. Two weeks ahead, the long averages used
+> to cut the error by 38.0% and later by 20.4%, a fall that may be chance. This is not a strategy: it forecasts the size of a move, not its
+> direction. It helps to size positions or to value options; nobody loses money just because the forecast is right, and no profit was tested.
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
