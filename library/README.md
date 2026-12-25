@@ -47,23 +47,35 @@ in Lean is on a page of its own.
   orders are a losing business.
   *In Lean:* for somebody who knows nothing about the next move, waiting is cheaper exactly when the loss per filled order and the maker's fee are
   less than the half-spread and the taker's fee ([`waiting_is_cheaper_iff`](../papers/realized-spread-term/RealizedSpreadTermOutcome.lean)).
+- **A small gain can stay for a century, and costs kill its fast version first.** Buying the [strongest
+  industries](../papers/industry-momentum/README.md) of six months gained about the same in three periods since 1927 (0.30%, 0.30% and 0.37% a
+  month), and still no profit is shown after costs; the version of one month gained as much since 1995 and lost 0.73% a month after them.
+  *In Lean:* a rule that holds each ranking for h months trades at most 4/h dollars a month per dollar on each side, plus what prices moved
+  ([`slow_rules_trade_little`](../papers/industry-momentum/IndustryMomentumOutcome.lean)).
 
 **What does not last, or never paid**
 
 - **At the speed of seconds the prize is real, and the fee is many times larger.** A gap between [two Bitcoin
   futures](../papers/mechanical-arbitrage/README.md) leaves 0.73 basis points (hundredths of a percent); four public fees take 22, or 8 for the best
   public client. The strongest forecasts of [the book](../papers/predictable-horizon/README.md) bring 1.03, and −21.8 is left after a round trip.
-  *In Lean:* some speed earns money exactly when the fee of an order is below a quarter of what the gap leaves without delay; above that no speed
-  helps ([`speed_helps_only_below_a_fee`](../papers/mechanical-arbitrage/MechanicalArbitrageOutcome.lean)).
+  *In Lean:* if no kind of gap gets better by waiting, some speed and some choice of gaps earn money exactly when some gaps leave more than four fees
+  without delay; below that no speed and no choice helps ([`speed_helps_only_below_a_fee`](../papers/mechanical-arbitrage/MechanicalArbitrageOutcome.lean)).
 - **A backtest without delay gets better while the market gets worse.** [On paper](../papers/exploratory-latency/README.md) the gain of following
   the leading exchange grew from 1.43 to 3.22 basis points an order, while the orders that still found the price they saw fell from 41% to 4%.
   *In Lean:* if larger gains bring more rivals, the orders that are filled earn less than the backtest says
   ([`backtest_too_good`](../papers/exploratory-latency/ExploratoryLatency.lean)).
-- **Whoever waits in the book as a business loses before any fee**, because the price runs on after most fills: 0.63 basis points within [a
-  second](../papers/realized-spread-term/README.md), 0.62 within [ten](../papers/order-flow-imbalance/README.md), 0.52 on the [spot
-  market](../papers/market-making/README.md).
+- **Whoever waits in the book as a business loses before any fee**, because the price runs on after most fills: 0.63 basis points within
+  [a second](../papers/realized-spread-term/README.md), 0.62 within [ten](../papers/order-flow-imbalance/README.md), 0.52 on the
+  [spot market](../papers/market-making/README.md).
   *In Lean:* waiting orders earn on average exactly when the half-spread and the rebate exceed the move against them, however these are distributed
   ([`resting_pays_iff`](../papers/realized-spread-term/RealizedSpreadTermOutcome.lean)).
+- **It is not the price that is against the maker but the choice of his fills.** In Bitcoin all [orders sent](../papers/imbalance-maker-taker/README.md)
+  together were worth about nothing five seconds later (−0.03 basis points), those that the market filled 0.87 less than their price.
+  *In Lean:* whatever decides who is filled, what the missed orders were worth never reaches the maker
+  ([`fills_decide`](../papers/imbalance-maker-taker/ImbalanceMakerTakerOutcome.lean)). To save himself by withdrawing in time, the first in the
+  [queue](../papers/negative-drift/README.md) must avoid more than 56% of the losses in bad fills and the last more than 92%, if his other fills
+  together do not lose and those he keeps bring at most one price step each
+  ([`how_good_the_forecast_must_be`](../papers/negative-drift/NegativeDriftOutcome.lean)).
 - **Knowing where the price goes and standing in front are two things.** Reading the [two best queues](../papers/imbalance-market-making/README.md)
   adds 15.1 to a dealer's yearly Sharpe ratio if every market order fills him; at the end of a real queue the same rule loses 1.52 basis points a
   fill before fees.
@@ -76,6 +88,16 @@ in Lean is on a page of its own.
   *In Lean:* if the part of a fall that comes back is not above zero, waiting for larger falls does not help either
   ([`no_filter_helps`](../papers/intraday-crash-reversal/IntradayCrashOutcome.lean)); and a profit measured from last prices can be the spread alone
   ([`spread_is_not_a_profit`](../papers/short-term-reversal/ShortTermReversal.lean)).
+- **A gain without costs proves nothing.** On [perpetual futures](../papers/perpetual-arbitrage/README.md) the rule still shows 41.8% a year
+  before costs in 2026 and not one trade after them; five coins earned 27.4% a year in the sample and 1.90% since.
+  *In Lean:* whatever the fees, there is a market in which a backtest without costs earns any sum you name and nobody can earn anything after them
+  ([`noise_alone`](../papers/perpetual-arbitrage/PerpetualArbitrageOutcome.lean)).
+- **A better score may know nothing.** The published gain from forecasting a minute with the [order flow of other
+  assets](../papers/integrated-cross-ofi/README.md), 27 points of R², appears with random numbers too (36 to 38), because two methods were compared; with
+  one method for both models other contracts take away 4.05 points.
+  *In Lean:* if nothing can be forecast, least squares with q slopes on n minutes has an average out-of-sample R² of at most −q / (n + 1 − q),
+  whatever the predictors are ([`knowing_nothing_costs`](../papers/integrated-cross-ofi/IntegratedCrossOfiOutcome.lean)). Ask first what a model scores on
+  random numbers.
 - **Mixing many rules divides the risk, not the lack of a gain.** The average of [100 famous formulas](../papers/formulaic-alphas/README.md) earned
   nothing before costs, and all of them together lost 26.2% a year after them.
   *In Lean:* a mix earns what the average formula earns plus what its weights know, for any number of formulas and any correlation
@@ -110,9 +132,9 @@ in Lean is on a page of its own.
 ## The shelves
 
 <!-- shelves: written by `python -m paperlab report`, do not edit -->
-**30 strategies and laws**: there before costs, no profit shown after them 5, cannot be told yet 11, loses after costs 11, laws and measurements 3.
+**31 strategies and laws**: there before costs, no profit shown after them 5, cannot be told yet 11, loses after costs 12, laws and measurements 3.
 
-**Counted together.** 27 of them were traded on paper after costs. If none of these earned or lost anything, luck alone would still put 0.7 on the shelf of those that work. After a correction for 27 tests at once, none still earns something and 10 still lose (What a backtest without delay invents, Imbalance, taking or making, Market making with queue imbalance, Buying an hour's crash, Market making, Mechanical arbitrage, Negative drift of limit orders, How far the book sees, Term structure of realized spreads, Short-term reversal).
+**Counted together.** 28 of them were traded on paper after costs. If none of these earned or lost anything, luck alone would still put 0.7 on the shelf of those that work. After a correction for 28 tests at once, none still earns something and 11 still lose (What a backtest without delay invents, Imbalance, taking or making, Market making with queue imbalance, Cross-impact, Buying an hour's crash, Market making, Mechanical arbitrage, Negative drift of limit orders, How far the book sees, Term structure of realized spreads, Short-term reversal).
 
 | Kind of strategy | Studies | There later, before costs | Earns after costs | Loses after costs |
 | --- | ---: | ---: | ---: | ---: |
@@ -129,6 +151,7 @@ in Lean is on a page of its own.
 | pairs | 1 | 0 | 0 | 0 |
 | portfolio rule | 1 | 0 | 0 | 0 |
 | price forecast | 1 | 1 | 0 | 1 |
+| price impact | 1 | 0 | 0 | 1 |
 | value | 1 | 0 | 0 | 0 |
 
 *Counted only where the 95% interval of the study excludes zero.*
@@ -176,6 +199,7 @@ The version that can be traded lost money after costs, and that is not bad luck.
 | [How far the book sees](../papers/predictable-horizon/README.md) | price forecast | 10 seconds | 3.89 (average price changes) | 28.5 (7.3)\* | −21.8 (−12.3)\* (basis points per round trip) | the next second: not shown (-4.2% a year, t = -0.7); ten seconds: from above 6.3% in 2023 to 3.4% or less since (a description, not tested) | The owner of a resting order that the forecast points against: 1.12 basis points more per fill if he is first in the queue; further back both sides lose, and the gap of about 0.2 may be chance. | The book does see the next seconds, but the strongest forecasts bring about 1 basis point and a round trip costs more than 20; even in Bitcoin, the cheapest contract, two fees are over ten times the move. |
 | [Term structure of realized spreads](../papers/realized-spread-term/README.md) | market making | 1 second | 1.46 (basis points of the dollars traded, all contracts together) | −0.63 (−16.1)\* | −14.4 (−16.1)\* (basis points per fill, average contract) | no clear change: a loss of 0.5 to 0.8 in every half-year | The owners of resting orders: within a second the price moves further against them than they earned at the fill, and what traders in a hurry gain from it goes to the exchange as fees. | In the most traded contracts the spread is one tiny price step, and the price moved half as much again as the passive side earned at the fill; only a rebate above 0.63 basis points would have covered it. |
 | [Market making with queue imbalance](../papers/imbalance-market-making/README.md) | market making | up to 30 minutes | 13.0 (Sharpe ratio a year) | 15.1 (8.6)\* | −4.14 (−23.3)\* (basis points per fill) | not shown: -19% of its average per year (t = -1.9) | Owners of resting orders, above all those who wait while their own queue is the short one; a newcomer who follows the rule is one of them. | The imbalance tells where the price goes, but an order at the back is filled mostly when the price is about to pass it, by almost twice the half-spread that it earned. |
+| [Cross-impact](../papers/integrated-cross-ofi/README.md) | price impact | 1 minute | 27.0 (points of R²) | −4.05 (−4.5)\* | −22.0 (−11.9)\* (basis points per round trip) | −3.93 % per year | Whoever trades on the forecast pays the owners of the quotes and the exchange; nobody is seen to lose by noticing the flow of other assets late. | The two forecasts were estimated by different methods; with one method the flow of other contracts adds nothing, so no move is there to pay the costs. |
 | [Market making](../papers/market-making/README.md) | market making | 3 minutes | 48.0 (% of the risk of symmetric quotes) | 56.5 (31.5)\* | −1,350 (−11.1)\* (half-spreads per session) | the cut in risk held, the profit became a loss | In the model, traders in a hurry; on Binance, the slow dealer himself, whose quotes are filled mostly when the price is running through them. | Leaning against the inventory cuts the risk as promised, but real prices keep moving against a filled quote by more than the half-spread it earned. |
 | [Buying an hour's crash](../papers/intraday-crash-reversal/README.md) | reversal | 1 hour | 1.93 (%) | −0.13 (−1.7) | −0.38 (−5.1)\* (%) | no rebound since 2022 | Whoever buys the crash at once: he gets no rebound and pays the fees and the spread; that he also lost to the sellers is not shown. | On average nothing of the fall came back, so nothing could pay for two trades; in the most traded contracts the price rose, but a profit after costs is not shown there. |
 | [The 101 formulas](../papers/formulaic-alphas/README.md) | many rules | a day | 2.27 (a year) | −0.0026 (−0.0) | −26.2 (−2.4)\* (% per year) | nothing was there to fade | Nobody was seen to pay the formulas; whoever follows them pays the exchange and those who quote the prices. | The average formula earned nothing before costs, and mixing spreads the risk but cannot add a gain that is not there; trading nearly the whole capital every day did the rest. |
