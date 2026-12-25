@@ -4,45 +4,52 @@ Lucca and Moench (2015), [The Pre-FOMC Announcement Drift](https://doi.org/10.11
 not the article but the open [staff report 512 of the New York Fed](https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr512.pdf),
 public since September 2011 and revised in August 2013; page and table numbers are its own. We found no code by the authors.
 
-> **Resumo.** TODO after opening
+> **Resumo.** De 1994 a 2011, a bolsa americana subia antes das decisões de juros do Fed, e oito dias por ano guardavam boa parte do ganho das ações.
+> Reproduzimos isso com preços de fechamento: 0,36% por reunião. Nas 124 reuniões seguintes sobraram 0,13%, e os dados não dizem se é um resto do
+> efeito ou acaso. Tirando os custos ficam 0,03%, então um lucro não está demonstrado. Quem ficou só nesses dias ganhou menos por risco do que quem
+> ficou sempre comprado, o que também pode ser acaso: eles renderam menos, e os outros dias quase o triplo de antes. Quem pagava era quem vendia
+> antes do anúncio; nem os autores sabem quem era.
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
 | --- | --- | --- |
-| **reproduced** | **sealed** | **sealed** |
+| **reproduced** | **inconclusive** | **not shown** |
 
-| Estimate (t) | Published | Ours, in sample |
-| --- | ---: | ---: |
-|  | 1994-09 to 2011-03 | 1994-09 to 2011-03 |
-| **Market above bills on the day of a Fed announcement**, % per meeting | 0.36 (3.7)\* | 0.36 (2.4)\* |
-| … the same after trading costs |  | 0.26 (1.7) |
-| The same minus all other days, % per meeting | 0.35 (3.5)\* | 0.34 (2.2)\* |
-| Announcement day without the minutes around the announcement, % per meeting (data 1996-01 to 2011-03) | 0.34 (5.6)\* | 0.42 (2.7)\* |
-| European market above bills, closed before the announcement, % per meeting |  | 0.47 (2.8)\* |
-| Extra return when the VIX is one standard deviation higher, % per meeting | 0.31 (3.9)\* | 0.32 (1.2) |
-| Sharpe ratio of holding only these days, minus holding always, per year |  | 0.50 (1.7) |
+| Estimate (t) | Published | Ours, in sample | Before the sample | After the sample | Sample end to publication | After publication |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+|  | 1994-09 to 2011-03 | 1994-09 to 2011-03 | 1980-01 to 1993-12 | 2011-04 to 2026-10 | 2011-04 to 2015-01 | 2015-03 to 2026-10 |
+| **Market above bills on the day of a Fed announcement**, % per meeting | 0.36 (3.7)\* | 0.36 (2.4)\* | 0.20 (2.6)\* | 0.13 (1.2) | 0.26 (1.5) | 0.087 (0.7) |
+| … the same after trading costs |  | 0.26 (1.7) | 0.096 (1.3) | 0.031 (0.3) | 0.16 (0.9) | −0.013 (−0.1) |
+| The same minus all other days, % per meeting | 0.35 (3.5)\* | 0.34 (2.2)\* | 0.17 (2.2) | 0.082 (0.8) | 0.21 (1.2) | 0.041 (0.3) |
+| Announcement day without the minutes around the announcement, % per meeting (data 1996-01 to 2026-10) | 0.34 (5.6)\* | 0.42 (2.7)\* |  | 0.069 (0.8) | 0.16 (0.7) | 0.039 (0.6) |
+| European market above bills, closed before the announcement, % per meeting (data 1994-09 to 2026-10) |  | 0.47 (2.8)\* |  | 0.25 (2.2) | 0.15 (0.8) | 0.28 (2.0) |
+| Extra return when the VIX is one standard deviation higher, % per meeting (data 1994-09 to 2026-10) | 0.31 (3.9)\* | 0.32 (1.2) |  | 0.38 (1.6) | 0.36 (0.3) | 0.39 (1.9) |
+| Sharpe ratio of holding only these days, minus holding always, per year |  | 0.50 (1.7) | 0.074 (0.2) | −0.42 (−1.4) | −0.42 (−0.8) | −0.45 (−1.2) |
 
 \* the 95% interval excludes “no effect”.
 
+- Left after the sample: **36%** of the effect in the sample (95% interval −34% to 445%). The drop is 0.23 (t = 1.24, p = 0.12).
+- Half-life, if it decayed exponentially from the end of the sample: 4.24 years (95% interval 0 to never).
+- What these data can show: an unchanged effect would come out above zero with probability 85%; the smallest effect found with 80% is 0.33. The loss of half of it would show as a drop with probability 24%, and as *decayed* less often, since it must also stay above zero.
+- Most likely single break: 2012-10, from 0.39 to 0.074, p = 0.43 (searched from 1999-10 to 2022-01).
+
 ![Market above bills on the day of a Fed announcement over time](results/effect.svg)
 
-Data: 18 public files, addresses and hashes in `results/results.json`. The later data are still sealed.
+Data: 18 public files, addresses and hashes in `results/results.json`. The design was public in commit `7755d5f` before the later data were opened on 2026-12-25.
 <!-- /results -->
 
 ## The claim
 
-Eight days a year seemed to hold most of the reward for owning stocks. The committee of the Federal Reserve that sets interest rates (FOMC)
-meets on days known long before. From September 1994 to March 2011 it announced its decision at about 2:15 pm. In the 24 hours to
-2 pm the S&P 500 gained 0.49% on average above bills (Table 2), and nothing more after the announcement. Such windows made 80% of the
-premium of those years.
+Eight days a year seemed to hold most of the reward for owning stocks. The committee of the Federal Reserve that sets interest rates (FOMC) meets on
+days known long before. From September 1994 to March 2011 it announced its decision at about 2:15 pm. In the 24 hours to 2 pm the S&P 500 gained 0.49%
+on average above bills (Table 2), and nothing more after the announcement. Such windows made 80% of the premium of those years.
 
-The days were not riskier than others: the standard deviation was 1.2% in both groups (Table 3). Treasury bonds
-did not move, and other economic news had no such rise before it.
+The days were not riskier than others: the standard deviation was 1.2% in both groups (Table 3). Bonds did not move, and other news had no such rise.
 
 ## Reproduction
 
-Reproduced, but not with the famous window. Free data have one price a day, so we measure from the close before the announcement day to its
-close. The paper prints this version too (Table B.3), and with its method our numbers are nearly the same:
+Reproduced, but not with the famous window. Free data have one price a day, so we measure from close to close on the announcement day. The paper
+prints this version too (Table B.3), and with its method our numbers are nearly the same:
 
 <!-- table like_the_paper -->
 | Measure | Paper | t, paper | Ours | t, ours |
@@ -60,86 +67,131 @@ close. The paper prints this version too (Table B.3), and with its method our nu
 
 *Log returns (simple ones for the VIX) and the paper's standard errors, which treat meetings as unrelated. Its VIX row (Table 9) uses 2 pm to 2 pm.*
 
-Our own t-value for the main effect is 2.4, not 3.6: good and bad meetings come in runs, as the authors find too (p. 19), and our errors allow for that.
+Our own t-value for the main effect is 2.4, not 3.6: good and bad meetings come in runs, as the authors find too (p. 19), and our errors allow for
+that.
 
-- **It comes before the news.** Without the minutes around the announcement the day earned 0.42%, on 121 meetings since 1996. The paper has 0.34% up to
-  2 pm. Ours still holds the late afternoon.
-- **It was not only American.** European stocks, in dollars, gained 0.47%, and Europe's exchanges close before the announcement. In five
-  countries the paper has 0.29% to 0.52% more than on other days (Table 6).
-- **More fear, more gain, but this hangs on one date.** A higher VIX, the volatility that option prices imply, came with 0.32% more per standard
-  deviation, as published, but with t = 1.2. The authors leave out 29 October 2008, when their window gained 9.5%. Most of that belongs to our
-  day before. With that meeting our slope falls to 0.23%.
+- **The news itself did not pay.** Without the minutes around the announcement the day earned 0.42%, on 121 meetings since 1996. This still holds the
+  last hour and a half of trading. The paper, with prices within the day, has 0.34% from the close before to 2 pm.
+- **It was not only American.** European stocks, in dollars, gained 0.47%, and Europe's exchanges close before the announcement. The paper has 0.29%
+  to 0.52% in five countries, in their own currencies (Table 6).
+- **More fear, more gain: not clear here.** A higher VIX, the volatility that option prices imply, came with 0.32% more per standard deviation, as
+  published, but with t = 1.2. The authors leave out 29 October 2008, when their window gained 9.5%. With that meeting our slope falls to 0.23%.
 
 ## After the sample
 
-TODO after opening
+The later data show neither that it lives nor that it is dead. A meeting day earned 0.13% (t = 1.2, 124 meetings), and the interval for what is left runs from less than
+nothing to more than the whole effect. An unchanged effect would have shown with a probability of 85%, so the full 0.36% is doubtful, though not
+excluded. A loss of half would have been seen with a probability of only 24%.
+
+- **The split at publication does not help.** The day earned 0.26% on the 31 meetings before it and 0.09% on the 93 after it; neither is clear of
+  zero.
+- **The part outside the news shrank most.** Without the minutes around the announcement 0.07% is left of 0.42% (t = 0.8). Alone this fall is clear
+  (one-sided p = 0.03), but it is one of six.
+- **Europe kept more.** European stocks gained 0.25% (t = 2.2), and 0.28% since publication (t = 2.0). Both intervals include zero. The returns are in
+  dollars, so part of this may be the exchange rate.
+- **Did it move to press conferences?** From 2011 to 2018 the market gained 0.37% at the 32 meetings with one (t = 1.8) and lost 0.11% at the 30
+  without (t = −0.7). Since 2019 every meeting has one, and the gain was 0.12% (t = 0.8): not clear of zero, nor of the earlier 0.37%. We chose this
+  split after reading about it: no test.
 
 ## Can it be traded?
 
-TODO after opening
+A profit is not shown, because the gain is small and the meetings are few; the cost comes on top. A round trip of 0.10% leaves 0.03% per meeting (t = 0.3),
+and −0.01% since publication. Capacity is no obstacle: an S&P 500 fund or future is enough.
+
+Holding only these days had a Sharpe ratio (gain above bills per unit of risk) of 0.31 a year before costs, holding always 0.73. In the sample it was
+0.86 against 0.35. Neither difference is clear: 0.50 in the sample (t = 1.7), −0.42 later (t = −1.4).
 
 ## Who pays
 
-**In the authors' view** nobody has been identified: the drift "is a puzzle" (p. 25). They discuss four candidates (pp. 19–23):
+**In the authors' view** the drift "is a puzzle" (p. 25). They discuss four candidates (pp. 19–23):
 
-- *A reward for risk.* But prices move less and fewer shares change hands before the announcement.
+- *A reward for risk.* But in the hours before the news prices move less and less is traded.
 - *Good surprises.* They would have to be 0.12 points of interest rate per meeting; futures show about 0.01.
 - *Leaks.* But the gain before the announcement does not predict the reaction to it.
-- *Investors who step aside.* In a model of [Duffie (2010)](https://doi.org/10.1111/j.1540-6261.2010.01569.x) some sell before the date, and pay the others for
-  holding all shares. The authors doubt it: "it is not immediately clear why it would be optimal for the inattentive investors to sell
-  out of their positions" (p. 20).
+- *Investors who step aside.* In a variant of a model of [Duffie (2010)](https://doi.org/10.1111/j.1540-6261.2010.01569.x) some sell before the date,
+  and the others want to be paid for holding all shares. The authors doubt it: "it is not immediately clear why it would be optimal for the
+  inattentive investors to sell out of their positions" (p. 20).
 
-**In the data**: TODO after opening
+**In the data** the payer is whoever sold at the close before the announcement day and came back later. On average this cost 0.36% per meeting in the
+sample, and later 0.13%, which may be zero. All shareholders gain, and those who stepped aside miss it. Prices do not show who they were.
 
-**Why they accept it**: TODO after opening
+**Why they accept it** is a hypothesis. One candidate is fear of the event: somebody who dislikes a surprise sells first and pays for calm. Hu, Pan,
+Wang and Zhu ([2022](https://doi.org/10.1016/j.jfineco.2021.09.015)) find such a rise before other big news too, unlike Lucca and Moench, and link it
+to uncertainty that builds up and fades before the news. Guo, Hung and Kontonikas ([2020](https://repository.essex.ac.uk/26788/1/untitled.pdf)) point
+the other way: they see the drift only when investors are optimistic. Our own test, more gain with a higher VIX, was clear neither in the sample (t = 1.2)
+nor later (t = 1.6).
 
-**What changed**: TODO after opening
+**What changed.** Dated facts, none of them shown to be the cause:
+
+- *September 2011*: the paper was public. The authors later saw the gain begin [some hours earlier](https://libertystreeteconomics.newyorkfed.org/2018/11/the-pre-fomc-announcement-drift-more-recent-evidence/) at meetings with a press
+  conference, from the open of the day before, and suspected traders who come first. Our daily prices over all later meetings do not show it: the day
+  before gained 0.04% (t = 0.4), against 0.17% in the sample.
+- *April 2011*: [press conferences](https://www.federalreserve.gov/newsevents/pressreleases/monetary20110324a.htm) at every other meeting; *January
+  2019*: [at every one](https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20180613.pdf).
+- *March 2013*: the statement always comes [at 2 pm](https://www.federalreserve.gov/newsevents/pressreleases/monetary20130313a.htm).
+- *From 2016 to 2019*: calmer markets. Kurov, Wolfe and Gilbert ([2021](https://doi.org/10.1016/j.frl.2020.101781)) find the drift nearly gone and
+  blame less uncertainty, not traders who had read the paper.
+
+**Luck, rivals, rules or a lost loser?** Our numbers cannot separate them. The fall from 0.36% to 0.13% may itself be luck (one-sided p = 0.12). From
+1980 to 1993, when the Fed did not yet announce its decisions, the last day of a meeting gave 0.20% (t = 2.6), nearer to the later value: a hint of
+luck, no proof. Trading costs are the least likely cause of a change, with eight trades a year.
 
 ## What Lean proves
 
-A calendar can only win if risk and reward fall on different days. [`PreFomcDrift.lean`](PreFomcDrift.lean) proves this for any number of days and any
+A calendar can only win if risk and reward fall on different days: [`PreFomcDrift.lean`](PreFomcDrift.lean), for any number of days and any
 distribution with a variance.
 
-**When the calendar wins.** If returns of different days are uncorrelated and the market earns something in total, holding only chosen days has the better
-Sharpe ratio (gain above bills per unit of risk) exactly when their share of the premium exceeds the square root of their share of the variance. With equal risk,
-a chosen day must earn more than 1 + √(n/k) times as much as another: 6.6 times for eight days in 252.
+**When the calendar wins.** If returns of different days are uncorrelated and the market earns something in total, holding only chosen days has the
+better Sharpe ratio exactly when their share of the premium exceeds the square root of their share of the variance. With equal risk, a chosen day must
+earn more than 1 + √(n/k) times as much as another: 6.6 times for eight days in 252.
 
 <!-- table shares: Days, Meetings, Premium on meeting days %, Variance on them %, Share needed %, Capacity absent % -->
 | Days | Meetings | Premium on meeting days % | Variance on them % | Share needed % | Capacity absent % |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 1980 to 1993 | 114 | 20.6 | 3.12 | 17.7 | 87.6 |
 | The paper's sample | 132 | 41.0 | 2.62 | 16.2 | 96.1 |
+| After the sample | 124 | 8.13 | 3.71 | 19.3 | 56.4 |
+| After publication | 93 | 5.77 | 3.06 | 17.5 | 48.4 |
 <!-- /table -->
 
-In the sample the days had 41% of the premium (of simple returns, not logarithms) and needed 16%. Their Sharpe ratio was 0.86 a year against 0.35 for
-holding always. The difference, before costs, is not clearly above zero (t = 1.7).
+In the sample the days had 41% of the premium (of simple returns, not logarithms) and needed 16%. Later: 8% and 19%.
 
-**When no calendar wins.** No timetable fixed in advance, with any sizes, beats holding always exactly when the market earns no less than bills and every day pays in
-proportion to the risk that it adds. Here days may be correlated. So if the premium were only a reward for variance, this calendar could not win. A reward for another
-danger, such as a rare shock that never came, escapes the theorem.
+**When no calendar wins.** No timetable fixed in advance beats holding always exactly when the market earns no less than bills and every day pays in
+proportion to the risk that it adds. Here days may be correlated. So if the premium were only a reward for variance, this calendar could not win. A
+reward for another danger, such as a rare shock that never came, escapes the theorem.
 
-**How many must step aside.** Suppose every investor weighs expected gain against variance, and the high premium comes only from those who leave. Then the absent share of the
-capacity to bear risk is one minus the ordinary premium per unit of variance divided by that of the day: 96% in the sample, hard to believe.
-The authors' objection is proved too: whoever leaves does worse than by keeping the usual shares.
+**How many must step aside.** Suppose every investor weighs expected gain against variance, and the high premium comes only from those who leave. Then
+96% of the capacity to bear risk was absent in the sample, hard to believe, and 56% later. The authors' objection is proved too: by the same
+yardstick, whoever leaves does worse than by staying.
 
-**For a trader:** few days are enough, but only if they pay many times more than the others. Lean does not show that the measured averages are the true ones.
-Real days are only roughly uncorrelated, and nobody knows the averages in advance.
+**What went wrong.** [`PreFomcDriftOutcome.lean`](PreFomcDriftOutcome.lean) treats two plans, for any number of days and any cost.
+
+- *Replace*: hold only the chosen days. They must earn more than a bar that rises with what all other days pay.
+- *Add*: hold always, and a little more on the chosen days. It is enough that their share of the premium after costs exceeds their share of the
+  variance, not its square root: a much lower bar.
+
+With our averages the bar for replacing was 0.10% per meeting in the sample and 0.35% later, before costs. The gain went the other way, from 0.36% to
+0.13%. Each change alone would have left the calendar just ahead; together they put it far behind. Any other day paid 0.017% in the sample and 0.048%
+later. Adding would have helped before costs (8.1% of the premium for 3.7% of the variance) but not after them.
+
+**What the data do not show.** The theorems take averages as known. Ours are uncertain: 0.35% lies inside the interval of the later gain (up to
+0.37%). We did not test whether different days are uncorrelated, and variance is not every danger. **For a trader:** before you follow a calendar, ask
+what the days pay on which you stay out.
 
 ## Deviations and limits
 
-- **Another window.** Close to close also holds the reaction to the announcement and, later, most of the press conference. The minutes that we take out then
-  reach to one hour after its start.
-- **Dates.** Meetings since 1994 come from the [San Francisco Fed](https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/),
-  earlier ones from the [Federal Reserve](https://www.federalreserve.gov/monetarypolicy/fomc_historical_year.htm). As in the paper, 18 December 1990 and 26 March 1996
-  are left out, because news came earlier, and February to August 1994, when the hour still changed. From 1980 to 1993 we count 114 meetings, the paper 113 (Table 4).
-  The meeting planned for 18 March 2020 does not count: an unscheduled one replaced it.
-- **Few observations.** A gain as large as in the sample shows with a probability of 80% after 102 unrelated meetings (13 years), or after 214 (27 years) with
-  runs like those of the sample. Half of it needs 347 or 784. *Inconclusive* is a likely answer.
-- **Errors.** On made-up data with such runs, an error taken over all days gave 16% false alarms in the comparison with other days. Meetings now have
-  their own (6%).
-- **Related studies.** [Turn of the month](../turn-of-the-month) and [days before holidays](../preholiday-returns) test other calendars; here an event is on the date.
-- **Costs.** We charge 0.10% for a round trip, as in the other two calendar studies; 100 million dollars in the largest S&P 500 fund cost 0.065%
-  ([CME Group, April 2015](https://thehedgefundjournal.com/the-big-picture-d1/)). Early in the sample it was probably more.
-- **Known when the design was written.** We computed no later number, but knew that the drift is said to have shrunk
-  ([Kurov, Wolfe and Gilbert 2021](https://doi.org/10.1016/j.frl.2020.101781) call it "disappearing") and moved to meetings with a press conference, and that the authors
-  wrote an [update](https://ideas.repec.org/p/fip/fednls/87294.html). The later table of meetings with and without a press conference was chosen for this, so it is no test.
+- **Another window.** Close to close also holds the reaction to the announcement and, later, most of the press conference. The row
+  without the minutes around the announcement then leaves out all until one hour after the start of the press conference.
+- **Dates.** Meetings since 1994 come from the [San Francisco Fed](https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/), earlier ones from the
+  [Federal Reserve](https://www.federalreserve.gov/monetarypolicy/fomc_historical_year.htm). As in the paper, 18 December 1990 and 26 March 1996 are left out,
+  because policy news came out at another hour that day, and February to August 1994, when the hour still changed. From 1980 to 1993 we count 114
+  meetings, the paper 113 (Table 4). The cancelled meeting of 18 March 2020 does not count.
+- **Few observations.** A gain as large as in the sample shows with a probability of 80% after 102 unrelated meetings (13 years), or after 214 (27
+  years) with runs like those of the sample. Half of it needs 347 or 784. We have 124.
+- **Errors.** When good and bad meetings come in runs, an error taken over all days gives too many false alarms in the comparison with other days.
+  Meetings therefore have their own; our [test](../../tests/papers/test_pre_fomc_drift.py) on made-up data accepts at most 10% false alarms.
+- **Costs.** We charge 0.10% for a round trip, as for the [turn of the month](../turn-of-the-month) and [holidays](../preholiday-returns); 100 million
+  dollars in the largest S&P 500 fund cost 0.065% ([CME Group, April 2015](https://thehedgefundjournal.com/the-big-picture-d1/)).
+- **Known when the design was written.** No later number, but the literature above: the drift is said to have shrunk and moved to meetings with a
+  press conference.
+- **What could overturn the answer:** intraday prices and more meetings.
