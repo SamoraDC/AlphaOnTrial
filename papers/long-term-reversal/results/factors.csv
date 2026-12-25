@@ -1,3 +1,5 @@
 Bet,Months,Average %,Left %,Left t,Slope on the market,Slope on size,Slope on value
 Equal weights,Sample,1.35771,0.409527,1.7281,-0.210082,1.20735,1.48363
+Equal weights,Later,0.364564,0.243978,0.894916,-0.0153216,0.685258,0.419878
 Weighted by size,Sample,0.721181,0.011977,0.0542669,-0.151563,0.770499,1.21366
+Weighted by size,Later,0.0756545,-0.25517,-1.09084,0.0460762,0.884485,1.00347
