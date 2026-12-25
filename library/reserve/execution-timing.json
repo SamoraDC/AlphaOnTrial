@@ -1,0 +1,119 @@
+{
+ "study": "execution-timing",
+ "design_commit": "8032c6c23e98fab8511ae41357ef52d7144ef8d6",
+ "read": "2026-12-25",
+ "days": 96,
+ "contract_days": 768,
+ "answers": [
+  {
+   "question": "main",
+   "unit": "bp",
+   "first": 0.312943,
+   "estimate": 0.299176,
+   "t": 13.7105,
+   "low": 0.248857,
+   "high": 0.349496,
+   "days": 96,
+   "answer": "confirmed"
+  },
+  {
+   "question": "best",
+   "unit": "bp",
+   "first": 0.901908,
+   "estimate": 0.943528,
+   "t": 11.8403,
+   "low": 0.759767,
+   "high": 1.127289,
+   "days": 96,
+   "answer": "confirmed"
+  },
+  {
+   "question": "waiting",
+   "unit": "bp",
+   "first": 4.10963,
+   "estimate": 4.071338,
+   "t": 10.5474,
+   "low": 3.181212,
+   "high": 4.961464,
+   "days": 96,
+   "answer": "confirmed"
+  },
+  {
+   "question": "added",
+   "unit": "bp",
+   "first": -1.49,
+   "estimate": -1.398262,
+   "t": -8.0194,
+   "low": -1.800336,
+   "high": -0.996187,
+   "days": 96,
+   "answer": "confirmed"
+  },
+  {
+   "question": "spread",
+   "unit": "% of the spread",
+   "first": 72.0294,
+   "estimate": 72.584817,
+   "t": 17.5809,
+   "low": 63.06419,
+   "high": 82.105444,
+   "days": 96,
+   "answer": "confirmed"
+  },
+  {
+   "question": "fade",
+   "unit": "% a year",
+   "first": -17.7,
+   "estimate": -12.015132,
+   "t": -2.1004,
+   "low": -25.206112,
+   "high": 1.175849,
+   "days": 96,
+   "answer": "not confirmed"
+  },
+  {
+   "question": "large, BTCUSDT",
+   "unit": "bp",
+   "first": null,
+   "estimate": 0.123818,
+   "t": 2.3686,
+   "low": 0.003272,
+   "high": 0.244365,
+   "days": 96,
+   "answer": ""
+  },
+  {
+   "question": "10,000 dollars, BTCUSDT",
+   "unit": "bp",
+   "first": null,
+   "estimate": 0.558431,
+   "t": 8.844,
+   "low": 0.412824,
+   "high": 0.704038,
+   "days": 96,
+   "answer": ""
+  },
+  {
+   "question": "large, ETHUSDT",
+   "unit": "bp",
+   "first": null,
+   "estimate": 0.037836,
+   "t": 1.0204,
+   "low": -0.047668,
+   "high": 0.12334,
+   "days": 96,
+   "answer": ""
+  },
+  {
+   "question": "10,000 dollars, ETHUSDT",
+   "unit": "bp",
+   "first": null,
+   "estimate": 0.386059,
+   "t": 6.5557,
+   "low": 0.25026,
+   "high": 0.521857,
+   "days": 96,
+   "answer": ""
+  }
+ ]
+}
