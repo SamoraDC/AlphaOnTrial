@@ -54,8 +54,8 @@ round trip.
   repetitions and not as blind tests.
 - **The verdicts are not opinions.** One program judges all studies by the same rules.
 - **Every number has a source.** Programs write the tables. For each number in the text a program lists the results that it may come from, and a second AI agent, which had not written the study, checked
-  it against the results, the raw data, and the article or its open version. Four articles have no free copy: those on [industries](../../papers/industry-momentum/README.md), the [turn of the month](../../papers/turn-of-the-month/README.md),
-  [holidays](../../papers/preholiday-returns/README.md) and [choosing the moment](../../papers/execution-timing/README.md), the one result that survived. There we used abstracts, slides or papers that quote them.
+  it against the results, the raw data, and the article or its open version. Four articles have no free copy: those on [industries](../../../papers/industry-momentum/README.md), the [turn of the month](../../../papers/turn-of-the-month/README.md),
+  [holidays](../../../papers/preholiday-returns/README.md) and [choosing the moment](../../../papers/execution-timing/README.md), the one result that survived. There we used abstracts, slides or papers that quote them.
 - **The arguments are proved.** Each study has two proofs in Lean 4, a program that accepts a theorem only if every step follows. A proof shows what follows from its assumptions. It does not show that a
   market fulfils them; for that there are the data.
 
