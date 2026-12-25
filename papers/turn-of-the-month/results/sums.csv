@@ -1,4 +1,8 @@
 Measure,Window,Months,Four days %,Other days %,Whole month %,Four average days %
 Paper,Sample,1052,0.473,-0.124,0.349,0.0612
+Plain changes,Before the sample,142,0.111345,-0.0552521,0.056093,0.00718761
 Plain changes,Sample,1070,0.497323,0.0223221,0.519646,0.0879942
+Plain changes,After the sample,485,0.343849,0.469028,0.812877,0.154084
+Changes of the logarithm,Before the sample,142,0.0966434,-0.13679,-0.0401461,-0.00804653
 Changes of the logarithm,Sample,1070,0.475368,-0.0884094,0.386959,0.0655906
+Changes of the logarithm,After the sample,485,0.32164,0.357398,0.679039,0.12872
