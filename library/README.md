@@ -10,9 +10,9 @@ one why it worked or failed; the reports say which part of that is evidence and 
 in Lean is on a page of its own.
 
 <!-- shelves: written by `python -m paperlab report`, do not edit -->
-**24 strategies and laws**: there before costs, no profit shown after them 4, cannot be told yet 10, loses after costs 7, laws and measurements 3.
+**25 strategies and laws**: there before costs, no profit shown after them 4, cannot be told yet 10, loses after costs 8, laws and measurements 3.
 
-**Counted together.** 21 of them were traded on paper after costs. If none of these earned or lost anything, luck alone would still put 0.5 on the shelf of those that work. After a correction for 21 tests at once, none still earns something and 6 still lose (What a backtest without delay invents, Buying an hour's crash, Market making, Mechanical arbitrage, Term structure of realized spreads, Short-term reversal).
+**Counted together.** 22 of them were traded on paper after costs. If none of these earned or lost anything, luck alone would still put 0.6 on the shelf of those that work. After a correction for 22 tests at once, none still earns something and 7 still lose (What a backtest without delay invents, Buying an hour's crash, Market making, Mechanical arbitrage, How far the book sees, Term structure of realized spreads, Short-term reversal).
 
 | Kind of strategy | Studies | There later, before costs | Earns after costs | Loses after costs |
 | --- | ---: | ---: | ---: | ---: |
@@ -28,6 +28,7 @@ in Lean is on a page of its own.
 | market timing | 1 | 0 | 0 | 0 |
 | pairs | 1 | 0 | 0 | 0 |
 | portfolio rule | 1 | 0 | 0 | 0 |
+| price forecast | 1 | 1 | 0 | 1 |
 | value | 1 | 0 | 0 | 0 |
 
 *Counted only where the 95% interval of the study excludes zero.*
@@ -68,6 +69,7 @@ The version that can be traded lost money after costs, and that is not bad luck.
 | --- | --- | --- | ---: | ---: | ---: | --- | --- | --- |
 | [What a backtest without delay invents](../papers/exploratory-latency/README.md) | lead and lag | 2 seconds | 2.09 (basis points per order) | 2.35 (17.4)\* | −11.5 (−62.6)\* (basis points per round trip) | on paper it grew; the round trip before fees went from 1.25 to -0.38, which cannot be told from zero | The slow follower: he is filled mostly when the price does not move his way, and pays the book and two fees. Where a fast trader wins, the owner of the old quote pays. | The price moves before an order arrives, above all when the signal is right; more and faster rivals would explain it, but the data do not name them. |
 | [Mechanical arbitrage](../papers/mechanical-arbitrage/README.md) | arbitrage | seconds | 0.74 (basis points) | 0.73 (22.0)\* | −22.2 (−146.5)\* (basis points per round trip) | −10.4 % per year | Owners of resting orders in the inverse contract, who lose more when hit on the side of an open gap; and whoever trades the gap with public fees. | The gaps are real and close within seconds, but each is worth less than a basis point, and the lowest public fees for four orders cost about ten times that. |
+| [How far the book sees](../papers/predictable-horizon/README.md) | price forecast | 10 seconds | 3.89 (average price changes) | 28.5 (7.3)\* | −21.8 (−12.3)\* (basis points per round trip) | the next second: not shown (-4.2% a year, t = -0.7); ten seconds: from above 6.3% in 2023 to 3.4% or less since (a description, not tested) | The owner of a resting order that the forecast points against: 1.12 basis points more per fill if he is first in the queue; further back both sides lose, and the gap of about 0.2 may be chance. | The book does see the next seconds, but the strongest forecasts bring about 1 basis point and a round trip costs more than 20; even in Bitcoin, the cheapest contract, two fees are over ten times the move. |
 | [Term structure of realized spreads](../papers/realized-spread-term/README.md) | market making | 1 second | 1.46 (basis points of the dollars traded, all contracts together) | −0.63 (−16.1)\* | −14.4 (−16.1)\* (basis points per fill, average contract) | no clear change: a loss of 0.5 to 0.8 in every half-year | The owners of resting orders: within a second the price moves further against them than they earned at the fill, and what traders in a hurry gain from it goes to the exchange as fees. | In the most traded contracts the spread is one tiny price step, and the price moved half as much again as the passive side earned at the fill; only a rebate above 0.63 basis points would have covered it. |
 | [Market making](../papers/market-making/README.md) | market making | 3 minutes | 48.0 (% of the risk of symmetric quotes) | 56.5 (31.5)\* | −1,350 (−11.1)\* (half-spreads per session) | the cut in risk held, the profit became a loss | In the model, traders in a hurry; on Binance, the slow dealer himself, whose quotes are filled mostly when the price is running through them. | Leaning against the inventory cuts the risk as promised, but real prices keep moving against a filled quote by more than the half-spread it earned. |
 | [Buying an hour's crash](../papers/intraday-crash-reversal/README.md) | reversal | 1 hour | 1.93 (%) | −0.13 (−1.7) | −0.38 (−5.1)\* (%) | no rebound since 2022 | Whoever buys the crash at once: he gets no rebound and pays the fees and the spread; that he also lost to the sellers is not shown. | On average nothing of the fall came back, so nothing could pay for two trades; in the most traded contracts the price rose, but a profit after costs is not shown there. |
