@@ -1,8 +1,8 @@
 The mix,Traded per day,Before costs %,After costs %,Sharpe ratio before,Sharpe ratio after
-as designed,1.00965,-38.1059,-64.0962,-1.77693,-2.98721
-an hour after the close,1.00956,-36.4192,-62.4119,-1.70029,-2.9131
-positions averaged over 5 days,0.363159,-39.7761,-49.169,-1.69642,-2.09822
-positions averaged over 20 days,0.159192,-25.1206,-29.2782,-1.12982,-1.31665
-only the more traded half,1.00664,-49.2824,-75.0293,-2.02142,-3.07685
-only the less traded half,0.965256,8.62227,-15.8367,0.334272,-0.613945
-with the lowest public fee,1.00965,-38.1059,-55.6202,-1.77693,-2.59284
+as designed,0.929619,-1.52067,-26.2043,-0.0529765,-0.912463
+an hour after the close,0.930005,2.12075,-22.5742,0.0734291,-0.781238
+positions averaged over 5 days,0.346663,2.1416,-7.16355,0.0859373,-0.287404
+positions averaged over 20 days,0.159086,4.55577,0.217264,0.198115,0.00944826
+only the more traded half,0.935202,-19.1216,-42.2637,-0.528467,-1.16792
+only the less traded half,0.964872,21.4265,-6.07779,0.562521,-0.159478
+with the lowest public fee,0.929619,-1.52067,-16.3868,-0.0529765,-0.570663
