@@ -82,7 +82,7 @@ where = "Table 2, S&P500"
 module = "Har"
 theorems = ["Har.cascade_is_a_regression", "Har.memory_between_two_bounds", "Har.memory_is_finite"]
 says = [
-  "If traders with a daily, a weekly and a monthly horizon each react to what they expect of the next longer horizon, and news and errors cannot be foreseen, the best forecast of tomorrow's volatility is a constant plus three weights on its averages over the last day, week and month.",
+  "Suppose that traders with a daily, a weekly and a monthly horizon each react in proportion to the past volatility over their own horizon and, except for the monthly ones, to what they expect of the next longer one. If news and errors cannot be foreseen, the best forecast of tomorrow's volatility is then a constant plus three weights on its averages over the last day, week and month.",
   "Suppose that no weight is negative and that their sum s is below one. If volatility was above its mean on each of 22 days, the forecast for k days ahead keeps at least the share s^k of the smallest of these distances from the mean and at most s^(k/22), exponent rounded up, of the largest.",
   "Under the same condition on the weights the forecast returns to the mean, and its distances from the mean on all later days add up to a finite number, which the last 22 days and the weights determine: the model only looks like long memory.",
 ]
