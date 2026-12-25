@@ -28,17 +28,17 @@ noncomputable def average (n : ℕ) (x : ℤ → Ω → ℝ) (t : ℤ) (ω : Ω)
 structure Market (Ω : Type*) [m0 : MeasurableSpace Ω] where
   /-- the constants `c` of the three equations -/
   (cD cW cM : ℝ)
-  /-- reaction to the realised volatility seen at the own horizon, `φ` in the paper -/
+  /-- reaction to the realized volatility seen at the group's own horizon, `φ` in the paper -/
   (φD φW φM : ℝ)
-  /-- reaction to what is expected of the next longer horizon, `γ` in the paper -/
+  /-- reaction to what is expected at the next longer horizon, `γ` in the paper -/
   (γD γW : ℝ)
   /-- what is known at the end of a day -/
   known : Filtration ℤ m0
-  /-- realised volatility of a day -/
+  /-- realized volatility of a day -/
   rv : ℤ → Ω → ℝ
   /-- news that changes the volatility caused by each group -/
   (newsD newsW newsM : ℤ → Ω → ℝ)
-  /-- measurement error of the realised volatility of day `t + 1`, `ω` in equation (7) -/
+  /-- measurement error of the realized volatility of day `t + 1`, `ω` in equation (7) -/
   error : ℤ → Ω → ℝ
 
 namespace Market
@@ -78,8 +78,8 @@ noncomputable def forecast (t s : ℤ) : Ω → ℝ := P[M.rv s | M.known t]
 /-- The weight of each of the last 22 days: a function with three steps. -/
 noncomputable def weight (i : ℕ) : ℝ := (if i = 0 then M.βD else 0) + (if i < 5 then M.βW / 5 else 0) + M.βM / 22
 
-/-- The volatility still to come. `x i` is how far volatility was above its mean `i` days ago. Each average will count that day
-again until it is 5 or 22 days old; dividing by one minus the sum of the weights adds the effect of the forecasts on later ones. -/
+/-- The volatility still to come. `x i` is how far volatility was above its mean `i` days ago. Each average counts that day again until it is 5 or
+22 days old; dividing by one minus the sum of the weights adds the effect of the forecasts on later ones. -/
 noncomputable def stillToCome (x : ℕ → ℝ) : ℝ :=
   (M.βD * x 0 + M.βW * ∑ i ∈ range 5, (5 - i) / 5 * x i + M.βM * ∑ i ∈ range 22, (22 - i) / 22 * x i) / (1 - M.total)
 
@@ -107,7 +107,7 @@ structure Cascade (P : Measure Ω) (M : Market Ω) : Prop where
   newsW_unforeseen : ∀ t, P[M.newsW t | M.known t] =ᵐ[P] 0
   newsM_unforeseen : ∀ t, P[M.newsM t | M.known t] =ᵐ[P] 0
   error_unforeseen : ∀ t, P[M.error t | M.known t] =ᵐ[P] 0
-  /-- equation (7): realised volatility is the true one up to an error -/
+  /-- equation (7): realized volatility is the true one up to an error -/
   measured : ∀ t, M.rv (t + 1) =ᵐ[P] fun ω => M.nextDay P t ω - M.error t ω
 
 /-- Independent news with mean zero cannot be foreseen. -/
@@ -161,7 +161,7 @@ theorem expect_week (h : Cascade P M) (t : ℤ) :
   rw [← h₂]
   exact h₁
 
-/-- **Equations (6) and (8).** Realised volatility is the regression on its three averages plus noise. -/
+/-- **Equations (6) and (8).** Realized volatility is the regression on its three averages plus noise. -/
 theorem equation_eight (h : Cascade P M) (t : ℤ) :
     M.rv (t + 1) =ᵐ[P] fun ω => M.regression t ω + (M.newsD t ω - M.error t ω) := by
   filter_upwards [h.measured t, expect_week h t] with ω h₁ h₂
@@ -449,8 +449,8 @@ theorem steady_decay {D W B : ℝ} (day : 0 ≤ D) (week : 0 ≤ W) (month : 0 <
   obtain ⟨l, inside, zero⟩ := intermediate_value_Icc' (show B / 22 ≤ 1 by linarith) smooth ⟨at_one, at_low⟩
   exact ⟨l, low.trans_le inside.1, by simp only [f] at zero; linarith⟩
 
-/-- Take any three weights, none negative, that of the month above zero and their sum below one. There is a market with these weights in
-which all assumptions hold and volatility is above its mean on every day. The theorems speak of something, also with measured weights. -/
+/-- Take any three weights of which none is negative, that of the month is above zero and the sum is below one. There is a market with these
+weights in which all assumptions hold and volatility is above its mean on every day. So the theorems are not empty, even with measured weights. -/
 theorem assumptions_are_possible (P : Measure Ω) [IsProbabilityMeasure P] {D W B : ℝ} (day : 0 ≤ D) (week : 0 ≤ W)
     (month : 0 < B) (stable : D + W + B < 1) :
     ∃ M : Market Ω, Cascade P M ∧ (M.βD = D ∧ M.βW = W ∧ M.βM = B) ∧ ∀ t ω, M.mean < M.rv t ω := by
