@@ -1,8 +1,8 @@
 # Do last month's losers bounce back?
 
 Jegadeesh (1990), [Evidence of Predictable Behavior of Security Returns](https://doi.org/10.1111/j.1540-6261.1990.tb05110.x),
-*Journal of Finance* 45(3), 881–898; the author links a scan of the journal version on [his page](https://sites.google.com/view/njegadeesh/home).
-We found no code of his. Portfolios: [Kenneth French](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html) and the replication of [Chen and Zimmermann](https://www.openassetpricing.com/) ([code](https://github.com/OpenSourceAP/CrossSection)).
+*Journal of Finance* 45(3), 881–898; the author links a scan of the journal version on [a page of the author](https://sites.google.com/view/njegadeesh/home).
+We found no code of the author. Portfolios: [Kenneth French](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html) and the replication of [Chen and Zimmermann](https://www.openassetpricing.com/) ([code](https://github.com/OpenSourceAP/CrossSection)).
 
 > **Resumo.** Comprar as ações que mais caíram no último mês e vender as que mais subiram rendia 1,99% ao mês no artigo e 2,38% na nossa reprodução, além do que o
 > mercado explica. Depois da amostra (1988–2026) sobrou menos de um terço, 0,70% ao mês, e só nas empresas menores; para quem compra um pregão mais tarde, o resto já
@@ -43,7 +43,7 @@ Data: 9 public files, addresses and hashes in `results/results.json`. Later data
 Each month, buy the tenth of all stocks that fell most in the month before and sell the tenth that rose most. From 1934 to 1987 this earned 1.99% per month beyond what
 the market explains. The 2.49% of the abstract belong to a sort on a forecast from 14 past months. Is the profit real? A closing price is recorded at the bid or at the
 ask, where a dealer buys and sells. A stock that ends the month at the bid looks like a loser and then seems to recover. Without the last day of the month, the profit
-from 1963 to 1987 fell from 1.53% to 1.08% (Table VI). After a cost of about 0.9% per month he still found it "economically significant" (p. 889).
+from 1963 to 1987 fell from 1.53% to 1.08% (Table VI). After a cost of about 0.9% per month the paper still finds it "economically significant" (p. 889).
 
 ## Reproduction
 
@@ -102,7 +102,7 @@ smallest companies, where little money fits. Borrowing fees are not included.
 
 ## Who pays
 
-**In the author's view** nobody is named; he leaves open "market inefficiency" or changing expected returns (p. 897). Jegadeesh and Titman
+**In the author's view** nobody is named; the paper leaves open "market inefficiency" or changing expected returns (p. 897). Jegadeesh and Titman
 ([1995](https://doi.org/10.1006/jfin.1995.1006), [open copy](https://escholarship.org/content/qt8gn9j2cr/qt8gn9j2cr.pdf)) write that these profits "are compensation for
 bearing inventory risk and cannot be realized by traders transacting at bid and ask prices" (p. 130). Those in a hurry pay: dealers buy below the true price and sell
 above.
@@ -130,15 +130,16 @@ leave.
 
 ## What Lean proves
 
-[`ShortTermReversal.lean`](ShortTermReversal.lean) describes closing prices as the true price plus or minus half the spread (Roll's model, which the paper cites). The
-measured profit then has exactly three parts: a quarter of the squared spread (footnote 21; times 1 − 1/n for n stocks), the reversal of true prices, and, against it,
-the differences between expected returns. Without the last day the spread drops out, so a profit that survives comes from true prices: the author's argument. If true
-prices do not reverse, a trader who pays the spread does not gain on average. A market of fair coins meets all assumptions. Not proved: that markets follow the model.
-Stocks that do not trade every day are left out, and the theorem holds all stocks, not two tenths.
+[`ShortTermReversal.lean`](ShortTermReversal.lean): closing prices are true prices plus or minus half the spread (Roll's model). The average measured profit has three
+parts: a quarter of the squared spread (footnote 21; times 1 − 1/n for n stocks), plus the reversal of true prices, minus differences between expected returns. Without
+the last day the spread drops out, so what survives comes from true prices: the author's argument. But a stock may come back itself or follow another a month later; the
+profit cannot tell which. With neither, nobody who pays any of the spread gains on average. Not proved: that markets follow the model. Informed sellers and falling
+markets tie bid or ask to the news and to other stocks. The model holds all stocks, not two tenths, and each trades every day.
 
-**What went wrong.** [`ShortTermReversalOutcome.lean`](ShortTermReversalOutcome.lean): a bet that can be closed on any day earns at most the sum of its good
-stretches less one round trip. Since 1988 these are 0.97%, 0.56% and 0.037% per month ([table](results/days.csv)); a round trip in a similar sort cost 4.70%, and 2.39%
-since 2001 ([table](results/costs.csv)). So no day of closing pays. That gains and costs of two similar sorts belong together is an assumption.
+**What went wrong.** [`ShortTermReversalOutcome.lean`](ShortTermReversalOutcome.lean): with the [measured profit and cost](results/costs.csv), equally weighted, nobody
+gains on average who pays 74% of the spreads or more in the sample, 44% in 1988–2017 or 65% in 2001–2017. The [gain since 1988](results/days.csv), closed after the 1st,
+5th, 10th or last trading day, never reaches the 2.39% of a round trip in 2001–2017; another day would need an unseen peak, 0.81% above the measured days around it.
+This assumes that two similar sorts belong together.
 
 ## Deviations and limits
 
