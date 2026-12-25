@@ -1,0 +1,96 @@
+# Written before any later day was read. What was known by then is in README.md, "Deviations and limits".
+
+[paper]
+title = "Analyzing order flows in limit order books with ratios of Cox-type intensities"
+short = "Side of the next trade"
+authors = ["Ioane Muni Toke", "Nakahiro Yoshida"]
+year = 2020
+journal = "Quantitative Finance"
+journal_short = "QF"
+reference = "20(1), 81-98"
+doi = "10.1080/14697688.2019.1637927"
+published = "2020-01"        # online in 2019; the idea was on arXiv from May 2018
+topic = "Market microstructure"
+
+# The paper's 36 stocks of Euronext Paris in 2015 are not public: another market.
+[windows]
+development = ["2023-01-19", "2023-06-08"]
+
+[data]
+sources = [
+  "Bybit public archive: order books every 0.1 second and every trade of eight USDT perpetuals, one day in 15",
+]
+fidelity = "transfer"
+note = "crypto futures instead of Paris stocks; the book is up to 0.1 second old when an order arrives"
+
+# Contracts: the eight shared USDT perpetuals (arena.LINEAR), chosen from outside before any result. A contract has a coarse price step on a
+# day when the step of that day is worth at least one basis point of its price.
+[method]
+learn_hours = 12.0           # the paper learns on the day before; our days are 15 apart, so the models learn on the first half of the same day
+gap_minutes = 5.0            # between learning and judging
+least_orders = 200           # orders of each side needed for learning, and orders needed for judging
+most_orders = 100000         # last orders of a side used for the Hawkes likelihood
+hold = 10.0                  # seconds: the round trip of the yardstick, the life of a waiting order and the time until its result is read
+horizons = [1.0, 10.0]       # seconds after an order at which the price is read
+sure = 0.8                   # probability from which a forecast counts as sure, for a table
+coarse_bp = 1.0
+
+[costs]
+client = "regular"           # fee of a client without discount on that day (catalogue/fees.csv, with sources)
+order_dollars = 10000        # through the book, 0.1 s after the signal
+
+[figure]
+block_years = 0.5
+
+# Published numbers of the first two gains: our reading of the marks in Figure 8, averaged over the stocks; t is the average over its standard error
+# across the stocks. The text gives "about 85%" against "more than 80%".
+
+[[effect]]
+id = "gain_last"
+label = "Ratio model of book and last side, hits above repeating the last side"
+unit = "percentage points"
+published = 3.0
+published_t = 10.8
+where = "Figure 8, section 6: Ratio (i, e, es) less Last"
+main = true
+
+# A model that only learns that sides alternate would beat "the same side again" too. Here the opponent is the best rule without parameters.
+[[effect]]
+id = "gain_simple"
+label = "… above the best simple rule of the morning (same side, other side, longer queue)"
+unit = "percentage points"
+published = 3.0
+published_t = 11.3
+where = "Figure 8, section 6: Ratio (i, e, es) less the better one of Last and Imbalance for each stock"
+
+[[effect]]
+id = "gain_turns"
+label = "When the side changes: ratio model with flow, hits above the Hawkes model"
+unit = "percentage points"
+published = 13.0
+where = "Section 6, page 27: more than 13%"
+
+# Who pays: at a fair price the order that nobody expected must move the price more (second theorem of the proof). Zero or more says that the
+# mid-price was not fair: it leaned towards the expected order. The table of contracts shows whether the waiting order also lost more than its half-spread.
+[[effect]]
+id = "stale_orders"
+label = "Price move with an expected order, less that with an unexpected one, 10 s later"
+unit = "basis points"
+
+[[effect]]
+id = "taker"
+label = "Taker who follows a strong forecast for 10 s, 0.1 s late, at mid-prices"
+unit = "basis points per round trip"
+tradable = true
+
+[[effect]]
+id = "taker_fades"
+label = "Change per year of that gain"
+unit = "% of the average"
+
+[proof]
+module = "NextTradeSign"
+theorems = ["NextTradeSign.truth_wins", "NextTradeSign.fair_price_charges_misses", "NextTradeSign.taker_gains_iff"]
+says = ["For any number of order kinds and signals and any activity of the market, the true parameters have the highest likelihood, and only those that give the same ratios share it.",
+        "If the price is fair, unexpected orders move it more, by exactly so much that a follower of the forecast earns nothing before costs, however often they are right.",
+        "The follower gains exactly when their share of hits times the two moves together exceeds the move after a miss plus the cost of the round trip."]
