@@ -90,9 +90,9 @@ theorem pays_when_prices_meet {cost : ℝ} {T : ℕ} (pos : ∀ t, 0 < F t) (ope
   rw [payoff_eq]
   linarith
 
-/-- **An arbitrage of random maturity** (Propositions 1 and 3). The prices need not meet at all. As long as the price of the perpetual
-and the gap stay within some bounds, there is a last day `N`, known at the start, by which every path has offered a moment to close with
-a profit after costs: either the gap has narrowed, or it has stayed wide and funding has paid for it. -/
+/-- **An arbitrage of random maturity** (Propositions 1 and 3). The prices need not meet at all. If the first gap is larger than the cost, and the
+price of the perpetual and the gap stay within some bounds, there is a last day `N`, known at the start, by which every path has offered a moment to
+close with a profit after costs: either the gap has narrowed, or it has stayed wide and funding has paid for it. -/
 theorem random_maturity_arbitrage {cost ε low high widest : ℝ} (hε : 0 < ε) (hlow : 0 < low) (hhigh : low ≤ high) :
     ∃ N : ℕ, ∀ F S : ℕ → ℝ, (∀ t, low ≤ F t ∧ F t ≤ high) → (∀ t, C.gap F S t ≤ widest) → cost + ε ≤ C.gap F S 0 →
       ∃ T ≤ N, ε / 2 ≤ C.payoff F S T - cost := by
