@@ -1,0 +1,90 @@
+# Written before any day after 2023-06-08 was read. What was known by then is in README.md, "Deviations and limits".
+
+[paper]
+title = "Fragmentation, Price Formation and Cross-Impact in Bitcoin Markets"
+short = "Slow Bitcoin markets"
+authors = "Albers, Cucuringu, Howison and Shestopaloff"
+year = 2021
+journal = "Applied Mathematical Finance"
+journal_short = "AMF"
+reference = "28(5), 395-448"
+doi = "10.1080/1350486X.2022.2080083"
+published = "2022-06"   # online on 17 June 2022, in the issue dated 2021; first public on arXiv on 22 August 2021
+sample = ["2021-02-22", "2021-03-01"]
+topic = "Market microstructure"
+
+[windows]
+development = ["2023-01-19", "2023-06-08"]
+
+[data]
+sources = ["Bybit order book archive", "Bybit trades", "Binance trades"]
+fidelity = "transfer"
+note = """The authors recorded 14 Bitcoin markets from 22 February to 1 March 2021 and did not publish the data. Free books of Bybit begin
+in 2023. We use the three of their markets with free data on every shared day: Bybit's inverse and USDT Bitcoin perpetuals (books
+and trades) and Binance's USDT perpetual (trades). Contracts: BTCUSD (inverse) carries the paper's number, the paper's rule and the
+change per year; BTCUSDT its second number; the seven other shared USDT perpetuals show whether the lead of Binance is more than a matter
+of Bitcoin. The R² of a day comes from a regression on its first 18 hours, tested on the 6 that follow: the paper fits on six days and
+tests on the next two, and our days lie 15 days apart. The rule trades on a regression on the four sampled days before. Each contract is listed with the size of its price step against the price, measured on each day."""
+
+[costs]
+# Fees of the day from catalogue/fees.csv: a client without discount, two market orders per round trip. An order of 10,000 dollars
+# walks through the book that it meets 0.1 s after the signal.
+client = "regular"
+delay = 0.1
+
+[yardstick]
+strong = 0.9    # of the absolute forecast: the 95th percentile of the forecasts, the threshold of section 4.2
+seconds = 0.5   # the horizon of the paper's main tables
+
+[clocks]
+milliseconds = [-65, 35, 135, 235]   # added to the clock of Binance; 35 is the way from Tokyo to Singapore
+
+[figure]
+block_years = 1
+
+[[effect]]
+id = "inverse"
+label = "Bybit's inverse Bitcoin perpetual: next 0.5 s explained out of sample"
+unit = "R² in %"
+published = 28.9
+where = "Table 4, bybit_BTC/USD, out-of-sample R², 500 ms"
+main = true
+
+[[effect]]
+id = "usdt"
+label = "Bybit's USDT Bitcoin perpetual: the same"
+unit = "R² in %"
+published = 21.9
+where = "Table 4, tbybit_BTC/USDT, out-of-sample R², 500 ms"
+
+[[effect]]
+id = "leader"
+label = "Nine contracts: what the trades of Binance add to the books and trades of Bybit"
+unit = "points of R²"
+
+[[effect]]
+id = "rule"
+label = "The paper's rule on the inverse contract, 0.1 s late, 10,000 dollars through the book, before fees (paper: best price, no delay)"
+unit = "basis points per round trip"
+published = 4.74   # ours: 19,811.2 basis points over (19,811.2 + 11,508.8) / 7.5 = 4,176 trades
+where = "Table 5, bybit_BTC/USD, PnL1 over the trades implied by PnL2 (no delay, best price)"
+tradable = true
+
+[[effect]]
+id = "payer"
+label = "Nine contracts: loss in 10 s of resting orders hit on the side of a strong forecast, beyond that of all others"
+unit = "basis points"
+
+[[effect]]
+id = "fade"
+label = "Change of the main R² per year"
+unit = "% of its average"
+
+[proof]
+module = "BitcoinLeadLag"
+theorems = ["BitcoinLeadLag.slow_price_can_be_forecast", "BitcoinLeadLag.lag_pays_nobody", "BitcoinLeadLag.pays_only_if"]
+says = [
+  "If a slow market follows a leading one only when they are further apart than a trade costs, its next move can be forecast although that of the leader cannot.",
+  "In such a market no strategy has a positive expected profit after costs, however well the slow price can be forecast.",
+  "Trades on a forecast can pay only if its R² for the move until they are closed is larger than the share of the moments in which one trades, times the square of the cost over the usual size of that move.",
+]
