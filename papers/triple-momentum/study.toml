@@ -106,8 +106,8 @@ says = [
 ]
 
 [summary]
-note = "Before costs the three strategies side by side still earn 0.52% a month since 2010, but the gain from earnings news fell by about two thirds, and weighted by company size no profit is shown after costs."
-who_pays = "Perhaps private investors in smaller companies who sell on good news and buy on bad; a hypothesis from another study of brokerage accounts, our data do not show it."
+note = "Before costs the three strategies side by side still earn 0.52% a month since 2010, but the gain from earnings news fell by about two thirds, and with stocks weighted by company size no profit is shown after costs."
+who_pays = "Perhaps private investors in smaller companies who sell on good news and buy on bad news. This is a hypothesis taken from a study of brokerage accounts; our data do not show it."
 kind = "momentum"
 horizon = "1 to 3 months"
-why = "The mix stayed above zero mostly because past returns earned more, which may be chance, while earnings news earned less, perhaps because prices now take it in faster; weighted by company size, too little is left to pay for the trading."
+why = "The mix stayed above zero mostly because past returns earned more, which may be chance, while earnings news earned less, perhaps because prices now take it in faster; with stocks weighted by company size, too little is left to pay for the trading."
