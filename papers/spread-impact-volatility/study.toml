@@ -89,7 +89,25 @@ unit = "% of the average"
 module = "SpreadImpact"
 theorems = ["SpreadImpact.nobody_earns_iff", "SpreadImpact.spread_on_the_line", "SpreadImpact.earns_after_fee_iff"]
 says = [
-  "Among all rules that deal at the prices of trades and know only the past, none earns on average if and only if the price of the next trade cannot be forecast.",
-  "In such a market the average spread equals 2 R/(1-C) for the next trade and for every later one, whatever the sizes and also when the spread changes: the impact grows only as fast as the order flow forgets its side.",
-  "With a constant spread the paper's fast market maker earns exactly when it is wider than two fees plus 2 R/(1-C) of one trade, whatever moves the prices.",
+  "Take all rules that deal at the prices of trades and know only the past: none of them earns on average if the price of the next trade cannot be forecast, and some rule earns if this price can be forecast.",
+  "In such a market the average spread equals 2 R/(1-C) for the next trade and for every later one, whatever the sizes of the trades and also when the spread changes. So the impact grows only as fast as the correlation C with later trades falls.",
+  "With a constant spread the paper's fast market maker earns exactly when this spread is wider than two fees plus 2 R/(1-C) of one trade, whatever moves the prices.",
 ]
+
+[proof.outcome]
+module = "SpreadImpactOutcome"
+theorems = ["SpreadImpactOutcome.who_must_trade_waits_iff", "SpreadImpactOutcome.two_lines", "SpreadImpactOutcome.at_a_quarter_of_the_line", "SpreadImpactOutcome.fees_keep_them_waiting"]
+says = [
+  "Somebody who has to trade and does not know where the price goes waits exactly when the loss of a filled order plus the maker's fee is less than the cost of a market order with its fee, whatever the chance of a fill.",
+  "In the market of the paper there are two lines: market making earns only above the paper's line plus two maker's fees, but whoever must trade goes on waiting until the spread falls to half of that line less the difference between the two fees.",
+  "When the spread is at 26% of its line, as we measured, the paper's fast market maker earns nothing, with or without a fee, but at the fees of a regular client whoever must trade still waits if the line is not above 14.8 basis points.",
+  "With the average losses per fill that we measured, waiting is cheaper than a market order in all eight contracts at the fees of a regular client; if both fees were equal, a small order would be better off as a market order in seven of them.",
+]
+
+[summary]
+note = "On eight crypto futures the quoted spread is only 26% of what a fast market maker would need to survive the impact of trades (108% in Paris in 2002), and it was below that line in every contract and every half-year."
+who_pays = "The owners of orders at the best price, who lose 1.76 basis points a fill before fees; they may be people who have to trade anyway, and for them a market order costs more."
+kind = "market making"
+horizon = "one trade to 10 seconds"
+why = "Large orders use up the best price and go on to worse ones, so in seven of eight contracts a fill at the best price loses more than half a spread. Waiting may still be cheaper for whoever must trade, because the fee of a market order is 3.5 basis points higher."
+fades = "level_fades"
