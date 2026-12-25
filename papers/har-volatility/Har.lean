@@ -6,8 +6,9 @@ public import Mathlib.Probability.Process.Filtration
 /-!
 # Corsi (2009), section 2.3: why three averages, and how long their memory lasts
 
-Traders with a daily, a weekly and a monthly horizon each cause a part of the volatility, and each
-group reacts to what it expects of the group with the next longer horizon. Then the best forecast of
+Traders with a daily, a weekly and a monthly horizon each cause a part of the volatility. Each group
+reacts to the past volatility over its own horizon and, except for the monthly one, to what it expects
+of the group with the next longer horizon. Then the best forecast of
 tomorrow's volatility is a regression on its averages over one day, one week and one month: equations
 (6) to (8). Such a forecast forgets much more slowly than one that knows yesterday alone, yet in the
 end it does forget: the model only looks like long memory.
