@@ -1,0 +1,80 @@
+[paper]
+title = "High Stock Returns before Holidays: Existence and Evidence on Possible Causes"
+short = "Pre-holiday returns"
+authors = ["Robert A. Ariel"]
+year = 1990
+journal = "The Journal of Finance"
+journal_short = "JF"
+reference = "45(5), 1611-1626"
+doi = "10.1111/j.1540-6261.1990.tb03731.x"
+published = "1990-12"
+topic = "Market timing and calendar"
+
+[windows]
+in_sample = ["1963-01", "1982-12"]
+
+[data]
+sources = [
+  "Kenneth French data library: daily US market with dividends and bill rate, daily portfolios by company size, companies per portfolio, from 1926-07",
+]
+fidelity = "similar"
+note = "The same exchange days and the same source of prices (CRSP), in the indices of Kenneth French instead of those of CRSP; holidays from the rules of the exchange; calendar years, so the first of the 160 days is 1963-02-21 and the last 1982-12-31, where Ko and Yang (2024) count 1962-12-31 to 1982-12-23"
+
+[rule]
+turn = 3             # the turn of the month is the last trading day of a month and the first three of the next, as in papers/turn-of-the-month
+
+# The paper proposes no strategy. This is the cost of papers/turn-of-the-month: 0.05% of the money moved, each way. The CME Group,
+# in The Hedge Fund Journal of April 2015, counts 0.065% for a round trip of 100 million dollars in the largest S&P 500 fund and 0.03% in the future
+# (https://thehedgefundjournal.com/the-big-picture-d1/), so 0.10% is on the safe side today. For the sample of the paper it is far too
+# low: nobody could buy the whole market in one cheap trade.
+[costs]
+pct_round_trip = 0.10
+
+[[effect]]
+id = "holiday_excess"
+label = "The day before a holiday minus an average other day"
+unit = "% per holiday"
+published = 0.338
+published_t = 6.87
+where = "p. 1614, value-weighted index, as quoted by Smit and Smit (1998): 0.364 before holidays less 0.026 on other days; t as quoted by Ko and Yang (2024), Table 1"
+main = true
+
+[[effect]]
+id = "every_company_alike"
+label = "The same, every company with the same weight"
+unit = "% per holiday"
+published = 0.469
+published_t = 8.80
+where = "p. 1614, equal-weighted index, as quoted by Smit and Smit (1998): 0.528 less 0.059; t as quoted by Ko and Yang (2024), Table 1"
+
+[[effect]]
+id = "same_weekday"
+label = "The same, compared with other days of the same weekday"
+unit = "% per holiday"
+published = 0.30
+where = "Regression of the value-weighted index on a dummy for the day and dummies for the weekdays, as quoted by Ko and Yang (2024), Table 2"
+
+[[effect]]
+id = "away_from_turn"
+label = "The same, without the days around the turn of a month"
+unit = "% per holiday"
+
+[[effect]]
+id = "with_day_after"
+label = "The day before and the day after a holiday minus two average other days"
+unit = "% per holiday"
+
+[[effect]]
+id = "hold_before_holidays"
+label = "Market above Treasury bills on the day before a holiday"
+unit = "% per holiday"
+tradable = true
+
+[proof]
+module = "PreholidayReturns"
+theorems = ["PreholidayReturns.Year.rule_beats_holding_iff", "PreholidayReturns.Year.no_calendar_beats_holding_iff", "PreholidayReturns.Year.holidays_needed"]
+says = [
+  "Holding stocks only on a few days known in advance has a higher Sharpe ratio than holding them always exactly when these days' share of the gain, after costs, is above the square root of their share of the risk.",
+  "No calendar fixed in advance has a higher Sharpe ratio than holding always if and only if every day pays the same price for its risk; so one that does shows that days are paid differently for the same risk.",
+  "However the days are weighted to measure a premium before holidays without bias, a given t-value on average needs a number of holidays that grows with the risk of these days and falls with the square of the premium; more other days do not replace them.",
+]
