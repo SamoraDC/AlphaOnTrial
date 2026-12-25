@@ -1,14 +1,11 @@
 # What is proved
 
-> **Em português.** Cada estudo tem duas provas, conferidas pelo programa Lean. A primeira é o argumento do artigo: por que a estratégia
-> deveria funcionar, e sob quais hipóteses. A segunda explica o que aconteceu depois: a condição que separa ganho de perda, e de que lado
-> dela ficaram os números medidos. Uma prova não mostra que o mercado é como a hipótese diz; mostra o que se segue se ele for.
-
 Every study has two proofs, checked by the program Lean. The first is the argument of the paper: why the strategy should work, and under which
 assumptions. The second is about what came of it: the condition that decides between gain and loss, and on which side of it the market was.
 The measured numbers in a proof are compared with the results of the study by `python -m paperlab proofs`; that they were measured well is
 the business of the reports. No proof uses `sorry` or an axiom beyond the three of ordinary mathematics in Lean. The proofs were written by AI agents;
-Lean checks that the statements follow, a reader has to judge whether they say something.
+Lean checks that the statements follow, a reader has to judge whether they say something. A proof does not show that the market is as its
+assumptions say; it shows what follows if it is.
 
 ## Facts that several studies use
 
