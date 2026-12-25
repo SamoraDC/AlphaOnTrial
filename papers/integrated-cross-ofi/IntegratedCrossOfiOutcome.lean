@@ -4,14 +4,14 @@ public import Common
 public import IntegratedCrossOfi
 
 /-!
-# Cont, Cucuringu and Zhang (2023) after the opening: what a forecast scores that knows nothing, and what a taker must know
+# Cont, Cucuringu and Zhang (2023) after the opening: what a forecast without information scores, and what a taker must know
 
-* `knowing_nothing_costs`: least squares with `q` slopes on runs of `n` minutes. If nothing can be forecast, its R² lies on average at or
-  below `-q / (n + 1 - q)`, whatever the predictors are. With 30 minutes, seven spans and a constant that is -8/23, about -35%.
-* `minutes_worth_trading`: orders at the market can only pay if the share of minutes with a position is below the average square of what is
-  known of the move, over the square of what a minute with a position costs.
+* `knowing_nothing_costs`: least squares with `q` slopes on runs of `n` minutes. If nothing can be forecast, its R² is on average at most
+  `-q / (n + 1 - q)`, whatever the predictors are. With 30 minutes, seven spans and a constant that is -8/23, about -35%.
+* `minutes_worth_trading`: market orders can pay only if the share of minutes with a position is below the average square of what is known of the
+  move, divided by the square of what a minute with a position costs.
 
-The numbers printed in the paper and those measured in eight crypto futures are then put on their side of the two conditions.
+Then we check on which side of the two conditions the numbers printed in the paper and those measured in eight crypto futures lie.
 -/
 
 @[expose] public section
@@ -31,7 +31,7 @@ def without {n q : ℕ} (X : Matrix (Fin (n + 1)) (Fin q) ℝ) (i : Fin (n + 1))
 noncomputable def distance {n q : ℕ} (X : Matrix (Fin (n + 1)) (Fin q) ℝ) (i : Fin (n + 1)) : ℝ :=
   X i ⬝ᵥ (((without X i)ᵀ * without X i)⁻¹ *ᵥ X i)
 
-/-- Leaving out a row takes its square out of the table of products. -/
+/-- Leaving out a row takes the products of its entries out of the table of products. -/
 theorem products_without {n q : ℕ} (X : Matrix (Fin (n + 1)) (Fin q) ℝ) (i : Fin (n + 1)) :
     Xᵀ * X = (without X i)ᵀ * without X i + vecMulVec (X i) (X i) := by
   ext a b
@@ -106,10 +106,10 @@ theorem average_distance {n q : ℕ} (X : Matrix (Fin (n + 1)) (Fin q) ℝ) (few
   rw [le_div_iff₀ N]
   linarith [this.1]
 
-/-- **The price of knowing nothing.** Take any run of `n + 1` minutes with any predictors `X`, one column of ones for the constant among the
-`q` columns. Forecast each minute in turn by least squares on the other `n`. The returns have the same variance and no relation with each other, so
-nothing can be forecast. Then the out-of-sample R², averaged over the minute that is forecast, is at most `-q / (n + 1 - q)`.
-No law is assumed for the predictors or for the returns. `solvable` says that no minute is needed to tell the predictors apart. -/
+/-- **The price of knowing nothing.** Take any run of `n + 1` minutes with any predictors `X`, one column of ones for the constant among the `q`
+columns. Forecast each minute in turn by least squares on the other `n`. The returns have the same variance and are unrelated to each other, so
+nothing can be forecast. Then the out-of-sample R², averaged over the minute that is forecast, is at most `-q / (n + 1 - q)`. No law is assumed for
+the predictors or for the returns. `solvable` says that no minute is needed to tell the predictors apart. -/
 theorem knowing_nothing_costs {n q : ℕ} (X : Matrix (Fin (n + 1)) (Fin q) ℝ) (few : q < n + 1) (whole : IsUnit (Xᵀ * X).det)
     (solvable : ∀ i, IsUnit ((without X i)ᵀ * without X i).det) {y : Fin (n + 1) → Ω → ℝ} {v : ℝ} (hy : ∀ s, MemLp (y s) 2 P)
     (positive : 0 < v) (size : ∀ s, ∫ ω, y s ω * y s ω ∂P = v) (unrelated : ∀ s t, s ≠ t → ∫ ω, y s ω * y t ω ∂P = 0) :
@@ -156,8 +156,9 @@ def noiseAllSingle : ℚ := -11.0094
 -- measured: others_same_method.after_sample.estimate
 def sameMethod : ℚ := -4.05269
 
-/-- The score printed for the own flow does not pass the limit for useless predictors. The printed gain of 27 points is smaller than the gain
-that random numbers show in both readings of the spans; with one estimator for both models the measured gain is below zero. -/
+/-- The published score of the model with the own flow is not above the limit for useless predictors. The published gain of 27 points is smaller than
+the gain that random numbers show, whichever way the spans of the predictors are read. With one estimator for both models the measured gain is below
+zero. -/
 theorem the_printed_gain_needs_no_information :
     printedOwn / 100 ≤ -((8 : ℚ) / (30 + 1 - 8)) ∧ printedAll - printedOwn < noiseAllSpans - noiseOwnSpans ∧
       printedAll - printedOwn < noiseAllSingle - noiseOwnSingle ∧ sameMethod < 0 := by
@@ -165,8 +166,8 @@ theorem the_printed_gain_needs_no_information :
 
 /-! ## Money: in how many minutes may a taker trade? -/
 
-/-- **How often a taker may trade.** `position` is 1, -1 or 0, so its average square is the share of minutes with a position. If orders at the
-market that cost `cost` a minute earn anything, that share is below the average square of the known part of the move over the squared cost. -/
+/-- **How often a taker may trade.** `position` is 1, -1 or 0, so its average square is the share of minutes with a position. If market orders that
+cost `cost` a minute earn anything, that share is below the average square of the known part of the move divided by the squared cost. -/
 theorem minutes_worth_trading {position known surprise : Ω → ℝ} {cost : ℝ} (hp : MemLp position 2 P) (hk : MemLp known 2 P)
     (hs : MemLp surprise 2 P) (unknown : ∫ ω, position ω * surprise ω ∂P = 0) (costly : 0 < cost)
     (trades : 0 < ∫ ω, position ω ^ 2 ∂P) (pays : 0 < profit P position (fun ω => known ω + surprise ω) cost) :
@@ -181,8 +182,8 @@ def tradedPercent : ℚ := 10.7869
 -- measured: needed[Days = Later][Cost of a minute with a position, bp]
 def averageCost : ℚ := 14.2
 
-/-- With what the forecasts know and the average cost, fewer than one minute in a thousand is worth a trade, and the rule was in the market in more
-than one in ten. So many minutes would be too many even at a cost of one basis point a minute. -/
+/-- With what the forecasts know and the average cost, fewer than one minute in a thousand is worth a trade, and the rule held a position in more than
+one in ten. That would be too many minutes even at a cost of one basis point a minute. -/
 theorem the_rule_trades_too_often :
     known ^ 2 / averageCost ^ 2 < 1 / 1000 ∧ 1 / 10 < tradedPercent / 100 ∧ known ^ 2 / 1 ^ 2 < tradedPercent / 100 := by
   norm_num [known, tradedPercent, averageCost]
@@ -196,7 +197,7 @@ def constant : Matrix (Fin 3) (Fin 1) ℝ := Matrix.of fun _ _ => 1
 example : IsUnit (constantᵀ * constant).det ∧ ∀ i, IsUnit ((without constant i)ᵀ * without constant i).det := by
   refine ⟨?_, fun i => ?_⟩ <;> norm_num [constant, without, Matrix.mul_apply, det_fin_one]
 
-/-- Returns of equal size without any relation: `y s` is one in state `s` and zero in the others. -/
+/-- Returns of equal size that are unrelated: `y s` is one in state `s` and zero in the others. -/
 example (n : ℕ) : (∀ s : Fin (n + 1), ∫ ω, (if ω = s then (1 : ℝ) else 0) * (if ω = s then 1 else 0) ∂Measure.count = 1) ∧
     ∀ s t : Fin (n + 1), s ≠ t → ∫ ω, (if ω = s then (1 : ℝ) else 0) * (if ω = t then 1 else 0) ∂Measure.count = 0 := by
   refine ⟨fun s => ?_, fun s t other => ?_⟩
