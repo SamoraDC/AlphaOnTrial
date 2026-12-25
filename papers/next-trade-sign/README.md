@@ -33,7 +33,7 @@ version](https://arxiv.org/abs/1805.06682) (v3, August 2019), not the typeset ar
 
 ![Ratio model of book and last side, hits above repeating the last side over time](results/effect.svg)
 
-Data: 1536 public files, addresses and hashes in `results/results.json`. The design was public in commit `579763b` before the later data were opened on 2026-12-25.
+Data: 1,536 public files, addresses and hashes in `results/results.json`. The design was public in commit `579763b` before the later data were opened on 2026-12-25.
 <!-- /results -->
 
 ## The claim
@@ -181,9 +181,10 @@ find less than the paper: the market, the years and our slower book all differ. 
 [`NextTradeSign.lean`](NextTradeSign.lean) proves why the forecast can be learned, and why being right is not yet a gain.
 
 - **The activity cancels** (`first_order`, `truth_wins`). While book and last side stay the same, the chance that the next order is a buyer is the
-  ratio of the model, whatever the activity does. No parameters have a higher likelihood than the true ones, and only parameters that give the same
-  ratios reach the same likelihood. This is the core of the paper's Theorem 3.1, for any number of order kinds and signals. *What real markets may
-  violate:* the assumption that both sides share one activity. News may bring buyers alone.
+  ratio of the model, whatever the activity does. If the orders follow the model, no parameters have a higher likelihood on average than the true
+  ones, and if no signal repeats what the others say, only parameters that give the same ratios reach the same average. This is the core of the
+  paper's Theorem 3.1, for any number of order kinds and signals. *What real markets may violate:* the assumption that both sides share one activity.
+  News may bring buyers alone.
 - **A model gains only by contradicting the rule** (`gain_over_rule`). Where both name the same side, the model adds nothing.
 - **A fair price charges the misses** (`fair_price_charges_misses`). If nothing that the model knows foretells the price, the moves with the forecast
   after its hits and the moves against it after its misses have the same sum. With three hits in four, the price therefore goes three times as far
@@ -196,11 +197,12 @@ find less than the paper: the market, the years and our slower book all differ. 
 - **Not the follower** (`always_right_still_loses`). They lose at least the cost minus the move after a hit, however often they are right. *Assumed:*
   a miss does not bring them more than a hit, as in our data. With our averages at 10 seconds for forecasts that are at least 90% sure, they lose more
   than 19.7 basis points per round trip, even with 100% hits.
-- **Perhaps somebody who has to trade anyway** (`cost_drops_out`). The cost drops out if it is the same now and a little later. Compare this trader
-  with one who always trades at once and with one who always waits: the two savings add up to what the follower gains before costs. For forecasts that
-  are 70% to 80% sure, the follower would need 790% hits, which is impossible. Whoever has to trade anyway needs fewer than 23% to beat the average of
-  the two habits, and 74.9% are hits. *Not shown:* that the cost stays the same, and that this trader can act at the moment before the order, from
-  which these moves are counted. [Another study](../execution-timing) measures such a client.
+- **Perhaps somebody who has to trade anyway** (`cost_drops_out`). Suppose that they wait only when the forecast names the other side. The cost drops
+  out if it is the same now and a little later. Compare this trader with one who always trades at once and with one who always waits: the two savings
+  add up to what the follower gains before costs. For forecasts that are 70% to 80% sure, the follower would need 790% hits, which is impossible.
+  Whoever has to trade anyway needs fewer than 23% to beat the average of the two habits, and 74.9% are hits. *Not shown:* that the cost stays the
+  same, and that this trader can act at the moment before the order, from which these moves are counted. [Another study](../execution-timing) measures
+  such a client.
 - **Not the maker who withdraws quotes** (`some_class_must_earn`). A forecast turns their loss into a gain exactly when at least one of the classes of
   quotes that it tells apart earns money. Both of our classes lose, so a rule that looks only at the expected side loses at least 0.69 basis points
   per fill at the front of the queue and 1.59 at the back (`three_traders`). *Assumed:* the quotes that stay are filled as before. A finer forecast
