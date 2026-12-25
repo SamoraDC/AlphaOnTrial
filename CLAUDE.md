@@ -1,6 +1,6 @@
-# Alpha on Trial
+# AlphaOnTrial
 
-Working title; the Python package is called `paperlab`. This repository repeats famous results of quantitative finance from public data, tests them
+Write the name exactly like this, in every document. The Python package is called `paperlab`. This repository repeats famous results of quantitative finance from public data, tests them
 once on later data, subtracts trading costs, asks who pays, and proves the argument in Lean 4. It is a research project, not a trading system.
 
 **Language.** Everything in the repository is in English, level B2 to C1: short sentences, plain words. Talk to the owner in Portuguese.
