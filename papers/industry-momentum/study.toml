@@ -102,8 +102,8 @@ says = [
 ]
 
 [summary]
-note = "Buying strong industries earned about the same small gain in all three periods since 1927, 0.30% to 0.37% a month, but no profit is shown after costs; the fast version of one month now loses clearly after them."
+note = "Buying strong industries earned about the same small gain in all three periods since 1927, 0.30% to 0.37% a month, but no profit is shown after costs; the fast version, which ranks and holds for one month, now clearly loses after costs."
 who_pays = "Hypothesis: investors who are slow to take in news about an industry, and others who arrive late when it is already popular; our numbers show no loser clearly."
 kind = "momentum"
 horizon = "6 months"
-why = "The average gain of the six-month rule was small in every period, and after costs thirty years cannot tell it from luck; the one-month rule gains no more and trades almost six times as much."
+why = "The average gain of the six-month rule was small in every period, and after costs thirty years of data cannot tell it from luck; the one-month rule gains no more and trades almost six times as much."
