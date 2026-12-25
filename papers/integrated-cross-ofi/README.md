@@ -4,12 +4,12 @@ Cont, Cucuringu and Zhang (2023), [Cross-impact of order flow imbalance in equit
 *Quantitative Finance* 23(10), 1373–1393; [draft](https://arxiv.org/abs/2112.13213) of December 2021. We read the journal version, open in the
 [Oxford archive](https://ora.ox.ac.uk/objects/uuid:c9693e75-bd08-458d-b6ea-90e8a25651e2). We found no code by the authors.
 
-> **Resumo.** O artigo soma o que entra e sai das filas do livro de ofertas de cerca de 100 ações americanas. A primeira parte vale também em oito
-> contratos de cripto: dez níveis do livro explicam 61,3% do movimento do mesmo minuto, o melhor nível sozinho 43,3%. A segunda, prever o minuto
-> seguinte com o fluxo dos outros ativos, não se confirma: um ganho maior que o publicado aparece até com números sorteados, porque a comparação
-> mistura dois métodos; com o mesmo método, os outros contratos pioram a previsão em 4,1 pontos. Não dá para operar: depois de uma previsão forte
-> o preço não anda a favor (−0,07 ponto-base), e a ida e volta custa 22. Quem paga é quem segue a previsão, aos donos das ordens paradas e à
-> corretora.
+> **Summary.** The paper adds up what enters and leaves the queues of the order book for about 100 US stocks. Its first part also holds in eight
+> crypto contracts: ten levels of the book explain 61.3% of the move in the same minute, the best level alone 43.3%. The second part, forecasting
+> the next minute from the flow of other assets, is not confirmed: a gain larger than the published one appears even with random numbers, because
+> the comparison mixes two methods; with one method for both, the other contracts make the forecast worse by 4.1 points. It cannot be traded: after
+> a strong forecast the price does not move the right way (−0.07 basis points), and a round trip costs 22. The payer is whoever follows the
+> forecast, to the owners of waiting orders and to the exchange.
 
 **What the words mean here.** *Reversed*: with one method for both models, the flow of other contracts makes the forecast of the next minute worse.
 It does not mean that this flow points the wrong way: random numbers in its place already cost 2.4 of the 4.05 points. *Not testable*: the paper's
