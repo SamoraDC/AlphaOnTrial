@@ -4,11 +4,11 @@ Cont, Kukanov and Stoikov (2014), [The Price Impact of Order Book Events](https:
 *Journal of Financial Econometrics* 12(1), 47–88. We read the [open working paper](https://arxiv.org/abs/1011.6402) (third
 version, April 2011; the first is of November 2010). Tables and pages below are those of that version. We searched and found no code by the authors.
 
-> **Resumo.** O preço se move quando o equilíbrio entre ordens de compra e de venda no livro muda, mesmo sem negócio. No artigo esse
-> fluxo explicava 65% da variação dos preços em dez segundos em ações dos EUA; em futuros de criptomoedas explica 67,7% de 2023 a 2024 na
-> Binance e 62,2% até dezembro de 2026 na Bybit. Mas ele explica o mesmo intervalo, não o próximo. Quem segue o fluxo com ordens a
-> mercado ganha 0,41 ponto-base (centésimo de 1%) antes de pagar cerca de 10 em taxas. Quem espera com ordens no livro perde 0,62
-> ponto-base por negócio antes das taxas, porque o preço costuma continuar contra ele depois da execução.
+> **Summary.** The price moves when the balance between buy and sell orders in the book changes, even without a trade. In the paper this flow
+> explained 65% of the price changes over ten seconds in US stocks; in crypto futures it explains 67.7% from 2023 to 2024 on Binance and 62.2% up to
+> December 2026 on Bybit. But it explains the same interval, not the next one. Whoever follows the flow with market orders gains 0.41 basis points
+> (hundredths of 1%) before paying about 10 in fees. Whoever waits with orders in the book loses 0.62 basis points a trade before fees, because the
+> price tends to keep moving against them after the fill.
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
