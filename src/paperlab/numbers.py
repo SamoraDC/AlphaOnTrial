@@ -77,7 +77,6 @@ def audit(study: Study) -> List[Tuple[int, str, str, List[str]]]:
     known, out = values(study), []
     lines = dict(prose((study.path / "README.md").read_text(encoding="utf-8")))
     for line_number, line in lines.items():
-        line = re.sub(r"(?<=\d),(?=\d\d?(?!\d))", ".", line) if line.startswith(">") else line  # 1,31 in Portuguese
         around = " ".join(lines.get(line_number + k, "") for k in (-1, 0, 1)).lower()
         words = set(WORD.findall(around))
         for match in NUMBER.finditer(line):
