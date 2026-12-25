@@ -98,9 +98,9 @@ says = [
 module = "NegativeDriftOutcome"
 theorems = ["NegativeDriftOutcome.forecast_pays_iff", "NegativeDriftOutcome.what_a_forecast_must_avoid", "NegativeDriftOutcome.how_good_the_forecast_must_be"]
 says = [
-  "A maker who withdraws orders on a forecast earns exactly when the bad fills that he still gets lose less than his other fills bring, whatever the forecast.",
+  "A maker who withdraws orders on a forecast earns exactly when the bad fills that remain lose less than the other fills bring, whatever the forecast.",
   "The larger the share of bad fills and the larger the average loss, the larger the part of the losses that a forecast must avoid; three averages give a lower bound.",
-  "With the averages measured here a forecast must avoid more than 56% of the losses in bad fills for the first in the queue and more than 92% for the last, if the other fills together do not lose and those he keeps bring at most one price step each, before fees.",
+  "With the averages measured here a forecast must avoid more than 56% of the losses in bad fills for the first in the queue and more than 92% for the last, if the other fills together do not lose and those that the maker keeps bring at most one price step each, before fees.",
 ]
 
 [summary]
