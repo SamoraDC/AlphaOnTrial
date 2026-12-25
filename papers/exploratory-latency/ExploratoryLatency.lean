@@ -353,8 +353,9 @@ theorem invented [Nonempty Moment] :
   rw [expand, actual]
   field_simp
 
-/-- **The naive backtest is too good.** It is never below the truth, and it is above it as soon as one moment has both a
-larger gain and more rivals than another. -/
+/-- **The naive backtest is too good.** If the lottery alone decides about the fills, the number of withdrawals is always the same and a larger gain
+never brings fewer rivals, the backtest is never below the truth, and it is above it as soon as one moment has both a larger gain and more rivals than
+another. -/
 theorem backtest_too_good :
     (Nonempty Moment → S.actual ≤ S.onPaper) ∧
       ((∃ s t, S.gain s < S.gain t ∧ S.rivals s < S.rivals t) → S.actual < S.onPaper) := by
