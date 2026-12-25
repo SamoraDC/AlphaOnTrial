@@ -78,9 +78,9 @@ theorems = [
   "MovingAverageTiming.volatility_signal_wins_iff",
 ]
 says = [
-  "If the signal knows nothing about the next return, the Sharpe ratio of the rule is that of the market times the root of the time invested, and slightly less.",
+  "If the signal knows nothing about the next return, the Sharpe ratio of the rule is that of the market times the square root of the share of time invested, and slightly less.",
   "If stocks beat bills on average, by less than one standard deviation, such a rule looks calmer and has the lower Sharpe ratio.",
-  "If the signal forecasts only volatility, the rule has the higher Sharpe ratio exactly when the variance outside exceeds that inside by a factor of one plus one over the time invested, and a little more.",
+  "If the signal forecasts only volatility, the rule has the higher Sharpe ratio exactly when the variance in the months outside the market is larger than the variance inside times a factor, plus a little for the average return; the factor is one plus one divided by the share of time invested.",
 ]
 
 [proof.outcome]
@@ -94,8 +94,8 @@ says = [
 
 [summary]
 note = "Leaving US stocks below their ten-month average cut the largest loss since 2006 from 50% to 22%, a difference made by the crash of 2008. More return per unit of risk is not shown, and the return was two points a year lower."
-who_pays = "No loser is seen, because no gain is shown. The follower goes without what the wild months earn; whoever keeps the shares receives it."
+who_pays = "No loser is seen, because no gain is shown. Those who follow the rule miss what the wild months earn; those who keep their stocks receive it."
 kind = "trend"
 horizon = "a month"
-why = "Stocks are still twice as wild while the rule is out, but since 2006 these months earned 0.99% a month above bills, so leaving them gained little. With 48 such months this may be chance."
+why = "Stocks are still twice as volatile while the rule is out, but since 2006 these months have earned 0.99% a month above bills, so leaving them gained little. With 48 such months this may be chance."
 fades = "the calm stayed, the gain is not shown"
