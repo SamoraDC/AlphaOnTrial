@@ -4,11 +4,11 @@ Jegadeesh and Titman (1993), [Returns to Buying Winners and Selling Losers](http
 *Journal of Finance* 48(1), 65–91. The authors published no code; the portfolios come from the
 [data library of Kenneth French](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html).
 
-> **Resumo.** Comprar as ações que mais subiram em um ano e vender as que mais caíram rendia 1,31% ao mês no artigo e
-> 1,33% na nossa reprodução. Depois da amostra (1990–2026) sobrou metade, 0,70% ao mês, mas com tantas quedas bruscas que
-> não dá para afirmar que o efeito continua vivo nem que morreu. Na versão que dá para operar, com peso pelo tamanho das
-> empresas, sobram 0,84% antes de custos e 0,19% depois: lucro não demonstrado. O prejuízo de quem segue a regra vem em
-> poucos meses de recuperação do mercado, quando as ações perdedoras disparam (45% de perda em abril de 2009).
+> **Summary.** Buying the stocks that rose most in a year and selling those that fell most earned 1.31% a month in the paper and 1.33% in our
+> reproduction. After the sample (1990–2026) half was left, 0.70% a month, but with so many sudden crashes that we can say neither that the effect
+> is alive nor that it is dead. In the version that can be traded, weighted by company size, 0.84% is left before costs and 0.19% after: a profit
+> not shown. The losses of those who follow the rule come in a few months when the market recovers and the losing stocks shoot up (a loss of 45% in
+> April 2009).
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
@@ -139,7 +139,7 @@ average, not because they add noise. But we picked them after seeing them, so a 
 
 - **The strategy is similar, not identical** (see the reproduction). Table IV of the paper, used for January, holds for six months.
 - **The later data were opened before.** The main effect and its cost were tested on 2026-12-23 in the old project, under
-  the protocol of commit [`875fbf2`](../../legacy/config/research/protocol.toml). The January, side and size
+  the protocol of commit [`875fbf2`](https://github.com/SamoraDC/RustAlgorithmTrading/blob/42706b2/legacy/config/research/protocol.toml). The January, side and size
   effects were added after that and are descriptions, not tests made in advance.
 - **An error was corrected after the results were known.** The first version of this page subtracted the cost of the strategy weighted by
   size and showed the result under the one weighted equally. A review by a second AI agent found it. The shared standard errors
