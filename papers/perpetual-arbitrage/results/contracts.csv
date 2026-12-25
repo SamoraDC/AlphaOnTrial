@@ -1,0 +1,5 @@
+Days,Contracts,Number,Gap,Maker fees %,Round trip at market prices bp,Trades,Before costs bp per trade,After costs bp per trade
+in sample,Bitcoin and Ether,2,64.9056,15.0781,32.6542,16,408.885,377.593
+in sample,other places up to 10,17,125.913,110.359,45.6883,77,240.76,205.776
+in sample,places 11 to 20,31,105.239,44.4626,44.934,333,155.396,120.975
+in sample,places 21 to 30,33,113.667,52.0991,46.4437,377,124.895,89.5472
