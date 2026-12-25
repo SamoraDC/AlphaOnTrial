@@ -1,5 +1,7 @@
 # AlphaOnTrial
 
+*By [Davi Samora](https://github.com/SamoraDC)*
+
 **What is left of published trading strategies?** Each study repeats a famous result of quantitative finance from public data, tests it on later data,
 subtracts the costs of trading, asks who pays for the gain, and proves the argument in the proof assistant Lean 4.
 
@@ -271,8 +273,23 @@ Data and articles are not in the repository: they belong to their publishers. Th
   interpretation; that is left to the reader.
 - Not proof by dates: the history of this repository was written again on 25 December 2026. Each commit of this project now changes one file and names
   the owner as its author; older commits, from before the project, may change many files. Order, dates and contents are those of the original commits,
-  except that an old access key and a folder of books and articles were taken out, and that commits named in files were translated into the new ones.
-  Anybody can set a date in Git, so the order of the work is documented, not independently proved.
+  except that an old access key and files of other people (books, articles, prices, tools) were taken out, with the commits that touched nothing else,
+  and that commits named in files were translated into the new ones. Anybody can set a date in Git, so the order of the work is documented, not
+  independently proved.
 
 The trading project that used to be here is in the history of the repository, up to commit
 [`42706b2`](https://github.com/SamoraDC/AlphaOnTrial/tree/42706b2/legacy).
+
+## Author, licence and citation
+
+**Davi Samora** ([@SamoraDC](https://github.com/SamoraDC)). You may use, change and share this work, also in a company, if you name the author.
+
+| Part | Licence |
+| --- | --- |
+| code and Lean proofs | [Apache License 2.0](LICENSE) |
+| reports, the PDF and charts | [Creative Commons Attribution 4.0](docs/LICENSE) |
+| numbers, tables and charts made from data of others | the terms of each provider, which [`docs/DATA.md`](docs/DATA.md) lists; what comes from Binance Vision is under CC BY-NC-SA 4.0 |
+
+Earlier versions, up to 25 December 2026, are under the GNU General Public License, version 3.
+
+> Samora, D. (2026). *AlphaOnTrial: what is left of published trading strategies*. https://github.com/SamoraDC/AlphaOnTrial
