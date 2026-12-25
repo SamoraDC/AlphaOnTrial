@@ -13,14 +13,14 @@ A maker offers one unit at the best bid, at the best ask, at both or at neither.
 states: how the waiting size is split between the two sides, and how wide the spread is. The state decides how likely the
 next buy and sell orders are and where the price goes after them.
 
-1. `no_rule_earns_more` is the verification theorem of the paper (Theorem 3), here in steps of time instead of continuous
-   time. The best value is cash plus units at the mid-price plus a number that depends only on units, state and time left; a
-   recursion finds this number, and no way of quoting, even one that remembers everything, earns more on average.
-2. `fills_choose_the_moves` compares the two answers of the paper to the question who is filled (Tables 5 and 7) with a queue.
-   If a coin decides, the profit per fill stays what it is when every market order fills the quote. If the fill is
-   likelier when the price then goes further against the order, the profit per fill is lower.
-3. `quoting_gains_iff` is the account of a session: the maker gains exactly when the half-spreads he earned are more than what
-   the price took from his units, plus the fees, plus the cost of closing what is left.
+1. `no_rule_earns_more` is the verification theorem of the paper (Theorem 3), here in steps of time instead of continuous time. The best value is cash
+   plus units at the mid-price plus a number that depends only on units, state and time left; a recursion finds this number, and no way of quoting,
+   even one that remembers everything, earns more on average.
+2. `fills_choose_the_moves` compares the two answers of the paper to the question who is filled (Tables 5 and 7) with a queue. If a coin decides, the
+   profit per fill stays what it is when every market order fills the quote. If the fill is likelier when the price then goes further against the
+   order, the profit per fill is not higher.
+3. `quoting_gains_iff` is the account of a session: the maker gains exactly when the half-spreads earned are more than what the price took from the
+   units held, plus the fees, plus the cost of closing what is left.
 -/
 
 @[expose] public section
@@ -54,7 +54,7 @@ structure Market (State Event : Type*) [Fintype Event] where
   /-- the largest number of units, long or short -/
   limit : ℤ
 
-/-- The assumptions can hold together: a buy or a sell order comes with equal chance and moves the price by a quarter of a step. -/
+/-- The assumptions can hold together: a buy or a sell order comes with equal chances and moves the price by a quarter of a step. -/
 noncomputable example : Market Unit Bool where
   chance _ _ := 1 / 2
   chance_nonneg _ _ := by norm_num
@@ -168,10 +168,10 @@ section Fills
 after a market order of the other side, `fill` the chance of being filled given that move, `half` half of the spread. -/
 noncomputable def perFill (μ : Measure ℝ) (half : ℝ) (fill : ℝ → ℝ) : ℝ := (∫ y, (half - y) * fill y ∂μ) / ∫ y, fill y ∂μ
 
-/-- **Who is filled decides the profit.** (1) The profit per fill is the one of an order that every market order fills, minus the
-covariance of fill and move over the chance of a fill. (2) If a coin fills the order, as in Table 7 of the paper,
-nothing changes per fill, however rare fills are. (3) If a fill is likelier the further the price then goes against the
-order, as at the end of a queue that must be emptied first, the profit per fill is not higher than with certain fills. -/
+/-- **Who is filled decides the profit.** (1) The profit per fill is the one of an order that every market order fills, minus the covariance of fill
+and move divided by the chance of a fill. (2) If a coin fills the order, as in Table 7 of the paper, nothing changes per fill, however rare fills are.
+(3) If a fill is likelier the further the price then goes against the order, as at the end of a queue that must be emptied first, the profit per fill
+is not higher than with certain fills. -/
 theorem fills_choose_the_moves (μ : Measure ℝ) [IsProbabilityMeasure μ] (half : ℝ) (move_int : Integrable (fun y => y) μ) :
     (∀ fill : ℝ → ℝ, Integrable fill μ → Integrable (fun y => y * fill y) μ → 0 < ∫ y, fill y ∂μ →
       perFill μ half fill = perFill μ half (fun _ => 1)
@@ -235,7 +235,8 @@ noncomputable def fills (n : ℕ) : ℝ := ∑ k ∈ range n, (A.buy k + A.sell 
 /-- Half-spreads earned. -/
 noncomputable def earned (n : ℕ) : ℝ := ∑ k ∈ range n, A.half k * (A.buy k + A.sell k)
 
-/-- What the moves of the price took from the units held: positive when it fell while he was long or rose while he was short. -/
+/-- What the moves of the price took from the units held: positive when it fell while the maker held units or rose while the maker had sold more than
+they held. -/
 noncomputable def taken (n : ℕ) : ℝ := -∑ k ∈ range n, A.units (k + 1) * (A.S (k + 1) - A.S k)
 
 /-- Wealth at the end, when closing the units that are left costs `closing` against the mid-price. -/
@@ -255,8 +256,8 @@ theorem account (n : ℕ) (closing : ℝ) :
       linarith
   rw [result, sofar]
 
-/-- **The condition.** Per fill, the maker gains exactly when half of the spread exceeds what the price took back, the fee and his
-share of the closing cost. No forecast and no rule of quoting can get round this sum. -/
+/-- **The condition.** Per fill, the maker gains exactly when half of the spread exceeds what the price took back, the fee and the share of the
+closing cost. No forecast and no rule of quoting can avoid this sum. -/
 theorem quoting_gains_iff (n : ℕ) (closing : ℝ) (some_fills : 0 < A.fills n) :
     0 < A.result n closing
       ↔ A.taken n / A.fills n + A.fee + closing / A.fills n < A.earned n / A.fills n := by
