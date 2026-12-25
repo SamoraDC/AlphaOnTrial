@@ -4,13 +4,12 @@ McLean and Pontiff (2016), [Does Academic Research Destroy Stock Return Predicta
 *Journal of Finance* 71(1), 5–32. Portfolios built by Chen and Zimmermann, who publish
 [code and data](https://github.com/OpenSourceAP/CrossSection) (CC BY 4.0).
 
-> **Resumo.** O artigo mostra que um sinal de ações rende, em média, 58% menos depois de publicado. Refizemos a conta
-> com 212 sinais de 141 artigos: a queda é de 49% no período dos autores e de 59% nos doze anos seguintes (2014–2025).
-> O sinal médio não morreu: ainda rende 0,31% ao mês antes de custos, contra 0,69% na amostra original. Nos 151 sinais que
-> se reproduzem e têm dados para isso, pesar as ações pelo tamanho corta o rendimento posterior de 0,39% para 0,19%, e com
-> custos estimados sobra quase nada. Olhando um a um os 152 que se reproduzem, para dois terços os dados ainda não permitem
-> dizer se o efeito acabou. Dois terços do que resta em média vêm das ações vendidas: quem paga é quem segura ações caras
-> que são difíceis de vender a descoberto.
+> **Summary.** The paper shows that a stock market signal earns, on average, 58% less after it has been published. We repeated the calculation with
+> 212 signals from 141 papers: the fall is 49% in the authors' period and 59% in the twelve years after it (2014–2025). The average signal is not
+> dead: it still earns 0.31% a month before costs, against 0.69% in the original sample. For the 151 signals that are reproduced and have the data,
+> weighting stocks by size cuts the later return from 0.39% to 0.19%, and with estimated costs almost nothing is left. Looking at the 152 reproduced
+> signals one by one, for two thirds the data do not yet say whether the effect is over. Two thirds of what is left on average comes from the stocks
+> sold short: the payer is whoever holds expensive stocks that are hard to sell short.
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
