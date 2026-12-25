@@ -105,7 +105,7 @@ unit = "% of the average"
 module = "ImbalanceMakerTaker"
 theorems = ["ImbalanceMakerTaker.Order.who_gets_the_moves", "ImbalanceMakerTaker.Order.fills_are_bad_news", "ImbalanceMakerTaker.both_lose_iff"]
 says = [
-  "A waiting order collects every price move against it and none in its favour, so a signal that finds good moves is worth nothing to the maker; the taker gets them and pays the fee.",
+  "If a waiting order is always filled when the price moves against it and never when the price moves in its favour, it collects every bad move and no good one, so a signal that finds good moves is worth nothing to the maker; the taker gets these moves and pays half of the spread and the fee.",
   "If the price can move against an order at all, the average move after a fill is a loss, while the average move after an order that was not filled is none.",
   "Maker and taker of a trade together lose what the exchange keeps, and both lose exactly when the average move after the trade lies between the half-spread plus the maker's rebate and the half-spread plus the taker's fee.",
 ]
@@ -116,7 +116,7 @@ theorems = ["ImbalanceMakerTakerOutcome.fills_decide", "ImbalanceMakerTakerOutco
 says = [
   "Whatever decides who is filled, a maker earns exactly when the rebate is larger than the average loss after a fill, and what the missed orders were worth never reaches the maker.",
   "If a price that has moved against two orders has filled both, the place further in front is worth exactly the fills that only it gets, and in none of them has the price moved against the order.",
-  "With the measured averages all orders together are worth about nothing, so a test in which a coin decides about the fills shows a gain, while the orders that the market fills lose; only a rebate above 0.87 would have helped.",
+  "With the measured averages all orders together are worth about nothing. With the paper's rebate of 0.5 basis points, a test in which a coin decides about the fills therefore shows a gain, while the orders that the market fills lose; only a rebate above 0.87 basis points would have helped.",
   "At the measured move after a fill maker and taker both lose with the paper's fees, with those of regular clients and with the best public ones; the first in the queue gains with the paper's rebate and loses without it.",
 ]
 
