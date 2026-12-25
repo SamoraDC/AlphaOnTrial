@@ -6,9 +6,9 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Set
 /-!
 # Albers, Cucuringu, Howison and Shestopaloff (2025): the dilemma of a waiting order
 
-An order waits at the best price until the price moves. If the move goes against it, the order was filled; if the price runs away
-in its favour, it was not (section 6, facts 1 and 2). So the order collects every bad move and no good one. A signal that
-finds good moves, such as the imbalance of the queues, does not help it; the taker who catches these moves pays the fee instead.
+An order waits at the best price until the price moves. If the price moves against it, the order was filled; if the price runs away in its favour, it
+was not (section 6, facts 1 and 2). So the order collects every bad move and no good one. A signal that finds good moves, such as the imbalance of the
+queues, does not help it; the taker who catches these moves pays the fee instead.
 -/
 
 @[expose] public section
@@ -48,10 +48,10 @@ variable (O : Order P)
 noncomputable def goodMoves : ℝ := ∫ ω, max (O.move ω) 0 ∂P
 noncomputable def badMoves : ℝ := ∫ ω, max (-O.move ω) 0 ∂P
 
-/-- What the maker earns with an order that he sent: half of the spread, the rebate and the move if it is filled, else nothing. -/
+/-- What the maker earns with an order that they sent: half of the spread, the rebate and the move if it is filled, else nothing. -/
 noncomputable def maker (half rebate : ℝ) (ω : Ω) : ℝ := O.filled.indicator (fun ω => half + rebate + O.move ω) ω
 
-/-- What a taker earns who trades in the same direction at once: always the move, less half of the spread and the fee. -/
+/-- What a taker earns who trades in the same direction at once: always the move, minus half of the spread and the fee. -/
 def taker (half fee : ℝ) (ω : Ω) : ℝ := O.move ω - half - fee
 
 /-- On a filled order the move is never good. -/
@@ -79,9 +79,9 @@ theorem sum_when_missed : ∫ ω in O.filledᶜ, O.move ω ∂P = O.goodMoves :=
 
 variable [IsProbabilityMeasure P]
 
-/-- **The maker gets only the bad moves, the taker gets all.** The expected profit of an order that was sent is the half-spread and
-the rebate times the chance of a fill, less the bad moves. The good moves do not appear: a signal that finds more of them is worth
-nothing to him. They do appear for the taker, who pays half of the spread and the fee every time. -/
+/-- **The maker gets only the bad moves, the taker gets all.** The expected profit of an order that was sent is the sum of half-spread and rebate,
+times the chance of a fill, minus the bad moves. The good moves do not appear: a signal that finds more of them is worth nothing to the maker. They do
+appear for the taker, who pays half of the spread and the fee every time. -/
 theorem who_gets_the_moves (half rebate fee : ℝ) :
     ∫ ω, O.maker half rebate ω ∂P = (half + rebate) * P.real O.filled - O.badMoves
       ∧ ∫ ω, O.taker half fee ω ∂P = O.goodMoves - O.badMoves - half - fee := by
@@ -123,9 +123,9 @@ end Order
 
 variable [IsProbabilityMeasure P]
 
-/-- **When both sides of a trade lose.** `drift` is the move of the mid-price after a trade in the direction of the taker, up to the
-moment at which both are valued. The maker gains when it is smaller than the half-spread and his rebate, the taker when it is larger
-than the half-spread and his fee. Together they lose what the exchange keeps, and if the average drift lies in the gap between the two, both lose. -/
+/-- **When both sides of a trade lose.** `drift` is the move of the mid-price after a trade in the direction of the taker, up to the moment at which
+both are valued. The maker gains when it is smaller than the half-spread plus the rebate, the taker when it is larger than the half-spread plus the
+fee. Together they lose what the exchange keeps, and if the average drift lies in the gap between the two, both lose. -/
 theorem both_lose_iff (drift : Ω → ℝ) (integrable : Integrable drift P) (half rebate fee : ℝ) :
     (∫ ω, (half + rebate - drift ω) ∂P) + ∫ ω, (drift ω - half - fee) ∂P = -(fee - rebate)
       ∧ ((∫ ω, (half + rebate - drift ω) ∂P < 0 ∧ ∫ ω, (drift ω - half - fee) ∂P < 0)
