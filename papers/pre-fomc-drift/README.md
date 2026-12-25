@@ -4,11 +4,11 @@ Lucca and Moench (2015), [The Pre-FOMC Announcement Drift](https://doi.org/10.11
 not the article but the open [staff report 512 of the New York Fed](https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr512.pdf),
 public since September 2011 and revised in August 2013; page and table numbers are its own. We found no code by the authors.
 
-> **Resumo.** De 1994 a 2011, a bolsa americana subia antes das decisões de juros do Fed, e oito dias por ano guardavam boa parte do ganho das ações.
-> Reproduzimos isso com preços de fechamento: 0,36% por reunião. Nas 124 reuniões seguintes sobraram 0,13%, e os dados não dizem se é um resto do
-> efeito ou acaso. Tirando os custos ficam 0,03%, então um lucro não está demonstrado. Quem ficou só nesses dias ganhou menos por risco do que quem
-> ficou sempre comprado, o que também pode ser acaso: eles renderam menos, e os outros dias quase o triplo de antes. Quem pagava era quem vendia
-> antes do anúncio; nem os autores sabem quem era.
+> **Summary.** From 1994 to 2011 the US stock market rose before the interest rate decisions of the Fed, and eight days a year held a large part of
+> the gain of stocks. We reproduced this with closing prices: 0.36% per meeting. In the 124 meetings since, 0.13% was left, and the data do not say
+> whether it is a remainder of the effect or chance. After costs 0.03% is left, so a profit is not shown. Whoever held stocks only on these days
+> earned less per unit of risk than whoever stayed invested, which may also be chance: these days earned less, and the other days almost three times
+> as much as before. The payer was whoever sold before the announcement; not even the authors know who that was.
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
