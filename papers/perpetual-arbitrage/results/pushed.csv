@@ -1,0 +1,4 @@
+Days,Gap at the start,Distance bp (paper),Distance bp,Slope (paper),Slope,Slope given the gap
+in sample,narrow,2.47,2.12143,0.031,0.020742,0.0104795
+in sample,middle,5.53,5.52467,0.022,0.040293,-0.0041291
+in sample,wide,12.05,11.6989,0.094,0.396284,-0.00401086
