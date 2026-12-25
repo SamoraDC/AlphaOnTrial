@@ -1,7 +1,7 @@
 Version,Formulas,Before costs,The same formulas as designed
-as designed,100,-0.480381,-0.480381
-an hour after the close,100,-0.415096,-0.480381
-weights in proportion to the value,100,-0.662619,-0.480381
-volume in coins,70,-0.33791,-0.261384
-days counted from the far end,6,0.120857,-1.114
-without the neutralised formulas,82,-0.493781,-0.493781
+as designed,100,-0.00257595,-0.00257595
+an hour after the close,100,0.03071,-0.00257595
+weights in proportion to the value,100,0.000181712,-0.00257595
+volume in coins,70,0.0113386,0.0160173
+days counted from the far end,6,-0.412092,-0.190183
+without the neutralised formulas,82,0.00336861,0.00336861
