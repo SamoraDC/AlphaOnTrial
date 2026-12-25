@@ -1,0 +1,8 @@
+Sort,Sample %,Sample t,"Sample, January %","Sample, other months %"
+"Paper: NYSE, 3 years, 35 stocks",0.683333,2.2,6.9,0.118182
+"NYSE stocks only, 3 years, fifths",0.564875,1.7655,5.96066,0.0743487
+"All exchanges, 3 years, fifths",0.686548,2.17256,6.51829,0.15639
+… only shares above 5 dollars,0.31344,1.52472,3.5701,0.0173797
+"All exchanges, 3 years, tenths",0.929146,2.35721,8.60415,0.231419
+"All exchanges, 5 years, tenths (main effect)",1.35771,3.0509,9.78,0.592045
+… weighted by size,0.721181,1.79041,6.40583,0.204394
