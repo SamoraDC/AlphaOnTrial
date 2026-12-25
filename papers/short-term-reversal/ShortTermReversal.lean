@@ -105,8 +105,8 @@ noncomputable def holding (past : Stock → Ω → ℝ) (i : Stock) (ω : Ω) : 
 noncomputable def recordedProfit (past : Stock → Ω → ℝ) (ω : Ω) : ℝ :=
   average fun i => holding past i ω * M.newReturn i ω
 
-/-- Profit of somebody who pays the part `paid` of every spread: the change of the true price, less this part of half the spread
-on the way in and on the way out. Who buys at the ask and sells at the bid pays `1`, who trades in the middle pays `0`. -/
+/-- Profit of somebody who pays the part `paid` of every spread: the change of the true price, less this part of half the spread on the way
+in and on the way out. Whoever buys at the ask and sells at the bid pays `1`; whoever trades in the middle pays `0`. -/
 noncomputable def tradedProfit (paid : ℝ) (past : Stock → Ω → ℝ) (ω : Ω) : ℝ :=
   average fun i => holding past i ω * (M.truePrice .finish i ω - M.truePrice .turn i ω) - paid * M.spread i * |holding past i ω|
 
@@ -117,9 +117,9 @@ noncomputable def fullCost : ℝ := average fun i => M.spread i * ∫ ω, |holdi
 `1 - 1/n` for `n` stocks. -/
 noncomputable def bounce : ℝ := (1 - 1 / Fintype.card Stock) * average fun i => M.spread i ^ 2 / 4
 
-/-- Reversal of true prices: minus the expected covariance across stocks between the unexpected true returns of the
-two months. It is zero when the news of one month says nothing about the news of the next, neither of the same stock nor of
-another one. A stock that others follow adds to it as well. -/
+/-- Reversal of true prices: minus the expected covariance across stocks between the unexpected true returns of the two months. It is zero
+when the news of one month says nothing about the news of the next, either of the same stock or of another one. A stock that others follow
+adds to it as well. -/
 noncomputable def trueReversal : ℝ :=
   -∫ ω, across (fun i => M.news .second i ω) (fun i => M.news .early i ω + M.news .lastDay i ω) ∂P
 
