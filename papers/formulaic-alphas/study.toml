@@ -91,3 +91,22 @@ says = [
   "However many formulas are added, the mix never passes the ratio of one divided by the root of the correlation.",
   "Because purchases of one formula are set off against sales of another, the mix pays after costs whenever its formulas pay on average, also when it is scaled up to use the whole capital.",
 ]
+
+[proof.outcome]
+module = "FormulaicAlphasOutcome"
+theorems = ["FormulaicAlphasOutcome.a_mix_gains_iff", "FormulaicAlphasOutcome.gain_of_changing_weights", "FormulaicAlphasOutcome.mixing_keeps_the_sign", "FormulaicAlphasOutcome.netting_cannot_save_it", "FormulaicAlphasOutcome.not_even_with_luck"]
+says = [
+  "However many formulas are mixed, with any fixed weights that add up to one and any correlation, the mix is expected to earn something exactly when its weights know more than the average formula loses.",
+  "Weights that are chosen anew again and again change nothing in this: the mix earns what the average formula earns plus what the weights know.",
+  "Mixing formulas that are alike keeps the sign of their ratio of gain to risk: it multiplies a gain and turns nothing into nothing.",
+  "If the formulas earn nothing on average before costs, setting off purchases against sales cannot save their mix in equal parts: it loses as soon as it trades.",
+  "With the measured averages, even formulas better than measured by twice the standard error, if they were alike, would have together too little gain per unit of risk to pay the costs of our mix.",
+]
+
+[summary]
+note = "On futures of Binance the 101 formulas earned nothing before costs from 2021 to 2026, and their mix lost 26% a year after them; the low correlation of the paper was there, the gain was not."
+who_pays = "Nobody was seen to pay the formulas; whoever follows them pays the exchange and those who quote the prices."
+kind = "many rules"
+horizon = "a day"
+why = "The average formula earned nothing before costs, and mixing spreads the risk but cannot add a gain that is not there; trading nearly the whole capital every day did the rest."
+fades = "nothing was there to fade"
