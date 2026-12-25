@@ -11,7 +11,7 @@ is not to knock papers down. It is to learn what works, where, for how long, and
 ## Scoreboard
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
-**13 studies.** Reproduction: reproduced 9, partly 2, not testable 2. After the sample: holds 3, present 1, still positive 2, decayed 1, inconclusive 3, absent 1, nothing to follow 1, too few data 1. Tradable after costs: not shown 7, no 3, not a strategy 3.
+**15 studies.** Reproduction: reproduced 9, partly 3, not testable 3. After the sample: holds 3, present 2, still positive 2, decayed 1, inconclusive 3, mostly gone 1, absent 1, nothing to follow 1, too few data 1. Tradable after costs: not shown 9, no 3, not a strategy 3.
 
 ### Bonds, currencies and commodities
 
@@ -69,11 +69,15 @@ Who pays:
 
 | Study | Paper | Unit | Published | Ours, in sample | After the sample (t) | Left | After costs (t) | Verdict |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| [Pairs of coins](papers/crypto-pairs-frequency/README.md) | Fil and Kristoufek (2020), IEEE Access | % per month | 11.6 | 7.99 | −1.32 (−1.3) | −17% | 2.09 → −2.45 (−1.7) | mostly gone |
 | [Buying an hour's crash](papers/intraday-crash-reversal/README.md) | Zawadowski et al. (2006), QF | % | 1.93 | other data | −0.13 (−1.7) | – | −0.070 → −0.38 (−5.1)\* | absent |
+| [151 Trading Strategies](papers/trading-strategies-151/README.md) | Kakushadze and Serur (2018), Palgrave | a year | – | other data | 0.22 (2.1)\* | – | 2.42 → −19.8 (−1.5) | present |
 
 Who pays:
 
+- **Pairs of coins**: Hypothesis: traders of small coins in a hurry, who paid whoever took the other side; candles do not show who they were.
 - **Buying an hour's crash**: Whoever buys the crash at once: he gets no rebound and pays the fees and the spread; that he also lost to the sellers is not shown.
+- **151 Trading Strategies**: Probably those who sell short what has just risen, which is not proved; whoever trades his whole capital every day pays the costs himself.
 
 ### Stock selection
 
