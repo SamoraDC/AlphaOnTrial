@@ -3,12 +3,12 @@
 He, Manela, Ross and von Wachter (2022), [Fundamentals of Perpetual Futures](https://doi.org/10.2139/ssrn.4301150), working paper; we read [version 7](https://arxiv.org/abs/2212.06888v7) of September 2026.
 No code of the authors found on [their page](https://asafmanela.github.io/); a [repetition by somebody else](https://github.com/rytjy/perp-futures-repro) was not used.
 
-> **Resumo.** Um futuro perpétuo que custa mais que a moeda pode ser vendido contra a compra da moeda, e o comprador do perpétuo paga uma taxa a cada oito horas
-> até os preços se encontrarem. O artigo achou nisso um ganho alto por unidade de risco, e nós o reproduzimos (4,13 no Bitcoin; 3,79 no artigo). Depois da
-> amostra as ocasiões quase sumiram: cinco moedas com ordens passivas renderam 1,90% ao ano, contra 27,4%, e o Bitcoin não abriu nenhuma operação em 2025 e
-> 2026; a maior queda veio já em maio de 2021, antes do artigo. Para quem compra e vende a mercado, em 30 contratos, não se vê lucro: 0,23% ao ano, que pode ser
-> acaso. Quem pagava eram os compradores do perpétuo, segundo outro estudo, sobretudo pequenos investidores que apostavam com dinheiro emprestado na euforia;
-> hoje a diferença raramente cobre o custo da operação.
+> **Summary.** A perpetual future that costs more than the coin can be sold against buying the coin, and the buyer of the perpetual pays a fee every
+> eight hours until the prices meet. The paper found a high gain per unit of risk in this, and we reproduced it (4.13 in Bitcoin; 3.79 in the
+> paper). After the sample the opportunities almost disappeared: five coins with resting orders earned 1.90% a year, against 27.4%, and Bitcoin
+> opened no trade in 2025 and 2026; the largest fall came as early as May 2021, before the paper. For a client who buys and sells at the market, in
+> 30 contracts, no profit is seen: 0.23% a year, which may be chance. The payers were the buyers of the perpetual, according to another study mostly
+> small investors who bet with borrowed money in the boom; today the gap seldom covers the cost of the trade.
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
