@@ -103,6 +103,11 @@ in Lean is on a page of its own.
   *In Lean:* if nothing can be forecast, least squares with q slopes on n minutes has an average out-of-sample R² of at most −q / (n + 1 − q),
   whatever the predictors are ([`knowing_nothing_costs`](../papers/integrated-cross-ofi/IntegratedCrossOfiOutcome.lean)). Ask first what a model scores on
   random numbers.
+- **Whoever leaves the market for most days must keep more of the gain than of the swings.** The four days around the [turn of the
+  month](../papers/turn-of-the-month/README.md) brought 7.17 of the 7.47% a year that US stocks earned above bills until 1986, and 4.56 of 9.14% since. After
+  costs the rule that holds only them has a Sharpe ratio of 0.46 against 0.60 for staying invested, a gap that may be chance.
+  *In Lean:* for any returns and any choice of days, such a rule wins exactly when it keeps a larger share of the premium than of the swings
+  ([`rule_wins_iff`](../papers/turn-of-the-month/TurnOfTheMonthOutcome.lean)).
 - **Mixing many rules divides the risk, not the lack of a gain.** The average of [100 famous formulas](../papers/formulaic-alphas/README.md) earned
   nothing before costs, and all of them together lost 26.2% a year after them.
   *In Lean:* a mix earns what the average formula earns plus what its weights know, for any number of formulas and any correlation
@@ -137,9 +142,9 @@ in Lean is on a page of its own.
 ## The shelves
 
 <!-- shelves: written by `python -m paperlab report`, do not edit -->
-**32 strategies and laws**: there before costs, no profit shown after them 5, cannot be told yet 11, loses after costs 13, laws and measurements 3.
+**33 strategies and laws**: there before costs, no profit shown after them 6, cannot be told yet 11, loses after costs 13, laws and measurements 3.
 
-**Counted together.** 29 of them were traded on paper after costs. If none of these earned or lost anything, luck alone would still put 0.7 on the shelf of those that work. After a correction for 29 tests at once, none still earns something and 12 still lose (Slow Bitcoin markets, What a backtest without delay invents, Imbalance, taking or making, Market making with queue imbalance, Cross-impact, Buying an hour's crash, Market making, Mechanical arbitrage, Negative drift of limit orders, How far the book sees, Term structure of realized spreads, Short-term reversal).
+**Counted together.** 30 of them were traded on paper after costs. If none of these earned or lost anything, luck alone would still put 0.8 on the shelf of those that work. After a correction for 30 tests at once, none still earns something and 12 still lose (Slow Bitcoin markets, What a backtest without delay invents, Imbalance, taking or making, Market making with queue imbalance, Cross-impact, Buying an hour's crash, Market making, Mechanical arbitrage, Negative drift of limit orders, How far the book sees, Term structure of realized spreads, Short-term reversal).
 
 | Kind of strategy | Studies | There later, before costs | Earns after costs | Loses after costs |
 | --- | ---: | ---: | ---: | ---: |
@@ -149,10 +154,10 @@ in Lean is on a page of its own.
 | arbitrage | 2 | 2 | 0 | 1 |
 | lead and lag | 2 | 2 | 0 | 2 |
 | many rules | 2 | 1 | 0 | 1 |
+| market timing | 2 | 1 | 0 | 0 |
 | trend | 2 | 0 | 0 | 0 |
 | carry | 1 | 0 | 0 | 0 |
 | low risk | 1 | 1 | 0 | 0 |
-| market timing | 1 | 0 | 0 | 0 |
 | pairs | 1 | 0 | 0 | 0 |
 | portfolio rule | 1 | 0 | 0 | 0 |
 | price forecast | 1 | 1 | 0 | 1 |
@@ -169,6 +174,7 @@ The effect is still visible in later data. What is left after costs is too small
 | --- | --- | --- | ---: | ---: | ---: | --- | --- | --- |
 | [Perpetual against spot](../papers/perpetual-arbitrage/README.md) | arbitrage | hours to weeks | 3.79 (per year) | 2.30 (6.0)\* | 0.23 (1.0) (% per year) | 56% left | Buyers of perpetuals who paid dearly for borrowed money in the boom of 2020 and 2021; today they seldom pay more than the trade costs. | Fees stayed while gaps shrank, so the occasions went: most of the income was gone by May 2021, before the paper appeared, and what came back in 2024 did not last. |
 | [151 Trading Strategies](../papers/trading-strategies-151/README.md) | many rules | a day to 12 weeks | – (a year) | 0.22 (2.1)\* | −19.8 (−1.5) (% per year) |  | Probably those who sell short what has just risen, which is not proved; whoever trades the whole capital every day is the one who pays the costs. | What the average rule earned was no more than its trades cost; momentum trades little and kept its gain, but most of that came in 2026. |
+| [Turn of the month](../papers/turn-of-the-month/README.md) | market timing | 4 days a month | 0.41 (% per month) | 0.19 (2.2)\* | 0.14 (1.5) (% per month) | 46% left | Probably funds that must sell before the month ends to have cash for pensions and dividends, and so their clients; this is evidence from another study, and disputed. | The four days are now less far ahead of the others, because they earn less and the rest of the month earns more, above all the three days just before them; so a rule that leaves the market for the other days gives up half of the premium to avoid half of the swings. |
 | [Bitcoin momentum](../papers/bitcoin-momentum/README.md) | momentum | a week | 0.19 (% next week per 1% this week) | 0.12 (2.2)\* | 3.72 (1.8) (% per week) | 61% left | Probably large, early holders who sell into a rise to take their gain and miss the next week's extra gain; this is a hypothesis. | The rise after a good week is smaller than before and hangs on few very good weeks; fees and spread make it uncertain. |
 | [Betting against beta](../papers/betting-against-beta/README.md) | low risk | a month | 0.70 (% per month) | 0.50 (2.9)\* | 0.36 (1.3) (% per month) | 74% left | Investors who want more than the market but may not or will not borrow, so they hold high-beta stocks that pay too little for their risk. | The gain is still there before costs, but it needs borrowed money and much trading in small companies, and in the paper's version that costs as much as it earns. |
 | [Triple momentum](../papers/triple-momentum/README.md) | momentum | 1 to 3 months | 0.59 (% per month) | 0.52 (3.4)\* | −0.35 (−1.8) (% per month) | 90% left | Perhaps private investors in smaller companies who sell on good news and buy on bad; a hypothesis from another study of brokerage accounts, our data do not show it. | The mix stayed above zero mostly because past returns earned more, which may be chance, while earnings news earned less, perhaps because prices now take it in faster; weighted by company size, too little is left to pay for the trading. |
