@@ -94,3 +94,19 @@ theorems = ["NextTradeSign.truth_wins", "NextTradeSign.fair_price_charges_misses
 says = ["For any number of order kinds and signals and any activity of the market, the true parameters have the highest likelihood, and only those that give the same ratios share it.",
         "If the price is fair, unexpected orders move it more, by exactly so much that a follower of the forecast earns nothing before costs, however often they are right.",
         "The follower gains exactly when their share of hits times the two moves together exceeds the move after a miss plus the cost of the round trip."]
+
+[proof.outcome]
+module = "NextTradeSignOutcome"
+theorems = ["NextTradeSignOutcome.always_right_still_loses", "NextTradeSignOutcome.cost_drops_out", "NextTradeSignOutcome.some_class_must_earn", "NextTradeSignOutcome.three_traders"]
+says = ["If a miss does not bring more than a hit, whoever trades with the forecast loses at least the cost less the move after a hit, however often they are right and for any distribution of the moves.",
+        "For somebody who has to trade anyway the cost drops out if it is the same now and later: against trading at once and against waiting they save together what a follower earns before costs.",
+        "If the quotes that stay are filled as before, withdrawing the others on a forecast can earn a maker money exactly when one of the classes that it tells apart earns on average.",
+        "In any market with our averages, following the surest forecasts loses more than 19.7 basis points a round trip whatever the share of hits, and a maker at least 0.69 a fill before fees, whichever side they withdraw."]
+
+[summary]
+note = "On eight crypto futures the model names the side of the next order in 73.4% of the cases, 1.85 points more than repeating the last side; the price then moves far less than a round trip costs."
+who_pays = "Owners of quotes left standing in front of an order that the model expected: the price runs further against them than after an unexpected one; the exchange keeps more than the taker gains."
+kind = "price forecast"
+horizon = "10 seconds"
+why = "Even when the model is more than 90% sure the price goes only 2.6 basis points its way, 2.8 after a hit, and a round trip costs 22.5, so no share of hits is enough."
+fades = "taker_fades"
