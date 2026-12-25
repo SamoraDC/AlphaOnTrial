@@ -7,10 +7,11 @@ public import Mathlib.Probability.Independence.Integration
 # Avellaneda and Lee (2010): what the score of a residual promises, and what it cannot show
 
 The article reads the part of a price that common factors do not explain as a process that is pulled back to a middle, and trades when it
-is 1.25 standard deviations away. The first theorem says what such a trade earns if the model is true. The second says what it
-earns if the residual is a random walk. The third says why the data of the window cannot tell the two apart as well as one would think:
-the residuals of a regression begin and end at zero, and a path that ends where it began always looks as if it were pulled back. The
-fourth says that half of the score is the price at the start of the window.
+is 1.25 standard deviations away. Three theorems follow the argument. The first says what such a trade earns if the model is true and its middle
+is known. The second says why the data of the window cannot tell a pull from its absence as well as one would think: the residuals of a
+regression begin and end at zero, and a path that ends where it began and moves in between always looks as if it were pulled back. The third
+says that half of the score is the price at the start of the window. A remark in between, `a_random_walk_pays_nobody`, covers the case in which
+the model is false.
 -/
 
 @[expose] public section
@@ -41,7 +42,9 @@ theorem residual_mean (m b x : ℝ) {noise : ℕ → Ω → ℝ} (square : ∀ n
     ring
 
 /-- **When the model is true.** Who buys at the score `s` (distance from the middle over the deviation `σ`) and holds for `h` steps
-earns on average more than the cost exactly when the score lies below minus the cost over `σ (1 - b ^ h)`. -/
+earns on average more than the cost exactly when the score lies below minus the cost over `σ (1 - b ^ h)`. Here `m`, `b` and `σ` are the true
+numbers and stay the same while the position is held; the score that is traded has to estimate them, see `half_of_the_score_is_old`. A hedge and
+funding are left out. That a residual is pulled back at all (`returns`) is what a market can break. -/
 theorem buying_pays_iff {m b x σ s cost : ℝ} {noise : ℕ → Ω → ℝ} (square : ∀ n, Integrable (noise n) P) (fair : ∀ n, ∫ ω, noise n ω ∂P = 0)
     {h : ℕ} (risky : 0 < σ) (returns : b ^ h < 1) (score : s = (x - m) / σ) :
     cost < ∫ ω, residual m b x noise h ω - x ∂P ↔ s < -(cost / (σ * (1 - b ^ h))) := by
@@ -55,7 +58,7 @@ theorem buying_pays_iff {m b x σ s cost : ℝ} {noise : ℕ → Ω → ℝ} (sq
   rw [gain, ← div_lt_iff₀ positive]
   constructor <;> intro <;> linarith
 
-/-- **When it is not.** If the steps of the residual are fair and independent of what was known before them, no rule that decides from the
+/-- **When it is not** (a remark, not one of the three theorems of the study). If the steps of the residual are fair and independent of what was known before them, no rule that decides from the
 past earns anything on average, whatever its score says; it pays its costs. -/
 theorem a_random_walk_pays_nobody {hold noise : ℕ → Ω → ℝ} (size : ∀ n, Integrable (hold n) P) (square : ∀ n, Integrable (noise n) P)
     (fair : ∀ n, ∫ ω, noise n ω ∂P = 0) (unknown : ∀ n, IndepFun (hold n) (noise n) P) (cost : ℝ) (h : ℕ) :
@@ -127,7 +130,9 @@ theorem a_pinned_path_always_returns {X : ℕ → ℝ} {T : ℕ} (start : X 0 = 
 
 /-- **Half of the score is old.** Let `L k` be the price of a contract after the common moves. The regression of the article has a constant,
 which takes out the straight line from the first to the last price of the window. What is then called the distance of today's price from
-the average of the window is the distance of the middle between the first and the last price from it. -/
+the average of the window is the distance of the middle between the first and the last price from it, up to `(L T - L 0) / (2 * T)`: with 60 steps
+1/120 of the move of the window. The first and the last price weigh exactly the same in the score, `(T - 1) / (2 * T)` each, because the average
+contains the last price and not the first. -/
 theorem half_of_the_score_is_old (L : ℕ → ℝ) {T : ℕ} (some_steps : 0 < T) :
     ((L T - L 0) - T / T * (L T - L 0)) - (∑ k ∈ range T, ((L (k + 1) - L 0) - (k + 1) / T * (L T - L 0))) / T
       = ((T - 1) * L 0 + (T + 1) * L T) / (2 * T) - (∑ k ∈ range T, L (k + 1)) / T := by
