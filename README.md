@@ -5,8 +5,8 @@
 **What is left of published trading strategies?** Each study repeats a famous result of quantitative finance from public data, tests it on later data,
 subtracts the costs of trading, asks who pays for the gain, and proves the argument in the proof assistant Lean 4.
 
-The aim is not to attack the papers. It is to learn what works, where, for how long, and why. Like a clinical trial, every test has a public design, for
-most studies from before anybody here had seen the later data, and every outcome is published.
+The aim is not to attack the papers. It is to learn what works, where, for how long, and why. Like a clinical trial, every test has a public design,
+and every outcome is published. In 28 of the 39 studies the design was public before anybody here had seen the later data.
 
 ![The verdicts of all studies in three bars: does the result repeat, is it there in later data, what is left after costs](docs/report/three_questions.svg)
 
@@ -261,7 +261,7 @@ python -m pytest -n 4
 ```
 
 Data and articles are not in the repository: they belong to their publishers. The code downloads the public files, and
-`results/results.json` keeps the address, date and hash of each one.
+`results/results.json` keeps the address, date and hash of each file or, for the monthly files of Binance, of each folder.
 
 ## What this is not
 
@@ -282,13 +282,15 @@ The trading project that used to be here is in the history of the repository, up
 
 ## Author, licence and citation
 
-**Davi Samora** ([@SamoraDC](https://github.com/SamoraDC)). You may use, change and share this work, also in a company, if you name the author.
+**Davi Samora** ([@SamoraDC](https://github.com/SamoraDC)). You may use, change and share the code, the proofs and the texts,
+also in a company, if you name the author and keep the licence notices. Numbers, tables and charts made from data of others follow the terms of the
+providers, and some of these forbid commercial use.
 
 | Part | Licence |
 | --- | --- |
 | code and Lean proofs | [Apache License 2.0](LICENSE) |
-| reports, the PDF and charts | [Creative Commons Attribution 4.0](docs/LICENSE) |
-| numbers, tables and charts made from data of others | the terms of each provider, which [`docs/DATA.md`](docs/DATA.md) lists; what comes from Binance Vision is under CC BY-NC-SA 4.0 |
+| texts of the reports and of the PDF | [Creative Commons Attribution 4.0](docs/LICENSE) |
+| numbers, tables and charts made from data of others | the terms of each provider, listed in [`docs/DATA.md`](docs/DATA.md); Binance Vision: CC BY-NC-SA 4.0 |
 
 Earlier versions, up to 25 December 2026, are under the GNU General Public License, version 3.
 
