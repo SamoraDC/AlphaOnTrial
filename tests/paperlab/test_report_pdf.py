@@ -67,5 +67,10 @@ def test_the_groups_together_are_all_studies():
     assert total[5:] == [int(known[f"costs:{word}"]) for word in ("yes", "no", "not shown")]
 
 
+def test_the_front_page_counts_the_blind_studies():
+    page = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert f"In {sum(s.blind for s in build.STUDIES)} of the {len(build.STUDIES)} studies the design was public before" in " ".join(page.split())
+
+
 def test_the_colon_before_a_claim_stays_with_the_word_before_it():
     assert "ℝ)\u00a0:" in build.code("theorem a (x : ℝ) :\n    x = x")
