@@ -128,7 +128,7 @@ before; "through": only when the price passes it.*
 An order that the forecast points against loses 1.12 more if it is first in the queue, and 0.23 to 0.24 more under the other rules. That small gap may
 be chance: there the interval of our test still includes zero, and on the development days the gap had the other sign. The place in the queue decides.
 The order against the forecast is also filled more often, up to twice as often. *Evidence, from simulated orders.* The other side does not keep it: a
-regular client who hits the quote pays 5.5 in fees, more than he wins. The exchange earns from both. [Realized spreads](../realized-spread-term) of real
+regular client who hits the quote pays 5.5 in fees, more than the hit wins. The exchange earns from both. [Realized spreads](../realized-spread-term) of real
 trades on these days say the same: the side that waits loses.
 
 **Why they accept it.**
