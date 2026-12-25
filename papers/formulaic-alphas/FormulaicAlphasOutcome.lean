@@ -70,7 +70,7 @@ theorem a_mix_gains_iff {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} (some
 theorem equal_parts_know_nothing (gain : Fin n → ℝ) : knowledge (fun _ => 1 / (n : ℝ)) gain = 0 := by simp [knowledge]
 
 /-- **A mix keeps the sign.** For formulas that are alike, the mix has a ratio of gain to risk above zero exactly when each of them has. If they
-lose, the mix loses more per unit of risk, because the risk is spread and the loss is not. -/
+lose, the mix loses at least as much per unit of risk, because the risk is spread and the loss is not. -/
 theorem mixing_keeps_the_sign {s ρ : ℝ} (some_formulas : 0 < n) (not_opposed : 0 ≤ ρ) (at_most_one : ρ ≤ 1) :
     (0 < mixedSharpe s ρ n ↔ 0 < s) ∧ (s ≤ 0 → mixedSharpe s ρ n ≤ s) := by
   have one : (1 : ℝ) ≤ n := by exact_mod_cast some_formulas
