@@ -24,7 +24,7 @@ Lean checks that the statements follow, a reader has to judge whether they say s
   (`fast_enough_iff`). If it is worth no more than the cost, no speed helps (`speed_does_not_help`).
 
 <!-- proofs: written by `python -m paperlab report`, do not edit -->
-**180 theorems** about 32 papers.
+**183 theorems** about 32 papers.
 
 ## Betting against beta
 
@@ -168,7 +168,11 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 - If a coin decides who is filled, the profit per fill stays the same; if fills are likelier when the price then goes against the order, it is never higher. (`fills_choose_the_moves`)
 - A session gains exactly when the half-spread earned per fill is more than what the price took back, the fee and the share of the closing cost. (`quoting_gains_iff`)
 
-**What decided the outcome**: the later data are still sealed.
+**What decided the outcome**, [`ImbalanceMarketMakingOutcome.lean`](../papers/imbalance-market-making/ImbalanceMarketMakingOutcome.lean), in the words of [the report](../papers/imbalance-market-making/README.md#what-lean-proves):
+
+- If the price moves further against an order the more of the queue goes, then whoever stands further back in the queue meets a larger average move when he is filled. (`further_back_meets_larger_moves`)
+- So there is one place in the queue before which waiting orders earn money and behind which they do not, and a wider spread, a lower fee or a rebate can only move it back. (`one_place_decides`)
+- With the averages we measured, the first place paid only without a fee; from the middle of the queue on no place paid, not even with a rebate of 1.25 basis points. (`the_queue_decided`)
 
 ## Industry momentum
 
