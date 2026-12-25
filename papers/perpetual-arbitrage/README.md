@@ -31,12 +31,12 @@ He, Manela, Ross and von Wachter (2022), [Fundamentals of Perpetual Futures](htt
 \* the 95% interval excludes “no effect”.
 
 - Left after the sample: **56%** of the effect in the sample (95% interval 35% to 85%). The drop is 1.83 (t = 2.70, p = 0.004).
-- Half-life, if it decayed exponentially from the end of the sample: 1.44 years (95% interval 0.71 to 5.52).
+- Half-life, if it decayed exponentially from the end of the sample: 1.44 years (95% interval 0.71 to 5.52 years).
 - What these data can show: an unchanged effect would come out above zero with probability 100%; the smallest effect that would be found with a probability of 80% is 1.08. If half of the effect were lost, this would show as a drop with probability 92%, and as *decayed* less often, since the effect must then also stay above zero.
 
 ![Sharpe ratio of the rule for Bitcoin, maker fees of a small client over time](results/effect.svg)
 
-Data: 52366 public files, addresses and hashes in `results/results.json`. The design was public in commit `80a9469` before the later data were opened on 2026-12-25.
+Data: 52,366 public files, addresses and hashes in `results/results.json`. The design was public in commit `80a9469` before the later data were opened on 2026-12-25.
 <!-- /results -->
 
 ## The claim
@@ -162,11 +162,11 @@ Our numbers cannot tell buyers who borrow less from sellers who bring more money
 
 [`PerpetualArbitrage.lean`](PerpetualArbitrage.lean) follows both prices step by step, whatever their jumps, for a perpetual that is too expensive
 (above its fair price). *When the prices meet, the trade has paid* at least the first gap, because funding exceeds interest as long as the perpetual
-is too expensive. *The prices need not meet*: if they and the gap stay within bounds, there is a last day, known at the start, by which every path has
-offered a moment to close with a profit. *It can ruin first*: for every sum of money there is a path on which the trade loses more than that and pays
-only afterwards. The terms of Binance satisfy the assumptions when money costs less than 0.01% per eight hours. Real markets break other assumptions
-of the proof: nobody guarantees the bounds, funding is an average over eight hours, the price one sees is gone minutes later, and an exchange can
-fail.
+is too expensive. *The prices need not meet*: if the first gap is larger than the cost, and prices and gap stay within bounds, there is a last day,
+known at the start, by which every path has offered a moment to close with a profit. *It can ruin first*: for every sum of money there is a path on
+which the trade loses more than that and pays only afterwards. The terms of Binance satisfy the assumptions when money costs less than 0.01% per eight
+hours. Real markets break other assumptions of the proof: nobody guarantees the bounds, funding is an average over eight hours, the price one sees is
+gone minutes later, and an exchange can fail.
 
 **What went wrong.** [`PerpetualArbitrageOutcome.lean`](PerpetualArbitrageOutcome.lean) takes the best plan that anybody could have made, one position
 per contract at a time, even with all prices known in advance.
