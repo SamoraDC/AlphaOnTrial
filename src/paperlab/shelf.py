@@ -55,6 +55,23 @@ def together(studies: List[Study], results: Dict[str, Dict[str, Any]]) -> str:
             f"{0.025 * len(tests):.1f} on the shelf of those that work. After a correction for {len(tests)} tests at once, {' and '.join(said)}.")
 
 
+def by_kind(studies: List[Study], results: Dict[str, Dict[str, Any]]) -> List[str]:
+    """One line per kind of strategy: how many of its studies found something later, and how many of those that trade earned or lost."""
+    count: Dict[str, List[int]] = {}
+    for study in studies:
+        found = results.get(study.slug)
+        if found is None or found["sealed"] or shelf(found["verdict"]) == LAWS:
+            continue
+        main, traded = (found["effects"][id]["windows"].get("after_sample") or {} for id in (study.main, study.traded))
+        net = traded.get("net") or {}
+        own = count.setdefault(study.design.get("summary", {}).get("kind", "other"), [0, 0, 0, 0])
+        for k, yes in enumerate((True, main.get("clear") and main["estimate"] > study.effects[study.main].get("null", 0.0),
+                                 net.get("clear") and net["estimate"] > 0, net.get("clear") and net["estimate"] < 0)):
+            own[k] += bool(yes)
+    head = ["| Kind of strategy | Studies | There later, before costs | Earns after costs | Loses after costs |", "| --- | ---: | ---: | ---: | ---: |"]
+    return head + [f"| {kind} | " + " | ".join(map(str, own)) + " |" for kind, own in sorted(count.items(), key=lambda x: (-x[1][0], x[0]))] if count else []
+
+
 def page(studies: List[Study], results: Dict[str, Dict[str, Any]]) -> str:
     """All shelves; within a shelf the shortest holding times come first."""
     from paperlab.report import number, percent, with_t
@@ -81,7 +98,7 @@ def page(studies: List[Study], results: Dict[str, Dict[str, Any]]) -> str:
     count = sum(len(own) for own in rows.values())
     parts = [f"**{count} strategies and laws**: " + ", ".join(f"{SHELVES[name][0].lower()} {len(own)}" for name, own in rows.items() if own) + ".", ""]
     joint = together(studies, results)
-    parts += [joint, ""] if joint else []
+    parts += [joint, "", *by_kind(studies, results), "", "*Counted only where the 95% interval of the study excludes zero.*", ""] if joint else []
     for name, own in rows.items():
         if own:
             title, text = SHELVES[name]
