@@ -201,9 +201,16 @@ def _published_span(study: Study) -> str:
     return " to ".join(sample) if sample else ""
 
 
+CREDITS = {  # providers whose licence also covers what is made from their data
+    "data.binance.vision": "[Binance Vision](https://data.binance.vision/) keeps its licence, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)",
+    "community-api.coinmetrics.io": "[Coin Metrics](https://github.com/coinmetrics/data) keeps its licence, [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)",
+}
+
+
 def _provenance(study: Study, results: Dict[str, Any]) -> str:
     files = sum(int(source.get("files", 1)) for source in results["sources"])
     text = f"Data: {files:,} public file{'s' if files != 1 else ''}, addresses and hashes in `results/results.json`. "
+    text += "".join(f"What is made from the data of {credit}. " for host, credit in CREDITS.items() if any(f"//{host}/" in s["url"] for s in results["sources"]))
     own = [o for o in results["openings"] if not o.get("inherited")]
     for old in (o for o in results["openings"] if o.get("inherited")):
         named = "; ".join(study.effects[e]["label"] if e in study.effects else e for e in old["effects"])
