@@ -10,23 +10,26 @@ version](https://arxiv.org/abs/cond-mat/0307332v2) of August 2003; pages are its
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
 | --- | --- | --- |
-| **not testable** | **sealed** | **sealed** |
+| **not testable** | **present** | **no** |
 
-| Estimate (t) | Published |
-| --- | ---: |
-|  |  |
-| **Growth of the response over 1,000 trades that the fading of old impact hides**, % of the response with permanent impact | 96.0 |
-| How much too slowly impact fades: βc of a market in balance less β, exponent | 0.060 |
-| Foreseen of the price move over the next 100 orders: with impact that fades less with impact that stays, points of R² |  |
-| Price move up to the next order after an order on the unlikely side less that after an expected one, basis points |  |
-| Follow the expected side of the next orders for 10 s, 0.1 s late, at mid-prices, basis points per round trip |  |
-| Change per year of that gain, % of the average |  |
+| Estimate (t) | Published | Ours, all other days |
+| --- | ---: | ---: |
+|  |  | 2023-06 to 2026-12 |
+| **Growth of the response over 1,000 trades that the fading of old impact hides**, % of the response with permanent impact | 96.0 | 78.9 (41.0)\* |
+| How much too slowly impact fades: βc of a market in balance less β, exponent | 0.060 | 0.0078 (2.4)\* |
+| Foreseen of the price move over the next 100 orders: with impact that fades less with impact that stays, points of R² |  | 16.1 (5.4)\* |
+| Price move up to the next order after an order on the unlikely side less that after an expected one, basis points |  | 0.065 (4.8)\* |
+| Follow the expected side of the next orders for 10 s, 0.1 s late, at mid-prices, basis points per round trip |  | 0.48 (3.6)\* |
+| … the same after trading costs |  | −16.3 (−18.4)\* |
+| Change per year of that gain, % of the average |  | 17.9 (0.5) |
 
 \* the 95% interval excludes “no effect”.
 
+- Size against the published number: 82% (95% interval 77% to 87%). Another market or period is used, so a difference may come from the market and not from time.
+
 ![Growth of the response over 1,000 trades that the fading of old impact hides over time](results/effect.svg)
 
-Data: 160 public files, addresses and hashes in `results/results.json`. The later data are still sealed.
+Data: 1536 public files, addresses and hashes in `results/results.json`. The design was public in commit `0423a13` before the later data were opened on 2026-12-25.
 <!-- /results -->
 
 ## The claim
