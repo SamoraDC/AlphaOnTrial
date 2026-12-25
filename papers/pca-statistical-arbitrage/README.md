@@ -36,7 +36,7 @@ found no code.
 
 ![Sharpe ratio of the residual strategy (paper: 15 factors; here: factors for 55% of the variance) over time](results/effect.svg)
 
-Data: 46575 public files, addresses and hashes in `results/results.json`. The design was public in commit `4908e2d` before the later data were opened on 2026-12-24.
+Data: 46,575 public files, addresses and hashes in `results/results.json`. The design was public in commit `4908e2d` before the later data were opened on 2026-12-24.
 <!-- /results -->
 
 ## The claim
@@ -171,10 +171,10 @@ costs (a Sharpe ratio of −0.06).
    path with one huge first move could be an exception. In [simulated random walks](../../tests/papers/test_pca_statistical_arbitrage.py) of 60 steps,
    which have no pull at all, the estimated time to come back has quartiles of 5, 8 and 12 steps. The paper's Table 3 gives 4.9, 7.5 and 11 days for
    shares in 2007, so such numbers alone are no evidence of a pull.
-3. Half of the score is old. Because the regression has a constant, the score does not measure how far today's price is from the average of the
-   window. It measures how far the midpoint between the first and the last price is from that average (up to 1/120 of the move between them). So the
-   price of sixty days ago counts as much as that of today. The authors note only that the sum ends at zero (p. 45). Their regression gives nearly the
-   same average. None of the three statements says that real residuals are pulled back.
+3. Half of the score is old. Here *price* means the price after the common moves are removed. Because the regression has a constant, the score does
+   not measure how far today's price is from the average of the window. It measures how far the midpoint between the first and the last price is from
+   that average (up to 1/120 of the move between them). So the price of sixty days ago counts as much as that of today. The authors note only that the
+   sum ends at zero (p. 45). Their regression gives nearly the same average. None of the three statements says that real residuals are pulled back.
 
 **What went wrong.** [`ResidualArbitrageOutcome.lean`](ResidualArbitrageOutcome.lean) looks at a trader who holds one unit for each unit of distance
 from a middle. On every path this trader earns, before costs, half of the following sum: the squared steps plus the squared distance at the start,
