@@ -1,6 +1,7 @@
 """The life of a study: sealed, published, opened, changed, reported."""
 
 import json
+import re
 import shutil
 import subprocess
 
@@ -514,3 +515,11 @@ def test_stars_and_small_probabilities():
     assert report.with_t({"estimate": 0.5, "t": None}) == "0.50"
     assert [report.chance(p) for p in (0.0004, 0.0234, 0.31)] == ["p < 0.001", "p = 0.023", "p = 0.31"]
     assert report.percent(-0.003) == "0%"
+
+
+def test_no_study_keeps_results_on_the_study_object():
+    """``finalize`` estimates twice with the same object: the open pass would find the rows of the sealed one and see no later day."""
+    known = {"execution-timing"}  # its first open pass did so; it was run again in a new process, and its report says it
+    keeps = {file.parent.name for file in sorted((study.ROOT / "papers").glob("*/*.py"))
+             if re.search(r"\bstudy\.\w+ *=[^=]|setattr\(study\b", file.read_text(encoding="utf-8"))}
+    assert keeps <= known
