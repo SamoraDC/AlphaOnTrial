@@ -36,7 +36,7 @@ figure h4 { margin: 0 0 1.5mm; font-size: 9.4pt; }
 .box { -webkit-box-decoration-break: clone; box-decoration-break: clone; border: 0.7pt solid var(--line); border-top: 2pt solid #6a4ce2; padding: 2.6mm 3.6mm 1.4mm; margin: 4mm 0; font-size: 9pt; }
 .box h4 { margin: 0 0 1.5mm; color: #4b32b3; } .box li { break-inside: avoid; }
 .cover { page: cover; height: 252mm; display: flex; flex-direction: column; justify-content: space-between; }
-.cover h1 { font-size: 47pt; margin: 42mm 0 5mm; letter-spacing: -0.03em; } .cover .sub { font-size: 16pt; line-height: 1.4; max-width: 140mm; color: #333; }
+.cover h1 { font-size: 47pt; margin: 42mm 0 5mm; letter-spacing: -0.03em; } .cover .by { font-size: 13pt; font-weight: 600; color: var(--deep); margin: 7mm 0 0; } .cover .sub { font-size: 16pt; line-height: 1.4; max-width: 140mm; color: #333; }
 .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5mm; border-top: 1pt solid var(--ink); padding-top: 4mm; } .facts b { display: block; font-size: 21pt; letter-spacing: -0.02em; color: var(--deep); } .facts span { font-size: 8.4pt; color: var(--soft); display: block; line-height: 1.35; }
 .toc h1 { margin-bottom: 1mm; } .toc a { display: flex; gap: 2mm; color: var(--ink); font-size: 8.3pt; line-height: 1.35; padding: 0.38mm 0; } .toc a.p { font-weight: 700; margin-top: 2.1mm; font-size: 9.3pt; color: var(--deep); } .toc i { flex: 1; border-bottom: 0.6pt dotted #b5b5b5; margin-bottom: 1.2mm; } .toc a.s { padding-left: 4mm; }
 .board td:first-child { font-weight: 600; } .board td span:not(.chip):not(.nb) { font-weight: 400; color: var(--soft); font-size: 6.9pt; } table.short { break-inside: avoid; } .board .area td { background: var(--band); font-weight: 700; color: var(--deep); }
