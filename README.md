@@ -11,7 +11,7 @@ is not to knock papers down. It is to learn what works, where, for how long, and
 ## Scoreboard
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
-**35 studies.** Reproduction: reproduced 16, partly 6, not reproduced 1, not testable 12. After the sample: holds 5, present 7, still positive 3, decayed 4, inconclusive 6, mostly gone 1, absent 3, reversed 2, nothing to follow 3, too few data 1. Tradable after costs: not shown 19, no 13, not a strategy 3.
+**36 studies.** Reproduction: reproduced 16, partly 6, not reproduced 1, not testable 13. After the sample: holds 5, present 8, still positive 3, decayed 4, inconclusive 6, mostly gone 1, absent 3, reversed 2, nothing to follow 3, too few data 1. Tradable after costs: yes 1, not shown 19, no 13, not a strategy 3.
 
 ### Bonds, currencies and commodities
 
@@ -38,6 +38,7 @@ Who pays:
 | Study | Paper | Unit | Published | Ours, in sample | After the sample (t) | Left | After costs (t) | Verdict |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | [Slow Bitcoin markets](papers/bitcoin-lead-lag/README.md) | Albers et al. (2021), AMF | R² in % | 28.9 | other data | 4.25 (6.1)\* | – | 0.058 → −11.0 (−42.7)\* | present |
+| [Choosing the moment to trade](papers/execution-timing/README.md) | Stoikov and Waeber (2016), QF | % of the spread | 33.3 | other data | 72.0 (15.1)\* | – | 0.90 → 0.31 (11.5)\* | present |
 | [What a backtest without delay invents](papers/exploratory-latency/README.md) | Albers et al. (2025), QF | basis points per order | 2.09 | 1.43 | 2.35 (17.4)\* | 164% | −0.38 → −11.5 (−62.6)\* | holds |
 | [Imbalance, taking or making](papers/imbalance-maker-taker/README.md) | Albers et al. (2025), arXiv | basis points per round trip | 1.96 | 1.91 | 1.93 (42.0)\* | 101% | 1.07 → −22.6 (−11.5)\* | holds |
 | [Market making with queue imbalance](papers/imbalance-market-making/README.md) | Cartea et al. (2018), AMF | Sharpe ratio a year | 13.0 | other data | 15.1 (8.6)\* | – | −1.52 → −4.14 (−23.3)\* | present |
@@ -52,6 +53,7 @@ Who pays:
 Who pays:
 
 - **Slow Bitcoin markets**: Owners of resting orders lose a little on average, whether or not a forecast warned of the order; the trader on the forecast pays the book and two fees, and the exchange earns.
+- **Choosing the moment to trade**: The owners of the last resting orders on a thin queue: most or all of the half-spread, which they keep when a client trades by the clock, is gone ten seconds later.
 - **What a backtest without delay invents**: The slow follower, who is filled mostly when the price does not move the right way, and pays the book and two fees. Where a fast trader wins, the owner of the old quote pays.
 - **Imbalance, taking or making**: By our estimate of the queues, owners of resting orders behind the first place: after a fill the price is 0.87 basis points against them; the taker who gains it pays more than that to the exchange.
 - **Market making with queue imbalance**: Owners of resting orders, above all those who wait while their own queue is the short one; a newcomer who follows the rule is one of them.
