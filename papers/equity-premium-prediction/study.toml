@@ -126,7 +126,7 @@ tradable = true
 module = "EquityPremium"
 theorems = ["EquityPremium.expected_gain", "EquityPremium.late_failure_means_change", "EquityPremium.assumptions_are_possible"]
 says = [
-  "The expected gain of the regression over the past average is the squared signal times the squared slope less the sampling variance of the fitted slope.",
+  "With a stable relation, the expected gain of the regression over the past average is the squared signal times the squared slope less the sampling variance of the fitted slope.",
   "A regression that is expected to win early and to lose later has changed by then: with a stable relation, more years never turn an expected winner into an expected loser.",
   "All these assumptions can hold together, for every line, every path of the predictor and every pattern of changes.",
 ]
