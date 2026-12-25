@@ -2,7 +2,7 @@
 
 Corsi (2009), [A Simple Approximate Long-Memory Model of Realized Volatility](https://doi.org/10.1093/jjfinec/nbp001),
 *Journal of Financial Econometrics* 7(2), 174–196: the source of all published numbers, not free to read. The author's
-[PhD thesis](https://susi.usi.ch/usi/documents/317904) (2005, chapter 3) has the model; [his page](https://people.unipi.it/fulvio_corsi/pubblicazioni/) has no code.
+[PhD thesis](https://susi.usi.ch/usi/documents/317904) (2005, chapter 3) has the model; [the author's page](https://people.unipi.it/fulvio_corsi/pubblicazioni/) has no code.
 
 > **Resumo.** O artigo prevê o quanto o mercado vai oscilar amanhã com três médias da oscilação passada: do último dia, da última semana
 > e do último mês. Reproduzimos o resultado: a conta explicava 68,1% da variação dessa oscilação no S&P 500, contra 69,6% no artigo, e
@@ -95,7 +95,7 @@ horizons perceive, react to, and cause different types of volatility components"
 pension funds less often.
 
 **In the data** there is no loser, only a larger error for whoever expects volatility to return quickly to its old average: two weeks
-ahead he misses by 4.83 points, the user of three averages by 3.85. In the sample it was 4.83 and 2.99. The gap shrank because HAR got
+ahead this user misses by 4.83 points, the user of three averages by 3.85. In the sample it was 4.83 and 2.99. The gap shrank because HAR got
 worse, not because the simple rule got better. The long-memory model lost too: 62.2% explained, then 38.3%.
 
 **Who could use it.** Funds that hold their risk constant: [Bollerslev and others (2018)](https://doi.org/10.1093/rfs/hhy041) value a
@@ -122,13 +122,14 @@ from a changed market or from others learning the forecast. Costs and a lost los
 expect of the next longer one. If news and errors cannot be foreseen, the expected volatility of tomorrow is a constant plus three weights
 on the averages. Let none be negative and their sum *s* be below one. If volatility was above its mean on each of 22 days, the forecast
 for *k* days ahead keeps at least the share *s*^*k* of the smallest of these distances and at most *s*^(*k*/22), exponent rounded up, of
-the largest. It ends at the mean: no true long memory, as the paper says (p. 184). Lean does not show that such traders exist. With our
-in-sample weights (an example, not the proof) 70% is left after 20 days, with yesterday alone 0.36% ([table](results/memory.csv)).
+the largest. Over all later days its distances from the mean have a finite sum: no true long memory, as the paper says (p. 184). Lean does
+not show that such traders exist.
 
-**Why it held.** [`HarOutcome.lean`](HarOutcome.lean) puts the measured weights into the theorem on memory. After the sample the weight of the month fell
-from 0.26 to 0.092 and that of the day rose from 0.39 to 0.50, but the sum of the three changed by less than 0.001
-([table](results/series.csv)). In the model, volatility that was above its mean for 22 days is therefore still expected to keep more than half of the
-smallest distance ten trading days later. The weights are estimates; the theorem takes them as exact.
+**What stayed and what went.** By [`HarOutcome.lean`](HarOutcome.lean), what one wild day adds to all later forecasts depends only on the
+sum of the weights: *s*/(1 − *s*), 14.5 times its size before, 14.7 after. After a wild month the age of the weighted days counts too:
+it fell, so the total fell from 65 to 41 days' worth. Twenty days on, at least 70% is left before ([yesterday
+alone](results/memory.csv): 0.36%), at most 60% after. This fits the main number, which held, and the smaller two-week saving,
+which may be chance; Lean derives neither. It takes the estimated weights as exact.
 
 ## Deviations and limits
 
