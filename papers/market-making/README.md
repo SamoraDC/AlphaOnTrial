@@ -3,11 +3,11 @@
 Avellaneda and Stoikov (2008), [High-frequency trading in a limit order book](https://doi.org/10.1080/14697680701381228), *Quantitative Finance* 8(3), 217–224. The [journal version](https://math.nyu.edu/inmemoriam/avellaneda/HighFrequencyTrading.pdf)
 is open at the university of the first author. No code by the authors was found, on their pages or by a search.
 
-> **Resumo.** O artigo simula quem mantém ofertas de compra e de venda e as desloca contra o próprio estoque: metade do risco por 5% menos
-> lucro. Refizemos a simulação e os números batem. Com preços reais do bitcoin (Binance, 2018–2026) a regra ainda corta 57% do risco, mas o
-> lucro vira prejuízo: 0,52 centésimo de 1% por negócio antes das taxas e 11 com a taxa comum de 0,1%, portanto não dá para operar. No
-> modelo paga quem tem pressa; no mercado real pagou o próprio formador de mercado lento, cuja oferta costuma ser aceita quando o preço está
-> passando por ela. Em 2018, em 2019 e nos meses sem taxa (2022–2023) ele quase empatou, sempre antes de qualquer taxa.
+> **Summary.** The paper simulates somebody who keeps offers to buy and to sell and moves them against the stock that they hold: half the risk for
+> 5% less profit. We repeated the simulation and the numbers agree. With real Bitcoin prices (Binance, 2018–2026) the rule still cuts 57% of the
+> risk, but the profit becomes a loss: 0.52 hundredths of 1% a trade before fees, and 11 at the usual fee of 0.1%, so it cannot be traded. In the
+> model, people in a hurry pay; in the real market the slow market maker paid, whose offer tends to be accepted when the price is passing through
+> it. In 2018, in 2019 and in the months without a fee (2022–2023) this maker almost broke even, always before any fee.
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
