@@ -1,7 +1,7 @@
 "Spread, % of the line",Development,Later days,t against 100,Fine steps,Coarse steps,Bitcoin
-"As in the paper: quoted spread, weighted by value",51.2026,,,25.2015,77.2037,14.2513
-Correlation of signs weighted by value as well,45.747,,,21.2121,70.282,12.271
-"Spread really paid, not the quoted one",92.5623,,,82.081,103.044,78.7656
-Only orders that the best price could serve,94.4173,,,80.0853,108.749,121.111
-Every order alike,262.396,,,158.304,366.489,177.797
-"Mid-price of the last book, up to 0.1 s old",110.038,,,69.4154,150.662,67.0474
+"As in the paper: quoted spread, weighted by value",51.2026,26.397,-24.3295,14.5251,38.2688,3.84048
+Correlation of signs weighted by value as well,45.747,25.516,-26.0066,14.1687,36.8633,3.70591
+"Spread really paid, not the quoted one",92.5623,77.1126,-9.01367,73.0413,81.184,70.5951
+Only orders that the best price could serve,94.4173,467.524,0.941096,868.969,66.0476,3342.52
+Every order alike,262.396,80.1111,-1.01922,64.8088,95.4036,64.5505
+"Mid-price of the last book, up to 0.1 s old",110.038,61.5227,-5.50816,45.2782,77.7672,23.1152
