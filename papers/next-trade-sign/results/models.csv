@@ -1,0 +1,11 @@
+Forecast,Paper %,Development %,Bitcoin in development %,Paper at side changes %,Development at side changes %
+Same side as the last order,81.5,61.8672,61.8772,0,0
+… if every fill were an order of its own,,82.0304,85.3698,,
+Side of the longer queue,76.6,61.4501,59.0386,72.4,57.4047
+Best simple rule of the morning,,65.2273,62.2745,,37.4588
+Hawkes model,78,60.4907,61.9168,37.2,36.2267
+Ratio model: flow,77.7,60.9289,61.6271,37.9,43.0171
+"Ratio model: book, last side",84.5,67.1302,62.5194,37.7,43.6108
+… with the books of other orders,,63.4976,61.8772,,17.2206
+… learned 15 days earlier,,65.4567,61.7513,,43.452
+"Ratio model: book, last side, flow",87,69.0814,63.9154,52.4,55.2469
