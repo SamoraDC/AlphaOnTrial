@@ -10,13 +10,13 @@ The next half second of a slow Bitcoin contract can still be forecast, and tradi
 the forecast. A forecast can never be worth more than the move that it forecasts, and the usual move of half a second is a small part of what a
 round trip costs.
 
-* `worth_at_most` bounds what any forecast is worth, by the average size of the move and by the root of the R² times its usual size.
+* `worth_at_most` bounds what any forecast is worth, by the average size of the move and by the square root of the R² times its usual size.
 * `best_rule_earns` and `pays_iff_forecast_beats_cost`: the best rule trades only while the forecast is larger than the cost, so some rule pays exactly
   when the forecast is that large at some moments.
-* `can_pay_only_if` names everything that a trader could change: trade more rarely, hold longer, trade cheaper, forecast better.
+* `can_pay_only_if` contains everything that a trader could change: trade more rarely, hold longer, trade cheaper, forecast better.
 * `no_contract_pays` and `what_the_main_contract_needs` put our averages into it.
 
-"Usual size" is the root of the mean square. All measured numbers are in basis points and are averages over the later days.
+"Usual size" is the square root of the mean square. All measured numbers are in basis points and are averages over the later days.
 -/
 
 @[expose] public section
@@ -33,8 +33,8 @@ variable {Ω : Type*} {known all : MeasurableSpace Ω} {P : Measure[all] Ω} [Is
 `cost`. `∫ |side|` is the share of all moments in which the rule trades. -/
 noncomputable def profit (P : Measure[all] Ω) (cost : ℝ) (side r : Ω → ℝ) : ℝ := ∫ ω, side ω * r ω ∂P - cost * ∫ ω, |side ω| ∂P
 
-/-- **What a forecast is worth at most.** Whatever is known and whatever rule makes a position of at most one unit from it: before costs it earns
-no more than the average absolute move, and no more than the root of the best R² times the usual size of the move. -/
+/-- **What a forecast is worth at most.** Whatever is known and whatever rule makes a position of at most one unit from it: before costs it earns no
+more than the average absolute move, and no more than the square root of the best R² times the usual size of the move. -/
 theorem worth_at_most (less : known ≤ all) {r side : Ω → ℝ} (r_square : MemLp r 2 P) (moves : 0 < ∫ ω, r ω ^ 2 ∂P)
     (informed : StronglyMeasurable[known] side) (unit : ∀ ω, |side ω| ≤ 1) :
     ∫ ω, side ω * r ω ∂P ≤ ∫ ω, |r ω| ∂P ∧ ∫ ω, side ω * r ω ∂P ≤ √(bestR2 known P r) * √(∫ ω, r ω ^ 2 ∂P) := by
@@ -99,8 +99,8 @@ theorem best_rule_earns (less : known ≤ all) {r : Ω → ℝ} (r_int : Integra
     change side ω * f ω - cost * |side ω| ≤ max (|f ω| - cost) 0
     linarith
 
-/-- **When a forecast can pay.** Some rule on what is `known` earns something after costs exactly when the forecast itself is larger than the cost
-of a round trip at some moments. How good it is on average does not decide. -/
+/-- **When a forecast can pay.** Some rule on what is `known` earns something after costs exactly when the forecast itself is larger than the cost of
+a round trip at some moments. Its average quality does not decide this. -/
 theorem pays_iff_forecast_beats_cost (less : known ≤ all) {r : Ω → ℝ} (r_int : Integrable r P) {cost : ℝ} (costly : 0 ≤ cost) :
     (∃ side : Ω → ℝ, StronglyMeasurable[known] side ∧ (∀ ω, |side ω| ≤ 1) ∧ 0 < profit P cost side r) ↔ ¬ ∀ᵐ ω ∂P, |(P[r|known]) ω| ≤ cost := by
   obtain ⟨⟨best, informed, unit, value⟩, most⟩ := best_rule_earns less r_int costly
@@ -266,7 +266,7 @@ noncomputable def usual : Contract → ℝ
   | .inverse => moveInverse | .btc => moveBtc | .eth => moveEth | .xrp => moveXrp | .doge => moveDoge
   | .ltc => moveLtc | .etc => moveEtc | .rose => moveRose | .enj => moveEnj
 
-/-- What a round trip of 10,000 dollars takes: the way through the book and two fees of a regular client. -/
+/-- What a round trip of 10,000 dollars costs: the way through the book and two fees of a regular client. -/
 noncomputable def roundTrip : Contract → ℝ
   | .inverse => costInverse | .btc => costBtc | .eth => costEth | .xrp => costXrp | .doge => costDoge
   | .ltc => costLtc | .etc => costEtc | .rose => costRose | .enj => costEnj
@@ -300,10 +300,10 @@ theorem no_contract_pays (c : Contract) (less : known ≤ all) {x : ℕ → Ω �
   have least := mul_lt_mul_of_pos_left dear trades
   linarith [needed.1.trans_le needed.2]
 
-/-- **What would have to change on the inverse contract.** A rule that knows as much as our regression explained, and no more, and that holds for `n` half
-seconds can pay at the cost `cost` only if one of three things is very different: at the measured cost, trades of half a second in less than one of
-10,000 moments; or, for a rule that trades in at least a tenth of the moments, more than 1,000 half seconds with the same R², or for half a second a
-cost below 0.39 basis points. -/
+/-- **What would have to change on the inverse contract.** A rule that knows as much as our regression explained, and no more, and that holds for `n`
+half seconds can pay at the cost `cost` only if one of three things is very different. At the measured cost, a rule that holds for half a second must
+trade in fewer than one of 10,000 moments, and a rule that trades in at least a tenth of the moments must hold for more than 1,000 half seconds with
+the same R². A rule that holds for half a second and trades in at least a tenth of the moments needs a cost below 0.39 basis points. -/
 theorem what_the_main_contract_needs (less : known ≤ all) {x : ℕ → Ω → ℝ} {cost : ℝ} {n : ℕ} (square : ∀ i, MemLp (x i) 2 P)
     (same : ∀ i < n, ∫ ω, x i ω ^ 2 ∂P = usual .inverse ^ 2) (unrelated : ∀ i < n, ∀ j < n, i ≠ j → ∫ ω, x i ω * x j ω ∂P = 0) (some_steps : 0 < n)
     {side : Ω → ℝ} (informed : StronglyMeasurable[known] side) (unit : ∀ ω, |side ω| ≤ 1) (costly : 0 < cost)
