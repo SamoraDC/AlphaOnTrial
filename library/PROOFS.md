@@ -24,7 +24,7 @@ Lean checks that the statements follow, a reader has to judge whether they say s
   (`fast_enough_iff`). If it is worth no more than the cost, no speed helps (`speed_does_not_help`).
 
 <!-- proofs: written by `python -m paperlab report`, do not edit -->
-**101 theorems** about 22 papers.
+**107 theorems** about 24 papers.
 
 ## Betting against beta
 
@@ -236,6 +236,16 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 
 **What decided the outcome**: the later data are still sealed.
 
+## How far the book sees
+
+**The argument of the paper**, [`PredictableHorizon.lean`](../papers/predictable-horizon/PredictableHorizon.lean), in the words of [the report](../papers/predictable-horizon/README.md#what-lean-proves):
+
+- Once the book says nothing about later steps, the share of the squared move that it foresees falls like one over the horizon, but the forecast itself is as good as before. (`foreseen_share`)
+- The last horizon at which a test rejects a forecast of no change grows with the number of windows, so it measures the data as well as the market. (`last_horizon`)
+- Beyond the reach of the book, orders at the market can earn money exactly when the move that is known sometimes exceeds the cost of a round trip, however much longer the position is held. (`profit_possible_iff`)
+
+**What decided the outcome**: the later data are still sealed.
+
 ## Decay of published stock signals
 
 **The argument of the paper**, [`PublicationDecay.lean`](../papers/publication-decay/PublicationDecay.lean), in the words of [the report](../papers/publication-decay/README.md#what-lean-proves):
@@ -278,6 +288,16 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 - Betting against the past return earns what the average of all contracts carries over to the next period, less what each contract carries over by itself, less the spread of their average returns. (`three_sources`)
 - If no return says anything about a later one and every contract keeps its own average, betting against the past still loses that spread, and following it earns as much. (`without_memory`)
 - Of a rule and its opposite at most one earns after costs, and both lose exactly when the gain or loss before costs is smaller than the cost. (`rule_and_its_opposite`)
+
+**What decided the outcome**: the later data are still sealed.
+
+## Triple momentum
+
+**The argument of the paper**, [`TripleMomentum.lean`](../papers/triple-momentum/TripleMomentum.lean), in the words of [the report](../papers/triple-momentum/README.md#what-lean-proves):
+
+- If each signal adds its own part to the expected return, the stocks that are best in all three beat those that are worst in all three by exactly the sum of the three parts. (`the_triple_is_the_sum`)
+- Then returns also rise with each signal at every level of the others, so this pattern does not show that investors misjudge the signals together. (`returns_rise_with_every_signal`)
+- A joint mistake leaves two different traces: the crossed return exceeds the sum of the parts only if it lifts the best corner more than the worst, and price momentum is stronger after good earnings only if it favours signals that agree over signals that contradict each other. (`what_shows_a_joint_mistake`)
 
 **What decided the outcome**: the later data are still sealed.
 
