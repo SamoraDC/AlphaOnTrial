@@ -94,3 +94,20 @@ says = [
   "Then returns also rise with each signal at every level of the others, so this pattern does not show that investors misjudge the signals together.",
   "A joint mistake leaves two different traces: the crossed return exceeds the sum of the parts only if it lifts the best corner more than the worst, and price momentum is stronger after good earnings only if it favours signals that agree over signals that contradict each other.",
 ]
+
+[proof.outcome]
+module = "TripleMomentumOutcome"
+theorems = ["TripleMomentumOutcome.pays_iff_enough_is_saved", "TripleMomentumOutcome.no_mix_pays", "TripleMomentumOutcome.one_more_signal_lowers_iff", "TripleMomentumOutcome.the_version_by_size"]
+says = [
+  "Strategies held side by side pay exactly when the share of the trading costs that they save is larger than the share that their average gain leaves uncovered.",
+  "If no part covers its own cost, no way of dividing the capital among them pays, unless trades are saved.",
+  "One more signal lowers the average return of an equal mix exactly when it earns less than the signals that are there already.",
+  "With the averages after 2009, stocks weighted by size and the historical costs, no division of the capital would have paid; equal parts would have needed about two thirds of the costs to fall away.",
+]
+
+[summary]
+note = "Before costs the three strategies side by side still earn 0.52% a month since 2010, but the gain from earnings news fell by about two thirds, and weighted by company size no profit is shown after costs."
+who_pays = "Perhaps private investors in smaller companies who sell on good news and buy on bad; a hypothesis from another study of brokerage accounts, our data do not show it."
+kind = "momentum"
+horizon = "1 to 3 months"
+why = "The mix stayed above zero mostly because past returns earned more, which may be chance, while earnings news earned less, perhaps because prices now take it in faster; weighted by company size, too little is left to pay for the trading."
