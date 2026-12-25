@@ -44,8 +44,8 @@ def tilted (H : Finset Day) (extra cost : ℝ) (ω : Ω) : ℝ := Y.always ω + 
 variable [IsProbabilityMeasure P]
 
 /-- **The bar for leaving the market.** Holding stocks only on the days in `H` has a higher Sharpe ratio than holding them always exactly when these
-days earn, on average, more than the bar. So the rule can fail for three reasons: the days earn less, trading is expensive, or the rest of the year
-earns more. -/
+days earn, on average, more than the bar, if stocks earn more than bills over the year. So the rule can fail for three reasons: the days earn less,
+trading is expensive, or the rest of the year earns more. -/
 theorem rule_wins_iff {H : Finset Day} (some_day : H.Nonempty) (cost : ℝ) (stocks_pay : 0 < ∑ t, Y.mean t) :
     sharpe P Y.always < sharpe P (Y.only H cost) ↔ bar cost √(Y.shareOfRisk H) (yearPerDay Y H) < average Y H := by
   have some : (0 : ℝ) < #H := by exact_mod_cast some_day.card_pos
@@ -56,9 +56,9 @@ theorem rule_wins_iff {H : Finset Day} (some_day : H.Nonempty) (cost : ℝ) (sto
 /-- The condition for more money on the chosen days: after costs they earn more than their share `share` of the risk would give them. -/
 def TiltPays (gain cost share perDay : ℝ) : Prop := bar cost share perDay < gain
 
-/-- **The bar for adding to it.** Somebody who stays in the market all year gains from *some* extra amount on the days in `H` exactly when
-these days earn more than a lower bar, with their share of the risk in place of its root. For a few calm days the root is many
-times the share, so days that are far too weak to replace the market can still deserve more money. -/
+/-- **The bar for adding to it.** Somebody who stays in the market all year gains from *some* extra amount on the days in `H`, if stocks earn more
+than bills over the year, exactly when these days earn more than a lower bar, with their share of the risk in place of its root. For a few calm days
+the root is many times the share, so days that are far too weak to replace the market can still deserve more money. -/
 theorem tilt_helps_iff {H : Finset Day} (some_day : H.Nonempty) (cost : ℝ) (stocks_pay : 0 < ∑ t, Y.mean t) :
     (∃ extra > 0, sharpe P Y.always < sharpe P (tilted Y H extra cost)) ↔
       TiltPays (average Y H) cost (Y.shareOfRisk H) (yearPerDay Y H) := by
@@ -228,7 +228,7 @@ noncomputable def yearAfter : ℝ := gainAfter / (shareAfter / 100)
 
 1. the bar for replacing the market lay between 0.157% and 0.158% in the sample and lies between 0.259% and 0.260% since, or 0.159% and 0.160% with
    free trades; the days were above it in the sample, later below it, and below it even with free trades;
-2. the smaller gain was enough for that: it misses the old bar too, while the old gain would have cleared the new one;
+2. with the cost of 0.10%, the smaller gain was enough for that: it misses the old bar too, while the old gain would have cleared the new one;
 3. the bar itself rose by more than half, because the rest of the year paid more;
 4. the bar for a little extra money, between 0.121% and 0.122%, is still passed, but by less than a hundredth of a percent. -/
 theorem after_the_sample :
