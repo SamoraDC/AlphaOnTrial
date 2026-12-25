@@ -96,3 +96,21 @@ says = [
   "Faster technology or more firms change neither the spread nor the prize for being first; all that is spent on speed is paid by investors.",
   "A pair trade that catches the closing of a gap pays exactly when the gap exceeds what the book takes for four orders and four fees.",
 ]
+
+[proof.outcome]
+module = "MechanicalArbitrageOutcome"
+theorems = ["MechanicalArbitrageOutcome.speed_helps_only_below_a_fee", "MechanicalArbitrageOutcome.waiting_cost_something_each_time", "MechanicalArbitrageOutcome.no_speed_pays_a_public_fee", "MechanicalArbitrageOutcome.who_earns_pays_less_than_an_eighth"]
+says = [
+  "If waiting never makes a gap better, some speed earns money exactly when the fee per order is below a quarter of what the gap leaves without delay.",
+  "At the five delays that we measured, from none to one second, each longer wait left less.",
+  "At the measured averages no trade of four orders at the market, however small or fast, earns the average of the best public fees.",
+  "Whoever earns with four orders at the market, at any speed, pays less than an eighth of the best public fee, averaged over the days.",
+]
+
+[summary]
+note = "On two Bitcoin contracts a gap kept 0.73 basis points, about what it promised in the paper, but this shrinks by about a tenth a year, and after the book and four public fees every speed loses."
+who_pays = "Owners of resting orders in the inverse contract, who lose more when hit on the side of an open gap; and whoever trades the gap with public fees."
+kind = "arbitrage"
+horizon = "seconds"
+why = "The gaps are real and close within seconds, but each is worth less than a basis point, and the lowest public fees for four orders cost about ten times that."
+fades = "fade"
