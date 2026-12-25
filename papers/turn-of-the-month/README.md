@@ -5,11 +5,11 @@ Studies* 1(4), 403–425. **We could read only the abstract**: no legal open cop
 [Pham (2005)](https://summit.sfu.ca/_flysystem/fedora/sfu_migrate/10272/etd2038.pdf) and
 [Ramsundhar (2008)](https://summit.sfu.ca/_flysystem/fedora/sfu_migrate/655/GAWM%202008%2C%20Ramsundhar%2C%20S..pdf). No code was found.
 
-> **Resumo.** De 1897 a 1986 quase todo o ganho do índice Dow vinha em quatro dias por mês: o último pregão e os três primeiros do mês seguinte. Nós
-> confirmamos: esses dias renderam 0,41% ao mês acima de quatro dias comuns. Depois da amostra ficaram 0,19%, menos da metade pela melhor
-> estimativa, e desde a publicação 0,14%, que já pode ser sorte. O resto do mês, que antes quase não rendia, passou a render 0,47%: quem só fica na
-> bolsa nesses quatro dias abre mão de metade do prêmio dela, e um lucro depois dos custos não foi demonstrado. Quem paga são provavelmente fundos
-> que precisam vender antes do fim do mês para ter dinheiro em caixa; isso vem de outro estudo, não dos nossos dados.
+> **Summary.** From 1897 to 1986 almost all of the gain of the Dow Jones index came in four days a month: the last trading day and the first three
+> of the next month. We confirm it: these days earned 0.41% a month more than four ordinary days. After the sample 0.19% was left, less than half by
+> the best estimate, and since publication 0.14%, which may already be luck. The rest of the month, which hardly earned anything before, now earns
+> 0.47%: whoever holds stocks only on these four days gives up half of what stocks pay, and a profit after costs is not shown. The payers are
+> probably funds that have to sell before the month ends to have cash; this comes from another study, not from our data.
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
@@ -194,7 +194,7 @@ chance, and how much more the other days earn is uncertain. Nor does Lean show t
 
 - **The article was not read.** Its numbers are second-hand and have no t-statistics. "Four days minus four average days" and the loss of the other
   days are our subtractions.
-- **Later results were known before this design.** The [old project](../../legacy/config/research/protocol.toml) (commit `875fbf2`) tested the four
+- **Later results were known before this design.** The [old project](https://github.com/SamoraDC/RustAlgorithmTrading/blob/42706b2/legacy/config/research/protocol.toml) (commit `875fbf2`) tested the four
   days against the others for the US market from 1987 on, and the rule with the fund SPY from 1993 on, which it did not approve.
 - **So was the literature.** McConnell and Xu, a thesis and an [earlier version](https://orbilu.uni.lu/bitstream/10993/21145/1/Dash4Cash.pdf) of the
   2020 study report the pattern in later years. A study of the Dow finds that [all calendar effects disappeared since the
