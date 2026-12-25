@@ -63,8 +63,8 @@ theorem a_mix_pays_iff_a_part_pays (gain cost : Signal → ℝ) (saved : ℝ) :
     · exact ⟨Pi.single s 1, by rw [alone, abs_one]; linarith⟩
     · exact ⟨Pi.single s (-1), by rw [alone, abs_neg, abs_one]; linarith⟩
 
-/-- **One more signal lowers the average exactly when it earns less than the signals that are there already.** `n` signals in equal parts earn
-`before`, the new one earns `new`; both before costs or both after them. -/
+/-- **One more signal lowers the average exactly when it earns less than the average of the signals that are there already.** `n` signals in equal
+parts earn `before`, the new one earns `new`; both before costs or both after them. -/
 theorem one_more_signal_lowers_iff {n before new : ℝ} (some : 0 < n) : (n * before + new) / (n + 1) < before ↔ new < before := by
   rw [div_lt_iff₀ (by linarith)]
   constructor <;> intro h <;> linarith
