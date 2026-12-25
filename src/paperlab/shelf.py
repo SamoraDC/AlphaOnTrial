@@ -91,7 +91,7 @@ def page(studies: List[Study], results: Dict[str, Dict[str, Any]]) -> str:
         rows[shelf(found["verdict"])].append((_length(horizon), study.slug, "| " + " | ".join([
             f"[{study.design['paper'].get('short', study.slug)}](../papers/{study.slug}/README.md)", note.get("kind", ""), horizon,
             f"{number(main.get('published'))} ({main['unit']})", with_t(windows.get("after_sample")),
-            after_costs, _fades(study, found), note.get("who_pays", ""), note.get("why", "")]) + " |"))
+            after_costs, _fades(study, found), note.get("who_pays", ""), note.get("why") or ("*The report is being written.*" if in_work(study) else "")]) + " |"))
     count = sum(len(own) for own in rows.values())
     parts = [f"**{count} strategies and laws**: " + ", ".join(f"{SHELVES[name][0].lower()} {len(own)}" for name, own in rows.items() if own) + ".", ""]
     joint = together(studies, results)
@@ -146,10 +146,18 @@ def _length(horizon: str) -> float:
     return 1e9
 
 
+def in_work(study: Study) -> bool:
+    """The later data are open and their numbers public, while the report is still being written: its README says so."""
+    file = study.path / "README.md"
+    return not study.sealed and file.exists() and "TODO after opening" in file.read_text(encoding="utf-8")
+
+
 def missing(studies: List[Study]) -> List[str]:
     """Finished studies whose summary cannot fill their line."""
     out = []
     for study in studies:
+        if in_work(study):
+            continue
         wanted = [k for k in ("note", "who_pays", "kind", "horizon", "why") if not study.design.get("summary", {}).get(k)]
         if not study.sealed and wanted:
             out.append(f"{study.slug}: study.toml, [summary]: {', '.join(wanted)} missing for the library of strategies")
