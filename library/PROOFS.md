@@ -24,7 +24,7 @@ Lean checks that the statements follow, a reader has to judge whether they say s
   (`fast_enough_iff`). If it is worth no more than the cost, no speed helps (`speed_does_not_help`).
 
 <!-- proofs: written by `python -m paperlab report`, do not edit -->
-**176 theorems** about 32 papers.
+**180 theorems** about 32 papers.
 
 ## Betting against beta
 
@@ -350,7 +350,12 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 - The last horizon at which a test rejects a forecast of no change grows with the number of windows, so it measures the data as well as the market. (`last_horizon`)
 - Beyond the reach of the book, orders at the market can earn money exactly when the move that is known sometimes exceeds the cost of a round trip, however much longer the position is held. (`profit_possible_iff`)
 
-**What decided the outcome**: the later data are still sealed.
+**What decided the outcome**, [`PredictableHorizonOutcome.lean`](../papers/predictable-horizon/PredictableHorizonOutcome.lean), in the words of [the report](../papers/predictable-horizon/README.md#what-lean-proves):
+
+- Whoever acts in a share q of all moments with orders at the market can only gain if the share of the move that is foreseen, times the average squared move, exceeds q times the squared cost of a round trip. (`share_needed`)
+- With the measured share and cost, a rule that acts in at least a tenth of all moments could only gain if the typical move of ten seconds were above 38 basis points. (`move_needed`)
+- A better forecast of the same shape pays exactly when it foresees more than the share of now times the square of cost over gain. (`better_forecast_pays_iff`)
+- Even a book that foresaw the whole move of ten seconds, with a forecast of the same shape, would bring less than 6 basis points per round trip against a cost above 22, and for Bitcoin less than 4 against more than 11. (`even_the_whole_move_is_too_small`)
 
 ## Decay of published stock signals
 
