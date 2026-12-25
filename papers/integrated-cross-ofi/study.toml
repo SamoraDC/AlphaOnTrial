@@ -85,7 +85,7 @@ unit = "% per year"
 module = "IntegratedCrossOfi"
 theorems = ["IntegratedCrossOfi.gain_without_information", "IntegratedCrossOfi.cross_term_is_measurement_error", "IntegratedCrossOfi.trading_needs_skill"]
 says = [
-  "Of two forecasts that contain no information, the smaller one has the higher out-of-sample R², by exactly the difference in size.",
+  "Of two forecasts that contain no information about a return that is zero on average, the smaller one has the higher out-of-sample R². The difference is exactly that between their mean squares, as a share of the mean square of the return.",
   "If a price moves only with its own flow, other assets get a slope in the regression only because that flow is measured with an error; without the error their slope is zero.",
   "Market orders can earn money only if the part of the move that can be known is large enough for their cost and their number.",
 ]
@@ -94,7 +94,7 @@ says = [
 module = "IntegratedCrossOfiOutcome"
 theorems = ["IntegratedCrossOfiOutcome.knowing_nothing_costs", "IntegratedCrossOfiOutcome.the_printed_gain_needs_no_information", "IntegratedCrossOfiOutcome.minutes_worth_trading", "IntegratedCrossOfiOutcome.the_rule_trades_too_often"]
 says = [
-  "If nothing can be forecast, least squares with q slopes on n minutes has an average out-of-sample R² of at most -q / (n + 1 - q), whatever the predictors are; with the paper's 30 minutes and eight numbers to estimate that is about -35%.",
+  "Suppose that nothing can be forecast, because the returns are unrelated to each other and equally volatile. Take n + 1 minutes and forecast each of them from the other n by least squares with q slopes. The average out-of-sample R² is then at most -q / (n + 1 - q), whatever the predictors are; with the paper's 30 minutes and eight numbers to estimate, it is at most about -35%.",
   "The published score of the model with the own flow is not above this limit, the published gain is smaller than the gain of random numbers, and with one estimator for both models the measured gain is below zero.",
   "Market orders can pay only if the share of minutes traded is below the average square of what is known of the move, divided by the squared cost.",
   "With what our forecasts know, that is fewer than one minute in a thousand at the measured cost; the rule held a position in more than one in ten.",
