@@ -133,7 +133,8 @@ All studies of market microstructure use the same days, contracts, delays and co
 
 ## The report
 
-Sections, in this order. Aim at 80 to 130 lines. Write for a reader who trades but has not read the paper.
+Sections, in this order. Aim at 1,500 to 2,200 words without the tables, in lines of about 150 characters. Every section begins with its
+answer. Write for a reader who trades but has not read the paper.
 
 1. **Title** as a question or a claim. Citation with DOI, link to a legal open copy, link to the authors' code or a note that none was found.
 2. **Resumo**: four or five sentences in Portuguese, decimal commas, no jargon.
