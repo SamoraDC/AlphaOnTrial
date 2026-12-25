@@ -1,13 +1,15 @@
 module
 
+public import Mathlib.Basic.Real.Sign
 public import Common
 public import TimeSeriesMomentum
 
 /-!
 # Moskowitz, Ooi and Pedersen (2012) after the sample: what must have been lost
 
-Equation (7) splits the gain of a trend follower into the continuation of each market's own past and a part that needs no trend.
-Here it says when the rule covers its costs, and what a fall of the gain from one period to another means.
+Equation (7) is about a rule that holds more of a market the more it moved. The rule that was traded, and measured here, uses only the
+sign of the past year and divides by volatility. Its gain is split here into what the trends paid and a part that needs no trend. The split
+says when the rule covers its costs, which causes a fall of the gain can have, and what the measured fall means for the trends.
 -/
 
 @[expose] public section
@@ -16,31 +18,124 @@ open MeasureTheory Common TimeSeriesMomentum
 
 namespace TimeSeriesMomentumOutcome
 
-variable {Ω Ω' Asset : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω'] [Fintype Asset]
-variable {P : Measure Ω} [IsProbabilityMeasure P] {P' : Measure Ω'} [IsProbabilityMeasure P']
+variable {Ω Ω' Asset : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω'] [Fintype Asset] {P : Measure Ω} {P' : Measure Ω'}
 
-/-- How strongly markets, on average, continue their own past year. -/
-noncomputable def continuation (M : Markets P Asset) : ℝ := average fun i => M.covariance i i
+/-- The markets as the rule trades them: `past` is the return of twelve months in units of the market's volatility, `next` the return of the next
+month on a position of the size that the rule takes, 40% divided by the volatility. In market `i` the next month brings `drift i` whatever
+happened before, and `follow i` times the move of the past year: the share of the move that goes on, with the 40% counted in. What remains may depend on the past in any way, if it does not go with
+its direction. `a_share_exists` shows that this excludes no market, whatever is taken for the drift; the natural choice is
+the average month after a year without a move. Expected returns may change over time, but what then goes with the direction of the past year
+counts as trend. -/
+structure Trends (P : Measure Ω) (Asset : Type*) where
+  past : Asset → Ω → ℝ
+  next : Asset → Ω → ℝ
+  drift : Asset → ℝ
+  follow : Asset → ℝ
+  past_measurable : ∀ i, Measurable (past i)
+  past_integrable : ∀ i, Integrable (past i) P
+  next_integrable : ∀ i, Integrable (next i) P
+  rest : ∀ i, ∫ ω, Real.sign (past i ω) * (next i ω - (drift i + follow i * past i ω)) ∂P = 0
 
-/-- The part of the gain that needs no trend: twelve times the average squared expected return. -/
-noncomputable def reward (M : Markets P Asset) : ℝ := 12 * average fun i => M.mean i ^ 2
+namespace Trends
 
-omit [IsProbabilityMeasure P] in
-theorem reward_nonneg (M : Markets P Asset) : 0 ≤ reward M :=
-  mul_nonneg (by norm_num) (div_nonneg (Finset.sum_nonneg fun _ _ => sq_nonneg _) (Nat.cast_nonneg _))
+/-- How far a market moves in a year on average, up or down, in units of its volatility. -/
+noncomputable def size (M : Trends P Asset) (i : Asset) : ℝ := ∫ ω, |M.past i ω| ∂P
 
-theorem gain_eq (M : Markets P Asset) : ∫ ω, M.trendGain ω ∂P = continuation M + reward M := trend_following_earns M
+/-- How much more often the rule holds a market than it bets against it. -/
+noncomputable def tilt (M : Trends P Asset) (i : Asset) : ℝ := P.real {ω | 0 < M.past i ω} - P.real {ω | M.past i ω < 0}
 
-/-- The rule earns more than it costs exactly when markets continue their past by more than the costs, less the part that needs no trend. -/
-theorem pays_after_costs_iff (M : Markets P Asset) (cost : ℝ) :
-    cost < ∫ ω, M.trendGain ω ∂P ↔ cost - reward M < continuation M := by
-  rw [gain_eq, sub_lt_iff_lt_add]
+/-- Expected gain of the rule: long after a year that rose, short after one that fell, the same risk in every market. -/
+noncomputable def gain (M : Trends P Asset) : ℝ := ∫ ω, average (fun i => Real.sign (M.past i ω) * M.next i ω) ∂P
 
-/-- The same markets in two periods. If their expected returns are the same in both, all that the rule loses is lost continuation. -/
-theorem a_loss_is_lost_continuation (sample : Markets P Asset) (later : Markets P' Asset) (same : ∀ i, later.mean i = sample.mean i) :
-    (∫ ω, sample.trendGain ω ∂P) - ∫ ω, later.trendGain ω ∂P' = continuation sample - continuation later := by
-  have equal : reward later = reward sample := by simp only [reward, same]
-  rw [gain_eq, gain_eq, equal]
+/-- What the trends pay: the share of a move that goes on, times the size of the moves. -/
+noncomputable def trend (M : Trends P Asset) : ℝ := average fun i => M.follow i * M.size i
+
+/-- What needs no trend: the drift in the direction that the rule takes more often. It is below zero if the rule mostly bets against the drift. -/
+noncomputable def steady (M : Trends P Asset) : ℝ := average fun i => M.drift i * M.tilt i
+
+end Trends
+
+theorem sign_measurable : Measurable Real.sign :=
+  Measurable.ite measurableSet_Iio measurable_const (Measurable.ite measurableSet_Ioi measurable_const measurable_const)
+
+theorem sign_bounded (x : ℝ) : ‖Real.sign x‖ ≤ 1 := by
+  rcases Real.sign_apply_eq x with h | h | h <;> simp [h]
+
+theorem sign_mul_self (x : ℝ) : Real.sign x * x = |x| := by
+  rcases lt_trichotomy x 0 with h | rfl | h
+  · rw [Real.sign_of_neg h, abs_of_neg h]; ring
+  · simp
+  · rw [Real.sign_of_pos h, abs_of_pos h]; ring
+
+/-- A bet on the direction of the past year has a finite average if the return has one. -/
+theorem bet_integrable {past next : Ω → ℝ} (measurable : Measurable past) (integrable : Integrable next P) :
+    Integrable (fun ω => Real.sign (past ω) * next ω) P :=
+  integrable.bdd_mul (sign_measurable.comp measurable).aestronglyMeasurable (Filter.Eventually.of_forall fun _ => sign_bounded _)
+
+theorem mean_sign [IsProbabilityMeasure P] {past : Ω → ℝ} (measurable : Measurable past) :
+    ∫ ω, Real.sign (past ω) ∂P = P.real {ω | 0 < past ω} - P.real {ω | past ω < 0} := by
+  have up : MeasurableSet {ω | 0 < past ω} := measurable measurableSet_Ioi
+  have down : MeasurableSet {ω | past ω < 0} := measurable measurableSet_Iio
+  have shape : (fun ω => Real.sign (past ω)) = fun ω =>
+      {ω | 0 < past ω}.indicator (fun _ => (1 : ℝ)) ω - {ω | past ω < 0}.indicator (fun _ => (1 : ℝ)) ω := by
+    funext ω
+    rcases lt_trichotomy (past ω) 0 with h | h | h
+    · simp [Real.sign_of_neg h, h, h.not_gt]
+    · simp [h]
+    · simp [Real.sign_of_pos h, h, h.not_gt]
+  rw [shape, integral_sub ((integrable_const _).indicator up) ((integrable_const _).indicator down), integral_indicator_const _ up,
+    integral_indicator_const _ down]
+  simp
+
+/-- The bet on what the drift and the share of the past move leave unexplained. -/
+theorem unexplained [IsProbabilityMeasure P] {past next : Ω → ℝ} (measurable : Measurable past) (past_int : Integrable past P)
+    (next_int : Integrable next P) (drift follow : ℝ) :
+    ∫ ω, Real.sign (past ω) * (next ω - (drift + follow * past ω)) ∂P = ∫ ω, Real.sign (past ω) * next ω ∂P
+      - (follow * ∫ ω, |past ω| ∂P + drift * (P.real {ω | 0 < past ω} - P.real {ω | past ω < 0})) := by
+  have shape : (fun ω => Real.sign (past ω) * (next ω - (drift + follow * past ω)))
+      = fun ω => Real.sign (past ω) * next ω - (follow * |past ω| + drift * Real.sign (past ω)) := by
+    funext ω
+    rw [← sign_mul_self]
+    ring
+  have direction : Integrable (fun ω => Real.sign (past ω)) P := by simpa using bet_integrable measurable (integrable_const (1 : ℝ))
+  have moves : Integrable (fun ω => follow * |past ω|) P := past_int.abs.const_mul _
+  have both : Integrable (fun ω => follow * |past ω| + drift * Real.sign (past ω)) P := moves.add (direction.const_mul _)
+  rw [shape, integral_sub (bet_integrable measurable next_int) both,
+    integral_add moves (direction.const_mul _), integral_const_mul, integral_const_mul, mean_sign measurable]
+
+/-- The assumption `rest` excludes nothing: whatever drift one takes, every market that moves at all has a share that fulfils it. -/
+theorem a_share_exists [IsProbabilityMeasure P] {past next : Ω → ℝ} (measurable : Measurable past) (past_int : Integrable past P)
+    (next_int : Integrable next P) (moves : 0 < ∫ ω, |past ω| ∂P) (drift : ℝ) :
+    ∃ follow, ∫ ω, Real.sign (past ω) * (next ω - (drift + follow * past ω)) ∂P = 0 := by
+  refine ⟨((∫ ω, Real.sign (past ω) * next ω ∂P) - drift * (P.real {ω | 0 < past ω} - P.real {ω | past ω < 0})) / ∫ ω, |past ω| ∂P, ?_⟩
+  rw [unexplained measurable past_int next_int]
+  field_simp
+  ring
+
+/-- **What the traded rule earns, and when it pays.** The average of share times size of move over all markets, plus a part that needs no
+trend: the drift, times how much more often the rule is long than short. So it covers its costs exactly when the trends pay more than the costs, less
+that part. Any number of markets, related in any way. -/
+theorem traded_rule_pays_iff [IsProbabilityMeasure P] (M : Trends P Asset) (cost : ℝ) :
+    M.gain = M.trend + M.steady ∧ (cost < M.gain ↔ cost - M.steady < M.trend) := by
+  have one (i : Asset) : ∫ ω, Real.sign (M.past i ω) * M.next i ω ∂P = M.follow i * M.size i + M.drift i * M.tilt i := by
+    have rest := M.rest i
+    rw [unexplained (M.past_measurable i) (M.past_integrable i) (M.next_integrable i)] at rest
+    simp only [Trends.size, Trends.tilt]
+    linarith
+  have split : M.gain = M.trend + M.steady := by
+    simp only [Trends.gain, Trends.trend, Trends.steady, average]
+    rw [integral_div, integral_finsetSum _ fun i _ => bet_integrable (M.past_measurable i) (M.next_integrable i)]
+    simp only [one, Finset.sum_add_distrib, add_div]
+  exact ⟨split, by rw [split, sub_lt_iff_lt_add]⟩
+
+/-- **What a fall of the gain can come from.** The same markets in two periods. The rule loses because a smaller share of a move goes on, because
+markets move less for their volatility, or because the part that needs no trend is smaller. There is no fourth cause before costs. The loss of
+share is weighed with the old moves and the loss of size with the new share; the other way round is as good. -/
+theorem three_causes_of_a_loss [IsProbabilityMeasure P] [IsProbabilityMeasure P'] (sample : Trends P Asset) (later : Trends P' Asset) :
+    sample.gain - later.gain = (average fun i => (sample.follow i - later.follow i) * sample.size i)
+      + (average fun i => later.follow i * (sample.size i - later.size i)) + (sample.steady - later.steady) := by
+  rw [(traded_rule_pays_iff sample 0).1, (traded_rule_pays_iff later 0).1]
+  simp only [Trends.trend, average, sub_mul, mul_sub, Finset.sum_sub_distrib]
   ring
 
 -- measured: gain.in_sample.estimate
@@ -59,22 +154,50 @@ noncomputable def months : ℝ := 197
 /-- The t-value of the later gain after costs. -/
 noncomputable def netT : ℝ := 0.822817
 
-/-- Suppose that the rule of equation (7) earns what was measured and that expected returns did not change. Then no more than 31% of
-the continuation is left, and it still covers the costs. The hypotheses can hold together: take one market without an expected return,
-whose past year is 1 or -1 with equal chance and whose next month is the measured gain times its past year. -/
-theorem two_thirds_of_the_continuation_are_gone (sample : Markets P Asset) (later : Markets P' Asset)
-    (same : ∀ i, later.mean i = sample.mean i) (before : ∫ ω, sample.trendGain ω ∂P = sampleGain)
-    (after : ∫ ω, later.trendGain ω ∂P' = laterGain) :
-    continuation later ≤ 0.31 * continuation sample ∧ laterCost - reward later < continuation later := by
-  have equal : reward later = reward sample := by simp only [reward, same]
-  have positive := reward_nonneg sample
-  constructor
-  · rw [gain_eq] at before after
-    rw [equal] at after
-    norm_num [sampleGain, laterGain] at before after ⊢
-    linarith
-  · rw [← pays_after_costs_iff, after]
-    norm_num [laterCost, laterGain]
+/-- **What the measured fall means.** Suppose that the measured averages are the true ones and that the part that needs no trend, `steady`, was the
+same in both periods and not negative. Then the trends pay at most 31% of what they paid. This is a loss only if they had paid something, that is
+if `steady` was below 1.42295. If `steady` was 0.437593 or more, the trends pay nothing any more; alone they cover the costs only if it was below
+0.190812. If the trends had paid something and in every market the share fell to `a` times and the moves to `s` times what they were, then `a * s` is at most 0.31. -/
+theorem what_is_left_of_the_trends [IsProbabilityMeasure P] [IsProbabilityMeasure P'] (sample : Trends P Asset) (later : Trends P' Asset)
+    (same : later.steady = sample.steady) (helps : 0 ≤ sample.steady) (before : sample.gain = sampleGain) (after : later.gain = laterGain) :
+    later.trend ≤ 0.31 * sample.trend
+      ∧ (0 < sample.trend ↔ sample.steady < 1.42295)
+      ∧ (later.trend ≤ 0 ↔ 0.437593 ≤ sample.steady)
+      ∧ (laterCost < later.trend ↔ sample.steady < 0.190812)
+      ∧ ∀ a s : ℝ, 0 < sample.trend → (∀ i, later.follow i = a * sample.follow i) → (∀ i, later.size i = s * sample.size i) → a * s ≤ 0.31 := by
+  rw [(traded_rule_pays_iff sample 0).1, sampleGain] at before
+  rw [(traded_rule_pays_iff later 0).1, same, laterGain] at after
+  have left : later.trend ≤ 0.31 * sample.trend := by linarith
+  refine ⟨left, ?_, ?_, ?_, fun a s paid share moves => ?_⟩
+  · constructor <;> intro h <;> linarith
+  · constructor <;> intro h <;> linarith
+  · rw [laterCost]
+    constructor <;> intro h <;> linarith
+  · have product : later.trend = a * s * sample.trend := by
+      simp only [Trends.trend, average, share, moves, ← mul_div_assoc, Finset.mul_sum]
+      congr 1
+      exact Finset.sum_congr rfl fun i _ => by ring
+    rw [product] at left
+    exact le_of_mul_le_mul_right left paid
+
+/-- The hypotheses can hold together, whatever the gain: one market whose past year is 1 or -1 with equal chance and whose next month is `g`
+times it. -/
+theorem example_market (g : ℝ) : ∃ (P : Measure ℝ) (_ : IsProbabilityMeasure P) (M : Trends P Unit), M.steady = 0 ∧ M.gain = g := by
+  let P : Measure ℝ := (1 / 2 : ENNReal) • Measure.dirac (-1) + (1 / 2 : ENNReal) • Measure.dirac 1
+  have probability : IsProbabilityMeasure P := ⟨by simp [P, ENNReal.inv_two_add_inv_two]⟩
+  have finite : Integrable (fun x : ℝ => x) P :=
+    ((integrable_dirac (by simp)).smul_measure (by simp)).add_measure ((integrable_dirac (by simp)).smul_measure (by simp))
+  let M : Trends P Unit :=
+    { past := fun _ x => x, next := fun _ x => g * x, drift := fun _ => 0, follow := fun _ => g, past_measurable := fun _ => measurable_id
+      past_integrable := fun _ => finite, next_integrable := fun _ => finite.const_mul g, rest := fun _ => by simp }
+  have none : M.steady = 0 := by simp [Trends.steady, average, M]
+  have moves : ∫ x : ℝ, |x| ∂P = 1 := by
+    rw [integral_add_measure ((integrable_dirac (by simp)).smul_measure (by simp)) ((integrable_dirac (by simp)).smul_measure (by simp))]
+    simp
+    norm_num
+  refine ⟨P, probability, M, none, ?_⟩
+  rw [(traded_rule_pays_iff M 0).1, none]
+  simp [Trends.trend, Trends.size, average, M, moves]
 
 /-- If the gain after costs is what the later months show, and swings as they do, it takes more than 1160 months, over 96 years, until it is
 expected to reach a t-value of two. -/
