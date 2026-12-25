@@ -8,5 +8,80 @@
    "whole_market"
   ],
   "note": "in the old project, under the protocol of commit `875fbf2`, for the whole market from 1987 on: the four days against all other days, and the averages of the four days and of the month; also the rule with the fund SPY from 1993 on"
+ },
+ {
+  "design_commit": "c1fb0bf30b954dc85054d7f87acf8794a9cbdd7f",
+  "design_sha256": "f22202a138a8f6aa83dfc17c467cf3774de7e0d56b17130b5dfa99694e199a2c",
+  "engine_commit": "72256b73ceb352afbaa4b56537003af9782f452c",
+  "engine_sha256": "3a1cc9aa8e1fc46a93394661f2170dc2075b1c37d1305a184655d2f87979c1f3",
+  "opened": "2026-12-25",
+  "sealed": {
+   "turn_excess": {
+    "in_sample": {
+     "n": 1070,
+     "estimate": 0.409329,
+     "std_error": 0.0518414,
+     "net": null,
+     "details": {}
+    }
+   },
+   "rest_loses": {
+    "in_sample": {
+     "n": 1070,
+     "estimate": -0.0223221,
+     "std_error": 0.172979,
+     "net": null,
+     "details": {}
+    }
+   },
+   "week_before": {
+    "in_sample": {
+     "n": 1070,
+     "estimate": 0.141606,
+     "std_error": 0.0715094,
+     "net": null,
+     "details": {}
+    }
+   },
+   "outside_january": {
+    "in_sample": {
+     "n": 980,
+     "estimate": 0.388175,
+     "std_error": 0.0577543,
+     "net": null,
+     "details": {}
+    }
+   },
+   "whole_market": {
+    "in_sample": {
+     "n": 719,
+     "estimate": 0.487975,
+     "std_error": 0.0555901,
+     "net": {
+      "estimate": 0.387975,
+      "std_error": 0.0555901,
+      "t": 6.97921,
+      "n": 719,
+      "freedom": 32.0,
+      "interval": [
+       0.274742,
+       0.501208
+      ],
+      "clear": true
+     },
+     "details": {}
+    }
+   },
+   "smallest_companies": {
+    "in_sample": {
+     "n": 719,
+     "estimate": 0.753766,
+     "std_error": 0.131741,
+     "net": null,
+     "details": {}
+    }
+   }
+  },
+  "moved": []
  }
 ]
