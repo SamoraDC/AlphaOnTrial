@@ -1,7 +1,7 @@
 # Written by `python -m paperlab proofs --write` from the [proof] tables of the studies.
 name = "papers"
 version = "0.1.0"
-defaultTargets = ["Common", "BettingAgainstBeta", "BettingAgainstBetaOutcome", "BitcoinMomentum", "BitcoinMomentumOutcome", "CryptoPairs", "CryptoPairsOutcome", "CurrencyCarry", "CurrencyCarryOutcome", "EquityPremium", "EquityPremiumOutcome", "ExploratoryLatency", "FormulaicAlphas", "Har", "HarOutcome", "ImbalanceMarketMaking", "IntegratedCrossOfi", "IntradayCrash", "IntradayCrashOutcome", "LongTermReversal", "MarketMaking", "MarketMakingOutcome", "MechanicalArbitrage", "Momentum", "MomentumOutcome", "NaiveDiversification", "NaiveDiversificationOutcome", "OrderFlowImbalance", "OrderFlowImbalanceOutcome", "PredictableHorizon", "PublicationDecay", "PublicationDecayOutcome", "RealizedSpreadTerm", "ResidualArbitrage", "ShortTermReversal", "ShortTermReversalOutcome", "TradingStrategies", "TradingStrategiesOutcome", "TripleMomentum", "ValueAndSize", "ValueAndSizeOutcome"]
+defaultTargets = ["Common", "BettingAgainstBeta", "BettingAgainstBetaOutcome", "BitcoinLeadLag", "BitcoinMomentum", "BitcoinMomentumOutcome", "CryptoPairs", "CryptoPairsOutcome", "CurrencyCarry", "CurrencyCarryOutcome", "EquityPremium", "EquityPremiumOutcome", "ExploratoryLatency", "ExploratoryLatencyOutcome", "FormulaicAlphas", "Har", "HarOutcome", "ImbalanceMarketMaking", "IntegratedCrossOfi", "IntradayCrash", "IntradayCrashOutcome", "LongTermReversal", "MarketMaking", "MarketMakingOutcome", "MechanicalArbitrage", "Momentum", "MomentumOutcome", "MovingAverageTiming", "NaiveDiversification", "NaiveDiversificationOutcome", "OrderFlowImbalance", "OrderFlowImbalanceOutcome", "PredictableHorizon", "PublicationDecay", "PublicationDecayOutcome", "RealizedSpreadTerm", "ResidualArbitrage", "ResidualArbitrageOutcome", "ShortTermReversal", "ShortTermReversalOutcome", "TimeSeriesMomentum", "TradingStrategies", "TradingStrategiesOutcome", "TripleMomentum", "ValueAndSize", "ValueAndSizeOutcome"]
 
 [[require]]
 name = "mathlib"
@@ -19,6 +19,10 @@ srcDir = "papers/betting-against-beta"
 [[lean_lib]]
 name = "BettingAgainstBetaOutcome"
 srcDir = "papers/betting-against-beta"
+
+[[lean_lib]]
+name = "BitcoinLeadLag"
+srcDir = "papers/bitcoin-lead-lag"
 
 [[lean_lib]]
 name = "BitcoinMomentum"
@@ -54,6 +58,10 @@ srcDir = "papers/equity-premium-prediction"
 
 [[lean_lib]]
 name = "ExploratoryLatency"
+srcDir = "papers/exploratory-latency"
+
+[[lean_lib]]
+name = "ExploratoryLatencyOutcome"
 srcDir = "papers/exploratory-latency"
 
 [[lean_lib]]
@@ -109,6 +117,10 @@ name = "MomentumOutcome"
 srcDir = "papers/momentum"
 
 [[lean_lib]]
+name = "MovingAverageTiming"
+srcDir = "papers/moving-average-timing"
+
+[[lean_lib]]
 name = "NaiveDiversification"
 srcDir = "papers/naive-diversification"
 
@@ -145,12 +157,20 @@ name = "ResidualArbitrage"
 srcDir = "papers/pca-statistical-arbitrage"
 
 [[lean_lib]]
+name = "ResidualArbitrageOutcome"
+srcDir = "papers/pca-statistical-arbitrage"
+
+[[lean_lib]]
 name = "ShortTermReversal"
 srcDir = "papers/short-term-reversal"
 
 [[lean_lib]]
 name = "ShortTermReversalOutcome"
 srcDir = "papers/short-term-reversal"
+
+[[lean_lib]]
+name = "TimeSeriesMomentum"
+srcDir = "papers/time-series-momentum"
 
 [[lean_lib]]
 name = "TradingStrategies"
