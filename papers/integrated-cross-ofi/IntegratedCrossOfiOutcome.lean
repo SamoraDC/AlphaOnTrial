@@ -6,8 +6,8 @@ public import IntegratedCrossOfi
 /-!
 # Cont, Cucuringu and Zhang (2023) after the opening: what a forecast without information scores, and what a taker must know
 
-* `knowing_nothing_costs`: least squares with `q` slopes on runs of `n` minutes. If nothing can be forecast, its R² is on average at most
-  `-q / (n + 1 - q)`, whatever the predictors are. With 30 minutes, seven spans and a constant that is -8/23, about -35%.
+* `knowing_nothing_costs`: forecast each of `n + 1` minutes from the other `n` by least squares with `q` slopes. If nothing can be forecast, the R² is
+  on average at most `-q / (n + 1 - q)`, whatever the predictors are. With 30 minutes, seven spans and a constant that is -8/23, about -35%.
 * `minutes_worth_trading`: market orders can pay only if the share of minutes with a position is below the average square of what is known of the
   move, divided by the square of what a minute with a position costs.
 
