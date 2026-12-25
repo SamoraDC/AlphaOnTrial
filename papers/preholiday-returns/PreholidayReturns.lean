@@ -104,9 +104,9 @@ theorem sharpe_only (H : Finset Day) (cost : ℝ) :
     variance_sub_const finite.aestronglyMeasurable, Y.calendar_risk]
   simp [Finset.sum_ite_mem]
 
-/-- **When a few days beat the whole year.** Holding the market only on the days in `H` has a higher Sharpe ratio than holding it
-always exactly when their share of the gain, after the cost of a round trip for each, is above the square root of their share
-of the risk. Any days, any distributions, any cost. -/
+/-- **When a few days beat the whole year.** Holding the market only on the days in `H` has a higher Sharpe ratio than holding it always exactly when
+their share of the gain, after the cost of a round trip for each, is above the square root of their share of the risk. Any days, any distributions,
+any cost, as long as stocks earn more than bills over the year. -/
 theorem rule_beats_holding_iff {H : Finset Day} (some_day : H.Nonempty) (cost : ℝ) (stocks_pay : 0 < ∑ t, Y.mean t) :
     sharpe P Y.always < sharpe P (Y.only H cost) ↔ √(Y.shareOfRisk H) < Y.shareOfGain H cost := by
   have part : 0 < ∑ t ∈ H, Y.risk t := Finset.sum_pos (fun t _ => Y.moves t) some_day
