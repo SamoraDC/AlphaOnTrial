@@ -32,7 +32,7 @@ Tables and pages below refer to that third version. We searched and found no cod
 
 ![Price changes explained by order flow imbalance over time](results/effect.svg)
 
-Data: 942 public files, addresses and hashes in `results/results.json`. The design was public in commit `88469ce` before the later data were opened on 2026-12-24. The shared statistics or data readers were corrected after the opening, and all numbers were computed again.
+Data: 942 public files, addresses and hashes in `results/results.json`. What is made from the data of [Binance Vision](https://data.binance.vision/) keeps its licence, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The design was public in commit `88469ce` before the later data were opened on 2026-12-24. The shared statistics or data readers were corrected after the opening, and all numbers were computed again.
 <!-- /results -->
 
 ## The claim
