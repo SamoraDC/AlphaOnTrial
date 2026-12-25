@@ -1,0 +1,271 @@
+{
+ "slug": "pre-fomc-drift",
+ "sealed": true,
+ "design_sha256": "de3ac6d0f0a320d64579ef1bc334f0ef8edaf67177ed1b7a6134c4b088d9a663",
+ "engine_sha256": "3a1cc9aa8e1fc46a93394661f2170dc2075b1c37d1305a184655d2f87979c1f3",
+ "openings": [],
+ "verdict": {
+  "reproduction": "reproduced"
+ },
+ "effects": {
+  "meeting_day": {
+   "windows": {
+    "in_sample": {
+     "from": "1994-09-27",
+     "to": "2011-03-15",
+     "estimate": 0.360606,
+     "std_error": 0.152173,
+     "t": 2.36971,
+     "n": 132,
+     "freedom": 10.0,
+     "interval": [
+      0.0215432,
+      0.699669
+     ],
+     "clear": true,
+     "net": {
+      "estimate": 0.260606,
+      "std_error": 0.152173,
+      "t": 1.71256,
+      "n": 132,
+      "freedom": 10.0,
+      "interval": [
+       -0.0784568,
+       0.599669
+      ],
+      "clear": false
+     },
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "reproduced"
+   },
+   "ours_over_published": 1.00168
+  },
+  "against_other_days": {
+   "windows": {
+    "in_sample": {
+     "from": "1994-09-01",
+     "to": "2011-03-31",
+     "estimate": 0.343638,
+     "std_error": 0.153147,
+     "t": 2.24385,
+     "n": 132,
+     "freedom": 10.2583,
+     "interval": [
+      0.00356678,
+      0.68371
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "reproduced"
+   },
+   "ours_over_published": 0.981824
+  },
+  "without_announcement": {
+   "windows": {
+    "in_sample": {
+     "from": "1996-01-31",
+     "to": "2011-03-15",
+     "estimate": 0.423138,
+     "std_error": 0.15852,
+     "t": 2.66931,
+     "n": 121,
+     "freedom": 9.0,
+     "interval": [
+      0.0645416,
+      0.781735
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "reproduced"
+   },
+   "ours_over_published": 1.2631
+  },
+  "europe_before_news": {
+   "windows": {
+    "in_sample": {
+     "from": "1994-09-27",
+     "to": "2011-03-15",
+     "estimate": 0.474773,
+     "std_error": 0.167551,
+     "t": 2.8336,
+     "n": 132,
+     "freedom": 10.0,
+     "interval": [
+      0.101445,
+      0.8481
+     ],
+     "clear": true,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {}
+  },
+  "more_when_afraid": {
+   "windows": {
+    "in_sample": {
+     "from": "1994-09-27",
+     "to": "2011-03-15",
+     "estimate": 0.318937,
+     "std_error": 0.258284,
+     "t": 1.23483,
+     "n": 131,
+     "freedom": 10.0,
+     "interval": [
+      -0.256555,
+      0.89443
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {
+    "reproduction": "partly"
+   },
+   "ours_over_published": 1.02883
+  },
+  "sharpe_gain": {
+   "windows": {
+    "in_sample": {
+     "from": "1994-09-01",
+     "to": "2011-03-31",
+     "estimate": 0.504074,
+     "std_error": 0.297824,
+     "t": 1.69252,
+     "n": 4175,
+     "freedom": 47.4472,
+     "interval": [
+      -0.0949217,
+      1.10307
+     ],
+     "clear": false,
+     "net": null,
+     "details": {}
+    }
+   },
+   "verdict": {}
+  }
+ },
+ "sources": [
+  {
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS",
+   "sha256": "cf6bc2f85bd2bf7c72de47be5fd9f2a4086eebcb7ce49256d1fcb4707de0dd21",
+   "bytes": 162445,
+   "retrieved": "2026-12-25"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Europe_3_Factors_Daily_CSV.zip",
+   "sha256": "23542b0392a94b3307081d4f087a8d018cec410c5d623c8939990fb02edfe414",
+   "bytes": 64969,
+   "retrieved": "2026-12-25"
+  },
+  {
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_daily_CSV.zip",
+   "sha256": "22ddbe90cb8a14084074524f6c5c2b7d64f79ae31c7575143cefc0e68e0199fa",
+   "bytes": 178487,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomchistorical1980.htm",
+   "sha256": "0d389c7a80010c89d648766c0b08f149bff1a24da478251fb9863ee00603a0eb",
+   "bytes": 101858,
+   "retrieved": "2026-12-25"
+  },
+  {
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomchistorical1981.htm",
+   "sha256": "fd33a7f7be1b53a1089c3a1ce8e543fff1f47cbf433e5264b86b9c4a6fe2d6b0",
+   "bytes": 94536,
+   "retrieved": "2026-12-25"
+  },
+  {
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomchistorical1982.htm",
+   "sha256": "ca4a2c48b8d365d1a8d4e17ebcb0d530db6a7ad38b4b20f4e519fb6d414311e9",
+   "bytes": 93016,
+   "retrieved": "2026-12-25"
+  },
+  {
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomchistorical1983.htm",
+   "sha256": "18635103f908d67ff177ecf13390da9198376506e95241a40e779077247058ff",
+   "bytes": 94355,
+   "retrieved": "2026-12-25"
+  },
+  {
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomchistorical1984.htm",
+   "sha256": "3cf46a3235a7c4b7bd67a663717751db28dd55b6079ceaf57d0bb9deb5a6cbd3",
+   "bytes": 91898,
+   "retrieved": "2026-12-25"
+  },
+  {
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomchistorical1985.htm",
+   "sha256": "3e94dda9ea13415b22c6e8aaaab580f5272cab4c326363d61b62429fd7d065c4",
+   "bytes": 92505,
+   "retrieved": "2026-12-25"
+  },
+  {
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomchistorical1986.htm",
+   "sha256": "8214b5ad0c59491d6b5bec4c61575c3eb01e5e7f726d501686654f6f65838f34",
+   "bytes": 91890,
+   "retrieved": "2026-12-25"
+  },
+  {
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomchistorical1987.htm",
+   "sha256": "8ef9503f1ae0ae22e92b0cded51e8a88a31f3d6d5ed57039e7d22dd83a0f2bd1",
+   "bytes": 95016,
+   "retrieved": "2026-12-25"
+  },
+  {
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomchistorical1988.htm",
+   "sha256": "924ea35da3add46381f640c70421f7ecd0f83b66ac5f3ba70f3a6d806df65f69",
+   "bytes": 93784,
+   "retrieved": "2026-12-25"
+  },
+  {
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomchistorical1989.htm",
+   "sha256": "ba24fb682c89e0dfff74541e871f52777e5118a7d57c8f164e69e4f3da0bcdb9",
+   "bytes": 94345,
+   "retrieved": "2026-12-25"
+  },
+  {
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomchistorical1990.htm",
+   "sha256": "6d3eee407effe2c37aad31ddc166df144d687046374e378ca5924e8a7fd4be4b",
+   "bytes": 94051,
+   "retrieved": "2026-12-25"
+  },
+  {
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomchistorical1991.htm",
+   "sha256": "fd17b42850c81e26c17791d0b6d09d39ff83481eaf1ce42ff57a0a25f705aa9a",
+   "bytes": 96777,
+   "retrieved": "2026-12-25"
+  },
+  {
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomchistorical1992.htm",
+   "sha256": "0998eeaa9cb467c3859093f03a437e3780092af864640212f35528d10d769bcc",
+   "bytes": 93388,
+   "retrieved": "2026-12-25"
+  },
+  {
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomchistorical1993.htm",
+   "sha256": "dfa4225c8c754a77c9f6a8935ba093fad3dab394bdb8b7b143ec386ecff85455",
+   "bytes": 94824,
+   "retrieved": "2026-12-25"
+  },
+  {
+   "url": "https://www.frbsf.org/wp-content/uploads/USMPD.xlsx",
+   "sha256": "5feac163a18b67d403b65007df31ee17d4e99c5d05d823f828908bb74b265bae",
+   "bytes": 200339,
+   "retrieved": "2026-12-25"
+  }
+ ]
+}
