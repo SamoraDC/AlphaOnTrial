@@ -11,17 +11,17 @@ public import Mathlib.Probability.Moments.Variance
 public import Mathlib.Probability.Process.Filtration
 
 /-!
-# Avellaneda and Stoikov (2008): where a dealer should quote, why leaning cuts his risk, and what a filled quote earns
+# Avellaneda and Stoikov (2008): where a dealer should quote, why leaning cuts the risk, and what a filled quote earns
 
-A dealer holds `q` shares until time `T`. First he asks which price would leave him as well off as before if he bought or sold one more
-share. Then he moves his quotes away from these prices, weighing a better price against fewer orders. The result is a pair of quotes around a
-price that falls with the shares he holds: equations (29) and (30), theorem `optimal_quotes`.
+Dealers hold `q` shares until time `T`. First they ask which price would leave them as well off as before if they bought or sold one more share. Then
+they move their quotes away from these prices, weighing a better price against fewer orders. The result is a pair of quotes around a price that falls
+with the shares they hold: equations (29) and (30), theorem `optimal_quotes`.
 
 The paper then simulates these quotes and finds less risk than with symmetric ones. `leaning_cuts_the_holding_risk` proves it for the part of
 the risk that comes from holding shares while the price moves.
 
-In the paper orders know nothing about the price, and the dealer keeps the whole distance he quotes. `what_stays_decides` asks what
-happens when a part of the distance that an order runs stays in the price. That part decides whether he earns.
+In the paper orders know nothing about the price, and the dealer keeps the whole distance between the quote and the mid-price. `what_stays_decides`
+asks what happens when a part of the distance that an order runs stays in the price. That part decides whether the dealer earns money.
 -/
 
 @[expose] public section
@@ -31,7 +31,7 @@ open scoped NNReal
 
 namespace MarketMaking
 
-/-- The dealer and his market, sections 2.1 to 2.5 of the paper. -/
+/-- The dealer and the market, sections 2.1 to 2.5 of the paper. -/
 structure Dealer where
   /-- the mid-price now -/
   s : ℝ
@@ -128,9 +128,9 @@ theorem reservation_price (q : ℝ) :
   simp only [indifference]
   ring
 
-/-- What a bid at price `p` adds to expected utility per unit of time: the rate at which orders reach it
-times the change of utility when one does. This is the term that section 3.1 maximises, with the utility
-of a dealer who keeps his shares to the end in place of the unknown one of a dealer who goes on trading. -/
+/-- What a bid at price `p` adds to expected utility per unit of time: the rate at which orders reach it times the change of utility when one does.
+This is the term that section 3.1 maximises, with the utility of a dealer who keeps the shares to the end in place of the unknown utility of a dealer
+who goes on trading. -/
 noncomputable def bidGain (x q p : ℝ) : ℝ := D.A * exp (-D.k * (D.s - p)) * (D.value (x - p) (q + 1) - D.value x q)
 
 /-- The same for an ask at price `p`. -/
@@ -185,9 +185,9 @@ namespace Dealer
 
 variable (D : Dealer)
 
-/-- **The quotes of the paper, equations (29) and (30).** For a dealer who values his shares as if he
-held them to the end, the best bid and the best ask lie half a spread below and above the indifference
-price, and every other price is worse. The shares he holds move both quotes and leave the spread alone. -/
+/-- **The quotes of the paper, equations (29) and (30).** For dealers who value their shares as if they held them to the end, the best bid and the
+best ask lie half a spread below and above the indifference price, and every other price is worse. The shares they hold move both quotes and leave the
+spread unchanged. -/
 theorem optimal_quotes (x q : ℝ) :
     (∀ p, p ≠ D.indifference q - D.spread / 2 → D.bidGain x q p < D.bidGain x q (D.indifference q - D.spread / 2)) ∧
       ∀ p, p ≠ D.indifference q + D.spread / 2 → D.askGain x q p < D.askGain x q (D.indifference q + D.spread / 2) := by
@@ -244,9 +244,9 @@ section Holdings
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
 
-/-- How a dealer's holdings change, one share per order. `ℱ n` is all that is known before the orders of step `n`. The only assumption is that
-an order hits the bid with the chance `buy n q` and the ask with the chance `sell n q` when he holds `q` shares, whatever else is known,
-and that, given this, the two do not depend on each other. The paper's simulation is such a market. -/
+/-- How a dealer's holdings change, one share per order. `ℱ n` is all that is known before the orders of step `n`. The only assumption is that an
+order hits the bid with the chance `buy n q` and the ask with the chance `sell n q` when the dealer holds `q` shares, whatever else is known, and
+that, given this, the two do not depend on each other. The paper's simulation is such a market. -/
 structure Holdings (P : Measure Ω) (ℱ : Filtration ℕ ‹MeasurableSpace Ω›) (buy sell : ℕ → ℝ → ℝ) where
   held : ℕ → Ω → ℤ
   bought : ℕ → Set Ω
@@ -260,7 +260,8 @@ structure Holdings (P : Measure Ω) (ℱ : Filtration ℕ ‹MeasurableSpace Ω�
   chance_sell : ∀ n, P[(sold n).indicator 1 | ℱ n] =ᵐ[P] fun ω => sell n (held n ω)
   chance_both : ∀ n, P[(bought n ∩ sold n).indicator 1 | ℱ n] =ᵐ[P] fun ω => buy n (held n ω) * sell n (held n ω)
 
-/-- A price of which nothing is known in advance but the size of its moves: given `ℱ n` the next move is zero on average and its square is `v n`. -/
+/-- A price of which nothing is known in advance except the size of its moves: given `ℱ n` the next move is zero on average and its square is `v n`.
+-/
 structure FairMoves (P : Measure Ω) (ℱ : Filtration ℕ ‹MeasurableSpace Ω›) (v : ℕ → ℝ) (move : ℕ → Ω → ℝ) : Prop where
   known : ∀ n, StronglyMeasurable[ℱ (n + 1)] (move n)
   square : ∀ n, MemLp (move n) 2 P
@@ -458,7 +459,7 @@ noncomputable def pull : ℝ := D.k * (D.γ * D.σ ^ 2 * D.left)
 /-- How often the bid of `optimal_quotes` is hit when the dealer holds `q` shares, equation (20). -/
 noncomputable def buying (q : ℝ) : ℝ := D.A * exp (-D.k * (D.s - (D.indifference q - D.spread / 2)))
 
-/-- How often his ask is hit. -/
+/-- How often the ask of the same dealer is hit. -/
 noncomputable def selling (q : ℝ) : ℝ := D.A * exp (-D.k * (D.indifference q + D.spread / 2 - D.s))
 
 theorem buying_eq (q : ℝ) : D.buying q = D.calm * exp (-(D.pull * q)) := by
@@ -478,14 +479,15 @@ theorem pull_nonneg : 0 ≤ D.pull := mul_nonneg D.k_pos.le (mul_nonneg (mul_non
 end Dealer
 
 /-- **Leaning cuts the risk of holding shares.** `D n` is the dealer of `optimal_quotes` at step `n`, a step lasts `dt`, and a chance is a rate times
-`dt`, or 1 if that is less. `lean` follows his quotes; `plain` quotes the same spread around the mid-price at every step (the paper takes its average
-over the session). Then
-(1) the average squared holdings of `lean` are never larger than those of `plain`. The gap is at least a sum to which every step adds in which he holds
-something, provided that his quotes react (`pull`) and are not certain to be hit; what a held share adds grows with `pull` up to a limit;
-(2) if the price has no drift, the variance of what the holdings gain and lose with it is no larger either: the risk of holding shares, not that of
-the whole profit.
-Nothing is said about how an order and the price move of its own step are related: this cut does not need orders that know nothing, only the
-profit does. A real market breaks two assumptions: the chances depend on more than the holdings, and the price goes on after a fill. -/
+`dt`, or 1 if that is less. `lean` follows these quotes; `plain` quotes the same spread around the mid-price at every step (the paper takes its
+average over the session). Then
+(1) the average squared holdings of `lean` are never larger than those of `plain`. The gap is at least a sum over the steps. Every step at which the
+dealer holds something adds to it, provided that the quotes react (`pull`) and are not certain to be hit; what a held share adds grows with `pull` up
+to a limit;
+(2) if the price has no drift, the variance of what the holdings gain and lose is no larger either. This is the risk of holding shares, not the risk
+of the whole profit. Nothing is assumed about how an order and the price move of its own step are related. So the cut in risk does not need orders
+that know nothing about the price; only the profit does. A real market breaks two assumptions: the chances depend on more than the holdings, and the
+price goes on after a fill. -/
 theorem leaning_cuts_the_holding_risk {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω'] {P : Measure Ω} {P' : Measure Ω'}
     [IsProbabilityMeasure P] [IsProbabilityMeasure P'] {ℱ : Filtration ℕ ‹MeasurableSpace Ω›} {ℱ' : Filtration ℕ ‹MeasurableSpace Ω'›}
     (D : ℕ → Dealer) {dt : ℝ} (time : 0 ≤ dt) (chance : ∀ n, dt * (D n).calm ≤ 1)
@@ -580,13 +582,14 @@ theorem profit_of_a_bid {reach rest : Ω → ℝ} {k s stays δ : ℝ} (hk : 0 <
       rw [sum.2, setIntegral_const, law δ hδ, smul_eq_mul]
       ring
 
-/-- **What decides between gain and loss.** Every sell order runs some way below the mid-price `s`, farther than `d` with the chance `exp (-k d)`: this is the
-law of the paper, equation (20). It fills a bid at distance `δ` when it goes farther. The part `stays` of its way remains in the price, the rest of
-what the price does until the shares are valued, `rest`, has nothing to do with the order and no drift. Then
+/-- **What decides between gain and loss.** Every sell order runs some distance below the mid-price `s`, farther than `d` with the chance `exp (-k
+d)`: this is the law of the paper, equation (20). It fills a bid at distance `δ` when it goes farther than `δ`. The part `stays` of its distance
+remains in the price. Whatever else the price does until the shares are valued, `rest`, has nothing to do with the order and has no drift. Then
 (1) the average profit per order is the chance of a fill times `(1 - stays) δ - stays / k`: the whole distance if nothing stays, as in the paper;
 (2) a bid earns money exactly when `stays` is less than `k δ / (1 + k δ)`, so no distance helps when all of it stays;
-(3) at the distance that `best_distance` finds, where the paper's dealer quotes without shares at the end of a session, half is already too much.
-In a real market the way of an order need not have this law, `stays` may differ from order to order, and the price may run on by itself. -/
+(3) at the distance that `best_distance` finds, where the paper's dealer quotes when holding no shares at the end of a session, one half is already
+too much. In a real market the distance of an order need not follow this law, `stays` may differ from order to order, and the price may run on by
+itself. -/
 theorem what_stays_decides {reach rest : Ω → ℝ} {k s stays : ℝ} (hk : 0 < k) (measurable : Measurable reach) (reach_int : Integrable reach P)
     (rest_int : Integrable rest P) (law : ∀ d, 0 ≤ d → P.real {ω | d < reach ω} = exp (-k * d))
     (independent : IndepFun reach rest P) (no_drift : ∫ ω, rest ω ∂P = 0) :
