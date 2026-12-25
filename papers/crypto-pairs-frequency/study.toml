@@ -121,9 +121,9 @@ unit = "% of the average"
 module = "CryptoPairs"
 theorems = ["CryptoPairs.profit_when_they_meet", "CryptoPairs.sure_iff_equally_restless", "CryptoPairs.only_the_early_are_paid"]
 says = [
-  "When a pair comes together, the profit before costs is the gap, turned into returns with the standard deviation of the dear coin, less what this coin was expected to gain on the other, plus a bet on the direction of the market.",
-  "Before costs the gain of a pair that comes together is sure whatever the market does exactly when both coins have the same standard deviation, which real coins hardly ever have, and the gap in returns exceeds the difference of their old trends.",
-  "If parts of the gap, open on average at the signal, are expected to shrink by a fixed share from look to look and the rest is a fair game, some holding time fixed in advance pays on average exactly when the closing parts still open on arrival exceed the cost, and so only up to one last delay.",
+  "When a pair comes together, the profit before costs is the gap, turned into returns with the standard deviation of the coin that ran ahead, less what this coin was expected to gain on the other, plus a bet on the direction of the market.",
+  "Before costs, a pair that comes together is sure to gain, whatever the market does, exactly when two conditions hold: both coins have the same standard deviation, which is hardly ever true of real coins, and the gap in returns exceeds the difference of their old trends.",
+  "Suppose that parts of the gap, open on average at the signal, are expected to shrink by a fixed share from one look at the prices to the next, and that the rest is a fair game. Then some holding time fixed in advance pays on average exactly when the closing parts still open when the trader arrives exceed the cost, and so only up to one last delay.",
 ]
 
 [proof.outcome]
@@ -132,13 +132,13 @@ theorems = ["CryptoPairsOutcome.pays_iff_one_trip_pays", "CryptoPairsOutcome.mor
 says = [
   "The rule pays exactly when the average round trip gains more than its four trades cost, however many round trips there are.",
   "More round trips raise the profit exactly when the added ones gain more than they cost.",
-  "Round trips with the measured profits gained 0.99% on average in the sample and 0.53% later if each cost 0.6%; on the futures they gained less than half of what they cost.",
+  "If each round trip cost 0.6%, the measured profits mean that a round trip gained 0.99% on average in the sample and 0.53% later; on the futures the round trips gained less than half of what they cost.",
   "If waiting longer never helps, the measured averages say that every wait up to an hour paid in the sample and that later no wait of five minutes or more did.",
 ]
 
 [summary]
-note = "Trading pairs of coins every five minutes earned 8% a month in 2018 and 2019 and no profit on average since; what still comes back is less than the four trades are assumed to cost."
-who_pays = "Hypothesis: traders of small coins in a hurry, who paid whoever took the other side; candles do not show who they were."
+note = "Trading pairs of coins every five minutes earned 8% a month from January 2018 to September 2019 and has made no profit on average since then; the average pair trade still gains before costs, but less than its four trades are assumed to cost."
+who_pays = "Hypothesis: people who traded small coins in a hurry paid whoever took the other side; the data do not show who they were."
 kind = "pairs"
 horizon = "a day"
 why = "The gain of one round trip fell from about 1.0% to 0.5% while its assumed cost stayed at 0.6%, and most of the fall came before the article was printed."
