@@ -105,3 +105,21 @@ says = [
   "If the imbalance alone tells its own future and the price plus a multiple of the imbalance is a fair game, the authors' rule saves at least as much on average as any other rule with the same delay, even one that remembers the whole past, and a longer delay never saves more.",
   "A client who has to sell gains exactly when the foreseen fall exceeds what the book takes in addition at that moment, compared with the end, whatever the fee; a trader who need not trade needs a fall above both costs of the book and both fees; the owner of the order that is hit loses when the fall exceeds what the book paid them.",
 ]
+
+[proof.outcome]
+module = "ExecutionTimingOutcome"
+theorems = ["ExecutionTimingOutcome.the_hurdle_decides", "ExecutionTimingOutcome.the_client_gains_first", "ExecutionTimingOutcome.waiting_gives_up", "ExecutionTimingOutcome.what_we_measured"]
+says = [
+  "For any price, any rule and any alternative, acting on a forecast pays on average exactly when the foreseen fall exceeds what its user gives up: for a client who would send a market order later only the additional cost of the book, for a trader who need not trade both costs of the book and both fees.",
+  "If a round trip costs something and the fills given up were on average worth at least a market order at the end, a rule that helps a client who waits with a limit order, or a trader who need not trade, helps the client with market orders as well (for the first of them: the rule used only while the limit order is open); the reverse is false.",
+  "What the rule adds to waiting is what it adds without fees, less the taker's fee above the maker's times the share of fills given up; so if it adds nothing before fees, it helps under no fee table in which market orders are at least as dear as filled limit orders.",
+  "In our numbers the deeper book takes back two thirds of what the client with market orders saves; the waiting client would gain only if a filled limit order paid at least 1.66 basis points more in fees than a market order; and the book alone takes more than seven times what a trader gains who need not trade.",
+]
+
+[summary]
+note = "On eight crypto futures a client who has to trade 10,000 dollars within a minute, and uses market orders only, saves 0.31 basis points (31 cents) by letting the order book choose the moment instead of trading at the end; waiting with a limit order saves 4.11 in a simulated queue, more than half of it a cheaper fee, and the rule makes that worse."
+who_pays = "The owners of the last resting orders on a thin queue: most or all of the half-spread, which they keep when a client trades by the clock, is gone ten seconds later."
+kind = "execution"
+horizon = "1 minute"
+why = "The forecast is far too small to pay for a trade, but this client would trade and pay the fee anyway, and gives up only a somewhat thinner book."
+fades = "fade"
