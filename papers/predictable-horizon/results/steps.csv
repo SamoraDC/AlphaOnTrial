@@ -1,0 +1,4 @@
+Price step,Contracts and days,Seconds ahead,Price changes ahead,Foreseen of 1 s %,of 10 s %,"Move after a forecast, bp","Book, bp","After regular fees, bp"
+below 1 bp,17,167.176,28.9442,6.33527,5.76519,1.16095,0.217239,-11.1914
+1 to 5 bp,39,128.91,11.4923,4.45513,5.95447,1.65148,5.10586,-15.626
+above 5 bp,8,690.013,8.22784,2.85804,8.72519,3.81129,23.7736,-32.1362
