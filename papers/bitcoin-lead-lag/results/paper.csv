@@ -1,11 +1,11 @@
-Out of sample,Paper,Development
-"Inverse, next 0.5 s %",28.9,5.39009
-"Inverse, next 1 s %",32,7.06979
-"USDT, next 0.5 s %",21.9,7.26276
-"USDT, next 1 s %",28,8.89217
-"Inverse, last trades for prices %",28.9,5.53158
-"Inverse, model of the four sampled days before %",,4.35418
-"Inverse, 0.5 s that begin 0.1 s later %",,3.94583
-"Inverse, without Binance %",,4.61727
-Rule on the inverse: round trips a day,2088,4602.4
-"… gain of each at the best price, no delay, bp",4.74406,2.0351
+Out of sample,Paper,Development,Later
+"Inverse, next 0.5 s %",28.9,5.39009,4.25454
+"Inverse, next 1 s %",32,7.06979,4.99656
+"USDT, next 0.5 s %",21.9,7.26276,5.41221
+"USDT, next 1 s %",28,8.89217,5.79905
+"Inverse, last trades for prices %",28.9,5.53158,5.8497
+"Inverse, model of the four sampled days before %",,4.35418,-0.532604
+"Inverse, 0.5 s that begin 0.1 s later %",,3.94583,2.89291
+"Inverse, without Binance %",,4.61727,3.86606
+Rule on the inverse: round trips a day,2088,4602.4,7513.95
+"… gain of each at the best price, no delay, bp",4.74406,2.0351,1.55364
