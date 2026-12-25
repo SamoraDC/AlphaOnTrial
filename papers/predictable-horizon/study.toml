@@ -91,8 +91,8 @@ module = "PredictableHorizon"
 theorems = ["PredictableHorizon.Price.foreseen_share", "PredictableHorizon.Price.last_horizon", "PredictableHorizon.Price.profit_possible_iff"]
 says = [
   "Once the book says nothing about later steps, the share of the squared move that it foresees falls like one over the horizon, but the forecast itself is as good as before.",
-  "For a forecast that is a direction of fixed size, the last horizon at which a test can be expected to reject no change grows with the number of windows, so it measures the data as well as the market.",
-  "Beyond the reach of the book, orders at the market can earn money exactly when the move that is known sometimes exceeds the cost of a round trip, however much longer the position is held.",
+  "For a forecast that is a direction of fixed size, the last horizon at which a test can be expected to reject \"no change\" grows with the number of windows, so it depends on the amount of data as well as on the market.",
+  "Beyond the reach of the book, market orders can earn money exactly when the known part of the move sometimes exceeds the cost of a round trip, however much longer the position is held.",
 ]
 
 [proof.outcome]
@@ -104,16 +104,16 @@ theorems = [
   "PredictableHorizonOutcome.even_the_whole_move_is_too_small",
 ]
 says = [
-  "Whoever trades the same amount in a share q of all moments with orders at the market can only gain if the share of the move that is foreseen, times the average squared move, exceeds q times the squared cost of a round trip.",
+  "Whoever trades the same amount with market orders in a share q of all moments can only gain if the share of the move that is foreseen, times the average squared move, exceeds q times the squared cost of a round trip.",
   "With the measured share and cost, a rule that trades the same amount in at least a tenth of all moments could only gain if the typical move of ten seconds were above 38 basis points.",
-  "A better forecast of the same shape pays exactly when it foresees more than the share of now times the square of cost over gain.",
+  "A better forecast of the same shape pays exactly when it foresees more than the present share times the square of the ratio of cost to gain.",
   "Even a book that foresaw the whole move of ten seconds, with a forecast of the same shape, would bring less than 6 basis points per round trip against a cost above 22, and for Bitcoin less than 4 against more than 11.",
 ]
 
 [summary]
-note = "On eight crypto futures the order book beat a forecast of no change up to 72 seconds ahead on average (11 in the paper's Nasdaq stocks), but it foresees only 5.1% of the squared move of the next second and 1.2% of a minute; since 2024 the news is used up sooner."
-who_pays = "The owner of a resting order that the forecast points against: 1.12 basis points more per fill at the front of the queue; further back both sides lose, and the gap of about 0.2 may be chance."
+note = "On eight crypto futures the order book beat a forecast of no change up to 72 seconds ahead on average (11 in the paper's Nasdaq stocks), but it foresees only 5.1% of the squared move of the next second and 1.2% of that of a minute; since 2024 the information in the book is used up sooner."
+who_pays = "The owner of a resting order that the forecast points against: at the front of the queue they lose 1.12 basis points more per fill than if it favoured them. Further back the orders on both sides lose, and the gap of about 0.2 may be chance."
 kind = "price forecast"
 horizon = "10 seconds"
-why = "The book does see the next seconds, but the strongest forecasts bring about 1 basis point and a round trip costs more than 20; even in Bitcoin, the cheapest contract, two fees are over ten times the move."
+why = "The book does help to forecast the next seconds, but the strongest forecasts bring about 1 basis point and a round trip costs more than 20; even in Bitcoin, the cheapest contract, two fees are more than ten times the move."
 fades = "the next second: not shown (-4.2% a year, t = -0.7); ten seconds: from above 6.3% in 2023 to 3.4% or less since (a description, not tested)"
