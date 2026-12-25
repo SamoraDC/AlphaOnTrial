@@ -24,7 +24,7 @@ Lean checks that the statements follow, a reader has to judge whether they say s
   (`fast_enough_iff`). If it is worth no more than the cost, no speed helps (`speed_does_not_help`).
 
 <!-- proofs: written by `python -m paperlab report`, do not edit -->
-**234 theorems** about 35 papers.
+**240 theorems** about 37 papers.
 
 ## Betting against beta
 
@@ -115,6 +115,16 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 
 - A timer earns more than an investor who always holds the same share of stocks exactly when the timer's skill, the covariance of the share held with the return that follows, exceeds the reward for the stocks that were not held. (`timing_pays_iff`)
 - Since 2006 the timer of the dividend-price ratio fell short by half a percent a month, and the lower risk made good little more than half of that. (`lower_risk_did_not_make_it_good`)
+
+## Choosing the moment to trade
+
+**The argument of the paper**, [`ExecutionTiming.lean`](../papers/execution-timing/ExecutionTiming.lean), in the words of [the report](../papers/execution-timing/README.md#what-lean-proves):
+
+- For any price and any rule, the average saving of a seller is the fall of the price that was foreseen after the order arrived; a delay costs what was foreseen until then, and without a forecast no rule saves anything. (`saving_is_the_forecast`)
+- If the imbalance alone tells its own future and the price plus a multiple of the imbalance is a fair game, the authors' rule saves at least as much on average as any other rule with the same delay, even one that remembers the whole past, and a longer delay never saves more. (`the_rule_is_best`)
+- A client who has to sell gains exactly when the foreseen fall exceeds what the book takes in addition at that moment, compared with the end, whatever the fee; a trader who need not trade needs a fall above both costs of the book and both fees; the owner of the order that is hit loses when the fall exceeds what the book paid them. (`who_can_use_the_forecast`)
+
+**What decided the outcome**: the later data are still sealed.
 
 ## What a backtest without delay invents
 
@@ -336,6 +346,16 @@ Lean checks that the statements follow, a reader has to judge whether they say s
 - A maker who withdraws orders on a forecast earns exactly when the bad fills that remain lose less than the other fills bring, whatever the forecast. (`forecast_pays_iff`)
 - The larger the share of bad fills and the larger the average loss, the larger the part of the losses that a forecast must avoid; three averages give a lower bound. (`what_a_forecast_must_avoid`)
 - With the averages measured here a forecast must avoid more than 56% of the losses in bad fills for the first in the queue and more than 92% for the last, if the other fills together do not lose and those that the maker keeps bring at most one price step each, before fees. (`how_good_the_forecast_must_be`)
+
+## Side of the next trade
+
+**The argument of the paper**, [`NextTradeSign.lean`](../papers/next-trade-sign/NextTradeSign.lean), in the words of [the report](../papers/next-trade-sign/README.md#what-lean-proves):
+
+- For any number of order kinds and signals and any activity of the market, the true parameters have the highest likelihood, and only those that give the same ratios share it. (`truth_wins`)
+- If the price is fair, unexpected orders move it more, by exactly so much that a follower of the forecast earns nothing before costs, however often they are right. (`fair_price_charges_misses`)
+- The follower gains exactly when their share of hits times the two moves together exceeds the move after a miss plus the cost of the round trip. (`taker_gains_iff`)
+
+**What decided the outcome**: the later data are still sealed.
 
 ## Order flow imbalance
 
