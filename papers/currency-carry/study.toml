@@ -111,7 +111,7 @@ where = "Table I, Panel II, portfolio 5 minus 1, without b-a (logs, ranked on fo
 module = "CurrencyCarry"
 theorems = ["CurrencyCarry.carry_premium", "CurrencyCarry.lower_rate_lower_premium", "CurrencyCarry.carry_is_world_shock"]
 says = [
-  "Lending in some currencies and borrowing in others earns a premium for the world shock only: the investor's exposure to it, times how much more exposed the countries are whose currencies are borrowed.",
+  "In the paper's model, lending in some currencies and borrowing in others earns a premium for the world shock only: the investor's exposure to it, times how much more exposed the countries are whose currencies are borrowed.",
   "If volatility lowers interest rates, a country whose loading on world risk (its lasting sensitivity to it) and whose present volatility are both at least those of another has no higher rate, and its currency no higher premium.",
   "What surprises the carry trader is the world shock, plus a remainder of the countries' own shocks whose variance is at most a bound that shrinks as both groups grow.",
 ]
