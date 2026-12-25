@@ -74,7 +74,7 @@ def by_kind(studies: List[Study], results: Dict[str, Dict[str, Any]]) -> List[st
 
 def page(studies: List[Study], results: Dict[str, Dict[str, Any]]) -> str:
     """All shelves; within a shelf the shortest holding times come first."""
-    from paperlab.report import number, with_t
+    from paperlab.report import number, unit, with_t
 
     rows: Dict[str, List[tuple]] = {name: [] for name in SHELVES}
     for study in studies:
@@ -86,11 +86,11 @@ def page(studies: List[Study], results: Dict[str, Dict[str, Any]]) -> str:
         traded = found["effects"][study.traded]["windows"].get("after_sample") or {}
         after_costs = with_t(traded.get("net"))
         if after_costs and study.traded != study.main:  # another version, often with another unit
-            after_costs += f" ({study.effects[study.traded]['unit']})"
+            after_costs += f" ({unit(study.slug, study.effects[study.traded])})"
         horizon = note.get("horizon", "")
         rows[shelf(found["verdict"])].append((_length(horizon), study.slug, "| " + " | ".join([
             f"[{study.design['paper'].get('short', study.slug)}](../papers/{study.slug}/README.md)", note.get("kind", ""), horizon,
-            f"{number(main.get('published'))} ({main['unit']})", with_t(windows.get("after_sample")),
+            f"{number(main.get('published'))} ({unit(study.slug, main)})", with_t(windows.get("after_sample")),
             after_costs, _fades(study, found), note.get("who_pays", ""), note.get("why") or ("*The report is being written.*" if in_work(study) else "")]) + " |"))
     count = sum(len(own) for own in rows.values())
     parts = [f"**{count} strategies and laws**: " + ", ".join(f"{SHELVES[name][0].lower()} {len(own)}" for name, own in rows.items() if own) + ".", ""]
