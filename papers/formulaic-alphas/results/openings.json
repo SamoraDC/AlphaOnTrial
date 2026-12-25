@@ -1,0 +1,74 @@
+[
+ {
+  "design_commit": "6f71ab7c4a580870b9dffaf888a79493ce460aff",
+  "design_sha256": "6eb6dcde9d28e840a5fc02605bc941f29c67adb3a3975faa23ee4be5a10d125e",
+  "engine_commit": "6f71ab7c4a580870b9dffaf888a79493ce460aff",
+  "engine_sha256": "f4c2675e8f485bbaa943e6d3cf55b8d021dcbcfa7d507f06b12493cb462b4d82",
+  "opened": "2026-12-24",
+  "sealed": {
+   "sharpe": {
+    "development": {
+     "n": 286,
+     "estimate": -0.481399,
+     "std_error": 0.291983,
+     "net": {
+      "estimate": -1.59521,
+      "std_error": 0.269394,
+      "t": -5.92148,
+      "n": 286,
+      "freedom": 17.0,
+      "interval": [
+       -2.16358,
+       -1.02684
+      ],
+      "clear": true
+     },
+     "details": {
+      "traded per day": 0.783286,
+      "traded per day by the mix": 1.00965
+     }
+    }
+   },
+   "mix": {
+    "development": {
+     "n": 286,
+     "estimate": -38.1059,
+     "std_error": 20.3446,
+     "net": {
+      "estimate": -64.0962,
+      "std_error": 20.1345,
+      "t": -3.1834,
+      "n": 286,
+      "freedom": 17.0,
+      "interval": [
+       -106.576,
+       -21.616
+      ],
+      "clear": true
+     },
+     "details": {}
+    }
+   },
+   "picked": {},
+   "unshared": {
+    "development": {
+     "n": 200,
+     "estimate": 91.6181,
+     "std_error": 1.47765,
+     "net": null,
+     "details": {}
+    }
+   },
+   "fade": {
+    "development": {
+     "n": 286,
+     "estimate": -1.65542,
+     "std_error": 1.67638,
+     "net": null,
+     "details": {}
+    }
+   }
+  },
+  "moved": []
+ }
+]
