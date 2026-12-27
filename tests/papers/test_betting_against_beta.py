@@ -214,20 +214,21 @@ def test_the_report_says_what_the_tables_say():
     for sentence in (
         f"exactly: {old['Mean %'].iloc[0]:.2f}%, t = {old['Plain t'].iloc[0]:.2f}, "
         f"Sharpe ratio {old['Sharpe ratio'].iloc[0]:.2f}",
-        f"it earns {old['Mean %']['US, update']:.2f}% instead of {old['Mean %']['US, original file']:.2f}%, "
-        f"with a correlation of {old['Correlation']['US, update']:.2f}. Its t would be {old['Plain t']['US, update']:.1f}",
+        f"the update earns {old['Mean %']['US, update']:.2f}% instead of {old['Mean %']['US, original file']:.2f}%, "
+        f"with a correlation of {old['Correlation']['US, update']:.2f}.",
+        f"On the update it would be {old['Plain t']['US, update']:.1f} if the months were independent of each other",
         f"our t of {old['t']['US, update']:.1f} allows for that",
         f"rises from {old['Mean %'][listed + ', original file']:.2f}% to {old['Mean %'][listed + ', update']:.2f}%",
-        f"It earns {mean[by_size]:.2f}% with stocks weighted by size and {mean[equal]:.2f}% with equal weights, "
+        f"It earns {mean[by_size]:.2f}% value-weighted and {mean[equal]:.2f}% equal-weighted, "
         f"against {mean['Original file of the authors']:.2f}% for the authors",
         f"equally over five groups of companies by size, we get {sizes['All five in equal parts']:.2f}%",
-        f"nothing to earn**: −{-mean['Ours, weighted by size, without leverage']:.2f}% in our data",
+        f"nothing to earn: −{-mean['Ours, weighted by size, without leverage']:.2f}% in our data",
         f"to February 2000 the factor lost {-fall['Factor %']:.0f}% while the market gained {fall['Market %']:.0f}%",
-        f"beat it by {sides[0, 0]:.2f}% per month (t = {sides[0, 1]:.1f})",
+        f"beat the market by {sides[0, 0]:.2f}% a month in the sample (t = {sides[0, 1]:.1f})",
         f"fell short of it by {sides[1, 0]:.2f}% (t = {sides[1, 1]:.1f})",
-        f"correlations of only {ours['Correlation'][by_size]:.2f} (by size) and {ours['Correlation'][equal]:.2f}",
-        f"{left['In sample %']:.2f}% per month (t = {left['In sample t']:.1f}) is left in the sample since 1963",
-        f"the version by size has a market beta of {ours['US market beta'][by_size]:.2f}",
+        f"correlations of only {ours['Correlation'][by_size]:.2f} (value-weighted) and {ours['Correlation'][equal]:.2f}",
+        f"{left['In sample %']:.2f}% a month (t = {left['In sample t']:.1f}) is left in the sample since 1963",
+        f"our value-weighted version has a market beta of {ours['US market beta'][by_size]:.2f}",
     ):
         assert sentence in text, sentence
     assert fall["To"] == "2000-02"
