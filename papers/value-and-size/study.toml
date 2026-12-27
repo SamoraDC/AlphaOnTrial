@@ -108,8 +108,8 @@ says = [
 ]
 
 [summary]
-note = "Cheap companies still earned more on average after 1991, but the swings are so large that the premium may be as large as before or gone; the size premium was never clear, and no profit after costs is shown."
-who_pays = "In the sample, most likely buyers of popular growth stocks, among them fund managers; from 2007 to 2020 those who bet on cheap companies."
+note = "Cheap companies still earned more on average after 1991, but with swings so large that the premium may be as big as before or gone. The size premium was never clear, and after costs we can't show a profit in either."
+who_pays = "In the sample most likely buyers of popular growth stocks, fund managers among them. From 2007 to 2020 it was the investors who bet on cheap companies."
 kind = "value"
 horizon = "a year"
-why = "The premium swings so much that 35 years cannot tell; most of the loss from 2007 to 2020 came from growth stocks becoming more expensive."
+why = "The premium swings so much that 35 years of data can't settle it. Most of the loss from 2007 to 2020 came from growth stocks becoming more expensive."
