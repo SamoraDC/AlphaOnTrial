@@ -140,9 +140,9 @@ says = [
 ]
 
 [summary]
-note = "Leaning against the inventory cuts risk by more than half on real bitcoin prices too, but the profit of the simulation turns into a loss even before fees."
-who_pays = "In the model, traders in a hurry; on Binance, the slow dealer, whose quotes are mostly filled when the price is running through them."
+note = "On real bitcoin prices, quotes that lean against the inventory still cut the risk by more than half. The profit that the simulation promised turns into a loss, even before fees."
+who_pays = "On Binance the slow dealer pays, whose quotes are mostly filled while the price is running through them. In the model it is the traders in a hurry."
 kind = "market making"
 horizon = "3 minutes"
 fades = "the cut in risk held, the profit became a loss"
-why = "Leaning against the inventory cuts the risk as promised, but real prices keep moving against a filled quote by more than the half-spread it earned."
+why = "Leaning against the inventory cuts the risk as promised. But after a fill the real price keeps moving against the quote, by more than the half-spread that the quote earned."
