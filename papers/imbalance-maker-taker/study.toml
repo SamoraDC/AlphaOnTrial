@@ -121,8 +121,8 @@ says = [
 ]
 
 [summary]
-note = "The imbalance of the two best queues predicts about 1 basis point per round trip in Bitcoin, in the paper's week and on 69 later days on another exchange; the paper's fees of 3 turn it into a loss of 1.9, and makers behind the first place in the queue lose too."
-who_pays = "By our estimate of the queues, owners of resting orders behind the first place: after a fill the price is 0.87 basis points against them; the taker who gains it pays more than that to the exchange."
+note = "In Bitcoin the imbalance of the two best queues is worth about 1 basis point per round trip, in the paper's week and on 69 later days on another exchange. The paper's fees of 3 turn that into a loss of 1.9, and makers behind the first place in the queue lose too."
+who_pays = "By our estimate of the queues, the owners of resting orders behind the first place, because after a fill the price is 0.87 basis points against them. The taker gains this and pays more than that to the exchange."
 kind = "market making"
 horizon = "seconds"
-why = "The market fills a waiting order mostly when the price turns against it, which costs more than the rebate, and what the taker gains from the signal is less than half of the lowest public fees."
+why = "A resting order is filled mostly when the price turns against it, which costs more than the rebate. The taker does gain from the signal, but less than half of the lowest public fees."
