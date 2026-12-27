@@ -9,7 +9,7 @@ from typing import Any, Dict, List, Optional
 
 import pandas as pd
 
-from paperlab.report import surnames, unit
+from paperlab.report import name_of, surnames, unit
 
 ROOT = Path(__file__).resolve().parents[2]
 AREAS = [  # chapters stand in this order; the topics are those of study.toml
@@ -66,7 +66,7 @@ class Study:
 
     @property
     def name(self) -> str:
-        return self.paper.get("short", self.paper["title"]).replace("'", "’")
+        return name_of(self.slug, self.paper).replace("'", "’")
 
     @property
     def area(self) -> int:
