@@ -121,9 +121,9 @@ says = [
 ]
 
 [summary]
-note = "On eight crypto futures a client who has to trade 10,000 dollars within a minute, and uses market orders only, saves 0.31 basis points (31 cents) by letting the order book choose the moment instead of trading at the end. Waiting with a limit order saves 4.11 in a simulated queue, more than half of it from a cheaper fee, and the rule makes that waiting worse."
-who_pays = "The owners of the last resting orders in a thin queue. When a client trades by the clock, they keep the half-spread; when the rule chooses the moment, most or all of it is gone ten seconds later."
+note = "A client who has to trade 10,000 dollars within a minute, with market orders only, saves 0.31 basis points (31 cents) on eight crypto futures by letting the order book choose the moment instead of trading at the end of the minute. Waiting with a limit order saves 4.11 in a simulated queue, more than half of it from the lower fee, and the rule makes that waiting worse."
+who_pays = "The owners of the last resting orders in a thin queue. Hit by the clock, they still have the half-spread ten seconds later; hit by the rule, they have lost most or all of it."
 kind = "execution"
 horizon = "1 minute"
-why = "The forecast is far too small to pay for a trade, but this client would trade and pay the fee anyway, and the only extra cost is a somewhat thinner book."
+why = "The forecast is far too small to pay for a trade. But this client trades and pays the fee in any case, so acting on it costs them no more than a somewhat thinner book."
 fades = "fade"
