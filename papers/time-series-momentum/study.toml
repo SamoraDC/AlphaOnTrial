@@ -142,8 +142,8 @@ says = [
 ]
 
 [summary]
-note = "Following the trend of each market earned 1.24% a month beyond known factors until 2009 and 0.29% since, which can no longer be distinguished from zero; after costs a profit is not shown."
-who_pays = "In the paper, firms that use futures to get rid of a risk; in the 12 contracts that we could test this was never clear, and since 2010 we do not see anybody pay."
+note = "Beyond known factors, following the trend of each market earned 1.24% a month until 2009 and 0.29% since, too little to tell from zero. After costs we can't show a profit."
+who_pays = "The paper names firms that use futures to get rid of a risk. In the 12 contracts that we could test this was never clear, and since 2010 we see no one paying."
 kind = "trend"
 horizon = "a month"
-why = "The gain fell before costs and before the article was printed, most likely around 2009; others find that prices moved less and turned more often, but the cause is not proved."
+why = "The gain fell even without counting costs, most likely around 2009 and so before the article was printed. Other studies find that prices moved less and turned more often, but the cause is not proved."
