@@ -95,8 +95,8 @@ says = [
 ]
 
 [summary]
-note = "The last trading day of a month and the first three of the next beat four average days of the Dow by 0.41% a month until 1986 and by 0.19% since; the rest of the month, which brought almost nothing before, now brings more than half of the gain."
-who_pays = "Probably funds that must sell before the month ends to have cash for pensions and dividends, and through them their clients. This is evidence from another study, and disputed."
+note = "The last trading day of a month and the first three of the next beat four average days of the Dow by 0.41% a month until 1986 and by 0.19% since. The rest of the month used to bring almost nothing and now brings more than half of the gain."
+who_pays = "Probably funds that must sell before the month ends to have cash for pensions and dividends, and through them their clients. This comes from another study, and it is disputed."
 kind = "market timing"
 horizon = "4 days a month"
-why = "The four days are now less far ahead of the others, because they earn less and the rest of the month earns more, above all the three days just before them; so a rule that leaves the market for the other days gives up half of the premium to avoid half of the swings."
+why = "The four days earn less and the rest of the month earns more, above all the three days just before them. So a rule that leaves the market for the other days gives up half of the premium to avoid half of the swings."
