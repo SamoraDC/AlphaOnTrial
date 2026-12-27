@@ -102,9 +102,9 @@ says = [
 ]
 
 [summary]
-note = "The next half second of Bybit's Bitcoin futures can still be forecast (about 4% to 5% of its variance), but the usual move of that half second is 0.59 basis points on the inverse contract and a round trip costs 12.2. The paper's rule, 0.1 second late, shows no gain before fees and loses 11.0 after them."
-who_pays = "Owners of resting orders lose a little on average, whether or not a forecast warned of the order that hit them; whoever trades on the forecast pays for the book and two fees, and the exchange earns."
+note = "The next half second of Bybit's Bitcoin futures can still be forecast a little (about 4% to 5% of its variance), but on the inverse contract its usual move is 0.59 basis points and a round trip costs 12.2. The paper's rule, 0.1 second late, shows no gain before fees and loses 11.0 after them."
+who_pays = "Owners of resting orders lose a little on average, whether or not a forecast warned of the order that hit them. A trader who follows the forecast pays for the book and two fees, and the exchange earns."
 kind = "lead and lag"
 horizon = "0.5 seconds"
-why = "The forecast is real, but the move that it forecasts is about a twentieth of the cost of a round trip."
+why = "The forecast is real, but the usual move is only about a twentieth of what a round trip costs."
 fades = "fade"
