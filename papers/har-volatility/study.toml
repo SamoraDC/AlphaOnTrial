@@ -97,8 +97,8 @@ says = [
 ]
 
 [summary]
-note = "Volatility still lasts and three averages still forecast tomorrow's, but yesterday alone does most of the work. For forecasts two weeks ahead, the gain from the longer averages was only half as large as in the sample, which may be chance."
-who_pays = "Nobody: it forecasts the size of the moves, not their direction, and no trade was tested."
+note = "Volatility still lasts, and its averages over the last day, week and month still forecast tomorrow's. Two weeks ahead the longer averages helped only half as much as in the sample, which may be chance."
+who_pays = "No one: the model forecasts the size of a move and not its direction, and we tested no trade."
 kind = "volatility forecast"
 horizon = "a day"
-why = "Volatility comes in long waves, so its own past forecasts it. This did not change over the years, although yesterday alone does most of the work."
+why = "Volatility comes in long waves, so its own past forecasts it, and this has not changed over the years. But yesterday alone does most of the work."
