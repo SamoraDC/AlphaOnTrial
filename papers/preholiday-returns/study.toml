@@ -90,8 +90,8 @@ says = [
 ]
 
 [summary]
-note = "The day before a holiday beat an average other day of the US market by 0.34% until 1982 and by 0.096% since; the smallest companies kept most of it, and in the largest it can no longer be told from zero."
-who_pays = "People who sell one day too early, perhaps because they do not want to hold stocks while the exchange is closed; this is a hypothesis."
+note = "The day before a holiday beat an average other day of the US market by 0.34% until 1982 and by 0.096% since. The smallest companies kept most of the lead, and in the largest it can no longer be told from zero."
+who_pays = "People who sell one day too early, perhaps because they don't want to hold stocks while the exchange is closed. That is a guess, since prices don't show who trades."
 kind = "market timing"
 horizon = "8 days a year"
-why = "The gain of these days fell by more than half while the rest of the year paid more, so a rule that leaves the market for all other days gives up most of what stocks pay; much of the fall came before the article was printed."
+why = "These days now gain less than half of what they did and the rest of the year pays more, so a rule that owns stocks only on them gives up most of what stocks pay. Much of the fall came before the article was printed."
