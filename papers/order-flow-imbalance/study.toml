@@ -119,9 +119,9 @@ says = [
 ]
 
 [summary]
-note = "The order flow of ten seconds still explains about two thirds of the price change of the same ten seconds, in crypto futures up to 2026. That is a law and not a forecast: following it earned far less than the fees, and resting orders lost before any fee."
-who_pays = "The owners of resting orders: the price moves further against them within ten seconds than they earned at the fill."
+note = "In crypto futures up to 2026, order flow still explains about two thirds of the price change over the same ten seconds. It is no forecast, though: following it earned far less than the fees, and resting orders lost money even before a fee."
+who_pays = "The owners of resting orders. Within ten seconds of the fill the price moves further against them than the half-spread that they earned."
 kind = "price impact"
 horizon = "10 seconds"
-why = "The law probably comes from how an order book works, so nobody can trade it away; but it explains the present and not the future, and the little that the flow predicts is far below the fees."
+why = "The law probably comes from how an order book works, so nobody can trade it away. But it explains the present, and the little that it says about the future is worth far less than the fees."
 fades = "not shown: 57% to 68% in the half-years on Bybit, lowest in 2026"
