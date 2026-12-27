@@ -19,6 +19,7 @@ import itertools
 import json
 import math
 import re
+import shutil
 import subprocess
 import tempfile
 import time
@@ -46,6 +47,8 @@ SHARED = ["Common.active_returns_sum_to_zero", "Common.gain_is_paid_by_the_other
           "Common.equilibrium", "Common.gap_left", "Common.competition_leaves_the_cost",
           "Common.variance_of_average", "Common.observations_needed", "Common.no_exit_pays",
           "Common.fast_enough_iff", "Common.speed_does_not_help"]
+LEAN = "Lean is not installed. Get it from https://lean-lang.org/install and start again; the right version comes by itself."
+MATHLIB = ROOT / ".lake" / "packages" / "mathlib" / ".lake" / "build" / "lib" / "lean" / "Mathlib.olean"
 HEAD = """# Written by `python -m paperlab proofs --write` from the [proof] tables of the studies.
 name = "papers"
 version = "0.1.0"
@@ -168,10 +171,22 @@ def problems(studies: List[Study], build: bool = True) -> List[str]:
         theorems += [t for part in parts(study) for t in part.get("theorems", [])]
     if out or not build:
         return out
+    if not ready():
+        return [LEAN]
     run = subprocess.run(["lake", "build"], cwd=ROOT, capture_output=True, text=True)
     if run.returncode:
         return [run.stdout + run.stderr]
     return axiom_problems(theorems, _print_axioms(["Common", *found], theorems))
+
+
+def ready() -> bool:
+    """Whether Lean is here; fetches mathlib already compiled the first time, because compiling it takes hours."""
+    if shutil.which("lake") is None:
+        return False
+    if not MATHLIB.exists():
+        print("downloading mathlib, already compiled", flush=True)
+        subprocess.run(["lake", "exe", "cache", "get"], cwd=ROOT, check=True)
+    return True
 
 
 @contextmanager
@@ -196,8 +211,8 @@ def _one_of(slots: int) -> Iterator[None]:
 def check_one(study: Study, slots: int = 2) -> str:
     """What Lean says about the proof of one study, without building the others; empty when it is fine."""
     wrong = unstated(study) or mismeasured(study)
-    if wrong:
-        return "\n".join(wrong)
+    if wrong or not ready():
+        return "\n".join(wrong or [LEAN])
     return "\n".join(filter(None, (_check(study, part, slots) for part in parts(study))))
 
 
