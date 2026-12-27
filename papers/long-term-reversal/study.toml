@@ -114,8 +114,8 @@ says = [
 ]
 
 [summary]
-note = "Since 1981 past losers have beaten past winners clearly only in January; over the whole year too little is left to tell from zero, and weighted by company size nothing is left after costs."
-who_pays = "Most likely people who sell losers just before the new year, many of them to save tax, and miss the January that follows."
+note = "Since 1981 past losers have clearly beaten past winners only in January. Over the whole year the gain is too small to tell from zero, and weighted by company size nothing is left after costs."
+who_pays = "Most likely investors who sell a losing stock just before the new year, many of them to save tax, and so miss the January that follows."
 kind = "reversal"
 horizon = "a month (in the paper 3 years)"
-why = "Losers rebound by about 5% in January, most of all in the smallest companies, but fall behind from October to December; weighted by size, January does not pay for the rest of the year and the trades."
+why = "Losers rebound by about 5% in January, most of all in the smallest companies, but fall behind from October to December. Weighted by size, January doesn't pay for the other months and the trades."
