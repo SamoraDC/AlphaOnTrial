@@ -1,23 +1,28 @@
-# What is proved
+# The proofs
 
-Every study has two proofs, checked by the program Lean. The first is the argument of the paper: why the strategy should work, and under which
-assumptions. The second is about the outcome: the condition that decides between gain and loss, and on which side of it the market was. The measured
-numbers in a proof are compared with the results of the study by `python -m paperlab proofs`; whether they were measured well is a question for the
-reports. No proof uses `sorry` (a gap that Lean lets pass) or an axiom beyond the three standard ones of Lean. The proofs were written by AI agents.
-Lean checks that the statements follow from their assumptions; a reader has to judge whether they say something useful. A proof does not show that its
-assumptions hold in the market; it shows what follows if they do.
+Each study has two proofs, written by AI agents and checked by the program Lean. The first is the argument of the paper: why the strategy should work,
+and under which assumptions. The second is about the outcome: the condition that decides between gain and loss, and on which side of it the market
+was.
+
+Lean checks that a statement follows from its assumptions. Whether it says something useful is for the reader to judge. A proof doesn't show that its
+assumptions hold in the market, only what follows if they do.
+
+No proof here uses `sorry`, a gap that Lean lets pass, or an axiom beyond Lean's three standard ones. `python -m paperlab proofs` also compares the
+measured numbers in a proof with the results of the study. Whether they were measured well is a question for the reports.
 
 ## Facts that several studies use
 
-[`Common.lean`](../lean/Common.lean):
+These are proved in [`Common.lean`](../lean/Common.lean):
 
-- Whoever beats the market is paid by the other holders, to the cent (`gain_is_paid_by_the_others`).
-- If only estimates above a bar are published, later data show less on average even if nothing changed (`published_estimates_overstate`).
-- Orders that are filled less often just before a good move earn less than all orders: a test that fills every order looks better than reality
-  (`filled_orders_earn_less`).
+- If you beat the market, the other holders pay for it, to the cent (`gain_is_paid_by_the_others`).
+- If only estimates above a bar are published, the true effects behind them are on average no larger than the estimates. So later data that show less are
+  no sign of a change (`published_estimates_overstate`).
+- If orders are filled less often just before a good move, the filled ones earn on average no more than all orders do. So a test that fills every order
+  is too good, if anything (`filled_orders_earn_less`).
 - Traders who compete for a gap close it down to their cost and no further (`competition_leaves_the_cost`).
-- If some years of data give an effect the t-value *t*, the same effect gives *z* with (*z*/*t*)² times as many years and not with fewer (`observations_needed`).
-- If the good stretches of a trade together do not reach the cost of a round trip, no moment of closing leaves a profit (`no_exit_pays`).
+- If some years of data are expected to give an effect the t-value *t*, the same effect gives *z* with (*z*/*t*)² times as many years and not with
+  fewer (`observations_needed`).
+- If the good stretches of a trade together do not reach the cost of a round trip, there is no moment to close it at a profit (`no_exit_pays`).
 - A signal that fades exponentially pays exactly those traders whose delay is shorter than its life times the logarithm of its worth over the cost
   (`fast_enough_iff`). If it is worth no more than the cost, no speed helps (`speed_does_not_help`).
 
@@ -147,7 +152,7 @@ assumptions hold in the market; it shows what follows if they do.
 - From the paper's week to late 2026 the gain of the backtest more than doubled, while what the filled orders earned, per order sent, fell to less than a tenth of its first value. (`the_backtest_grew_and_the_money_did_not`)
 - Take the averages of late 2026, the best half-year on paper. An order that costs at least twice 1.8 basis points, the lowest public fee until December 2026, leaves no profit at any speed, unless the best races are the easier ones. If good and bad races are won alike, it is enough to win about 4% of the races that we lost when an order costs this fee once, and about 32% when it costs twice the fee of 1.5 basis points that holds from 7 December 2026, both before any spread. (`races_needed_at_the_public_fee`)
 
-## The 101 formulas
+## 100 of the 101 formulas
 
 **The argument of the paper**, [`FormulaicAlphas.lean`](../papers/formulaic-alphas/FormulaicAlphas.lean), in the words of [the report](../papers/formulaic-alphas/README.md#what-lean-proves):
 
@@ -546,7 +551,7 @@ assumptions hold in the market; it shows what follows if they do.
 - If the measured gains are the true averages and the part that needs no trend stayed the same and is not negative, trends pay at most 31% of what they paid before 2010, and alone they cover the costs only if that part is below 0.19% a month. (`what_is_left_of_the_trends`)
 - If the gain after costs is what the later years show, it takes more than 96 years until a t-value of two can be expected. (`a_century_to_tell`)
 
-## 151 Trading Strategies
+## 32 rules from 151 Trading Strategies
 
 **The argument of the paper**, [`TradingStrategies.lean`](../papers/trading-strategies-151/TradingStrategies.lean), in the words of [the report](../papers/trading-strategies-151/README.md#what-lean-proves):
 
