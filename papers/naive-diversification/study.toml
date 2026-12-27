@@ -162,8 +162,8 @@ says = [
 ]
 
 [summary]
-note = "The published lead of equal weights over optimised ones is matched exactly, but it cannot be told apart from luck, either in the sample or since; since 2004 equal parts of ten industries have shown no gain over the market."
-who_pays = "Probably investors who trust their own estimates and trade too much; their costs go to brokers and dealers. The paper names nobody on the other side."
+note = "We get exactly the paper's lead of equal weights over optimised ones, but it can't be told from luck, in the sample or since. Equal parts of ten industries have shown no gain over the market since 2004."
+who_pays = "Probably investors who trust their own estimates and trade too much. Their costs go to brokers and dealers, and the paper names nobody on the other side."
 kind = "portfolio rule"
 horizon = "a month"
-why = "The paper blames errors in the estimated averages for the poor optimised portfolios. It also divides their weights by a net sum that can be almost zero, so a few single months weigh heavily in the result; the lead of equal weights was never clear of luck."
+why = "The paper blames errors in the estimated averages for the poor optimised portfolios. It also divides their weights by a net sum that can be almost zero, so a few single months weigh heavily in a lead that was never clear of luck."
