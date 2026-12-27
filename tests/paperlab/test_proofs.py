@@ -106,3 +106,15 @@ def test_the_proof_of_the_outcome_is_checked_like_the_first(measured):
     (measured.path / "B.lean").write_text("-- measured: delay[Contract = BTC][Spread]\ndef spread : ℚ := 2.25\n")
     assert "2 rows" in proofs.mismeasured(measured)[0] and "does not state B.kept" in proofs.unstated(measured)[0]
     assert set(proofs.proofs([measured])) == {"A", "B"} and '[[lean_lib]]\nname = "B"' in proofs.lakefile([measured])
+
+
+def test_mathlib_is_fetched_compiled_once_and_a_missing_lean_is_named(tmp_path, monkeypatch):
+    started = []
+    monkeypatch.setattr(proofs.subprocess, "run", lambda command, **_: started.append(command))
+    monkeypatch.setattr(proofs, "MATHLIB", tmp_path / "Mathlib.olean")
+    monkeypatch.setattr(proofs.shutil, "which", lambda name: None)
+    assert "lean-lang.org" in proofs.check_one(study(tmp_path, ["A.good"])) and started == []
+    monkeypatch.setattr(proofs.shutil, "which", lambda name: "/bin/lake")
+    assert proofs.ready() and started == [["lake", "exe", "cache", "get"]]
+    (tmp_path / "Mathlib.olean").touch()
+    assert proofs.ready() and len(started) == 1
