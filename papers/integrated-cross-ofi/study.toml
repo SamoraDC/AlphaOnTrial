@@ -101,8 +101,8 @@ says = [
 ]
 
 [summary]
-note = "Ten levels of the book explain much of the price move of the same minute, as in the paper, but the published gain from forecasting with the flow of other assets also appears with random numbers, because it compares two estimators."
-who_pays = "Whoever trades on the forecast pays the owners of the quotes and the exchange; we see nobody who loses because they notice the flow of other assets late."
+note = "The published gain from predicting the next minute with the order flow of other assets also appears with random numbers, because it compares two estimators. Within the same minute, ten levels of the book do explain much of the price move, as in the paper."
+who_pays = "A trader who acts on the forecast pays the makers and the exchange. We see no sign of makers who lose because they notice the flow of other assets late."
 kind = "price impact"
 horizon = "1 minute"
-why = "The paper estimated its two forecasts by different methods; with one method for both, the flow of other contracts adds nothing, so there is no move that could pay the costs."
+why = "The paper estimated its two forecasts by different methods. With one method for both, the flow of other contracts adds nothing, so there is no move that could pay the costs."
