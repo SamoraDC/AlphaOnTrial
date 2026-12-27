@@ -1,7 +1,7 @@
 """
-The numbers of every README are written by this module from results.json, never by hand.
+The tables of every report are written by this module from results.json, never by hand.
 
-``study_block`` fills one report, ``scoreboard`` the front page.
+``study_block`` fills one report, ``scoreboard`` the page library/SCOREBOARD.md.
 """
 
 import json
@@ -9,6 +9,7 @@ import math
 import re
 from collections import Counter
 from pathlib import Path
+from statistics import median
 from typing import Any, Dict, List, Optional
 
 import pandas as pd
@@ -29,6 +30,7 @@ WINDOWS = [
 ]
 STALE = "**The design, its code or the shared code changed after these results were made. Run the study again.**"
 STAR = "\\* the 95% interval excludes “no effect”."
+WORDS = " In brackets: the t-value, an estimate divided by its standard error; beyond about two, luck alone is an unlikely explanation. Other terms: [glossary](../../docs/GLOSSARY.md)."
 ARROW = "a → b: the version of the strategy that can be traded is not the one in the rest of the row; a is its result before costs, b its result after them. If this version has another unit, the unit stands below."
 
 
@@ -37,6 +39,19 @@ UNITS = {  # units that do not explain themselves in a table of many studies
     ("intraday-crash-reversal", "late_buyer"): "% per trade", ("mechanical-arbitrage", "gap_profit"): "basis points per gap",
     ("spread-impact-volatility", "level"): "% of the break-even spread", ("imbalance-maker-taker", "taker_loss"): "basis points lost per round trip",
 }
+
+
+NAMES = {"trading-strategies-151": "32 rules from 151 Trading Strategies", "formulaic-alphas": "100 of the 101 formulas"}  # what was tested, where the title of the source promises more
+MEASURES = {  # effects that are no gain, so that a larger share left is no good news about money
+    "har-volatility": "a law of volatility", "market-making": "a cut in risk", "exploratory-latency": "the error of a backtest", "imbalance-maker-taker": "the loss of a rule",
+    "publication-decay": "the fall of published signals", "equity-premium-prediction": "the error of a forecast",
+}
+SITE = "https://github.com/SamoraDC/AlphaOnTrial/blob/"
+
+
+def name_of(slug: str, paper: Dict[str, Any]) -> str:
+    """The short name of a study in tables."""
+    return NAMES.get(slug) or paper.get("short") or paper.get("title", slug)
 
 
 def unit(slug: str, effect: Dict[str, Any]) -> str:
@@ -143,34 +158,36 @@ def _decay_text(effect: Dict[str, Any], null: float = 0.0) -> str:
         if effect.get("over_published") is None:
             return ""
         low, high = effect["over_published_interval"]
-        size = "Size against the published number" if not null else \
-            f'Distance from "no effect" ({null:g}), as a share of the same distance in the paper'
-        return (f"- {size}: {percent(effect['over_published'])} (95% interval {percent(low)} to "
-                f"{percent(high)}). Another market or period is used, so a difference may come from the market and not from time.")
+        size = f"Our number is {percent(effect['over_published'])} of the published one" if not null else \
+            f'The distance from "no effect" ({null:g}) is {percent(effect["over_published"])} of the same distance in the paper'
+        return (f"- {size} (95% interval {percent(low)} to {percent(high)}). It comes from another market or period, so a difference need not be decay.")
     interval = d["kept_interval"]
     share = f"95% interval {percent(interval[0])} to {percent(interval[1])}" if interval else \
         "no interval, the effect in the sample is not clearly above zero"
-    lines = [f"- Left after the sample: **{percent(d['kept'])}** of the effect in the sample ({share}). "
+    lines = [f"- After the sample **{percent(d['kept'])}** of the effect is left ({share}). "
              f"The drop is {number(d['drop'])} (t = {number(d['drop_t'])}, {chance(d['drop_p'])})."]
     if d["half_life_years"] is not None:
-        life = years_text(d["half_life_years"])
-        between = ""
-        if d["half_life_interval"]:
-            low, high = (years_text(v) for v in d["half_life_interval"])
-            between = ", and the 95% interval allows no fall either" if low == "never" else \
-                f" (95% interval: {low} years or longer, or no fall at all)" if high == "never" else f" (95% interval {low} to {high} years)"
-        lines.append("- Half-life, if it decayed exponentially from the end of the sample: "
-                     f"{'none, the estimate did not fall' if life == 'never' else life + ' years'}{between}.")
+        lines.append(f"- {_half_life_text(d)}")
     if d["power"] is not None:
-        lines.append(f"- What these data can show: an unchanged effect would come out above zero with probability {percent(d['power'])}; "
-                     f"the smallest effect that would be found with a probability of 80% is {number(d['detectable'])}. If half of the effect were lost, this "
-                     f"would show as a drop with probability {percent(d['power_of_halving'])}, and as *decayed* less often, since the effect must "
-                     "then also stay above zero.")
+        lines.append(f"- Had nothing changed, the effect would have come out above zero with probability {percent(d['power'])}. Had half of it gone, that would "
+                     f"have shown as a drop with probability {percent(d['power_of_halving'])}. The smallest effect found with a probability of 80% is {number(d['detectable'])}.")
     if effect.get("break"):
         b = effect["break"]
-        lines.append(f"- Most likely single break: {b['date'][:7]}, from {number(b['before'])} to {number(b['after'])}, "
-                     f"{chance(b['p'])} (searched from {b['searched'][0][:7]} to {b['searched'][1][:7]}).")
+        lines.append(f"- If there was one sudden break, its most likely date is {b['date'][:7]}, from {number(b['before'])} to {number(b['after'])} "
+                     f"({chance(b['p'])}, searched from {b['searched'][0][:7]} to {b['searched'][1][:7]}).")
     return "\n".join(lines)
+
+
+def _half_life_text(d: Dict[str, Any]) -> str:
+    life, between = years_text(d["half_life_years"]), ""
+    if d["half_life_interval"]:
+        low, high = (years_text(v) for v in d["half_life_interval"])
+        if low == "never":
+            return "The estimate did not fall, and no fall fits the 95% interval either, so there is no half-life."
+        between = f" (95% interval: {low} years or longer, or no fall at all)" if high == "never" else f" (95% interval {low} to {high} years)"
+    if life == "never":
+        return f"The estimate did not fall, so there is no half-life{between}."
+    return f"If the effect decayed exponentially from the end of the sample, its half-life is {life} years{between}."
 
 
 def study_block(study: Study, results: Dict[str, Any]) -> str:
@@ -187,7 +204,7 @@ def study_block(study: Study, results: Dict[str, Any]) -> str:
               f"**{verdict.get('tradable', 'sealed')}** |", ""]
     parts += [_row(["Estimate (t)", "Published", *(label for _, label in shown)]), "| --- | ---: |" + " ---: |" * len(shown),
               _row(["", _published_span(study), *(_span(main["windows"], name) for name, _ in shown)]),
-              *_effect_rows(study, results, [name for name, _ in shown]), "", STAR, ""]
+              *_effect_rows(study, results, [name for name, _ in shown]), "", STAR + WORDS, ""]
     text = _decay_text(main, study.effects[study.main].get("null", 0.0))
     parts += [text, ""] if text else []
     if (study.path / "results" / "effect.svg").exists():
@@ -207,10 +224,22 @@ CREDITS = {  # providers whose licence also covers what is made from their data
 }
 
 
+def credits(made: List[Dict[str, Any]]) -> str:
+    """One sentence for each provider whose licence asks for it and whose data are behind these results."""
+    used = {source["url"].split("/")[2] for results in made for source in results["sources"]}
+    return "".join(f"What is made from the data of {credit}. " for host, credit in CREDITS.items() if host in used)
+
+
+def _design(study: Study, opening: Dict[str, Any]) -> str:
+    """The commit of a design with a link to the file as it was then: in this history a commit shows only one of its files."""
+    commit = opening["design_commit"]
+    return f"[`{commit[:7]}`]({SITE}{commit[:10]}/papers/{study.slug}/study.toml)"
+
+
 def _provenance(study: Study, results: Dict[str, Any]) -> str:
     files = sum(int(source.get("files", 1)) for source in results["sources"])
     text = f"Data: {files:,} public file{'s' if files != 1 else ''}, addresses and hashes in `results/results.json`. "
-    text += "".join(f"What is made from the data of {credit}. " for host, credit in CREDITS.items() if any(f"//{host}/" in s["url"] for s in results["sources"]))
+    text += credits([results])
     own = [o for o in results["openings"] if not o.get("inherited")]
     for old in (o for o in results["openings"] if o.get("inherited")):
         named = "; ".join(study.effects[e]["label"] if e in study.effects else e for e in old["effects"])
@@ -220,10 +249,10 @@ def _provenance(study: Study, results: Dict[str, Any]) -> str:
     if not own:
         return text + "The later data are still sealed."
     first, last = own[0], own[-1]
-    text += f"The design was public in commit `{first['design_commit'][:7]}` before the later data were opened on {first['opened']}."
+    text += f"The design was public in commit {_design(study, first)} before the later data were opened on {first['opened']}."
     if len(own) > 1:
         text += (f" It was corrected after that, so it is no longer blind; the design used here is that of commit "
-                 f"`{last['design_commit'][:7]}` (opening {len(own)}, {last['opened']}). The deviations below say what changed.")
+                 f"{_design(study, last)} (opening {len(own)}, {last['opened']}). The deviations below say what changed.")
     if results["engine_sha256"] != last.get("engine_sha256"):
         text += " The shared statistics or data readers were corrected after the opening, and all numbers were computed again."
     if last.get("moved"):
@@ -235,7 +264,9 @@ def studies() -> List[Study]:
     return [Study(f.parent) for f in sorted(PAPERS.glob("*/study.toml"))]
 
 
-# --------------------------------------------------------------- the front page
+# --------------------------------------------------------------- the scoreboard
+
+SCORES = Path("library") / "SCOREBOARD.md"
 
 
 def scoreboard(found: List[Study]) -> str:
@@ -243,14 +274,16 @@ def scoreboard(found: List[Study]) -> str:
     rows: Dict[str, List[str]] = {}
     payers: Dict[str, List[str]] = {}
     totals: Counter = Counter()
+    made = []
     for study in found:
         if not (study.path / "results" / "results.json").exists():
             continue
         results = load(study)
         if results["sealed"]:
             continue
+        made.append(results)
         main, design, paper = results["effects"][study.main], study.effects[study.main], study.design["paper"]
-        verdict, name = results["verdict"], paper.get("short", paper["title"])
+        verdict, name = results["verdict"], name_of(study.slug, paper)
         totals.update([("reproduction", verdict["reproduction"]), ("after", verdict["after_sample"]),
                        ("tradable", verdict["tradable"]), "studies"])
         windows = main["windows"]
@@ -261,25 +294,45 @@ def scoreboard(found: List[Study]) -> str:
             own = unit(study.slug, study.effects[study.traded])
             after_costs = f"{number(traded['estimate'])} → {after_costs}" + (f"<br>{own}" if own != unit(study.slug, design) else "")
         rows.setdefault(paper["topic"], []).append(
-            f"| [{name}](papers/{study.slug}/README.md) | {_citation(paper)} | {unit(study.slug, design)} | {number(design.get('published'))} | "
+            f"| [{name}](../papers/{study.slug}/README.md) | {citation(paper)} | {unit(study.slug, design)} | {number(design.get('published'))} | "
             f"{number(windows['in_sample']['estimate']) if 'in_sample' in windows else 'other data'} | "
             f"{with_t(windows.get('after_sample'))} | {percent(kept)} | {after_costs} | {verdict['after_sample']} |")
         if "who_pays" in study.design.get("summary", {}):
             payers.setdefault(paper["topic"], []).append(f"- **{name}**: {study.design['summary']['who_pays']}")
-    parts = [_totals_text(totals), ""]
+    parts = [_totals_text(totals), "", *_followed_text(found)]
     for topic in sorted(rows):
         parts += [f"### {topic}", "",
                   "| Study | Paper | Unit | Published | Ours, in sample | After the sample (t) | Left | After costs (t) | Verdict |",
                   "| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |", *rows[topic], ""]
         if topic in payers:
             parts += ["Who pays:", "", *payers[topic], ""]
-    return "\n".join(parts + ([STAR, "", ARROW] if rows else [])).rstrip()
+    return "\n".join(parts + ([STAR, "", ARROW, "", credits(made)] if rows else [])).rstrip()
 
 
-def _citation(paper: Dict[str, Any]) -> str:
+def citation(paper: Dict[str, Any]) -> str:
     names = surnames(paper["authors"])
     who = names[0] if len(names) == 1 else " and ".join(names) if len(names) == 2 else f"{names[0]} et al."
     return f"{who} ({paper['year']}), {paper.get('journal_short', paper['journal'])}"
+
+
+def followed(found: List[Study]) -> List[float]:
+    """The share left of every gain that could be followed from the paper's own sample into later years."""
+    made = [load(s)["effects"][s.main].get("decay") for s in found if s.slug not in MEASURES and (s.path / "results" / "results.json").exists() and not load(s)["sealed"]]
+    return [d["kept"] for d in made if d and d["kept"] is not None]
+
+
+def _followed_text(found: List[Study]) -> List[str]:
+    shares = followed(found)
+    if len(shares) < 2:
+        return []
+    ready = [s for s in found if s.slug in MEASURES and (s.path / "results" / "results.json").exists()]
+    holds = [MEASURES[s.slug] for s in ready if load(s)["verdict"].get("after_sample") == decay.HOLDS]
+    all_holds = sum(load(s)["verdict"].get("after_sample") == decay.HOLDS for s in found if (s.path / "results" / "results.json").exists())
+    text = (f"Of the {len(shares)} gains that could be followed from the paper's own years into later ones, {sum(x < 1 for x in shares)} got smaller, and the median kept "
+            f"{percent(median(shares))}.")
+    if holds and len(holds) == all_holds:
+        text += f" None of the {len(holds)} results that hold is a gain: they are {', '.join(holds[:-1])} and {holds[-1]}."
+    return [text, ""]
 
 
 def _totals_text(totals: Counter) -> str:
@@ -361,11 +414,11 @@ def write_study(study: Study, save: bool = True) -> List[str]:
 
 
 def write_all(save: bool = True) -> List[str]:
-    """Refresh every report, the catalogue and the front page; the names of the files that changed or, without ``save``, that are old."""
+    """Refresh every report, the catalogue, the scoreboard and the library; the names of the files that changed or, without ``save``, that are old."""
     found = studies()
     changed = [name for study in found for name in write_study(study, save)] + catalogue.write(ROOT / "catalogue", found, save)
-    if insert(ROOT / "README.md", scoreboard(found), save):
-        changed.append("README.md")
+    if insert(ROOT / SCORES, scoreboard(found), save):
+        changed.append(SCORES.as_posix())
     made = {study.slug: load(study) for study in found if (study.path / "results" / "results.json").exists()}
     return changed + shelf.write(ROOT / "library", found, made, save)
 
