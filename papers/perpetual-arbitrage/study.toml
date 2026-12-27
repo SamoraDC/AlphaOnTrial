@@ -134,8 +134,8 @@ says = [
 ]
 
 [summary]
-note = "The gap between perpetuals and coins fell by more than half and now seldom exceeds the cost of a trade: five coins at maker fees earned 27.4% a year in the sample and 1.90% since, and for 30 contracts at market prices a profit is not shown."
-who_pays = "Buyers of perpetuals who paid dearly for borrowed money in the boom of 2020 and 2021; today they seldom pay more than the trade costs."
+note = "The gap between perpetuals and coins fell by more than half and now seldom exceeds the cost of a trade. Five coins at maker fees earned 27.4% a year in the sample and 1.90% since, and at market prices, in 30 contracts, we can't show a profit."
+who_pays = "The buyers of perpetuals, who paid dearly for borrowed money in the boom of 2020 and 2021. Today they seldom pay more than the trade costs."
 kind = "arbitrage"
 horizon = "hours to weeks"
-why = "Fees stayed the same while gaps shrank, so the opportunities disappeared: most of the income was gone by May 2021, before the paper appeared, and what came back in 2024 did not last."
+why = "Gaps shrank while fees stayed the same, so the opportunities disappeared. Most of the income was gone by May 2021, before the paper appeared, and what came back in 2024 did not last."
