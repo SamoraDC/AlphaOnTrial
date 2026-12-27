@@ -7,8 +7,10 @@ Rebuild everything on your own computer and compare it with what is published he
     python rebuild.py --check             download nothing, check what is already here
 
 Needs Python 3.12 or later, Rust (https://rustup.rs), 40 GB of disk (170 GB more with --keep-raw) and patience: about
-150 GB are downloaded from the public archives of Bybit and Binance, reduced day by day and deleted again. Lean
-(https://lean-lang.org) is needed only for the proofs. Works on Windows, Linux and macOS. No account and no key.
+150 GB are downloaded from the public archives of Bybit and Binance, reduced day by day and deleted again. Three studies
+also need R or Octave, `python -m paperlab list` shows which; the others run without them. Lean
+(https://lean-lang.org/install) is needed only for the proofs. Written for Linux, macOS and Windows, tested on Linux.
+No account and no key.
 
 What is compared: the hash of every shared table with catalogue/order_books.csv and catalogue/shared_tables.csv, and every
 number of every study with papers/*/results/results.json. The last lines say what agrees and what does not.
@@ -42,6 +44,9 @@ def prepare() -> None:
         subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-e", ".[dev]"], cwd=ROOT, check=True)
     if shutil.which("rustc") is None:
         sys.exit("Rust is missing: install it from https://rustup.rs and start again")
+    for tool, name in {"Rscript": "R", "octave-cli": "Octave"}.items():
+        if shutil.which(tool) is None:
+            print(f"{name} is missing: the studies that need it will not run, all others will")
 
 
 def one_day(job: tuple) -> str:

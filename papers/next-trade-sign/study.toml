@@ -104,9 +104,9 @@ says = ["If a miss does not bring more than a hit, whoever trades with the forec
         "In any market with our averages, following the surest forecasts loses more than 19.7 basis points per round trip whatever the share of hits, and a maker loses at least 0.69 per fill before fees, whichever side they withdraw."]
 
 [summary]
-note = "On eight crypto futures the model names the side of the next order in 73.4% of the cases, 1.85 points more than repeating the last side; the price then moves far less than a round trip costs."
-who_pays = "Owners of quotes left standing in front of an order that the model expected: the price moves further against them than after an unexpected order. The taker does not keep this money, because the exchange charges more than the taker gains."
+note = "On eight crypto futures the model names the side of the next market order in 73.4% of the cases, only 1.85 points more than repeating the last side. The price then moves far less than a round trip costs."
+who_pays = "Makers whose quote stands in front of an order that the model expected, because the price then moves further against them than after an unexpected one. The taker doesn't keep this money: the exchange charges more than the taker gains."
 kind = "price forecast"
 horizon = "10 seconds"
-why = "Even when the model is more than 90% sure, the price goes only 2.6 basis points in the forecast direction, 2.8 after a hit, and a round trip costs 22.5, so no share of hits is enough."
+why = "Even when the model is more than 90% sure, the price goes only 2.6 basis points its way on average, and 2.8 after a hit. A round trip costs 22.5, so no share of hits is enough."
 fades = "taker_fades"

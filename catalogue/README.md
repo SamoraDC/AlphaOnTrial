@@ -1,18 +1,19 @@
-# Papers that public data can test
+# Papers you can test with public data
 
-The papers this repository studies or may study next. A paper is on the list when two things hold: it appeared in a journal or is widely used, and
-free data exist to repeat it or to test the same idea in another market. It is studied only if its claim can be tested with numbers.
+These are the papers that we have studied or may study next. A paper is on the list if it appeared in a journal or is widely used, and if there are
+free data to repeat it or to test the same idea in another market. We study it only if its claim can be tested with numbers.
 
 Most entries were found by one AI agent and checked by another: the reference against Crossref, the headline number against the article, the data by
-opening the files. A dagger (†) marks an entry whose number nobody has yet checked in the article itself. Entries that begin with "To be read" have a
-dagger too: nobody here has read the article yet, so they give no number.
+opening the files. A dagger (†) means that we haven't checked the number in the article itself yet. Entries that begin with "To be read" have a dagger
+too, and no number, because we haven't read the article yet.
 
-- **Claim** is what the authors found in their own sample. It says nothing about later years; that is what the studies are for.
-- **Data**: *authors' data* or *same source* allow a real reproduction. *Open replication* and *similar data* follow the same recipe with another
-  construction. *Other market* means that the idea is tested elsewhere, because the paper's data are not public.
-- [`papers.csv`](papers.csv) holds more: the headline number, the sample and, when we found them, a legal open copy of the article and the authors'
-  code.
-- Which source is good for what is in [`docs/DATA.md`](../docs/DATA.md).
+The claim is what the authors found in their own sample. It says nothing about later years, which is what the studies are for. The column "Data" tells
+you how close a test can come to the paper. With the *authors' data* or the *same source*, a real reproduction is possible. *Open replication* and
+*similar data* follow the same recipe with another construction. *Other market* means that the idea is tested elsewhere, because the paper's data are
+not public.
+
+[`papers.csv`](papers.csv) has more: the headline number, the sample and, when we found them, a legal open copy of the article and the authors' code.
+[`docs/DATA.md`](../docs/DATA.md) says which source is good for what.
 
 <!-- papers: written by `python -m paperlab report`, do not edit -->
 **280 papers**, 39 studied.

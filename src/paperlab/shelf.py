@@ -39,12 +39,14 @@ def shelf(verdict: Dict[str, str]) -> str:
 
 def together(studies: List[Study], results: Dict[str, Dict[str, Any]]) -> str:
     """What is left when all strategies are tested at once: with many of them a few look good by luck (Holm's correction, 5%)."""
+    from paperlab.report import name_of
+
     names, tests = [], []
     for study in studies:
         found = results.get(study.slug)
         net = found and not found["sealed"] and (found["effects"][study.traded]["windows"].get("after_sample") or {}).get("net")
         if net and shelf(found["verdict"]) != LAWS:
-            names.append(study.design["paper"].get("short", study.slug))
+            names.append(name_of(study.slug, study.design["paper"]))
             tests.append(stats.make_test(net["estimate"], net["std_error"], net["n"], net.get("freedom") or stats.ALWAYS))
     if not tests:
         return ""
@@ -74,7 +76,7 @@ def by_kind(studies: List[Study], results: Dict[str, Dict[str, Any]]) -> List[st
 
 def page(studies: List[Study], results: Dict[str, Dict[str, Any]]) -> str:
     """All shelves; within a shelf the shortest holding times come first."""
-    from paperlab.report import number, unit, with_t
+    from paperlab.report import name_of, number, unit, with_t
 
     rows: Dict[str, List[tuple]] = {name: [] for name in SHELVES}
     for study in studies:
@@ -89,7 +91,7 @@ def page(studies: List[Study], results: Dict[str, Dict[str, Any]]) -> str:
             after_costs += f" ({unit(study.slug, study.effects[study.traded])})"
         horizon = note.get("horizon", "")
         rows[shelf(found["verdict"])].append((_length(horizon), study.slug, "| " + " | ".join([
-            f"[{study.design['paper'].get('short', study.slug)}](../papers/{study.slug}/README.md)", note.get("kind", ""), horizon,
+            f"[{name_of(study.slug, study.design['paper'])}](../papers/{study.slug}/README.md)", note.get("kind", ""), horizon,
             f"{number(main.get('published'))} ({unit(study.slug, main)})", with_t(windows.get("after_sample")),
             after_costs, _fades(study, found), note.get("who_pays", ""), note.get("why") or ("*The report is being written.*" if in_work(study) else "")]) + " |"))
     count = sum(len(own) for own in rows.values())
@@ -105,12 +107,14 @@ def page(studies: List[Study], results: Dict[str, Dict[str, Any]]) -> str:
 
 def theorems(studies: List[Study]) -> str:
     """What is proved about each study: the argument of its paper, and what decided the outcome."""
+    from paperlab.report import name_of
+
     parts, count = [], 0
     for study in studies:
         proof = study.design.get("proof")
         if not proof:
             continue
-        parts += [f"## {study.design['paper'].get('short', study.slug)}", ""]
+        parts += [f"## {name_of(study.slug, study.design['paper'])}", ""]
         for title, own in (("The argument of the paper", proof), ("What decided the outcome", proof.get("outcome"))):
             if own:
                 link = f"[`{own['module']}.lean`](../papers/{study.slug}/{own['module']}.lean)"

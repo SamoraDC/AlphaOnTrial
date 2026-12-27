@@ -137,9 +137,9 @@ says = [
 ]
 
 [summary]
-note = "Trading pairs of coins every five minutes earned 8% a month from January 2018 to September 2019 and has made no profit on average since then; the average pair trade still gains before costs, but less than its four trades are assumed to cost."
-who_pays = "Hypothesis: people who traded small coins in a hurry paid whoever took the other side; the data do not show who they were."
+note = "Trading pairs of coins every five minutes made 8% a month from January 2018 to September 2019 and has made no profit on average since then. The average round trip still gains before costs, but less than its four trades are assumed to cost."
+who_pays = "Probably people who traded small coins in a hurry and paid the traders on the other side. That is a hypothesis, because the data don't show who they were."
 kind = "pairs"
 horizon = "a day"
-why = "The gain of one round trip fell from about 1.0% to 0.5% while its assumed cost stayed at 0.6%, and most of the fall came before the article was printed."
+why = "The gain of a round trip fell from about 1.0% to 0.5%, while its assumed cost stayed at 0.6%. Most of the fall came before the article was printed."
 fades = "gone by 2020"

@@ -14,7 +14,8 @@ import sys
 from collections import Counter
 from functools import lru_cache
 from pathlib import Path
-from typing import Dict, List
+from statistics import median
+from typing import Dict, List, Optional
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parents[1] / "src")]
@@ -25,9 +26,11 @@ from pypdf import PdfReader  # noqa: E402
 
 import charts  # noqa: E402
 from data import AREAS, ROOT, Study, studies  # noqa: E402
-from paperlab.report import number, percent, with_t  # noqa: E402
+from paperlab import stats  # noqa: E402
+from paperlab.report import followed, number, percent, with_t  # noqa: E402
+from paperlab.report import studies as paperlab_studies  # noqa: E402
 
-BUILD, OUTPUT = ROOT / "data" / "report", HERE / "AlphaOnTrial.pdf"
+BUILD, OUTPUT, SUMMARY = ROOT / "data" / "report", HERE / "AlphaOnTrial.pdf", HERE / "AlphaOnTrial-in-short.pdf"
 SITE = "https://github.com/SamoraDC/AlphaOnTrial/blob/main/"
 MARKDOWN = MarkdownIt("commonmark", {"html": True, "typographer": True}).enable(["table", "smartquotes"])
 GOOD, BAD = {"reproduced", "holds", "present", "still positive", "yes"}, {"not reproduced", "absent", "reversed", "mostly gone", "no"}
@@ -153,7 +156,7 @@ def in_short() -> str:
     text = (ROOT / "library" / "README.md").read_text(encoding="utf-8")
     block = re.search(r"^> \*\*In short\.\*\* (.*?)\n\n", text, re.S | re.M)[1]
     said = re.sub(r"\s*\n> ?", " ", block)
-    return "<ul>" + "".join(f"<li>{inline(part.strip())}</li>" for part in re.split(r"(?=\*What )", said) if part.strip()) + "</ul>"
+    return "<ul>" + "".join(f"<li>{inline(part.strip())}</li>" for part in re.split(r"(?=\*[A-Z][^*]*:\*)", said) if part.strip()) + "</ul>"
 
 
 def value(place: str) -> str:
@@ -179,6 +182,11 @@ def value(place: str) -> str:
     return number(abs(found))
 
 
+def glossary() -> str:
+    """The table of docs/GLOSSARY.md."""
+    return render((ROOT / "docs" / "GLOSSARY.md").read_text(encoding="utf-8").split("\n\n", 2)[2], ROOT / "docs")
+
+
 def study(slug: str) -> Study:
     return next(s for s in STUDIES if s.slug == slug)
 
@@ -202,6 +210,8 @@ def counts() -> Dict[str, str]:
            "tested": len(STUDIES) - words["repeated"]["not testable"], "strategies": sum(n for w, n in words["costs"].items() if w != "not a strategy")}
     out["opened_once"] = sum(s.blind for s in STUDIES)
     out["not_blind"] = len(STUDIES) - out["opened_once"]
+    books = [s for s in STUDIES if s.blind and s.paper["topic"] == "Market microstructure"]  # those that read the shared calendar of paperlab.arena
+    out["shared_days"] = sum(any("arena" in file.read_text(encoding="utf-8") for file in s.folder.glob("*.py")) for s in books)
     out["catalogue"] = len(pd.read_csv(ROOT / "catalogue" / "papers.csv"))
     best = [-s.table("delay").set_index("Delay, s").loc[0.1, "After the best fees"] for s in STUDIES if s.slug in charts.SIGNALS]
     out["best_fee_low"], out["best_fee_high"] = f"{min(best):.0f}", f"{max(best):.0f}"
@@ -209,6 +219,11 @@ def counts() -> Dict[str, str]:
     for source in (source for s in STUDIES for source in s.results["sources"]):
         files[source["url"]] = max(files.get(source["url"], 0), int(source.get("files", 1)))
     out["files"] = f"{round(sum(files.values()), -3):,}"
+    signals = study("publication-decay").table("signals")
+    out["signals_above"] = int(((signals["Reproduced"] == "yes") & (signals["Above zero after the sample"] == "yes")).sum())
+    out["book_limit"] = f"{stats.quantile(0.975, 7):.1f}"  # t-value for the 86 days of the order book studies
+    kept = followed(paperlab_studies())
+    out["gains"], out["gains_smaller"], out["gains_kept"] = len(kept), sum(share < 1 for share in kept), percent(median(kept)).rstrip("%")
     out["made"] = made()
     out["later_clear"] = sum(words["later"][w] for w in ("holds", "present", "still positive", "decayed"))
     for kind, found in words.items():
@@ -221,7 +236,7 @@ def made() -> str:
     def git(*words: str) -> str:
         return subprocess.run(["git", *words], cwd=ROOT, capture_output=True, text=True).stdout.strip()
 
-    changed = [line for line in git("status", "--porcelain").splitlines() if not line.endswith((OUTPUT.name, ".svg"))]
+    changed = [line for line in git("status", "--porcelain").splitlines() if not line.endswith((OUTPUT.name, SUMMARY.name, ".svg"))]
     date, commit = git("log", "-1", "--format=%cd", "--date=format:%d %B %Y").lstrip("0"), git("log", "-1", "--format=%h")
     return "December 2026" if not date else date if changed else f"{date}, from commit {commit}"
 
@@ -257,7 +272,7 @@ def answers() -> str:
 
 def groups() -> str:
     """What came out in each group of studies."""
-    head = ["Group", "Studies", "Came out as published", "Later data: clearly there", "Not there or reversed", "Cannot be told", "After costs: a gain", "A loss", "Cannot be told"]
+    head = ["Group", "Studies", "Came out as published", "Later data: clearly there", "Not there or reversed", "Can’t tell", "After costs: a gain", "A loss", "Can’t tell"]
     rows = []
     for area, (title, _) in enumerate(AREAS):
         found = [s.verdict for s in STUDIES if s.area == area]
@@ -320,7 +335,7 @@ def chapter(s: Study, count: int, closer: int = 0) -> str:
         f'<div class="chips"><span>Repeated: {chip(verdict["reproduction"])}</span><span>Later data: {chip(verdict["after_sample"])}</span><span>After costs: {chip(verdict["tradable"])}</span></div>',
         f'<div class="source">{render(source, s.folder)}</div>',
         '<div class="summary">' + render(re.sub(r"^> ?", "", summary.strip(), flags=re.M), s.folder) + "</div>", render(extra, s.folder),
-        render(table, s.folder), f'<p class="small">* the 95% interval {inline(facts.split(chr(10))[0].strip())}</p>',
+        render(table, s.folder), f'<p class="small">* the 95% interval {inline(facts.split(chr(10))[0].strip().split(" Other terms:")[0])}</p>',
         f'<figure><img src="{s.slug}.svg" alt="{html.escape(picture[1])}"></figure>' if picture else "",
         f'<div class="small">{render(chr(10).join(facts.split(chr(10))[1:]) + chr(10) + notes, s.folder)}</div>',
         render(body, s.folder, deeper=1), proof_box(s),
@@ -335,9 +350,9 @@ def fill(text: str) -> str:
     return re.sub(r"\{\{n:(.*?)\}\}", lambda m: known[m[1]], text)
 
 
-def part(file: Path) -> str:
+def part(file: Path, text: Optional[str] = None) -> str:
     """A text of docs/report/text with its charts, numbers and pieces of Lean."""
-    text = fill(file.read_text(encoding="utf-8"))
+    text = fill(text or file.read_text(encoding="utf-8"))
     kept: List[str] = []
 
     def hold(block: str) -> str:
@@ -346,8 +361,8 @@ def part(file: Path) -> str:
 
     text = re.sub(r"\{\{v:(.*?)\}\}", lambda m: value(m[1]), text)
     tools = {"chart": lambda a: figure(*a.split("|")), "lean": lean, "proof": lambda a: lean(a, whole=True), "lesson": lesson, "inshort": lambda _: in_short(),
-             "scoreboard": lambda _: scoreboard(), "answers": lambda _: answers(), "groups": lambda _: groups(), "datasets": lambda _: datasets()}
-    text = re.sub(r"\{\{(chart|lean|proof|lesson|inshort|scoreboard|answers|groups|datasets)(?::(.*?))?\}\}", lambda m: hold(tools[m[1]](m[2])), text, flags=re.S)
+             "scoreboard": lambda _: scoreboard(), "answers": lambda _: answers(), "groups": lambda _: groups(), "datasets": lambda _: datasets(), "glossary": lambda _: glossary()}
+    text = re.sub(r"\{\{(chart|lean|proof|lesson|inshort|scoreboard|answers|groups|datasets|glossary)(?::(.*?))?\}\}", lambda m: hold(tools[m[1]](m[2])), text, flags=re.S)
     out = render(text, HERE / "text")  # links in the texts also work where they stand
     out = re.sub(r"<p[^>]*>KEPT(\d+)KEPT</p>", lambda m: kept[int(m[1])], out)
     return f'<section class="part" id="{file.stem}">{out}</section>'
@@ -432,6 +447,16 @@ def smaller(file: Path) -> None:
         pdf.save(file, object_stream_mode=pikepdf.ObjectStreamMode.generate, recompress_flate=True)
 
 
+def summary() -> str:
+    """The cover and the first chapter as a document of their own; its links to other chapters lead to the full report."""
+    cover, first = (HERE / "text" / name for name in ("0-cover.md", "1-in-short.md"))
+    text = re.sub(r"<!-- full -->.*?<!-- /full -->\n?", "", first.read_text(encoding="utf-8"), flags=re.S)
+    body = fill(cover.read_text(encoding="utf-8")) + part(first, text)
+    body = re.sub(r'href="#[^"]*"', f'href="{SITE}docs/report/{OUTPUT.name}"', body)
+    style = (HERE / "style.css").read_text(encoding="utf-8")
+    return f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>AlphaOnTrial in short</title><style>{style}</style></head><body>{body}</body></html>'
+
+
 def main() -> None:
     charts.make(STUDIES, BUILD)
     charts.for_the_front_page(STUDIES, HERE)
@@ -443,8 +468,11 @@ def main() -> None:
         reader = PdfReader(OUTPUT)
         pages = outline(reader)
         closer.update({slug: min(closer.get(slug, 0) + 1, 2) for slug in nearly_empty_ends(reader, pages, few)})
-    smaller(OUTPUT)
-    print(f"{OUTPUT.relative_to(ROOT)}: {len(reader.pages)} pages, {OUTPUT.stat().st_size / 1e6:.1f} MB")
+    (BUILD / "summary.html").write_text(summary(), encoding="utf-8")
+    subprocess.run(["node", str(HERE / "print.js"), str(BUILD / "summary.html"), str(SUMMARY)], check=True)
+    for file in (OUTPUT, SUMMARY):
+        smaller(file)
+        print(f"{file.relative_to(ROOT)}: {len(PdfReader(file).pages)} pages, {file.stat().st_size / 1e6:.1f} MB")
 
 
 if __name__ == "__main__":

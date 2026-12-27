@@ -1,15 +1,15 @@
 # Is the spread just wide enough to pay for the impact of trades?
 
 Wyart, Bouchaud, Kockelkoren, Potters and Vettorazzo (2008), [Relation between bid–ask spread, impact and volatility in order-driven
-markets](https://doi.org/10.1080/14697680701344515), *Quantitative Finance* 8(1), 41–57. We read the open copy on
-[arXiv](https://arxiv.org/abs/physics/0603084) (version 3, March 2007), not the journal version. No code by the authors was found.
+markets](https://doi.org/10.1080/14697680701344515), *Quantitative Finance* 8(1), 41–57. We read version 3 on
+[arXiv](https://arxiv.org/abs/physics/0603084), of March 2007, and not the journal version. We found no code by the authors.
 
-> **Summary.** In Paris in 2002 the spread, the gap between the best prices to buy and to sell in the order book, was just wide enough to pay fast
-> market makers for the price moves that trades cause. On eight crypto futures of Bybit, from June 2023 to December 2026, the quoted spread is far too
-> *narrow* for that: it is only 26% of what a market maker needs. This is all that "reversed" means here. At the worse prices that large orders really
-> pay, the spread is 77% of it. Waiting at the best price does not pay on average: our simulated orders at the end of the queue lose 1.76 basis points
-> (hundredths of 1%) per fill before any fee. The owners of such orders pay. The fees may explain why they stay: for somebody who has to trade anyway,
-> a market order costs more.
+> **Summary.** In theory the spread is just wide enough to pay fast market makers for the price moves that trades cause, and in Paris in 2002 it was.
+> At Bybit it is far too narrow. On eight crypto futures, from June 2023 to December 2026, the quoted spread is only 26% of what a market maker needs,
+> and the verdict *reversed* means no more than that. The passive side as a whole does better than this sounds, because large orders walk the book and
+> pay worse prices, at which the spread comes to 77%. The loss falls on orders at the best price: at the end of the queue ours lose 1.76 basis points
+> a fill in our simulation, before any fee. Why do the owners of such orders stay? Fees may explain it, because for a trader who has to trade anyway a
+> market order costs more.
 
 <!-- results: written by `python -m paperlab report`, do not edit -->
 | Reproduction | After the sample | Tradable after costs |
@@ -27,33 +27,34 @@ markets](https://doi.org/10.1080/14697680701344515), *Quantitative Finance* 8(1)
 | … the same after trading costs |  | −14.7 (−16.4)\* |
 | Change per year of the spread against its line, % of the average |  | −14.2 (−1.1) |
 
-\* the 95% interval excludes “no effect”.
+\* the 95% interval excludes “no effect”. In brackets: the t-value, an estimate divided by its standard error; beyond about two, luck alone is an unlikely explanation. Other terms: [glossary](../../docs/GLOSSARY.md).
 
-- Distance from "no effect" (100), as a share of the same distance in the paper: −887% (95% interval −973% to −801%). Another market or period is used, so a difference may come from the market and not from time.
+- The distance from "no effect" (100) is −887% of the same distance in the paper (95% interval −973% to −801%). It comes from another market or period, so a difference need not be decay.
 
 ![Spread against the line on which fast market making earns nothing over time](results/effect.svg)
 
-Data: 1,569 public files, addresses and hashes in `results/results.json`. What is made from the data of [Binance Vision](https://data.binance.vision/) keeps its licence, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The design was public in commit `00b3cfc` before the later data were opened on 2026-12-25.
+Data: 1,569 public files, addresses and hashes in `results/results.json`. What is made from the data of [Binance Vision](https://data.binance.vision/) keeps its licence, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The design was public in commit [`00b3cfc`](https://github.com/SamoraDC/AlphaOnTrial/blob/00b3cfcf18/papers/spread-impact-volatility/study.toml) before the later data were opened on 2026-12-25.
 <!-- /results -->
 
 ## The claim
 
-**The spread is what a market maker needs to survive the impact of trades, and no more.** A market order to buy lifts the price. Whoever sold to it
-with a waiting order earns half of the spread and loses the move. If this paid, more orders would wait and the spread would shrink. This gives a line:
+When a market order buys, the price goes up. The maker on the other side has earned half the spread and now loses that move. If the bargain paid, more
+orders would wait and the spread would shrink, until a market maker just survives the impact of trades. The authors turn this into a line:
 
 > spread = 2 R₁ / (1 − C₁)
 
-R₁ is the average move of the mid-price (the middle between the best prices to buy and to sell) from one trade to the next, in the direction of the
-trade. C₁ is the correlation between the sides, buy or sell, of two trades in a row. Spread and impact are weighted by the value traded. On the line a
-fast market maker, who takes a share of every trade, earns nothing; a slow one loses.
+R₁ is how far the mid-price moves on average from one trade to the next, in the direction of the trade. C₁ is the correlation between the sides of two
+trades in a row, and both spread and impact are weighted by the value traded. On this line a fast market maker, who takes a share of every trade,
+breaks even, and a slow one loses. Below it, they expect, a market "would not be sustainable in the absence of any incentive to provide liquidity" (p.
+14).
 
-In Paris in 2002 the slope of the spread on the impact was 2.86 across 68 stocks, against 2.64 on the line (Figure 4). So the spread is proportional
-to the volatility *per trade* (1.58 times, Figure 10), not to the volatility per hour.
+Paris in 2002 was close. Across 68 stocks the slope of the spread on the impact was 2.86, where the line has 2.64 (Figure 4). One consequence is that
+the spread goes with the volatility *per trade*, at 1.58 times (Figure 10), and not with the volatility per hour.
 
 ## Reproduction
 
-**The authors' own table reproduces their numbers; our market stands below their line.** Their trades are not public, but Table 2 has yearly averages
-of the 68 stocks. Only two of the numbers that we compute from it differ from the printed ones by more than 1%.
+The authors' trades aren't public, but Table 2 of the article lists yearly averages for the 68 stocks, and those are enough to rebuild the results.
+Only two of our values are more than 1% away from the printed ones.
 
 <!-- table paper -->
 | Across stocks or contracts | Paper prints | Its Table 2 gives | Development | Later days |
@@ -68,8 +69,8 @@ of the 68 stocks. Only two of the numbers that we compute from it differ from th
 | Spread rises, % per 1% of the line |  | 1.01 | 0.77 | 1.18 |
 <!-- /table -->
 
-We test eight perpetual futures (futures without an end date) of Bybit. The two thinnest contracts would decide a slope across only eight points. So
-our main number is the spread in percent of its line, computed for each contract and day and then averaged (paper: 108).
+Then we moved to [eight perpetual futures](../../docs/EXCHANGES.md) at Bybit. With only eight points, the two thinnest contracts would decide a slope,
+so we use a simpler main number: the spread in percent of its line, worked out for each contract and day and then averaged. In the paper that is 108.
 
 <!-- table law -->
 | Spread, % of the line | Development | Later days | t against 100 | Fine steps | Coarse steps | Bitcoin |
@@ -82,143 +83,128 @@ our main number is the spread in percent of its line, computed for each contract
 | Mid-price of the last book, up to 0.1 s old | 110 | 61.5 | −5.51 | 45.3 | 77.8 | 23.1 |
 <!-- /table -->
 
-On the ten development days, which we used to design the study, the spread was at 51% of its line, and in [Bitcoin](results/development.csv) at only
-14%. Here is why, with the numbers of those days:
+On the ten development days, the ones we designed the study on, the spread came to 51% of its line, and in [Bitcoin](results/development.csv) to just
+14%. One big difference from Paris is that large orders walk the book here. In the paper this happens in a few percent of all cases (footnote 11). At
+Bybit only 63% of the value came from orders that would have fitted into the best price, and if you take the spread that was really paid, the average
+goes up to 93%. The price step plays a part too. Where it is large, the authors expect the spread to stand above the line. Our coarser half does stand
+higher, at 77% against 25%, but doesn't get there. (Ignore the fourth row for the later days. By our check the 468 comes from a single day of Bitcoin,
+on which the line was almost zero.)
 
-- **Large orders eat through several prices.** In the article this happens in a few percent of all cases (footnote 11). Here only 63% of the value
-  comes from orders that would have fitted into the best price. With the spread really paid the average is 93%.
-- **The price step.** The authors expect a spread above the line where the price step, the smallest possible change of a price, is large. The half of
-  our contracts with the coarser steps did stand higher, at 77% against 25%, but still below the line.
-
-Ignore the fourth row in the later days: by our check, a single day of Bitcoin, on which the line was almost zero, produces the 468.
-
-**We measured the error of our method on another exchange.** Bybit publishes its book only every 0.1 second, so we infer the mid-price from the price
-of the trade itself. On two days of Binance, where every quote is recorded, this method gives 38%, the exact mid-price 44% (below 100 in all eight
-contracts), and the mid-price of the last book 77%. So our number is probably too low.
+The weak point is our mid-price. Bybit sends a book only every 0.1 second, so we read the mid-price off the trade itself. To see how far off that is,
+we took two days of Binance, where every quote is on record. The exact mid-price gives 44% there, and less than 100 in all eight contracts. Our method
+gives 38%, and the mid-price of the last book 77%. So our number is probably too low.
 
 ## After the sample
 
-**The quoted spread stands at 26% of the line (95% interval 19% to 34%, t = −24 against 100, 86 days)**, below it [in every
-contract](results/contracts.csv) (3% to 49%) and [in every half-year](results/calendar.csv). The t-value is the distance from 100 divided by its
-standard error. Chance does not explain such a distance: the interval reaches only 7 points to each side, and our method missed by only 6 to 7 points
-on Binance. (The −887% above divides our distance from 100 by the paper's.)
+Later the quoted spread was at 26% of the line (interval 19% to 34%, 86 days). No contract reaches the line ([they lie between 3% and
+49%](results/contracts.csv)), and neither does any [half-year](results/calendar.csv). Chance doesn't explain a distance like that (t = −24, measured
+against 100). Nor does our method, which missed by only 6 to 7 points on Binance. (The −887% under the results table is our distance from 100 divided
+by the paper's.)
 
-- **Much depends on which waiting orders one looks at.** With the spread really paid, the average is 77% (t = −9.0). That formula assumes that the
-  next order is as expensive as this one. We can also measure the result directly: somebody who takes a share of every fill at every price and holds
-  it for one trade earns 0.09 basis points, which cannot be told from zero (t = 1.6). So for the waiting side *as a whole* the authors' balance nearly
-  holds, before fees. The same maker, if paid only the best price, loses 1.20. Counting small and large orders alike, the spread is at 80% and cannot
-  be told from the line (t = −1.0).
-- **Being fast helps, as the authors say:** a maker who holds for one trade does better by 0.75 basis points than one who holds for 100 trades
-  (t = 17). The slow one loses at both prices: 1.94 at the best price and 0.52 at the prices really paid ([table](results/speed.csv)).
-- **Across contracts the spread is still proportional to the volatility per trade:** it is 1.09 times as large, and this rule explains 96% of the
-  differences between contracts (R² 0.96; paper 1.58 and 0.96). But eight points are few.
-- **Through the day it is not.** When the line of an hour is 1% higher, the spread is higher by 0.37% (at most 0.59% in the interval). And the spread
-  moves with the volatility per *hour* a little more closely than with the volatility per *trade* (correlations of 0.54 and 0.46, t = −10 for the
-  difference). This speaks against the paper.
+But it depends on which resting orders you look at. At the prices really paid the average is 77% (t = −9.0). That formula takes the next order to be
+as expensive as this one, so we also counted the money directly. A maker who takes a share of every fill, at every price, and holds it for one trade
+makes 0.09 basis points, which isn't clearly above zero (t = 1.6). Before fees, then, the passive side *as a whole* is nearly in balance, as the
+authors say. Paid only the best price, the same maker loses 1.20. And with every order counted alike, large or small, the spread is at 80%, which we
+can't tell from the line (t = −1.0).
 
-There is no clear trend: the estimate is −14% of the average per year, but anything from −45% to +17% fits. All our days come long after the
-publication, so we cannot compare the time before it with the time after it.
+Speed helps, also as they say. Holding for one trade beats holding for 100 by 0.75 basis points (t = 17). The slow maker loses at both prices, 1.94 at
+the best price and 0.52 at the prices really paid ([table](results/speed.csv)).
+
+The rule about volatility survives in one respect only. Compare the contracts with each other, and the spread is still proportional to the volatility
+per trade, now at 1.09 times. This explains 96% of the differences, the same as in the paper, though from eight points. Compare the hours of a day,
+and the rule breaks down. An hour whose line is 1% higher has a spread that is 0.37% higher (0.59% at the top of the interval). The spread even goes
+along with the volatility per *hour* a little better than with the volatility per *trade*, with correlations of 0.54 and 0.46 (t = −10 for the
+difference). That is evidence against the paper.
+
+We see no clear trend. The estimate is −14% of the average per year, but anything from −45% to +17% fits. All our days come long after the
+publication, so we have no earlier ones to compare them with.
 
 ## Can it be traded?
 
-**No, and the reason is the size of the loss, not the costs or a lack of data.** An order at the end of the queue loses 1.76 basis points per fill
-within ten seconds, before any [fee](../../catalogue/fees.csv); 42% of the orders were filled ([table](results/maker.csv)).
+Waiting at the best price loses money before any cost. Ten seconds after the fill, an order from the end of the queue is down 1.76 basis points, and
+42% of the orders were filled ([table](results/maker.csv)). Add the [fees](../../catalogue/fees.csv) of a regular client, 2 for the resting order and
+5.5 for the market order that closes the position, and the way through the book for 10,000 dollars, and the loss is 14.7. So it loses, and that has
+nothing to do with the costs or with too few data.
 
-- **Choosing the hours does not help:** an order loses 1.76 after an hour with a wide spread and 1.75 after the others. With costs the loss is 14.7.
-  The costs are the fees of a regular client, who has no discount (2 for the waiting order, the maker's fee, and 5.5 for the market order that closes
-  the position, the taker's fee), and the cost of going through the book with 10,000 dollars.
-- **The paper's own rule**, waiting only where the spread was above its line, loses 2.21 at the end of the queue. At the front it earns 0.29, by our
-  check mostly in XRP, and this is less than the maker's fee.
-- **Copying market orders** 0.1 second late and holding for ten seconds gains 0.34 at mid-prices and loses 21.5 after costs
-  ([table](results/delay.csv)).
+Picking the hours doesn't help. An order loses 1.76 after an hour with a wide spread and 1.75 after the others. The rule that follows from the paper,
+to wait only where the spread was above its line, loses 2.21 at the end of the queue. At the front it makes 0.29, which comes mostly from XRP by our
+check and is less than the maker's fee. What we don't have are exact quotes and queue positions, and they could overturn this. A maker who is first in
+the queue and gets a rebate, or who cancels in time, may earn money.
+
+Going along with the market orders is no better. If you copy them 0.1 second late and hold for ten seconds, you gain 0.34 at mid-prices and lose 21.5
+after costs ([table](results/delay.csv)).
 
 ## Who pays
 
-### In the authors' view
+Orders at the best price lose in every contract. By our simulation, the end of the queue costs between 1.04 a fill in Bitcoin and 3.31 in ENJ, and
+even the front loses 0.82 on average. Deeper in the book makers are paid better, because large market orders use up the best price and go on to worse
+ones. The taker wins the move against the best price, but it is less than their fee. A regular client therefore loses on either side, and the exchange
+earns.
 
-Whoever sends a market order loses half a spread and wins it back as the price goes on. So slow limit orders (orders that wait at a fixed price) lose,
-while the fast market maker is just paid. "This implies that a significant fraction of limit orders cannot be due to market makers, since limit orders
-as a whole are in arrears" (arXiv version, p. 20). The authors do not say there who waits instead; the introduction (p. 4) speaks of traders who
-choose between the two kinds of order. They leave out fees, as very small compared with the spread (p. 13).
+The authors found the slow limit orders on the losing side as well. A market order gives up half a spread and wins it back as the price goes on, and
+the fast market maker is just paid. "This implies that a significant fraction of limit orders cannot be due to market makers, since limit orders as a
+whole are in arrears" (arXiv version, p. 20). Who else is waiting they don't say there, but their introduction (p. 4) speaks of traders who choose
+between the two kinds of order. Fees they leave out, as very small compared with the spread (p. 13).
 
-### In the data
+At Bybit the fees may be the answer. A market maker compares waiting with doing nothing, but a trader who has to trade anyway compares it with a
+market order. That costs half a spread and a fee of 5.5 instead of 2, and this difference of 3.5 alone is more than the average loss of a fill in any
+of our contracts. Without a view of the next move, then, waiting was cheaper even if a market order had cost nothing but its fee. [Our study of
+realized spreads](../realized-spread-term/README.md) puts the saving at 20% to 30%, and that counts the orders that were never filled. The sizes are
+evidence from simulated orders. That many owners are such traders is a hypothesis.
 
-**The owners of orders at the best price pay**, in every contract. At the end of the queue they lose from 1.04 a fill in Bitcoin to 3.31 in ENJ; even
-at its front they lose 0.82 on average. *Evidence, from simulated orders, per filled order.* Large market orders use up the best price and go on to
-worse ones, where the waiting side is paid better. The trader in a hurry wins this move, but it is less than their fee. So of two regular clients both
-lose, and the exchange earns.
+We know from stocks that fees move the spread. When the exchange of Toronto split its fees differently between makers and takers, quoted spreads fell,
+and a market order together with its fee cost the same as before (Malinova and Park [2015](https://doi.org/10.1111/jofi.12230), abstract only).
+Bybit's largest makers also get a [rebate](https://www.bybit.com/en/help-center/article/Introduction-to-the-Market-Maker-Incentive-Program) of up to
+0.50 basis points in the most traded contracts, which may be enough for the first in the queue.
 
-### Why they accept it
+What separates Bybit from Paris we can't say, because both the market and the years are different. Inside our own years, the gap between the taker's
+and the maker's fee fell from 5 basis points in March 2023 to 3.5 by August ([our list](../../catalogue/fees.csv)), too early in our data to see an
+effect. In Bitcoin the price step no longer keeps the spread wide. The spread is one step in 96% of the trades and still only 0.056 basis points on
+average, while a trade moves the price by 0.39. On the development days it was 0.18 against 0.46.
 
-**They may compare waiting with something else.** A market maker compares it with doing nothing. Somebody who has to trade anyway compares it with a
-market order, which costs half a spread and a fee of 5.5 instead of 2. The difference of 3.5 is larger than the average loss of a fill in each of our
-contracts. So for a trader without a view of the next move waiting was cheaper, even if a market order had cost nothing but its fee. [Another
-study](../realized-spread-term/README.md) here found that waiting first saves such a client 20% to 30% of the costs, even when the orders that were
-never filled are included. *The sizes are evidence; that many owners are such traders is a hypothesis.*
-
-Stocks show that fees move the spread. When the exchange of Toronto divided its fees differently between those who wait and those who hurry, quoted
-spreads fell, and a market order together with its fee cost the same as before (Malinova and Park [2015](https://doi.org/10.1111/jofi.12230),
-abstract). The largest makers at Bybit also get a
-[rebate](https://www.bybit.com/en/help-center/article/Introduction-to-the-Market-Maker-Incentive-Program), a payment instead of a fee, of up to 0.50
-basis points in the most traded contracts. For the first in the queue that may be enough.
-
-### What changed
-
-Paris is another market in other years. The difference may come from luck, from readers who learned, from new rules or from a loser who left: we
-cannot separate these causes. Within our own years:
-
-- *Fees.* The gap between the taker's and the maker's fee was 5 basis points in March 2023 and 3.5 from August at the latest ([our
-  list](../../catalogue/fees.csv)). This change came too early in our data to see an effect.
-- *The price step no longer keeps Bitcoin's spread wide.* The spread is one step in 96% of the trades, but that makes only 0.056 basis points on
-  average, while a trade moves the price by 0.39. On the development days the spread was 0.18 and the move 0.46. *Evidence.*
-- *Hidden offers.* Bybit let chosen makers show prices [to people
-  only](https://www.bybit.com/en/help-center/article/Retail-Price-Improvement-RPI-Order), and not to programs, until [15 December
-  2026](https://announcements.bybit.com/en/article/new-fee-structure-rpi-phase-out-passive-liquidity-protection-plan--arta469efa4263c/). Orders that
-  met such offers were 0% of the value until 2024 and 4.5% in late 2026, all in ETC and ENJ. For these orders we take the mid-price from the last
-  book, which gives higher values. But in the six other contracts the spread rose as well on average, so this is hardly the main reason for the rise
-  from 21% to 30% within 2026.
+Within 2026 the spread rose from 21% to 30% of its line. Hidden offers are one suspect. Until [15 December
+2026](../../docs/EXCHANGES.md#what-changed-at-the-exchanges) chosen makers could show prices [to people
+only](https://www.bybit.com/en/help-center/article/Retail-Price-Improvement-RPI-Order), and not to programs. Orders that met them went from 0% of the
+value until 2024 to 4.5% in late 2026, all in ETC and ENJ, and for these orders we take the mid-price from the last book, which gives higher values.
+But the spread also rose on average in the other six contracts, so this is hardly the main reason.
 
 ## What Lean proves
 
-**The line means that nobody can forecast the prices of trades.** The authors derive it for one family of market makers, with approximations.
-[`SpreadImpact.lean`](SpreadImpact.lean) needs neither:
+A spread on the line means that the next price is a fair bet. The authors derive the line for one family of market makers and with approximations.
+[`SpreadImpact.lean`](SpreadImpact.lean) needs neither. It takes all rules that deal at the prices of trades and know only the past. None of them
+earns on average if, and only if, the best forecast of the next price is always the last one (`nobody_earns_iff`). The spread then sits on the line at
+every horizon (`spread_on_the_line`): spread = 2 R<sub>n</sub> / (1 − C<sub>n</sub>), for the next trade as well as for the hundredth, even when the
+spread changes from trade to trade. Here R<sub>n</sub> and C<sub>n</sub> compare a trade with the *n*-th one after it. A fee moves the line up by
+twice its size. With a constant spread, nearly true in most of our contracts, the fast market maker earns exactly when the spread is wider than two
+fees plus 2 R₁ / (1 − C₁), whatever moves the prices (`earns_after_fee_iff`).
 
-1. *Nobody earns if and only if the next price is a fair bet* (`nobody_earns_iff`). Take all rules that deal at the prices of trades and know only the
-   past. If the best forecast of the next price is always the last one, none of these rules earns on average. If it is not, some rule earns.
-2. *Then the spread stands on the line at every horizon* (`spread_on_the_line`): spread = 2 R<sub>n</sub> / (1 − C<sub>n</sub>) holds for the next trade as well as for the
-   hundredth, also when the spread changes from trade to trade. R<sub>n</sub> and C<sub>n</sub> compare a trade with the *n*-th one after it.
-3. *A fee moves the line up by twice the fee* (`earns_after_fee_iff`). With a constant spread, which is nearly true in most of our contracts, the fast
-   market maker earns exactly when the spread is wider than two fees plus 2 R₁ / (1 − C₁), whatever moves the prices.
+All this assumes that you may deal at the price of any trade, and in a real market you can't. You first wait in the queue, or you pay the other side
+of the spread, and an order may be filled just when the price runs through it. Only data can show that. Both files contain examples in which the
+assumptions hold together.
 
-**What real markets break** is the assumption that one may deal at the price of any trade. In fact one must first wait in the queue, or pay the other
-side of the spread. So orders may be filled just when the price runs through them; only data can show that. Examples in both files show that the
-assumptions can hold together.
+How can a market sit so far below its line, then? The authors get the line by setting the cost of waiting to zero.
+[`SpreadImpactOutcome.lean`](SpreadImpactOutcome.lean) sets it against the cost of a market order instead, for any distribution of prices and fills. A
+trader who must trade and has no view of the next move waits exactly when the loss of a fill plus the maker's fee is less than the cost of a market
+order with its fee. The chance of a fill doesn't matter (`who_must_trade_waits_iff`). So a gap between the fees can be the incentive that the
+quotation asks for, and the paper's market has *two* lines (`two_lines`). Market making ends when the spread falls below the paper's line plus two
+maker's fees. Waiting ends only below half of the paper's line less the gap between the fees. In between, the paper's market makers leave and those
+who must trade still wait. We haven't proved who sends the market orders then, or that the spread stays there.
 
-**What went wrong.** The authors expect that a market below the line "would not be sustainable in the absence of any incentive to provide liquidity"
-(p. 14). A gap between the fees can be such an incentive. To find the line, the authors set the cost of waiting to zero.
-[`SpreadImpactOutcome.lean`](SpreadImpactOutcome.lean) compares it instead with the cost of a market order, for any distribution of prices and fills.
-Whoever must trade, without a view of the next move, waits exactly when the loss of a fill plus the maker's fee is less than the cost of a market
-order with its fee; the chance of a fill does not matter (`who_must_trade_waits_iff`). So the paper's market has *two* lines (`two_lines`). Market
-making ends when the spread falls below the paper's line plus two maker's fees. Waiting ends only when it falls below **half** of the paper's line
-less the gap between the fees. Between the two lines the paper's market makers leave, and those who must trade still wait. Who sends the market orders
-then, and whether the spread stays there, is not proved.
+At 26% of the line, the fast maker earns nothing without a rebate, while those who must trade keep waiting if the line is not above 14.8 basis points
+(`at_a_quarter_of_the_line`). At the average loss per fill that we measured, they wait in all eight contracts. If both fees were equal, a small order
+would be better off as a market order in seven of them (`fees_keep_them_waiting`), though a larger one might still wait.
 
-With our numbers: when the spread is at 26% of its line, the fast maker earns nothing without a rebate, while those who must trade still wait if the
-line is not above 14.8 basis points (`at_a_quarter_of_the_line`). With the average loss per fill that we measured they wait in all eight contracts. If
-both fees were equal, a small order would be better off as a market order in seven of them (`fees_keep_them_waiting`); a larger one might still wait.
-*Not shown by the data:* that the owners must trade and have no view; that the price moves against their fills by the average move of the paper (for
-`two_lines`); that a later market order costs the same; that the loss at the end of their wait is the one we saw 10 seconds after the fill; that
-losses would stay the same under other fees. In ROSE and ENJ the margin is so small that it may be chance.
+Our data don't show everything that this takes. We assume that the owners must trade and have no view, that the price moves against their fills by the
+average move of the paper (for `two_lines`), that a market order costs the same later, that the loss at the end of their wait is the one we saw 10
+seconds after the fill, and that losses would stay the same under other fees. In ROSE and ENJ the margin is so small that it may be chance.
 
 ## Deviations and limits
 
-- **Another market:** crypto futures whose spread is mostly one price step, a case that the authors treat separately (section 3.3). Our averages are
-  over a day, not a year; for a day with fewer than 1,000 trades we compute no line.
-- **A misprint, it seems:** equation 14 of the arXiv version has twice the impact that follows from its equations 11 and 13. We use what follows from
-  these two; only that gives the authors' line.
-- **The traded version is ours.** The paper's market maker takes a share of every trade; a newcomer cannot. We send a buy and a sell order every 10.1
-  seconds and leave each in the book for 10 seconds.
-- **Known when the design was written:** the ten development days. From earlier studies we also knew that the place in the queue decides what a
-  waiting order earns, that thin books hold less than 10,000 dollars at the best price, and that ETC and ENJ have hidden offers from 2025 on.
-- **What could overturn the result:** exact quotes and queue positions. A maker who is first in the queue and gets a rebate, or one who cancels in
-  time, may earn.
+- Known before the design: the ten development days. Earlier studies had also shown us that the place in the queue decides what a resting order earns,
+  that the best price in thin books holds less than 10,000 dollars, and that ETC and ENJ have hidden offers from 2025 on.
+- Our spreads are mostly one price step wide, a case that the authors treat separately (section 3.3). We average over a day where they average over a
+  year, and a day with fewer than 1,000 trades gets no line.
+- The traded version is ours. A newcomer can't take a share of every trade as the paper's market maker does, so we send a buy and a sell order every
+  10.1 seconds and leave each in the book for 10 seconds.
+- In the arXiv version, equation 14 has twice the impact that follows from equations 11 and 13. This seems to be a misprint. We use what follows from
+  those two, because only that gives the authors' line.

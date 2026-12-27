@@ -1,5 +1,5 @@
-"""The lessons on the page of the library are written by hand: every number in them must stand in one of the reports they link to, and
-every theorem they name must be one that Lean has checked."""
+"""The lessons on the page of the library, and the list of theorems behind them, are written by hand: every number in them must stand in one of
+the reports they link to, and every theorem they name must be one that Lean has checked."""
 
 import re
 
@@ -11,7 +11,7 @@ PAGE = PAPERS.parent / "library" / "README.md"
 
 
 def lessons():
-    text = PAGE.read_text(encoding="utf-8").split("## What the studies teach so far", 1)[1].split("\n## ", 1)[0]
+    text = PAGE.read_text(encoding="utf-8").split("## What the studies teach so far", 1)[1].split("\n## The shelves", 1)[0]
     return [" ".join(item.split("\n\n")[0].split()) for item in text.split("\n- ")[1:]]
 
 
@@ -23,7 +23,7 @@ def missing(lesson, reports):
 
 
 def test_there_are_lessons():
-    assert len(lessons()) >= 10
+    assert len(lessons()) >= 40 and all(lesson.startswith(("**", "[`")) for lesson in lessons())
 
 
 @pytest.mark.parametrize("lesson", lessons(), ids=lambda text: text[:40])

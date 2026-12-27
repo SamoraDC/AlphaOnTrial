@@ -94,8 +94,8 @@ says = [
 ]
 
 [summary]
-note = "The gain on days of Fed announcements fell from 0.36% to 0.13% per meeting, and these data cannot say whether the effect is alive or dead; holding stocks only on these days earned less per unit of risk than holding always, which may be chance."
-who_pays = "Whoever sold stocks before the announcement and bought them back later, perhaps for fear of the news; neither the authors nor our data can name them."
+note = "The gain on days of Fed announcements went from 0.36% to 0.13% per meeting, and these data can't say whether the effect is alive or dead. Since 2011 holding stocks only on these days has earned less per unit of risk than holding them always, which may be chance."
+who_pays = "Investors who sold before the announcement and bought back later, perhaps for fear of the news. Neither the authors nor our data can name them."
 kind = "market timing"
 horizon = "1 day"
-why = "The meeting days paid less than before and all other days nearly three times as much, so the meetings no longer held enough of the market's gain to make up for staying out on the other days; both changes may be partly chance."
+why = "The meeting days paid less than before and all other days nearly three times as much, so the meetings no longer made up for staying out on the other days. Both changes may be partly chance."

@@ -126,20 +126,21 @@ def test_the_counts_in_the_text_are_those_of_the_table():
     assert above == count["holds"] + count["still positive"] + count["decayed"]
     assert good["Verdict"].isin(["nothing to follow"]).sum() == 0
     for sentence in (
-        f"for {len(printed)} signals, our median is {100 * (printed['In sample %'] / printed['Published %']).median():.0f}% of it",
+        f"For the {len(printed)} signals whose paper prints a plain long-short return, our median is "
+        f"{100 * (printed['In sample %'] / printed['Published %']).median():.0f}% of it",
         f"{(signals['Textbook t'] >= 1.96).sum()} of the {len(signals)} reach 1.96 in their own sample",
         f"by that measure {len(good)} are clearly above zero",
-        f"So {above} signals are still clearly above zero, {count['decayed']} of them clearly smaller than before",
+        f"So {above} signals are still clearly above zero, and {count['decayed']} of them are clearly smaller than before",
         f"{count['mostly gone']} have clearly lost more than half",
         f"For {count['inconclusive']}, about two in three",
         f"about {0.025 * len(good):.0f} of the {above} would be there by luck",
         f"{(good['Adjusted p'] < 0.05).sum()} pass at a false discovery rate of 5%",
-        f"earns {weighted['Value-weighted after sample %'].mean():.2f}% per month after its sample instead of "
+        f"earns {weighted['Value-weighted after sample %'].mean():.2f}% a month after its sample instead of "
         f"{weighted['After sample %'].mean():.2f}%",
         f"{(weighted['Above zero by size'] == 'yes').sum()} of {len(weighted)} are clearly above zero instead of "
         f"{(weighted['Above zero after the sample'] == 'yes').sum()}",
         f"For {len(priced)} signals there is an estimate",
-        f"falls from {priced['After sample %'].mean():.2f}% to {priced['After costs %'].mean():.2f}% per month",
+        f"falls from {priced['After sample %'].mean():.2f}% to {priced['After costs %'].mean():.2f}% a month",
         f"and {(priced['Above zero after costs'] == 'yes').sum()} stay clearly above zero",
         f"clearly above zero fell from 64 to {above}",
     ):

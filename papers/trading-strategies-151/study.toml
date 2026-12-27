@@ -101,8 +101,8 @@ says = [
 ]
 
 [summary]
-note = "On futures of Binance the average rule earned a little before costs from 2021 to 2026 and nothing after them; only the momentum rules together stand out, and even they do not once we take into account how many rules we tried."
-who_pays = "Those who sell short what has just risen probably pay the followers of momentum, which is not proved; whoever trades the whole capital every day pays the costs."
+note = "The average of 32 rules on Binance futures earned a little before costs from 2021 to 2026 and nothing after them. Only the momentum rules together stand out, and not even they do once we take into account how many rules we tried."
+who_pays = "Traders who sell short what has just risen probably pay the followers of momentum, but this is not proved. A rule that trades the whole capital every day pays for that in costs."
 kind = "many rules"
 horizon = "a day to 12 weeks"
-why = "What the average rule earned was no more than its trades cost; momentum trades little and kept most of its gain after costs, but most of that gain came in 2026."
+why = "What the average rule earned was no more than its trades cost. Momentum trades little and kept most of its gain after costs, but most of that gain came in 2026."

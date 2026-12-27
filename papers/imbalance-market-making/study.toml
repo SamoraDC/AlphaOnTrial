@@ -113,9 +113,9 @@ says = [
 ]
 
 [summary]
-note = "Reading the two best queues adds much to the Sharpe ratio, as in the paper, but only if every market order fills the quote. The same rule at the end of a real queue loses 1.5 basis points per fill before fees and 4.1 after them."
-who_pays = "Owners of resting orders, above all those who wait while their own queue is the short one; a newcomer who follows the rule is one of them."
+note = "Watching the two best queues adds a lot to a market maker's Sharpe ratio, as in the paper, but only if every market order fills the quote. From the end of a real queue the same rule loses 1.5 basis points per fill before fees and 4.1 after them."
+who_pays = "The owners of resting orders, above all when their own queue has become the short one. A newcomer who follows the rule is one of them."
 kind = "market making"
 horizon = "up to 30 minutes"
-why = "The imbalance tells where the price goes, but an order at the back of the queue is filled mostly when the price is about to move past it, on average by almost twice the half-spread that the order earned."
+why = "The imbalance does tell where the price goes. But an order at the back of the queue is filled mostly when the price is about to move past it, on average by almost twice the half-spread that the order earned."
 fades = "not shown: -19% of its average per year (t = -1.9)"

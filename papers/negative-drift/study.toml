@@ -104,9 +104,9 @@ says = [
 ]
 
 [summary]
-note = "A waiting order is filled mostly when the price turns against it, and the move is larger than the half-spread that it earned, even for the first in the queue; the last in the queue loses 1.95 basis points per fill before fees and 4.07 after them."
-who_pays = "The owners of waiting orders, most of all those at the end of the queue; the trader in a hurry gains from the move and hands the gain to the exchange as a fee."
+note = "A limit order is filled mostly when the price turns against it, and the move is larger than the half-spread that it earned, even for the first in the queue. The last in the queue loses 1.95 basis points per fill before fees and 4.07 after them."
+who_pays = "The owners of resting orders, most of all at the end of the queue. The trader in a hurry gains from the move and hands the gain to the exchange as a fee."
 kind = "market making"
 horizon = "1 second after the fill"
-why = "Between 70% and 92% of the fills come at the moment of a move against the order, and even the others are followed by such a move, so the half-spread is lost before any fee."
-fades = "no: the last in the queue lost 1.6 to 2.4 basis points per fill in every half-year; the growth in price steps (13% a year) probably comes from finer steps"
+why = "Between 70% and 92% of the fills come at the moment of a move against the order, and even the others are followed by such a move. So the half-spread is lost before any fee."
+fades = "no: the last in the queue lost 1.6 to 2.4 basis points per fill in every half-year, and the growth in price steps (13% a year) probably comes from finer steps"

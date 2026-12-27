@@ -52,4 +52,5 @@ figure h4 { margin: 0 0 1.5mm; font-size: 9.4pt; }
 .study td:first-child:not([style]) { min-width: 24mm; } .study td[style*="right"] + td:not([style]), .study th[style*="right"] + th:not([style]) { padding-left: 5mm; }
 pre .l { display: block; padding-left: calc((var(--i) + 4) * 1ch); text-indent: -4ch; }
 [id="5-lessons"] figure { margin: 1.5mm 0 2.5mm; } [id="5-lessons"] h2 { margin-top: 5mm; } .lesson { margin-bottom: 2.2mm; } [id="4-scoreboard"] h2 { margin-top: 5mm; }
+[id="3-answers"] .board td { line-height: 1.24; padding-top: .75mm; padding-bottom: .75mm; }
 [id="1-in-short"] { font-size: 9.4pt; line-height: 1.41; } [id="1-in-short"] h2 { margin-top: 4.6mm; margin-bottom: 1.6mm; } [id="1-in-short"] figure { margin: 2mm 0 2.6mm; } tr.area { break-after: avoid; }

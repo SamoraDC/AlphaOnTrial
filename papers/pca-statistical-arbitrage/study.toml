@@ -97,8 +97,8 @@ says = [
 ]
 
 [summary]
-note = "On the 50 most traded futures of Binance the part of a price that the market does not explain did not come back enough from 2021 to 2026: the Sharpe ratio (gain per unit of risk) was −0.40 a year after the paper's costs, not clearly below zero, against 1.44 published; traded every four hours the rule clearly loses."
-who_pays = "We saw nobody who pays the followers of the rule; they themselves pay the exchange, those who quote the prices and, through funding, the traders on the other side."
+note = "On the 50 most traded Binance futures, prices that ran away from their peers did not come back enough from 2021 to 2026: the Sharpe ratio was −0.40 a year after the paper's costs, against 1.44 published. That is not clearly below zero, but traded every four hours the rule clearly loses."
+who_pays = "The followers of the rule pay the exchange, the market makers and, through funding, the traders on the other side of the contracts. We found nobody who loses to the followers."
 kind = "reversal"
 horizon = "about a week"
-why = "In the first five days after the signal, prices came back on average by less than the cost of a round trip; the same rule, applied six times a day, gained no more and paid about five and a half times the costs."
+why = "In the first five days after the signal, prices came back by less on average than a round trip costs. Applied six times a day, the rule gained no more and paid about five and a half times the costs."

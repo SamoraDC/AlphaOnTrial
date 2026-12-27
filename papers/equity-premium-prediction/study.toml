@@ -140,9 +140,9 @@ says = [
 ]
 
 [summary]
-note = "On average, sixteen famous predictors again missed the US stock market by a little more than its own past average did, but twenty yearly forecasts are too few to tell."
-who_pays = "Investors who leave stocks because a model calls them expensive: they miss the reward for risk, which goes to those who keep their stocks. After counting their lower risk, the loss is not clear."
+note = "Sixteen famous predictors again missed the US stock market, on average, by a little more than its own past average did. But twenty yearly forecasts are too few for a verdict."
+who_pays = "Investors who leave stocks because a model calls them expensive. They miss a reward for risk that goes to those who stay, though the loss is not clear once their own lower risk is counted."
 kind = "market timing"
 horizon = "a month"
-fades = "no: the predictors still miss"
-why = "The predictors were never clearly better than the past average; people who left stocks because of them missed part of the reward for risk."
+fades = "no, the predictors still miss"
+why = "The predictors were never clearly better than the past average, and investors who left stocks because of them missed part of the reward for risk."

@@ -104,9 +104,9 @@ says = [
 ]
 
 [summary]
-note = "In US stocks 1.46 basis points of every dollar traded were left to the passive side one second after a trade; on eight crypto futures from 2023 to 2026 the passive side lost 0.63, before any fee. The average was below zero in every contract and every half-year."
-who_pays = "The owners of resting orders: within a second the price moves further against them than they earned at the fill, and what traders in a hurry gain from it goes to the exchange as fees."
+note = "One second after a trade in US stocks, 1.46 basis points of every dollar traded were left to the passive side. On eight crypto futures from 2023 to 2026 it had lost 0.63 by then, before any fee, with an average below zero in every contract and every half-year."
+who_pays = "The owners of resting orders. Within a second the price moves further against them than they earned at the fill, and what the takers gain from it goes to the exchange as fees."
 kind = "market making"
 horizon = "1 second"
-why = "In the most traded contracts the spread is one tiny price step, and the price moved half as much again as the passive side earned at the fill; only a rebate above 0.63 basis points would have covered it."
+why = "In the most traded contracts the spread is one tiny price step, and the price moved half as much again as the passive side earned at the fill. Only a rebate above 0.63 basis points would have covered the loss."
 fades = "no clear change: a loss of 0.5 to 0.8 in every half-year"
