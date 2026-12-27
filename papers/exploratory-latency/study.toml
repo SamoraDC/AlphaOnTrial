@@ -98,9 +98,9 @@ says = [
 ]
 
 [summary]
-note = "On paper, following Binance on Bybit gained more in 2026 than in 2023, but nearly all of the gain is gone within a tenth of a second: with this delay and orders of 10,000 dollars, the rule earned nothing before fees and lost about two fees per round trip."
-who_pays = "The slow follower, who is filled mostly when the price does not move the right way, and pays for the way through the book and two fees. Where a fast trader wins, the owner of the old quote pays."
+note = "On paper, following Binance on Bybit gained more in 2026 than in 2023, but nearly all of the gain is gone within a tenth of a second. With that delay and orders of 10,000 dollars, the rule earned nothing before fees and lost about two fees per round trip."
+who_pays = "The slow follower, who is filled mostly when the price isn't going their way, and pays for the way through the book and two fees. Where a faster trader wins, the owner of the old quote pays."
 kind = "lead and lag"
 horizon = "2 seconds"
-why = "The price moves before an order arrives, above all when the signal is right; more and faster rivals would explain this, but the data do not show who they are."
+why = "The price moves before an order arrives, above all when the signal is right. More and faster rivals would explain this, but our data don't show who they are."
 fades = "on paper it grew; the round trip before fees went from 1.25 to −0.38, which cannot be told from zero"
