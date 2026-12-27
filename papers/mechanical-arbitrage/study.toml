@@ -108,9 +108,9 @@ says = [
 ]
 
 [summary]
-note = "On two Bitcoin contracts the average gap brought 0.73 basis points (hundredths of a percent), about what it promised in the paper, but this shrinks by about a tenth a year, and after the prices in the order book and four public fees a trader loses at every speed."
-who_pays = "The owners of waiting orders in one of the two contracts, who lose more when their order is taken on the side of an open gap; and whoever trades the gap at public fees."
+note = "Between two Bitcoin futures the average gap kept 0.73 basis points before fees, about what a gap promised in the paper, but this shrinks by about a tenth a year. After the order book and four public fees a trader loses at any speed."
+who_pays = "Makers in one of the two contracts, who lose more when their resting order is hit on the side of an open gap, and traders who go after the gaps at public fees."
 kind = "arbitrage"
 horizon = "seconds"
-why = "The gaps are real and close within seconds, but each is worth less than a basis point, and the lowest public fees for four orders cost about ten times that."
+why = "The gaps are real and close within seconds, but the average one is worth less than a basis point. It takes four market orders to collect it, and even their lowest public fees cost about ten times that."
 fades = "fade"
