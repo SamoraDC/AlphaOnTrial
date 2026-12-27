@@ -93,9 +93,9 @@ says = [
 ]
 
 [summary]
-note = "Leaving US stocks below their ten-month average cut the largest loss since 2006 from 50% to 22%, a difference made by the crash of 2008. More return per unit of risk is not shown, and the return was two points a year lower."
-who_pays = "No loser is seen, because no gain is shown. Those who follow the rule miss what the wild months earn; those who keep their stocks receive it."
+note = "Since 2006 the worst loss in US stocks was 22% with the ten-month rule and 50% without it, but one crash, that of 2008, makes the difference. We can't show more return per unit of risk, and the rule earned two points a year less."
+who_pays = "We see no loser, because no gain is shown. Followers of the rule miss what the wild months earn, and investors who keep their stocks receive it."
 kind = "trend"
 horizon = "a month"
-why = "Stocks are still twice as volatile while the rule is out, but since 2006 these months have earned 0.99% a month above bills, so leaving them gained little. With 48 such months this may be chance."
-fades = "the calm stayed, the gain is not shown"
+why = "Stocks are still twice as volatile while the rule is out, but since 2006 those months have earned 0.99% a month above bills, so leaving them gained little. There are only 48 of them, so this may be chance."
+fades = "the calm is still there, a gain is not shown"
