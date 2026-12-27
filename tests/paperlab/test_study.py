@@ -362,7 +362,7 @@ def test_a_transfer_hides_everything_but_the_development_days(box):
     assert results["verdict"]["reproduction"] == decay.NOT_TESTABLE and results["verdict"]["after_sample"] == decay.PRESENT
     assert "decay" not in results["effects"]["spread"]
     text = report.study_block(box.study, report.load(box.study))
-    assert "Another market or period is used" in text and "all other days" in text and "(95% interval " in text
+    assert "It comes from another market or period" in text and "all other days" in text and "(95% interval " in text
     box.write("replicate.py", CODE.replace("study.visible(", "(").replace('"2020-12-31"', '"1974-12-31"').replace('["1985":]', ""))
     with pytest.raises(RuntimeError, match="outside 1970-01-01 to 1974-12-31"):
         box.study.run()
@@ -428,26 +428,28 @@ def test_no_effect_can_be_another_value_than_zero(box):
     (["Rama Cont", "Arseniy Kukanov", "Sasha Stoikov"], "Cont et al. (2014), QF"), (["Mark M. Carhart"], "Carhart (2014), QF"),
     ("Albers, Cucuringu, Howison and Shestopaloff", "Albers et al. (2014), QF"), ("Budish and Cramton", "Budish and Cramton (2014), QF")])
 def test_a_citation_from_a_list_or_from_one_text(authors, said):
-    assert report._citation({"authors": authors, "year": 2014, "journal": "Quantitative Finance", "journal_short": "QF"}) == said
+    assert report.citation({"authors": authors, "year": 2014, "journal": "Quantitative Finance", "journal_short": "QF"}) == said
 
 
 def test_reports_are_generated_and_stable(box):
     page = f"# Title\n\n{report.START}\nold\n{report.END}\n\nProse stays.\n"
     box.write("README.md", page + "\n<!-- table extra -->\nstale\n<!-- /table -->\nend\n"
                                   "<!-- table extra: Count, Name -->\nstale\n<!-- /table -->\n")
-    (box.root / "README.md").write_text(page)
+    scores = box.root / report.SCORES
+    scores.parent.mkdir()
+    scores.write_text(page)
     box.publish()
     box.study.finalize()
-    old = {"papers/made-up/README.md", "README.md"}
-    assert set(report.write_all(save=False)) == old and (box.root / "README.md").read_text() == page  # a check changes nothing
+    old = {"papers/made-up/README.md", "library/SCOREBOARD.md"}
+    assert set(report.write_all(save=False)) == old and scores.read_text() == page  # a check changes nothing
     assert set(report.write_all()) == old and report.write_all() == [] == report.write_all(save=False)
     text = (box.folder / "README.md").read_text()
     assert "Prose stays." in text and "old" not in text.split("Prose")[0] and "stale" not in text
     assert "| a | 1.23 | 1 |\n| b |  | 20 |\n<!-- /table -->\nend" in text and "| 1 | a |\n| 20 | b |\n<!-- /table -->" in text
     assert "The same in later data, % per month (data 1985-01 to 2020-12)" in text and "the same after trading costs" in text
-    front = (box.root / "README.md").read_text()
-    assert "**1 study.**" in front and "Example and Sample (1992)" in front
-    assert "- **A Made-Up Effect**: Those who do not read tests." in front
+    board = scores.read_text()
+    assert "**1 study.**" in board and "Example and Sample (1992)" in board and "(../papers/made-up/README.md)" in board
+    assert "- **A Made-Up Effect**: Those who do not read tests." in board
     results = json.loads((box.folder / "results" / "results.json").read_text())
     assert report.with_t(results["effects"]["spread"]["windows"]["in_sample"]) in text
 
