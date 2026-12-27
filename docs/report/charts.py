@@ -121,17 +121,17 @@ def signal_and_cost(studies: List[Study]):
     rows.sort(key=lambda r: -r[1])
     figure, axis = plt.subplots(figsize=(WIDE, 0.27 * len(rows) + 0.85), layout="constrained")
     for k, (_, gain, book, fees) in enumerate(rows):
-        axis.barh(k, max(gain, 0.0), height=0.62, color=BLUE, label="gain at mid-prices" if k == 0 else None)
+        axis.barh(k, max(gain, 0.0), height=0.62, color=BLUE, label="what the signal gains, before costs" if k == 0 else None)
         start = 3.2
-        axis.barh(k, book, left=start, height=0.62, color="#f9b48f", label="cost: walking through the book" if k == 0 else None)
-        axis.barh(k, fees, left=start + book + 0.08, height=0.62, color=ORANGE, label="cost: two fees of a regular client" if k == 0 else None)
+        axis.barh(k, book, left=start, height=0.62, color="#f9b48f", label="cost of walking through the book" if k == 0 else None)
+        axis.barh(k, fees, left=start + book + 0.08, height=0.62, color=ORANGE, label="two fees of a regular client" if k == 0 else None)
         axis.text(max(gain, 0.0) + 0.1, k, signed(gain), va="center", fontsize=7.5)
         axis.text(start + book + fees + 0.3, k, f"{book + fees:.1f}", va="center", fontsize=7.5)
     rows_axis(axis, [r[0] for r in rows])
     axis.xaxis.grid(False)
     axis.set_xticks([])
     axis.spines["bottom"].set_visible(False)
-    axis.set_xlabel("basis points per round trip of 10,000 dollars, both on the same scale")
+    axis.set_xlabel("dollars per round trip of \\$10,000 (1 basis point = \\$1)")
     figure.legend(loc="outside upper left", ncols=3, frameon=False, fontsize=7.5, handlelength=1.0, columnspacing=1.6)
     return figure
 
@@ -341,13 +341,13 @@ def three_questions(studies: List[Study]):
         return sum(s.verdict[key] in words for s in studies)
 
     pale_blue, pale_orange, neutral = "#9cc4f2", "#f9b48f", "#c9c9c9"
-    rows = [("Does it repeat on the paper’s own years?", [("as published", among("reproduction", "reproduced"), BLUE), ("in part", among("reproduction", "partly"), pale_blue),
-                                                           ("no", among("reproduction", "not reproduced"), ORANGE)]),
+    rows = [("Does it reproduce on the paper’s own years?", [("as published", among("reproduction", "reproduced"), BLUE), ("partly", among("reproduction", "partly"), pale_blue),
+                                                              ("no", among("reproduction", "not reproduced"), ORANGE)]),
             ("Is it there in later data?", [("clearly there", among("after_sample", "holds", "present", "still positive", "decayed"), BLUE),
-                                            ("cannot be told", among("after_sample", "inconclusive", "nothing to follow", "too few data"), neutral),
+                                            ("can’t tell", among("after_sample", "inconclusive", "nothing to follow", "too few data"), neutral),
                                             ("not there", among("after_sample", "absent", "mostly gone"), pale_orange), ("reversed", among("after_sample", "reversed"), ORANGE)]),
-            ("What is left after the costs of trading?", [("a gain", among("tradable", "yes"), BLUE), ("cannot be told from zero", among("tradable", "not shown"), neutral),
-                                                          ("a loss", among("tradable", "no"), ORANGE)])]
+            ("Does it pay after trading costs?", [("yes", among("tradable", "yes"), BLUE), ("can’t tell", among("tradable", "not shown"), neutral),
+                                                  ("lose money", among("tradable", "no"), ORANGE)])]
     figure, axis = plt.subplots(figsize=(WIDE, 2.3), layout="constrained")
     for k, (question, parts) in enumerate(rows):
         total, left = sum(n for _, n, _ in parts), 0.0
