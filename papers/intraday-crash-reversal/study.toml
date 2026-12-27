@@ -120,9 +120,9 @@ says = [
 ]
 
 [summary]
-note = "After 8,108 crashes of futures on coins from 2021 to 2026 the price did not come back within the hour; a version that had earned 0.91% per trade after costs in 2020, with a t-value of 4.3, lost money in the years that followed."
-who_pays = "Whoever buys right after the crash gets no rebound and pays the fees and the spread; it is not shown that they also lose to the sellers."
+note = "In 8,108 crashes of crypto futures from 2021 to 2026 the price did not come back within the hour. A version that had made 0.91% a trade after costs in 2020, with a t-value of 4.3, lost money in the years after."
+who_pays = "The buyer who comes right after the crash gets no rebound and pays the fees and the spread. That they also lose to the sellers is not shown."
 kind = "reversal"
 horizon = "1 hour"
-why = "On average no part of the fall came back, so there was nothing to pay for the two trades; in the most traded contracts the price rose, but a profit after costs is not shown there."
+why = "On average none of the fall came back, so there was nothing to pay for the two trades. In the most traded contracts the price did rise, but we can't show a profit after costs there."
 fades = "no rebound since 2022"
