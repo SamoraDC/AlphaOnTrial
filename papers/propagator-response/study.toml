@@ -117,9 +117,9 @@ says = [
 ]
 
 [summary]
-note = "On average over seven crypto futures the fading of old impact hides 78.9% of the growth of the price response over 1,000 trades: the next orders can be foreseen, the price hardly."
-who_pays = "Owners of waiting orders: 100 trades later the price has gone further against them than half of the spread, most of all after orders that could be foreseen."
+note = "On average over seven crypto futures, the fading of old impact hides 78.9% of the growth that the price response would show over 1,000 trades if every push lasted. The next orders can be predicted, the price hardly."
+who_pays = "The passive side. 100 trades later the price has run further against a resting order than its half-spread, most of all after orders that could be predicted."
 kind = "price impact"
 horizon = "10 seconds"
-why = "Impact fades almost as fast as is needed to cancel the persistence of the orders, so following the expected side gains 0.48 basis points while the spread alone costs 1.30."
+why = "Impact fades almost as fast as it must to cancel the persistence of the orders, so following the expected side makes 0.48 basis points, while the spread alone costs 1.30."
 fades = "follow_fades"
