@@ -1,5 +1,5 @@
 """
-What a trade costs in fees, by exchange, product, client and date, from pages of the exchanges kept by web archives.
+What a trade costs in fees, by exchange, product, client and date. Most sources are pages of the exchanges, some kept by a web archive.
 
 catalogue/fees.csv has one line per fee with the first and the last day on which a source shows it. ``regular`` is a client
 without any discount, ``best`` the lowest public tier, which asks for a very large volume. Between two sightings of different fees the
